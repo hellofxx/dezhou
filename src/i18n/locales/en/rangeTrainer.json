@@ -141,9 +141,10 @@
     "puzzleDesc": "Chain timed puzzles to sharpen hand reading and speed",
     "review": "Hand Replay",
     "weakness": {
-      "title": "Today's Weak Spot",
-      "summary": "{{module}} at {{accuracy}} — your weakest area right now",
-      "empty": "Finish a few sessions and this card will point at what to drill next",
+      "title": "Today's Focus",
+      "summary": "Last 30 days: {{module}} at {{accuracy}} — your priority right now",
+      "empty": "After 10+ questions in the last 30 days, you'll get a priority recommendation",
+      "loading": "Loading training records…",
       "cta": "View weakness analysis"
     }
   }

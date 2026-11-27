@@ -52,12 +52,12 @@ export default function RecentTrainingPanel() {
   return (
     <section className="panel" aria-labelledby="recent-training-title">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <h3 id="recent-training-title" className="panel-title mb-0">
+        <h2 id="recent-training-title" className="panel-title mb-0">
           <History className="w-4 h-4" aria-hidden="true" />
           {t('progress.recentTraining.title')}
-        </h3>
+        </h2>
         <div
-          role="tablist"
+          role="group"
           aria-label={t('progress.recentTraining.timeRange.ariaLabel')}
           className="flex items-center gap-1 rounded-md bg-[var(--walnut-raised)]/60 p-0.5"
         >
@@ -67,11 +67,10 @@ export default function RecentTrainingPanel() {
               <button
                 key={range}
                 type="button"
-                role="tab"
-                aria-selected={active}
+                aria-pressed={active}
                 onClick={() => setTimeRange(range)}
                 className={cn(
-                  'px-2 py-1 text-[10px] font-numeric rounded transition-colors min-h-11 sm:min-h-0',
+                  'min-h-11 min-w-11 px-2 py-1 text-[10px] font-numeric rounded transition-colors md:min-h-0 md:min-w-0',
                   FOCUS_RING,
                   active
                     ? 'bg-[var(--brass-fill)] text-[var(--brass-fill-ink)] font-semibold'

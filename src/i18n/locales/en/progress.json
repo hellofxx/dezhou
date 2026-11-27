@@ -39,8 +39,14 @@
     "weakSpots": "Weak Spots",
     "weakNoData": "No data",
     "weakWrong": "Wrong {{wrong}}/{{total}}",
-    "weakRate": "{{rate}}% error rate"
+    "weakRate": "{{rate}}% error rate",
+    "focusLabel": "Today's Focus",
+    "focusSummary": "{{accuracy}} accuracy over the last 30 days · {{questions}} questions",
+    "focusEmpty": "Not enough records for this module in the last 30 days",
+    "practice": "Practice this module",
+    "backToDrill": "Back to training"
   },
+  "loading": "Loading training records…",
   "hero": {
     "ariaLabel": "Current rank and core progress metrics",
     "eyebrow": "Progress Record",
@@ -49,7 +55,7 @@
     "accuracy": "Accuracy",
     "streak": "Day Streak",
     "avgTime": "Avg Time",
-    "basedOn": "Rated across {{games}} answered questions"
+    "basedOn": "ELO based on {{games}} answered questions"
   },
   "rank": {
     "rookie": {

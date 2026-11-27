@@ -20,7 +20,7 @@
 
 - 对外只暴露三层，其它一律视为内部实现：
   - `index.ts`：聚合入口（再导出 `api` / `api.types`，外加复习项工具、每日训练推荐、训练弱项派生、成就数据、QuickDrill 混合工具，以及课程枢纽使用的 `useAcademyLearningStages` / `useAcademyProgressSnapshot` / `useAcademyLessonAttemptsSnapshot` 只读 hook）
-  - `api.ts` + `api.types.ts`：读写契约 —— `useProgressState(selector)` 只返回 `ProgressReadModel` 白名单字段，`progressCommands` 只委托既有 action（业务规则仍在本模块）
+  - `api.ts` + `api.types.ts`：读写契约 —— `useProgressState(selector)` 只返回 `ProgressReadModel` 白名单字段（含运行态 `recordsLoaded`），`progressCommands` 只委托既有 action（业务规则仍在本模块）
   - `ui.ts`：布局级展示件（`OnboardingGate` / `TiltWarning` / `MilestoneCelebrationHost` / `ProgressPersistErrorNotice`）
   - `sessionLimit.ts`：训练页止损守卫（`SessionLimitGuard` / `useSessionLimitReached` / `useSessionLimitStatus`），独立入口避免被布局 eager 依赖拉入首屏
 - 跨模块禁止深引 `store` / `store.bootstrap` / `components/*` / `utils/*` / `types` / `data/*`；需要新能力时在上述入口增补导出。守卫：`src/guards/progressPublicApi.guard.test.ts`（装配例外仅 `src/main.tsx` 的 `store.bootstrap` 与 `src/app/routes.tsx` 的页面 lazy import）。
@@ -30,7 +30,8 @@
 
 - **提交后才算已保存**：`addRecord` 先写内存（UI 立即可读），随后落库；只有 `RecordPersistResult.ok === true`（`inserted` / `exists`）才是「已保存」。
 - `persistRecord` 永不 reject，失败以 `{ ok: false, reason, retainedInMemory }` 形式返回（`reason` 为 `invalid`、`cancelled` 或 `failed`）并在内存保留；消费方不得把「进了内存」当「已落库」。
-- 失败记录进入运行态 pending 队列；`retryPendingRecords()` 只重写 IndexedDB，不重新 emit 训练事件、不重新评分 / 计数。
+- 失败记录进入运行态 pending 队列；`retryPendingRecords()` 只重写 IndexedDB，不重新 emit 训练事件、不重新评分 / 计数。重复导入内存同 ID 时必须重新确认落库结果，不能直接把 pending 记录报为 `exists`。
+- IndexedDB 最近 1000 条裁剪须同步移除内存镜像；`recordsLoaded` 在恢复期间为 false、结束后为 true，且不进入 persist。
 - `deleteRecord` / `clearAllRecords` 先 `cancelPendingRecord` / `cancelAllPendingRecords`（在途结果变 `cancelled` 并补偿删除），再删库，防止旧待写任务把已删记录复活。
 
 ## 分源持久化状态
@@ -50,6 +51,6 @@
 
 - `store.ts`：五大系统 + persist（唯一事实源）
 - `types.ts`：状态类型定义
-- `utils/`：statsAggregator（统计聚合）/ streakCalc（连续天数）/ spacedRepetition（SRS）/ dailyTrainingMix / dailyTrainingPlan / learningWeakness（训练明细主题弱项派生）/ indexedDB（牌局大数据）
+- `utils/`：statsAggregator（统计聚合）/ streakCalc（连续天数）/ spacedRepetition（SRS）/ dailyTrainingMix / dailyTrainingPlan / learningWeakness（训练明细主题弱项派生）/ moduleWeakness（近 30 天四训练模块弱项）/ indexedDB（牌局大数据）
 - `components/`：Dashboard / ProgressPage / ModuleStatsPanel / StreakTracker / SessionLimitGuard 等 20+ 组件
 - `data/achievements.ts`：成就定义

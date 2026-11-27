@@ -73,7 +73,7 @@ export default function WeaknessAnalysis() {
       <Card className="bg-[var(--surface)] border-[var(--walnut-border)]">
         <CardHeader className="pb-2">
           <div className="flex items-center justify-between">
-            <CardTitle className="text-base text-[var(--ivory)]">
+            <CardTitle as="h2" className="text-base text-[var(--ivory)]">
               {t('elo.radar.title')}
             </CardTitle>
             {hasData && (

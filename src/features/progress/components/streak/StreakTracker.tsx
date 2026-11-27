@@ -91,7 +91,7 @@ export default function StreakTracker({ currentStreak, longestStreak, calendarDa
     >
       <Card className="bg-[var(--felt)] border-[var(--walnut-border)]">
         <CardHeader className="pb-2">
-          <CardTitle className="font-display text-[17px] text-[var(--ivory)] tracking-wide">
+          <CardTitle as="h2" className="font-display text-[17px] text-[var(--ivory)] tracking-wide">
             {t('progress.calendar.title')}
           </CardTitle>
         </CardHeader>

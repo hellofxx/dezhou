@@ -69,7 +69,7 @@ export default function MoodTracker() {
     >
       <Card className="bg-[var(--surface)] border-[var(--walnut-border)] rounded-[var(--radius-lg)] shadow-[var(--shadow-sm)]">
         <CardHeader className="pb-2">
-          <CardTitle className="text-sm font-medium text-[var(--ivory-muted)] flex items-center gap-2">
+          <CardTitle as="h2" className="text-sm font-medium text-[var(--ivory-muted)] flex items-center gap-2">
             <Smile className="w-4 h-4" />
             {t('mood.title', { defaultValue: '今日情绪' })}
           </CardTitle>

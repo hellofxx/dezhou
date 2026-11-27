@@ -123,7 +123,7 @@ export default function ModuleStatsPage({ moduleName, displayName }: ModuleStats
         {/* Trend chart */}
         <Card className="bg-[var(--surface)] border-[var(--surface-raised)]">
           <CardHeader className="pb-2">
-            <CardTitle className="text-base text-[var(--ivory)]">{t('progress.moduleStats.accuracyTrend')}</CardTitle>
+            <CardTitle as="h2" className="text-base text-[var(--ivory)]">{t('progress.moduleStats.accuracyTrend')}</CardTitle>
           </CardHeader>
           <CardContent>
             {!hasTrendData ? (
@@ -170,7 +170,7 @@ export default function ModuleStatsPage({ moduleName, displayName }: ModuleStats
           {/* Recent 10 sessions */}
           <Card className="bg-[var(--surface)] border-[var(--surface-raised)]">
             <CardHeader className="pb-2">
-              <CardTitle className="text-base text-[var(--ivory)]">{t('progress.moduleStats.recentTen')}</CardTitle>
+              <CardTitle as="h2" className="text-base text-[var(--ivory)]">{t('progress.moduleStats.recentTen')}</CardTitle>
             </CardHeader>
             <CardContent>
               {recentTen.length === 0 ? (
@@ -202,7 +202,7 @@ export default function ModuleStatsPage({ moduleName, displayName }: ModuleStats
           {/* Weak spots */}
           <Card className="bg-[var(--surface)] border-[var(--surface-raised)]">
             <CardHeader className="pb-2">
-              <CardTitle className="text-base text-[var(--ivory)]">{t('progress.moduleStats.weakSpots')}</CardTitle>
+              <CardTitle as="h2" className="text-base text-[var(--ivory)]">{t('progress.moduleStats.weakSpots')}</CardTitle>
             </CardHeader>
             <CardContent>
               {weakHands.length === 0 ? (

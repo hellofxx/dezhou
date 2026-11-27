@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { Card, CardContent } from '@/shared/components/ui/card';
+import { FOCUS_RING } from '@/shared/components/ui/focusRing';
 import { Trophy, Flame, ArrowRight, CheckCircle2, Circle, Puzzle } from 'lucide-react';
 import { useProgress } from '../../hooks/useProgress';
 import { useProgressStore } from '../../store';
@@ -153,7 +154,7 @@ export default function DailyChallenge() {
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               onClick={() => navigate(targetPath)}
-              className="w-full flex items-center justify-center gap-2 py-2 rounded-md bg-[var(--brass-fill)] text-[var(--brass-fill-ink)] text-sm font-semibold hover:[background:var(--brass-fill-gradient-hover)] transition-colors"
+              className={`w-full min-h-11 flex items-center justify-center gap-2 py-2 rounded-md bg-[var(--brass-fill)] text-[var(--brass-fill-ink)] text-sm font-semibold hover:[background:var(--brass-fill-gradient-hover)] transition-colors ${FOCUS_RING}`}
             >
               {t('dailyChallenge.startChallenge')}
               <ArrowRight className="w-4 h-4" />
@@ -163,7 +164,7 @@ export default function DailyChallenge() {
           {/* 每日谜题入口行：与每日挑战统一为今日任务 */}
           <button
             onClick={() => navigate('/puzzle/daily')}
-            className="w-full flex items-center gap-2 pt-3 border-t border-[var(--walnut-border)]/60 text-left group mt-auto"
+            className={`w-full min-h-11 flex items-center gap-2 pt-3 border-t border-[var(--walnut-border)]/60 text-left group mt-auto ${FOCUS_RING}`}
           >
             {puzzleDone ? (
               <CheckCircle2 className="w-5 h-5 text-[var(--brass-bright)] shrink-0" />

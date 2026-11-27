@@ -56,6 +56,8 @@ const removedIds = new Set<string>();
 
 let epoch = 0;
 let loading = true;
+/** store 注入的裁剪回调，避免协调器反向 import store 成环。 */
+let recordCleanupHandler: ((removedIds: string[]) => void) | null = null;
 
 /** 训练结果是否可入账（纵深防御：空会话 / 缺 result 一律拒收）。 */
 export function isPersistableRecord(record: TrainingRecord | null | undefined): boolean {
@@ -84,6 +86,11 @@ export function markRecordsLoadingDone(): void {
 /** 初始化屏障：records 是否仍在从 IndexedDB 恢复。 */
 export function isRecordsLoading(): boolean {
   return loading;
+}
+
+/** 注册 IDB 裁剪结果回调（由 progress store 注入，同步移除内存镜像）。 */
+export function setRecordCleanupHandler(handler: ((removedIds: string[]) => void) | null): void {
+  recordCleanupHandler = handler;
 }
 
 function rememberRemovedId(id: string): void {
@@ -164,7 +171,8 @@ function compensateDelete(id: string): void {
 async function runCleanup(): Promise<void> {
   const generation = getPersistenceGeneration('cleanup');
   try {
-    await recordDatabase.cleanup(RECORD_LIMIT);
+    const { removedIds } = await recordDatabase.cleanup(RECORD_LIMIT);
+    if (removedIds.length > 0) recordCleanupHandler?.(removedIds);
     reportPersistenceSuccess('cleanup', { generation });
   } catch (error) {
     // cleanup 失败只标记 cleanup 来源，绝不清除 records 来源的失败态

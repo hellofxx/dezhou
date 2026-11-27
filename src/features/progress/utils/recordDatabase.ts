@@ -25,6 +25,11 @@ const STORE_NAME = 'records';
 /** addIfAbsent 的结果：inserted = 本次写入；exists = 库内已有同 id（不覆盖） */
 export type AddOutcome = 'inserted' | 'exists';
 
+export interface RecordCleanupResult {
+  removed: number;
+  removedIds: string[];
+}
+
 interface TransactionContext {
   tx: IDBTransaction;
   store: IDBObjectStore;
@@ -239,17 +244,19 @@ export const recordDatabase = {
   },
 
   /** 保留最近 limit 条（createdAt 降序），读 + 删在同一个 readwrite 事务内完成。 */
-  async cleanup(limit: number = 1000): Promise<number> {
+  async cleanup(limit: number = 1000): Promise<RecordCleanupResult> {
     const keep = Math.max(0, Math.floor(limit));
     return withTransaction('readwrite', async ({ tx, store }) => {
       const done = transactionDone(tx);
       const request = store.getAll();
       let removed = 0;
+      const removedIds: string[] = [];
       request.onsuccess = () => {
         const all = (request.result ?? []) as TrainingRecord[];
         const sorted = all.toSorted((a, b) => (b.createdAt ?? 0) - (a.createdAt ?? 0));
         const stale = sorted.slice(keep);
         removed = stale.length;
+        removedIds.push(...stale.map((record) => record.id));
         try {
           for (const record of stale) store.delete(record.id);
         } catch {
@@ -257,7 +264,7 @@ export const recordDatabase = {
         }
       };
       await done;
-      return removed;
+      return { removed, removedIds };
     });
   },
 };

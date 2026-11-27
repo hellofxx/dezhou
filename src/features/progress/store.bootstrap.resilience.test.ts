@@ -19,7 +19,10 @@ const dbMock = vi.hoisted(() => ({
   delete: vi.fn(async (_id: string): Promise<void> => {}),
   clear: vi.fn(async (): Promise<void> => {}),
   getAll: vi.fn(async (): Promise<unknown[]> => []),
-  cleanup: vi.fn(async (_limit: number): Promise<number> => 0),
+  cleanup: vi.fn(async (_limit: number): Promise<{ removed: number; removedIds: string[] }> => ({
+    removed: 0,
+    removedIds: [],
+  })),
 }));
 
 vi.mock('./utils/recordDatabase', () => ({ recordDatabase: dbMock }));
@@ -73,7 +76,7 @@ beforeEach(() => {
   dbMock.clear.mockReset();
   dbMock.clear.mockResolvedValue(undefined);
   dbMock.cleanup.mockClear();
-  dbMock.cleanup.mockResolvedValue(0);
+  dbMock.cleanup.mockResolvedValue({ removed: 0, removedIds: [] });
   dbMock.getAll.mockReset();
   dbMock.getAll.mockResolvedValue([]);
 });
@@ -106,14 +109,23 @@ describe('initProgressStore 记录合并', () => {
     expect(store.getState().records.map((r) => r.id)).toEqual(['legacy', 'idb-1']);
   });
 
-  it('恢复结束（成功或降级）后关闭加载屏障', async () => {
+  it('恢复期间 recordsLoaded 为 false，成功结束后置 true 并关闭加载屏障', async () => {
     const coordinator = await import('./recordPersistence');
     expect(coordinator.isRecordsLoading()).toBe(true);
+    const gate = deferred<TrainingRecord[]>();
+    dbMock.getAll.mockReturnValue(gate.promise);
+    const { store, initProgressStore } = await loadBootstrap();
+    store.setState({ recordsLoaded: true });
 
-    const { initProgressStore } = await loadBootstrap();
-    await initProgressStore();
+    const initializing = initProgressStore();
+    await flush();
+    expect(store.getState().recordsLoaded).toBe(false);
+
+    gate.resolve([]);
+    await initializing;
 
     expect(coordinator.isRecordsLoading()).toBe(false);
+    expect(store.getState().recordsLoaded).toBe(true);
   });
 });
 
@@ -215,6 +227,25 @@ describe('initProgressStore IndexedDB 降级', () => {
     await expect(initProgressStore()).resolves.toBeUndefined();
 
     expect(store.getState().records.map((r) => r.id)).toEqual(['mem-1']);
+    expect(warn).toHaveBeenCalled();
+  });
+
+  it('getAll 首次失败后再次 init 会重新读取并恢复记录', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    dbMock.getAll
+      .mockRejectedValueOnce(new Error('IndexedDB blocked'))
+      .mockResolvedValueOnce([buildRecord('restored', 1000)]);
+    const { store, initProgressStore } = await loadBootstrap();
+
+    await expect(initProgressStore()).resolves.toBeUndefined();
+    expect(store.getState().records).toEqual([]);
+    expect(store.getState().recordsLoaded).toBe(true);
+    expect(dbMock.getAll).toHaveBeenCalledTimes(1);
+
+    await expect(initProgressStore()).resolves.toBeUndefined();
+    expect(store.getState().records.map((r) => r.id)).toEqual(['restored']);
+    expect(store.getState().recordsLoaded).toBe(true);
+    expect(dbMock.getAll).toHaveBeenCalledTimes(2);
     expect(warn).toHaveBeenCalled();
   });
 

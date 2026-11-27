@@ -5,7 +5,7 @@
  * - `persistRecord` 永不 reject；失败保留在内存（retainedInMemory）并进入待重试队列；
  * - `retryPendingRecords` 只重写 IDB（不重复 emit / 评分），成功后清空待重试态；
  * - 删除 / 清空会让在途写入变 cancelled，并对迟到落库做补偿删除（防复活）；
- * - cleanup 失败只标记 cleanup 来源，不清除 records 来源的失败态；
+ * - cleanup 返回被删 ID 时通知 store 同步内存；失败只标记 cleanup 来源；
  * - 初始化屏障 isRecordsLoading / markRecordsLoadingDone。
  *
  * 存储边界（recordDatabase）为替身：本文件只验证协调器语义。
@@ -17,7 +17,10 @@ import type { RecordPersistResult } from './recordPersistence';
 const dbMock = vi.hoisted(() => ({
   addIfAbsent: vi.fn(async (_record: unknown): Promise<'inserted' | 'exists'> => 'inserted'),
   delete: vi.fn(async (_id: string): Promise<void> => {}),
-  cleanup: vi.fn(async (_limit: number): Promise<number> => 0),
+  cleanup: vi.fn(async (_limit: number): Promise<{ removed: number; removedIds: string[] }> => ({
+    removed: 0,
+    removedIds: [],
+  })),
 }));
 
 vi.mock('./utils/recordDatabase', () => ({ recordDatabase: dbMock }));
@@ -66,7 +69,7 @@ beforeEach(() => {
   dbMock.delete.mockReset();
   dbMock.delete.mockResolvedValue(undefined);
   dbMock.cleanup.mockReset();
-  dbMock.cleanup.mockResolvedValue(0);
+  dbMock.cleanup.mockResolvedValue({ removed: 0, removedIds: [] });
 });
 
 afterEach(() => {
@@ -224,6 +227,21 @@ describe('删除 / 清空的防复活语义', () => {
 
     // 一次来自 removePersistedRecord 的显式删除 + 一次来自迟到写入的补偿删除
     expect(dbMock.delete).toHaveBeenCalledWith('remove-1');
+  });
+});
+
+describe('cleanup 内存同步通知', () => {
+  it('cleanup 返回被删 ID 时通知注册 handler', async () => {
+    const { coordinator } = await load();
+    const onCleanup = vi.fn();
+    coordinator.setRecordCleanupHandler(onCleanup);
+    dbMock.cleanup.mockResolvedValue({ removed: 1, removedIds: ['stale-1'] });
+
+    await coordinator.persistRecord(buildRecord('fresh-1'));
+    await flush();
+
+    expect(onCleanup).toHaveBeenCalledTimes(1);
+    expect(onCleanup).toHaveBeenCalledWith(['stale-1']);
   });
 });
 

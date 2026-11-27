@@ -49,7 +49,7 @@ describe('ProgressHero 战绩牌匾', () => {
     expect(text).toContain('战绩记录');
     expect(text).toContain('综合段位评分');
     expect(text).toContain('—');
-    expect(text).toContain('基于 0 次答题的评分');
+    expect(text).toContain('ELO 基于 0 次答题');
     // 空数据时 rank description 不渲染
     expect(text).not.toContain('刚开始接触德州扑克');
   });
@@ -76,6 +76,6 @@ describe('ProgressHero 战绩牌匾', () => {
     expect(container.querySelector('.rp-plaque-icon svg')).not.toBeNull();
     expect(text).toContain('中级');
     expect(text).toContain('能应用 GTO 基础');
-    expect(text).toContain('基于 25 次答题的评分');
+    expect(text).toContain('ELO 基于 25 次答题');
   });
 });

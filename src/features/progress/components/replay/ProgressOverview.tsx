@@ -1,4 +1,4 @@
-import { lazy, Suspense, useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, Gamepad2, Target, Trophy } from 'lucide-react';
@@ -8,6 +8,8 @@ import { useProgressStore } from '../../store';
 import { DIFFICULTY_THRESHOLDS } from '../../constants';
 import { aggregateByDay } from '../../utils/statsAggregator';
 import { getTrainingCalendar } from '../../utils/streakCalc';
+import { getModuleWeakness } from '../../utils/moduleWeakness';
+import type { TrainingModuleId } from '../../utils/moduleWeakness';
 import { ACHIEVEMENTS } from '../../data/achievements';
 import ModuleStatsPanel from '../dashboard/ModuleStatsPanel';
 import StreakTracker from '../streak/StreakTracker';
@@ -21,6 +23,12 @@ import ProgressHero from './ProgressHero';
 const LazyAccuracyChart = lazy(() => import('../dashboard/AccuracyChart'));
 const LazyWeaknessAnalysis = lazy(() => import('../stats/WeaknessAnalysis'));
 
+interface ProgressOverviewProps {
+  focusModule?: TrainingModuleId | null;
+  autoFocusModule?: boolean;
+  onFocusModuleHandled?: (module: TrainingModuleId) => void;
+}
+
 /**
  * ProgressOverview — 进度中心「概览」页。
  *
@@ -28,16 +36,26 @@ const LazyWeaknessAnalysis = lazy(() => import('../stats/WeaknessAnalysis'));
  *      + 从下线首页 Dashboard 平移过来的变体 ELO、成就入口、情绪标记、今日任务。
  * 每个区块只读 progress store（模块内合法）；跨模块展示一律走链接，不 import 别的模块组件。
  */
-export default function ProgressOverview() {
+export default function ProgressOverview({
+  focusModule = null,
+  autoFocusModule = true,
+  onFocusModuleHandled,
+}: ProgressOverviewProps) {
   const navigate = useNavigate();
   const { t } = useTranslation();
   const { summary, moduleStats, records } = useProgress();
+  const recordsLoaded = useProgressStore((s) => s.recordsLoaded);
 
   const unlockedAchievements = useProgressStore((s) => s.unlockedAchievements);
   const achievementUnlockDates = useProgressStore((s) => s.achievementUnlockDates);
   const [achievementWallOpen, setAchievementWallOpen] = useState(false);
+  const achievementTriggerRef = useRef<HTMLButtonElement>(null);
 
   const dailyStats = useMemo(() => aggregateByDay(records, 14), [records]);
+  const weakness = useMemo(
+    () => (recordsLoaded ? getModuleWeakness(records) : null),
+    [records, recordsLoaded],
+  );
 
   const now = new Date();
   const calendarData = useMemo(
@@ -62,6 +80,17 @@ export default function ProgressOverview() {
     return id ? ACHIEVEMENTS.find((achievement) => achievement.id === id) ?? null : null;
   }, [unlockedAchievements, achievementUnlockDates]);
 
+  if (!recordsLoaded) {
+    return (
+      <div role="status" aria-live="polite" className="min-h-[320px]">
+        <span className="sr-only">{t('progress.loading')}</span>
+        <div aria-hidden="true">
+          <ComponentSkeleton />
+        </div>
+      </div>
+    );
+  }
+
   return (
     <>
       {/* 签名元素：战绩牌匾 Hero（段位 + 四项核心指标） */}
@@ -75,7 +104,13 @@ export default function ProgressOverview() {
       />
 
       {/* 各模块统计明细（四项核心指标已并入上方 ProgressHero，不再重复） */}
-      <ModuleStatsPanel moduleStats={moduleStats} />
+      <ModuleStatsPanel
+        moduleStats={moduleStats}
+        focusModule={focusModule}
+        weakness={weakness}
+        autoFocusModule={autoFocusModule}
+        onFocusHandled={onFocusModuleHandled}
+      />
 
       {/* 趋势图 + 打卡日历（2:1） */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -148,6 +183,7 @@ export default function ProgressOverview() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
         <VariantEloOverview />
         <button
+          ref={achievementTriggerRef}
           type="button"
           onClick={() => setAchievementWallOpen(true)}
           className="hover-bright panel flex items-center gap-4 p-5 text-left transition-all cursor-pointer"
@@ -188,7 +224,11 @@ export default function ProgressOverview() {
         </div>
       </div>
 
-      <AchievementWall open={achievementWallOpen} onOpenChange={setAchievementWallOpen} />
+      <AchievementWall
+        open={achievementWallOpen}
+        onOpenChange={setAchievementWallOpen}
+        returnFocusRef={achievementTriggerRef}
+      />
     </>
   );
 }

@@ -5,6 +5,7 @@ import DailyChallenge from './DailyChallenge';
 import { useProgressStore, DEFAULT_STREAK_STATE } from '../../store';
 import type { TrainingRecord } from '../../types';
 import { toLocalDateKey } from '@/shared/utils/toLocalDateKey';
+import { FOCUS_RING } from '@/shared/components/ui/focusRing';
 
 /**
  * DailyChallenge 今日任务卡（jsdom）。
@@ -133,6 +134,21 @@ describe('DailyChallenge 今日任务', () => {
 
     expect(container.textContent).toContain('未完成');
     expect(toLocalDateKey(yesterday)).toBe('2026-01-01');
+  });
+
+  it('挑战按钮与每日谜题行满足 44px 触摸高度并使用共享焦点环', () => {
+    const { getByRole } = renderCard();
+
+    for (const name of [/开始挑战/, /每日谜题/]) {
+      const button = getByRole('button', { name });
+      // Tailwind min-h-11 = 2.75rem = 44px（默认 16px 根字号）。
+      expect(button.classList.contains('min-h-11')).toBe(true);
+      for (const focusClass of FOCUS_RING.split(' ')) {
+        expect(button.classList.contains(focusClass)).toBe(true);
+      }
+      button.focus();
+      expect(document.activeElement).toBe(button);
+    }
   });
 
   it('点击「开始挑战」跳目标模块，点击每日谜题跳 /puzzle/daily', () => {

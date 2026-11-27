@@ -38,6 +38,8 @@ describe('progress store persisted shape', () => {
     const state = useProgressStore.getState();
     const persisted = partialize ? partialize(state) : state;
 
+    expect(state.recordsLoaded).toBe(false);
+    expect(persisted).not.toHaveProperty('recordsLoaded');
     expect(buildPersistedShape(persisted)).toMatchInlineSnapshot(`
       {
         "achievementUnlockDates": {},

@@ -5,7 +5,7 @@
  * - 空会话（totalQuestions <= 0）纵深防御拒收：不入 records、不写库、不参与统计；
  * - addRecord 同步入账（兼容事件总线等 fire-and-forget 调用），落库走协调器；
  * - 落库失败保留内存并进入待重试队列，retryPendingRecords 成功后不重复入账；
- * - submitRecord 返回可等待结果；同 ID（含不同载荷）返回 exists 且不覆盖内存 / 库；
+ * - submitRecord 返回可等待结果；同 ID（含不同载荷）不覆盖内存 / 库，但重新确认原记录落库结果；
  * - clearAllRecords 清空失败不假装成功：回滚内存并上报 records 来源失败。
  *
  * 存储边界（recordDatabase）为替身，本文件不依赖真实 IndexedDB。
@@ -19,13 +19,24 @@ const dbMock = vi.hoisted(() => ({
   addIfAbsent: vi.fn(async (_record: unknown): Promise<'inserted' | 'exists'> => 'inserted'),
   delete: vi.fn(async (_id: string): Promise<void> => {}),
   clear: vi.fn(async (): Promise<void> => {}),
-  cleanup: vi.fn(async (_limit: number): Promise<number> => 0),
+  cleanup: vi.fn(async (_limit: number): Promise<{ removed: number; removedIds: string[] }> => ({
+    removed: 0,
+    removedIds: [],
+  })),
   getAll: vi.fn(async (): Promise<unknown[]> => []),
 }));
 
 vi.mock('./utils/recordDatabase', () => ({ recordDatabase: dbMock }));
 
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+function deferred<T>() {
+  let resolve!: (value: T) => void;
+  const promise = new Promise<T>((res) => {
+    resolve = res;
+  });
+  return { promise, resolve };
+}
 
 function buildRecord(id: string, totalQuestions: number, correctAnswers = 0): TrainingRecord {
   return {
@@ -67,7 +78,7 @@ beforeEach(() => {
   dbMock.clear.mockReset();
   dbMock.clear.mockResolvedValue(undefined);
   dbMock.cleanup.mockClear();
-  dbMock.cleanup.mockResolvedValue(0);
+  dbMock.cleanup.mockResolvedValue({ removed: 0, removedIds: [] });
   dbMock.getAll.mockReset();
   dbMock.getAll.mockResolvedValue([]);
 });
@@ -137,19 +148,56 @@ describe('addRecord 落库失败与重试', () => {
 });
 
 describe('submitRecord 可等待结果', () => {
-  it('首次 inserted；同 ID 不同载荷返回 exists 且不覆盖内存', async () => {
+  it('首次 inserted；同 ID 不同载荷重新确认 exists 且不覆盖内存 / 库', async () => {
     const { store } = await loadStore();
 
     const first = await store.getState().submitRecord(buildRecord('sub-1', 10, 6));
     expect(first).toEqual({ ok: true, status: 'inserted' });
 
+    dbMock.addIfAbsent.mockResolvedValue('exists');
     const duplicate = await store.getState().submitRecord(buildRecord('sub-1', 10, 10));
     expect(duplicate).toEqual({ ok: true, status: 'exists' });
 
     expect(store.getState().records).toHaveLength(1);
     expect(store.getState().records[0]!.result.correctAnswers).toBe(6);
-    // 内存已有同 id 时不再写库（保持内存 / IDB 一致）
+    // 重复提交必须重写内存原记录，既确认落库结果，也不覆盖成不同载荷
+    expect(dbMock.addIfAbsent).toHaveBeenCalledTimes(2);
+    expect(dbMock.addIfAbsent).toHaveBeenNthCalledWith(2, store.getState().records[0]);
+  });
+
+  it('首次失败后重复导入会真实重试原记录并返回 inserted', async () => {
+    const { store } = await loadStore();
+    dbMock.addIfAbsent.mockRejectedValueOnce(new Error('quota exceeded'));
+    const original = buildRecord('sub-retry', 10, 6);
+
+    const first = await store.getState().submitRecord(original);
+    expect(first).toMatchObject({ ok: false, reason: 'failed', retainedInMemory: true });
+
+    const duplicate = await store.getState().submitRecord(buildRecord('sub-retry', 10, 10));
+    expect(duplicate).toEqual({ ok: true, status: 'inserted' });
+    expect(store.getState().records).toHaveLength(1);
+    expect(store.getState().records[0]!.result.correctAnswers).toBe(6);
+    expect(dbMock.addIfAbsent).toHaveBeenCalledTimes(2);
+    expect(dbMock.addIfAbsent).toHaveBeenNthCalledWith(2, original);
+    await flush();
+  });
+
+  it('同 ID 在途重复提交共享真实写入，不覆盖内存原记录', async () => {
+    const { store } = await loadStore();
+    const gate = deferred<'inserted'>();
+    dbMock.addIfAbsent.mockReturnValueOnce(gate.promise);
+    const original = buildRecord('sub-inflight', 10, 6);
+
+    const first = store.getState().submitRecord(original);
+    const duplicate = store.getState().submitRecord(buildRecord('sub-inflight', 10, 10));
     expect(dbMock.addIfAbsent).toHaveBeenCalledTimes(1);
+
+    gate.resolve('inserted');
+    await expect(first).resolves.toEqual({ ok: true, status: 'inserted' });
+    await expect(duplicate).resolves.toEqual({ ok: true, status: 'inserted' });
+    expect(store.getState().records).toHaveLength(1);
+    expect(store.getState().records[0]!.result.correctAnswers).toBe(6);
+    await flush();
   });
 
   it('空会话返回 invalid 且不入账', async () => {
@@ -160,6 +208,32 @@ describe('submitRecord 可等待结果', () => {
     expect(result).toEqual({ ok: false, reason: 'invalid', retainedInMemory: false });
     expect(store.getState().records).toHaveLength(0);
     expect(dbMock.addIfAbsent).not.toHaveBeenCalled();
+  });
+});
+
+describe('IndexedDB cleanup 内存同步', () => {
+  it('cleanup 返回 removedIds 后同步裁剪内存旧记录', async () => {
+    const { store } = await loadStore();
+    const old = buildRecord('old', 10, 5);
+    old.createdAt = 1000;
+    store.setState({ records: [old] });
+    dbMock.cleanup.mockResolvedValue({ removed: 1, removedIds: ['old'] });
+
+    await store.getState().submitRecord(buildRecord('new', 10, 7));
+    await flush();
+
+    expect(dbMock.cleanup).toHaveBeenCalledWith(1000);
+    expect(store.getState().records.map((r) => r.id)).toEqual(['new']);
+  });
+
+  it('cleanup 未超限时保留全部内存记录', async () => {
+    const { store } = await loadStore();
+    store.setState({ records: [buildRecord('kept', 10, 5)] });
+
+    await store.getState().submitRecord(buildRecord('new', 10, 7));
+    await flush();
+
+    expect(store.getState().records.map((r) => r.id)).toEqual(['kept', 'new']);
   });
 });
 

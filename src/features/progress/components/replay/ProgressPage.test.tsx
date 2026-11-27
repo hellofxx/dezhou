@@ -1,5 +1,5 @@
 import { describe, it, expect, afterEach, beforeEach } from 'vitest';
-import { render, cleanup, fireEvent } from '@testing-library/react';
+import { render, cleanup, fireEvent, act } from '@testing-library/react';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import ProgressPage from './ProgressPage';
 import { useProgressStore, DEFAULT_STREAK_STATE, DEFAULT_ONBOARDING } from '../../store';
@@ -13,7 +13,8 @@ import type { TrainingRecord } from '../../types';
  * ProgressPage 进度中心（jsdom）。
  *
  * 契约：
- * - 三分区 tablist（概览 / 回放 / 排行），aria-selected 与 `?tab=` 双向同步；
+ * - 三分区 APG tablist（概览 / 回放 / 排行），aria-selected、roving tabindex 与 `?tab=` 同步；
+ * - focus/fromMode 深链解析、返回训练场与补弱项路由；记录恢复期间只展示加载骨架；
  * - 概览：四项核心指标只由 ProgressHero 呈现，难度档位按 DIFFICULTY_THRESHOLDS 判定，
  *   模块统计入口导航到 /progress/range 与 /progress/gto；
  * - 回放：最近训练卡（时间范围筛选 + 区间汇总 + 空态）与手牌复盘链接；
@@ -59,6 +60,7 @@ function LocationProbe() {
 function seedStore(records: TrainingRecord[], currentStreak = 2) {
   useProgressStore.setState({
     records,
+    recordsLoaded: true,
     streak: { ...DEFAULT_STREAK_STATE, currentStreak, longestStreak: currentStreak },
     emotion: { ...DEFAULT_EMOTION_STATE },
     onboarding: { ...DEFAULT_ONBOARDING },
@@ -85,7 +87,8 @@ function renderPage(entry = '/progress') {
 
 beforeEach(() => seedStore([]));
 
-afterEach(() => {
+afterEach(async () => {
+  await act(async () => {});
   cleanup();
   seedStore([]);
 });
@@ -97,8 +100,9 @@ describe('ProgressPage 进度中心', () => {
 
     expect(text).toContain('追踪你的训练进度与成长');
     expect(getByRole('tab', { name: '概览' }).getAttribute('aria-selected')).toBe('true');
-    expect(getByRole('tab', { name: '回放' })).toBeTruthy();
-    expect(getByRole('tab', { name: '排行' })).toBeTruthy();
+    expect(getByRole('tab', { name: '概览' }).tabIndex).toBe(0);
+    expect(getByRole('tab', { name: '回放' }).tabIndex).toBe(-1);
+    expect(getByRole('tab', { name: '排行' }).tabIndex).toBe(-1);
     // 空记录时不渲染模块统计面板
     expect(text).not.toContain('各模块统计');
   });
@@ -139,9 +143,15 @@ describe('ProgressPage 进度中心', () => {
 
     expect(container.querySelector('[data-probe]')?.textContent).toBe('/progress?tab=replay');
     expect(getByRole('tab', { name: '回放' }).getAttribute('aria-selected')).toBe('true');
-    expect(container.textContent ?? '').toContain('最近训练');
+    expect(getByRole('heading', { name: '最近训练', level: 2 })).toBeTruthy();
     expect(container.textContent ?? '').toContain('暂无训练记录');
-    // 时间范围筛选器（7 天 / 30 天 / 90 天 / 全部）
+    // 时间范围筛选器是 toggle group，不伪装成不完整 tablist。
+    expect(getByRole('group', { name: '时间范围' })).toBeTruthy();
+    const rangeButton = getByRole('button', { name: '30 天' });
+    expect(rangeButton.getAttribute('aria-pressed')).toBe('true');
+    expect(rangeButton.classList.contains('min-h-11')).toBe(true);
+    expect(rangeButton.classList.contains('min-w-11')).toBe(true);
+    expect(rangeButton.classList.contains('md:min-h-0')).toBe(true);
     expect(getByText('7 天')).toBeTruthy();
     expect(getByText('全部')).toBeTruthy();
     // 手牌复盘只做链接（跨模块不嵌入）
@@ -181,7 +191,7 @@ describe('ProgressPage 进度中心', () => {
 
     fireEvent.click(getByText('全部'));
     expect(container.textContent ?? '').toContain('GTO 模拟器');
-    expect(getByRole('tab', { name: '全部' }).getAttribute('aria-selected')).toBe('true');
+    expect(getByRole('button', { name: '全部' }).getAttribute('aria-pressed')).toBe('true');
   });
 
   it('切到排行分区：渲染本模块榜单', () => {
@@ -192,6 +202,100 @@ describe('ProgressPage 进度中心', () => {
     expect(container.querySelector('[data-probe]')?.textContent).toBe('/progress?tab=leaderboard');
     expect(container.textContent ?? '').toContain('排行榜');
     expect(container.textContent ?? '').toContain('Vera Kaine');
+  });
+
+  it('主 tab 支持方向键循环、Home/End 切换并聚焦，且保留深链参数', () => {
+    const { getByRole, container } = renderPage('/progress?focus=pot-odds&fromMode=odds');
+    const overview = getByRole('tab', { name: '概览' });
+    const replay = getByRole('tab', { name: '回放' });
+    const leaderboard = getByRole('tab', { name: '排行' });
+    const probe = container.querySelector('[data-probe]');
+
+    overview.focus();
+    fireEvent.keyDown(overview, { key: 'ArrowRight' });
+    expect(document.activeElement).toBe(replay);
+    expect(replay.getAttribute('aria-selected')).toBe('true');
+    expect(probe?.textContent).toBe('/progress?focus=pot-odds&fromMode=odds&tab=replay');
+
+    fireEvent.keyDown(replay, { key: 'ArrowLeft' });
+    expect(document.activeElement).toBe(overview);
+    expect(overview.getAttribute('aria-selected')).toBe('true');
+
+    fireEvent.keyDown(overview, { key: 'End' });
+    expect(document.activeElement).toBe(leaderboard);
+    fireEvent.keyDown(leaderboard, { key: 'Home' });
+    expect(document.activeElement).toBe(overview);
+
+    fireEvent.keyDown(overview, { key: 'ArrowLeft' });
+    expect(document.activeElement).toBe(leaderboard);
+    fireEvent.keyDown(leaderboard, { key: 'ArrowRight' });
+    expect(document.activeElement).toBe(overview);
+    expect(probe?.textContent).toBe('/progress?focus=pot-odds&fromMode=odds&tab=overview');
+  });
+
+  it('主 tab 的 Enter/Space 保持按钮激活行为', () => {
+    const { getByRole, container } = renderPage();
+    const overview = getByRole('tab', { name: '概览' });
+    const replay = getByRole('tab', { name: '回放' });
+    const probe = container.querySelector('[data-probe]');
+
+    replay.focus();
+    fireEvent.keyDown(replay, { key: 'Enter' });
+    expect(probe?.textContent).toBe('/progress?tab=replay');
+    expect(replay.getAttribute('aria-selected')).toBe('true');
+
+    overview.focus();
+    fireEvent.keyDown(overview, { key: ' ' });
+    expect(probe?.textContent).toBe('/progress?tab=overview');
+    expect(overview.getAttribute('aria-selected')).toBe('true');
+    expect(replay.tabIndex).toBe(-1);
+  });
+
+  it('解析 focus/fromMode 并生成共享返回训练场链接', () => {
+    const { getByRole } = renderPage('/progress?focus=gto-simulator&fromMode=puzzle');
+
+    expect(getByRole('link', { name: '返回训练场' }).getAttribute('href')).toBe('/drill?mode=puzzle');
+  });
+
+  it('fromMode 缺失或未知时回退到 focus 对应模式，未知 focus 不渲染返回入口', () => {
+    const { getByRole, unmount } = renderPage('/progress?focus=puzzle-trainer&fromMode=nope');
+    expect(getByRole('link', { name: '返回训练场' }).getAttribute('href')).toBe('/drill?mode=puzzle');
+
+    unmount();
+    const unknown = renderPage('/progress?focus=unknown&fromMode=range');
+    expect(unknown.queryByRole('link', { name: '返回训练场' })).toBeNull();
+    expect(unknown.container.querySelector('[data-focused]')).toBeNull();
+  });
+
+  it('记录恢复期间只渲染加载骨架，不渲染 0 值或聚焦空态', () => {
+    seedStore([]);
+    useProgressStore.setState({ recordsLoaded: false });
+
+    const { container, getByRole, queryByRole } = renderPage('/progress?focus=range-trainer');
+
+    expect(getByRole('status').textContent).toContain('正在加载训练记录…');
+    expect(container.querySelector('.animate-pulse')).not.toBeNull();
+    expect(queryByRole('heading', { name: '今日优先补强' })).toBeNull();
+    expect(container.querySelector('#module-stats')).toBeNull();
+    expect(container.textContent).not.toContain('总训练次数');
+    expect(container.textContent).not.toContain('0.0%');
+  });
+
+  it('深链聚焦弱项卡并给出对应补弱链接', () => {
+    seedStore([buildRecord('range-weak', 5, 10)]);
+
+    const { container, getByRole, getByText } = renderPage('/progress?focus=range-trainer');
+    const focusCard = container.querySelector<HTMLElement>('#module-stats-range-trainer');
+
+    expect(focusCard).not.toBeNull();
+    expect(focusCard?.tabIndex).toBe(-1);
+    expect(focusCard?.hasAttribute('data-focused')).toBe(true);
+    expect(document.activeElement).toBe(focusCard);
+    expect(getByRole('heading', { name: '手牌范围训练 · 今日优先补强', level: 2 })).toBeTruthy();
+    expect(getByRole('link', { name: '返回训练场' }).getAttribute('href')).toBe('/drill?mode=range');
+    expect(getByText('近 30 天正确率 50.0% · 共 10 题')).toBeTruthy();
+    expect(getByRole('link', { name: '去补弱项' }).getAttribute('href')).toBe('/drill/range');
+    expect(getByRole('heading', { name: '手牌范围训练', level: 3 })).toBeTruthy();
   });
 
   it('未知 ?tab= 回落到概览', () => {

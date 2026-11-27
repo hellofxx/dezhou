@@ -59,3 +59,34 @@ test('移动端底栏五入口直达对应页面，帮助经顶栏按钮', async
 
   guard.assertClean();
 });
+
+test('移动端进度页无横向溢出，主 Tab 可键盘切换且触控高度足 44px', async ({ page }) => {
+  const guard = guardBrowserErrors(page);
+
+  await skipOnboarding(page);
+  await navigateFromMobileNav(page, '训练');
+  await expect(page.getByRole('heading', { name: '今日优先补强' })).toBeVisible();
+  await expect(page.getByRole('link', { name: '查看弱项分析' })).toHaveCount(0);
+
+  await navigateFromMobileNav(page, '进度中心');
+  await expect(mobileNav(page)).toBeVisible();
+  await expect(page.getByRole('tab', { name: '概览' })).toBeVisible();
+  await expect(page.locator('.rank-plaque-hero')).toBeVisible();
+
+  const layout = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    content: document.documentElement.scrollWidth,
+    tabHeights: [...document.querySelectorAll<HTMLElement>('#progress-tab-overview, #progress-tab-replay, #progress-tab-leaderboard')]
+      .map((tab) => Math.round(tab.getBoundingClientRect().height)),
+  }));
+  expect(layout.content).toBeLessThanOrEqual(layout.viewport);
+  expect(layout.tabHeights).toEqual([44, 44, 44]);
+
+  const overviewTab = page.getByRole('tab', { name: '概览' });
+  const replayTab = page.getByRole('tab', { name: '回放' });
+  await overviewTab.press('ArrowRight');
+  await expect(replayTab).toBeFocused();
+  await expect(replayTab).toHaveAttribute('aria-selected', 'true');
+
+  guard.assertClean();
+});

@@ -39,8 +39,14 @@
     "weakSpots": "薄弱点分析",
     "weakNoData": "暂无数据",
     "weakWrong": "错误 {{wrong}}/{{total}}",
-    "weakRate": "{{rate}}% 错误率"
+    "weakRate": "{{rate}}% 错误率",
+    "focusLabel": "今日优先补强",
+    "focusSummary": "近 30 天正确率 {{accuracy}} · 共 {{questions}} 题",
+    "focusEmpty": "该模块近 30 天还没有足量记录",
+    "practice": "去补弱项",
+    "backToDrill": "返回训练场"
   },
+  "loading": "正在加载训练记录…",
   "hero": {
     "ariaLabel": "当前段位与核心进度指标",
     "eyebrow": "战绩记录",
@@ -49,7 +55,7 @@
     "accuracy": "综合正确率",
     "streak": "连续天数",
     "avgTime": "平均用时",
-    "basedOn": "基于 {{games}} 次答题的评分"
+    "basedOn": "ELO 基于 {{games}} 次答题"
   },
   "rank": {
     "rookie": {

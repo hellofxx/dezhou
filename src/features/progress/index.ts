@@ -49,6 +49,18 @@ export {
 export type { LearningWeaknessSnapshot, TopicWeakness } from './utils/learningWeakness';
 export { getLearningWeakness } from './utils/learningWeakness';
 
+// 近 30 天训练模块弱项（入口与进度中心同源）
+export type {
+  ModuleWeaknessSnapshot,
+  TrainingModuleId,
+} from './utils/moduleWeakness';
+export {
+  getModuleWeakness,
+  MODULE_WEAKNESS_MIN_QUESTIONS,
+  MODULE_WEAKNESS_WINDOW_DAYS,
+  TRAINING_MODULE_IDS,
+} from './utils/moduleWeakness';
+
 // P1-3: 成就/徽章系统
 export { ACHIEVEMENTS, ACHIEVEMENTS_BY_CATEGORY, TIER_ORDER } from './data/achievements';
 export type {

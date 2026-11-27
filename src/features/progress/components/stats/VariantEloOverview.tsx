@@ -21,7 +21,7 @@ export function VariantEloOverview() {
   return (
     <Card className="bg-[var(--felt)] border-[var(--walnut-border)]">
       <CardHeader className="pb-3">
-        <CardTitle className="font-display text-[17px] text-[var(--ivory)] tracking-wide">
+        <CardTitle as="h2" className="font-display text-[17px] text-[var(--ivory)] tracking-wide">
           {t('variant.eloOverview')}
         </CardTitle>
       </CardHeader>
@@ -50,7 +50,7 @@ export function VariantEloOverview() {
                     {t(`variant.name.${variant}`)}
                   </span>
                 </div>
-                <div className="font-numeric text-xl text-[var(--brass-bright)]">
+                <div className="font-numeric text-xl text-[var(--ivory)]">
                   {elo.overall}
                 </div>
                 <div className="text-xs text-[var(--ivory-muted)] flex items-center gap-1">

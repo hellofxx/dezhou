@@ -145,12 +145,15 @@ async function migrateInMemoryRecordsToDatabase(): Promise<void> {
 
 /** 从 IndexedDB 恢复 records：epoch 变化（期间清空）时丢弃旧快照，删除过的记录不再复活。 */
 async function loadRecordsFromDatabase(): Promise<void> {
+  useProgressStore.setState({ recordsLoaded: false });
   const epoch = getRecordsEpoch();
   try {
     const stored = await recordDatabase.getAll();
     if (getRecordsEpoch() !== epoch) return;
     useProgressStore.setState((state) => mergeLoadedRecords(state.records, stored));
   } catch (error) {
+    // 先释放闸门再上报：错误提示的同步订阅者再次 init 时不会被旧 Promise 截获。
+    initPromise = null;
     console.warn('[progress] 从 IndexedDB 加载 records 失败，降级为内存模式', error);
     reportPersistenceFailure('records', {
       reason: classifyPersistenceReason(error),
@@ -159,6 +162,7 @@ async function loadRecordsFromDatabase(): Promise<void> {
     });
   } finally {
     markRecordsLoadingDone();
+    useProgressStore.setState({ recordsLoaded: true });
   }
 }
 

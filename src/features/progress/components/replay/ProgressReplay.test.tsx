@@ -48,8 +48,9 @@ describe('ProgressReplay 进步回放', () => {
   it('无课程分数数据时展示空态', () => {
     installSource(EMPTY_ATTEMPTS);
 
-    const { container } = render(<ProgressReplay />);
+    const { container, getByRole } = render(<ProgressReplay />);
 
+    expect(getByRole('heading', { name: '回放你的进步', level: 2 })).toBeTruthy();
     expect(container.textContent).toContain('回放你的进步');
     expect(container.textContent).toContain('完成更多课程后将显示你的进步轨迹');
   });
