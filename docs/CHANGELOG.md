@@ -1,6 +1,6 @@
 # 变更日志（CHANGELOG）
 
-> 状态：Historical · 最后复核：2026-11-27
+> 状态：Historical · 最后复核：2026-11-28
 > 本文件归档德州扑克训练平台的版本演进，仅保留当月变更。
 > 跨月记录从 git 历史追溯；本地 `.archive/` 仅作备份，不入库、不作事实源。
 > PRD.md 与 TDD.md 仅保留当前规格，执行历史统一汇集于此。
@@ -8,6 +8,13 @@
 ---
 
 ## [Unreleased]
+
+### 2026-11-28 浏览器验收收口 · 新鲜度、覆盖与文档同步
+
+- **构建新鲜度**：`test:e2e` 前置校验除 `dist/index.html` 存在外，还要求 dist 不早于 `src` / `public` / `index.html` / `vite.config.ts` / `scripts` / `package.json`（测试文件与 `src/test-utils` 不计入），陈旧构建直接失败并提示 `pnpm build`。
+- **禁止复用旧服务**：`playwright.config.ts` 改为 `reuseExistingServer: false`，避免本地复用仍在内存中服务旧构建的 preview 进程；测试体系守卫锁定该口径。
+- **E2E 扩面**：新增设置页闭环（顶栏入口、七个折叠分区、主题切换与刷新保留、关闭回到首页）与牌局导入闭环（PokerStars 文本解析成功、列表出现该牌局）；`MIN_E2E_TEST_FILES` 由 2 提升到 13。
+- **文档同步**：修正 `playwright.config.ts` 指向已删除 `docs/testing/README.md` 的注释；TDD §11.3 / §18 更新实际 E2E 覆盖与剩余缺口（赔率训练、牌局回放、英文界面、跨浏览器）。
 
 ### 2026-11-27 设置页 · 纸面台卡重构与偏好备份
 

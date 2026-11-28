@@ -35,8 +35,8 @@ const MIN_GUARD_FILES = 5;
 /** 最低 README 登记数（同上） */
 const MIN_REGISTERED_GUARDS = 5;
 
-/** 最低 E2E 用例文件数（同上；当前为训练闭环 + 离线冒烟） */
-const MIN_E2E_TEST_FILES = 2;
+/** 最低 E2E 用例文件数（同上；覆盖关键用户闭环，只增不减） */
+const MIN_E2E_TEST_FILES = 13;
 
 type SourceFile = {
   absolutePath: string;
@@ -235,6 +235,9 @@ describe('E2E 体系守卫（Playwright）', () => {
     expect(testMatch, 'playwright.config.ts 必须用 testMatch 限定用例后缀').toBe('**/*.test.ts');
     expect(config, 'forbidOnly 必须为 true（禁止 .only 静默缩小门禁）').toContain('forbidOnly: true');
     expect(config, 'retries 必须为 0（禁止用重试变绿）').toContain('retries: 0');
+    expect(config, '必须自起预览服务，禁止复用可能陈旧的已有服务').toContain(
+      'reuseExistingServer: false',
+    );
   });
 
   it('Playwright 用例不得包含 only / skip / fixme / expected-failure 标记', () => {

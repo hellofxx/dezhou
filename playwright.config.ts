@@ -4,7 +4,7 @@ import { defineConfig, devices } from '@playwright/test';
  * E2E 门禁配置（生产构建 + 真实 Chromium）。
  *
  * 事实源边界：
- * - 用例规范 / 分层 / CI 位置见 `docs/testing/README.md`（§2 / §11）
+ * - 用例规范 / 分层 / CI 位置见 `docs/TDD.md` §18（L4 分层与执行矩阵）
  * - 用例文件放在仓库根 e2e 目录，后缀 `.test.ts`（Vitest 双项目只收集 src，两者不交叉）
  * - 服务命令以本文件 `webServer.command` 为准，必须指向 `vite preview`（真实 dist 产物）
  *
@@ -64,8 +64,8 @@ export default defineConfig({
     // base 为 '/dezhou/'（vite.config.ts），测试路径一律带 /dezhou/ 前缀
     command: `pnpm exec vite preview --host ${HOST} --port ${PORT} --strictPort`,
     url: `${BASE_URL}/dezhou/`,
-    // 仅本地复用已存在的预览服务；CI 必须用自己的构建产物起服务
-    reuseExistingServer: !process.env.CI,
+    // 禁止复用已有预览服务：进程可能仍在内存中服务旧构建，导致验收对象与 dist 不一致
+    reuseExistingServer: false,
     timeout: 120_000,
   },
 });

@@ -1,6 +1,6 @@
 # 德州扑克训练平台 — 技术设计文档 (TDD)
 
-> 状态：Current · 最后复核：2026-11-27
+> 状态：Current · 最后复核：2026-11-28
 
 ## 1. 文档信息
 
@@ -8,7 +8,7 @@
 |------|------|
 | 文档版本 | 不单独维护；以文件头最后复核日期与 git 历史为准 |
 | 作者 | 开发团队 |
-| 最后复核 | 2026-11-27 |
+| 最后复核 | 2026-11-28 |
 | 状态 | Current；承接 PRD 职责分离回归（从 PRD 迁入 Streak/ELO/SRS/反馈补救/Drill 题库等技术实现细节） |
 
 > **文档职责**：本文件描述技术实现细节（How）。产品规格见 `PRD.md`，版本演进与执行历史见 `CHANGELOG.md`。
@@ -2083,7 +2083,7 @@ Node 环境测 zustand persist migrate 需 stub `window.localStorage`（`src/sha
 
 E2E 已落地：用例位于仓库根 `e2e/**/*.test.ts`，跑生产构建（`vite preview`，base `/dezhou/`），由 `playwright.config.ts` 收集；PR CI 与 deploy 在发布前执行 `pnpm typecheck:e2e`、E2E lint 与 `pnpm test:e2e`。
 
-当前覆盖学习闭环、首页习惯任务、课程枢纽→理论章节→来源返回与离线深层路由；策略课时深链、GTO 会话与手牌导入仍属扩面缺口。编写约束（真实 UI、零噪声、禁止 `.only` / `.skip` / 重试变绿）与完整执行矩阵见 §18。
+当前覆盖学习闭环、首页习惯任务、GTO 会话、课程枢纽→理论章节→来源返回、帮助中心检索、移动端底栏与反馈、持久化失败、离线深层路由、Service Worker 升级、设置页与牌局导入；赔率训练、牌局回放、英文界面与跨浏览器仍属扩面缺口。编写约束（真实 UI、零噪声、禁止 `.only` / `.skip` / 重试变绿）与完整执行矩阵见 §18。
 
 ## 12. 部署方案
 
@@ -2791,7 +2791,7 @@ flowchart LR
 
 L4 由 Playwright 自动门禁 + 人工验收共同承担：
 
-- **自动化部分**（`e2e/**/*.test.ts`，配置 `playwright.config.ts`）：跑**生产构建**（`vite preview`，base `/dezhou/`），当前覆盖「跳过引导 → 范围训练 10 题 → 结果页 → 进度页 → 刷新后记录仍在」的学习闭环、「首页习惯任务二选一 → 完成每日谜题 → 返回首页显示完成态」的习惯闭环，以及「预缓存完成后断网打开从未访问过的深层路由」的离线冒烟。`forbidOnly: true` + `retries: 0`，失败保留 trace / screenshot 作为证据。
+- **自动化部分**（`e2e/**/*.test.ts`，配置 `playwright.config.ts`）：跑**生产构建**（`vite preview`，base `/dezhou/`，禁止复用已有预览服务），当前覆盖学习闭环、首页习惯任务、GTO 会话、课程枢纽与来源返回、帮助中心检索、移动端底栏与反馈、持久化失败、离线深层路由、Service Worker 升级、设置页与牌局导入。`forbidOnly: true` + `retries: 0`，失败保留 trace / screenshot 作为证据。
 - **仍属人工的部分**（见 §11 已知缺口）：视觉细节与响应式断点、动效、真实滚动、性能感知、跨浏览器（非 Chromium）兼容、部署后的 Pages 环境验证。PR 描述仍需记录“已验证 / 未验证 + 原因”。
 
 > PR CI 的阻断力依赖仓库分支保护：需把 `CI` workflow 设为 required check；workflow 本身只负责执行与报告。
@@ -2802,9 +2802,9 @@ L4 由 Playwright 自动门禁 + 人工验收共同承担：
 |---|---|
 | 用例位置 | 仓库根 `e2e/**/*.test.ts`（夹具在 `e2e/fixtures/`；Vitest 双项目只收集 `src/`，两者互不交叉） |
 | 配置 | `playwright.config.ts`：`testDir: './e2e'`、`testMatch: '**/*.test.ts'`、`forbidOnly: true`、`retries: 0`、`trace: 'retain-on-failure'`、`screenshot: 'only-on-failure'` |
-| 运行目标 | **生产构建**：`webServer` 起 `vite preview --port 4173`（`baseURL` `http://127.0.0.1:4173`，路径一律带 `/dezhou/` 前缀） |
+| 运行目标 | **生产构建**：`webServer` 起 `vite preview --port 4173`（`baseURL` `http://127.0.0.1:4173`，路径一律带 `/dezhou/` 前缀）；`reuseExistingServer: false`，禁止复用可能仍在内存中服务旧构建的已有进程 |
 | 类型检查 | `pnpm typecheck:e2e`（独立 `tsconfig.e2e.json`，strict + `@/*` paths） |
-| 运行 | `pnpm test:e2e`（先校验 `dist/index.html` 存在，缺失即报错提示 `pnpm build`） |
+| 运行 | `pnpm test:e2e`（先校验 `dist/index.html` 存在且不早于构建输入，缺失或陈旧即报错提示 `pnpm build`） |
 | 全链路 | `pnpm verify:e2e` = `verify` → `build` → `size:check` → `test:e2e` |
 | Lint | `pnpm exec eslint e2e playwright.config.ts`（`pnpm lint` 仍只覆盖 `src`） |
 | CI 位置 | `.github/workflows/ci.yml`（PR / 非 main push）与 `.github/workflows/deploy.yml`（push main，在上传 Pages 制品**之前**阻断） |
@@ -2982,7 +2982,7 @@ PR 自检（与 `AGENTS.md` Feature PR Checklist 同步）：
 
 已知缺口（按风险排序）：
 
-1. **E2E 覆盖面仍窄（已落地，范围待扩）**：`e2e/training.test.ts`（学习闭环）与 `e2e/offline.test.ts`（离线深层路由）已进 PR CI / main CI；GTO 会话、手牌导入、策略 / 理论学院课程深链尚未纳入。扩面原则：只加**真实闭环 + 可观察断言**（真实文案、真实题量、刷新后数据仍在），禁止退化成“页面存在即通过”。
+1. **E2E 覆盖面仍窄（已落地，范围待扩）**：学习闭环、习惯任务、GTO 会话、课程枢纽、帮助中心、移动端、持久化失败、离线与 SW 升级、设置页、牌局导入均已纳入 PR CI / main CI；赔率训练、牌局回放、英文界面与跨浏览器（非 Chromium）尚未纳入。扩面原则：只加**真实闭环 + 可观察断言**（真实文案、真实题量、刷新后数据仍在），禁止退化成“页面存在即通过”。
 2. **入口 / 组合壳不做直接单测**：`src/main.tsx`（启动副作用、SW 注册）与 `src/App.tsx`（路由 + Providers + Toaster 组合）由 `routes.test.tsx` / `providers.test.tsx` 间接覆盖；如出现入口回归，再补 bootstrap 集成测试。
 3. **浏览器专属行为**：真实滚动、动画、响应式布局、IDB quota / blocked、Worker 运行时崩溃等只能在真实浏览器或专用 polyfill 下验证；jsdom 测试锁可观察契约，L4 手工验收补足。
 4. **不可达 / 防御分支**：如 `detectVariant`（无消费方）、穷尽联合类型的 `default`、不可触发的空态守卫等，不为覆盖率硬造非法数据；确认死代码时按仓库流程清理，并在 CHANGELOG 记录。

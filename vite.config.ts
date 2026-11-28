@@ -46,6 +46,10 @@ export default defineConfig({
     port: 5173,
     open: true,
   },
+  // vite preview 的 open 默认继承 server.open；E2E 的 webServer 起 preview 时不应弹出系统浏览器
+  preview: {
+    open: false,
+  },
   build: {
     rollupOptions: {
       output: {

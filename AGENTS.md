@@ -141,7 +141,7 @@ src/
 - **全局守卫**：i18n 双语对称、静态 key、颜色 token、CSS 颜色、行数棘轮、测试体系自检、文档检查、progress 公共入口（禁深引）；清单见 `src/guards/README.md`。
 - **测试后缀**：`.test.ts` = unit（Node）；`.test.tsx` = component（jsdom）；禁止 `.spec.ts(x)` 与 `__tests__/`。persist store 必须有 `store.persist-shape.test.ts`（version > 1 还须 `store.migrate.test.ts`）。
 - **仓库 / 地图 / 文档**：`repo:check`、`agents:map:check`、`docs:check` 已接入 verify、CI 与 pre-commit。`docs:check` 额外校验内联路径、锚点、`pnpm` 脚本、孤儿文档与文件头新鲜度；历史记录只告警。
-- **E2E（Playwright）**：`pnpm typecheck:e2e`（`tsconfig.e2e.json`）→ `pnpm test:e2e`（`node e2e/require-build.mjs` 校验产物后跑根 `e2e/**/*.test.ts`）；用例只走真实 UI，禁止 `.only` / `.skip` / `.fixme` 与重试变绿（`src/guards/testSystem.guard.test.ts` 双向校验）。
+- **E2E（Playwright）**：`pnpm typecheck:e2e`（`tsconfig.e2e.json`）→ `pnpm test:e2e`（`node e2e/require-build.mjs` 校验产物存在且不早于构建输入后跑根 `e2e/**/*.test.ts`）；用例只走真实 UI，禁止 `.only` / `.skip` / `.fixme` 与重试变绿（`src/guards/testSystem.guard.test.ts` 双向校验）。
 - **浏览器发布门禁**：`pnpm verify:e2e` = `verify && build && size:check && test:e2e` —— 触及路由 / 布局 / 持久化 / 离线的变更必须在真实浏览器跑通该链后才可发布；仅 `pnpm verify` 不足以证明浏览器行为。
 - **Feature PR Checklist**：同步所有权与插件技能（模块 `AGENTS.md` / 本文 §Agent 协作）；行为变更补测试（缺陷附回归锁）；课程/题库变更同批过内容守卫；UI/路由改浏览器验证；新增守卫登记 README；新增跨模块边登记白名单；persist schema 变更 version + migrate；`pnpm verify` 全绿。
 
