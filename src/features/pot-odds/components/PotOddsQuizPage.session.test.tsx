@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act } from 'react';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import { MotionGlobalConfig } from 'framer-motion';
 import PotOddsQuizPage from './PotOddsQuizPage';
@@ -22,6 +22,20 @@ import type { PotOddsQuizQuestion } from '../types';
  * 同时锁定"再来一轮"重置与"返回计算器"跳转。
  */
 MotionGlobalConfig.skipAnimations = true;
+
+const originalMatchMedia = window.matchMedia;
+function setMobileViewport(matches: boolean) {
+  window.matchMedia = ((query: string) => ({
+    matches,
+    media: query,
+    onchange: null,
+    addListener: () => undefined,
+    removeListener: () => undefined,
+    addEventListener: () => undefined,
+    removeEventListener: () => undefined,
+    dispatchEvent: () => false,
+  })) as typeof window.matchMedia;
+}
 
 const EASY = getEasyOddsQuestion();
 const originalRecordTrainingDay = useProgressStore.getState().recordTrainingDay;
@@ -81,10 +95,10 @@ async function answerAndAdvance(container: HTMLElement, question: PotOddsQuizQue
   clickOption(container, i18n.t(option.text));
   await screen.findByText(correct ? '正确！' : '不正确');
 
-  const advance = Array.from(container.querySelectorAll('button')).find(
-    (b) => b.textContent?.includes('下一题') || b.textContent?.includes('查看成绩'),
+  const advance = Array.from(document.body.querySelectorAll('button')).find((button) =>
+    ['下一题', '查看成绩', '再做一题'].some((label) => button.textContent?.includes(label)),
   );
-  if (!advance) throw new Error('未找到下一题 / 查看成绩按钮');
+  if (!advance) throw new Error('未找到下一题 / 查看成绩 / 再做一题按钮');
   fireEvent.click(advance);
   await pumpFrames();
 }
@@ -119,10 +133,11 @@ afterEach(() => {
   cleanup();
   resetProgress();
   useProgressStore.setState({ recordTrainingDay: originalRecordTrainingDay });
+  window.matchMedia = originalMatchMedia;
 });
 
 describe('PotOddsQuizPage 完整会话结算', () => {
-  it('19 题全对：结算 100%、emit 一次 pot-odds 事件、记录训练日一次', { timeout: 30000 }, async () => {
+  it('19 题全对：结算 100%、emit 一次、记录训练日一次，语言重渲染不重复结算', { timeout: 30000 }, async () => {
     const recordTrainingDay = useProgressStore.getState().recordTrainingDay;
     const { container } = renderQuiz();
 
@@ -152,13 +167,21 @@ describe('PotOddsQuizPage 完整会话结算', () => {
     expect(record.result.details.every((detail) => detail.isCorrect)).toBe(true);
     expect(record.id).toBe(record.result.sessionId);
 
+    await act(async () => {
+      await i18n.changeLanguage('en');
+    });
+    await pumpFrames();
+    expect(recordTrainingDay).toHaveBeenCalledTimes(1);
+    expect(emitted).toHaveLength(1);
+
     // 三处同步覆盖整场会话
     expect(useProgressStore.getState().reviewItems).toHaveLength(19);
     expect(useProgressStore.getState().emotion.dailyQuestionsAnswered).toBe(19);
     expect(useProgressStore.getState().eloByVariant.standard.math).toBeGreaterThan(DEFAULT_ELO.math);
   });
 
-  it('结算面板的返回计算器跳转与再来一轮重置', { timeout: 30000 }, async () => {
+  it('结算面板的返回计算器跳转与再来一轮重置，第二轮可独立结算', { timeout: 30000 }, async () => {
+    const recordTrainingDay = useProgressStore.getState().recordTrainingDay;
     const { container } = renderQuiz();
     for (const question of QUIZ_QUESTIONS.slice(0, QUIZ_QUESTIONS.length - 1)) {
       await answerAndAdvance(container, question, true);
@@ -176,6 +199,17 @@ describe('PotOddsQuizPage 完整会话结算', () => {
     expect(container.textContent).toContain('1 / 19');
     expect(screen.queryByText('正确！')).toBeNull();
     expect(optionButtons(container).some((b) => b.disabled)).toBe(false);
+
+    for (const question of QUIZ_QUESTIONS.slice(0, QUIZ_QUESTIONS.length - 1)) {
+      await answerAndAdvance(container, question, true);
+    }
+    await screen.findByText(i18n.t(EASY.scenario));
+    await answerAndAdvance(container, EASY, true);
+
+    expect(await screen.findByRole('heading', { level: 2, name: '训练完成！' })).toBeTruthy();
+    expect(recordTrainingDay).toHaveBeenCalledTimes(2);
+    expect(emitted).toHaveLength(2);
+    expect(emitted[1]!.result.sessionId).not.toBe(emitted[0]!.result.sessionId);
   });
 
   it('末题答错追加补救题（total 20），补救答对后以最后一题答对收尾', { timeout: 30000 }, async () => {
@@ -187,8 +221,13 @@ describe('PotOddsQuizPage 完整会话结算', () => {
     }
     await screen.findByText(i18n.t(EASY.scenario));
 
-    // 末题故意答错 → 点击「查看成绩」不结束，而是进入第 20 题（补救题）
-    await answerAndAdvance(container, EASY, false);
+    // 末题故意答错 → CTA 必须提示续做补救题，不能误显示「查看成绩」
+    clickOption(container, i18n.t(EASY.options.find((o) => !o.isCorrect)!.text));
+    await screen.findByText('不正确');
+    expect(screen.queryByText('查看成绩')).toBeNull();
+    expect(getButton(container, '再做一题')).toBeTruthy();
+    fireEvent.click(getButton(container, '再做一题'));
+    await pumpFrames();
     expect(container.textContent).toContain('20 / 20');
 
     await answerAndAdvance(container, EASY, true);
@@ -214,6 +253,30 @@ describe('PotOddsQuizPage 完整会话结算', () => {
     const reviewIds = useProgressStore.getState().reviewItems.map((item) => item.id);
     expect(reviewIds).toContain('odds:9999');
     expect(reviewIds).toContain('odds:9998');
+  });
+
+  it('移动端末题答错时 Sheet 内与关闭后的续做 CTA 均不显示查看成绩', { timeout: 30000 }, async () => {
+    setMobileViewport(true);
+    const { container } = renderQuiz();
+
+    for (const question of QUIZ_QUESTIONS.slice(0, QUIZ_QUESTIONS.length - 1)) {
+      await answerAndAdvance(container, question, true);
+    }
+    await screen.findByText(i18n.t(EASY.scenario));
+
+    clickOption(container, i18n.t(EASY.options.find((o) => !o.isCorrect)!.text));
+    const dialog = await screen.findByRole('dialog');
+    expect(dialog.textContent).toContain('不正确');
+    expect(dialog.textContent).not.toContain('查看成绩');
+
+    fireEvent.click(screen.getByRole('button', { name: '关闭' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    expect(getButton(container, '再做一题')).toBeTruthy();
+    expect(container.textContent).not.toContain('查看成绩');
+
+    fireEvent.click(getButton(container, '再做一题'));
+    await pumpFrames();
+    expect(container.textContent).toContain('20 / 20');
   });
 
   it('补救题再答错时不再追加第二道（rescueUsed 仅一次），以最后一题答错结算', { timeout: 30000 }, async () => {

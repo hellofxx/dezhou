@@ -13,8 +13,10 @@ import { MemoryRouter } from 'react-router-dom';
 import { Position } from '@/shared/types/position';
 import RangeTrainerHome from './RangeTrainerHome';
 import { useRangeTrainerStore, INITIAL_QUIZ_STATE } from '../store';
-import { PRESET_RANGES } from '../constants';
+import { PRESET_RANGES, getPresetsForVariantAndPlayerCount } from '../constants';
 import { countRangeCombos } from '../utils/rangeCombos';
+import { progressCommands } from '@/features/progress/api';
+import { useProgressStore } from '@/features/progress/store';
 
 function findButtonByText(container: HTMLElement, text: string): HTMLButtonElement {
   const btn = Array.from(container.querySelectorAll('button')).find((b) =>
@@ -57,6 +59,7 @@ describe('RangeTrainerHome 回归（RNG-002 / RNG-003）', () => {
 
   beforeEach(() => {
     resetRangeStore();
+    progressCommands.switchActiveVariant('standard');
     container = document.createElement('div');
     document.body.appendChild(container);
     root = createRoot(container);
@@ -66,6 +69,7 @@ describe('RangeTrainerHome 回归（RNG-002 / RNG-003）', () => {
     act(() => root.unmount());
     container.remove();
     resetRangeStore();
+    progressCommands.switchActiveVariant('standard');
   });
 
   it('RNG-002：点击已选中的位置按钮，预设自动恢复而非永久清空', () => {
@@ -88,7 +92,16 @@ describe('RangeTrainerHome 回归（RNG-002 / RNG-003）', () => {
     expect(useRangeTrainerStore.getState().learnState.selectedPreset?.id).toBe('utg-open');
   });
 
-  it('RNG-003：短牌变体下 Home 页范围占比按 630 组合计算', () => {
+  it('挂载时以 progress.activeVariant 校正本地短牌变体与题库', () => {
+    progressCommands.switchActiveVariant('short-deck');
+    useRangeTrainerStore.setState({
+      learnState: {
+        ...useRangeTrainerStore.getState().learnState,
+        selectedPreset: PRESET_RANGES.find((preset) => preset.id === 'utg-open')!,
+      },
+    });
+    expect(useRangeTrainerStore.getState().gameVariant).toBe('standard');
+
     act(() => {
       root.render(
         <MemoryRouter>
@@ -97,10 +110,76 @@ describe('RangeTrainerHome 回归（RNG-002 / RNG-003）', () => {
       );
     });
 
-    // 切换短牌变体（store action；setGameVariant 会重置 presets 并清空 selectedPreset）
-    act(() => {
-      useRangeTrainerStore.getState().setGameVariant('short-deck');
+    expect(useRangeTrainerStore.getState().gameVariant).toBe('short-deck');
+    expect(useRangeTrainerStore.getState().presets.some((preset) => preset.id === 'sd-co-open')).toBe(true);
+    // 默认 UTG 在短牌题库无匹配项：回退到首个可用 CO Open，并同步位置/动作。
+    expect(useRangeTrainerStore.getState().learnState.selectedPreset?.id).toBe('sd-co-open');
+    expect(useRangeTrainerStore.getState().learnState.selectedPosition).toBe(Position.CO);
+    const handCountLabel = Array.from(container.querySelectorAll('div')).find(
+      (element) => element.textContent?.trim() === '手牌数',
+    );
+    expect(Number(handCountLabel?.previousElementSibling?.textContent?.trim())).toBeGreaterThan(0);
+    const selectedCells = Array.from(container.querySelectorAll<HTMLElement>('div[title]')).filter(
+      (cell) => cell.classList.contains('bg-[var(--brass-fill)]'),
+    );
+    expect(selectedCells.length).toBeGreaterThan(0);
+    expect(useProgressStore.getState().activeVariant).toBe('short-deck');
+  });
+
+  it('短牌刷新竞态：旧变体 preset 不残留，统计与网格回到当前短牌范围', () => {
+    progressCommands.switchActiveVariant('short-deck');
+    const shortDeckPresets = getPresetsForVariantAndPlayerCount('short-deck', 6);
+    const stalePreset = PRESET_RANGES.find((preset) => preset.id === 'co-open')!;
+    useRangeTrainerStore.setState({
+      gameVariant: 'short-deck',
+      playerCount: 6,
+      presets: shortDeckPresets,
+      learnState: {
+        selectedPreset: stalePreset,
+        selectedPosition: Position.CO,
+        selectedActionType: 'open',
+        highlightedHand: null,
+      },
     });
+
+    act(() => {
+      root.render(
+        <MemoryRouter>
+          <RangeTrainerHome />
+        </MemoryRouter>,
+      );
+    });
+
+    const state = useRangeTrainerStore.getState();
+    expect(state.learnState.selectedPreset?.id).toBe('sd-co-open');
+    expect(state.presets.includes(state.learnState.selectedPreset!)).toBe(true);
+    const expectedHandCount = state.learnState.selectedPreset!.hands.length;
+    expect(expectedHandCount).toBeGreaterThan(0);
+
+    const handCountLabel = Array.from(container.querySelectorAll('div')).find(
+      (element) => element.textContent?.trim() === '手牌数',
+    );
+    expect(handCountLabel?.previousElementSibling?.textContent?.trim()).toBe(String(expectedHandCount));
+    const selectedCells = Array.from(container.querySelectorAll<HTMLElement>('div[title]')).filter(
+      (cell) => cell.classList.contains('bg-[var(--brass-fill)]'),
+    );
+    expect(selectedCells).toHaveLength(expectedHandCount);
+  });
+
+  it('RNG-003：点击短牌同步 progress，Home 页范围占比按 630 组合计算', () => {
+    act(() => {
+      root.render(
+        <MemoryRouter>
+          <RangeTrainerHome />
+        </MemoryRouter>,
+      );
+    });
+
+    // 用户切换变体时，本地题库与 progress 活动变体必须同步。
+    click(findButtonByText(container, '短牌德州 (6+)'));
+    expect(useRangeTrainerStore.getState().gameVariant).toBe('short-deck');
+    expect(useProgressStore.getState().activeVariant).toBe('short-deck');
+
     // 短牌无 UTG 预置，切到 CO（位置切换触发预设自动匹配 sd-co-open）
     act(() => {
       useRangeTrainerStore.getState().setSelectedPosition(Position.CO);

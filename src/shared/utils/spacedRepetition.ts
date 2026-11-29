@@ -24,6 +24,8 @@ export interface ReviewItemMetadata {
   scenario?: string;                       // 场景描述（如 pot-odds 的 scenario 文本）
   /** i18n 插值参数：front/options.text 为带 {{var}} 的 key 时透传给 t() */
   params?: Record<string, string | number>;
+  /** 题目难度；严格速训只接收匹配项，旧数据缺省时不得猜测 */
+  difficulty?: 'beginner' | 'intermediate' | 'advanced';
 }
 
 // 知识点复习项

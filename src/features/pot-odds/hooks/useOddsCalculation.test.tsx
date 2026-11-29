@@ -58,12 +58,11 @@ describe('useOddsCalculation 计算口径', () => {
     expect(result.current.ev).toBeCloseTo(22, 6);
   });
 
-  it('隐含赔率并入底池：所需胜率下降为 bet/(pot+bet+bet+gain)，EV 口径不变', () => {
+  it('隐含赔率并入底池与 EV 赢额：所需胜率下降，EV 同步包含 gain', () => {
     act(() => usePotOddsStore.getState().setImpliedOddsGain(100));
     const { result } = renderHook(() => useOddsCalculation());
     expect(result.current.requiredEquity).toBeCloseTo((50 / 300) * 100, 6);
-    // P1B-02：隐含赔率只影响跟注门槛，不改变实际 EV 公式
-    expect(result.current.ev).toBeCloseTo(22, 6);
+    expect(result.current.ev).toBeCloseTo(58, 6);
   });
 
   it('街道切到 turn：Rule of 2 使估算胜率减半，跟注转为亏损', () => {
@@ -211,9 +210,19 @@ describe('useOddsSrsRecorder（复习队列）', () => {
     expect(item.metadata?.front).toBe(question.question);
     expect(item.metadata?.source).toBe('odds');
     expect(item.metadata?.scenario).toBe(question.scenario);
+    expect(item.metadata?.difficulty).toBe('beginner');
     expect(item.metadata?.options).toHaveLength(question.options.length);
     expect(item.repetitions).toBe(1);
     expect(item.interval).toBe(1);
+  });
+
+  it('新复习项使用当前 math ELO 对应的难度元数据', () => {
+    resetProgress(1200);
+    const { result } = renderHook(() => useOddsSrsRecorder());
+
+    act(() => result.current(question, true, 1000));
+
+    expect(useProgressStore.getState().reviewItems[0]!.metadata?.difficulty).toBe('advanced');
   });
 
   it('同一题再次答题原地更新，不产生重复复习项', () => {

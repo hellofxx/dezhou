@@ -142,8 +142,8 @@ export const FEATURE_GROUPS = {
   '/lesson': ['academy', 'theory'],
   // DrillHub 训练枢纽（range-trainer 持有）：四张训练台卡片 + 今日弱项文案
   '/drill': ['rangeTrainer'],
-  // QuickDrill 复用策略学院组件（academy）+ 速训结算文案（quickDrill）
-  '/quick': ['quickDrill', 'academy'],
+  // QuickDrill 复用策略学院组件，并渲染 range / odds SRS 复习题
+  '/quick': ['quickDrill', 'academy', 'rangeTrainer', 'potOdds'],
   // BasicsIntro 仅消费 academy（basicsIntro.*），不渲染 drill 组件
   '/academy/basics': ['academy'],
   '/academy/concept-graph': ['academy'],

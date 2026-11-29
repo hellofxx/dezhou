@@ -618,6 +618,7 @@
     "pressure": "Pressure Mode",
     "timeUp": "⏰ Time's up!",
     "evLossBB": "BB/100",
+    "reviewLabel": "Review",
     "reviewLink": "Review related course →",
     "opponentHintPrefix": "💡 Against {{name}} opponents, ",
     "opponentTipCorrect": "your adjustment is correct!",

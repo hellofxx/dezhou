@@ -8,7 +8,7 @@ import { selectHandForDifficulty } from './handDifficulty';
 import { buildBoard, boardToFlat, getCbetSizingMultiplier } from './postflopStrategy';
 import { resolveSpotKey } from './spotKey';
 import { computePreflopPot, generateDecisionNodes } from './decisionNodes';
-import { appendCurrentStreetBet, tagStreet } from './actionStory';
+import { appendCurrentStreetBet, getLastStreetBetAmount, tagStreet } from './actionStory';
 import { seededRandom } from '@/shared/utils/seededShuffle';
 
 // ─── 前置动作生成（支持 Multiway）─────────────────
@@ -139,7 +139,7 @@ export function generateScenario(config: ScenarioConfig, index: number, seed?: n
       generatePreviousActions('preflop', config.position, config.playerCount, config.difficulty, rng),
       'preflop'
     );
-    potSize = computePreflopPot(previousActions);
+    potSize = computePreflopPot(previousActions, config.playerCount);
     // BUG-GTO-009：出口过滤——preflop 场景必须命中 GTO 表。若源头约束失效返回
     // null 的 spot，视为理论不可达 / 生成缺陷，强制回退到已保证命中的 open 场景。
     if (resolveSpotKey(config.position, previousActions) === null) {
@@ -158,14 +158,14 @@ export function generateScenario(config: ScenarioConfig, index: number, seed?: n
               .map((pos) => ({ position: pos as Position, action: ActionType.Fold })),
         'preflop'
       );
-      potSize = computePreflopPot(previousActions);
+      potSize = computePreflopPot(previousActions, config.playerCount);
     }
   } else {
     previousActions = tagStreet(
       generatePreviousActions(street, config.position, config.playerCount, config.difficulty, rng),
       'preflop'
     );
-    const preflopPot = computePreflopPot(previousActions);
+    const preflopPot = computePreflopPot(previousActions, config.playerCount);
     // P1C-01：发公共牌时排除 hero 手牌，确保 hero 2 张 + board 5 张全局唯一
     const { cards: flopCards, texture: flopTexture } = generateFlop(variant, heroHand, rng);
     const betStory = (history: PreviousAction[], betStreet: 'flop' | 'turn' | 'river', pot: number, multiplier: number) =>
@@ -189,10 +189,10 @@ export function generateScenario(config: ScenarioConfig, index: number, seed?: n
       // P1C-21：turn 重算 texture（不再沿用 flop texture）
       const turnTexture = classifyBoardTexture(boardToFlat(board));
       boardTexture = turnTexture;
-      const flopBet = Math.round(preflopPot * getCbetSizingMultiplier(flopTexture) * 10) / 10;
-      potSize = Math.round((preflopPot + flopBet * 2) * 10) / 10;
       previousActions = betStory(previousActions, 'flop', preflopPot, getCbetSizingMultiplier(flopTexture));
+      const flopBet = getLastStreetBetAmount(previousActions, 'flop');
       previousActions = [...previousActions, { position: config.position, action: ActionType.Call, amount: flopBet, street: 'flop' }];
+      potSize = Math.round((preflopPot + flopBet * 2) * 10) / 10;
       previousActions = betStory(previousActions, 'turn', potSize, getCbetSizingMultiplier(turnTexture));
     } else {
       const turnCard = generateTurnCard(flopCards, variant, heroHand, rng);
@@ -201,14 +201,14 @@ export function generateScenario(config: ScenarioConfig, index: number, seed?: n
       const turnTexture = classifyBoardTexture(boardToFlat(buildBoard(flopCards, turnCard)));
       // P1C-21：river 重算 texture
       boardTexture = classifyBoardTexture(boardToFlat(board));
-      const flopBet = Math.round(preflopPot * getCbetSizingMultiplier(flopTexture) * 10) / 10;
-      const turnPot = Math.round((preflopPot + flopBet * 2) * 10) / 10;
-      const turnBet = Math.round(turnPot * 0.66 * 10) / 10;
-      potSize = Math.round((turnPot + turnBet * 2) * 10) / 10;
       previousActions = betStory(previousActions, 'flop', preflopPot, getCbetSizingMultiplier(flopTexture));
+      const flopBet = getLastStreetBetAmount(previousActions, 'flop');
       previousActions = [...previousActions, { position: config.position, action: ActionType.Call, amount: flopBet, street: 'flop' }];
+      const turnPot = Math.round((preflopPot + flopBet * 2) * 10) / 10;
       previousActions = betStory(previousActions, 'turn', turnPot, getCbetSizingMultiplier(turnTexture));
+      const turnBet = getLastStreetBetAmount(previousActions, 'turn');
       previousActions = [...previousActions, { position: config.position, action: ActionType.Call, amount: turnBet, street: 'turn' }];
+      potSize = Math.round((turnPot + turnBet * 2) * 10) / 10;
       previousActions = betStory(previousActions, 'river', potSize, getCbetSizingMultiplier(boardTexture));
     }
   }

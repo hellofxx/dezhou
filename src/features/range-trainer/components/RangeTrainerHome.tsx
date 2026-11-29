@@ -10,7 +10,9 @@ import { RangeInfo } from './RangeInfo';
 import { useRangeTrainerStore } from '../store';
 import { getPositionsForPlayerCount } from '@/shared/types/position';
 import { getPlayerCountOptions } from '@/shared/constants/poker';
+import { progressCommands } from '@/features/progress/api';
 import type { GameVariant } from '@/shared/types/poker';
+import { useRangeVariantSync } from '../hooks/useRangeVariantSync';
 
 const VARIANT_OPTIONS: { value: GameVariant; labelKey: string }[] = [
   { value: 'standard', labelKey: 'rangeTrainer.variant.standard' },
@@ -33,9 +35,38 @@ export default function RangeTrainerHome() {
     setGameVariant,
     setPlayerCount,
   } = useRangeTrainerStore();
+  const variantSynced = useRangeVariantSync();
+  const presetFallbackVariantRef = React.useRef<GameVariant | null>(null);
+  const allowFirstPresetFallback = presetFallbackVariantRef.current !== gameVariant;
 
-  // 当前选中预设的手牌，如果没有预设则用空数组
-  const selectedHands = learnState.selectedPreset?.hands ?? [];
+  const handleVariantChange = (variant: GameVariant) => {
+    setGameVariant(variant);
+    progressCommands.switchActiveVariant(variant);
+  };
+
+  // 旧变体 preset 可能残留在 learnState；渲染期只接受当前题库成员，避免统计与网格不同源。
+  const activePreset = variantSynced
+    ? learnState.selectedPreset !== null && presets.includes(learnState.selectedPreset)
+      ? learnState.selectedPreset
+      : presets.find(
+        (p) => p.position === learnState.selectedPosition && p.actionType === learnState.selectedActionType
+      ) ?? (allowFirstPresetFallback ? presets[0] ?? null : null)
+    : null;
+  const selectedHands = activePreset?.hands ?? [];
+
+  React.useEffect(() => {
+    if (!variantSynced) return;
+    presetFallbackVariantRef.current = gameVariant;
+    if (learnState.selectedPreset === activePreset) return;
+    if (activePreset && (
+      learnState.selectedPosition !== activePreset.position ||
+      learnState.selectedActionType !== activePreset.actionType
+    )) {
+      setSelectedPosition(activePreset.position);
+      setSelectedActionType(activePreset.actionType);
+    }
+    setSelectedPreset(activePreset);
+  }, [activePreset, gameVariant, learnState.selectedPreset, learnState.selectedPosition, learnState.selectedActionType, setSelectedPreset, setSelectedPosition, setSelectedActionType, variantSynced]);
 
   const handlePresetSelect = (preset: typeof learnState.selectedPreset) => {
     setSelectedPreset(preset);
@@ -54,25 +85,12 @@ export default function RangeTrainerHome() {
     gameVariant === 'standard' ? [5] : [],
   );
 
-  // 自动选择第一个匹配的预设
-  // RNG-002 修复：依赖须含 selectedPreset —— setSelectedPosition/ActionType 会将
-  // selectedPreset 置 null，若点击的是"已选中"的位置/动作（position/actionType 值不变），
-  // 缺失该依赖会导致 effect 不重跑、预设永久丢失（网格清空直到切换到其他组合）
-  React.useEffect(() => {
-    if (!learnState.selectedPreset) {
-      const match = presets.find(
-        (p) => p.position === learnState.selectedPosition && p.actionType === learnState.selectedActionType
-      );
-      if (match) setSelectedPreset(match);
-    }
-  }, [learnState.selectedPreset, learnState.selectedPosition, learnState.selectedActionType, presets, setSelectedPreset]);
-
   // 当变体切换后，确保位置有效
   React.useEffect(() => {
     if (positions.length > 0 && !positions.includes(learnState.selectedPosition)) {
       setSelectedPosition(positions[0]!);
     }
-  }, [positions, learnState.selectedPosition]);
+  }, [positions, learnState.selectedPosition, setSelectedPosition]);
 
   return (
     <div className="h-full overflow-auto">
@@ -117,7 +135,7 @@ export default function RangeTrainerHome() {
                 {VARIANT_OPTIONS.map((v) => (
                   <button
                     key={v.value}
-                    onClick={() => setGameVariant(v.value)}
+                    onClick={() => handleVariantChange(v.value)}
                     className={`pill flex-1 ${gameVariant === v.value ? 'active' : ''}`}
                   >
                     {t(v.labelKey)}
@@ -175,7 +193,7 @@ export default function RangeTrainerHome() {
               <RangeInfo
                 selectedHands={selectedHands}
                 highlightedHand={learnState.highlightedHand}
-                preset={learnState.selectedPreset}
+                preset={activePreset}
                 variant={gameVariant}
               />
             </div>

@@ -19,25 +19,41 @@ interface MobileFeedbackSheetProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   children: ReactNode;
+  /** 关闭 Sheet 后保留的续做入口，由消费方注入。 */
+  dismissedContent?: ReactNode;
   /** 可选的 sr-only 标题文案（缺省 common.ui.feedback） */
   ariaLabel?: string;
+}
+
+const DISMISSED_FOCUS_SELECTOR = 'button:not(:disabled), a[href]';
+
+function focusFirstAvailable(candidates: Iterable<HTMLElement | null | undefined>): boolean {
+  for (const candidate of candidates) {
+    if (!candidate?.isConnected || candidate.matches(':disabled')) continue;
+    candidate.focus();
+    if (document.activeElement === candidate) return true;
+  }
+  return false;
 }
 
 export function MobileFeedbackSheet({
   open,
   onOpenChange,
   children,
+  dismissedContent,
   ariaLabel,
 }: MobileFeedbackSheetProps) {
   const { t } = useTranslation();
   const closeLabel = t('common.ui.close');
   // 本 Sheet 由消费方受控打开、没有 DialogTrigger，Radix 默认的「关闭后焦点归还」
   // 依赖 triggerRef，无 trigger 时焦点会掉到 body（WCAG 2.4.3 焦点顺序丢失）。
-  // 故在自动聚焦前记录打开者，关闭时显式归还。
+  // 故记录打开者；若它已卸载/禁用，则回退到续做区首个动作，最后回到主内容。
   const restoreFocusRef = useRef<HTMLElement | null>(null);
+  const dismissedContentRef = useRef<HTMLDivElement>(null);
 
   return (
-    <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
+    <>
+      <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <DialogPrimitive.Portal>
         {/* 遮罩单源在 ui/dialog；点击关闭由 Radix DismissableLayer（modal 外部指针/点击）接管 */}
         <DialogOverlay />
@@ -50,11 +66,16 @@ export function MobileFeedbackSheet({
               active instanceof HTMLElement && active !== document.body ? active : null;
           }}
           onCloseAutoFocus={(event) => {
-            const target = restoreFocusRef.current;
-            if (target?.isConnected) {
-              event.preventDefault();
-              target.focus();
-            }
+            const dismissedCandidates = dismissedContentRef.current
+              ?.querySelectorAll<HTMLElement>(DISMISSED_FOCUS_SELECTOR);
+            const restored = focusFirstAvailable([
+              restoreFocusRef.current,
+              ...(dismissedCandidates
+                ? Array.from(dismissedCandidates).filter((candidate) => candidate.tabIndex >= 0)
+                : []),
+              document.getElementById('main-content'),
+            ]);
+            if (restored) event.preventDefault();
           }}
         >
           {/* 标题 sr-only：Radix 以 aria-labelledby 关联，保证 Sheet 有可读名称 */}
@@ -79,6 +100,10 @@ export function MobileFeedbackSheet({
           <div className="min-h-0 overflow-y-auto p-4">{children}</div>
         </DialogPrimitive.Content>
       </DialogPrimitive.Portal>
-    </DialogPrimitive.Root>
+      </DialogPrimitive.Root>
+      {!open && dismissedContent ? (
+        <div ref={dismissedContentRef} className="mt-3 grid grid-cols-2 gap-3">{dismissedContent}</div>
+      ) : null}
+    </>
   );
 }

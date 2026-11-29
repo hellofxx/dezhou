@@ -16,6 +16,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { render, screen, fireEvent, cleanup, act } from '@testing-library/react';
 import { MemoryRouter, useLocation } from 'react-router-dom';
+import { Position } from '@/shared/types/position';
 import { MotionGlobalConfig } from 'framer-motion';
 import { DEFAULT_ELO } from '@/shared/types/elo';
 import type { EloRating } from '@/shared/types/elo';
@@ -47,6 +48,7 @@ function resetStores(): void {
   });
   useProgressStore.setState({
     activeVariant: 'standard',
+    currentGameVariant: 'standard',
     eloByVariant: {
       standard: elo('standard'),
       'short-deck': elo('short-deck'),
@@ -154,6 +156,26 @@ describe('RangeQuizPage 配置阶段', () => {
     expect(rangeStore().quizState.status).toBe('running');
     expect(container.textContent).toContain('第 1 / 20 题');
     expect(screen.queryByText('范围测验')).toBeNull();
+  });
+
+  it('短牌测验深链：配置页先同步变体，再按短牌题库回退位置并开局', () => {
+    useProgressStore.getState().switchActiveVariant('short-deck');
+    useProgressStore.setState((state) => ({
+      eloByVariant: {
+        ...state.eloByVariant,
+        'short-deck': { ...state.eloByVariant['short-deck'], preflop: 2000, overall: 2000 },
+      },
+    }));
+    const { container } = renderPage();
+
+    expect(rangeStore().gameVariant).toBe('short-deck');
+    expect(rangeStore().presets.every((preset) => preset.id.startsWith('sd-'))).toBe(true);
+
+    fireEvent.click(findButton(container, '开始训练'));
+
+    expect(rangeStore().quizState.status).toBe('running');
+    expect(rangeStore().quizState.position).toBe(Position.CO);
+    expect(rangeStore().quizState.questions.length).toBeGreaterThan(0);
   });
 
   it('每日题量已达上限时渲染止损守卫', () => {

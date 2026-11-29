@@ -13,7 +13,10 @@ import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import { ActionSelector } from './ActionSelector';
 import { ActionType } from '@/shared/types/action';
 
-afterEach(() => cleanup());
+afterEach(() => {
+  cleanup();
+  document.querySelectorAll('[data-shortcut-target]').forEach((node) => node.remove());
+});
 
 /** callAmount 传 null 表示不传（check 语境）；minRaiseTo / canCheck 按需覆盖 */
 function setup(overrides?: {
@@ -39,7 +42,13 @@ function setup(overrides?: {
 }
 
 const clickButton = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
-const pressKey = (key: string) => fireEvent.keyDown(window, { key });
+const pressKey = (key: string, init: KeyboardEventInit = {}) => fireEvent.keyDown(window, { key, ...init });
+
+function appendShortcutTarget<T extends HTMLElement>(element: T): T {
+  element.setAttribute('data-shortcut-target', '');
+  document.body.appendChild(element);
+  return element;
+}
 
 describe('ActionSelector 主动作', () => {
   it('Fold / Call / All-In 按钮分别回调对应动作与金额', () => {
@@ -240,6 +249,57 @@ describe('ActionSelector 键盘快捷键', () => {
 
     pressKey('3');
     expect(onDecision).toHaveBeenCalledWith({ action: ActionType.Raise, amount: 7 });
+  });
+
+  it('已被 preventDefault 的键盘事件不触发决策', () => {
+    const { onDecision } = setup();
+    const event = new KeyboardEvent('keydown', { key: '1', cancelable: true });
+    event.preventDefault();
+
+    window.dispatchEvent(event);
+
+    expect(onDecision).not.toHaveBeenCalled();
+  });
+
+  it.each(['ctrlKey', 'metaKey', 'altKey'] as const)('%s 组合键不触发决策', (modifier) => {
+    const { onDecision } = setup();
+
+    pressKey('1', { [modifier]: true });
+
+    expect(onDecision).not.toHaveBeenCalled();
+  });
+
+  it.each(['input', 'textarea', 'select'] as const)('%s 内的快捷键不触发决策', (tagName) => {
+    const { onDecision } = setup();
+    const control = appendShortcutTarget(document.createElement(tagName));
+
+    fireEvent.keyDown(control, { key: '1' });
+
+    expect(onDecision).not.toHaveBeenCalled();
+  });
+
+  it('Dialog 内子元素的快捷键不触发决策', () => {
+    const { onDecision } = setup();
+    const dialog = appendShortcutTarget(document.createElement('div'));
+    dialog.setAttribute('role', 'dialog');
+    const button = document.createElement('button');
+    dialog.appendChild(button);
+
+    fireEvent.keyDown(button, { key: '1' });
+
+    expect(onDecision).not.toHaveBeenCalled();
+  });
+
+  it('contenteditable 内子元素的快捷键不触发决策', () => {
+    const { onDecision } = setup();
+    const editable = appendShortcutTarget(document.createElement('div'));
+    editable.setAttribute('contenteditable', 'true');
+    const child = document.createElement('span');
+    editable.appendChild(child);
+
+    fireEvent.keyDown(child, { key: '1' });
+
+    expect(onDecision).not.toHaveBeenCalled();
   });
 
   it('disabled 时键盘与按钮均不产生决策', () => {

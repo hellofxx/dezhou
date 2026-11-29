@@ -20,6 +20,7 @@ import { DEFAULT_EMOTION_STATE } from '@/features/progress/types';
 import { useProgressStore } from '@/features/progress/store';
 import { createReviewItem } from '@/shared/utils/spacedRepetition';
 import type { CompareResult } from '../utils/strategyCompare';
+import { calculateEVFromAction } from '../utils/strategyCompare';
 import { getPreflopHandStrategy } from '../utils/spotKey';
 import {
   useGTOComparison,
@@ -117,6 +118,26 @@ describe('useGTOComparison 策略查找', () => {
     expect(compared!.isOptimal).toBe(false);
     expect(compared!.evLoss).toBeGreaterThan(0.5);
     expect(compared!.userEV).toBe(0);
+  });
+
+  it('HU evaluateDecision 从 BTN(SB) 真实盲注派生 heroInvested=0.5', () => {
+    const { result } = renderHook(() =>
+      useGTOComparison(HERO_AA, Position.BTN, [], 2),
+    );
+
+    const compared = result.current.evaluateDecision(
+      { action: ActionType.Raise, amount: 2.5 },
+      1.5,
+      0.85,
+      0.5,
+    );
+
+    expect(compared).not.toBeNull();
+    expect(compared!.isOptimal).toBe(true);
+    expect(compared!.userEV).toBeCloseTo(
+      calculateEVFromAction('raise', 0.85, 1.5, 0.5, 2),
+      10,
+    );
   });
 });
 

@@ -8,6 +8,7 @@ import { TrainingSession } from './TrainingSession';
 import { SessionResult } from './SessionResult';
 import { QuizConfig } from './QuizConfig';
 import { useRangeTrainerStore } from '../store';
+import { useRangeVariantSync } from '../hooks/useRangeVariantSync';
 // P2-5.4: Session 止损守卫
 import { SessionLimitGuard, useSessionLimitReached } from '@/features/progress/sessionLimit';
 
@@ -15,6 +16,7 @@ type Phase = 'config' | 'training' | 'result';
 
 export default function RangeQuizPage() {
   const navigate = useNavigate();
+  useRangeVariantSync();
   const startQuiz = useRangeTrainerStore((s) => s.startQuiz);
   const resetQuiz = useRangeTrainerStore((s) => s.resetQuiz);
 

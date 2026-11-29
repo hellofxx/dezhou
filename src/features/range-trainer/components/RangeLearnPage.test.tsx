@@ -10,7 +10,7 @@
  *  - 顶部返回按钮跳转 /range-trainer
  */
 
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { render, screen, fireEvent, cleanup, act } from '@testing-library/react';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import { Position } from '@/shared/types/position';
@@ -18,9 +18,15 @@ import { DEFAULT_ELO } from '@/shared/types/elo';
 import type { EloRating, PokerVariant } from '@/shared/types/elo';
 import { useProgressStore } from '@/features/progress/store';
 import { useRangeTrainerStore } from '../store';
-import { PRESET_RANGES, ADVANCED_PRESET_RANGES } from '../constants';
+import { PRESET_RANGES, ADVANCED_PRESET_RANGES, getPresetsForVariantAndPlayerCount } from '../constants';
 import { countRangeCombos } from '../utils/rangeCombos';
 import RangeLearnPage from './RangeLearnPage';
+import { RangeSelector } from './RangeSelector';
+
+vi.mock('./RangeSelector', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('./RangeSelector')>();
+  return { ...actual, RangeSelector: vi.fn(actual.RangeSelector) };
+});
 
 const rangeStore = () => useRangeTrainerStore.getState();
 
@@ -41,6 +47,7 @@ function resetStores(): void {
   // 全位置解锁，避免位置按钮被渐进解锁门禁禁用
   useProgressStore.setState({
     activeVariant: 'standard',
+    currentGameVariant: 'standard',
     eloByVariant: {
       standard: elo('standard'),
       'short-deck': elo('short-deck'),
@@ -80,6 +87,7 @@ function findButtonExact(container: HTMLElement, text: string): HTMLButtonElemen
 beforeEach(resetStores);
 afterEach(() => {
   cleanup();
+  vi.clearAllMocks();
   resetStores();
 });
 
@@ -96,6 +104,50 @@ describe('RangeLearnPage 预设自动匹配', () => {
     const preset = rangeStore().learnState.selectedPreset!;
     const percent = ((countRangeCombos(preset.hands) / 1326) * 100).toFixed(1);
     expect(container.textContent).toContain(`${percent}%`);
+  });
+
+  it('短牌学习深链：直接进入页面时从 progress 校正本地题库与预设', () => {
+    useProgressStore.getState().switchActiveVariant('short-deck');
+    useRangeTrainerStore.setState({
+      learnState: {
+        ...rangeStore().learnState,
+        selectedPreset: PRESET_RANGES.find((preset) => preset.id === 'utg-open')!,
+        selectedPosition: Position.UTG,
+      },
+    });
+
+    renderPage();
+
+    expect(rangeStore().gameVariant).toBe('short-deck');
+    expect(rangeStore().learnState.selectedPreset?.id).toBe('sd-co-open');
+    expect(rangeStore().presets.includes(rangeStore().learnState.selectedPreset!)).toBe(true);
+  });
+
+  it('当前题库已切短牌时拒绝残留的标准 preset，渲染与回写都使用短牌匹配项', () => {
+    useProgressStore.getState().switchActiveVariant('short-deck');
+    const presets = getPresetsForVariantAndPlayerCount('short-deck', 6);
+    useRangeTrainerStore.setState({
+      gameVariant: 'short-deck',
+      playerCount: 6,
+      presets,
+      learnState: {
+        selectedPreset: PRESET_RANGES.find((preset) => preset.id === 'co-open')!,
+        selectedPosition: Position.CO,
+        selectedActionType: 'open',
+        highlightedHand: null,
+      },
+    });
+
+    const { container } = renderPage();
+
+    expect(rangeStore().learnState.selectedPreset?.id).toBe('sd-co-open');
+    expect(rangeStore().presets.includes(rangeStore().learnState.selectedPreset!)).toBe(true);
+    const handCountLabel = Array.from(container.querySelectorAll('div')).find(
+      (element) => element.textContent?.trim() === '手牌数',
+    );
+    expect(handCountLabel?.previousElementSibling?.textContent?.trim()).toBe(
+      String(rangeStore().learnState.selectedPreset!.hands.length),
+    );
   });
 });
 
@@ -136,6 +188,24 @@ describe('RangeLearnPage 位置与动作类型切换', () => {
 });
 
 describe('RangeLearnPage 网格悬停与返回', () => {
+  it('悬停只更新网格/信息卡订阅，不重渲染范围选择器', () => {
+    const { container } = renderPage();
+    const selectorRenderCount = vi.mocked(RangeSelector).mock.calls.length;
+    const cell = container.querySelector<HTMLElement>('[title="AA"]')!;
+
+    act(() => {
+      fireEvent.mouseOver(cell);
+    });
+    expect(rangeStore().learnState.highlightedHand).toBe('AA');
+    expect(vi.mocked(RangeSelector).mock.calls).toHaveLength(selectorRenderCount);
+
+    act(() => {
+      fireEvent.mouseOut(cell, { relatedTarget: document.body });
+    });
+    expect(rangeStore().learnState.highlightedHand).toBeNull();
+    expect(vi.mocked(RangeSelector).mock.calls).toHaveLength(selectorRenderCount);
+  });
+
   it('悬停网格格子写入 highlightedHand 并展示手牌详情', () => {
     const { container } = renderPage();
 

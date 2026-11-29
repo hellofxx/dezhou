@@ -7,6 +7,7 @@ import type { Card } from '@/shared/types/poker';
 import type { HandStrategy, PreviousAction, Scenario } from '../types';
 import { ActionType } from '@/shared/types/action';
 import { getOptimalAction, isPureStrategy, compareDecision } from '../utils/strategyCompare';
+import { computeHeroInvestment } from '../utils/actionStory';
 import { getStrategiesForSpot, resolveSpotKey as resolveSpotKeyUtil } from '../utils/spotKey';
 import { buildGtoReviewItemInput } from '../utils/gtoSrs';
 import type { Decision } from '@/shared/types/action';
@@ -95,7 +96,8 @@ export function getEasyGTOScenario(index: number = 0): Scenario {
 export function useGTOComparison(
   heroHand: [Card, Card] | null,
   position: Position | null,
-  previousActions?: PreviousAction[]
+  previousActions?: PreviousAction[],
+  playerCount: number = 6
 ) {
   const handNotation = useMemo(() => {
     if (!heroHand) return null;
@@ -125,10 +127,11 @@ export function useGTOComparison(
     return getStrategiesForSpot(spotKey);
   }, [position, previousActions]);
 
-  // 比较用户决策
+  // 比较用户决策：heroInvested 从真实位置 / 翻前历史派生，HU 的 BTN 计入 .5BB SB。
   const evaluateDecision = (decision: Decision, potSize: number, heroEquity: number = 0.5, callAmount: number = 1) => {
-    if (!gtoStrategy) return null;
-    return compareDecision(decision, gtoStrategy, potSize, heroEquity, callAmount);
+    if (!gtoStrategy || !position) return null;
+    const heroInvested = computeHeroInvestment(previousActions ?? [], position, 'preflop', playerCount);
+    return compareDecision(decision, gtoStrategy, potSize, heroEquity, callAmount, heroInvested);
   };
 
   // 最优动作

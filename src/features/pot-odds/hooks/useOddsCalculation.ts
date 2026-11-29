@@ -94,10 +94,11 @@ export function useOddsEloRecorder() {
  */
 export function useOddsSrsRecorder() {
   const reviewItems = useProgressState((s) => s.reviewItems);
+  const mathElo = useProgressState((s) => s.eloByVariant[s.activeVariant].math);
 
   return useCallback(
     (question: PotOddsQuizQuestion, isCorrect: boolean, timeTakenMs: number) => {
-      const { id, label, metadata } = buildOddsReviewItemInput(question);
+      const { id, label, metadata } = buildOddsReviewItemInput(question, mathElo);
 
       const { item: updated, isNew } = upsertReviewItem(
         reviewItems,
@@ -114,7 +115,7 @@ export function useOddsSrsRecorder() {
         progressCommands.updateReviewItem(updated);
       }
     },
-    [reviewItems]
+    [reviewItems, mathElo]
   );
 }
 

@@ -115,6 +115,11 @@ export interface PracticeQuestion {
   timeLimit?: number;
   difficulty?: QuestionDifficulty;  // 题目难度标记
   relatedLessonId?: string;         // 关联课程ID，答错时显示"去复习"链接
+  /** SRS 复习题原文；存在时使用复习专用场景卡，不渲染 scenario 中的牌桌占位字段 */
+  review?: {
+    front: string;
+    scenario?: string;
+  };
 }
 
 export interface PracticeOption {
