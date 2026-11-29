@@ -60,6 +60,16 @@ export {
   MODULE_WEAKNESS_WINDOW_DAYS,
   TRAINING_MODULE_IDS,
 } from './utils/moduleWeakness';
+export type {
+  ModuleDrillMode,
+} from './utils/moduleRoutes';
+export {
+  buildDrillHubPath,
+  buildModuleStatsPath,
+  DRILL_MODES,
+  MODULE_DRILL_MODES,
+  MODULE_PRACTICE_ROUTES,
+} from './utils/moduleRoutes';
 
 // P1-3: 成就/徽章系统
 export { ACHIEVEMENTS, ACHIEVEMENTS_BY_CATEGORY, TIER_ORDER } from './data/achievements';

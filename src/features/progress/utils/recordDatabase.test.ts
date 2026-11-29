@@ -201,6 +201,29 @@ describe('recordDatabase（IndexedDB 训练记录持久层）', () => {
     expect(await recordDatabase.getAll()).toEqual([]);
   });
 
+  it('cleanup 删除同步抛错时 abort 并 reject，不返回裁剪结果', async () => {
+    await recordDatabase.add([buildRecord('a', 1000), buildRecord('b', 2000)]);
+    const originalDelete = IDBObjectStore.prototype.delete;
+    const deleteSpy = vi.spyOn(IDBObjectStore.prototype, 'delete').mockImplementation(function (
+      this: IDBObjectStore,
+      key: IDBKeyRange | IDBValidKey,
+    ) {
+      if (key === 'a') throw new Error('sync delete failed');
+      return originalDelete.call(this, key);
+    });
+
+    try {
+      await expect(recordDatabase.cleanup(0)).rejects.toThrow(
+        /transaction|abort|sync delete failed/i,
+      );
+    } finally {
+      deleteSpy.mockRestore();
+    }
+
+    const remaining = await recordDatabase.getAll();
+    expect(remaining.map((r) => r.id).toSorted()).toEqual(['a', 'b']);
+  });
+
   it('clear 清空全部记录', async () => {
     await recordDatabase.add([buildRecord('a', 1000), buildRecord('b', 2000)]);
 

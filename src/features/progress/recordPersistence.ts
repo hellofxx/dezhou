@@ -53,6 +53,8 @@ const pending = new Map<string, TrainingRecord>();
 const inFlight = new Map<string, Promise<RecordPersistResult>>();
 /** 本次会话被删除的 id（延迟加载据此过滤，避免删除被复活） */
 const removedIds = new Set<string>();
+/** 仅加载期保留完整裁剪批次，结束后释放，避免长期墓碑上限漏过滤。 */
+const loadPrunedIds = new Set<string>();
 
 let epoch = 0;
 let loading = true;
@@ -75,12 +77,19 @@ export function getRecordsEpoch(): number {
 
 /** 记录是否在本次会话被删除（延迟加载据此过滤单条记录）。 */
 export function isRecordRemoved(id: string): boolean {
-  return removedIds.has(id);
+  return removedIds.has(id) || loadPrunedIds.has(id);
 }
 
 /** 初始化屏障：records 恢复（或降级）结束时调用；幂等。 */
 export function markRecordsLoadingDone(): void {
   loading = false;
+  loadPrunedIds.clear();
+}
+
+/** 初始化屏障：每次重新加载 records 前重置，避免重试沿用已关闭状态。 */
+export function markRecordsLoadingStart(): void {
+  loading = true;
+  loadPrunedIds.clear();
 }
 
 /** 初始化屏障：records 是否仍在从 IndexedDB 恢复。 */
@@ -171,9 +180,18 @@ function compensateDelete(id: string): void {
 async function runCleanup(): Promise<void> {
   const generation = getPersistenceGeneration('cleanup');
   try {
-    const { removedIds } = await recordDatabase.cleanup(RECORD_LIMIT);
-    if (removedIds.length > 0) recordCleanupHandler?.(removedIds);
+    const { removedIds: prunedIds } = await recordDatabase.cleanup(RECORD_LIMIT);
+    for (const id of prunedIds) {
+      rememberRemovedId(id);
+      if (loading) loadPrunedIds.add(id);
+    }
+    // 裁剪事务已提交：先上报成功，再同步内存；handler 失败不得反转 cleanup 状态。
     reportPersistenceSuccess('cleanup', { generation });
+    try {
+      recordCleanupHandler?.(prunedIds);
+    } catch (error) {
+      console.warn('[progress] 同步裁剪后的内存记录失败', error);
+    }
   } catch (error) {
     // cleanup 失败只标记 cleanup 来源，绝不清除 records 来源的失败态
     reportPersistenceFailure('cleanup', {

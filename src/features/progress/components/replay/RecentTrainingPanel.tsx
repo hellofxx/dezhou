@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, Clock, History, Target } from 'lucide-react';
 import { EmptyState } from '@/shared/components/feedback/EmptyState';
@@ -9,6 +9,7 @@ import { cn } from '@/shared/utils/cn';
 import { useProgress } from '../../hooks/useProgress';
 import { useModuleLabel } from '../../hooks/useModuleLabel';
 import { resolveDisplayModuleKey } from '../../data/moduleLabels';
+import { MODULE_PRACTICE_ROUTES } from '../../utils/moduleRoutes';
 import type { TrainingRecord } from '../../types';
 
 /**
@@ -38,6 +39,7 @@ const TIME_RANGES: readonly TimeRange[] = ['7d', '30d', '90d', 'all'];
 
 export default function RecentTrainingPanel() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const { records } = useProgress();
   const moduleLabel = useModuleLabel();
   const [timeRange, setTimeRange] = useState<TimeRange>('30d');
@@ -48,6 +50,22 @@ export default function RecentTrainingPanel() {
     const cutoff = days === null ? Number.NEGATIVE_INFINITY : Date.now() - days * 24 * 60 * 60 * 1000;
     return records.filter((record) => record.createdAt >= cutoff).toSorted((a, b) => b.createdAt - a.createdAt);
   }, [records, timeRange]);
+  const hasRecords = records.length > 0;
+  const emptyTitle = hasRecords
+    ? t('progress.recentTraining.filteredEmpty.title')
+    : t('progress.recentTraining.empty.title');
+  const emptyDescription = hasRecords
+    ? t('progress.recentTraining.filteredEmpty.description')
+    : t('progress.recentTraining.empty.description');
+  const emptyAction = hasRecords
+    ? {
+        label: t('progress.recentTraining.filteredEmpty.action'),
+        onClick: () => setTimeRange('all'),
+      }
+    : {
+        label: t('progress.recentTraining.empty.action'),
+        onClick: () => navigate(MODULE_PRACTICE_ROUTES['range-trainer']),
+      };
 
   return (
     <section className="panel" aria-labelledby="recent-training-title">
@@ -70,7 +88,7 @@ export default function RecentTrainingPanel() {
                 aria-pressed={active}
                 onClick={() => setTimeRange(range)}
                 className={cn(
-                  'min-h-11 min-w-11 px-2 py-1 text-[10px] font-numeric rounded transition-colors md:min-h-0 md:min-w-0',
+                  'min-h-11 min-w-11 px-2 py-1 text-[11px] font-numeric rounded transition-colors md:min-h-0 md:min-w-0',
                   FOCUS_RING,
                   active
                     ? 'bg-[var(--brass-fill)] text-[var(--brass-fill-ink)] font-semibold'
@@ -116,8 +134,9 @@ export default function RecentTrainingPanel() {
         <EmptyState
           compact
           icon={<Clock className="w-8 h-8" />}
-          title={t('progress.recentTraining.empty.title')}
-          description={t('progress.recentTraining.empty.description')}
+          title={emptyTitle}
+          description={emptyDescription}
+          action={emptyAction}
         />
       )}
 
@@ -138,7 +157,7 @@ function FilteredSummary({ records }: { records: TrainingRecord[] }) {
   const { t } = useTranslation();
 
   const stats = useMemo(() => {
-    if (records.length === 0) return { count: 0, questions: 0, accuracy: 0 };
+    if (records.length === 0) return { count: 0, questions: 0, accuracy: null };
     let questions = 0;
     let correct = 0;
     for (const record of records) {
@@ -154,11 +173,20 @@ function FilteredSummary({ records }: { records: TrainingRecord[] }) {
       <Metric label={t('progress.recentTraining.questions')} value={String(stats.questions)} />
       <Metric
         label={t('progress.recentTraining.accuracy')}
-        value={`${(stats.accuracy * 100).toFixed(1)}%`}
-        accent={stats.accuracy >= 0.7 ? 'success' : stats.accuracy < 0.5 ? 'danger' : 'brass'}
+        value={stats.accuracy === null ? '—' : `${(stats.accuracy * 100).toFixed(1)}%`}
+        accent={getAccuracyAccent(stats.accuracy)}
       />
     </div>
   );
+}
+
+type MetricAccent = 'ivory' | 'brass' | 'success' | 'danger';
+
+function getAccuracyAccent(accuracy: number | null): MetricAccent {
+  if (accuracy === null) return 'ivory';
+  if (accuracy >= 0.7) return 'success';
+  if (accuracy < 0.5) return 'danger';
+  return 'brass';
 }
 
 function Metric({
@@ -168,7 +196,7 @@ function Metric({
 }: {
   label: string;
   value: string;
-  accent?: 'ivory' | 'brass' | 'success' | 'danger';
+  accent?: MetricAccent;
 }) {
   const valueClass =
     accent === 'brass'
@@ -180,7 +208,7 @@ function Metric({
           : 'text-[var(--ivory)]';
   return (
     <div className="flex flex-col items-start">
-      <span className="text-[10px] uppercase tracking-wider text-[var(--ivory-muted)]">{label}</span>
+      <span className="text-[11px] uppercase tracking-wider text-[var(--ivory-muted)]">{label}</span>
       <span className={`font-numeric text-base font-semibold mt-0.5 ${valueClass}`}>{value}</span>
     </div>
   );

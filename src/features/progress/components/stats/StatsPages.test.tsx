@@ -26,12 +26,12 @@ beforeAll(async () => {
 }, 30000);
 
 beforeEach(() => {
-  useProgressStore.setState({ records: [] });
+  useProgressStore.setState({ records: [], recordsLoaded: true });
 });
 
 afterEach(() => {
   cleanup();
-  useProgressStore.setState({ records: [] });
+  useProgressStore.setState({ records: [], recordsLoaded: true });
 });
 
 describe('统计子页面懒加载包装', () => {
@@ -49,6 +49,26 @@ describe('统计子页面懒加载包装', () => {
       { timeout: 10000 },
     );
     expect(container.textContent).toContain('详细训练统计');
+  });
+
+  it('统计子页面保留 h2 页面标题，三个内容区块使用 h3', async () => {
+    const { container, getByRole } = renderPage(<RangeStatsPage />);
+
+    await act(async () => {
+      await Promise.resolve();
+    });
+
+    await waitFor(
+      () => {
+        expect(getByRole('heading', { name: '近 14 天准确率趋势', level: 3 })).toBeTruthy();
+      },
+      { timeout: 10000 },
+    );
+
+    expect(getByRole('heading', { name: '手牌范围训练', level: 2 })).toBeTruthy();
+    expect(getByRole('heading', { name: '最近 10 次训练', level: 3 })).toBeTruthy();
+    expect(getByRole('heading', { name: '薄弱点分析', level: 3 })).toBeTruthy();
+    expect(container.querySelectorAll('h2')).toHaveLength(1);
   });
 
   it('GTOStatsPage 解析懒加载后渲染 GTO 模拟器标题', async () => {

@@ -49,7 +49,7 @@ describe('ModuleStatsPanel 模块统计与深链聚焦', () => {
     ['pot-odds', '/drill/odds'],
     ['gto-simulator', '/gto-simulator'],
     ['puzzle-trainer', '/drill/puzzle'],
-  ])('focus=%s 无足量数据时仍渲染聚焦空卡与补弱链接', (focusModule, href) => {
+  ])('focus=%s 无弱项摘要时仍渲染聚焦空卡与补弱链接', (focusModule, href) => {
     const { container, getByRole, getByText } = renderPanel({
       moduleStats: [],
       focusModule,
@@ -62,7 +62,7 @@ describe('ModuleStatsPanel 模块统计与深链聚焦', () => {
     expect(focusCard?.tabIndex).toBe(-1);
     expect(focusCard?.hasAttribute('data-focused')).toBe(true);
     expect(getByRole('heading', { name: /今日优先补强$/, level: 2 })).toBeTruthy();
-    expect(getByText('该模块近 30 天还没有足量记录')).toBeTruthy();
+    expect(getByText('暂无该模块近 30 天的弱项摘要')).toBeTruthy();
     expect(getByRole('link', { name: '去补弱项' }).getAttribute('href')).toBe(href);
   });
 
@@ -85,7 +85,7 @@ describe('ModuleStatsPanel 模块统计与深链聚焦', () => {
       weakness: WEAKNESS,
     });
 
-    expect(getByText('该模块近 30 天还没有足量记录')).toBeTruthy();
+    expect(getByText('暂无该模块近 30 天的弱项摘要')).toBeTruthy();
     expect(queryByText('近 30 天正确率 62.5% · 共 20 题')).toBeNull();
   });
 

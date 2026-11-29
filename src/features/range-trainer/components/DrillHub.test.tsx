@@ -93,7 +93,9 @@ describe('DrillHub 训练枢纽', () => {
 
     renderHub();
 
-    expect(screen.getByText('正在读取训练记录…')).toBeTruthy();
+    const status = screen.getByRole('status');
+    expect(status.getAttribute('aria-live')).toBe('polite');
+    expect(status.textContent).toContain('正在读取训练记录…');
     expect(screen.queryByRole('link', { name: '查看弱项分析' })).toBeNull();
   });
 

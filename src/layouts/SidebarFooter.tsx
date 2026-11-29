@@ -43,7 +43,7 @@ export default function SidebarFooter({
               <span className="font-numeric">{i18n.language === 'zh' ? 'EN' : '中'}</span>
             </button>
           </div>
-          <div className="mt-1.5 flex flex-wrap items-center gap-x-2 text-[10px] text-[var(--ivory-muted)] font-numeric">
+          <div className="mt-1.5 flex flex-wrap items-center gap-x-2 text-[11px] text-[var(--ivory-muted)] font-numeric">
             <span>v{APP_VERSION}</span>
             {updatedAt && (
               <>
@@ -64,7 +64,7 @@ export default function SidebarFooter({
             <Globe size={14} className={cn('transition-transform', switching && 'animate-spin')} />
           </button>
           <p
-            className="text-[10px] text-[var(--ivory-dim)] font-numeric"
+            className="text-[11px] text-[var(--ivory-dim)] font-numeric"
             title={updatedAt ? t('nav.updatedAt', { time: updatedAt }) : undefined}
           >
             v{APP_VERSION}

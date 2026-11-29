@@ -48,7 +48,7 @@
 }
 .rp-plaque-label {
   display: block;
-  font-size: 8px; text-transform: uppercase; letter-spacing: 0.18em;
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em;
   color: #6e6553; margin-top: 3px; font-weight: 600;
 }
 .rp-metrics { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; min-width: 0; }
@@ -81,7 +81,7 @@
 }
 .rp-metric.accent .rp-metric-value { color: var(--brass-bright); }
 .rp-metric-label {
-  font-size: 9px; text-transform: uppercase; letter-spacing: 0.1em;
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
   color: var(--ivory-muted);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
@@ -101,7 +101,7 @@
   flex-wrap: wrap;
 }
 .dl-label {
-  font-size: 9px; font-weight: 700; text-transform: uppercase;
+  font-size: 11px; font-weight: 700; text-transform: uppercase;
   letter-spacing: 0.16em; color: var(--brass-text); flex-shrink: 0;
 }
 .dl-track { flex: 1; display: flex; align-items: center; min-width: 200px; }
@@ -119,7 +119,7 @@
 .dl-step.beginner.active .dl-dot { --dl-active-bg: rgba(107,142,122,0.28); --dl-active-glow: rgba(107,142,122,0.12); }
 .dl-step.intermediate.active .dl-dot { --dl-active-bg: color-mix(in srgb, var(--brass) 28%, transparent); --dl-active-glow: color-mix(in srgb, var(--brass) 12%, transparent); }
 .dl-step.advanced.active .dl-dot { --dl-active-bg: rgba(168,56,56,0.28); --dl-active-glow: rgba(168,56,56,0.12); }
-.dl-step-name { font-size: 10px; color: var(--ivory-muted); white-space: nowrap; }
+.dl-step-name { font-size: 11px; color: var(--ivory-muted); white-space: nowrap; }
 .dl-step.beginner.active .dl-step-name { color: var(--sage-text); }
 .dl-step.intermediate.active .dl-step-name { color: var(--brass-bright); }
 .dl-step.advanced.active .dl-step-name { color: var(--clay-text); }
@@ -138,12 +138,13 @@
   .rp-plaque-icon { font-size: 18px; margin-bottom: 0; }
   .rp-plaque-name { font-size: 13px; }
   .rp-plaque-score { font-size: 20px; margin-top: 1px; }
-  .rp-plaque-label { font-size: 7px; }
   .rp-metrics { flex: 1; grid-template-columns: repeat(2, 1fr); gap: 6px; }
   .rp-metric { padding: 5px; gap: 4px; }
   .rp-metric-icon { width: 20px; height: 20px; }
   .rp-metric-value { font-size: 14px; }
-  .rp-metric-label { font-size: 8px; }
+  .rp-metric-label {
+    white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.3;
+  }
   .rp-foot { display: none; }
 }
 @media (max-width: 480px) {

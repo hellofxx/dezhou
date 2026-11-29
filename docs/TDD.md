@@ -1,6 +1,6 @@
 # 德州扑克训练平台 — 技术设计文档 (TDD)
 
-> 状态：Current · 最后复核：2026-11-27
+> 状态：Current · 最后复核：2026-11-28
 
 ## 1. 文档信息
 
@@ -8,7 +8,7 @@
 |------|------|
 | 文档版本 | 不单独维护；以文件头最后复核日期与 git 历史为准 |
 | 作者 | 开发团队 |
-| 最后复核 | 2026-11-27 |
+| 最后复核 | 2026-11-28 |
 | 状态 | Current；承接 PRD 职责分离回归（从 PRD 迁入 Streak/ELO/SRS/反馈补救/Drill 题库等技术实现细节） |
 
 > **文档职责**：本文件描述技术实现细节（How）。产品规格见 `PRD.md`，版本演进与执行历史见 `CHANGELOG.md`。
@@ -965,8 +965,8 @@ interface DailyRecommendation {
    - `poker-training-progress` 只持久化 `partialize` 后的跨模块状态与偏好；`records` 排除在 localStorage 之外，避免无上限数组每次全量 JSON 序列化。
    - 训练记录写入独立 IndexedDB `poker-training-records` / `records`，内存保留 `records[]` 供实时统计；启动时异步回填，不阻塞首屏。
    - 保存结果以 `RecordPersistResult.ok === true` 为准，失败记录进入运行态 pending 队列；重试只重写存储，不重新 emit 或评分。重复导入内存同 ID 时重新确认落库结果，pending / 在途记录不得误报为 `exists`。
-   - `recordsLoaded` 是运行态加载屏障（不进 persist）：IndexedDB 恢复期间为 false，成功或降级结束后为 true；进度中心在恢复期间显示骨架，不先渲染 0 / 空态。加载失败时复位初始化闸门，提示条重试会真正重新读库。
-   - IndexedDB 仅保留最近 1000 条记录，cleanup 返回被删 ID 并同步裁剪内存镜像；内存与库内统计口径一致，刷新不会因单侧裁剪漂移。
+   - `recordsLoaded` 是运行态加载屏障（不进 persist）：IndexedDB 恢复期间为 false，成功或降级结束后为 true；进度中心在恢复期间显示骨架，不先渲染 0 / 空态。加载失败时复位初始化闸门，提示条重试会真正重新读库；每次新 init 递增 generation，旧 attempt 不得合并快照或覆盖新加载态。
+   - IndexedDB 仅保留最近 1000 条记录，cleanup 返回被删 ID 并同步裁剪内存镜像；被裁 ID 写入墓碑，记录加载期间完整保留本批被裁 ID，延迟快照不得回填。内存与库内统计口径一致，刷新不会因单侧裁剪漂移。
 
 4. **雷达图/成就/难度系统**：
    - 雷达图展示当前变体的五维 ELO（Recharts RadarChart），与模块训练正确率是两种显式口径，不互相替代
@@ -1021,6 +1021,10 @@ interface DailyRecommendation {
     - `getModuleWeakness(records, now?)` 是模块弱项唯一事实源：近 30 天、至少 10 题、仅 range / odds / GTO / puzzle 四训练模块，按正确率升序、题量降序、最近训练时间降序、固定模块顺序稳定决胜。
     - DrillHub 在 `recordsLoaded=false` 时显示加载态，无足量数据时隐藏 CTA；有弱项时跳 `/progress?tab=overview&focus=<module>#module-stats`，并携带可选 `fromMode`。
     - 进度中心解析 `focus` / `fromMode`，未知值回退；聚焦卡使用同一近 30 天口径，提供“去补弱项”直达训练台与“返回训练场”来源返回。主 Tab 支持 APG 方向键，时间筛选使用 `aria-pressed`。
+    - 普通概览首屏渲染 `TodayTrainingFocus`：复用同一 `getModuleWeakness` 快照，主行动直达对应训练台，次级行动回到带 `focus` 的弱项分析；无记录与无足量样本使用不同引导文案，不另造推荐阈值。
+    - 空态可信度：无训练记录时 Hero 的正确率与平均用时显示 `—`，未训练变体 ELO 显示待校准；最近训练空态提供范围训练入口；新用户排行榜只展示个人基准空态，不参与虚构对手排名。
+    - 口径说明：ELO 是决策能力评分，模块弱项是近 30 天正确率；趋势图标注近 14 天，模块统计标注全部记录，课程进步回放与训练记录分区不混用。
+    - 布局与可访问性：进度中心、模块统计与排行榜由 `AppLayout.main` 单一滚动；核心指标/日历功能文字最低 11px，排行榜筛选使用 `aria-pressed` 且触摸高度≥44px。
 
 ### 5.6 Onboarding（新手引导）
 
@@ -2515,6 +2519,7 @@ persist `version` 数值以各 store 代码中的 `persist` 配置为唯一事�
 - 首页默认习惯任务在 5 题速训与 8 题每日谜题间二选一；完成态分别取 `lastQuickDrillDate` 与当日 `puzzle-trainer + daily` 训练记录，不复用全站 Streak 冒充速训完成。
 - QuickDrill 记录使用 `quick-drill` mode；进度统计按该 mode 独立分组，最近训练标签显示「速训」，课程练习仍归策略学院。
 - 模块级“今日优先补强”与主题级弱项是两套显式契约：`progress/utils/moduleWeakness.ts` 只统计近 30 天、至少 10 题的四个训练模块，供 DrillHub 与进度中心共用；不得用 ELO 雷达或主题弱项替代模块正确率。
+- 四训练模块路径与 drill mode 以 `progress/utils/moduleRoutes.ts` 为唯一事实源；`ModuleDrillMode`、`MODULE_PRACTICE_ROUTES`、`MODULE_DRILL_MODES`、`buildDrillHubPath` / `buildModuleStatsPath` 经公共入口导出，消费方不得复制路由或查询参数契约。
 
 #### 位置渐进解锁
 

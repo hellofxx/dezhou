@@ -1,5 +1,6 @@
 import { describe, it, expect, afterEach, beforeEach } from 'vitest';
 import { render, cleanup, fireEvent } from '@testing-library/react';
+import { MemoryRouter, useLocation } from 'react-router-dom';
 import Leaderboard from './Leaderboard';
 import { useProgressStore } from '../../store';
 import type { TrainingRecord } from '../../types';
@@ -10,8 +11,9 @@ import type { TrainingRecord } from '../../types';
  * 契约：
  * - 三个维度标签页（总分 / 正确率 / 训练量）切换排序口径；
  * - 榜单对外宣示「演示数据」：对手全部为虚构角色（不得出现真实牌手姓名）；
- * - 用户条目由 progress store 汇总派生（score = 会话数*30 + 正确率*1000），
- *   既插入榜单参与排序，也在「我的排名」摘要行展示当前口径下的名次与数值。
+ * - 有训练记录后，用户条目由 progress store 汇总派生（score = 会话数*30 + 正确率*1000），
+ *   既插入演示榜单参与排序，也在「我的排名」摘要行展示当前口径下的名次与数值；
+ * - 新用户不进入虚构排名，只展示个人基准空态与首次训练入口。
  */
 
 function buildRecord(id: string, correct: number, total: number): TrainingRecord {
@@ -33,6 +35,20 @@ function buildRecord(id: string, correct: number, total: number): TrainingRecord
   };
 }
 
+function LocationProbe() {
+  const location = useLocation();
+  return <div data-probe>{location.pathname}</div>;
+}
+
+function renderLeaderboard() {
+  return render(
+    <MemoryRouter>
+      <Leaderboard />
+      <LocationProbe />
+    </MemoryRouter>,
+  );
+}
+
 /** 榜单行（含 gap-x-3 的 flex 行），返回该行最后一格（数值列）文本 */
 function rowValue(container: HTMLElement, name: string): string | null {
   const row = Array.from(container.querySelectorAll<HTMLElement>('div'))
@@ -43,17 +59,20 @@ function rowValue(container: HTMLElement, name: string): string | null {
 }
 
 beforeEach(() => {
-  useProgressStore.setState({ records: [buildRecord('r1', 5, 10), buildRecord('r2', 5, 10)] });
+  useProgressStore.setState({
+    records: [buildRecord('r1', 5, 10), buildRecord('r2', 5, 10)],
+    recordsLoaded: true,
+  });
 });
 
 afterEach(() => {
   cleanup();
-  useProgressStore.setState({ records: [] });
+  useProgressStore.setState({ records: [], recordsLoaded: true });
 });
 
 describe('Leaderboard 排行榜', () => {
   it('渲染标题、演示数据说明、三个维度标签与含用户条目的完整榜单', () => {
-    const { container } = render(<Leaderboard />);
+    const { container } = renderLeaderboard();
     const text = container.textContent ?? '';
 
     expect(text).toContain('排行榜');
@@ -73,7 +92,7 @@ describe('Leaderboard 排行榜', () => {
   });
 
   it('视觉标题保留 h2，且页面不渲染 h1（内容区不做文案去重）', () => {
-    const { container } = render(<Leaderboard />);
+    const { container } = renderLeaderboard();
 
     const title = container.querySelector('h2');
     expect(title?.textContent).toBe('排行榜');
@@ -81,7 +100,7 @@ describe('Leaderboard 排行榜', () => {
   });
 
   it('「我的排名」摘要行展示当前口径下的名次与数值', () => {
-    const { container } = render(<Leaderboard />);
+    const { container } = renderLeaderboard();
     const text = container.textContent ?? '';
 
     // 总分 560 为全榜最低 → 第 20 名
@@ -95,7 +114,7 @@ describe('Leaderboard 排行榜', () => {
   });
 
   it('总分口径：用户分数 = 会话数*30 + 正确率*1000', () => {
-    const { container } = render(<Leaderboard />);
+    const { container } = renderLeaderboard();
 
     // 2 次会话全部 50% → 2*30 + 500 = 560
     expect(rowValue(container, '你')).toBe('560');
@@ -104,7 +123,7 @@ describe('Leaderboard 排行榜', () => {
   });
 
   it('切到正确率口径展示百分比并重排', () => {
-    const { container, getByText } = render(<Leaderboard />);
+    const { container, getByText } = renderLeaderboard();
 
     fireEvent.click(getByText('正确率'));
 
@@ -113,7 +132,7 @@ describe('Leaderboard 排行榜', () => {
   });
 
   it('切到训练量口径展示会话数', () => {
-    const { container, getByText } = render(<Leaderboard />);
+    const { container, getByText } = renderLeaderboard();
 
     fireEvent.click(getByText('训练量'));
 
@@ -121,13 +140,25 @@ describe('Leaderboard 排行榜', () => {
     expect(rowValue(container, 'Vera Kaine')).toBe('312');
   });
 
-  it('空记录时用户条目仍渲染为 0 分 / 0% / 0 次', () => {
+  it('空记录时展示个人基准空态，不渲染虚构排名', () => {
     useProgressStore.setState({ records: [] });
-    const { container } = render(<Leaderboard />);
+    const { container, getByRole, queryByText } = renderLeaderboard();
 
-    expect(rowValue(container, '你')).toBe('0');
+    expect(container.textContent).toContain('完成训练后生成个人基准');
+    expect(queryByText('Vera Kaine')).toBeNull();
+    expect(rowValue(container, '你')).toBeNull();
+    fireEvent.click(getByRole('button', { name: '开始第一次训练' }));
+    expect(container.querySelector('[data-probe]')?.textContent).toBe('/drill/range');
+  });
 
-    fireEvent.click(Array.from(container.querySelectorAll('button')).find((b) => b.textContent === '正确率')!);
-    expect(rowValue(container, '你')).toBe('0.0%');
+  it('记录恢复期间只展示加载屏障，不提前渲染个人基准空态', () => {
+    useProgressStore.setState({ records: [], recordsLoaded: false });
+    const { container, getByRole, queryByText } = renderLeaderboard();
+
+    expect(getByRole('status').textContent).toContain('正在加载训练记录…');
+    expect(container.querySelector('.animate-pulse')).not.toBeNull();
+    expect(queryByText('完成训练后生成个人基准')).toBeNull();
+    expect(queryByText('Vera Kaine')).toBeNull();
+    expect(container.textContent).not.toContain('0.0%');
   });
 });

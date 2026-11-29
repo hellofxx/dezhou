@@ -33,7 +33,7 @@ afterEach(() => {
 });
 
 describe('VariantEloOverview 多变体 ELO 概览', () => {
-  it('渲染三个变体名称、各自 ELO 分数与段位', () => {
+  it('渲染三个变体名称；已训练变体显示 ELO，未训练变体显示待校准', () => {
     const { container } = render(<VariantEloOverview />);
     const text = container.textContent ?? '';
 
@@ -44,7 +44,8 @@ describe('VariantEloOverview 多变体 ELO 概览', () => {
 
     expect(text).toContain('900');
     expect(text).toContain('1500');
-    expect(text).toContain('300');
+    expect(text).toContain('待校准');
+    expect(text).not.toContain('300');
   });
 
   it('仅对已开局过的变体展示题量', () => {

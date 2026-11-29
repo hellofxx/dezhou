@@ -63,9 +63,11 @@ export default function AchievementWall({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         onCloseAutoFocus={(event) => {
-          if (!returnFocusRef?.current) return;
+          const target = returnFocusRef?.current;
+          const focusTarget = target?.isConnected ? target : document.getElementById('main-content');
+          if (!focusTarget) return;
           event.preventDefault();
-          returnFocusRef.current.focus();
+          focusTarget.focus();
         }}
         className="max-w-2xl max-h-[85vh] bg-[var(--felt)] border-[var(--brass)]/40 rounded-[var(--radius-lg)] overflow-hidden flex flex-col"
       >
@@ -87,7 +89,11 @@ export default function AchievementWall({
         </DialogHeader>
 
         {/* Category tabs */}
-        <div className="flex gap-1 px-6 pb-3 shrink-0 border-b border-[var(--walnut-border)]">
+        <div
+          role="group"
+          aria-label={t('achievements.title')}
+          className="flex gap-1 px-6 pb-3 shrink-0 border-b border-[var(--walnut-border)]"
+        >
           {CATEGORY_TABS.map((tab) => (
             <button
               key={tab.key}
@@ -179,7 +185,7 @@ function AchievementCard({ achievement, unlocked, unlockDate }: AchievementCardP
             {t(achievement.description)}
           </div>
           <span className="sr-only">
-            {t(unlocked ? 'achievements.unlocked' : 'achievements.locked')}
+            {t(unlocked ? 'achievements.unlockedSr' : 'achievements.lockedSr')}
           </span>
 
           {/* Reward info */}

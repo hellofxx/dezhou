@@ -50,8 +50,8 @@ describe('ProgressReplay 进步回放', () => {
 
     const { container, getByRole } = render(<ProgressReplay />);
 
-    expect(getByRole('heading', { name: '回放你的进步', level: 2 })).toBeTruthy();
-    expect(container.textContent).toContain('回放你的进步');
+    expect(getByRole('heading', { name: '课程进步回放', level: 2 })).toBeTruthy();
+    expect(container.textContent).toContain('课程进步回放');
     expect(container.textContent).toContain('完成更多课程后将显示你的进步轨迹');
   });
 

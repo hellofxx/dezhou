@@ -215,6 +215,30 @@ describe('initProgressStore 与删除 / 清空的交错', () => {
 
     expect(store.getState().records.map((r) => r.id)).toEqual(['kept']);
   });
+
+  it('延迟 getAll 返回已裁剪 ID 时按墓碑过滤，不重新合并历史记录', async () => {
+    const gate = deferred<TrainingRecord[]>();
+    dbMock.getAll.mockReturnValue(gate.promise);
+    const prunedIds = Array.from({ length: 1500 }, (_, index) => `pruned-${index}`);
+    dbMock.cleanup.mockResolvedValue({ removed: prunedIds.length, removedIds: prunedIds });
+    const { store, initProgressStore } = await loadBootstrap();
+    const coordinator = await import('./recordPersistence');
+
+    const initializing = initProgressStore();
+    await flush();
+    await coordinator.persistRecord(buildRecord('fresh', 1500));
+    await flush();
+    expect(coordinator.isRecordRemoved(prunedIds[0]!)).toBe(true);
+    expect(coordinator.isRecordRemoved(prunedIds[999]!)).toBe(true);
+
+    gate.resolve([
+      ...prunedIds.map((id, index) => buildRecord(id, index)),
+      buildRecord('kept', 2000),
+    ]);
+    await initializing;
+
+    expect(store.getState().records.map((r) => r.id)).toEqual(['kept']);
+  });
 });
 
 describe('initProgressStore IndexedDB 降级', () => {
@@ -247,6 +271,44 @@ describe('initProgressStore IndexedDB 降级', () => {
     expect(store.getState().recordsLoaded).toBe(true);
     expect(dbMock.getAll).toHaveBeenCalledTimes(2);
     expect(warn).toHaveBeenCalled();
+  });
+
+  it('load failure 同步触发第二次 init 时旧 finally 不覆盖新加载态', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const retryGate = deferred<TrainingRecord[]>();
+    dbMock.getAll
+      .mockRejectedValueOnce(new Error('IndexedDB blocked'))
+      .mockReturnValueOnce(retryGate.promise);
+    const { store, initProgressStore } = await loadBootstrap();
+    const coordinator = await import('./recordPersistence');
+    const persistenceStatus = await import('./persistenceStatus');
+    let retry: Promise<void> | null = null;
+    const unsubscribe = persistenceStatus.subscribePersistenceStatus(() => {
+      const snapshot = persistenceStatus.getPersistenceStatus();
+      if (!snapshot.records.active || snapshot.records.operation !== 'load' || retry) return;
+      retry = initProgressStore();
+    });
+
+    try {
+      const firstAttempt = initProgressStore();
+      await expect(firstAttempt).resolves.toBeUndefined();
+      await flush();
+
+      expect(retry).not.toBeNull();
+      expect(retry).not.toBe(firstAttempt);
+      expect(dbMock.getAll).toHaveBeenCalledTimes(2);
+      expect(store.getState().recordsLoaded).toBe(false);
+      expect(coordinator.isRecordsLoading()).toBe(true);
+
+      retryGate.resolve([buildRecord('restored-by-retry', 1000)]);
+      await retry;
+
+      expect(store.getState().records.map((r) => r.id)).toEqual(['restored-by-retry']);
+      expect(store.getState().recordsLoaded).toBe(true);
+      expect(coordinator.isRecordsLoading()).toBe(false);
+    } finally {
+      unsubscribe();
+    }
   });
 
   it('遗留记录迁入 IndexedDB 失败时告警但继续引导，内存记录不丢', async () => {

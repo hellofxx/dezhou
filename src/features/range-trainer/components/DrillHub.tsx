@@ -4,8 +4,14 @@ import { useTranslation } from 'react-i18next';
 import { ArrowRight, Calculator, ClipboardList, Gamepad2, Puzzle, Target, TrendingDown } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import {
+  buildModuleStatsPath,
+  DRILL_MODES,
   getModuleWeakness,
+  MODULE_DRILL_MODES,
+  MODULE_PRACTICE_ROUTES,
+  TRAINING_MODULE_IDS,
   useProgressState,
+  type ModuleDrillMode,
   type TrainingModuleId,
 } from '@/features/progress';
 import { FOCUS_RING } from '@/shared/components/ui/focusRing';
@@ -20,12 +26,7 @@ import { cn } from '@/shared/utils/cn';
  * 不做跨模块深引，也不自己维护训练记录。
  */
 
-type DrillMode = 'range' | 'odds' | 'gto' | 'puzzle';
-
 interface DrillEntry {
-  moduleId: TrainingModuleId;
-  mode: DrillMode;
-  href: string;
   icon: LucideIcon;
   titleKey: string;
   descKey: string;
@@ -33,54 +34,40 @@ interface DrillEntry {
   accent: 'brass' | 'info' | 'frost' | 'success';
 }
 
-const DRILLS: DrillEntry[] = [
-  {
-    moduleId: 'range-trainer',
-    mode: 'range',
-    href: '/drill/range',
+const DRILLS: Record<TrainingModuleId, DrillEntry> = {
+  'range-trainer': {
     icon: Target,
     titleKey: 'rangeTrainer.drillHub.range',
     descKey: 'rangeTrainer.drillHub.rangeDesc',
     labelKey: 'nav.rangeTrainer',
     accent: 'brass',
   },
-  {
-    moduleId: 'pot-odds',
-    mode: 'odds',
-    href: '/drill/odds',
+  'pot-odds': {
     icon: Calculator,
     titleKey: 'rangeTrainer.drillHub.odds',
     descKey: 'rangeTrainer.drillHub.oddsDesc',
     labelKey: 'nav.potOdds',
     accent: 'info',
   },
-  {
-    moduleId: 'gto-simulator',
-    mode: 'gto',
-    href: '/gto-simulator',
+  'gto-simulator': {
     icon: Gamepad2,
     titleKey: 'rangeTrainer.drillHub.gto',
     descKey: 'rangeTrainer.drillHub.gtoDesc',
     labelKey: 'nav.gtoSimulator',
     accent: 'frost',
   },
-  {
-    moduleId: 'puzzle-trainer',
-    mode: 'puzzle',
-    href: '/drill/puzzle',
+  'puzzle-trainer': {
     icon: Puzzle,
     titleKey: 'rangeTrainer.drillHub.puzzle',
     descKey: 'rangeTrainer.drillHub.puzzleDesc',
     labelKey: 'nav.puzzle',
     accent: 'success',
   },
-];
+};
 
-const MODES: readonly DrillMode[] = ['range', 'odds', 'gto', 'puzzle'];
-
-function normalizeMode(raw: string | null): DrillMode | null {
+function normalizeMode(raw: string | null): ModuleDrillMode | null {
   if (raw === null) return null;
-  return MODES.find((mode) => mode === raw) ?? null;
+  return DRILL_MODES.find((mode) => mode === raw) ?? null;
 }
 
 export default function DrillHub() {
@@ -91,17 +78,23 @@ export default function DrillHub() {
   const records = useProgressState((s) => s.records);
   const recordsLoaded = useProgressState((s) => s.recordsLoaded);
   const weakest = useMemo(() => getModuleWeakness(records), [records]);
-  const weakestDrill = weakest === null
-    ? null
-    : DRILLS.find((drill) => drill.moduleId === weakest.module) ?? null;
 
   let weaknessHref: string | null = null;
   if (weakest !== null) {
-    const params = new URLSearchParams();
-    params.set('tab', 'overview');
-    params.set('focus', weakest.module);
-    if (activeMode !== null) params.set('fromMode', activeMode);
-    weaknessHref = `/progress?${params.toString()}#module-stats`;
+    weaknessHref = buildModuleStatsPath(weakest.module, activeMode);
+  }
+
+  let weaknessText: string;
+  if (!recordsLoaded) {
+    weaknessText = t('rangeTrainer.drillHub.weakness.loading');
+  } else if (weakest === null) {
+    weaknessText = t('rangeTrainer.drillHub.weakness.empty');
+  } else {
+    const weakestDrill = DRILLS[weakest.module];
+    weaknessText = t('rangeTrainer.drillHub.weakness.summary', {
+      module: t(weakestDrill.labelKey),
+      accuracy: `${Math.round(weakest.accuracy * 100)}%`,
+    });
   }
 
   return (
@@ -113,13 +106,14 @@ export default function DrillHub() {
         </header>
 
         <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 list-none p-0 m-0">
-          {DRILLS.map((drill) => {
+          {TRAINING_MODULE_IDS.map((module) => {
+            const drill = DRILLS[module];
             const Icon = drill.icon;
-            const isActive = drill.mode === activeMode;
+            const isActive = MODULE_DRILL_MODES[module] === activeMode;
             return (
-              <li key={drill.mode} className="min-w-0">
+              <li key={module} className="min-w-0">
                 <Link
-                  to={drill.href}
+                  to={MODULE_PRACTICE_ROUTES[module]}
                   data-active={isActive ? 'true' : undefined}
                   aria-current={isActive ? 'true' : undefined}
                   className={cn('drill-hub-card', FOCUS_RING)}
@@ -150,15 +144,8 @@ export default function DrillHub() {
               <h3 id="drill-hub-weakness" className="panel-title mb-1">
                 {t('rangeTrainer.drillHub.weakness.title')}
               </h3>
-              <p className="m-0 text-xs leading-relaxed text-[var(--ivory-muted)]">
-                {!recordsLoaded
-                  ? t('rangeTrainer.drillHub.weakness.loading')
-                  : weakest === null
-                    ? t('rangeTrainer.drillHub.weakness.empty')
-                    : t('rangeTrainer.drillHub.weakness.summary', {
-                        module: weakestDrill === null ? weakest.module : t(weakestDrill.labelKey),
-                        accuracy: `${Math.round(weakest.accuracy * 100)}%`,
-                      })}
+              <p role="status" aria-live="polite" className="m-0 text-xs leading-relaxed text-[var(--ivory-muted)]">
+                {weaknessText}
               </p>
             </div>
             {recordsLoaded && weaknessHref !== null ? (

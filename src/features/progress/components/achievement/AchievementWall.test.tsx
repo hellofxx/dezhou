@@ -58,9 +58,10 @@ describe('AchievementWall 成就墙', () => {
     // 学习分类首项（初出茅庐）可见；连续分类项不可见
     expect(text).toContain('初出茅庐');
     expect(text).not.toContain('三日坚持');
-    // 全部未解锁 → 只剩锁形图标，读屏文本显式包含未解锁状态
+    // 分类按钮归入有可访问名称的 group；全部未解锁时读屏文本显式包含未解锁状态与句号
+    expect(getByRole('group', { name: '成就' })).toBeTruthy();
     expect(text).toContain('🔒');
-    expect(getByText('初出茅庐').closest('.relative')?.textContent).toContain('未解锁');
+    expect(getByText('初出茅庐').closest('.relative')?.querySelector('.sr-only')?.textContent).toBe('未解锁。');
   });
 
   it('切换到「连续」分类展示连续类成就', async () => {
@@ -86,12 +87,13 @@ describe('AchievementWall 成就墙', () => {
     const unlockDate = new Date(2026, 0, 5, 8, 0, 0).getTime();
     seedStore({ unlocked: ['first-training'], dates: { 'first-training': unlockDate } });
 
-    const { baseElement } = render(<AchievementWall open onOpenChange={() => {}} />);
+    const { baseElement, getByText } = render(<AchievementWall open onOpenChange={() => {}} />);
     const text = baseElement.textContent ?? '';
 
     expect(text).toContain(`1/${TOTAL} 已解锁`);
     expect(text).toContain('🌱');
     expect(text).toContain('2026/01/05');
+    expect(getByText('初出茅庐').closest('.relative')?.querySelector('.sr-only')?.textContent).toBe('已解锁。');
   });
 
   it('分类按钮满足 44px 触摸高度，选中分类使用 ivory 文本', () => {
@@ -158,6 +160,22 @@ describe('AchievementWall 成就墙', () => {
 
     fireEvent.keyDown(document, { key: 'Escape' });
     await waitFor(() => expect(document.activeElement).toBe(trigger));
+  });
+
+  it('返回入口已断开时关闭焦点回退到主内容', async () => {
+    const returnFocusRef = { current: document.createElement('button') };
+    const renderWall = (open: boolean) => (
+      <main id="main-content" tabIndex={-1}>
+        <AchievementWall open={open} onOpenChange={() => {}} returnFocusRef={returnFocusRef} />
+      </main>
+    );
+    const { rerender } = render(renderWall(true));
+
+    rerender(renderWall(false));
+
+    await waitFor(() => {
+      expect(document.activeElement).toBe(document.getElementById('main-content'));
+    });
   });
 
   it('弹窗开启时通过 axe（含 scrollable-region-focusable）', async () => {

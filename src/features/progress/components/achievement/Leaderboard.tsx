@@ -1,9 +1,15 @@
 import { useState, useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { Card, CardContent } from '@/shared/components/ui/card';
+import { EmptyState } from '@/shared/components/feedback/EmptyState';
+import { ComponentSkeleton } from '@/shared/components/feedback/LoadingState';
+import { FOCUS_RING } from '@/shared/components/ui/focusRing';
 import { Trophy, Medal, Award, Info } from 'lucide-react';
 import { useProgress } from '../../hooks/useProgress';
+import { useProgressStore } from '../../store';
+import { MODULE_PRACTICE_ROUTES } from '../../utils/moduleRoutes';
 
 interface LeaderboardEntry {
   rank: number;
@@ -44,8 +50,10 @@ type TabType = 'score' | 'accuracy' | 'sessions';
 
 export default function Leaderboard() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<TabType>('score');
   const { summary } = useProgress();
+  const recordsLoaded = useProgressStore((s) => s.recordsLoaded);
 
   const userEntry = useMemo(() => ({
     name: t('leaderboard.you'),
@@ -89,8 +97,27 @@ export default function Leaderboard() {
     }
   };
 
-  return (
-    <div className="h-full overflow-auto">
+  return !recordsLoaded ? (
+    <div role="status" aria-live="polite" className="min-h-[320px]">
+      <span className="sr-only">{t('progress.loading')}</span>
+      <div aria-hidden="true">
+        <ComponentSkeleton />
+      </div>
+    </div>
+  ) : summary.totalSessions === 0 ? (
+    <section className="panel min-h-[320px]" aria-label={t('leaderboard.title')}>
+      <EmptyState
+        icon={<Trophy className="w-8 h-8" />}
+        title={t('leaderboard.empty.title')}
+        description={t('leaderboard.empty.description')}
+        action={{
+          label: t('leaderboard.empty.start'),
+          onClick: () => navigate(MODULE_PRACTICE_ROUTES['range-trainer']),
+        }}
+      />
+    </section>
+  ) : (
+    <div className="min-h-full">
       <div className="py-6 space-y-4">
         <motion.div
           initial={{ opacity: 0, y: -10 }}
@@ -106,12 +133,18 @@ export default function Leaderboard() {
         </motion.div>
 
         {/* Tabs */}
-        <div className="flex gap-1 bg-[var(--walnut-raised)]/60 rounded-md p-1 border border-[var(--walnut-border)]">
+        <div
+          role="group"
+          aria-label={t('leaderboard.filters')}
+          className="flex gap-1 bg-[var(--walnut-raised)]/60 rounded-md p-1 border border-[var(--walnut-border)]"
+        >
           {tabs.map((tab) => (
             <button
               key={tab.key}
+              type="button"
+              aria-pressed={activeTab === tab.key}
               onClick={() => setActiveTab(tab.key)}
-              className={`flex-1 py-2 px-3 rounded text-sm font-medium transition-colors ${
+              className={`flex-1 min-h-11 py-2 px-3 rounded text-sm font-medium transition-colors ${FOCUS_RING} ${
                 activeTab === tab.key
                   ? 'bg-[var(--brass-fill)] text-[var(--brass-fill-ink)]'
                   : 'text-[var(--ivory-dim)] hover:text-[var(--ivory)]'

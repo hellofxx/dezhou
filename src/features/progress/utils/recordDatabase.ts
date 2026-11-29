@@ -251,19 +251,24 @@ export const recordDatabase = {
       const request = store.getAll();
       let removed = 0;
       const removedIds: string[] = [];
+      let deleteError: unknown;
       request.onsuccess = () => {
         const all = (request.result ?? []) as TrainingRecord[];
         const sorted = all.toSorted((a, b) => (b.createdAt ?? 0) - (a.createdAt ?? 0));
         const stale = sorted.slice(keep);
-        removed = stale.length;
-        removedIds.push(...stale.map((record) => record.id));
         try {
           for (const record of stale) store.delete(record.id);
-        } catch {
+        } catch (error) {
+          deleteError = error;
           abortQuietly(tx);
+          return;
         }
+        // 仅在所有删除请求同步入事务成功后公布裁剪结果；abort 仍由 done reject。
+        removed = stale.length;
+        removedIds.push(...stale.map((record) => record.id));
       };
       await done;
+      if (deleteError !== undefined) throw toError(deleteError, 'IndexedDB cleanup failed');
       return { removed, removedIds };
     });
   },

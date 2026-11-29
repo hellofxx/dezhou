@@ -18,6 +18,7 @@ import { VariantEloOverview } from '../stats/VariantEloOverview';
 import DailyChallenge from '../achievement/DailyChallenge';
 import AchievementWall from '../achievement/AchievementWall';
 import MoodTracker from '../settings/MoodTracker';
+import TodayTrainingFocus from '../training/TodayTrainingFocus';
 import ProgressHero from './ProgressHero';
 
 const LazyAccuracyChart = lazy(() => import('../dashboard/AccuracyChart'));
@@ -93,6 +94,10 @@ export default function ProgressOverview({
 
   return (
     <>
+      {!focusModule ? (
+        <TodayTrainingFocus weakness={weakness} hasRecords={summary.totalSessions > 0} />
+      ) : null}
+
       {/* 签名元素：战绩牌匾 Hero（段位 + 四项核心指标） */}
       <ProgressHero summary={summary} />
 
@@ -187,7 +192,6 @@ export default function ProgressOverview({
           type="button"
           onClick={() => setAchievementWallOpen(true)}
           className="hover-bright panel flex items-center gap-4 p-5 text-left transition-all cursor-pointer"
-          style={{ borderLeft: '3px solid var(--brass)' }}
         >
           <div className="shrink-0" aria-hidden="true">
             {latestAchievement?.icon ?? <Trophy size={32} className="text-[var(--brass-text)]" />}

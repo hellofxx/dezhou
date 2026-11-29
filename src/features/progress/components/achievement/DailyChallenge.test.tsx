@@ -123,6 +123,21 @@ describe('DailyChallenge 今日任务', () => {
     expect(text).not.toContain('开始挑战');
   });
 
+  it.each<[Date, TrainingRecord['module']]>([
+    [new Date(2026, 0, 1, 10, 0, 0), 'pot-odds'],
+    [new Date(2026, 0, 2, 10, 0, 0), 'gto-simulator'],
+    [new Date(2026, 0, 3, 10, 0, 0), 'range-trainer'],
+  ])('日期 %s 的完成判定使用目标模块 %s', (date, module) => {
+    vi.setSystemTime(date);
+    seedStore([buildRecord('complete', module, 30, 30)]);
+
+    const { container } = renderCard();
+    const text = container.textContent ?? '';
+
+    expect(text).toContain('已完成');
+    expect(text).not.toContain('开始挑战');
+  });
+
   it('非当日或非目标模块的记录不计入完成判定', () => {
     const yesterday = Date.now() - 24 * 60 * 60 * 1000;
     seedStore([
@@ -151,13 +166,24 @@ describe('DailyChallenge 今日任务', () => {
     }
   });
 
-  it('点击「开始挑战」跳目标模块，点击每日谜题跳 /puzzle/daily', () => {
+  it.each<[Date, string]>([
+    [new Date(2026, 0, 1, 10, 0, 0), '/drill/odds'],
+    [new Date(2026, 0, 2, 10, 0, 0), '/gto-simulator'],
+    [new Date(2026, 0, 3, 10, 0, 0), '/drill/range'],
+  ])('点击「开始挑战」跳当日目标模块 %s', (date, route) => {
+    vi.setSystemTime(date);
     const { container, getByText } = renderCard();
 
     fireEvent.click(getByText('开始挑战'));
-    expect(container.querySelector('[data-probe]')?.textContent).toBe('/gto-simulator');
+
+    expect(container.querySelector('[data-probe]')?.textContent).toBe(route);
+  });
+
+  it('点击每日谜题跳 /puzzle/daily', () => {
+    const { container, getByText } = renderCard();
 
     fireEvent.click(getByText('每日谜题'));
+
     expect(container.querySelector('[data-probe]')?.textContent).toBe('/puzzle/daily');
   });
 });

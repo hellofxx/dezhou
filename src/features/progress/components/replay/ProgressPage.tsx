@@ -1,14 +1,22 @@
-import { useCallback, useLayoutEffect, useRef } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { transitionSlow } from '@/shared/utils/motion';
 import { FOCUS_RING } from '@/shared/components/ui/focusRing';
+import { ComponentSkeleton } from '@/shared/components/feedback/LoadingState';
 import { BackLink } from '@/shared/components/layout/BackLink';
 import { cn } from '@/shared/utils/cn';
+import { useProgressStore } from '../../store';
 import { TRAINING_MODULE_IDS } from '../../utils/moduleWeakness';
 import type { TrainingModuleId } from '../../utils/moduleWeakness';
+import {
+  buildDrillHubPath,
+  DRILL_MODES,
+  MODULE_DRILL_MODES,
+  type ModuleDrillMode,
+} from '../../utils/moduleRoutes';
 import ProgressOverview from './ProgressOverview';
 import ProgressReplay from './ProgressReplay';
 import RecentTrainingPanel from './RecentTrainingPanel';
@@ -23,15 +31,6 @@ import Leaderboard from '../achievement/Leaderboard';
  */
 
 type ProgressTab = 'overview' | 'replay' | 'leaderboard';
-type DrillMode = 'range' | 'odds' | 'gto' | 'puzzle';
-
-const DRILL_MODES: readonly DrillMode[] = ['range', 'odds', 'gto', 'puzzle'];
-const FOCUS_DRILL_MODES: Record<TrainingModuleId, DrillMode> = {
-  'range-trainer': 'range',
-  'pot-odds': 'odds',
-  'gto-simulator': 'gto',
-  'puzzle-trainer': 'puzzle',
-};
 
 const TAB_KEYS: Record<ProgressTab, string> = {
   overview: 'progress.tabs.overview',
@@ -50,24 +49,29 @@ function parseFocusModule(raw: string | null): TrainingModuleId | null {
   return TRAINING_MODULE_IDS.find((module) => module === raw) ?? null;
 }
 
-function parseDrillMode(raw: string | null): DrillMode | null {
+function parseDrillMode(raw: string | null): ModuleDrillMode | null {
   return DRILL_MODES.find((mode) => mode === raw) ?? null;
 }
 
 export default function ProgressPage() {
   const { t } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
+  const recordsLoaded = useProgressStore((s) => s.recordsLoaded);
   const tabRefs = useRef<Partial<Record<ProgressTab, HTMLButtonElement | null>>>({});
   const pendingTabFocus = useRef<ProgressTab | null>(null);
-  const handledFocusModule = useRef<TrainingModuleId | null>(null);
-  const activeTab = normalizeTab(searchParams.get('tab'));
+  const [handledFocusModule, setHandledFocusModule] = useState<TrainingModuleId | null>(null);
   const focusModule = parseFocusModule(searchParams.get('focus'));
+  const activeTab = normalizeTab(searchParams.get('tab'));
   const fromMode = parseDrillMode(searchParams.get('fromMode'));
-  const backMode = fromMode ?? (focusModule ? FOCUS_DRILL_MODES[focusModule] : null);
-  const autoFocusModule = focusModule !== null && handledFocusModule.current !== focusModule;
+  const backMode = fromMode ?? (focusModule ? MODULE_DRILL_MODES[focusModule] : null);
+  const autoFocusModule = activeTab === 'overview' && focusModule !== null && handledFocusModule !== focusModule;
   const handleFocusModuleHandled = useCallback((module: TrainingModuleId) => {
-    handledFocusModule.current = module;
+    setHandledFocusModule(module);
   }, []);
+
+  useEffect(() => {
+    if (focusModule === null) setHandledFocusModule(null);
+  }, [focusModule]);
 
   const selectTab = useCallback(
     (tab: ProgressTab) => {
@@ -87,12 +91,6 @@ export default function ProgressPage() {
 
   const handleTabKeyDown = useCallback(
     (event: KeyboardEvent<HTMLButtonElement>, tab: ProgressTab) => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        selectTab(tab);
-        return;
-      }
-
       const currentIndex = TABS.indexOf(tab);
       let nextIndex: number;
       switch (event.key) {
@@ -115,19 +113,15 @@ export default function ProgressPage() {
       event.preventDefault();
       const nextTab = TABS[nextIndex];
       if (!nextTab) return;
-      if (nextTab === activeTab) {
-        tabRefs.current[nextTab]?.focus();
-        return;
-      }
+      if (focusModule) handleFocusModuleHandled(focusModule);
       pendingTabFocus.current = nextTab;
       selectTab(nextTab);
-      tabRefs.current[nextTab]?.focus();
     },
-    [activeTab, selectTab],
+    [selectTab, focusModule, handleFocusModuleHandled],
   );
 
   return (
-    <div className="h-full overflow-auto">
+    <div className="min-h-full">
       <div className="py-4 space-y-4">
         {/* 顶栏 H1 已显示页名，内容区仅保留副标语 */}
         <motion.p
@@ -139,9 +133,9 @@ export default function ProgressPage() {
           {t('progress.subtitle')}
         </motion.p>
 
-        {activeTab === 'overview' && focusModule && backMode ? (
+        {focusModule && backMode ? (
           <BackLink
-            to={`/drill?mode=${backMode}`}
+            to={buildDrillHubPath(backMode)}
             label={t('progress.moduleStats.backToDrill')}
             variant="pill"
           />
@@ -168,7 +162,12 @@ export default function ProgressPage() {
                 aria-selected={active}
                 aria-controls="progress-tabpanel"
                 tabIndex={active ? 0 : -1}
-                onClick={() => selectTab(tab)}
+                onClick={(event) => {
+                  pendingTabFocus.current = null;
+                  if (focusModule) handleFocusModuleHandled(focusModule);
+                  event.currentTarget.focus();
+                  selectTab(tab);
+                }}
                 onKeyDown={(event) => handleTabKeyDown(event, tab)}
                 className={cn(
                   'flex-1 min-h-11 rounded px-3 py-2 text-sm font-medium transition-colors',
@@ -190,23 +189,34 @@ export default function ProgressPage() {
           aria-labelledby={`progress-tab-${activeTab}`}
           className="space-y-4"
         >
-          {activeTab === 'overview' ? (
-            <ProgressOverview
-              focusModule={focusModule}
-              autoFocusModule={autoFocusModule}
-              onFocusModuleHandled={handleFocusModuleHandled}
-            />
-          ) : null}
-
-          {activeTab === 'replay' ? (
+          {!recordsLoaded ? (
+            <div role="status" aria-live="polite" className="min-h-[320px]">
+              <span className="sr-only">{t('progress.loading')}</span>
+              <div aria-hidden="true">
+                <ComponentSkeleton />
+              </div>
+            </div>
+          ) : (
             <>
-              <ProgressReplay />
-              {/* 手牌库属 hand-history 模块：只做入口链接，不嵌入其组件 */}
-              <RecentTrainingPanel />
-            </>
-          ) : null}
+              {activeTab === 'overview' ? (
+                <ProgressOverview
+                  focusModule={focusModule}
+                  autoFocusModule={autoFocusModule}
+                  onFocusModuleHandled={handleFocusModuleHandled}
+                />
+              ) : null}
 
-          {activeTab === 'leaderboard' ? <Leaderboard /> : null}
+              {activeTab === 'replay' ? (
+                <>
+                  <ProgressReplay />
+                  {/* 手牌库属 hand-history 模块：只做入口链接，不嵌入其组件 */}
+                  <RecentTrainingPanel />
+                </>
+              ) : null}
+
+              {activeTab === 'leaderboard' ? <Leaderboard /> : null}
+            </>
+          )}
         </div>
       </div>
     </div>

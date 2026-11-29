@@ -31,6 +31,7 @@ export function VariantEloOverview() {
             const elo = eloByVariant[variant];
             const rank = getRankForScore(elo.overall);
             const isActive = variant === activeVariant;
+            const hasData = elo.gamesPlayed > 0;
 
             return (
               <button
@@ -51,12 +52,18 @@ export function VariantEloOverview() {
                   </span>
                 </div>
                 <div className="font-numeric text-xl text-[var(--ivory)]">
-                  {elo.overall}
+                  {hasData ? elo.overall : '—'}
                 </div>
                 <div className="text-xs text-[var(--ivory-muted)] flex items-center gap-1">
-                  <RankIcon name={rank.name} size={14} />
-                  <span>{t(`progress.rank.${rank.name}.name`)}</span>
-                  {elo.gamesPlayed > 0 && <span>· {elo.gamesPlayed} {t('variant.gamesPlayed')}</span>}
+                  {hasData ? (
+                    <>
+                      <RankIcon name={rank.name} size={14} />
+                      <span>{t(`progress.rank.${rank.name}.name`)}</span>
+                      <span>· {elo.gamesPlayed} {t('variant.gamesPlayed')}</span>
+                    </>
+                  ) : (
+                    <span>{t('progress.variant.uncalibrated')}</span>
+                  )}
                 </div>
               </button>
             );

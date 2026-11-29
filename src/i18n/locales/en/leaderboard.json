@@ -8,5 +8,11 @@
   "score": "Score",
   "you": "You",
   "myRank": "My rank",
-  "demoNotice": "Demo data: every opponent here is a fictional character, shown only to illustrate your relative standing."
+  "filters": "Ranking metric",
+  "demoNotice": "Demo data: every opponent is fictional. This ranking is illustrative and does not represent real skill.",
+  "empty": {
+    "title": "Build your personal baseline first",
+    "description": "New users are not placed into a fictional ranking. Complete your first session to see your own performance.",
+    "start": "Start your first session"
+  }
 }

@@ -60,6 +60,26 @@ async function expectNoHorizontalOverflow(page: Page): Promise<void> {
   expect(layout.content).toBeLessThanOrEqual(layout.viewport);
 }
 
+async function expectNoMetricLabelOverflow(page: Page): Promise<void> {
+  const labels = await page.locator('.rp-metric-label').evaluateAll((elements) => elements
+    .filter((element) => {
+      const style = getComputedStyle(element);
+      const rect = element.getBoundingClientRect();
+      return style.display !== 'none' && style.visibility !== 'hidden' && rect.width > 0 && rect.height > 0;
+    })
+    .map((element) => ({
+      text: element.textContent?.trim() ?? '',
+      scrollWidth: element.scrollWidth,
+      clientWidth: element.clientWidth,
+    })));
+
+  expect(labels.length).toBeGreaterThan(0);
+  for (const label of labels) {
+    expect(label.scrollWidth, `${label.text}: ${label.scrollWidth} > ${label.clientWidth}`)
+      .toBeLessThanOrEqual(label.clientWidth);
+  }
+}
+
 test('英文亮色主题与 200% 缩放等效窄视口保持可读、可操作且无 axe 违规', async ({ page }) => {
   const guard = guardBrowserErrors(page);
 
@@ -75,6 +95,12 @@ test('英文亮色主题与 200% 缩放等效窄视口保持可读、可操作�
   await expect(page.getByRole('heading', { name: 'Recent Training', level: 2 })).toBeVisible();
   await expectNoHorizontalOverflow(page);
   await expectNoAxeViolations(page);
+
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.getByRole('tab', { name: 'Overview', exact: true }).click();
+  await expect(page.locator('.rank-plaque-hero')).toBeVisible();
+  await expectNoMetricLabelOverflow(page);
+  await expectNoHorizontalOverflow(page);
 
   await page.setViewportSize({ width: 640, height: 900 });
   await page.getByRole('tab', { name: 'Overview', exact: true }).click();
@@ -100,7 +126,7 @@ test('英文亮色主题与 200% 缩放等效窄视口保持可读、可操作�
   const achievementDialog = page.getByRole('dialog', { name: 'Achievement Wall' });
   await expect(achievementDialog).toBeVisible();
   await expect(achievementDialog.getByRole('button', { name: /Learning/ })).toHaveAttribute('aria-pressed', 'true');
-  await expect(achievementDialog.getByText('Locked', { exact: true }).first()).toBeAttached();
+  await expect(achievementDialog.getByText(/Locked\./).first()).toBeAttached();
   await expectNoHorizontalOverflow(page);
   await expectNoAxeViolations(page);
 

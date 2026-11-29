@@ -31,7 +31,7 @@
 - **提交后才算已保存**：`addRecord` 先写内存（UI 立即可读），随后落库；只有 `RecordPersistResult.ok === true`（`inserted` / `exists`）才是「已保存」。
 - `persistRecord` 永不 reject，失败以 `{ ok: false, reason, retainedInMemory }` 形式返回（`reason` 为 `invalid`、`cancelled` 或 `failed`）并在内存保留；消费方不得把「进了内存」当「已落库」。
 - 失败记录进入运行态 pending 队列；`retryPendingRecords()` 只重写 IndexedDB，不重新 emit 训练事件、不重新评分 / 计数。重复导入内存同 ID 时必须重新确认落库结果，不能直接把 pending 记录报为 `exists`。
-- IndexedDB 最近 1000 条裁剪须同步移除内存镜像；`recordsLoaded` 在恢复期间为 false、结束后为 true，且不进入 persist。
+- IndexedDB 最近 1000 条裁剪须同步移除内存镜像；被裁 ID 写入墓碑，记录加载期间须完整保留本批被裁 ID，延迟快照不得回填。`recordsLoaded` 在恢复期间为 false、结束后为 true，且不进入 persist；init generation 防止旧 attempt 覆盖新加载态。
 - `deleteRecord` / `clearAllRecords` 先 `cancelPendingRecord` / `cancelAllPendingRecords`（在途结果变 `cancelled` 并补偿删除），再删库，防止旧待写任务把已删记录复活。
 
 ## 分源持久化状态
@@ -51,6 +51,6 @@
 
 - `store.ts`：五大系统 + persist（唯一事实源）
 - `types.ts`：状态类型定义
-- `utils/`：statsAggregator（统计聚合）/ streakCalc（连续天数）/ spacedRepetition（SRS）/ dailyTrainingMix / dailyTrainingPlan / learningWeakness（训练明细主题弱项派生）/ moduleWeakness（近 30 天四训练模块弱项）/ indexedDB（牌局大数据）
+- `utils/`：statsAggregator（统计聚合）/ streakCalc（连续天数）/ spacedRepetition（SRS）/ dailyTrainingMix / dailyTrainingPlan / learningWeakness（训练明细主题弱项派生）/ moduleWeakness（近 30 天四训练模块弱项）/ moduleRoutes（训练路由与深链单源）/ indexedDB（牌局大数据）
 - `components/`：Dashboard / ProgressPage / ModuleStatsPanel / StreakTracker / SessionLimitGuard 等 20+ 组件
 - `data/achievements.ts`：成就定义

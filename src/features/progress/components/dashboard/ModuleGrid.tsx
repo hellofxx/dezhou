@@ -15,6 +15,7 @@ import type { LucideIcon } from 'lucide-react';
 import { useProgressStore } from '../../store';
 import type { DailyRecommendation } from '../../utils/dailyTrainingPlan';
 import { resolveRecommendationText } from '../../utils/recommendationText';
+import { MODULE_PRACTICE_ROUTES } from '../../utils/moduleRoutes';
 
 /** 模块入口配置（§5.18 + §13.5.1 纹理变体） */
 interface ModuleEntry {
@@ -31,7 +32,7 @@ interface ModuleEntry {
 const MODULES: ModuleEntry[] = [
   {
     id: 'range-trainer',
-    route: '/drill/range',
+    route: MODULE_PRACTICE_ROUTES['range-trainer'],
     icon: Target,
     labelKey: 'nav.rangeTrainer',
     descKey: 'dashboard.trainingGrounds.rangeDesc',
@@ -40,7 +41,7 @@ const MODULES: ModuleEntry[] = [
   },
   {
     id: 'pot-odds',
-    route: '/drill/odds',
+    route: MODULE_PRACTICE_ROUTES['pot-odds'],
     icon: Calculator,
     labelKey: 'nav.potOdds',
     descKey: 'dashboard.trainingGrounds.oddsDesc',
@@ -49,7 +50,7 @@ const MODULES: ModuleEntry[] = [
   },
   {
     id: 'gto-simulator',
-    route: '/gto-simulator',
+    route: MODULE_PRACTICE_ROUTES['gto-simulator'],
     icon: Gamepad2,
     labelKey: 'nav.gtoSimulator',
     descKey: 'dashboard.trainingGrounds.gtoDesc',
@@ -67,7 +68,7 @@ const MODULES: ModuleEntry[] = [
   },
   {
     id: 'puzzle-trainer',
-    route: '/drill/puzzle',
+    route: MODULE_PRACTICE_ROUTES['puzzle-trainer'],
     icon: Puzzle,
     labelKey: 'nav.puzzle',
     descKey: 'dashboard.trainingGrounds.puzzleDesc',

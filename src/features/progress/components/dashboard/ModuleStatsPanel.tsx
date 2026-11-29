@@ -8,6 +8,7 @@ import { useModuleLabel } from '../../hooks/useModuleLabel';
 import { staggerContainer, staggerItem } from '@/shared/utils/motion';
 import type { ModuleStats } from '../../types';
 import type { ModuleWeaknessSnapshot, TrainingModuleId } from '../../utils/moduleWeakness';
+import { MODULE_PRACTICE_ROUTES } from '../../utils/moduleRoutes';
 
 interface ModuleStatsPanelProps {
   moduleStats: ModuleStats[];
@@ -16,13 +17,6 @@ interface ModuleStatsPanelProps {
   autoFocusModule?: boolean;
   onFocusHandled?: (module: TrainingModuleId) => void;
 }
-
-const PRACTICE_ROUTES: Record<TrainingModuleId, string> = {
-  'range-trainer': '/drill/range',
-  'pot-odds': '/drill/odds',
-  'gto-simulator': '/gto-simulator',
-  'puzzle-trainer': '/drill/puzzle',
-};
 
 /**
  * 各模块训练统计面板（进度页）。
@@ -79,7 +73,7 @@ export default function ModuleStatsPanel({
                 : t('progress.moduleStats.focusEmpty')}
             </p>
             <Button asChild size="sm" className="min-h-11">
-              <Link to={PRACTICE_ROUTES[focusModule]}>
+              <Link to={MODULE_PRACTICE_ROUTES[focusModule]}>
                 {t('progress.moduleStats.practice')}
               </Link>
             </Button>

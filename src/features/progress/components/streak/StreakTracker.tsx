@@ -200,14 +200,14 @@ export default function StreakTracker({ currentStreak, longestStreak, calendarDa
                   <span className="sr-only">{date}: {count}</span>
                   {/* tooltip on hover */}
                   <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 hidden group-hover:block z-10">
-                    <div className="px-2 py-1 bg-[var(--felt-deep)] border border-[var(--walnut-border)] rounded text-[10px] text-[var(--ivory-dim)] whitespace-nowrap font-numeric">
+                    <div className="px-2 py-1 bg-[var(--felt-deep)] border border-[var(--walnut-border)] rounded text-[11px] text-[var(--ivory-dim)] whitespace-nowrap font-numeric">
                       {t('progress.calendar.tooltip', { day: dayLabel, count })}
                     </div>
                   </div>
                 </div>
               ))}
             </div>
-            <div className="flex items-center justify-end gap-1 mt-2 text-[10px] text-[var(--ivory-muted)]">
+            <div className="flex items-center justify-end gap-1 mt-2 text-[11px] text-[var(--ivory-muted)]">
               <span>{t('progress.calendar.less')}</span>
               <div className="w-3 h-3 rounded-sm" style={{ backgroundColor: getCellColor(0) }} />
               <div className="w-3 h-3 rounded-sm" style={{ backgroundColor: getCellColor(1) }} />

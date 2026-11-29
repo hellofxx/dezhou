@@ -3,6 +3,8 @@
   "wall": "成就墙",
   "locked": "未解锁",
   "unlocked": "已解锁",
+  "lockedSr": "未解锁。",
+  "unlockedSr": "已解锁。",
   "progress": "{{current}}/{{total}} 已解锁",
   "newUnlock": "新成就解锁！",
   "badges": {
