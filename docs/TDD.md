@@ -1,6 +1,6 @@
 # 德州扑克训练平台 — 技术设计文档 (TDD)
 
-> 状态：Current · 最后复核：2026-11-28
+> 状态：Current · 最后复核：2026-11-29
 
 ## 1. 文档信息
 
@@ -8,7 +8,7 @@
 |------|------|
 | 文档版本 | 不单独维护；以文件头最后复核日期与 git 历史为准 |
 | 作者 | 开发团队 |
-| 最后复核 | 2026-11-28 |
+| 最后复核 | 2026-11-29 |
 | 状态 | Current；承接 PRD 职责分离回归（从 PRD 迁入 Streak/ELO/SRS/反馈补救/Drill 题库等技术实现细节） |
 
 > **文档职责**：本文件描述技术实现细节（How）。产品规格见 `PRD.md`，版本演进与执行历史见 `CHANGELOG.md`。
@@ -1429,7 +1429,7 @@ interface DailyRecommendation {
 
 - `/lesson` 由 `CourseHub` 渲染：定位条 + 下一步卡 + 四段双泳道 + 目录入口；`/lesson/:id`、`theory:` 前缀和 `/academy/lesson/:id` 旧深链保持兼容。
 - 阶段投影：`AcademyLearningStage.theoryChapterIds` 由 strategy `learningStages.ts` 从 `lessonMeta.theoryAnchors` 生成；四段归并/状态/下一课纯函数位于 `shared/utils/academyJourneyGroups.ts` / `academyJourneyProgress.ts`，由 progress 与 strategy 两个消费者复用。
-- 理论只读：`TheoryDataSource.getLearningSnapshot()` 与 `getChapterCatalog(variant)` 由 theory bootstrap 注册；未注册时消费方降级为未知，不阻塞实战/下一步。
+- 理论只读：`TheoryDataSource.getLearningSnapshot()` 与 `getChapterCatalog(variant)` 由 theory bootstrap 注册；目录条目带 `tier`，未锚定的 `basic` 章进入「基础必读」常驻区，其余进折叠「补充阅读」；未注册时消费方降级为未知，不阻塞实战/下一步。
 - 变体上下文（批次 2）：`TheoryDataSource` 增加可选 `getActiveVariant()` / `switchVariant(variant)`；枢纽顶部为变体 canonical 切换入口，调用切换命令后由两院各自既有 action 落地（标准 / 短牌 / 单挑），地图与执行页只读当前变体。registry 机制不变（仍由 theory bootstrap 注册，progress 只经接口消费）；未实现该可选方法的实现方下，消费方降级为只读展示（地图不提供切换、枢纽保留策略侧既有入口）。不新增 store / registry，不改两院 persist schema / version / migrate。
 - nextAction：基础入门 → 理论 SRS → 通用 SRS → 段内弱概念 → 段内下一实战 → 段内未读概念 → done；当前不提供跳过/ dismiss 后的推荐轮换，也不新增持久字段。
 - 来源感知返回（2026-11，IA 基线见 §17）：纯函数 `shared/utils/courseBack.ts` 持有 `COURSE_FROM_KEY`（`courseFrom`）、`hubFrom(stageIndex?)` / `theoryMapFrom()` / `academyMapFrom()` 与 `resolveCourseBack(state)`。枢纽前进链接（阶段卡概念 / 实战 chip）携带来源 state；执行页（`CourseView` / `TheoryChapterView` 及 Drill 退出）统一经 `resolveCourseBack` 取得 `{ to, labelKey }`：主线来源回 `/lesson`（带阶段序号时回 `/lesson#hub-stage-N`），理论 / 实战地图来源分别回 `/theory` / `/academy`，缺失、非法 state 与深链刷新兜底 `/lesson`。文案键复用 core `nav.backToCourseHub` / `nav.backToTheoryMap` / `nav.backToAcademyMap`，跨院只传 state 与 id 字符串。

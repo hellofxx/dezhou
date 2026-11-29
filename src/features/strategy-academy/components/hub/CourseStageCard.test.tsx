@@ -15,6 +15,7 @@ function makeStage(overrides: Partial<HubStage> = {}): HubStage {
     subtitleKey: 'dashboard.path.stage1Sub',
     lessonIds: ['l1-basics'],
     theoryChapterIds: ['t1-combinatorics'],
+    basicsChapterIds: [],
     supplementalChapterIds: [],
     doneLessons: 0,
     totalLessons: 1,

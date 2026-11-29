@@ -146,6 +146,10 @@
       "ringAria": "{{lane}} {{done}}/{{total}}",
       "ringUnknown": "{{lane}} not available"
     },
+    "basics": {
+      "title": "Required Basics",
+      "hint": "Foundational chapters, always visible; read them before starting this stage's practice"
+    },
     "supplemental": {
       "title": "Supplemental reading"
     },

@@ -146,6 +146,10 @@
       "ringAria": "{{lane}} {{done}}/{{total}}",
       "ringUnknown": "{{lane}}暂无数据"
     },
+    "basics": {
+      "title": "基础必读",
+      "hint": "前置基础章节，常驻显示；建议在进入本段实战前先读"
+    },
     "supplemental": {
       "title": "补充阅读"
     },

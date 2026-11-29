@@ -254,7 +254,7 @@ export default function CourseStageCard({
         />
       </div>
 
-      {showCheckStep ? (
+{showCheckStep ? (
         <div className={cn('mt-3 border-t border-[var(--walnut-border)]/50 pt-2', !stage.unlocked && 'opacity-60')}>
           <Link
             to="/academy#assessment"
@@ -271,6 +271,30 @@ export default function CourseStageCard({
             <span className="text-[var(--ivory-dim)]">· {t('academy.courseHub.loop.checkHint')}</span>
             <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
+        </div>
+      ) : null}
+
+      {stage.basicsChapterIds.length > 0 ? (
+        <div className="mt-3 border-t border-[var(--walnut-border)]/50 pt-2">
+          <h4 className="m-0 flex items-center gap-1 text-xs font-semibold text-[var(--ivory-muted)]">
+            {t('academy.courseHub.basics.title')}
+            <span className="font-numeric">({stage.basicsChapterIds.length})</span>
+          </h4>
+          <p className="mt-1 mb-0 text-[11px] leading-relaxed text-[var(--ivory-muted)]">
+            {t('academy.courseHub.basics.hint')}
+          </p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {stage.basicsChapterIds.map((id) => (
+              <Link
+                key={id}
+                to={`/theory/chapter/${id}`}
+                state={hubFrom(stage.index)}
+                className={chipClass(false)}
+              >
+                {chapterLabels[id] ?? id}
+              </Link>
+            ))}
+          </div>
         </div>
       ) : null}
 
