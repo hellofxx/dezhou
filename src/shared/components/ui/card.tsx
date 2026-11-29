@@ -29,19 +29,21 @@ const CardHeader = React.forwardRef<
 ))
 CardHeader.displayName = "CardHeader"
 
-const CardTitle = React.forwardRef<
-  HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement>
->(({ className, ...props }, ref) => (
-  <div
-    ref={ref}
-    className={cn(
-      "text-2xl font-semibold leading-none tracking-tight",
-      className
-    )}
-    {...props}
-  />
-))
+type CardTitleProps = React.HTMLAttributes<HTMLElement> & {
+  as?: 'div' | 'h2' | 'h3'
+}
+
+const CardTitle = React.forwardRef<HTMLElement, CardTitleProps>(
+  ({ as: Component = 'div', className, ...props }, ref) =>
+    React.createElement(Component, {
+      ref,
+      className: cn(
+        "text-2xl font-semibold leading-none tracking-tight",
+        className
+      ),
+      ...props,
+    })
+)
 CardTitle.displayName = "CardTitle"
 
 const CardDescription = React.forwardRef<

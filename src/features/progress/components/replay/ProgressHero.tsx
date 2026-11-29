@@ -20,14 +20,19 @@ export default function ProgressHero({ summary }: ProgressHeroProps) {
   const elo = useProgressStore((s) => s.eloByVariant[s.activeVariant]);
   const rank = useMemo(() => getRankForScore(elo.overall), [elo.overall]);
   const hasEloData = elo.gamesPlayed > 0;
+  const hasTrainingData = summary.totalSessions > 0;
 
   return (
     <section className="rank-plaque-hero" aria-label={t('progress.hero.ariaLabel')}>
       <div className="rp-eyebrow">{t('progress.hero.eyebrow')}</div>
       <div className="rp-body">
         <div className="rp-plaque">
-          <span className="rp-plaque-icon" aria-hidden><RankIcon name={rank.name} size={22} /></span>
-          <span className="rp-plaque-name">{t(`progress.rank.${rank.name}.name`)}</span>
+          {hasEloData ? (
+            <span className="rp-plaque-icon" aria-hidden><RankIcon name={rank.name} size={22} /></span>
+          ) : null}
+          <span className="rp-plaque-name">
+            {hasEloData ? t(`progress.rank.${rank.name}.name`) : t('progress.variant.uncalibrated')}
+          </span>
           <span className="rp-plaque-score">{hasEloData ? elo.overall : '—'}</span>
           <span className="rp-plaque-label">{t('progress.hero.eloScore')}</span>
         </div>
@@ -41,7 +46,7 @@ export default function ProgressHero({ summary }: ProgressHeroProps) {
             accent
             icon={<Gauge className="w-4 h-4" />}
             label={t('progress.hero.accuracy')}
-            value={`${(summary.overallAccuracy * 100).toFixed(1)}%`}
+            value={hasTrainingData ? `${(summary.overallAccuracy * 100).toFixed(1)}%` : '—'}
           />
           <RpMetric
             accent
@@ -52,13 +57,15 @@ export default function ProgressHero({ summary }: ProgressHeroProps) {
           <RpMetric
             icon={<Timer className="w-4 h-4" />}
             label={t('progress.hero.avgTime')}
-            value={`${(summary.averageTime / 1000).toFixed(1)}s`}
+            value={hasTrainingData ? `${(summary.averageTime / 1000).toFixed(1)}s` : '—'}
           />
         </div>
       </div>
       <div className="rp-foot">
         <span>
-          {t('progress.hero.basedOn', { games: elo.gamesPlayed })}
+          {hasEloData
+            ? t('progress.hero.basedOn', { games: elo.gamesPlayed })
+            : t('progress.hero.noElo')}
         </span>
         {hasEloData && <span className="rp-rank-desc">{t(`progress.rank.${rank.name}.description`)}</span>}
       </div>

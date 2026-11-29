@@ -1,4 +1,5 @@
 import type { ReviewItem } from '@/shared/utils/spacedRepetition';
+import { MODULE_PRACTICE_ROUTES } from './moduleRoutes';
 
 /**
  * 复习项「点击跳转到源模块」路由解析（纯函数，供 SpacedRepetitionPanel 消费）。
@@ -17,11 +18,11 @@ export function getReviewRoute(item: ReviewItem): string {
 
   switch (item.category) {
     case 'range':
-      return '/drill/range';
+      return MODULE_PRACTICE_ROUTES['range-trainer'];
     case 'odds':
-      return '/drill/odds';
+      return MODULE_PRACTICE_ROUTES['pot-odds'];
     case 'gto':
-      return '/gto-simulator';
+      return MODULE_PRACTICE_ROUTES['gto-simulator'];
     // 理论复习项缺 route 时回退理论学院主页：禁止落到下方 default 拼出 /academy/lesson/theory:... 死链
     case 'theory':
       return '/theory';

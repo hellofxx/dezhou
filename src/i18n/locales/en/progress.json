@@ -1,6 +1,19 @@
 {
   "title": "Progress",
   "subtitle": "Track your training progress and growth",
+  "todayFocus": {
+    "weaknessTitle": "Today's focus · Strengthen {{module}}",
+    "weaknessSummary": "{{accuracy}} accuracy over the last {{days}} days · {{questions}} questions. This is the lowest-accuracy module with enough data.",
+    "emptyTitle": "Start with your first meaningful session",
+    "emptySummary": "Complete a range drill first. After {{minQuestions}} questions, your {{days}}-day practice focus will appear here.",
+    "steadyTitle": "Keep your training rhythm",
+    "steadySummary": "No module reached {{minQuestions}} questions in the last {{days}} days. Complete another session to unlock a focused recommendation.",
+    "scope": "Scope: last {{days}} days · at least {{minQuestions}} questions",
+    "practice": "Start focused practice",
+    "analysis": "View weakness analysis",
+    "start": "Start your first session",
+    "choose": "Choose a training module"
+  },
   "totalSessions": "Total Sessions",
   "accuracy": "Accuracy",
   "streak": "Streak",
@@ -30,7 +43,7 @@
   "moduleStats": {
     "subtitle": "Detailed training statistics",
     "totalSessions": "Total Sessions",
-    "accuracy": "Accuracy",
+    "accuracy": "All-time accuracy",
     "avgTime": "Avg Time",
     "accuracyTrend": "Accuracy Trend",
     "noData": "No training data yet",
@@ -39,17 +52,27 @@
     "weakSpots": "Weak Spots",
     "weakNoData": "No data",
     "weakWrong": "Wrong {{wrong}}/{{total}}",
-    "weakRate": "{{rate}}% error rate"
+    "weakRate": "{{rate}}% error rate",
+    "focusLabel": "Today's Focus",
+    "focusSummary": "{{accuracy}} accuracy over the last 30 days · {{questions}} questions",
+    "focusEmpty": "No 30-day weakness summary for this module",
+    "practice": "Practice this module",
+    "backToDrill": "Back to training"
   },
+  "loading": "Loading training records…",
   "hero": {
     "ariaLabel": "Current rank and core progress metrics",
     "eyebrow": "Progress Record",
-    "eloScore": "Overall Rank Score",
+    "eloScore": "Overall ELO Score",
     "totalSessions": "Total Sessions",
     "accuracy": "Accuracy",
     "streak": "Day Streak",
     "avgTime": "Avg Time",
-    "basedOn": "Rated across {{games}} answered questions"
+    "basedOn": "ELO is a decision-skill rating · based on {{games}} answered questions",
+    "noElo": "Complete training to generate your ELO decision-skill rating"
+  },
+  "variant": {
+    "uncalibrated": "Not calibrated"
   },
   "rank": {
     "rookie": {
@@ -89,14 +112,14 @@
   },
   "stats": {
     "totalSessions": "Total Sessions",
-    "accuracy": "Accuracy",
+    "accuracy": "All-time accuracy",
     "streak": "Day Streak",
     "avgTime": "Avg Time",
-    "moduleTitle": "By Module",
+    "moduleTitle": "Module stats · all time",
     "sessions": "Sessions"
   },
   "chart": {
-    "accuracyTrend": "Accuracy Trend",
+    "accuracyTrend": "14-day accuracy trend",
     "empty": "No training data yet",
     "emptyHint": "Your 14-day accuracy will appear here after training",
     "accuracySeries": "Accuracy"
@@ -211,7 +234,13 @@
     "viewAllReplays": "Review all hands",
     "empty": {
       "title": "No training records",
-      "description": "Complete any training and your history will show up here."
+      "description": "Complete any training and your history will show up here.",
+      "action": "Start range training"
+    },
+    "filteredEmpty": {
+      "title": "No training in this time range",
+      "description": "Your existing records fall outside the selected range. Switch to all records to view them.",
+      "action": "View all records"
     },
     "timeRange": {
       "ariaLabel": "Time range",

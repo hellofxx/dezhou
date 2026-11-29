@@ -942,7 +942,7 @@ interface DailyRecommendation {
 |----|------|------|
 | components | JourneyHome, ProgressPage, AccuracyChart, AchievementWall, SessionLimitGuard, OnboardingGate 等 | 学习路径、仪表盘、图表、成就、门禁 |
 | hooks | useProgress | 数据查询 hook |
-| utils | statsAggregator.ts, streakCalc.ts, learningWeakness.ts | 统计聚合、连击计算、近 30 天主题弱项派生 |
+| utils | statsAggregator.ts, streakCalc.ts, learningWeakness.ts, moduleWeakness.ts | 统计聚合、连击计算、近 30 天主题弱项与四训练模块弱项派生 |
 | store | store.ts | localStorage persist（跨模块状态）+ IndexedDB 训练记录 + 事件订阅 |
 
 **关键算法**：
@@ -976,10 +976,12 @@ interface DailyRecommendation {
 3. **Zustand persist 与训练记录分层**：
    - `poker-training-progress` 只持久化 `partialize` 后的跨模块状态与偏好；`records` 排除在 localStorage 之外，避免无上限数组每次全量 JSON 序列化。
    - 训练记录写入独立 IndexedDB `poker-training-records` / `records`，内存保留 `records[]` 供实时统计；启动时异步回填，不阻塞首屏。
-   - 保存结果以 `RecordPersistResult.ok === true` 为准，失败记录进入运行态 pending 队列；重试只重写存储，不重新 emit 或评分。
+   - 保存结果以 `RecordPersistResult.ok === true` 为准，失败记录进入运行态 pending 队列；重试只重写存储，不重新 emit 或评分。重复导入内存同 ID 时重新确认落库结果，pending / 在途记录不得误报为 `exists`。
+   - `recordsLoaded` 是运行态加载屏障（不进 persist）：IndexedDB 恢复期间为 false，成功或降级结束后为 true；进度中心在恢复期间显示骨架，不先渲染 0 / 空态。加载失败时复位初始化闸门，提示条重试会真正重新读库；每次新 init 递增 generation，旧 attempt 不得合并快照或覆盖新加载态。
+   - IndexedDB 仅保留最近 1000 条记录，cleanup 返回被删 ID 并同步裁剪内存镜像；被裁 ID 写入墓碑，记录加载期间完整保留本批被裁 ID，延迟快照不得回填。内存与库内统计口径一致，刷新不会因单侧裁剪漂移。
 
 4. **雷达图/成就/难度系统**：
-   - 雷达图展示各模块正确率（Recharts RadarChart）
+   - 雷达图展示当前变体的五维 ELO（Recharts RadarChart），与模块训练正确率是两种显式口径，不互相替代
    - 成就徽章基于里程碑触发（如连续 7 天训练、100% 正确率）
    - 难度递进：beginner → intermediate → advanced
 
@@ -1018,7 +1020,7 @@ interface DailyRecommendation {
     - **跨模块镜像约束**：`eslint.config.js` 的 `ALLOWED_CROSS_IMPORTS` 中 `progress: []`（且只删不加），故 id 前缀与 theory quiz key 生成函数只能在本文件内以镜像拷贝存在，一致性由 `migrateTheoryReviewKeys.test.ts` 的「key 镜像守卫」用例锁死（该用例经 `@/i18n/contentKeyEntries` 取 theory-academy 侧单源生成结果比对）；把「理论复习项 id 前缀 + quiz key 生成」上收 shared 层以消除拷贝属待平台层评估项
 
 11. **跨模块公共入口**（2026-11 新增）：
-    - `index.ts`：模块对外聚合（再导出 `api` / `api.types` + 复习项工具 + 每日训练推荐 + 训练弱项派生 + 成就数据 + QuickDrill 混合工具）；`api.ts` + `api.types.ts`：读写契约（`useProgressState(selector)` 只暴露 `ProgressReadModel` 白名单字段，`progressCommands` 只委托既有 action，业务规则仍由 progress 持有）；`ui.ts`：跨模块展示件（`SessionLimitGuard` / `OnboardingGate` / `TiltWarning` / `MilestoneCelebrationHost` / `ProgressPersistErrorNotice`）。
+    - `index.ts`：模块对外聚合（再导出 `api` / `api.types` + 复习项工具 + 每日训练推荐 + 主题弱项 `getLearningWeakness` + 模块弱项 `getModuleWeakness` + 成就数据 + QuickDrill 混合工具）；`api.ts` + `api.types.ts`：读写契约（`useProgressState(selector)` 只暴露 `ProgressReadModel` 白名单字段，含运行态 `recordsLoaded`；`progressCommands` 只委托既有 action，业务规则仍由 progress 持有）；`ui.ts`：跨模块展示件（`SessionLimitGuard` / `OnboardingGate` / `TiltWarning` / `MilestoneCelebrationHost` / `ProgressPersistErrorNotice`）。
     - 内部面明确边界：`store.ts` / `store.bootstrap.ts` / `components/**` / `utils/**` / `types.ts` / `data/**` 属模块内部，跨模块禁止深引；装配例外仅 `src/main.tsx` 的 `store.bootstrap`（启动引导）与 `src/app/routes.tsx` 的页面 lazy import（`components/**` 只允许出现在 lazyPage 的 `import()` 中）。
     - 守卫 `src/guards/progressPublicApi.guard.test.ts`：复用 `@/test-utils/admissionGraph` 的去注释与路径解析（`@/` 别名 / 相对路径 / index barrel），失败信息给出 `file:line → 目标文件`；扫描面自检 + 合成用例自检判定逻辑，避免正则或路径失效后空洞通过。
 12. **保存语义与分源持久化状态**（2026-11 新增）：
@@ -1026,6 +1028,15 @@ interface DailyRecommendation {
     - 待重试队列：失败记录进入运行态 pending 队列；`retryPendingRecords()` 只重写 IndexedDB，不重新 emit 训练事件、不重新评分 / 计数；`deleteRecord` / `clearAllRecords` 先取消在途与待写任务（`cancelPendingRecord` / `cancelAllPendingRecords`）并补偿删除，避免旧任务把已删记录写回。
     - 分源状态：`persistenceStatus.ts` 以 `localStorage` / `records` / `cleanup` 三源分治（运行态、不进 persist），用「代次」保证迟到的成功不会抹掉更新的失败；`ProgressPersistErrorNotice`（`ui` 入口）在 `AppLayout` 与 `BlankLayout` 各挂一次（两类布局互斥出现，不重复渲染），按源呈现「未保存 / 仅本次可见 / 历史加载失败 / 维护清理失败」，并提供重试、前往设置与「下载当前数据（明示不含尚未加载的历史，属部分备份）」。
     - legacy 桥接保护：`store.bootstrap` 的 `migrateLegacyRecordsToDatabase()` 以 put 幂等迁移 v13 前遗留在 localStorage 的 records（persist `partialize` 已排除 records）；`loadRecordsFromDatabase()` 用 `epoch` 屏障 + `removedIds` 过滤，保证延迟加载不会复活期间被删除 / 清空的记录；localStorage 重试动作由 store 向 `persistenceStatus` 注册回调（`setLocalStorageRetryHandler`），避免反向 import 造成循环依赖。
+
+13. **今日优先补强与进度中心闭环**（2026-11）：
+    - `getModuleWeakness(records, now?)` 是模块弱项唯一事实源：近 30 天、至少 10 题、仅 range / odds / GTO / puzzle 四训练模块，按正确率升序、题量降序、最近训练时间降序、固定模块顺序稳定决胜。
+    - DrillHub 在 `recordsLoaded=false` 时显示加载态，无足量数据时隐藏 CTA；有弱项时跳 `/progress?tab=overview&focus=<module>#module-stats`，并携带可选 `fromMode`。
+    - 进度中心解析 `focus` / `fromMode`，未知值回退；聚焦卡使用同一近 30 天口径，提供“去补弱项”直达训练台与“返回训练场”来源返回。主 Tab 支持 APG 方向键，时间筛选使用 `aria-pressed`。
+    - 普通概览首屏渲染 `TodayTrainingFocus`：复用同一 `getModuleWeakness` 快照，主行动直达对应训练台，次级行动回到带 `focus` 的弱项分析；无记录与无足量样本使用不同引导文案，不另造推荐阈值。
+    - 空态可信度：无训练记录时 Hero 的正确率与平均用时显示 `—`，未训练变体 ELO 显示待校准；最近训练空态提供范围训练入口；新用户排行榜只展示个人基准空态，不参与虚构对手排名。
+    - 口径说明：ELO 是决策能力评分，模块弱项是近 30 天正确率；趋势图标注近 14 天，模块统计标注全部记录，课程进步回放与训练记录分区不混用。
+    - 布局与可访问性：进度中心、模块统计与排行榜由 `AppLayout.main` 单一滚动；核心指标/日历功能文字最低 11px，排行榜筛选使用 `aria-pressed` 且触摸高度≥44px。
 
 ### 5.6 Onboarding（新手引导）
 
@@ -1881,13 +1892,13 @@ manualChunks(id) {
 ### 8.4 IndexedDB 大容量存储
 
 训练记录与手牌历史使用 IndexedDB：records 避免无上限数组拖慢 localStorage 全量序列化，手牌历史避免完整动作序列占满小额存储。两者使用独立数据库，支持异步批量读写与原生事务：
-- `poker-training-records` / `records`：训练记录，progress store 持有内存镜像并异步回填
+- `poker-training-records` / `records`：训练记录，progress store 持有内存镜像并异步回填；仅保留最近 1000 条，cleanup 的被删 ID 同步裁剪内存
 - `hand-history-db` / `hands`：牌局与批注
 - 写操作以事务提交为成功边界；失败进入可见错误或 pending 重试，不静默丢弃
 
 ### 8.5 启动非阻塞与图表懒载（2026-10）
 
-- **首屏闸门**：`main.tsx` 只等待 progress store 的 persist hydration（localStorage 同步层，3s 超时兜底）；`initProgressStore()`（IndexedDB records 回填 + 训练事件订阅）与三学院 `store.bootstrap`（成就/课程数据源注册）在后台并行执行。records 更新经 zustand selector 触发重渲染，数据源经 `useAcademyDataSource` 的 late-registration 自愈接续，无需阻塞首屏。
+- **首屏闸门**：`main.tsx` 只等待 progress store 的 persist hydration（localStorage 同步层，3s 超时兜底）；`initProgressStore()`（IndexedDB records 回填 + 训练事件订阅）与三学院 `store.bootstrap`（成就/课程数据源注册）在后台并行执行。records 更新经 zustand selector 触发重渲染，数据源经 `useAcademyDataSource` 的 late-registration 自愈接续，无需阻塞首屏。依赖 records 的页面在 `recordsLoaded=false` 时显示骨架，避免把恢复中的空数组误报为 0 / 无数据。
 - **图表懒载**：使用 recharts 的组件（AccuracyChart / WeaknessAnalysis / ModuleStatsPage / HandStatsPanel / EquityChart / pot-odds EVCalculator）统一 `React.lazy` + `Suspense`；图表页首包从 114–118KB 降至 8.5–9.8KB gzip，recharts 在骨架绘制后按需下载。
 - **framer-motion 保留**：`MotionConfig reducedMotion="user"` 是全站 80 个 framer 组件的统一 reduced-motion 接管点，移除会使动画不再遵循用户偏好（WCAG 2.1 AA 回归）；因此首屏保留 vendor-framer（约 42.2KB gzip），作为有意预算项。
 - **体积守卫**：`check-bundle-size.mjs` 除首屏总预算外，额外断言首屏静态图不得包含 recharts；入口 `<script>` 已纳入统计。
@@ -1935,8 +1946,8 @@ persist(
     name: 'poker-training-progress', // localStorage key
     // version / migrate 以 store.ts 为唯一事实源
     partialize: (state) => {
-      const { records, ...rest } = state;
-      return rest; // records 独立写入 IndexedDB
+      const { records, recordsLoaded, ...rest } = state;
+      return rest; // records 独立写入 IndexedDB；recordsLoaded 为运行态
     },
   }
 )
@@ -2046,7 +2057,7 @@ persist(
 ### 10.2 数据导出/导入机制
 
 - 设置页导出当前内存中的 `records`、白名单 `settings` 与已加载 `hands`；不包含 ELO / SRS / 学院进度。牌局加载失败时省略 `hands` 并标记 `partial: true`，不得写空数组冒充完整。
-- 导入逐条校验训练记录，重复 id 通过 `submitRecord` 返回 `exists` 并跳过；非法记录与落库失败分别计数。设置只接受白名单字段，牌局单独写入 IndexedDB。
+- 导入逐条校验训练记录；内存同 ID 通过 `submitRecord` 重新确认落库结果，已保存返回 `exists`，pending / 在途记录继续写入并按真实结果计数；非法记录与落库失败分别统计。设置只接受白名单字段，牌局单独写入 IndexedDB。
 - 清除只删除训练记录，先取消在途/pending 写入再清库；清库失败回滚内存并呈现 `cleanup` 错误，不伪装成功。
 - 手牌历史另支持通过 `HandImporter` 从 PokerStars / GGPoker / PartyPoker 文本导入，并支持手动录入（`site: 'manual'`）。
 
@@ -2519,6 +2530,8 @@ persist `version` 数值以各 store 代码中的 `persist` 配置为唯一事�
 - 派生口径：近 30 天、至少 3 次、正确率低于 70%，取前 3 个弱项；谜题成绩不直接更新 ELO，QuickDrill 只把关联课程作为优先选题信号。
 - 首页默认习惯任务在 5 题速训与 8 题每日谜题间二选一；完成态分别取 `lastQuickDrillDate` 与当日 `puzzle-trainer + daily` 训练记录，不复用全站 Streak 冒充速训完成。
 - QuickDrill 记录使用 `quick-drill` mode；进度统计按该 mode 独立分组，最近训练标签显示「速训」，课程练习仍归策略学院。
+- 模块级“今日优先补强”与主题级弱项是两套显式契约：`progress/utils/moduleWeakness.ts` 只统计近 30 天、至少 10 题的四个训练模块，供 DrillHub 与进度中心共用；不得用 ELO 雷达或主题弱项替代模块正确率。
+- 四训练模块路径与 drill mode 以 `progress/utils/moduleRoutes.ts` 为唯一事实源；`ModuleDrillMode`、`MODULE_PRACTICE_ROUTES`、`MODULE_DRILL_MODES`、`buildDrillHubPath` / `buildModuleStatsPath` 经公共入口导出，消费方不得复制路由或查询参数契约。
 
 #### 位置渐进解锁
 
@@ -2576,9 +2589,10 @@ persist `version` 数值以各 store 代码中的 `persist` 配置为唯一事�
 
 #### progress 公共入口与保存语义
 
-- 公共入口三层（唯一跨模块面）：`features/progress/index.ts`（聚合：复习项工具 / 每日训练推荐 / 成就数据 / QuickDrill 混合）、`api.ts` + `api.types.ts`（`useProgressState` / `progressCommands` / `ProgressReadModel`）、`ui.ts`（`SessionLimitGuard` / `OnboardingGate` / `TiltWarning` / `MilestoneCelebrationHost` / `ProgressPersistErrorNotice`）。
+- 公共入口三层（唯一跨模块面）：`features/progress/index.ts`（聚合：复习项工具 / 每日训练推荐 / 主题弱项 `getLearningWeakness` / 模块弱项 `getModuleWeakness` / 成就数据 / QuickDrill 混合）、`api.ts` + `api.types.ts`（`useProgressState` / `progressCommands` / `ProgressReadModel`，含运行态 `recordsLoaded`）、`ui.ts`（`SessionLimitGuard` / `OnboardingGate` / `TiltWarning` / `MilestoneCelebrationHost` / `ProgressPersistErrorNotice`）。
 - 深引禁令：`@/features/progress/store`、`/store.bootstrap`、`/components/*`、`/utils/*`、`/types`、`/data/*` 一律禁止（改为在 `api.ts` / `ui.ts` 增补导出）；装配例外仅 `src/main.tsx` 的 `store.bootstrap` 与 `src/app/routes.tsx` 的页面 lazy import。守卫 `src/guards/progressPublicApi.guard.test.ts`（失败信息带 `file:line`）。
-- 保存语义：记录提交后才算「已保存」。`addRecord` 先写内存，落库结果由 `RecordPersistResult` 表达（`ok: true` = `inserted` / `exists`；`ok: false` = `invalid` / `cancelled` / `failed` + `retainedInMemory`）；`persistRecord` 永不 reject，调用方不得把「已入内存」当「已保存」。
+- 保存语义：记录提交后才算「已保存」。`addRecord` 先写内存，落库结果由 `RecordPersistResult` 表达（`ok: true` = `inserted` / `exists`；`ok: false` = `invalid` / `cancelled` / `failed` + `retainedInMemory`）；`persistRecord` 永不 reject，调用方不得把「已入内存」当「已保存」。`submitRecord` 对内存同 ID 重新走持久化确认，避免 pending 记录被误报为重复。
+- 加载与保留：`recordsLoaded` 在 IndexedDB 恢复期间为 false，结束后为 true；加载失败复位 init 闸门以支持真实重试。records 库仅保留最近 1000 条，cleanup 的被删 ID 同步裁剪内存。
 - 分源持久化状态：`persistenceStatus.ts`（`localStorage` / `records` / `cleanup`，运行态不进 persist，代次防迟到成功覆盖新失败）由 `ProgressPersistErrorNotice` 消费，两个壳层各挂一次；重试只重写存储，不重复 emit / 评分，删除与清空会取消在途写入防复活。
 - 迁移保护：legacy records 由 `store.bootstrap` 幂等迁入 IndexedDB，延迟加载用 `epoch` 屏障 + `removedIds` 过滤，清空不会被旧快照回填。
 

@@ -7,6 +7,7 @@ import {
   persistRecord,
   removePersistedRecord,
   retryPendingRecords as retryPendingRecordsTask,
+  setRecordCleanupHandler,
   type RecordPersistResult,
 } from './recordPersistence';
 import { reportPersistenceFailure, reportPersistenceSuccess, setLocalStorageRetryHandler } from './persistenceStatus';
@@ -301,6 +302,7 @@ const MIGRATIONS: Array<(state: Record<string, unknown>) => void> = [
 interface ProgressStore {
   // 训练记录
   records: TrainingRecord[];
+  recordsLoaded: boolean;
 
   // Actions
   addRecord: (record: TrainingRecord) => void;
@@ -478,7 +480,7 @@ export const useProgressStore = create<ProgressStore>()(
   persist(
     (set, get) => ({
       records: [],
-
+      recordsLoaded: false,
       addRecord: (record) => {
         // P1A-04/P1F-03 纵深防御：空会话不入账、不写库、不参与统计
         if (!isPersistableRecord(record)) return;
@@ -493,8 +495,8 @@ export const useProgressStore = create<ProgressStore>()(
 
       submitRecord: async (record) => {
         if (!isPersistableRecord(record)) return { ok: false, reason: 'invalid', retainedInMemory: false };
-        // 重复 ID：内存已有则不覆盖（同 ID 载荷不同同样返回 exists）
-        if (get().records.some((r) => r.id === record.id)) return { ok: true, status: 'exists' };
+        const existing = get().records.find((r) => r.id === record.id);
+        if (existing) return persistRecord(existing);
         set((state) => ({ records: [...state.records, record] }));
         return persistRecord(record);
       },
@@ -1023,7 +1025,7 @@ export const useProgressStore = create<ProgressStore>()(
       // 避免无上限 records 数组导致每次 set() 全量 JSON.stringify 阻塞主线程。
       // records 持久化由 addRecord 等 action 的 side-effect 统一写入 recordDatabase。
       partialize: (state) => {
-        const { records, persistError, setPersistError, ...rest } = state;
+        const { records, recordsLoaded, persistError, setPersistError, ...rest } = state;
         return rest as Partial<ProgressStore>;
       },
       // 启动时（hydration 完成后）兜底清洗历史遗留的 GTO 标签中文"决策"后缀。
@@ -1170,8 +1172,10 @@ setPersistFailureHandler((failure) => {
 });
 setPersistSuccessHandler(() => reportPersistenceSuccess('localStorage'));
 setLocalStorageRetryHandler(() => useProgressStore.getState().retryPersistWrite());
-
-
+setRecordCleanupHandler((removedIds) => {
+  const removed = new Set(removedIds);
+  useProgressStore.setState((state) => ({ records: state.records.filter((record) => !removed.has(record.id)) }));
+});
 // ===== 冻结卡碎片：概率获取辅助函数 =====
 // 每日最多获得 2 个碎片，跨日自动重置计数器
 function tryEarnFragment(probability: number) {

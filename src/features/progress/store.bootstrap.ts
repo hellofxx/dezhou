@@ -12,7 +12,8 @@
  *   3. init 失败可重试：失败后闸门复位，再次调用会重跑未完成的步骤；
  *   4. records 恢复带 epoch 屏障：等待 getAll 期间若发生清空 / 删除，
  *      返回的旧快照作废（清空）或按 id 过滤（删除），已删数据不复活；
- *   5. 恢复结束（成功或降级）后 markRecordsLoadingDone()，初始化屏障可观测。
+ *   5. 每次新 attempt 递增 generation；仅当前 attempt 可合并 / 上报 / 结束加载态，
+ *      恢复结束（成功或降级）后 markRecordsLoadingDone()，初始化屏障可观测。
  *
  * legacy records 桥接（v13 起 partialize 排除 records）：
  *   - hydration 期间旧快照的 records 由 utils/legacyRecordsBridge 捕获（persistStorage 接线），
@@ -28,6 +29,7 @@ import {
   getRecordsEpoch,
   isRecordRemoved,
   markRecordsLoadingDone,
+  markRecordsLoadingStart,
   persistRecord,
 } from './recordPersistence';
 import { classifyPersistenceReason, reportPersistenceFailure } from './persistenceStatus';
@@ -41,12 +43,19 @@ import type { TrainingRecord } from './types';
 
 /** 引导闸门：并发调用共享同一个 promise；失败（或桥接未完成）后复位以允许重试 */
 let initPromise: Promise<void> | null = null;
+/** 每次真正发起新 init 时递增；旧 attempt 不得再修改加载态或合并结果。 */
+let initGeneration = 0;
 /** 事件总线退订句柄：兼作「已订阅」标记，保证只订阅一次 */
 let unsubscribeTrainingEvents: (() => void) | null = null;
 
+function isCurrentInit(generation: number): boolean {
+  return generation === initGeneration;
+}
+
 export function initProgressStore(): Promise<void> {
   if (initPromise) return initPromise;
-  const attempt = runInit();
+  const generation = ++initGeneration;
+  const attempt = runInit(generation);
   initPromise = attempt;
   // 失败复位（不吞掉调用方的 rejection）：后续调用可重试未完成的步骤；
   // legacy 桥接仍未释放时同样复位闸门，让下一次 init 继续迁移同一批旧记录。
@@ -61,7 +70,7 @@ export function initProgressStore(): Promise<void> {
   return attempt;
 }
 
-async function runInit(): Promise<void> {
+async function runInit(generation: number): Promise<void> {
   // 1. 先订阅：初始化窗口内 emit 的训练事件不丢
   subscribeTrainingEvents();
   // 2. 等 persist hydration（localStorage 同步层）完成
@@ -76,7 +85,7 @@ async function runInit(): Promise<void> {
     await migrateInMemoryRecordsToDatabase();
   }
   // 4. 从 IndexedDB 恢复 records 到内存（带 epoch 屏障）
-  await loadRecordsFromDatabase();
+  await loadRecordsFromDatabase(generation);
 }
 
 /** 订阅训练事件总线（幂等）：emit 立即入账，并 debounce 触发成就检查。 */
@@ -144,13 +153,19 @@ async function migrateInMemoryRecordsToDatabase(): Promise<void> {
 }
 
 /** 从 IndexedDB 恢复 records：epoch 变化（期间清空）时丢弃旧快照，删除过的记录不再复活。 */
-async function loadRecordsFromDatabase(): Promise<void> {
+async function loadRecordsFromDatabase(generation: number): Promise<void> {
+  if (!isCurrentInit(generation)) return;
+  markRecordsLoadingStart();
+  useProgressStore.setState({ recordsLoaded: false });
   const epoch = getRecordsEpoch();
   try {
     const stored = await recordDatabase.getAll();
-    if (getRecordsEpoch() !== epoch) return;
+    if (!isCurrentInit(generation) || getRecordsEpoch() !== epoch) return;
     useProgressStore.setState((state) => mergeLoadedRecords(state.records, stored));
   } catch (error) {
+    if (!isCurrentInit(generation)) return;
+    // 先释放闸门再上报：错误提示的同步订阅者再次 init 时不会被旧 Promise 截获。
+    initPromise = null;
     console.warn('[progress] 从 IndexedDB 加载 records 失败，降级为内存模式', error);
     reportPersistenceFailure('records', {
       reason: classifyPersistenceReason(error),
@@ -158,7 +173,11 @@ async function loadRecordsFromDatabase(): Promise<void> {
       pending: getPendingRecordCount(),
     });
   } finally {
-    markRecordsLoadingDone();
+    // 上报失败可能同步触发新 attempt；旧 finally 不得关闭新 attempt 的加载屏障。
+    if (isCurrentInit(generation)) {
+      markRecordsLoadingDone();
+      useProgressStore.setState({ recordsLoaded: true });
+    }
   }
 }
 

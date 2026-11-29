@@ -21,7 +21,7 @@ export function VariantEloOverview() {
   return (
     <Card className="bg-[var(--felt)] border-[var(--walnut-border)]">
       <CardHeader className="pb-3">
-        <CardTitle className="font-display text-[17px] text-[var(--ivory)] tracking-wide">
+        <CardTitle as="h2" className="font-display text-[17px] text-[var(--ivory)] tracking-wide">
           {t('variant.eloOverview')}
         </CardTitle>
       </CardHeader>
@@ -31,6 +31,7 @@ export function VariantEloOverview() {
             const elo = eloByVariant[variant];
             const rank = getRankForScore(elo.overall);
             const isActive = variant === activeVariant;
+            const hasData = elo.gamesPlayed > 0;
 
             return (
               <button
@@ -50,13 +51,19 @@ export function VariantEloOverview() {
                     {t(`variant.name.${variant}`)}
                   </span>
                 </div>
-                <div className="font-numeric text-xl text-[var(--brass-bright)]">
-                  {elo.overall}
+                <div className="font-numeric text-xl text-[var(--ivory)]">
+                  {hasData ? elo.overall : '—'}
                 </div>
                 <div className="text-xs text-[var(--ivory-muted)] flex items-center gap-1">
-                  <RankIcon name={rank.name} size={14} />
-                  <span>{t(`progress.rank.${rank.name}.name`)}</span>
-                  {elo.gamesPlayed > 0 && <span>· {elo.gamesPlayed} {t('variant.gamesPlayed')}</span>}
+                  {hasData ? (
+                    <>
+                      <RankIcon name={rank.name} size={14} />
+                      <span>{t(`progress.rank.${rank.name}.name`)}</span>
+                      <span>· {elo.gamesPlayed} {t('variant.gamesPlayed')}</span>
+                    </>
+                  ) : (
+                    <span>{t('progress.variant.uncalibrated')}</span>
+                  )}
                 </div>
               </button>
             );

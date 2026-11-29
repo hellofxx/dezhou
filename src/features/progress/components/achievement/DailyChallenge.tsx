@@ -3,14 +3,17 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { Card, CardContent } from '@/shared/components/ui/card';
+import { FOCUS_RING } from '@/shared/components/ui/focusRing';
 import { Trophy, Flame, ArrowRight, CheckCircle2, Circle, Puzzle } from 'lucide-react';
 import { useProgress } from '../../hooks/useProgress';
 import { useProgressStore } from '../../store';
 import type { TrainingRecord } from '../../types';
+import type { TrainingModuleId } from '../../utils/moduleWeakness';
 // 今日任务卡：合并每日挑战（训练器引导）与每日谜题入口；streak 统一读 progress store
 // 依赖倒置：每日谜题完成状态经 achievementRegistry 查询，日期 key 复用 shared toLocalDateKey
 import { getAchievementSources } from '@/shared/stores/achievementRegistry';
 import { toLocalDateKey } from '@/shared/utils/toLocalDateKey';
+import { MODULE_PRACTICE_ROUTES } from '../../utils/moduleRoutes';
 
 interface DailyChallenge {
   id: string;
@@ -21,6 +24,12 @@ interface DailyChallenge {
   completed: boolean;
   reward: string;
 }
+
+const CHALLENGE_MODULES: Record<DailyChallenge['type'], TrainingModuleId> = {
+  'range': 'range-trainer',
+  'pot-odds': 'pot-odds',
+  'gto': 'gto-simulator',
+};
 
 /** 获取今年第几天 */
 function getDayOfYear(date: Date): number {
@@ -52,7 +61,7 @@ export function isDailyChallengeCompleted(
 
 /** 基于日期种子生成每日挑战 */
 function generateDailyChallenge(dateStr: string, dayOfYear: number): DailyChallenge {
-  const types: ('range' | 'pot-odds' | 'gto')[] = ['range', 'pot-odds', 'gto'];
+  const types: DailyChallenge['type'][] = ['range', 'pot-odds', 'gto'];
   const type = types[dayOfYear % 3]!;
   const counts = [15, 20, 25, 30];
   const accuracies = [70, 75, 80, 85];
@@ -93,11 +102,10 @@ export default function DailyChallenge() {
   const challenge = useMemo(() => generateDailyChallenge(dateStr, dayOfYear), [dateStr, dayOfYear]);
 
   // Check if today's challenge is completed（口径：今日累计题数与加权正确率达成为准）
+  const expectedModule = CHALLENGE_MODULES[challenge.type];
   const todayCompleted = useMemo(() => {
-    const types: string[] = ['range-trainer', 'pot-odds', 'gto-simulator'];
-    const expectedModule = types[dayOfYear % 3]!;
     return isDailyChallengeCompleted(records, expectedModule, dateStr, challenge.target);
-  }, [records, dateStr, dayOfYear, challenge]);
+  }, [records, dateStr, expectedModule, challenge]);
 
   const descriptionKey = challenge.type === 'range'
     ? 'dailyChallenge.rangeChallenge'
@@ -105,11 +113,7 @@ export default function DailyChallenge() {
       ? 'dailyChallenge.potOddsChallenge'
       : 'dailyChallenge.gtoChallenge';
 
-  const targetPath = challenge.type === 'range'
-    ? '/drill/range'
-    : challenge.type === 'pot-odds'
-      ? '/drill/odds'
-      : '/gto-simulator';
+  const targetPath = MODULE_PRACTICE_ROUTES[expectedModule];
 
   return (
     <Card className="bg-[var(--felt)] border-[var(--walnut-border)] h-full">
@@ -153,7 +157,7 @@ export default function DailyChallenge() {
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               onClick={() => navigate(targetPath)}
-              className="w-full flex items-center justify-center gap-2 py-2 rounded-md bg-[var(--brass-fill)] text-[var(--brass-fill-ink)] text-sm font-semibold hover:[background:var(--brass-fill-gradient-hover)] transition-colors"
+              className={`w-full min-h-11 flex items-center justify-center gap-2 py-2 rounded-md bg-[var(--brass-fill)] text-[var(--brass-fill-ink)] text-sm font-semibold hover:[background:var(--brass-fill-gradient-hover)] transition-colors ${FOCUS_RING}`}
             >
               {t('dailyChallenge.startChallenge')}
               <ArrowRight className="w-4 h-4" />
@@ -163,7 +167,7 @@ export default function DailyChallenge() {
           {/* 每日谜题入口行：与每日挑战统一为今日任务 */}
           <button
             onClick={() => navigate('/puzzle/daily')}
-            className="w-full flex items-center gap-2 pt-3 border-t border-[var(--walnut-border)]/60 text-left group mt-auto"
+            className={`w-full min-h-11 flex items-center gap-2 pt-3 border-t border-[var(--walnut-border)]/60 text-left group mt-auto ${FOCUS_RING}`}
           >
             {puzzleDone ? (
               <CheckCircle2 className="w-5 h-5 text-[var(--brass-bright)] shrink-0" />

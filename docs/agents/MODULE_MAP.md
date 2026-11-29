@@ -22,7 +22,7 @@
 | `help-center` | `HelpHome` | — | `help` | 6 | — | 12 |
 | `onboarding` | `OnboardingFlow` | — | `onboarding`, `rangeTrainer` | 9 | `progress` | 12 |
 | `pot-odds` | `OddsStation` | `store.ts（无 persist）` | `potOdds` | 16 | `progress` | 18 |
-| `progress` | `JourneyHome` | `store.ts（persist v18）` | `achievements`, `common`, `dailyChallenge`, `dashboard`, `downswing`, `elo`, `leaderboard`, `mood`, `nav`, `progress`, `rankUp`, `review`, `spacedRepetition`, `theory` | 71 | — | 92 |
+| `progress` | `JourneyHome` | `store.ts（persist v18）` | `achievements`, `common`, `dailyChallenge`, `dashboard`, `downswing`, `elo`, `leaderboard`, `mood`, `nav`, `progress`, `rankUp`, `review`, `spacedRepetition`, `theory` | 75 | — | 95 |
 | `puzzle-trainer` | `PuzzleStation` | `store.ts（persist v3）` | `feedback`, `puzzle` | 25 | `progress` | 19 |
 | `range-trainer` | `DrillHub` | `store.ts（无 persist）` | `common`, `feedback`, `rangeTrainer` | 15 | `progress` | 20 |
 | `strategy-academy` | `LessonRoute` | `store.ts（persist v8）` | `academy`, `drills`, `gto`, `potOdds`, `quickDrill`, `rangeTrainer`, `theory`, `variant` | 127 | `progress` | 135 |

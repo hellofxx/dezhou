@@ -5,7 +5,7 @@
  * - `persistRecord` 永不 reject；失败保留在内存（retainedInMemory）并进入待重试队列；
  * - `retryPendingRecords` 只重写 IDB（不重复 emit / 评分），成功后清空待重试态；
  * - 删除 / 清空会让在途写入变 cancelled，并对迟到落库做补偿删除（防复活）；
- * - cleanup 失败只标记 cleanup 来源，不清除 records 来源的失败态；
+ * - cleanup 返回被删 ID 时通知 store 同步内存；失败只标记 cleanup 来源；
  * - 初始化屏障 isRecordsLoading / markRecordsLoadingDone。
  *
  * 存储边界（recordDatabase）为替身：本文件只验证协调器语义。
@@ -17,7 +17,10 @@ import type { RecordPersistResult } from './recordPersistence';
 const dbMock = vi.hoisted(() => ({
   addIfAbsent: vi.fn(async (_record: unknown): Promise<'inserted' | 'exists'> => 'inserted'),
   delete: vi.fn(async (_id: string): Promise<void> => {}),
-  cleanup: vi.fn(async (_limit: number): Promise<number> => 0),
+  cleanup: vi.fn(async (_limit: number): Promise<{ removed: number; removedIds: string[] }> => ({
+    removed: 0,
+    removedIds: [],
+  })),
 }));
 
 vi.mock('./utils/recordDatabase', () => ({ recordDatabase: dbMock }));
@@ -66,7 +69,7 @@ beforeEach(() => {
   dbMock.delete.mockReset();
   dbMock.delete.mockResolvedValue(undefined);
   dbMock.cleanup.mockReset();
-  dbMock.cleanup.mockResolvedValue(0);
+  dbMock.cleanup.mockResolvedValue({ removed: 0, removedIds: [] });
 });
 
 afterEach(() => {
@@ -227,6 +230,40 @@ describe('删除 / 清空的防复活语义', () => {
   });
 });
 
+describe('cleanup 内存同步通知', () => {
+  it('cleanup 返回被删 ID 时通知注册 handler，并记录延迟加载墓碑', async () => {
+    const { coordinator } = await load();
+    const onCleanup = vi.fn();
+    coordinator.setRecordCleanupHandler(onCleanup);
+    dbMock.cleanup.mockResolvedValue({ removed: 1, removedIds: ['stale-1'] });
+
+    await coordinator.persistRecord(buildRecord('fresh-1'));
+    await flush();
+
+    expect(onCleanup).toHaveBeenCalledTimes(1);
+    expect(onCleanup).toHaveBeenCalledWith(['stale-1']);
+    expect(coordinator.isRecordRemoved('stale-1')).toBe(true);
+  });
+
+  it('cleanup handler 抛错不把已提交的裁剪上报为失败', async () => {
+    const { coordinator, status } = await load();
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const onCleanup = vi.fn(() => {
+      throw new Error('memory cleanup failed');
+    });
+    coordinator.setRecordCleanupHandler(onCleanup);
+    dbMock.cleanup.mockResolvedValue({ removed: 1, removedIds: ['stale-handler'] });
+
+    await coordinator.persistRecord(buildRecord('fresh-2'));
+    await flush();
+
+    expect(onCleanup).toHaveBeenCalledWith(['stale-handler']);
+    expect(coordinator.isRecordRemoved('stale-handler')).toBe(true);
+    expect(status.getPersistenceStatus().cleanup.active).toBe(false);
+    expect(warn).toHaveBeenCalled();
+  });
+});
+
 describe('cleanup 失败隔离', () => {
   it('cleanup 失败只标记 cleanup 来源，不清除仍需重试的 records 失败态', async () => {
     const { coordinator, status } = await load();
@@ -258,6 +295,16 @@ describe('初始化屏障', () => {
     coordinator.markRecordsLoadingDone();
     coordinator.markRecordsLoadingDone();
     expect(coordinator.isRecordsLoading()).toBe(false);
+  });
+
+  it('markRecordsLoadingStart 可在重试加载前重置屏障', async () => {
+    const { coordinator } = await load();
+    coordinator.markRecordsLoadingDone();
+    expect(coordinator.isRecordsLoading()).toBe(false);
+
+    coordinator.markRecordsLoadingStart();
+
+    expect(coordinator.isRecordsLoading()).toBe(true);
   });
 
   it('isPersistableRecord 拒收空会话与缺失 result', async () => {

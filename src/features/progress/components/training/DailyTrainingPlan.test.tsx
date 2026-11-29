@@ -16,7 +16,7 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, useLocation } from 'react-router-dom';
 import DailyTrainingPlan from './DailyTrainingPlan';
 import { generateCrossModuleDailyPlan } from '../../utils/dailyTrainingPlan';
 import type { DailyRecommendation } from '../../utils/dailyTrainingPlan';
@@ -50,6 +50,11 @@ function planWithTheoryReview(): DailyRecommendation[] {
 let container: HTMLDivElement;
 let root: Root;
 
+function LocationProbe() {
+  const location = useLocation();
+  return <div data-probe>{location.pathname}</div>;
+}
+
 beforeEach(() => {
   container = document.createElement('div');
   document.body.appendChild(container);
@@ -67,10 +72,28 @@ function renderPlan(recommendations: DailyRecommendation[]) {
     root.render(
       <MemoryRouter initialEntries={['/dashboard']}>
         <DailyTrainingPlan recommendations={recommendations} onDismiss={() => {}} />
+        <LocationProbe />
       </MemoryRouter>,
     );
   });
 }
+
+describe('每日计划空态', () => {
+  it('自由训练入口跳范围训练路由', async () => {
+    await setLanguage('zh');
+    renderPlan([]);
+    const freeTrain = Array.from(container.querySelectorAll('button')).find((button) =>
+      button.textContent?.includes('开始自由训练'),
+    );
+    expect(freeTrain).toBeTruthy();
+
+    act(() => {
+      freeTrain!.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    });
+
+    expect(container.querySelector('[data-probe]')?.textContent).toBe('/drill/range');
+  });
+});
 
 describe.each([
   { lng: 'zh' as const, title: /复习 1 个理论知识点/, reason: '理论复习' },

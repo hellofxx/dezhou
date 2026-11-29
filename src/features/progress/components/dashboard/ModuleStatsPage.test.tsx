@@ -56,12 +56,12 @@ function renderPage(moduleName = 'range-trainer') {
 }
 
 beforeEach(() => {
-  useProgressStore.setState({ records: [] });
+  useProgressStore.setState({ records: [], recordsLoaded: true });
 });
 
 afterEach(() => {
   cleanup();
-  useProgressStore.setState({ records: [] });
+  useProgressStore.setState({ records: [], recordsLoaded: true });
 });
 
 describe('ModuleStatsPage 单模块统计', () => {
@@ -118,15 +118,29 @@ describe('ModuleStatsPage 单模块统计', () => {
     expect(text).not.toContain('错误 0/1');
   });
 
-  it('模块无记录时四个区块均展示空态', () => {
+  it('模块无记录时四个区块均展示空态，准确率与平均用时不使用误导性零值', () => {
     const { container } = renderPage('gto-simulator');
     const text = container.textContent ?? '';
 
     expect(text).toContain('暂无训练数据');
     expect(text).toContain('暂无记录');
     expect(text).toContain('暂无数据');
-    // 空态下统计卡为 0
-    expect(text).toContain('0.0%');
+    expect(text).not.toContain('0.0%');
+    expect(text).not.toContain('0.0s');
+    expect(text.match(/—/g)).toHaveLength(2);
+  });
+
+  it('记录恢复期间只展示加载屏障，不渲染空态或零值统计', () => {
+    useProgressStore.setState({ recordsLoaded: false });
+    const { container, getByRole } = renderPage();
+
+    expect(getByRole('status').textContent).toContain('正在加载训练记录…');
+    expect(container.querySelector('.animate-pulse')).not.toBeNull();
+    expect(container.textContent).not.toContain('暂无训练数据');
+    expect(container.textContent).not.toContain('暂无记录');
+    expect(container.textContent).not.toContain('暂无数据');
+    expect(container.textContent).not.toContain('0.0%');
+    expect(container.textContent).not.toContain('0.0s');
   });
 
   it('三张统计卡走 shared StatCard（inline / lg / flat：数值在标签上、扁平边框）', () => {

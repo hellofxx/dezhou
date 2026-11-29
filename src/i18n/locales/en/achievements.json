@@ -3,6 +3,8 @@
   "wall": "Achievement Wall",
   "locked": "Locked",
   "unlocked": "Unlocked",
+  "lockedSr": "Locked.",
+  "unlockedSr": "Unlocked.",
   "progress": "{{current}}/{{total}} Unlocked",
   "newUnlock": "New Achievement!",
   "badges": {

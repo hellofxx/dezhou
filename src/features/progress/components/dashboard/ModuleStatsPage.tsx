@@ -15,6 +15,7 @@ import {
 } from 'recharts';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/components/ui/card';
 import { StatCard } from '@/shared/components/data-display/StatCard';
+import { ComponentSkeleton } from '@/shared/components/feedback/LoadingState';
 import { Target, Clock, BarChart3 } from 'lucide-react';
 import { useProgressStore } from '../../store';
 import { aggregateByDay } from '../../utils/statsAggregator';
@@ -29,6 +30,7 @@ export default function ModuleStatsPage({ moduleName, displayName }: ModuleStats
   const { t } = useTranslation();
   const navigate = useNavigate();
   const records = useProgressStore((s) => s.records);
+  const recordsLoaded = useProgressStore((s) => s.recordsLoaded);
 
   const moduleRecords = useMemo(
     () => records.filter((r) => r.module === moduleName).toSorted((a, b) => b.createdAt - a.createdAt),
@@ -37,15 +39,15 @@ export default function ModuleStatsPage({ moduleName, displayName }: ModuleStats
 
   const stats = useMemo(() => {
     if (moduleRecords.length === 0) {
-      return { sessions: 0, accuracy: 0, averageTime: 0 };
+      return { sessions: 0, accuracy: null, averageTime: null };
     }
     const totalQ = moduleRecords.reduce((s, r) => s + r.result.totalQuestions, 0);
     const totalC = moduleRecords.reduce((s, r) => s + r.result.correctAnswers, 0);
     const totalTime = moduleRecords.reduce((s, r) => s + r.result.averageTime * r.result.totalQuestions, 0);
     return {
       sessions: moduleRecords.length,
-      accuracy: totalQ > 0 ? totalC / totalQ : 0,
-      averageTime: totalQ > 0 ? totalTime / totalQ : 0,
+      accuracy: totalQ > 0 ? totalC / totalQ : null,
+      averageTime: totalQ > 0 ? totalTime / totalQ : null,
     };
   }, [moduleRecords]);
 
@@ -68,8 +70,15 @@ export default function ModuleStatsPage({ moduleName, displayName }: ModuleStats
   const recentTen = moduleRecords.slice(0, 10);
   const hasTrendData = trendData.some((d) => d.accuracy !== null);
 
-  return (
-    <div className="h-full overflow-auto">
+  return !recordsLoaded ? (
+    <div role="status" aria-live="polite" className="min-h-[320px]">
+      <span className="sr-only">{t('progress.loading')}</span>
+      <div aria-hidden="true">
+        <ComponentSkeleton />
+      </div>
+    </div>
+  ) : (
+    <div className="min-h-full">
       <div className="py-6 space-y-6">
         {/* Header */}
         <motion.div
@@ -103,7 +112,7 @@ export default function ModuleStatsPage({ moduleName, displayName }: ModuleStats
           <StatCard
             icon={<BarChart3 className="w-4 h-4 text-[var(--info)]" />}
             label={t('progress.moduleStats.accuracy')}
-            value={`${(stats.accuracy * 100).toFixed(1)}%`}
+            value={stats.accuracy === null ? '—' : `${(stats.accuracy * 100).toFixed(1)}%`}
             accent="gold"
             size="lg"
             layout="inline"
@@ -112,7 +121,7 @@ export default function ModuleStatsPage({ moduleName, displayName }: ModuleStats
           <StatCard
             icon={<Clock className="w-4 h-4 text-[var(--info)]" />}
             label={t('progress.moduleStats.avgTime')}
-            value={`${(stats.averageTime / 1000).toFixed(1)}s`}
+            value={stats.averageTime === null ? '—' : `${(stats.averageTime / 1000).toFixed(1)}s`}
             accent="gold"
             size="lg"
             layout="inline"
@@ -123,7 +132,7 @@ export default function ModuleStatsPage({ moduleName, displayName }: ModuleStats
         {/* Trend chart */}
         <Card className="bg-[var(--surface)] border-[var(--surface-raised)]">
           <CardHeader className="pb-2">
-            <CardTitle className="text-base text-[var(--ivory)]">{t('progress.moduleStats.accuracyTrend')}</CardTitle>
+            <CardTitle as="h3" className="text-base text-[var(--ivory)]">{t('progress.moduleStats.accuracyTrend')}</CardTitle>
           </CardHeader>
           <CardContent>
             {!hasTrendData ? (
@@ -170,7 +179,7 @@ export default function ModuleStatsPage({ moduleName, displayName }: ModuleStats
           {/* Recent 10 sessions */}
           <Card className="bg-[var(--surface)] border-[var(--surface-raised)]">
             <CardHeader className="pb-2">
-              <CardTitle className="text-base text-[var(--ivory)]">{t('progress.moduleStats.recentTen')}</CardTitle>
+              <CardTitle as="h3" className="text-base text-[var(--ivory)]">{t('progress.moduleStats.recentTen')}</CardTitle>
             </CardHeader>
             <CardContent>
               {recentTen.length === 0 ? (
@@ -202,7 +211,7 @@ export default function ModuleStatsPage({ moduleName, displayName }: ModuleStats
           {/* Weak spots */}
           <Card className="bg-[var(--surface)] border-[var(--surface-raised)]">
             <CardHeader className="pb-2">
-              <CardTitle className="text-base text-[var(--ivory)]">{t('progress.moduleStats.weakSpots')}</CardTitle>
+              <CardTitle as="h3" className="text-base text-[var(--ivory)]">{t('progress.moduleStats.weakSpots')}</CardTitle>
             </CardHeader>
             <CardContent>
               {weakHands.length === 0 ? (

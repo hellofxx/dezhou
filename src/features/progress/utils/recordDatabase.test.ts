@@ -5,7 +5,7 @@
  * - add 以 id 为主键 put，重复写入同 id 幂等覆盖；
  * - addIfAbsent 在同一事务内「判重 + 插入」，库内已有同 id 时返回 exists 且不覆盖；
  * - getAll 返回全部记录；delete 按 id 删除；clear 清空；
- * - cleanup(limit) 保留最近 N 条（按 createdAt 降序），返回被删除条数，且读 + 删同事务；
+ * - cleanup(limit) 保留最近 N 条（按 createdAt 降序），返回被删除条数与 ID，且读 + 删同事务；
  * - 事务成功只认 oncomplete：onerror / onabort 一律失败，绝不返回成功；
  * - open 被 blocked 时结束等待（不永久挂起），后续调用可重试。
  *
@@ -169,16 +169,16 @@ describe('recordDatabase（IndexedDB 训练记录持久层）', () => {
     expect(all.map((r) => r.id)).toEqual(['keep']);
   });
 
-  it('cleanup(limit) 保留最近 N 条并返回被删除条数', async () => {
+  it('cleanup(limit) 保留最近 N 条并返回被删除条数与 ID', async () => {
     await recordDatabase.add([
       buildRecord('oldest', 1000),
       buildRecord('middle', 2000),
       buildRecord('newest', 3000),
     ]);
 
-    const removed = await recordDatabase.cleanup(2);
+    const result = await recordDatabase.cleanup(2);
 
-    expect(removed).toBe(1);
+    expect(result).toEqual({ removed: 1, removedIds: ['oldest'] });
     const remaining = await recordDatabase.getAll();
     expect(remaining.map((r) => r.id).toSorted()).toEqual(['middle', 'newest']);
   });
@@ -186,19 +186,42 @@ describe('recordDatabase（IndexedDB 训练记录持久层）', () => {
   it('cleanup 在记录数未超限时不删除任何数据', async () => {
     await recordDatabase.add([buildRecord('a', 1000), buildRecord('b', 2000)]);
 
-    const removed = await recordDatabase.cleanup(1000);
+    const result = await recordDatabase.cleanup(1000);
 
-    expect(removed).toBe(0);
+    expect(result).toEqual({ removed: 0, removedIds: [] });
     expect(await recordDatabase.getAll()).toHaveLength(2);
   });
 
-  it('cleanup(0) 清空全部记录（读 + 删同事务）', async () => {
+  it('cleanup(0) 清空全部记录并返回全部被删 ID（读 + 删同事务）', async () => {
     await recordDatabase.add([buildRecord('a', 1000), buildRecord('b', 2000)]);
 
-    const removed = await recordDatabase.cleanup(0);
+    const result = await recordDatabase.cleanup(0);
 
-    expect(removed).toBe(2);
+    expect(result).toEqual({ removed: 2, removedIds: ['b', 'a'] });
     expect(await recordDatabase.getAll()).toEqual([]);
+  });
+
+  it('cleanup 删除同步抛错时 abort 并 reject，不返回裁剪结果', async () => {
+    await recordDatabase.add([buildRecord('a', 1000), buildRecord('b', 2000)]);
+    const originalDelete = IDBObjectStore.prototype.delete;
+    const deleteSpy = vi.spyOn(IDBObjectStore.prototype, 'delete').mockImplementation(function (
+      this: IDBObjectStore,
+      key: IDBKeyRange | IDBValidKey,
+    ) {
+      if (key === 'a') throw new Error('sync delete failed');
+      return originalDelete.call(this, key);
+    });
+
+    try {
+      await expect(recordDatabase.cleanup(0)).rejects.toThrow(
+        /transaction|abort|sync delete failed/i,
+      );
+    } finally {
+      deleteSpy.mockRestore();
+    }
+
+    const remaining = await recordDatabase.getAll();
+    expect(remaining.map((r) => r.id).toSorted()).toEqual(['a', 'b']);
   });
 
   it('clear 清空全部记录', async () => {

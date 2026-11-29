@@ -1,9 +1,9 @@
 import { describe, it, expect, afterEach, beforeEach } from 'vitest';
-import { render, cleanup } from '@testing-library/react';
+import { render, cleanup, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import DrillHub from './DrillHub';
 import { useProgressStore } from '@/features/progress/store';
-import type { TrainingRecord } from '@/features/progress/types';
+import { TRAINING_MODULE_IDS, type TrainingRecord } from '@/features/progress';
 
 /**
  * DrillHub 训练枢纽（jsdom）。
@@ -11,8 +11,9 @@ import type { TrainingRecord } from '@/features/progress/types';
  * 契约：
  * - 四张训练台分别链接到二级站（/drill/range、/drill/odds、/gto-simulator、/drill/puzzle）；
  * - `?mode=` 命中对应卡（data-active + aria-current），未知值不高亮；
- * - 「今日弱项」按题量加权找最弱模块，题量不足时降级为空态文案；
- * - 弱项入口只链到 /progress?tab=overview（不嵌入跨模块组件）。
+ * - 「今日优先补强」复用 progress 近 30 天弱项快照，加载完成前不显示入口；
+ * - 弱项入口深链到 /progress?tab=overview&focus=<module>#module-stats，
+ *   当前模式有效时保留 fromMode。
  */
 
 const DRILL_ROUTES = ['/drill/range', '/drill/odds', '/gto-simulator', '/drill/puzzle'];
@@ -50,12 +51,12 @@ function renderHub(entry = '/drill') {
 }
 
 beforeEach(() => {
-  useProgressStore.setState({ records: [] });
+  useProgressStore.setState({ records: [], recordsLoaded: true });
 });
 
 afterEach(() => {
   cleanup();
-  useProgressStore.setState({ records: [] });
+  useProgressStore.setState({ records: [], recordsLoaded: false });
 });
 
 describe('DrillHub 训练枢纽', () => {
@@ -84,27 +85,101 @@ describe('DrillHub 训练枢纽', () => {
     expect(container.querySelectorAll('[data-active="true"]')).toHaveLength(0);
   });
 
-  it('题量充足时给出最弱模块，并链到弱项分析', () => {
+  it('记录加载中展示加载态且不显示弱项 CTA', () => {
+    useProgressStore.setState({
+      recordsLoaded: false,
+      records: [buildRecord('loading', 4, 10, 'range-trainer')],
+    });
+
+    renderHub();
+
+    const status = screen.getByRole('status');
+    expect(status.getAttribute('aria-live')).toBe('polite');
+    expect(status.textContent).toContain('正在读取训练记录…');
+    expect(screen.queryByRole('link', { name: '查看弱项分析' })).toBeNull();
+  });
+
+  it('无足量记录时展示弱项空态且不显示 CTA', () => {
+    const { container } = renderHub();
+
+    expect(container.textContent ?? '').toContain('近 30 天完成至少 10 题后');
+    expect(screen.queryByRole('link', { name: '查看弱项分析' })).toBeNull();
+  });
+
+  it('题量充足时按加权正确率给出最弱模块，并深链到弱项分析', () => {
     useProgressStore.setState({
       records: [
-        buildRecord('a', 9, 10, 'range-trainer'),
-        buildRecord('b', 4, 10, 'pot-odds'),
+        buildRecord('range-a', 9, 10, 'range-trainer'),
+        buildRecord('range-b', 0, 10, 'range-trainer'),
+        buildRecord('odds', 4, 10, 'pot-odds'),
         // 题量不足 10，不参与弱项判定
-        buildRecord('c', 0, 3, 'puzzle-trainer'),
+        buildRecord('puzzle', 0, 3, 'puzzle-trainer'),
       ],
     });
 
     const { container } = renderHub();
     const text = container.textContent ?? '';
+    const cta = screen.getByRole('link', { name: '查看弱项分析' });
 
     expect(text).toContain('赔率计算器');
     expect(text).toContain('40%');
-    expect(container.querySelector('a[href="/progress?tab=overview"]')).toBeTruthy();
+    expect(cta.getAttribute('href')).toBe(
+      '/progress?tab=overview&focus=pot-odds#module-stats',
+    );
   });
 
-  it('无记录时展示弱项空态', () => {
-    const { container } = renderHub();
+  it('理论与学院模块即使正确率最低也不参与训练弱项判定', () => {
+    useProgressStore.setState({
+      records: [
+        buildRecord('theory', 0, 100, 'theory-academy'),
+        buildRecord('academy', 0, 100, 'strategy-academy'),
+        buildRecord('odds', 5, 10, 'pot-odds'),
+      ],
+    });
 
-    expect(container.textContent ?? '').toContain('完成几轮训练后');
+    const { container } = renderHub();
+    const text = container.textContent ?? '';
+    const cta = screen.getByRole('link', { name: '查看弱项分析' });
+
+    expect(text).toContain('赔率计算器');
+    expect(text).toContain('50%');
+    expect(text).not.toContain('理论地图');
+    expect(text).not.toContain('实战地图');
+    expect(cta.getAttribute('href')).toBe(
+      '/progress?tab=overview&focus=pot-odds#module-stats',
+    );
+  });
+
+  it.each(TRAINING_MODULE_IDS)('%s 为最弱模块时深链到对应模块统计', (module) => {
+    useProgressStore.setState({ records: [buildRecord('weak', 4, 10, module)] });
+
+    renderHub();
+    const cta = screen.getByRole('link', { name: '查看弱项分析' });
+
+    expect(cta.getAttribute('href')).toBe(
+      `/progress?tab=overview&focus=${module}#module-stats`,
+    );
+  });
+
+  it('当前模式有效时在弱项深链中保留 fromMode', () => {
+    useProgressStore.setState({ records: [buildRecord('weak', 4, 10, 'range-trainer')] });
+
+    renderHub('/drill?mode=odds');
+    const cta = screen.getByRole('link', { name: '查看弱项分析' });
+
+    expect(cta.getAttribute('href')).toBe(
+      '/progress?tab=overview&focus=range-trainer&fromMode=odds#module-stats',
+    );
+  });
+
+  it('当前 mode 未知时不在弱项深链中追加 fromMode', () => {
+    useProgressStore.setState({ records: [buildRecord('weak', 4, 10, 'range-trainer')] });
+
+    renderHub('/drill?mode=unknown');
+    const cta = screen.getByRole('link', { name: '查看弱项分析' });
+
+    expect(cta.getAttribute('href')).toBe(
+      '/progress?tab=overview&focus=range-trainer#module-stats',
+    );
   });
 });

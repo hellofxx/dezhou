@@ -39,7 +39,7 @@ export default function AccuracyChart({ dailyStats }: AccuracyChartProps) {
     >
       <Card className="bg-[var(--surface)] border-[var(--walnut-border)] h-full flex flex-col">
         <CardHeader className="pb-2">
-          <CardTitle className="font-display text-[15px] text-[var(--ivory)] tracking-wide">
+          <CardTitle as="h2" className="font-display text-[15px] text-[var(--ivory)] tracking-wide">
             {t('progress.chart.accuracyTrend')}
           </CardTitle>
         </CardHeader>

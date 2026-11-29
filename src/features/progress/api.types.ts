@@ -32,6 +32,7 @@ export interface ProgressReadModel {
   readonly lastQuickDrillDate: string | null;
   readonly quickDrillBest: QuickDrillBestRecord | null;
   readonly records: TrainingRecord[];
+  readonly recordsLoaded: boolean;
   getStatsSummary(): StatsSummary;
   getLearningWeakness(): LearningWeaknessSnapshot;
 }

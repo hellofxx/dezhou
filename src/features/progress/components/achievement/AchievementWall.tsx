@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, type RefObject } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -8,6 +8,7 @@ import {
   DialogTitle,
   DialogDescription,
 } from '@/shared/components/ui/dialog';
+import { FOCUS_RING } from '@/shared/components/ui/focusRing';
 import { transitionFast } from '@/shared/utils/motion';
 import {
   ACHIEVEMENTS,
@@ -21,6 +22,7 @@ import { useProgressStore } from '../../store';
 interface AchievementWallProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  returnFocusRef?: RefObject<HTMLElement | null>;
 }
 
 const CATEGORY_TABS: { key: AchievementCategory; icon: string }[] = [
@@ -38,7 +40,11 @@ const TIER_COLORS: Record<AchievementTier, string> = {
   diamond: 'var(--poker-frost)',
 };
 
-export default function AchievementWall({ open, onOpenChange }: AchievementWallProps) {
+export default function AchievementWall({
+  open,
+  onOpenChange,
+  returnFocusRef,
+}: AchievementWallProps) {
   const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState<AchievementCategory>('learning');
 
@@ -55,7 +61,16 @@ export default function AchievementWall({ open, onOpenChange }: AchievementWallP
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl max-h-[85vh] bg-[var(--felt)] border-[var(--brass)]/40 rounded-[var(--radius-lg)] overflow-hidden flex flex-col">
+      <DialogContent
+        onCloseAutoFocus={(event) => {
+          const target = returnFocusRef?.current;
+          const focusTarget = target?.isConnected ? target : document.getElementById('main-content');
+          if (!focusTarget) return;
+          event.preventDefault();
+          focusTarget.focus();
+        }}
+        className="max-w-2xl max-h-[85vh] bg-[var(--felt)] border-[var(--brass)]/40 rounded-[var(--radius-lg)] overflow-hidden flex flex-col"
+      >
         <DialogHeader className="px-6 pt-6 pb-4 shrink-0">
           <DialogTitle className="text-[var(--ivory)] text-xl flex items-center gap-2">
             <span>🏆</span>
@@ -74,14 +89,19 @@ export default function AchievementWall({ open, onOpenChange }: AchievementWallP
         </DialogHeader>
 
         {/* Category tabs */}
-        <div className="flex gap-1 px-6 pb-3 shrink-0 border-b border-[var(--walnut-border)]">
+        <div
+          role="group"
+          aria-label={t('achievements.title')}
+          className="flex gap-1 px-6 pb-3 shrink-0 border-b border-[var(--walnut-border)]"
+        >
           {CATEGORY_TABS.map((tab) => (
             <button
               key={tab.key}
               onClick={() => setActiveTab(tab.key)}
-              className={`flex-1 py-2 px-3 rounded-t-md text-sm font-medium transition-all ${
+              aria-pressed={activeTab === tab.key}
+              className={`flex-1 min-h-11 py-2 px-3 rounded-t-md text-sm font-medium transition-all ${
                 activeTab === tab.key
-                  ? 'bg-[var(--brass)]/15 text-[var(--brass-bright)] border-b-2 border-[var(--brass-bright)]'
+                  ? 'bg-[var(--brass)]/15 text-[var(--ivory)] border-b-2 border-[var(--brass-bright)]'
                   : 'text-[var(--ivory-muted)] hover:text-[var(--ivory)] hover:bg-[var(--walnut-light)]/30'
               }`}
             >
@@ -92,7 +112,12 @@ export default function AchievementWall({ open, onOpenChange }: AchievementWallP
         </div>
 
         {/* Achievement grid */}
-        <div className="flex-1 overflow-y-auto px-6 py-4">
+        <div
+          role="region"
+          aria-label={t('achievements.wall')}
+          tabIndex={0}
+          className={`flex-1 overflow-y-auto px-6 py-4 ${FOCUS_RING}`}
+        >
           <AnimatePresence mode="wait">
             <motion.div
               key={activeTab}
@@ -153,16 +178,15 @@ function AchievementCard({ achievement, unlocked, unlockDate }: AchievementCardP
 
         {/* Info */}
         <div className="flex-1 min-w-0">
-          <div
-            className={`text-sm font-semibold truncate ${
-              unlocked ? 'text-[var(--ivory)]' : 'text-[var(--ivory-dim)]'
-            }`}
-          >
+          <div className="text-sm font-semibold truncate text-[var(--ivory)]">
             {t(achievement.title)}
           </div>
-          <div className="text-xs text-[var(--ivory-muted)] mt-0.5 line-clamp-2">
+          <div className="text-xs text-[var(--ivory)] mt-0.5 line-clamp-2">
             {t(achievement.description)}
           </div>
+          <span className="sr-only">
+            {t(unlocked ? 'achievements.unlockedSr' : 'achievements.lockedSr')}
+          </span>
 
           {/* Reward info */}
           {achievement.reward && (

@@ -186,18 +186,23 @@ for (const label of ['手牌范围训练', '赔率计算器', 'GTO 模拟器', '
     expect(container.querySelectorAll('.last-training-badge')).toHaveLength(0);
   });
 
-  it('点击模块卡跳转到对应路由', () => {
+  it.each([
+    ['手牌范围训练', '/drill/range'],
+    ['赔率计算器', '/drill/odds'],
+    ['GTO 模拟器', '/gto-simulator'],
+    ['扑克谜题', '/drill/puzzle'],
+  ])('点击「%s」模块卡跳转到 %s', (label, route) => {
     renderGrid();
 
-    const potOdds = Array.from(container.querySelectorAll('.module-card')).find((el) =>
-      el.textContent?.includes('赔率计算器'),
+    const card = Array.from(container.querySelectorAll('.module-card')).find((el) =>
+      el.textContent?.includes(label),
     );
-    expect(potOdds).toBeTruthy();
+    expect(card).toBeTruthy();
     act(() => {
-      potOdds!.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      card!.dispatchEvent(new MouseEvent('click', { bubbles: true }));
     });
 
-    expect(container.querySelector('[data-probe]')?.textContent).toBe('/drill/odds');
+    expect(container.querySelector('[data-probe]')?.textContent).toBe(route);
   });
 
   it('课程卡跳转课程枢纽 /lesson，不回旧 /academy 首页', () => {

@@ -12,6 +12,8 @@ import { getAcademyDataSource } from '@/shared/stores/academyDataSourceRegistry'
 import type { AcademyLessonMeta } from '@/shared/types/academyDataSource';
 import { buildTheoryChapterRecommendation, buildTheoryReviewRecommendation, findNextTheoryChapter } from './theoryPlanRecommendations';
 import { isTheoryReviewItem } from '@/shared/utils/academySrs';
+import { MODULE_PRACTICE_ROUTES } from './moduleRoutes';
+import type { TrainingModuleId } from './moduleWeakness';
 
 /** 推荐项公共字段 */
 interface BaseRecommendation {
@@ -87,12 +89,7 @@ export type DailyRecommendation =
   | QuizPracticeRecommendation
   | GtoPracticeRecommendation;
 
-// 模块路由映射
-const MODULE_ROUTES: Record<string, string> = {
-  'range-trainer': '/drill/range',
-  'pot-odds': '/drill/odds',
-  'gto-simulator': '/gto-simulator',
-};
+type WeakModule = Extract<TrainingModuleId, 'range-trainer' | 'pot-odds'>;
 
 /**
  * 计算各模块正确率
@@ -127,12 +124,12 @@ function findNextLesson(completedLessons: readonly string[]): AcademyLessonMeta 
 /**
  * 获取最薄弱的模块
  */
-function getWeakestModule(accuracyMap: Map<string, number>): string | null {
-  let weakest: string | null = null;
+function getWeakestModule(accuracyMap: Map<string, number>): WeakModule | null {
+  let weakest: WeakModule | null = null;
   let lowestAccuracy = 1;
 
   // 只考虑可训练的模块
-  const trainableModules = ['range-trainer', 'pot-odds'];
+  const trainableModules: readonly WeakModule[] = ['range-trainer', 'pot-odds'];
 
   for (const module of trainableModules) {
     const accuracy = accuracyMap.get(module);
@@ -264,7 +261,7 @@ export function generateCrossModuleDailyPlan(
         ? 'dashboard.dataPlan.descWeakAccuracy'
         : 'dashboard.dataPlan.descWeakNone',
       descParams: accuracy !== undefined ? { accuracy: Math.round(accuracy * 100) } : undefined,
-      route: MODULE_ROUTES[weakestModule] || '/drill/range',
+      route: MODULE_PRACTICE_ROUTES[weakestModule],
       priority: 'medium',
       estimatedTime: '10 min',
       reason: 'weakSpot',
@@ -274,8 +271,8 @@ export function generateCrossModuleDailyPlan(
 
   // 5. 多样性 — 确保推荐覆盖不同模块
   const availableModules = [
-    { module: 'range-trainer', type: 'range-quiz' as const, title: 'dashboard.dataPlan.titlePracticeRange', route: '/drill/range', time: '10 min' },
-    { module: 'pot-odds', type: 'pot-odds-quiz' as const, title: 'dashboard.dataPlan.titlePracticeOdds', route: '/drill/odds', time: '10 min' },
+    { module: 'range-trainer', type: 'range-quiz' as const, title: 'dashboard.dataPlan.titlePracticeRange', route: MODULE_PRACTICE_ROUTES['range-trainer'], time: '10 min' },
+    { module: 'pot-odds', type: 'pot-odds-quiz' as const, title: 'dashboard.dataPlan.titlePracticeOdds', route: MODULE_PRACTICE_ROUTES['pot-odds'], time: '10 min' },
   ];
 
   for (const item of availableModules) {
@@ -307,7 +304,7 @@ export function generateCrossModuleDailyPlan(
       title: 'dashboard.dataPlan.titleGtoChallenge',
       description: 'dashboard.dataPlan.descStreakChallenge',
       descParams: { streak },
-      route: '/gto-simulator',
+      route: MODULE_PRACTICE_ROUTES['gto-simulator'],
       priority: 'low',
       estimatedTime: '20 min',
       reason: 'streakReward',

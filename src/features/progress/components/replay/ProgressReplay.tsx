@@ -53,7 +53,7 @@ export default function ProgressReplay() {
     >
       <Card className="bg-[var(--felt)] border-[var(--walnut-border)]">
         <CardHeader className="pb-3">
-          <CardTitle className="font-display text-[17px] text-[var(--ivory)] tracking-wide flex items-center gap-2">
+          <CardTitle as="h2" className="font-display text-[17px] text-[var(--ivory)] tracking-wide flex items-center gap-2">
             <TrendingUp className="w-4 h-4 text-[var(--brass-bright)]" />
             {t('dashboard.progressReplay.title')}
           </CardTitle>

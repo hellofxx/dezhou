@@ -37,7 +37,10 @@ const dbMock = vi.hoisted(() => ({
   addIfAbsent: vi.fn(async (_record: unknown): Promise<'inserted' | 'exists'> => 'inserted'),
   delete: vi.fn(async (_id: string): Promise<void> => {}),
   clear: vi.fn(async (): Promise<void> => {}),
-  cleanup: vi.fn(async (_limit: number): Promise<number> => 0),
+  cleanup: vi.fn(async (_limit: number): Promise<{ removed: number; removedIds: string[] }> => ({
+    removed: 0,
+    removedIds: [],
+  })),
   getAll: vi.fn(async (): Promise<unknown[]> => []),
 }));
 
@@ -145,6 +148,8 @@ beforeEach(() => {
   dbMock.addIfAbsent.mockResolvedValue('inserted');
   dbMock.clear.mockReset();
   dbMock.clear.mockResolvedValue(undefined);
+  dbMock.cleanup.mockReset();
+  dbMock.cleanup.mockResolvedValue({ removed: 0, removedIds: [] });
   handsMock.loadAllHands.mockReset();
   handsMock.loadAllHands.mockResolvedValue([]);
   handsMock.saveAllHands.mockReset();
@@ -374,6 +379,7 @@ describe('SettingsPage 数据管理 · 导入', () => {
     seedStore({ records: [buildRecord('dup-1')] });
     dbMock.addIfAbsent.mockImplementation(async (record: unknown) => {
       const id = (record as { id: string }).id;
+      if (id === 'dup-1') return 'exists';
       if (id === 'fail-1') throw new DOMException('quota', 'QuotaExceededError');
       return 'inserted';
     });
