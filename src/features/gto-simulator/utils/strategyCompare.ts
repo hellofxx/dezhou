@@ -1,7 +1,6 @@
 import type { Card } from '@/shared/types/poker';
 import type { Decision } from '@/shared/types/action';
 import { ActionType } from '@/shared/types/action';
-import i18n from '@/i18n/config';
 import type { HandStrategy } from '../types';
 // P1C-10：isOptimal 边界与五级反馈阈值统一（只读引用 shared 常量，不修改 shared）
 import { GRADE_THRESHOLDS } from '@/shared/types/decisionFeedback';
@@ -336,10 +335,10 @@ type TranslateFn = (key: string, params?: Record<string, unknown>) => string;
 /**
  * 比较用户决策与 GTO 最优策略（含真实 EV 计算）
  *
- * explanation 按当前语言生成（经 t 翻译，缺省用全局 i18n 实例）。
+ * explanation 按当前语言生成（t 由调用方显式注入，不读取全局 i18n 配置）。
  * 说明：该文案为即时反馈、不持久化，语言切换后新答题即用新语言生成。
  * 参数顺序固定为 decision / strategy / pot / equity / call / heroInvested / t；
- * heroInvested 必填，翻译函数始终位于末位。
+ * heroInvested 与翻译函数均必填，翻译函数始终位于末位。
  */
 export function compareDecision(
   userAction: Decision,
@@ -348,7 +347,7 @@ export function compareDecision(
   heroEquity: number = 0.5,
   callAmount: number = 1,
   heroInvested: number,
-  t: TranslateFn = (key, params) => i18n.t(key, params)
+  t: TranslateFn
 ): CompareResult {
   const { userEV, optimalEV, evLoss } = computeDecisionEVs(
     userAction.action, userAction.amount, gtoStrategy, heroEquity, potSize, callAmount, heroInvested

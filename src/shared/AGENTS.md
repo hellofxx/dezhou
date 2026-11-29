@@ -31,8 +31,9 @@ src/shared/
 ├─ constants/        # app / headsUpRules / mentorStyles / poker
 ├─ data/             # opponentProfiles（对手画像，gto-simulator / strategy-academy 消费）
 ├─ hooks/            # useIsMobile / useRovingGridNav
-├─ stores/           # trainingEvents（事件总线）/ debugMode（调试解锁）/
-│                    # achievementRegistry / academyDataSourceRegistry / theoryDataSourceRegistry
+├─ stores/           # debugMode（调试解锁）/ achievementRegistry /
+│                    # academyDataSourceRegistry / theoryDataSourceRegistry /
+│                    # handHistoryDatabase（牌局 IDB 唯一契约）
 ├─ types/            # academy / academyDataSource / achievementDataSource / action / common /
 │                    # decisionFeedback / elo / mentor / opponent / poker / position / quiz /
 │                    # theoryDataSource / training / variantRules
@@ -50,7 +51,7 @@ src/shared/
 - `components/layout/SectionLabel`：section / panel 标题统一件（`as` / `icon` / `count` / `id` / `className`，不产 h1）
 - `components/system/ErrorBoundary`：全站错误兜底，脱离布局渲染（`<h1>` 在 `pageHeadingGuard` allowlist 登记）
 - `utils/`：`cn` / `formatters` / `toLocalDateKey` / `handClassifier` / `rangeParser` / `deck` / `seededShuffle`（随机与数值判定底座）/ `optionOrder`（选项排序策略唯一实现）/ `academySrs`（两院题级 SRS + `isTheoryReviewItem`）/ `academyJourneyGroups` / `academyJourneyProgress`（四段旅程与下一课，progress + strategy 共用）/ `academyQuizBank` / `academyQuizDraw` / `academyTakeaway`（要点卡自动装配）/ `academyVariantRules` / `motion` / `spacedRepetition` / `localStorageStub` / `persistShape`
-- `stores/`：`trainingEvents`（训练事件总线）、`debugMode`（调试解锁，唯一独立 persist store）、`achievementRegistry` / `academyDataSourceRegistry` / `theoryDataSourceRegistry`（注册表）
+- `stores/`：`debugMode`（调试解锁，唯一独立 persist store）、`achievementRegistry` / `academyDataSourceRegistry` / `theoryDataSourceRegistry`（注册表）、`handHistoryDatabase`（牌局 IndexedDB 唯一打开/事务契约，hand-history 与 progress 备份共同消费）
 
 > 已迁出本层的常见误解项：`pokerMath` 在 `pot-odds/utils/`；`sanitizeReviewLabel` 在 `progress/utils/`；`academyMastery` 在 `strategy-academy/utils/`（单消费回迁）；`ResultSummary` 在 `gto-simulator/components/`；`TableRail` 在 `src/layouts/`；`moduleLabels` / `useModuleLabel` / `useAcademyDataSource` / `ability` 在 `progress/`。本层不存在 `elo` / `handRanking` / `shareCard` / `soundManager` / `quizOrder` 工具与 `utils/index.ts` barrel。
 
@@ -60,6 +61,7 @@ src/shared/
 - **唯一 facade 例外**：`@/shared/components/academy` 保留 barrel —— 理论 / 策略两院按组消费，行为与文案由各自薄包装保持；新增学院组件必须同时补 `index.ts` 导出
 - 不新增其他目录级 barrel / `index.ts`（`utils/index.ts` 已删除，勿恢复）；`types` 也不做汇总 barrel
 - shared 内部引用用相对路径（同层工具间），跨层用 `@/shared/*` 别名
+- shared 生产代码禁止 import `@/i18n/**`；错误边界与纯函数需要翻译时由平台/调用方注入 `t`
 
 ## 组件基础件契约（2026-11）
 

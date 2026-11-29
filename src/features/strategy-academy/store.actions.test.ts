@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createLocalStorageStub } from '@/shared/utils/localStorageStub';
 import type { TrainingRecord } from '@/shared/types/training';
+import { createReviewItem } from '@/shared/utils/spacedRepetition';
 
 /**
  * strategy-academy store 课程/练习 action 契约：
@@ -42,7 +43,7 @@ describe('strategy-academy store actions', () => {
 
   async function load() {
     const storeMod = await import('./store');
-    const eventsMod = await import('@/shared/stores/trainingEvents');
+    const eventsMod = await import('@/features/progress/utils/completeLearning');
     return { ...storeMod, ...eventsMod };
   }
 
@@ -152,6 +153,29 @@ describe('strategy-academy store actions', () => {
     });
   });
 
+  it('quick-drill 完成保留 reviewItems 回写并标记统一学习动作', async () => {
+    const { useAcademyStore, trainingEvents } = await load();
+    const { useProgressStore } = await import('@/features/progress/store');
+    useProgressStore.setState({ reviewItems: [] });
+    const reviewItem = createReviewItem('odds:quick-review', '赔率复习', 'odds', {
+      source: 'odds',
+      front: 'odds.front',
+    });
+    const received: TrainingRecord[] = [];
+    const unsubscribe = trainingEvents.subscribe((record) => received.push(record));
+
+    useAcademyStore.getState().recordPracticeScore(
+      makePracticeResult({ lessonId: 'quick-drill' }) as never,
+      'quick-drill',
+      [reviewItem],
+    );
+    unsubscribe();
+
+    expect(useProgressStore.getState().reviewItems).toEqual([reviewItem]);
+    expect(received).toHaveLength(1);
+    expect(received[0]?.learningAction).toBe('quick-drill');
+  });
+
   it('practiceResults 只保留最近 200 条', async () => {
     const { useAcademyStore } = await load();
     const seeded = Array.from({ length: 199 }, (_, i) =>
@@ -170,7 +194,7 @@ describe('strategy-academy store actions', () => {
     expect(results.some((r) => r.lessonId === 'seed-0')).toBe(false);
   });
 
-  it('基础入门步骤推进 / 完成事件 / 重置', async () => {
+  it('基础入门步骤推进 / 不伪造训练记录 / 重置', async () => {
     const { useAcademyStore, trainingEvents } = await load();
     const received: TrainingRecord[] = [];
     const unsubscribe = trainingEvents.subscribe((record) => received.push(record));
@@ -183,8 +207,7 @@ describe('strategy-academy store actions', () => {
     const basics = useAcademyStore.getState().basicsProgress;
     expect(basics.completed).toBe(true);
     expect(basics.completedAt).toBe(Date.now());
-    expect(received).toHaveLength(1);
-    expect(received[0]!.mode).toBe('basics');
+    expect(received).toEqual([]);
 
     useAcademyStore.getState().resetBasics();
     expect(useAcademyStore.getState().basicsProgress).toEqual({

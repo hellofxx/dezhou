@@ -3,7 +3,7 @@
  *
  * 覆盖契约：
  *  - 策略查找：命中 preflop 权威表 / 未覆盖 spot 返回 null（禁止降级为 open）
- *  - 记录器：ELO（postflop 维度）、SRS（复习项新建 vs 更新）、Emotion（连错计数）
+ *  - 统一逐题记录器：ELO（postflop 维度）、SRS（复习项新建 vs 更新）、Emotion（连错计数）
  *  - buildGtoFeedback：evLoss → 五级 grade 映射与字段透传
  *  - getEasyGTOScenario：末题简单场景（BTN AA 纯 raise、描述存 i18n key）
  */
@@ -24,9 +24,7 @@ import { calculateEVFromAction } from '../utils/strategyCompare';
 import { getPreflopHandStrategy } from '../utils/spotKey';
 import {
   useGTOComparison,
-  useGtoEloRecorder,
-  useGtoSrsRecorder,
-  useGtoEmotionRecorder,
+  useGtoLearningRecorder,
   buildGtoFeedback,
   getEasyGTOScenario,
 } from './useGTOComparison';
@@ -159,14 +157,15 @@ describe('getEasyGTOScenario 末题简单场景', () => {
   });
 });
 
-describe('useGtoEloRecorder（postflop 维度）', () => {
+describe('useGtoLearningRecorder（postflop 维度）', () => {
   beforeEach(resetProgress);
 
   it('答对且难度为字符串档位时 postflop 上升、gamesPlayed +1', () => {
     const before = standardElo();
-    const { result } = renderHook(() => useGtoEloRecorder());
+    const scenario = getEasyGTOScenario(0);
+    const { result } = renderHook(() => useGtoLearningRecorder());
 
-    act(() => result.current(true, 'beginner'));
+    act(() => result.current(scenario, true, 1000, 'elo-beginner', 'beginner'));
 
     const after = standardElo();
     expect(after.postflop).toBeGreaterThan(before.postflop);
@@ -177,9 +176,10 @@ describe('useGtoEloRecorder（postflop 维度）', () => {
 
   it('答错且难度越界时被钳制到 [0,1]，postflop 下降', () => {
     const before = standardElo();
-    const { result } = renderHook(() => useGtoEloRecorder());
+    const scenario = getEasyGTOScenario(0);
+    const { result } = renderHook(() => useGtoLearningRecorder());
 
-    act(() => result.current(false, 1.5));
+    act(() => result.current(scenario, false, 1000, 'elo-clamp', 1.5));
 
     const after = standardElo();
     expect(after.postflop).toBeLessThan(before.postflop);
@@ -188,23 +188,24 @@ describe('useGtoEloRecorder（postflop 维度）', () => {
 
   it('缺省难度时按当前 postflop ELO 推断（仍能完成更新）', () => {
     const before = standardElo();
-    const { result } = renderHook(() => useGtoEloRecorder());
+    const scenario = getEasyGTOScenario(0);
+    const { result } = renderHook(() => useGtoLearningRecorder());
 
-    act(() => result.current(true));
+    act(() => result.current(scenario, true, 1000, 'elo-default'));
 
     expect(standardElo().gamesPlayed).toBe(before.gamesPlayed + 1);
     expect(standardElo().postflop).not.toBe(before.postflop);
   });
 });
 
-describe('useGtoSrsRecorder（复习项）', () => {
+describe('useGtoLearningRecorder（复习项）', () => {
   beforeEach(resetProgress);
 
   it('首次答题新建复习项：稳定 id + 静态 key 载荷 + quality 5', () => {
     const scenario = getEasyGTOScenario(0);
-    const { result } = renderHook(() => useGtoSrsRecorder());
+    const { result } = renderHook(() => useGtoLearningRecorder());
 
-    act(() => result.current(scenario, true, 1000));
+    act(() => result.current(scenario, true, 1000, 'srs-new'));
 
     const items = useProgressStore.getState().reviewItems;
     expect(items).toHaveLength(1);
@@ -232,9 +233,9 @@ describe('useGtoSrsRecorder（复习项）', () => {
         }),
       ],
     });
-    const { result } = renderHook(() => useGtoSrsRecorder());
+    const { result } = renderHook(() => useGtoLearningRecorder());
 
-    act(() => result.current(scenario, true, 1000));
+    act(() => result.current(scenario, true, 1000, 'srs-existing'));
 
     const items = useProgressStore.getState().reviewItems;
     expect(items).toHaveLength(1);
@@ -244,17 +245,18 @@ describe('useGtoSrsRecorder（复习项）', () => {
   });
 });
 
-describe('useGtoEmotionRecorder（情绪记录）', () => {
+describe('useGtoLearningRecorder（情绪记录）', () => {
   beforeEach(resetProgress);
 
   it('连续答错累加 consecutiveWrongCount，答对清零', () => {
-    const { result } = renderHook(() => useGtoEmotionRecorder());
+    const scenario = getEasyGTOScenario(0);
+    const { result } = renderHook(() => useGtoLearningRecorder());
 
-    act(() => result.current(false));
-    act(() => result.current(false));
+    act(() => result.current(scenario, false, 1000, 'emotion-1'));
+    act(() => result.current(scenario, false, 1000, 'emotion-2'));
     expect(useProgressStore.getState().emotion.consecutiveWrongCount).toBe(2);
 
-    act(() => result.current(true));
+    act(() => result.current(scenario, true, 1000, 'emotion-3'));
     expect(useProgressStore.getState().emotion.consecutiveWrongCount).toBe(0);
     expect(useProgressStore.getState().emotion.dailyQuestionsAnswered).toBe(3);
     expect(useProgressStore.getState().emotion.dailyCorrect).toBe(1);

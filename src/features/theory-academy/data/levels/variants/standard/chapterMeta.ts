@@ -10,8 +10,8 @@ import type { TheoryChapter, TheoryPathTag } from '../../../../types';
  * 目录层（manifest）与完整数据层（loader）都必须套用 `applyStandardChapterMeta`，
  * 否则首页看到的 `supplemental` / `pathTags` 与章节页拿到的对不上。
  *
- * 本文件刻意放在 `chapters/` 目录之外：loader 用 `import.meta.glob('./variants/standard/chapters/t*-*.ts')`
- * 按章节收集文件，元数据文件若落进该目录会被当成一章加载。
+ * 本文件刻意放在 `chapters/` 目录之外：生成器按 `standard/chapters/t*-*.ts`
+ * 收集章节文件，元数据文件若落进该目录会被当成一章加载。
  */
 
 /** 增补章 id 集合：不参与 Level 解锁与核心进度，但完成仍记入既有持久化字段 */

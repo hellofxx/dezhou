@@ -8,10 +8,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { transitionSlow, transitionStandard } from '@/shared/utils/motion';
 import { CheckCircle2, XCircle, ArrowRight, Spade } from 'lucide-react';
 import { cn } from '@/shared/utils/cn';
-import { trainingEvents } from '@/shared/stores/trainingEvents';
 import type { TrainingResult, QuestionResult } from '@/shared/types/common';
 import type { PotOddsQuizQuestion, PotOddsQuizOption } from '../types';
-import { getEasyOddsQuestion, useOddsEloRecorder, useOddsSrsRecorder, useOddsEmotionRecorder, buildOddsFeedback } from '../hooks/useOddsCalculation';
+import { getEasyOddsQuestion, useOddsLearningRecorder, buildOddsFeedback } from '../hooks/useOddsCalculation';
 // 答案位置偏差治理：题库抽离为数据文件，选项顺序由 orderQuizOptions 统一处理
 import { QUIZ_QUESTIONS } from '../data/quizQuestions';
 import { orderQuizOptions } from '../utils/quizOrder';
@@ -35,8 +34,7 @@ import { useIsMobile } from '@/shared/hooks/useIsMobile';
 
 // 跨模块命令：progressCommands 为模块级稳定引用（内部委托 progress store 既有 action），
 // 解构后可直接放进 effect 依赖与渲染期调用，行为与原先订阅 store action 等价。
-// Streak 记账：训练完成时 recordTrainingDay() 计入每日连续训练（内部幂等并检查里程碑）。
-const { recordTrainingDay, shouldDownshiftDifficulty } = progressCommands;
+const { completeLearning, shouldDownshiftDifficulty } = progressCommands;
 
 // 错误级别判定：wrong / blunder 为严重错误（默认展开决策分析、显示再看一题）
 const isSevereGrade = (grade: DecisionFeedback['grade']) => grade === 'wrong' || grade === 'blunder';
@@ -78,12 +76,8 @@ export default function PotOddsQuizPage() {
   // P2-5.4: Session 止损 — 达到每日题量上限时禁止继续训练（早退在全部 hooks 之后，见下）
   const sessionLimitReached = useSessionLimitReached();
 
-  // P1-2.4: pot-odds ELO 记录器（维度=math）
-  const recordEloForAnswer = useOddsEloRecorder();
-  // P1-3.2: pot-odds SRS 记录器
-  const recordSrsForAnswer = useOddsSrsRecorder();
-  // P2-5.2: pot-odds 情绪管理记录器
-  const recordAnswerForEmotion = useOddsEmotionRecorder();
+  // 逐题学习统一入口：一次调用编排 ELO / SRS / Emotion。
+  const recordLearningAnswer = useOddsLearningRecorder();
   // P4 修复（4.2-P1-1）：五级反馈状态
   const [decisionFeedback, setDecisionFeedback] = useState<DecisionFeedback | null>(null);
   // §13.7.2：移动端答题反馈底部 Sheet
@@ -130,12 +124,12 @@ export default function PotOddsQuizPage() {
       setCorrectCount((c) => c + 1);
     }
     setUserAnswers((prev) => [...prev, option.text]);
-    // P1-2.4: 答题后更新 math 维度 ELO
-    recordEloForAnswer(option.isCorrect);
-    // P1-3.2: 答题后更新 SRS 复习队列
-    recordSrsForAnswer(currentQuestion, option.isCorrect, elapsedMs);
-    // P2-5.2: 情绪管理 — 记录答题
-    recordAnswerForEmotion(option.isCorrect);
+    recordLearningAnswer(
+      currentQuestion,
+      option.isCorrect,
+      elapsedMs,
+      `${sessionIdRef.current}:${currentQuestion.id}`,
+    );
     // P4 修复（4.2-P1-1）：生成五级 DecisionFeedback
     const correctOption = currentQuestion.options.find((o) => o.isCorrect);
     setDecisionFeedback(buildOddsFeedback(
@@ -145,7 +139,7 @@ export default function PotOddsQuizPage() {
       correctOption?.explanation,
       'l1-basics', // pot-odds 基础对应 Level 1 入门
     ));
-  }, [recordEloForAnswer, recordSrsForAnswer, recordAnswerForEmotion, currentQuestion]);
+  }, [recordLearningAnswer, currentQuestion]);
 
   const handleNext = useCallback(() => {
     const isLastQuestion = currentIndex + 1 >= totalQuestions;
@@ -226,16 +220,17 @@ export default function PotOddsQuizPage() {
       details,
       lastQuestionCorrect,
     };
-    trainingEvents.emit({
-      id: sessionIdRef.current,
-      module: 'pot-odds',
-      mode: 'quiz',
-      result,
-      createdAt: Date.now(),
+    completeLearning({
+      action: 'training',
+      record: {
+        id: sessionIdRef.current,
+        module: 'pot-odds',
+        mode: 'quiz',
+        result,
+        createdAt: Date.now(),
+      },
     });
-    // 计入每日连续训练（与 puzzle / theory 模块同模式：完成时同步调用，不走事件总线）
-    recordTrainingDay();
-  }, [finished, totalQuestions, correctCount, times, effectiveQuestions, userAnswers, lastQuestionCorrect, recordTrainingDay]);
+  }, [finished, totalQuestions, correctCount, times, effectiveQuestions, userAnswers, lastQuestionCorrect, completeLearning]);
 
   // 止损早退必须位于全部 hooks 之后：守卫状态在挂载期间翻转（答题中达上限/
   // 调试开关切换）时，hooks 数量变化会触发 "Rendered fewer hooks" 崩溃

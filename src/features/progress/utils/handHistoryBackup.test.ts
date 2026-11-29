@@ -2,11 +2,14 @@
  * handHistoryBackup.test.ts
  *
  * Node unit 环境无原生 indexedDB，此处用极简 in-memory mock 覆盖 handHistoryBackup
- * 用到的能力（open + getAll + put），验证：读取回写、按 id 幂等去重、
+ * 用到的能力（open + openCursor + put），验证：读取回写、按 id 幂等去重、
  * open 被其他标签页阻塞时 reject 且可重试、事务 abort 时 reject（不永久 pending）。
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { loadAllHands, saveAllHands } from './handHistoryBackup';
+
+type BackupModule = typeof import('./handHistoryBackup');
+type Handler = (() => void) | null;
+let backup: BackupModule;
 
 function createFakeIndexedDB(): IDBFactory {
   const hands = new Map<string, unknown>();
@@ -17,12 +20,35 @@ function createFakeIndexedDB(): IDBFactory {
     close: () => undefined,
     onclose: null as unknown,
     onversionchange: null as unknown,
-    transaction: () => {
+    transaction: (_storeName: string, mode: IDBTransactionMode) => {
+      const tx: Record<string, unknown> = {
+        objectStore: null,
+        oncomplete: null,
+        onerror: null,
+        onabort: null,
+        error: null,
+      };
       const store = {
-        getAll: () => {
-          const req = { onsuccess: null as null | (() => void), onerror: null as null | (() => void), result: [...hands.values()] };
-          queueMicrotask(() => req.onsuccess?.());
-          return req as unknown as IDBRequest;
+        openCursor: () => {
+          const values = [...hands.values()];
+          let index = 0;
+          const req: Record<string, unknown> = {
+            onsuccess: null,
+            onerror: null,
+            result: null,
+          };
+          const advance = () => {
+            const value = values[index++];
+            queueMicrotask(() => {
+              req.result = index <= values.length
+                ? { value, continue: advance }
+                : null;
+              (req.onsuccess as null | (() => void))?.();
+              if (index > values.length) queueMicrotask(() => (tx.oncomplete as Handler)?.());
+            });
+          };
+          advance();
+          return req as unknown as IDBRequest<IDBCursorWithValue>;
         },
         put: (val: unknown) => {
           const obj = val as { id?: unknown };
@@ -32,14 +58,8 @@ function createFakeIndexedDB(): IDBFactory {
           return req as unknown as IDBRequest;
         },
       };
-      const tx = {
-        objectStore: () => store,
-        oncomplete: null as null | (() => void),
-        onerror: null as null | (() => void),
-        onabort: null as null | (() => void),
-        error: null as unknown,
-      };
-      queueMicrotask(() => tx.oncomplete?.());
+      Object.assign(tx, { objectStore: () => store });
+      if (mode === 'readwrite') queueMicrotask(() => (tx.oncomplete as Handler)?.());
       return tx as unknown as IDBTransaction;
     },
   } as unknown as IDBDatabase;
@@ -67,9 +87,11 @@ function createFakeIndexedDB(): IDBFactory {
 
 
 
-beforeEach(() => {
+beforeEach(async () => {
   vi.unstubAllGlobals();
+  vi.resetModules();
   vi.stubGlobal('indexedDB', createFakeIndexedDB());
+  backup = await import('./handHistoryBackup');
 });
 
 afterEach(() => {
@@ -78,26 +100,26 @@ afterEach(() => {
 
 describe('handHistoryBackup', () => {
   it('空库读取返回空数组', async () => {
-    await expect(loadAllHands()).resolves.toEqual([]);
+    await expect(backup.loadAllHands()).resolves.toEqual([]);
   });
 
   it('saveAllHands 写入后 loadAllHands 可回读全部', async () => {
-    await saveAllHands([
+    await backup.saveAllHands([
       { id: 'h1', pot: 100, site: 'stars' },
       { id: 'h2', pot: 220, site: 'gg' },
     ]);
-    const hands = await loadAllHands();
+    const hands = await backup.loadAllHands();
     expect(hands.map((h) => h.id)).toEqual(['h1', 'h2']);
     expect(hands[0]).toMatchObject({ id: 'h1', pot: 100 });
   });
 
   it('重复导入同 id 覆盖旧值、不产生重复记录（幂等去重）', async () => {
-    await saveAllHands([{ id: 'h1', pot: 100 }]);
-    await saveAllHands([
+    await backup.saveAllHands([{ id: 'h1', pot: 100 }]);
+    await backup.saveAllHands([
       { id: 'h1', pot: 999 }, // 同 id 覆盖
       { id: 'h2', pot: 50 },
     ]);
-    const hands = await loadAllHands();
+    const hands = await backup.loadAllHands();
     expect(hands).toHaveLength(2);
     const h1 = hands.find((h) => h.id === 'h1');
     expect(h1?.pot).toBe(999);
@@ -158,8 +180,8 @@ function createAbortingIndexedDB(): IDBFactory {
     onversionchange: null as unknown,
     transaction: () => {
       const store = {
-        getAll: () =>
-          ({ onsuccess: null as null | (() => void), onerror: null as null | (() => void), result: undefined }) as unknown as IDBRequest,
+        openCursor: () =>
+          ({ onsuccess: null, onerror: null, result: null }) as unknown as IDBRequest<IDBCursorWithValue>,
         put: () =>
           ({ onsuccess: null as null | (() => void), onerror: null as null | (() => void), result: undefined }) as unknown as IDBRequest,
       };

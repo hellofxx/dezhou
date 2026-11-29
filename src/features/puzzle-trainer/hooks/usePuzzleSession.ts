@@ -3,16 +3,15 @@
  * 三组件的相同实现去重下沉，同时满足单文件 ≤200 行）：
  *
  * - 选中项状态（题切换时重置）
- * - 每题作答 → progress.recordAnswer（自适应难度判定输入）
+ * - 每题作答 → progress.recordLearningAnswer（自适应难度判定输入）
  * - 会话结束 → buildResult → store.submitResult → onComplete 钩子
- *   → progress.recordTrainingDay → trainingEvents.emit（单处 emit，口径与
+ *   → progress.completeLearning（统一记录与训练日编排，口径与
  *   buildPuzzleResult / puzzleResultToTrainingRecord 同源）
  * - 重试（onRetry 钩子 + engine.reset）
  */
 import { useEffect, useRef, useState } from 'react';
 // 跨模块公共入口：progressCommands 为模块级稳定引用（内部委托 progress store 既有 action）
 import { progressCommands } from '@/features/progress/api';
-import { trainingEvents } from '@/shared/stores/trainingEvents';
 import { usePuzzleStore } from '../store';
 import { puzzleResultToTrainingRecord } from '../utils/trainingRecord';
 import type { PuzzleResult } from '../types';
@@ -33,7 +32,8 @@ export function usePuzzleSession(
   options: UsePuzzleSessionOptions = {}
 ) {
   const submitResult = usePuzzleStore((s) => s.submitResult);
-  const { recordTrainingDay, recordAnswer } = progressCommands;
+  const { completeLearning, recordLearningAnswer } = progressCommands;
+  const sessionRef = useRef(0);
 
   const [finalResult, setFinalResult] = useState<EnrichedPuzzleResult | null>(null);
   const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
@@ -48,7 +48,11 @@ export function usePuzzleSession(
     if (engine.state.answers.length > 0) {
       const lastAnswer = engine.state.answers[engine.state.answers.length - 1];
       if (lastAnswer) {
-        recordAnswer(lastAnswer.isCorrect);
+        recordLearningAnswer({
+          action: 'puzzle',
+          answerKey: `${sessionRef.current}:${lastAnswer.questionId}:${engine.state.answers.length}`,
+          isCorrect: lastAnswer.isCorrect,
+        });
       }
     }
     // 仅在新增作答时触发一次（与原三组件实现同 deps 口径）
@@ -63,14 +67,11 @@ export function usePuzzleSession(
       const result = engine.buildResult();
       const submitRes = submitResult(result);
       options.onComplete?.(result);
-      // 计入 Streak（一次完整谜题会话算一次训练）
-      recordTrainingDay();
       setFinalResult({ ...result, _isNewRecord: submitRes.isNewRecord });
-      // 发布训练事件到 progress store
-      trainingEvents.emit(puzzleResultToTrainingRecord(result));
+      completeLearning({ action: 'puzzle', record: puzzleResultToTrainingRecord(result) });
     }
     // onComplete 为调用方内联钩子，不入 deps（finalResult 非空后不重复执行）
-  }, [engine.state.status, engine, finalResult, submitResult, recordTrainingDay]);
+  }, [engine.state.status, engine, finalResult, submitResult, completeLearning]);
 
   const handleSelect = (optionId: string) => {
     if (engine.isCurrentAnswered) return;
@@ -83,8 +84,9 @@ export function usePuzzleSession(
     setFinalResult(null);
     // BUG-PZL-001：重置提交标记，否则重试后的新会话结束时
     // 提交 effect 被 `!submittedRef.current` 挡住，结果不落 store /
-    // Streak 漏记 / trainingEvents 不 emit
+    // Streak 漏记 / completeLearning 不执行
     submittedRef.current = false;
+    sessionRef.current += 1;
     engine.reset();
   };
 

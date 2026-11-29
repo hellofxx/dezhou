@@ -26,14 +26,10 @@ vi.mock('react-i18next', () => ({
 // 生产侧经 @/features/progress/api 调用 progressCommands（调用面一致）
 vi.mock('@/features/progress/api', () => ({
   progressCommands: {
-    recordAnswer: () => undefined,
-    recordTrainingDay: () => undefined,
+    recordLearningAnswer: () => undefined,
+    completeLearning: () => undefined,
     shouldDownshiftDifficulty: () => false,
   },
-}));
-
-vi.mock('@/shared/stores/trainingEvents', () => ({
-  trainingEvents: { emit: () => undefined },
 }));
 
 // 止损守卫改从 @/features/progress/ui 具名导入（无 default 导出）

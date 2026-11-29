@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ActionType } from '@/shared/types/action';
 import { Position } from '@/shared/types/position';
 import type { HandHistory } from './types';
+import { HAND_HISTORY_DB } from '@/shared/stores/handHistoryDatabase';
 
 /**
  * hand-history IndexedDB 失败分支（Node + fake-indexeddb）。
@@ -12,9 +13,6 @@ import type { HandHistory } from './types';
  * versionchange 后连接缓存重置、>200 条游标分批读取。
  * 每个用例 `vi.resetModules()` 重建 store（模块级 _db / _dbPromise 归零）并清空记录。
  */
-
-const DB_NAME = 'hand-history-db';
-const STORE_NAME = 'hands';
 
 type DBErrorType = 'quotaExceeded' | 'unavailable' | 'generic';
 type StoreModule = typeof import('./store');
@@ -49,17 +47,17 @@ function makeHand(id: string): HandHistory {
 /** 在 store 之外单独开连接清空记录（不删库：删库会被其它用例残留的连接 blocked） */
 async function clearRecords(): Promise<void> {
   await new Promise<void>((resolve, reject) => {
-    const request = indexedDB.open(DB_NAME, 1);
+    const request = indexedDB.open(HAND_HISTORY_DB.name, HAND_HISTORY_DB.version);
     request.onupgradeneeded = () => {
       const db = request.result;
-      if (!db.objectStoreNames.contains(STORE_NAME)) {
-        db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+      if (!db.objectStoreNames.contains(HAND_HISTORY_DB.storeName)) {
+        db.createObjectStore(HAND_HISTORY_DB.storeName, { keyPath: 'id' });
       }
     };
     request.onsuccess = () => {
       const db = request.result;
-      const tx = db.transaction(STORE_NAME, 'readwrite');
-      tx.objectStore(STORE_NAME).clear();
+      const tx = db.transaction(HAND_HISTORY_DB.storeName, 'readwrite');
+      tx.objectStore(HAND_HISTORY_DB.storeName).clear();
       tx.oncomplete = () => { db.close(); resolve(); };
       tx.onerror = () => { db.close(); reject(tx.error); };
     };
@@ -263,7 +261,7 @@ describe('真实 IDB 连接生命周期（fake-indexeddb）', () => {
 
     // 未在 onversionchange 中 close() 时 deleteDatabase 会被 blocked 而永不完成
     await new Promise<void>((resolve, reject) => {
-      const request = indexedDB.deleteDatabase(DB_NAME);
+      const request = indexedDB.deleteDatabase(HAND_HISTORY_DB.name);
       request.onsuccess = () => resolve();
       request.onerror = () => reject(request.error);
       request.onblocked = () => reject(new Error('deleteDatabase 被阻塞：versionchange 未关闭连接'));

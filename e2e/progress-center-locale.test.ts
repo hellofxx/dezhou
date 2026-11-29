@@ -8,11 +8,8 @@ async function useEnglishLightTheme(page: Page): Promise<void> {
   const dialog = page.getByRole('dialog', { name: '设置' });
   await expect(dialog).toBeVisible();
 
-  const appearance = dialog.getByRole('combobox');
-  await appearance.nth(0).click();
-  await page.getByRole('option', { name: '亮色', exact: true }).click();
-  await appearance.nth(1).click();
-  await page.getByRole('option', { name: 'English', exact: true }).click();
+  await dialog.getByRole('group', { name: '主题' }).getByRole('button', { name: '亮色', exact: true }).click();
+  await dialog.getByRole('group', { name: '语言' }).getByRole('button', { name: 'English', exact: true }).click();
 
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');

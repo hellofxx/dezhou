@@ -1,8 +1,8 @@
 import { useMemo, useCallback } from 'react';
 import type { RangeAction } from '@/shared/types/poker';
-import type { Position } from '@/shared/types/position';
 import type { TrainingResult, QuestionResult } from '@/shared/types/common';
 import type { QuizQuestion } from '../types';
+import { getEasyQuestion } from '../utils/questionGenerator';
 import { useRangeTrainerStore } from '../store';
 import { useProgressState, progressCommands } from '@/features/progress/api';
 // P1-3.1: SRS 集成
@@ -14,21 +14,6 @@ import {
 // P2-2.3: 五级反馈
 import type { DecisionFeedback } from '@/shared/types/decisionFeedback';
 import { buildDecisionFeedback } from '@/shared/types/decisionFeedback';
-
-/**
- * 返回当前训练语境下最简单的题目（AA，答案=raise）。
- * 用于"最后一题简单"策略：让用户以正确结束训练。
- * 位置与语境跟随本次训练配置——AA 在 open / 3bet / 4bet / call-vs-raise
- * 任意翻前场景都是继续激进，故 correctAction 恒为 raise。
- */
-export function getEasyQuestion(position: Position, actionType: string): QuizQuestion {
-  return {
-    hand: 'AA',
-    position,
-    correctAction: 'raise',
-    context: `${position} ${actionType}`,
-  };
-}
 
 /**
  * 根据 position + actionType 推导相关课程 ID（用于反馈闭环跳转）。
@@ -103,12 +88,8 @@ export function useQuizEngine() {
   const endQuiz = useRangeTrainerStore((s) => s.endQuiz);
   const resetQuiz = useRangeTrainerStore((s) => s.resetQuiz);
 
-  // P1-2.4: ELO 能力分级 — range-trainer 维度=preflop
-  const updateElo = progressCommands.updateElo;
   const preflopElo = useProgressState((s) => s.eloByVariant[s.activeVariant].preflop);
-
-  // P2-5.2: 情绪管理 — 记录答题用于连续答错检测与每日题量统计
-  const recordAnswerForEmotion = progressCommands.recordAnswer;
+  const recordLearningAnswer = progressCommands.recordLearningAnswer;
   // P4 修复（4.5-P0）：自适应难度降级判断
   const shouldDownshiftDifficulty = progressCommands.shouldDownshiftDifficulty;
   const consecutiveWrongCount = useProgressState((s) => s.emotion.consecutiveWrongCount);
@@ -191,31 +172,9 @@ export function useQuizEngine() {
     };
   }, [quizState, getAverageTime]);
 
-  // P1-2.4: 在答题后调用 updateElo 更新 preflop 维度 ELO
-  // 难度推断：range-trainer 题目无 difficulty 字段，根据当前 preflop ELO 推断
-  // （高分用户对应高难度题目，简化映射：ELO 0-3000 → 难度 0-1）
-  const recordEloForAnswer = useCallback(
-    (isCorrect: boolean, difficulty?: number) => {
-      const diff =
-        typeof difficulty === 'number'
-          ? Math.min(1, Math.max(0, difficulty))
-          : Math.min(1, Math.max(0, preflopElo / 3000));
-      updateElo('preflop', isCorrect, diff);
-    },
-    [updateElo, preflopElo]
-  );
-
-  // P1-3.1: SRS 集成 — 答题后将该题注册/更新到复习队列
-  // quality 评分复用共享 answerQuality：答对+快→5，答对→4，答错→1
-  // （range-trainer 只有 fold/call/raise，"答错但接近"无判定依据，统一为 1）
-  // 调用方在 handleAnswer 中答题后调用，与 recordEloForAnswer 并列
-  const addReviewItem = progressCommands.addReviewItem;
-  const updateReviewItem = progressCommands.updateReviewItem;
   const reviewItems = useProgressState((s) => s.reviewItems);
-
-  const recordSrsForAnswer = useCallback(
+  const recordAnswer = useCallback(
     (question: QuizQuestion, isCorrect: boolean, timeTakenMs: number) => {
-      // 题目 → ReviewItem 映射：变体 / 动作 / 位置 / 手牌共同构成稳定键。
       const actionType = quizState.actionType;
       const id = `range:${gameVariant}:${actionType}:${question.position}:${question.hand}`;
       const label = `${question.hand} @ ${question.position}${question.context ? ` (${question.context})` : ''}`;
@@ -241,8 +200,7 @@ export function useQuizEngine() {
         },
         source: 'range' as const,
       };
-
-      const { item: updated, isNew } = upsertReviewItem(
+      const { item } = upsertReviewItem(
         reviewItems,
         id,
         label,
@@ -250,14 +208,17 @@ export function useQuizEngine() {
         metadata,
         answerQuality(isCorrect, timeTakenMs),
       );
-
-      if (isNew) {
-        addReviewItem(updated);
-      } else {
-        updateReviewItem(updated);
-      }
+      recordLearningAnswer({
+        action: 'training',
+        answerKey: `${quizState.questionStartTime}:${quizState.currentIndex}:${id}`,
+        isCorrect,
+        timeTakenMs,
+        eloDimension: 'preflop',
+        difficulty: Math.min(1, Math.max(0, preflopElo / 3000)),
+        reviewItem: item,
+      });
     },
-    [reviewItems, addReviewItem, updateReviewItem, gameVariant, quizState.actionType, preflopElo]
+    [reviewItems, recordLearningAnswer, gameVariant, quizState.actionType, quizState.questionStartTime, quizState.currentIndex, preflopElo]
   );
 
   return {
@@ -286,14 +247,8 @@ export function useQuizEngine() {
     endQuiz,
     resetQuiz,
 
-    // P1-2.4: ELO 更新（调用方在 handleAnswer 中答题后调用）
-    recordEloForAnswer,
-
-    // P1-3.1: SRS 更新（调用方在 handleAnswer 中答题后调用）
-    recordSrsForAnswer,
-
-    // P2-5.2: 情绪管理 — 答题记录（调用方在 handleAnswer 中答题后调用）
-    recordAnswerForEmotion,
+    // 逐题 ELO / SRS / Emotion 统一入口
+    recordAnswer,
 
     // P4 修复（4.5-P0）：自适应难度降级信号
     // 当 consecutiveWrongCount >= 3 时为 true，调用方应降低难度（如切到更前位置/更简单 actionType）

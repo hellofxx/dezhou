@@ -1,9 +1,12 @@
 import { Component, type ReactNode } from 'react';
-import i18n from '@/i18n/config';
 
-interface Props {
+export type ErrorBoundaryTranslate = (key: string, params?: Record<string, unknown>) => string;
+
+export interface ErrorBoundaryProps {
   children: ReactNode;
   fallback?: ReactNode;
+  /** 平台适配器注入；shared 不依赖 i18n 配置或单例。 */
+  t: ErrorBoundaryTranslate;
 }
 
 interface State {
@@ -11,8 +14,8 @@ interface State {
   error: Error | null;
 }
 
-export class ErrorBoundary extends Component<Props, State> {
-  constructor(props: Props) {
+export class ErrorBoundary extends Component<ErrorBoundaryProps, State> {
+  constructor(props: ErrorBoundaryProps) {
     super(props);
     this.state = { hasError: false, error: null };
   }
@@ -33,7 +36,7 @@ export class ErrorBoundary extends Component<Props, State> {
     if (this.state.hasError) {
       if (this.props.fallback) return this.props.fallback;
 
-      const t = i18n.t.bind(i18n);
+      const { t } = this.props;
 
       return (
         <div className="error-boundary">

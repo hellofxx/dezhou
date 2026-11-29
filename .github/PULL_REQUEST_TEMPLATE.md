@@ -19,9 +19,9 @@
 
 ## 验证
 
-- [ ] `pnpm verify` 通过（typecheck → lint → repo:check → docs:check → agents:map:check → test）
-- [ ] 涉及构建/发布：`pnpm build` + `pnpm size:check` 通过
-- [ ] 涉及路由/布局/持久化/离线：`pnpm verify:e2e` 已在真实浏览器通过
+- [ ] `pnpm verify` 通过（arch:check → content:check → typecheck → lint → repo:check → docs:check → agents:map:check → test）
+- [ ] 学院内容变更：`pnpm content:check` 通过，生成物已同批更新
+- [ ] 涉及构建/发布：`pnpm verify:release` 已在真实浏览器通过（含 build / release:check / size:check / E2E）
 - [ ] 缺陷修复附回归测试；新增/修改测试按 `docs/TDD.md` §18「测试体系」选后缀
 - [ ] persist schema 变更：已递增 version + 编写 migrate，并补齐 `store.persist-shape.test.ts` / `store.migrate.test.ts`
 

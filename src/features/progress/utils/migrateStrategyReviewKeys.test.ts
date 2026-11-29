@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { generateContentEntries } from '@/i18n/contentKeyEntries';
+import { generateContentEntries } from '@/test-utils/contentKeyEntries';
 import { migrateStrategyReviewItems } from './migrateStrategyReviewKeys';
 
 /**
@@ -10,7 +10,7 @@ import { migrateStrategyReviewItems } from './migrateStrategyReviewKeys';
  * 因此让英文界面复习队列显示中文。lessonId 可直接从复习项 id 反解，
  * 故迁移确定性、幂等，且复习进度零丢失。
  *
- * key 镜像守卫：期望值取自 @/i18n/contentKeyEntries —— 该表的 key 由 strategy-academy 侧
+ * key 镜像守卫：期望值取自 @/test-utils/contentKeyEntries —— 该表的 key 由 strategy-academy 侧
  * 单源 titleKeys.lessonTitleKey 从课程数据推导。progress 无法 import strategy-academy
  * （eslint.config.js ALLOWED_CROSS_IMPORTS: progress: []，清单只删不加），
  * 故辅助函数内的 key 拼接是镜像拷贝，其与单源的一致性由本文件的「镜像守卫」用例锁死。

@@ -38,7 +38,7 @@ import {
   isLegacyBridgeActive,
   removeLegacyRecordsFromStorage,
 } from './utils/legacyRecordsBridge';
-import { trainingEvents } from '@/shared/stores/trainingEvents';
+import { trainingEvents } from './utils/completeLearning';
 import type { TrainingRecord } from './types';
 
 /** 引导闸门：并发调用共享同一个 promise；失败（或桥接未完成）后复位以允许重试 */

@@ -1,24 +1,12 @@
 /**
- * P1-3.5: 复习模式会话组件（Dialog-based）
+ * P1-3.5: 复习模式会话组件（Dialog-based）。
  *
- * 从 SpacedRepetitionPanel 的"开始复习"按钮触发，按类别混合（range / odds / gto）
- * 渲染今日待复习项。每答完一题调用 processReview 更新 SRS 状态。
- *
- * 渲染策略（根据 ReviewItem.metadata 决定）：
- *   1. metadata.options 存在 → 多选题模式（点击选项 → 自动判分）
- *   2. metadata.front/back 存在 → 自评模式（先看问题，点击"显示答案"后，
- *      由用户自评"记得 / 不记得"，对应 quality 5 / 1）
- *   3. metadata 缺失 → 退化自评模式，仅展示 label
- *
- * 语言契约：label 与 metadata.front / options[].text / back 存的都是 **i18n key**
- *   （持久化载荷必须语言中立，见 theory-academy/utils/theorySrs.ts 同款说明），
- *   由本组件 t() 解析；其所属模块翻译包可能未随本路由预加载，
- *   故渲染前经 useEnsureReviewSourceI18n 按需补加载。
- *
- * 完成后显示"今日复习已完成 ✓"总结页（正确数 / 总数 / 用时）。
+ * 按 ReviewItem.metadata 渲染多选、自评或退化自评；逐题经 processReview 计算 SRS，
+ * 再走统一学习入口，完成后仅记训练日并展示总结。label / front / back / options
+ * 均为语言中立的 i18n key，缺失翻译包时由 useEnsureReviewSourceI18n 按需补加载。
  */
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
 import { RefreshCw, CheckCircle2, XCircle, Eye, ArrowRight, Trophy } from 'lucide-react';
@@ -32,6 +20,7 @@ import {
 import { Button } from '@/shared/components/ui/button';
 import { transitionStandard } from '@/shared/utils/motion';
 import { useProgressStore } from '../../store';
+import { progressCommands } from '../../api';
 import type { ReviewItem } from '@/shared/utils/spacedRepetition';
 import { processReview, getTodayReviewItems, FAST_ANSWER_SECONDS } from '@/shared/utils/spacedRepetition';
 import { useEnsureReviewSourceI18n } from './useEnsureReviewSourceI18n';
@@ -72,7 +61,8 @@ interface AnswerRecord {
 
 export default function ReviewSession({ open, onOpenChange, initialItems }: ReviewSessionProps) {
   const { t } = useTranslation();
-  const updateReviewItem = useProgressStore((s) => s.updateReviewItem);
+  const { recordLearningAnswer, completeLearning } = progressCommands;
+  const reviewSessionId = useId();
   const storeReviewItems = useProgressStore((s) => s.reviewItems);
 
   // 实时读取今日待复习项；initialItems 优先（外部门控已确定快照）
@@ -93,6 +83,7 @@ export default function ReviewSession({ open, onOpenChange, initialItems }: Revi
   const [isFinished, setIsFinished] = useState(false);
   const sessionStartRef = useRef<number>(Date.now());
   const questionStartRef = useRef<number>(Date.now());
+  const sessionGenerationRef = useRef(0); const completedRef = useRef(false);
 
   // 重置会话状态（每次打开时）
   useEffect(() => {
@@ -102,6 +93,7 @@ export default function ReviewSession({ open, onOpenChange, initialItems }: Revi
       setShowAnswer(false);
       setSelectedOption(null);
       setIsFinished(false);
+      completedRef.current = false; sessionGenerationRef.current += 1;
       sessionStartRef.current = Date.now();
       questionStartRef.current = Date.now();
     }
@@ -127,14 +119,17 @@ export default function ReviewSession({ open, onOpenChange, initialItems }: Revi
       // PROG-04：5000ms（5 秒）快速作答阈值命名化，避免魔法数字
       const quality = isCorrect ? (timeTakenMs < QUICK_ANSWER_MS ? 5 : 4) : 1;
       const updated = processReview(currentItem, quality);
-      updateReviewItem(updated);
+      recordLearningAnswer({
+        action: 'review', answerKey: `${reviewSessionId}:${sessionGenerationRef.current}:${currentItem.id}`,
+        isCorrect, timeTakenMs, reviewItem: updated,
+      });
 
       setAnswers((prev) => [
         ...prev,
         { itemId: currentItem.id, isCorrect, timeTakenMs },
       ]);
     },
-    [currentItem, updateReviewItem]
+    [currentItem, recordLearningAnswer, reviewSessionId]
   );
 
   // 多选题：点击选项
@@ -161,11 +156,12 @@ export default function ReviewSession({ open, onOpenChange, initialItems }: Revi
   // 下一题 / 完成
   const handleNext = useCallback(() => {
     if (currentIndex + 1 >= totalCount) {
-      setIsFinished(true);
+      if (completedRef.current) return;
+      completedRef.current = true; completeLearning({ action: 'review' }); setIsFinished(true);
     } else {
       setCurrentIndex((i) => i + 1);
     }
-  }, [currentIndex, totalCount]);
+  }, [currentIndex, totalCount, completeLearning]);
 
   // 关闭 Dialog
   const handleClose = useCallback(() => {

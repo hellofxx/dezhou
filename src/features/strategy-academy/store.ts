@@ -52,13 +52,13 @@ import { migrateStrategyAcademyState } from './utils/persistMigrate';
 export { REQUIRED_ACCURACY };
 export { MAX_LESSON_NOTE_LENGTH } from './utils/p2State';
 import { LEARNING_TRACKS } from './data/learningTracks';
-import { trainingEvents } from '@/shared/stores/trainingEvents';
 import { isDebugUnlockActive } from '@/shared/stores/debugMode';
 import { progressCommands } from '@/features/progress/api';
 import { DEFAULT_ADAPTIVE_CONFIG } from './utils/adaptiveDifficulty';
 import { generateDailyPlan, isDailyPlanFresh } from './utils/dailyPlan';
 import type { PokerVariant } from '@/shared/types/elo';
 import { DEFAULT_VARIANT } from '@/shared/types/elo';
+import type { ReviewItem } from '@/shared/utils/spacedRepetition';
 
 
 interface RecentPracticeResult {
@@ -93,7 +93,7 @@ interface AcademyStore {
   markUnitCompleted: (lessonId: string, unitId: string) => void;
   completeLesson: (lessonId: string) => void;
   recordQuizScore: (lessonId: string, score: number) => void;
-  recordPracticeScore: (result: PracticeResult, mode?: 'practice' | 'quick-drill') => void;
+  recordPracticeScore: (result: PracticeResult, mode?: 'practice' | 'quick-drill', reviewItems?: ReviewItem[]) => void;
   resetProgress: () => void;
   isLevelUnlocked: (level: number) => boolean;
   /**
@@ -218,7 +218,7 @@ export const useAcademyStore = create<AcademyStore>()(
           },
         })),
 
-      recordPracticeScore: (result, mode = 'practice') => {
+      recordPracticeScore: (result, mode = 'practice', reviewItems = []) => {
         // P1E-05（专批 B）：逐题作答明细 answers 仅供完成回调侧消费（SRS 回写），
         // 入库前剥离，保持 practiceResults 持久化负载与历史形状不变
         const { answers: _answers, ...persistable } = result;
@@ -236,21 +236,25 @@ export const useAcademyStore = create<AcademyStore>()(
         }));
         // 状态提交后再发事件：避免 updater 被重放（StrictMode 等）导致重复发事件，
         // 也保证订阅方同步读取时看到的是含本次结果的最新状态（对齐 theory-academy 基准写法）
-        trainingEvents.emit({
-          id: `academy-practice-${result.lessonId}-${Date.now()}`,
-          module: 'strategy-academy',
-          mode,
-          result: {
-            sessionId: `academy-practice-${result.lessonId}`,
+        progressCommands.completeLearning({
+          action: mode === 'quick-drill' ? 'quick-drill' : 'course-practice',
+          record: {
+            id: `academy-practice-${result.lessonId}-${Date.now()}`,
             module: 'strategy-academy',
-            totalQuestions: result.totalQuestions,
-            correctAnswers: result.correctAnswers,
-            accuracy: result.accuracy,
-            averageTime: result.averageTime * 1000, // PracticeResult 单位为秒，转毫秒（与 progress 各模块一致）
-            timestamp: result.timestamp,
-            details: [],
+            mode,
+            result: {
+              sessionId: `academy-practice-${result.lessonId}`,
+              module: 'strategy-academy',
+              totalQuestions: result.totalQuestions,
+              correctAnswers: result.correctAnswers,
+              accuracy: result.accuracy,
+              averageTime: result.averageTime * 1000,
+              timestamp: result.timestamp,
+              details: [],
+            },
+            createdAt: Date.now(),
           },
-          createdAt: Date.now(),
+          reviewItems,
         });
       },
 
@@ -344,22 +348,7 @@ export const useAcademyStore = create<AcademyStore>()(
         }));
         // 状态提交后再发事件：避免 updater 被重放（StrictMode 等）导致重复发事件，
         // 也保证订阅方同步读取时看到的是 basics 已完成的最新状态（对齐 theory-academy 基准写法）
-        trainingEvents.emit({
-          id: `academy-basics-${Date.now()}`,
-          module: 'strategy-academy',
-          mode: 'basics',
-          result: {
-            sessionId: 'academy-basics',
-            module: 'strategy-academy',
-            totalQuestions: 0,
-            correctAnswers: 0,
-            accuracy: 1,
-            averageTime: 0,
-            timestamp: Date.now(),
-            details: [],
-          },
-          createdAt: Date.now(),
-        });
+        progressCommands.completeLearning({ action: 'onboarding-drill' });
       },
 
       resetBasics: () =>

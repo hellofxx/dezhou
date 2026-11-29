@@ -8,7 +8,7 @@ import { DEFAULT_EMOTION_STATE } from '@/features/progress/types';
 import { loadAcademyLessonsForQuickDrill } from '../data/lessons/loaders';
 import { getTodayString, type ReviewItem } from '@/shared/utils/spacedRepetition';
 import { DEFAULT_ELO } from '@/shared/types/elo';
-import { trainingEvents } from '@/shared/stores/trainingEvents';
+import { trainingEvents } from '@/features/progress/utils/completeLearning';
 import i18n from '@/i18n/config';
 import { preloadI18n } from '@/i18n/preload';
 import type { EloRating } from '@/shared/types/elo';
@@ -38,7 +38,7 @@ function resetStandardElo() {
  * 快速训练契约：
  * - quick=true：目标 5 题 / 自适应难度 / 展示 mode 与复习提示
  * - 普通模式：目标 8 题 / 难度可手选；严格池不足时以实际题数为准
- * - 完成时 recordPracticeScore(quick-drill) + recordTrainingDay + quickDrillStreak
+ * - 完成时 recordPracticeScore(quick-drill) + completeLearning + quickDrillStreak
  * - 训练事件使用独立 quick-drill 模式，课程弱项推荐需匹配当前难度
  * - 每日题量达上限时由 SessionLimitGuard 拦截
  */
@@ -200,7 +200,10 @@ describe('QuickDrill：快速模式', () => {
     expect(practiceResults[0]!.lessonId).toBe('quick-drill');
     expect(useProgressStore.getState().streak.currentStreak).toBe(1);
     expect(useProgressStore.getState().quickDrillStreak).toBe(1);
-    expect(received.find((event) => event.module === 'strategy-academy')?.mode).toBe('quick-drill');
+    expect(received.find((event) => event.module === 'strategy-academy')).toMatchObject({
+      mode: 'quick-drill',
+      learningAction: 'quick-drill',
+    });
 
     fireEvent.click(within(screen.getByRole('dialog')).getByText('再来一轮'));
     expect(screen.getByText('开始速训')).toBeTruthy();

@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState, useId } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
@@ -69,7 +69,7 @@ interface CheckpointResultView {
  * 边界（PRD §5.27.8）：
  * - 门禁：仅本级**核心章全部完成**后开放（增补章不参与；不接入 debug 之外的额外旁路）；
  * - 提交只写 `recordCheckpointAttempt`（成绩 + 抽中题 id）；
- * - 首次检查点按题更新 ELO（维度取**来源章**的 eloDimension、难度取 Level），重考不再更新；
+ * - 首次检查点按题经统一入口更新 ELO / 情绪（维度取来源章），重考只推进错题 SRS；
  * - 错题按来源章写入 SRS 复习队列（复习项路由回该章）；
  * - **不解锁下一级、不发证书**（结果卡显式标注），也不写 completedChapters。
  */
@@ -86,6 +86,8 @@ export function TheoryCheckpoint({ levelId, onExit, className }: TheoryCheckpoin
   const completedChapters = useTheoryStore((s) => s.progress.completedChapters);
   const checkpoints = useTheoryStore((s) => s.progress.checkpoints);
   const recordCheckpointAttempt = useTheoryStore((s) => s.recordCheckpointAttempt);
+  const recordLearningAnswer = progressCommands.recordLearningAnswer;
+  const checkpointId = useId();
 
   const unlocked = isCheckpointUnlocked(levelId, completedChapters);
   // 认证 CTA 只对标准变体出现（短牌/单挑本批无认证）；映射缺失时不渲染，避免拼出死链
@@ -148,17 +150,35 @@ export function TheoryCheckpoint({ levelId, onExit, className }: TheoryCheckpoin
     const flags = correctFlagsRef.current;
     const score = scoreCheckpoint(correctCount, total);
     recordCheckpointAttempt(levelId, { score, questionIds: questions.map((item) => item.question.id) });
-    // 首次检查点按题更新 ELO（维度取来源章），重考不再更新
+    const reviewItems = groupWrongByChapter(questions, flags).flatMap((group) => {
+      const source = level.chapters.find((chapter) => chapter.id === group.chapterId);
+      return source ? buildTheoryReviewItems(source, group.questionIds) : [];
+    });
+    const reviewByQuestionId = new Map(
+      reviewItems.map((item) => [item.id.slice('theory:'.length), item]),
+    );
+    // 首次检查点逐题写 ELO / 情绪；错题同时经统一入口写 SRS。
     if (isFirstCheckpointAttempt(checkpoints, levelId)) {
       questions.forEach((item, index) => {
-        progressCommands.updateElo(item.eloDimension, flags[index] === true, getChapterDifficulty(level.level));
+        recordLearningAnswer({
+          action: 'training',
+          answerKey: `${checkpointId}:${levelId}:${attemptNumber}:${item.question.id}`,
+          isCorrect: flags[index] === true,
+          eloDimension: item.eloDimension,
+          difficulty: getChapterDifficulty(level.level),
+          reviewItem: reviewByQuestionId.get(item.question.id),
+        });
       });
-    }
-    // 错题按来源章入 SRS 队列（复习项路由回来源章）
-    for (const group of groupWrongByChapter(questions, flags)) {
-      const source = level.chapters.find((chapter) => chapter.id === group.chapterId);
-      if (!source) continue;
-      for (const item of buildTheoryReviewItems(source, group.questionIds)) progressCommands.addReviewItem(item);
+    } else {
+      // 重考不改 ELO / 情绪，只以 review 语义推进错题 SRS。
+      for (const item of reviewItems) {
+        recordLearningAnswer({
+          action: 'review',
+          answerKey: `${checkpointId}:${levelId}:${attemptNumber}:srs:${item.id}`,
+          isCorrect: false,
+          reviewItem: item,
+        });
+      }
     }
     setResult({
       score,

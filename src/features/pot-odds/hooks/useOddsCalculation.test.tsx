@@ -7,9 +7,7 @@ import {
   buildOddsFeedback,
   getEasyOddsQuestion,
   useOddsCalculation,
-  useOddsEloRecorder,
-  useOddsEmotionRecorder,
-  useOddsSrsRecorder,
+  useOddsLearningRecorder,
 } from './useOddsCalculation';
 import { useProgressStore } from '@/features/progress/store';
 import { DEFAULT_EMOTION_STATE } from '@/features/progress/types';
@@ -18,7 +16,7 @@ import type { DecisionGrade } from '@/shared/types/decisionFeedback';
 
 /**
  * pot-odds hooks 契约（L2 / jsdom）：
- * 计算口径（useOddsCalculation）与答题后三处跨模块同步（ELO math / SRS / Emotion）
+ * 计算口径（useOddsCalculation）与答题后统一学习同步（ELO math / SRS / Emotion）
  * 是模块的两个不可退让契约；这里断言 store 的可观察副作用，而不是 hook 内部实现。
  */
 function resetOddsStore() {
@@ -39,6 +37,8 @@ function resetProgress(mathElo = DEFAULT_ELO.math) {
 }
 
 const standardElo = () => useProgressStore.getState().eloByVariant.standard;
+let answerKeySequence = 0;
+const nextAnswerKey = () => `odds-test-${++answerKeySequence}`;
 
 afterEach(() => {
   cleanup();
@@ -141,143 +141,128 @@ describe('buildOddsFeedback（五级反馈映射）', () => {
   });
 });
 
-describe('useOddsEloRecorder（math 维度）', () => {
-  beforeEach(() => resetProgress());
-
-  it('答对提升 math 评分，答错降低 math 评分，其他维度不变', () => {
-    const { result } = renderHook(() => useOddsEloRecorder());
-    const before = standardElo().math;
-
-    act(() => result.current(true));
-    const afterCorrect = standardElo();
-    expect(afterCorrect.math).toBeGreaterThan(before);
-    expect(afterCorrect.preflop).toBe(DEFAULT_ELO.preflop);
-    expect(afterCorrect.gamesPlayed).toBe(1);
-
-    act(() => resetProgress());
-    act(() => result.current(false));
-    expect(standardElo().math).toBeLessThan(before);
-  });
-
-  it('未显式传难度时按 math ELO 推断（1500 → 0.5）', () => {
-    resetProgress(1500);
-    const { result } = renderHook(() => useOddsEloRecorder());
-
-    act(() => result.current(true));
-    const inferred = standardElo().math;
-
-    act(() => resetProgress(1500));
-    act(() => result.current(true, 0.5));
-    expect(standardElo().math).toBe(inferred);
-  });
-
-  it('难度入参 clamp 到 [0, 1]：5 等价于 1，-1 等价于 0', () => {
-    const { result } = renderHook(() => useOddsEloRecorder());
-
-    act(() => resetProgress());
-    act(() => result.current(true, 5));
-    const clampedHigh = standardElo().math;
-
-    act(() => resetProgress());
-    act(() => result.current(true, 1));
-    expect(standardElo().math).toBe(clampedHigh);
-
-    act(() => resetProgress());
-    act(() => result.current(true, -1));
-    const clampedLow = standardElo().math;
-
-    act(() => resetProgress());
-    act(() => result.current(true, 0));
-    expect(standardElo().math).toBe(clampedLow);
-  });
-});
-
-describe('useOddsSrsRecorder（复习队列）', () => {
+describe('useOddsLearningRecorder（统一逐题学习入口）', () => {
   const question = QUIZ_QUESTIONS[0]!;
 
   beforeEach(() => resetProgress());
 
-  it('首次答题创建 odds:<id> 复习项，载荷透传完整 i18n key', () => {
-    const { result } = renderHook(() => useOddsSrsRecorder());
-    act(() => result.current(question, true, 1000));
+  it('一次调用同时写 math ELO、SRS 与情绪计数', () => {
+    const { result } = renderHook(() => useOddsLearningRecorder());
+    const before = standardElo();
+
+    act(() => result.current(question, true, 1000, nextAnswerKey()));
+
+    const after = standardElo();
+    expect(after.math).toBeGreaterThan(before.math);
+    expect(after.preflop).toBe(DEFAULT_ELO.preflop);
+    expect(after.gamesPlayed).toBe(before.gamesPlayed + 1);
+    expect(useProgressStore.getState().emotion.dailyQuestionsAnswered).toBe(1);
+    expect(useProgressStore.getState().emotion.dailyCorrect).toBe(1);
 
     const items = useProgressStore.getState().reviewItems;
     expect(items).toHaveLength(1);
-    const item = items[0]!;
-    expect(item.id).toBe(`odds:${question.id}`);
-    expect(item.category).toBe('odds');
-    expect(item.label).toBe(question.scenario);
-    expect(item.metadata?.front).toBe(question.question);
-    expect(item.metadata?.source).toBe('odds');
-    expect(item.metadata?.scenario).toBe(question.scenario);
-    expect(item.metadata?.difficulty).toBe('beginner');
-    expect(item.metadata?.options).toHaveLength(question.options.length);
-    expect(item.repetitions).toBe(1);
-    expect(item.interval).toBe(1);
+    expect(items[0]).toMatchObject({
+      id: `odds:${question.id}`,
+      category: 'odds',
+      label: question.scenario,
+      repetitions: 1,
+      interval: 1,
+      metadata: {
+        front: question.question,
+        source: 'odds',
+        scenario: question.scenario,
+        difficulty: 'beginner',
+      },
+    });
+    expect(items[0]!.metadata?.options).toHaveLength(question.options.length);
   });
 
-  it('新复习项使用当前 math ELO 对应的难度元数据', () => {
-    resetProgress(1200);
-    const { result } = renderHook(() => useOddsSrsRecorder());
+  it('未显式传难度时按 math ELO 推断（1500 → 0.5）', () => {
+    resetProgress(1500);
+    const { result } = renderHook(() => useOddsLearningRecorder());
 
-    act(() => result.current(question, true, 1000));
+    act(() => result.current(question, true, 1000, nextAnswerKey()));
+    const inferred = standardElo().math;
 
-    expect(useProgressStore.getState().reviewItems[0]!.metadata?.difficulty).toBe('advanced');
+    act(() => resetProgress(1500));
+    act(() => result.current(question, true, 1000, nextAnswerKey(), 0.5));
+    expect(standardElo().math).toBe(inferred);
   });
 
-  it('同一题再次答题原地更新，不产生重复复习项', () => {
-    const { result } = renderHook(() => useOddsSrsRecorder());
-    act(() => result.current(question, true, 1000));
+  it('难度入参 clamp 到 [0, 1]：5 等价于 1，-1 等价于 0', () => {
+    const { result } = renderHook(() => useOddsLearningRecorder());
+
+    act(() => resetProgress());
+    act(() => result.current(question, true, 1000, nextAnswerKey(), 5));
+    const clampedHigh = standardElo().math;
+
+    act(() => resetProgress());
+    act(() => result.current(question, true, 1000, nextAnswerKey(), 1));
+    expect(standardElo().math).toBe(clampedHigh);
+
+    act(() => resetProgress());
+    act(() => result.current(question, true, 1000, nextAnswerKey(), -1));
+    const clampedLow = standardElo().math;
+
+    act(() => resetProgress());
+    act(() => result.current(question, true, 1000, nextAnswerKey(), 0));
+    expect(standardElo().math).toBe(clampedLow);
+  });
+
+  it('同一题在新 answerKey 下原地更新 SRS，不产生重复复习项', () => {
+    const { result } = renderHook(() => useOddsLearningRecorder());
+    act(() => result.current(question, true, 1000, nextAnswerKey()));
     const afterFirst = useProgressStore.getState().reviewItems[0]!;
 
-    act(() => result.current(question, false, 1000));
+    act(() => result.current(question, false, 1000, nextAnswerKey()));
     const items = useProgressStore.getState().reviewItems;
     expect(items).toHaveLength(1);
     expect(items[0]!.id).toBe(afterFirst.id);
-    // quality=1（答错）走有界回退：连续正确计数回退 1 步
     expect(items[0]!.repetitions).toBe(0);
     expect(items[0]!.easeFactor).toBeLessThan(afterFirst.easeFactor);
   });
 
-  it('快答（<5s）按 quality=5 提升难度因子，慢答（≥5s）按 quality=4 保持不变', () => {
-    const fast = renderHook(() => useOddsSrsRecorder());
-    act(() => fast.result.current(question, true, 1000));
+  it('同一 answerKey 重复调用只记一次，避免同 tick 双击重复写三大系统', () => {
+    const { result } = renderHook(() => useOddsLearningRecorder());
+    const key = nextAnswerKey();
+
+    act(() => {
+      result.current(question, true, 1000, key);
+      result.current(question, true, 1000, key);
+    });
+
+    expect(standardElo().gamesPlayed).toBe(1);
+    expect(useProgressStore.getState().emotion.dailyQuestionsAnswered).toBe(1);
+    expect(useProgressStore.getState().reviewItems).toHaveLength(1);
+    expect(useProgressStore.getState().reviewItems[0]!.repetitions).toBe(1);
+  });
+
+  it('快答（<5s）比慢答（≥5s）获得更高 SRS 质量分', () => {
+    const { result } = renderHook(() => useOddsLearningRecorder());
+    act(() => result.current(question, true, 1000, nextAnswerKey()));
     const fastEase = useProgressStore.getState().reviewItems[0]!.easeFactor;
 
     act(() => resetProgress());
-    const slow = renderHook(() => useOddsSrsRecorder());
-    act(() => slow.result.current(question, true, 6000));
+    act(() => result.current(question, true, 6000, nextAnswerKey()));
     const slowEase = useProgressStore.getState().reviewItems[0]!.easeFactor;
 
     expect(fastEase).toBeGreaterThan(slowEase);
   });
-});
 
-describe('useOddsEmotionRecorder（情绪与题量计数）', () => {
-  beforeEach(() => resetProgress());
-
-  it('连续答错累计 consecutiveWrongCount 并触发降级信号', () => {
-    const { result } = renderHook(() => useOddsEmotionRecorder());
-    act(() => result.current(false));
-    act(() => result.current(false));
+  it('连续答错累计情绪计数并触发降级，答对后清零', () => {
+    const { result } = renderHook(() => useOddsLearningRecorder());
+    act(() => result.current(question, false, 1000, nextAnswerKey()));
+    act(() => result.current(question, false, 1000, nextAnswerKey()));
     expect(useProgressStore.getState().shouldDownshiftDifficulty()).toBe(false);
 
-    act(() => result.current(false));
-    const emotion = useProgressStore.getState().emotion;
-    expect(emotion.consecutiveWrongCount).toBe(3);
-    expect(emotion.dailyQuestionsAnswered).toBe(3);
-    expect(emotion.dailyCorrect).toBe(0);
+    act(() => result.current(question, false, 1000, nextAnswerKey()));
+    expect(useProgressStore.getState().emotion.consecutiveWrongCount).toBe(3);
     expect(useProgressStore.getState().shouldDownshiftDifficulty()).toBe(true);
-  });
 
-  it('答对清零连续答错数并累计每日题量', () => {
-    const { result } = renderHook(() => useOddsEmotionRecorder());
-    act(() => result.current(false));
-    act(() => result.current(true));
-
+    act(() => result.current(question, true, 1000, nextAnswerKey()));
     const emotion = useProgressStore.getState().emotion;
     expect(emotion.consecutiveWrongCount).toBe(0);
-    expect(emotion.dailyQuestionsAnswered).toBe(2);
+    expect(emotion.dailyQuestionsAnswered).toBe(4);
     expect(emotion.dailyCorrect).toBe(1);
   });
 });

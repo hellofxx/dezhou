@@ -1,4 +1,3 @@
-import { LOCAL_LESSONS } from '../../../localLessons';
 import { OPPONENT_PROFILES } from '../../../opponentProfiles';
 import type { Lesson } from '../../../../types';
 
@@ -891,7 +890,4 @@ export const STANDARD_LEVEL_7_LESSONS: Lesson[] = [
           ],
         },
       },
-      // ===== P2-1.9: 本土低级别盈利路径 16 课（追加到 Level 7 现金桌专项）=====
-      // 内容由 localLessons/ 目录下 6 个模块文件聚合而成
-      ...LOCAL_LESSONS,
 ];

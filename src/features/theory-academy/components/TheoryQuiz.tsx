@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect, useRef } from 'react';
+import { useState, useMemo, useEffect, useRef, useId } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle2, XCircle, ArrowRight, Flag, BookOpen } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -46,7 +46,7 @@ interface TheoryQuizProps {
  *
  * 首次 / 练习二分（PRD §5.27.6）：
  * - 唯一判据是持久化的 `chapterAttempts[chapterId].attempts`（本次序号 = attempts + 1）；
- * - **首次作答**：每题作答调用 progress.updateElo（按章节 eloDimension）与 recordAnswer；
+ * - **首次作答**：每题作答经 progress.recordLearningAnswer（按章节 eloDimension）写入 ELO 与情绪；
  * - **重考（练习）**：不碰 ELO、不计入情绪计数，只把成绩交给上层写练习口径（bestScore / lastScore）；
  *   掌握度取首次成绩，故重考不可能把已掌握的章拉回待复习。
  *
@@ -56,6 +56,7 @@ interface TheoryQuizProps {
  */
 export function TheoryQuiz({ chapter, onComplete, onReview }: TheoryQuizProps) {
   const { t } = useTranslation();
+  const quizId = useId();
   const chapterAttempts = useTheoryStore((s) => s.progress.chapterAttempts);
   const flaggedQuestions = useTheoryStore((s) => s.progress.flaggedQuestions);
   const toggleFlagQuestion = useTheoryStore((s) => s.toggleFlagQuestion);
@@ -111,11 +112,13 @@ export function TheoryQuiz({ chapter, onComplete, onReview }: TheoryQuizProps) {
     const correct = index === question.correctIndex;
     if (correct) setCorrectCount((c) => c + 1);
     else wrongQuestionIdsRef.current = [...wrongQuestionIdsRef.current, question.id];
-    // 理论掌握度进入 ELO 与情绪系统（答题时同步调用，不走事件总线）；仅首次作答计入
-    if (!isPractice) {
-      progressCommands.updateElo(chapter.eloDimension, correct, getChapterDifficulty(chapter.level));
-      progressCommands.recordAnswer(correct);
-    }
+    progressCommands.recordLearningAnswer({
+      action: isPractice ? 'theory-practice' : 'theory-first',
+      answerKey: `${chapter.id}:${attemptNumber}:${quizId}:${question.id}`,
+      isCorrect: correct,
+      eloDimension: chapter.eloDimension,
+      difficulty: getChapterDifficulty(chapter.level),
+    });
   };
 
   const handleNext = () => {

@@ -21,10 +21,13 @@ const CACHE_NAME = 'poker-training-' + CACHE_VERSION + '-' + MANIFEST_HASH;
 const META_CACHE = 'poker-training-meta';
 const META_CURRENT_KEY = BASE + '.sw-meta-current';
 
+// 导航请求的唯一离线回退：Pages 的 404 壳只用于在线深链响应，不参与缓存。
+const OFFLINE_NAVIGATION_FALLBACK = BASE + 'index.html';
+
 // App shell 三件套：install 时强制绕过 HTTP 缓存拉新，防止把 CDN 旧 HTML 写进新缓存。
 const STATIC_ASSETS = [
+  OFFLINE_NAVIGATION_FALLBACK,
   BASE,
-  BASE + 'index.html',
   BASE + 'manifest.json',
 ];
 
@@ -103,11 +106,11 @@ self.addEventListener('fetch', (event) => {
           // 仅成功响应才回写 shell 缓存，防止把 Pages 404 响应缓存成离线首页
           if (response.ok) {
             const clone = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(BASE + 'index.html', clone));
+            caches.open(CACHE_NAME).then((cache) => cache.put(OFFLINE_NAVIGATION_FALLBACK, clone));
           }
           return response;
         })
-        .catch(() => caches.match(BASE + 'index.html').then((r) => r || new Response('Offline', { status: 503 })))
+        .catch(() => caches.match(OFFLINE_NAVIGATION_FALLBACK).then((r) => r || new Response('Offline', { status: 503 })))
     );
     return;
   }
@@ -135,14 +138,14 @@ self.addEventListener('fetch', (event) => {
   // 自托管字体已迁移至 src/fonts/，由 Vite 打包为哈希资产，走上方 assets/ 规则（离线能力不变）
 
   // Other same-origin GET: network-first（不回写，避免旧模块滞留）。
-  // 网络失败时必须先回落到预缓存：public/ 下的图标、manifest.json、404.html 等不在
+  // 网络失败时必须先回落到预缓存：public/ 下的图标、manifest.json 等不在
   // /assets/ 下，否则会出现「install 阶段已预缓存、离线却返回 503」的契约破绽。
   event.respondWith(
     fetch(event.request).catch(async () => {
       const precached = await matchPrecached(event.request);
       if (precached) return precached;
       if (event.request.mode === 'navigate') {
-        return caches.match(BASE + 'index.html').then((r) => r || new Response('Offline', { status: 503 }));
+        return caches.match(OFFLINE_NAVIGATION_FALLBACK).then((r) => r || new Response('Offline', { status: 503 }));
       }
       return new Response('Offline', { status: 503 });
     })

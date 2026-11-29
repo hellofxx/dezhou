@@ -4,7 +4,7 @@ import AppLayout from '@/layouts/AppLayout';
 import BlankLayout from '@/layouts/BlankLayout';
 import SettingsRoute from '@/layouts/SettingsRoute';
 import { PageSkeleton } from '@/shared/components/feedback/LoadingState';
-import { ErrorBoundary } from '@/shared/components/system/ErrorBoundary';
+import { AppErrorBoundary } from './AppErrorBoundary';
 import { preloadI18n } from '@/i18n/preload';
 import { FEATURE_GROUPS } from '@/i18n/moduleRegistry';
 import { LegacyLessonRedirect, LegacyRedirect } from './legacyRedirects';
@@ -87,15 +87,15 @@ export const appRoutes: RouteObject[] = [
     path: '/',
     element: <AppLayout />,
     children: [
-      { index: true, element: <LazyWrapper><ErrorBoundary><JourneyHome /></ErrorBoundary></LazyWrapper> },
+      { index: true, element: <LazyWrapper><AppErrorBoundary><JourneyHome /></AppErrorBoundary></LazyWrapper> },
       // 课程：/lesson/:lessonId（theory: 前缀转理论章节，其余走 CourseView）/ /lesson（解析下一课后重定向）
-      { path: 'lesson/:lessonId', element: <LazyWrapper><ErrorBoundary><LessonRoute /></ErrorBoundary></LazyWrapper> },
-      { path: 'lesson', element: <LazyWrapper><ErrorBoundary><CourseHub /></ErrorBoundary></LazyWrapper> },
+      { path: 'lesson/:lessonId', element: <LazyWrapper><AppErrorBoundary><LessonRoute /></AppErrorBoundary></LazyWrapper> },
+      { path: 'lesson', element: <LazyWrapper><AppErrorBoundary><CourseHub /></AppErrorBoundary></LazyWrapper> },
       // 训练场 / 速训
-      { path: 'drill', element: <LazyWrapper><ErrorBoundary><DrillHub /></ErrorBoundary></LazyWrapper> },
-      { path: 'drill/range', element: <LazyWrapper><ErrorBoundary><RangeStation /></ErrorBoundary></LazyWrapper> },
-      { path: 'drill/odds', element: <LazyWrapper><ErrorBoundary><OddsStation /></ErrorBoundary></LazyWrapper> },
-      { path: 'drill/puzzle', element: <LazyWrapper><ErrorBoundary><PuzzleStation /></ErrorBoundary></LazyWrapper> },
+      { path: 'drill', element: <LazyWrapper><AppErrorBoundary><DrillHub /></AppErrorBoundary></LazyWrapper> },
+      { path: 'drill/range', element: <LazyWrapper><AppErrorBoundary><RangeStation /></AppErrorBoundary></LazyWrapper> },
+      { path: 'drill/odds', element: <LazyWrapper><AppErrorBoundary><OddsStation /></AppErrorBoundary></LazyWrapper> },
+      { path: 'drill/puzzle', element: <LazyWrapper><AppErrorBoundary><PuzzleStation /></AppErrorBoundary></LazyWrapper> },
       { path: 'quick', element: <LazyWrapper><QuickDrill /></LazyWrapper> },
       // 进度中心
       { path: 'progress', element: <LazyWrapper><ProgressPage /></LazyWrapper> },
@@ -105,14 +105,14 @@ export const appRoutes: RouteObject[] = [
       // 设置纸条（浮层与路由同构，关闭即回首页）
       { path: 'settings', element: <LazyWrapper><SettingsRoute /></LazyWrapper> },
       // 帮助
-      { path: 'help', element: <LazyWrapper><ErrorBoundary><HelpHome /></ErrorBoundary></LazyWrapper> },
-      { path: 'help/article/:articleId', element: <LazyWrapper><ErrorBoundary><HelpArticle /></ErrorBoundary></LazyWrapper> },
+      { path: 'help', element: <LazyWrapper><AppErrorBoundary><HelpHome /></AppErrorBoundary></LazyWrapper> },
+      { path: 'help/article/:articleId', element: <LazyWrapper><AppErrorBoundary><HelpArticle /></AppErrorBoundary></LazyWrapper> },
       // 次要保留（不进导航）：实战地图 / 理论地图 / 复盘 / 排行 / 细分统计 / 谜题子模式
-      { path: 'academy', element: <LazyWrapper><ErrorBoundary><AcademyHome /></ErrorBoundary></LazyWrapper> },
+      { path: 'academy', element: <LazyWrapper><AppErrorBoundary><AcademyHome /></AppErrorBoundary></LazyWrapper> },
       // 基础入门：L1 课时的先修前置（完成后进入 l1-basics）
       { path: 'academy/basics', element: <LazyWrapper><BasicsIntro /></LazyWrapper> },
       // 学院工具/认证：全部从 AcademyHome 工具区与级别卡进入
-      { path: 'academy/tracks', element: <LazyWrapper><ErrorBoundary><LearningTracksView /></ErrorBoundary></LazyWrapper> },
+      { path: 'academy/tracks', element: <LazyWrapper><AppErrorBoundary><LearningTracksView /></AppErrorBoundary></LazyWrapper> },
       { path: 'academy/concept-graph', element: <LazyWrapper><ConceptGraphView /></LazyWrapper> },
       { path: 'academy/search', element: <LazyWrapper><StrategySearchPage /></LazyWrapper> },
       { path: 'academy/placement', element: <LazyWrapper><PlacementTestPage /></LazyWrapper> },
@@ -120,12 +120,12 @@ export const appRoutes: RouteObject[] = [
       { path: 'academy/certification/:level', element: <LazyWrapper><LevelCertification /></LazyWrapper> },
       { path: 'academy/bookmarks', element: <LazyWrapper><StrategyBookmarksPage /></LazyWrapper> },
       { path: 'academy/bibliography', element: <LazyWrapper><StrategyBibliographyPage /></LazyWrapper> },
-      { path: 'gto-simulator', element: <LazyWrapper><ErrorBoundary><GTOSimulatorHome /></ErrorBoundary></LazyWrapper> },
+      { path: 'gto-simulator', element: <LazyWrapper><AppErrorBoundary><GTOSimulatorHome /></AppErrorBoundary></LazyWrapper> },
       { path: 'gto-simulator/result/:sessionId', element: <LazyWrapper><GTOResultPage /></LazyWrapper> },
       { path: 'hand-history', element: <LazyWrapper><HandHistoryList /></LazyWrapper> },
       { path: 'hand-history/import', element: <LazyWrapper><HandImportPage /></LazyWrapper> },
       // 理论地图：/theory 地图根（返回课程主线），章节页为执行页
-      { path: 'theory', element: <LazyWrapper><ErrorBoundary><TheoryHome /></ErrorBoundary></LazyWrapper> },
+      { path: 'theory', element: <LazyWrapper><AppErrorBoundary><TheoryHome /></AppErrorBoundary></LazyWrapper> },
       { path: 'theory/chapter/:chapterId', element: <LazyWrapper><TheoryChapterView /></LazyWrapper> },
       { path: 'theory/review', element: <LazyWrapper><TheoryFlaggedReview /></LazyWrapper> },
       { path: 'theory/placement', element: <LazyWrapper><TheoryPlacementPage /></LazyWrapper> },
@@ -147,7 +147,7 @@ export const appRoutes: RouteObject[] = [
   {
     element: <BlankLayout />,
     children: [
-      { path: 'onboarding', element: <LazyWrapper><ErrorBoundary><OnboardingFlow /></ErrorBoundary></LazyWrapper> },
+      { path: 'onboarding', element: <LazyWrapper><AppErrorBoundary><OnboardingFlow /></AppErrorBoundary></LazyWrapper> },
       { path: 'range-trainer/learn', element: <LazyWrapper><RangeLearnPage /></LazyWrapper> },
       { path: 'range-trainer/quiz', element: <LazyWrapper><RangeQuizPage /></LazyWrapper> },
       { path: 'pot-odds/quiz', element: <LazyWrapper><PotOddsQuizPage /></LazyWrapper> },

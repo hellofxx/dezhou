@@ -1,5 +1,5 @@
 /**
- * PuzzleResult → TrainingRecord 转换（trainingEvents.emit 用）。
+ * PuzzleResult → TrainingRecord 转换（completeLearning 发布用）。
  *
  * P1-D 修复批从 PuzzleRush / DailyPuzzle / ThemeDrill 三处相同实现去重下沉：
  * emit 的 totalQuestions 口径与 buildPuzzleResult（P1D-05：rush 取已答数）
@@ -8,7 +8,7 @@
 import type { TrainingResult } from '@/shared/types/common';
 import type { PuzzleResult } from '../types';
 
-/** 将 PuzzleResult 转换为 TrainingRecord 用于 trainingEvents.emit */
+/** 将 PuzzleResult 转换为 TrainingRecord 用于 completeLearning */
 export function puzzleResultToTrainingRecord(result: PuzzleResult) {
   const trainingResult: TrainingResult = {
     sessionId: result.sessionId,

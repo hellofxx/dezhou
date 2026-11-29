@@ -2,7 +2,10 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import ReviewSession from './ReviewSession';
 import { useProgressStore } from '../../store';
+import { progressCommands } from '../../api';
 import type { ReviewItem } from '@/shared/utils/spacedRepetition';
+import { trainingEvents } from '@/features/progress/utils/completeLearning';
+import type { TrainingRecord } from '@/shared/types/training';
 
 /**
  * ReviewSession 复习会话（jsdom）。
@@ -95,6 +98,7 @@ describe('ReviewSession 空态', () => {
 
 describe('ReviewSession 多选题模式', () => {
   it('答对后展示选项解析，并把 SRS 推进一次', () => {
+    const recordLearningAnswer = vi.spyOn(progressCommands, 'recordLearningAnswer');
     const item = mcItem('mc-1');
     const { baseElement, getByText } = renderSession([item]);
 
@@ -110,6 +114,11 @@ describe('ReviewSession 多选题模式', () => {
     const updated = storedItem('mc-1');
     expect(updated?.repetitions).toBe(1);
     expect(updated?.nextReviewDate).not.toBe('2026-01-01');
+    expect(recordLearningAnswer).toHaveBeenCalledWith(expect.objectContaining({
+      action: 'review',
+      isCorrect: true,
+      reviewItem: updated,
+    }));
   });
 
   it('答错后 SRS 重置连续正确次数并下调难度因子', () => {
@@ -169,7 +178,13 @@ describe('ReviewSession 退化自评与队列推进', () => {
     expect(baseElement.textContent).toContain('完成复习');
   });
 
-  it('两题队列答完一题出现「下一题」，末题「完成复习」进入总结页', () => {
+  it('两题队列答完一题出现「下一题」，末题完成只计 Streak、不写训练记录/ELO/Emotion', () => {
+    const recordTrainingDay = vi.spyOn(useProgressStore.getState(), 'recordTrainingDay');
+    const completeLearning = vi.spyOn(progressCommands, 'completeLearning');
+    const emitted: TrainingRecord[] = [];
+    const unsubscribe = trainingEvents.subscribe((record) => emitted.push(record));
+    const eloBefore = structuredClone(useProgressStore.getState().eloByVariant);
+    const emotionBefore = structuredClone(useProgressStore.getState().emotion);
     // 两题同为自评模式：AnimatePresence mode="wait" 的退出动画在 jsdom 无帧推进，
     // 跨模式切换会留下空窗，故队列推进用同模式题目
     const items = [selfEvalItem('q1'), { ...selfEvalItem('q2'), metadata: { front: '什么是冷跟注？', back: '不开池直接跟注' } }];
@@ -190,6 +205,13 @@ describe('ReviewSession 退化自评与队列推进', () => {
     expect(baseElement.textContent).toContain('总题数2');
     expect(baseElement.textContent).toContain('答对1');
     expect(baseElement.textContent).toContain('正确率50%');
+
+    expect(completeLearning).toHaveBeenCalledWith({ action: 'review' });
+    expect(recordTrainingDay).toHaveBeenCalledTimes(1);
+    expect(emitted).toEqual([]);
+    expect(useProgressStore.getState().eloByVariant).toEqual(eloBefore);
+    expect(useProgressStore.getState().emotion).toEqual(emotionBefore);
+    unsubscribe();
 
     fireEvent.click(getByText('确认'));
     expect(onOpenChange).toHaveBeenCalledWith(false);

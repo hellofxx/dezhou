@@ -17,7 +17,7 @@ import { DEFAULT_ELO } from '@/shared/types/elo';
 import type { EloRating } from '@/shared/types/elo';
 import { DEFAULT_EMOTION_STATE } from '@/features/progress/types';
 import { useProgressStore, DEFAULT_STREAK_STATE } from '@/features/progress/store';
-import { trainingEvents } from '@/shared/stores/trainingEvents';
+import { trainingEvents } from '@/features/progress/utils/completeLearning';
 import type { TrainingRecord } from '@/shared/types/training';
 import { getTodayString } from '@/shared/utils/spacedRepetition';
 import { useGTOSimulatorStore } from '../store';

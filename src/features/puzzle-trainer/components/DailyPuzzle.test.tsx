@@ -3,8 +3,8 @@
  *
  * 契约：
  *  - 顶部展示日期 key（本地时区）/ 同伴完成数 / 题号进度 / 「今日题目固定」提示；
- *  - 每题作答经 progress.recordAnswer 记账；答完 8 题后 markDailyCompleted 落库（幂等键）；
- *  - 完成后提交 store（history 落库）与 trainingEvents 单处 emit，并切结果页；
+ *  - 每题作答经 progress.recordLearningAnswer 记账；答完 8 题后 markDailyCompleted 落库（幂等键）；
+ *  - 完成后提交 store（history 落库）与 completeLearning 单处编排，并切结果页；
  *  - 已完成的 dateKey 显示「今日已做」；连续答错显示降级提示；达每日题量上限显示守卫。
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -12,10 +12,9 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 
 const navigateMock = vi.hoisted(() => vi.fn());
-const emitMock = vi.hoisted(() => vi.fn());
 const progressMock = vi.hoisted(() => ({
-  recordAnswer: vi.fn(),
-  recordTrainingDay: vi.fn(),
+  recordLearningAnswer: vi.fn(),
+  completeLearning: vi.fn(),
   shouldDownshift: false,
 }));
 
@@ -27,14 +26,10 @@ vi.mock('react-router-dom', () => ({
 // SessionLimitGuard 仍读真实 progress store，题量上限用 store seeding（见下）
 vi.mock('@/features/progress/api', () => ({
   progressCommands: {
-    recordAnswer: progressMock.recordAnswer,
-    recordTrainingDay: progressMock.recordTrainingDay,
+    recordLearningAnswer: progressMock.recordLearningAnswer,
+    completeLearning: progressMock.completeLearning,
     shouldDownshiftDifficulty: () => progressMock.shouldDownshift,
   },
-}));
-
-vi.mock('@/shared/stores/trainingEvents', () => ({
-  trainingEvents: { emit: emitMock },
 }));
 
 import DailyPuzzle from './DailyPuzzle';
@@ -132,22 +127,28 @@ describe('DailyPuzzle 每日谜题', () => {
     expect(text()).toContain('今日已做');
   });
 
-  it('答对首题：progress.recordAnswer(true) 记账且进度推进到 13%', () => {
+  it('答对首题：recordLearningAnswer(action=puzzle) 记账且进度推进到 13%', () => {
     render();
     answerCurrent(true);
-    expect(progressMock.recordAnswer).toHaveBeenCalledWith(true);
+    expect(progressMock.recordLearningAnswer).toHaveBeenCalledWith(expect.objectContaining({
+      action: 'puzzle',
+      isCorrect: true,
+    }));
     expect(text()).toContain('回答正确');
     expect(text()).toContain('13%');
   });
 
-  it('答错首题：progress.recordAnswer(false) 记账', () => {
+  it('答错首题：recordLearningAnswer(action=puzzle) 记账', () => {
     render();
     answerCurrent(false);
-    expect(progressMock.recordAnswer).toHaveBeenCalledWith(false);
+    expect(progressMock.recordLearningAnswer).toHaveBeenCalledWith(expect.objectContaining({
+      action: 'puzzle',
+      isCorrect: false,
+    }));
     expect(text()).toContain('回答错误');
   });
 
-  it('答完 8 题：写入 dailyCompleted 幂等键、提交 store、emit 一次并切结果页', () => {
+  it('答完 8 题：写入 dailyCompleted 幂等键、提交 store、completeLearning 一次并切结果页', () => {
     render();
     for (let i = 0; i < dailyQuestions.length; i += 1) {
       answerCurrent(true);
@@ -157,8 +158,11 @@ describe('DailyPuzzle 每日谜题', () => {
     expect(usePuzzleStore.getState().dailyCompleted[TODAY_KEY]).toBe(true);
     expect(usePuzzleStore.getState().history).toHaveLength(1);
     expect(usePuzzleStore.getState().dailyBest?.bestAccuracy).toBe(1);
-    expect(progressMock.recordTrainingDay).toHaveBeenCalledTimes(1);
-    expect(emitMock).toHaveBeenCalledTimes(1);
+    expect(progressMock.completeLearning).toHaveBeenCalledTimes(1);
+    expect(progressMock.completeLearning).toHaveBeenCalledWith(expect.objectContaining({
+      action: 'puzzle',
+      record: expect.objectContaining({ module: 'puzzle-trainer' }),
+    }));
     expect(text()).toContain('训练完成');
   });
 

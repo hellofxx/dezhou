@@ -2,17 +2,18 @@
  * TheoryQuiz 组件测试（jsdom）：
  * 1. 空题库防御 effect 在 StrictMode 双跑下 onComplete 仅触发一次（P1F-03）。
  * 2. onComplete 第四参数 wrongQuestionIds 精确上报答错的稳定题 id（供上层写 SRS 队列）。
- * 3. 首次 vs 练习口径：首次作答每题写 progress.updateElo + recordAnswer；
+ * 3. 首次 vs 练习口径：首次作答每题经 recordLearningAnswer 写 ELO + 情绪；
  *    已测过的章（chapterAttempts.attempts ≥ 1）重考为练习态，两者均不得再动。
  * 4. 抽题口径：按 Level 抽题（T4 抽 6 题）并在状态条显示本次抽题数。
  * 不引入 testing-library，直接用 react-dom/client + act 渲染（对齐仓库既有测试模式）。
  */
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { act, StrictMode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { MotionGlobalConfig } from 'framer-motion';
 import { TheoryQuiz } from './TheoryQuiz';
 import { useProgressStore } from '@/features/progress/store';
+import { progressCommands } from '@/features/progress/api';
 import { useTheoryStore } from '../store';
 import type { TheoryChapter, TheoryChapterAttempt } from '../types';
 
@@ -98,7 +99,7 @@ function clickViewResult(container: HTMLElement) {
   });
 }
 
-/** ELO / 情绪计数的可观测快照（updateElo 与 recordAnswer 的唯一写入面） */
+/** ELO / 情绪计数的可观测快照（recordLearningAnswer 的最终写入面） */
 function progressSnapshot() {
   const state = useProgressStore.getState();
   return {
@@ -139,6 +140,7 @@ describe('TheoryQuiz 空题库防御（P1F-03）', () => {
   afterEach(() => {
     act(() => root.unmount());
     container.remove();
+    vi.restoreAllMocks();
   });
 
   it('StrictMode 下空题库 onComplete 仅触发一次（100, 0, 0, 无错题）', () => {
@@ -191,6 +193,7 @@ describe('TheoryQuiz 错题 id 上报（SRS 接入）', () => {
   afterEach(() => {
     act(() => root.unmount());
     container.remove();
+    vi.restoreAllMocks();
   });
 
   it('答错时上抛该题稳定 id，判分口径不变（0 分 / 0 对 / 1 题）', () => {
@@ -248,10 +251,12 @@ describe('TheoryQuiz 首次 vs 练习口径', () => {
   afterEach(() => {
     act(() => root.unmount());
     container.remove();
+    vi.restoreAllMocks();
     seedChapterAttempts(null);
   });
 
-  it('首次作答：每题写 ELO 与 recordAnswer（状态条显示首次作答）', () => {
+  it('首次作答：每题写 ELO 与情绪（状态条显示首次作答）', () => {
+    const recordLearningAnswer = vi.spyOn(progressCommands, 'recordLearningAnswer');
     seedChapterAttempts(null);
     const before = progressSnapshot();
     const q = SINGLE_QUESTION[0]!;
@@ -265,9 +270,15 @@ describe('TheoryQuiz 首次 vs 练习口径', () => {
 
     expect(after.gamesPlayed).toBe(before.gamesPlayed + 1);
     expect(after.answered).toBe(before.answered + 1);
+    expect(recordLearningAnswer).toHaveBeenCalledWith(expect.objectContaining({
+      action: 'theory-first',
+      isCorrect: true,
+      eloDimension: 'math',
+    }));
   });
 
-  it('已测过的章重考为练习态：不动 ELO / recordAnswer，并展示练习横幅', () => {
+  it('已测过的章重考为练习态：不动 ELO / 情绪，并展示练习横幅', () => {
+    const recordLearningAnswer = vi.spyOn(progressCommands, 'recordLearningAnswer');
     seedChapterAttempts(1);
     const before = progressSnapshot();
     const q = SINGLE_QUESTION[0]!;
@@ -283,6 +294,11 @@ describe('TheoryQuiz 首次 vs 练习口径', () => {
 
     expect(after.gamesPlayed).toBe(before.gamesPlayed);
     expect(after.answered).toBe(before.answered);
+    expect(recordLearningAnswer).toHaveBeenCalledWith(expect.objectContaining({
+      action: 'theory-practice',
+      isCorrect: true,
+      eloDimension: 'math',
+    }));
   });
 });
 
@@ -300,6 +316,7 @@ describe('TheoryQuiz 抽题口径', () => {
   afterEach(() => {
     act(() => root.unmount());
     container.remove();
+    vi.restoreAllMocks();
     seedChapterAttempts(null);
   });
 
@@ -335,6 +352,7 @@ describe('TheoryQuiz 主 CTA 收口（V1 金属件）', () => {
   afterEach(() => {
     act(() => root.unmount());
     container.remove();
+    vi.restoreAllMocks();
     seedChapterAttempts(null);
   });
 

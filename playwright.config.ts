@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 /**
- * E2E 门禁配置（生产构建 + 真实 Chromium）。
+ * E2E 门禁配置（生产构建 + Chromium / Firefox / WebKit）。
  *
  * 事实源边界：
  * - 用例规范 / 分层 / CI 位置见 `docs/TDD.md` §18（L4 分层与执行矩阵）
@@ -43,8 +43,8 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      // 移动视口用例只在 mobile-chromium 跑：桌面 project 显式排除，避免两套视口互相污染
-      testIgnore: '**/mobile.test.ts',
+      // 移动视口与跨浏览器闭环各自独占文件；离线 / 升级仍只跑 Chromium。
+      testIgnore: ['**/mobile.test.ts', '**/cross-browser.test.ts'],
       use: {
         ...devices['Desktop Chrome'],
         ...(localChannel ? { channel: localChannel } : {}),
@@ -58,6 +58,18 @@ export default defineConfig({
         ...devices['Pixel 7'],
         ...(localChannel ? { channel: localChannel } : {}),
       },
+    },
+    {
+      // 关键学习闭环跨 Gecko 内核；不扩散到离线 / 升级等 Chromium-only 用例。
+      name: 'firefox',
+      testMatch: '**/cross-browser.test.ts',
+      use: { ...devices['Desktop Firefox'] },
+    },
+    {
+      // 关键学习闭环跨 WebKit 内核；Pages 404 深链同样使用真实静态制品。
+      name: 'webkit',
+      testMatch: '**/cross-browser.test.ts',
+      use: { ...devices['Desktop Safari'] },
     },
   ],
   webServer: {

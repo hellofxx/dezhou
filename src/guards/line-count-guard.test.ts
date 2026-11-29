@@ -47,7 +47,6 @@ const LEGACY_OVERSIZED_FILES: Record<string, OversizedEntry> = {
   'features/progress/components/srs/ReviewSession.tsx': { maxLines: 516, reason: 'Phase 2 拆分待执行' },
   'features/range-trainer/constants.ts': { maxLines: 516, reason: 'Phase 2 拆分待执行（常量数据表）' },
   'features/strategy-academy/components/QuickDrill.tsx': { maxLines: 513, reason: 'Phase 2 拆分待执行' },
-  'features/hand-history/store.ts': { maxLines: 477, reason: 'Phase 2 拆分待执行' },
   'features/gto-simulator/utils/strategyCompare.ts': { maxLines: 452, reason: 'Phase 2 拆分待执行' },
   'shared/data/opponentProfiles.ts': { maxLines: 436, reason: 'Phase 2 拆分待执行（跨模块画像数据）' },
 };
@@ -268,7 +267,7 @@ describe('File line count hard constraint（逐文件棘轮）', () => {
       'shared/utils/cn.ts',
       'shared/types/poker.ts',
       'shared/constants/poker.ts',
-      'shared/stores/trainingEvents.ts',
+      'features/progress/utils/completeLearning.ts',
     ];
     expect(shouldNotMatch.filter((p) => SHARED_COMPONENT_PATH_RE.test(p))).toEqual([]);
 

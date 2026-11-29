@@ -10,6 +10,7 @@ import { STANDARD_LEVEL_5_LESSONS } from './standardLevel5';
 import { STANDARD_LEVEL_6_LESSONS } from './standardLevel6';
 import { STANDARD_LEVEL_7_LESSONS } from './standardLevel7';
 import { STANDARD_LEVEL_8_LESSONS } from './standardLevel8';
+import { LOCAL_LESSONS } from '../../../localLessons';
 
 /** 标准 + 本土题库合并后统一注入（未登记课时沿用内联 quiz）。 */
 const ALL_QUIZ_BANK = { ...STANDARD_QUIZ_BANK, ...LOCAL_QUIZ_BANK };
@@ -88,7 +89,7 @@ export const standardLevels: LevelInfo[] = [
     icon: '💰',
     unlockRequirement: '完成 Level 3（翻后策略）和 Level 5（职业素养）所有课程',
     prerequisiteLevelIds: ['l3', 'l5'],
-    lessons: withBank(STANDARD_LEVEL_7_LESSONS),
+    lessons: withBank([...STANDARD_LEVEL_7_LESSONS, ...LOCAL_LESSONS]),
   },
   {
     id: 'l8',

@@ -12,6 +12,14 @@ import { ErrorBoundary } from './ErrorBoundary';
 
 let shouldThrow = true;
 
+const messages: Record<string, string> = {
+  'common.errorBoundary.title': '页面渲染出错',
+  'common.errorBoundary.description': '应用遇到了未预期的错误',
+  'common.errorBoundary.retry': '重试',
+  'common.errorBoundary.reload': '刷新页面',
+};
+const t = (key: string) => messages[key] ?? key;
+
 function Boom() {
   if (shouldThrow) throw new Error('牌桌渲染失败');
   return <p>内容已恢复</p>;
@@ -45,7 +53,7 @@ describe('ErrorBoundary', () => {
 
   it('子树抛错时渲染兜底页并上报错误', () => {
     renderBoundary(
-      <ErrorBoundary>
+      <ErrorBoundary t={t}>
         <Boom />
       </ErrorBoundary>,
     );
@@ -58,7 +66,7 @@ describe('ErrorBoundary', () => {
 
   it('错误原文仅在 DEV 呈现（生产不暴露内部信息）', () => {
     renderBoundary(
-      <ErrorBoundary>
+      <ErrorBoundary t={t}>
         <Boom />
       </ErrorBoundary>,
     );
@@ -69,7 +77,7 @@ describe('ErrorBoundary', () => {
 
   it('重试按钮重置错误态，子树恢复后正常渲染', () => {
     renderBoundary(
-      <ErrorBoundary>
+      <ErrorBoundary t={t}>
         <Boom />
       </ErrorBoundary>,
     );
@@ -90,7 +98,7 @@ describe('ErrorBoundary', () => {
 
   it('提供 fallback 时完全接管兜底 UI', () => {
     renderBoundary(
-      <ErrorBoundary fallback={<p>自定义兜底</p>}>
+      <ErrorBoundary t={t} fallback={<p>自定义兜底</p>}>
         <Boom />
       </ErrorBoundary>,
     );
@@ -102,7 +110,7 @@ describe('ErrorBoundary', () => {
   it('无错误时直接渲染子树（不包任何兜底容器）', () => {
     shouldThrow = false;
     renderBoundary(
-      <ErrorBoundary>
+      <ErrorBoundary t={t}>
         <Boom />
       </ErrorBoundary>,
     );

@@ -13,15 +13,28 @@ export interface SwRenderResult {
 const MANIFEST_PLACEHOLDER = 'self.__PRECACHE_MANIFEST__';
 const HASH_PLACEHOLDER = 'self.__MANIFEST_HASH__';
 
-/** 纳入预缓存的构建产物扩展名（sw.js 自身与 .map 在收集时单独排除）。 */
+/** 纳入预缓存的构建产物扩展名（sw.js / 404.html 与 .map 在收集时单独排除）。 */
 const ASSET_EXT_RE = /\.(?:js|css|woff2?|svg|html|json|png)$/;
+
+/** Pages 404 壳与 SW 自身不是离线导航资源，任何层级都不得进入预缓存。 */
+export function isExcludedPrecacheFile(fileName: string): boolean {
+  const normalized = fileName.replaceAll('\\', '/');
+  return normalized === 'sw.js' || normalized === '404.html' ||
+    normalized.endsWith('/sw.js') || normalized.endsWith('/404.html');
+}
+
+function isExcludedPrecacheUrl(url: string): boolean {
+  return isExcludedPrecacheFile(url.split(/[?#]/, 1)[0] ?? url) || url.endsWith('.map');
+}
 
 /**
  * 纯函数：去重 + 排序保证 hash 确定性 → sha256(清单 JSON) 前 8 位 → 替换两个占位符。
  * 用函数式 replace，避免清单 URL 中可能出现的 `$` 被当作替换模式展开。
  */
 export function renderSwSource(template: string, urls: readonly string[]): SwRenderResult {
-  const sorted = Array.from(new Set(urls)).toSorted();
+  const sorted = Array.from(new Set(urls))
+    .filter((url) => !isExcludedPrecacheUrl(url))
+    .toSorted();
   const manifestJson = JSON.stringify(sorted);
   const hash = createHash('sha256').update(manifestJson).digest('hex').slice(0, 8);
   const source = template
@@ -30,14 +43,14 @@ export function renderSwSource(template: string, urls: readonly string[]): SwRen
   return { source, hash, urls: sorted };
 }
 
-/** 递归收集 publicDir 下除 sw.js 外的文件，返回相对 rootDir 的 posix 路径。 */
+/** 递归收集 publicDir 下除 sw.js / 404.html 外的文件，返回相对 rootDir 的 posix 路径。 */
 function walkPublicFiles(dir: string, rootDir: string): string[] {
   const out: string[] = [];
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
       out.push(...walkPublicFiles(full, rootDir));
-    } else if (entry.isFile() && entry.name !== 'sw.js') {
+    } else if (entry.isFile() && !isExcludedPrecacheFile(entry.name)) {
       out.push(path.relative(rootDir, full).split(path.sep).join('/'));
     }
   }
@@ -68,6 +81,7 @@ export function swPrecachePlugin(): Plugin {
         const urls: string[] = [];
         for (const key of Object.keys(bundle)) {
           if (key === 'sw.js' || key.endsWith('.map') || !ASSET_EXT_RE.test(key)) continue;
+          if (isExcludedPrecacheFile(key)) continue;
           urls.push(base + key);
         }
         for (const rel of walkPublicFiles(publicDir, publicDir)) {

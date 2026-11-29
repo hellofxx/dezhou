@@ -6,7 +6,6 @@ import { ComponentSkeleton, PageSkeleton } from '@/shared/components/feedback/Lo
 import { AcademyPeek, AcademyReadingPlane } from '@/shared/components/academy';
 import { FOCUS_RING } from '@/shared/components/ui/focusRing';
 import { resolveCourseBack } from '@/shared/utils/courseBack';
-import { progressCommands } from '@/features/progress/api';
 import { SessionLimitGuard, useSessionLimitReached } from '@/features/progress/sessionLimit';
 import { useDebugModeStore } from '@/shared/stores/debugMode';
 import { useTheoryStore } from '../store';
@@ -32,7 +31,7 @@ import { buildTheoryReviewItems } from '../utils/theorySrs';
 
 /**
  * 理论章节页：URL 直达门禁（所属 Level 未解锁则重定向回主页）+ 讲解 + 章末小测。
- * 小测完成 → recordChapterAttempt（首次才 emit 训练事件）+ recordTrainingDay
+ * 小测完成 → recordChapterAttempt（内部经 completeLearning 编排记录与训练日）
  * + 章末错题写入 SRS 复习队列（theory:<questionId>）。
  * 本视图只保留 phase 状态机与门禁接线；阅读正文（渐进披露 / 要点卡 / CalcDrill / CTA）
  * 装配在 TheoryChapterBody，完成态装配在 TheoryChapterDone。
@@ -56,7 +55,7 @@ export default function TheoryChapterView() {
   const toggleBookmark = useTheoryStore((s) => s.toggleBookmark);
   const chapterAttempts = useTheoryStore((s) => s.progress.chapterAttempts);
   const hasPlacement = useTheoryStore((s) => s.progress.placement !== undefined);
-  // Session 止损：小测消耗每日题量预算（recordAnswer），达上限时禁止进入小测
+  // Session 止损：小测消耗每日题量预算（recordLearningAnswer），达上限时禁止进入小测
   const sessionLimitReached = useSessionLimitReached();
 
   // 目录摘要先到（门禁/标题可用），完整正文只加载当前 Level
@@ -151,12 +150,11 @@ export default function TheoryChapterView() {
     totalQuestions: number,
     wrongQuestionIds: string[],
   ) => {
-    recordChapterAttempt(chapter.id, score, totalQuestions, correctAnswers);
-    progressCommands.recordTrainingDay();
     // 章末错题进 SRS 复习队列。刻意放在 recordChapterAttempt 的首次判定**之外**
-    // （故记在视图层而非 store 内），重测答错同样入队；addReviewItem 按 item.id 整体 upsert，
-    // 重复重测不堆积。此处不触碰 recordAnswer —— 每题作答已在 TheoryQuiz 内计数，禁止二次计数。
-    buildTheoryReviewItems(chapter, wrongQuestionIds).forEach((item) => progressCommands.addReviewItem(item));
+    // （故记在视图层而非 store 内），重测答错同样入队；完成命令统一 upsert。
+    // 此处不重复逐题计数 —— TheoryQuiz 已走 recordLearningAnswer。
+    const reviewItems = buildTheoryReviewItems(chapter, wrongQuestionIds);
+    recordChapterAttempt(chapter.id, score, totalQuestions, correctAnswers, reviewItems);
     setResult({ score, correct: correctAnswers, total: totalQuestions });
     setPhase('done');
   };

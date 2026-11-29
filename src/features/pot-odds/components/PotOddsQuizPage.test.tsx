@@ -256,9 +256,7 @@ describe('PotOddsQuizPage 初始渲染与选项排序', () => {
 
 describe('PotOddsQuizPage 答题反馈与三处同步', () => {
   it('同 tick 双击只触发一次 ELO/SRS/Emotion，切题后重新解锁', async () => {
-    const updateElo = vi.spyOn(progressCommands, 'updateElo');
-    const addReviewItem = vi.spyOn(progressCommands, 'addReviewItem');
-    const recordAnswer = vi.spyOn(progressCommands, 'recordAnswer');
+    const recordLearningAnswer = vi.spyOn(progressCommands, 'recordLearningAnswer');
     const { container } = renderQuiz();
     const q1 = QUIZ_QUESTIONS[0]!;
     const option = optionButtons(container).find((b) =>
@@ -272,9 +270,12 @@ describe('PotOddsQuizPage 答题反馈与三处同步', () => {
     });
 
     expect(await screen.findByText('正确！')).toBeTruthy();
-    expect(updateElo).toHaveBeenCalledTimes(1);
-    expect(addReviewItem).toHaveBeenCalledTimes(1);
-    expect(recordAnswer).toHaveBeenCalledTimes(1);
+    expect(recordLearningAnswer).toHaveBeenCalledTimes(1);
+    expect(recordLearningAnswer.mock.calls[0]?.[0]).toMatchObject({
+      action: 'training',
+      isCorrect: true,
+      eloDimension: 'math',
+    });
     expect(useProgressStore.getState().reviewItems[0]!.repetitions).toBe(1);
 
     fireEvent.click(getButton(container, '下一题'));
@@ -283,9 +284,12 @@ describe('PotOddsQuizPage 答题反馈与三处同步', () => {
     clickOption(container, i18n.t(q2.options.find((o) => o.isCorrect)!.text));
 
     expect(await screen.findByText('正确！')).toBeTruthy();
-    expect(updateElo).toHaveBeenCalledTimes(2);
-    expect(addReviewItem).toHaveBeenCalledTimes(2);
-    expect(recordAnswer).toHaveBeenCalledTimes(2);
+    expect(recordLearningAnswer).toHaveBeenCalledTimes(2);
+    expect(recordLearningAnswer.mock.calls[1]?.[0]).toMatchObject({
+      action: 'training',
+      isCorrect: true,
+      eloDimension: 'math',
+    });
   });
 
   it('答对：显示正确反馈与最优评级，并同步 ELO(math) / SRS / Emotion', async () => {

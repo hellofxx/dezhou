@@ -5,7 +5,7 @@ import { Button } from '@/shared/components/ui/button';
 import { progressCommands } from '@/features/progress/api';
 
 // 首胜庆祝动画 — 纯 CSS，不引入 framer-motion。
-// P2A-02：Day 1 Streak 的 recordTrainingDay 已移至 FirstDrillStep 完成动作
+// P2A-02：Day 1 Streak 的 completeLearning 已移至 FirstDrillStep 完成动作
 // （首胜达成时刻记一次）；本页只做展示——跨日卡在庆祝页重新挂载不会重复记训练日。
 export default function CelebrationStep() {
   const { t } = useTranslation();

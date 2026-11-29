@@ -3,119 +3,17 @@ import { ActionType } from '@/shared/types/action';
 import type { PlayerAction } from '@/shared/types/action';
 import type { HandHistory, ReplayState, HandFilter } from './types';
 import { clearDeviationCache } from './utils/gtoDeviation';
+import {
+  clearHandHistoryRecords,
+  deleteHandHistoryRecord,
+  putHandHistoryRecords,
+  readAllHandHistoryRecords,
+} from '@/shared/stores/handHistoryDatabase';
 
 // ─── trainingEvents.emit 说明 ─────────────────────────────
 // hand-history 是手牌复盘分析工具（导入/回放/统计），非答题训练模块，
 // 没有 quiz/practice 形式的训练结果，因此不适合 emit TrainingRecord。
 // AGENTS.md 中标注的"存量缺口"在此说明：hand-history 属于豁免模块。
-
-// ─── IndexedDB Helper ────────────────────────────────────
-const DB_NAME = 'hand-history-db';
-const DB_VERSION = 1;
-const STORE_NAME = 'hands';
-
-function createDB(): Promise<IDBDatabase> {
-  return new Promise((resolve, reject) => {
-    const req = indexedDB.open(DB_NAME, DB_VERSION);
-    req.onupgradeneeded = () => {
-      const db = req.result;
-      if (!db.objectStoreNames.contains(STORE_NAME)) {
-        db.createObjectStore(STORE_NAME, { keyPath: 'id' });
-      }
-    };
-    // 另一标签页持有旧版本连接时，open 会停在 blocked 态而非报错；不在此 reject
-    // 则该 Promise 永不 settle，getDB 缓存的 _dbPromise 会连带卡死牌局列表与回放。
-    req.onblocked = () =>
-      reject(new Error('IDB_BLOCKED: hand-history-db open blocked by another tab'));
-    req.onsuccess = () => resolve(req.result);
-    req.onerror = () => reject(req.error);
-  });
-}
-
-let _db: IDBDatabase | null = null;
-let _dbPromise: Promise<IDBDatabase> | null = null;
-
-function getDB(): Promise<IDBDatabase> {
-  if (_db) return Promise.resolve(_db);
-  if (_dbPromise) return _dbPromise;
-  _dbPromise = createDB().then((db) => {
-    db.onclose = () => { _db = null; _dbPromise = null; };
-    db.onversionchange = () => { db.close(); _db = null; _dbPromise = null; };
-    _db = db;
-    _dbPromise = null;
-    return db;
-  }).catch((err: unknown) => {
-    _dbPromise = null;
-    throw err;
-  });
-  return _dbPromise;
-}
-
-async function dbGetAll(): Promise<HandHistory[]> {
-  const db = await getDB();
-  return new Promise((resolve, reject) => {
-    // HH-06：游标分批读取，避免大数据量下 getAll 一次性构造大数组阻塞主线程；
-    // 每批通过 microtask 让出事件循环，UI 可渐进呈现（API 兼容原 getAll）
-    const tx = db.transaction(STORE_NAME, 'readonly');
-    const store = tx.objectStore(STORE_NAME);
-    const results: HandHistory[] = [];
-    const BATCH = 200;
-    const req = store.openCursor();
-    req.onerror = () => reject(req.error);
-    req.onsuccess = async () => {
-      const cursor = req.result;
-      if (!cursor) {
-        resolve(results);
-        return;
-      }
-      results.push(cursor.value as HandHistory);
-      if (results.length % BATCH === 0) {
-        // 通过 microtask 让出主线程（await Promise.resolve() === queueMicrotask）
-        // IndexedDB 事务在回调返回且无 pending 请求时 auto-commit；
-        // microtask 中事务仍为 active 状态，可安全调用 cursor.continue()
-        await Promise.resolve();
-        cursor.continue();
-      } else {
-        cursor.continue();
-      }
-    };
-  });
-}
-
-async function dbPut(hands: HandHistory[]): Promise<void> {
-  const db = await getDB();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE_NAME, 'readwrite');
-    const store = tx.objectStore(STORE_NAME);
-    for (const hand of hands) {
-      store.put(hand);
-    }
-    tx.oncomplete = () => resolve();
-    tx.onerror = () => reject(tx.error);
-  });
-}
-
-async function dbDelete(id: string): Promise<void> {
-  const db = await getDB();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE_NAME, 'readwrite');
-    const store = tx.objectStore(STORE_NAME);
-    store.delete(id);
-    tx.oncomplete = () => resolve();
-    tx.onerror = () => reject(tx.error);
-  });
-}
-
-async function dbClear(): Promise<void> {
-  const db = await getDB();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE_NAME, 'readwrite');
-    const store = tx.objectStore(STORE_NAME);
-    store.clear();
-    tx.oncomplete = () => resolve();
-    tx.onerror = () => reject(tx.error);
-  });
-}
 
 /**
  * IndexedDB 错误类型标识（存 key 而非翻译字符串——UI 渲染时经
@@ -266,7 +164,7 @@ export const useHandHistoryStore = create<HandHistoryStore>((set, get) => ({
 
   loadFromDB: async () => {
     try {
-      const hands = await dbGetAll();
+      const hands = await readAllHandHistoryRecords<HandHistory>();
       set({ hands, loaded: true, dbError: null });
     } catch (err: unknown) {
       set({ loaded: true, dbError: classifyDBError(err) });
@@ -278,7 +176,7 @@ export const useHandHistoryStore = create<HandHistoryStore>((set, get) => ({
       const existingIds = new Set(get().hands.map(h => h.id));
       const newHands = hands.filter(h => !existingIds.has(h.id));
       if (newHands.length === 0) return;
-      await dbPut(newHands);
+      await putHandHistoryRecords(newHands);
       set((state) => ({ hands: [...state.hands, ...newHands], dbError: null }));
     } catch (err: unknown) {
       set({ dbError: classifyDBError(err) });
@@ -287,7 +185,7 @@ export const useHandHistoryStore = create<HandHistoryStore>((set, get) => ({
 
   deleteHand: async (id) => {
     try {
-      await dbDelete(id);
+      await deleteHandHistoryRecord(id);
       // P1 fix: 删除牌局后同步清空偏差分析缓存，避免重导入同 id 显示陈旧数据
       clearDeviationCache();
       set((state) => ({ hands: state.hands.filter(h => h.id !== id), dbError: null }));
@@ -298,7 +196,7 @@ export const useHandHistoryStore = create<HandHistoryStore>((set, get) => ({
 
   clearAll: async () => {
     try {
-      await dbClear();
+      await clearHandHistoryRecords();
       // P1 fix: 清空全部牌局时同步清空偏差分析缓存
       clearDeviationCache();
       set({ hands: [], dbError: null });
@@ -417,7 +315,7 @@ export const useHandHistoryStore = create<HandHistoryStore>((set, get) => ({
     }
     const updated = { ...hand, annotations };
     try {
-      await dbPut([updated]);
+      await putHandHistoryRecords([updated]);
       set((state) => ({
         hands: state.hands.map(h => h.id === handId ? updated : h),
         currentHand: state.currentHand?.id === handId ? updated : state.currentHand,

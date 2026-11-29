@@ -3,7 +3,7 @@
  *
  * 锁定契约（PRD §5.16.13 / P2）：
  * 1. 门禁：本级核心课未全部完成 → 只显示锁定提示与进度，不渲染开始入口（URL 直达不可绕过）；
- * 2. 12 题混合测评：首轮逐题按来源课 ELO 维度更新 ELO + recordAnswer；
+ * 2. 12 题混合测评：首轮逐题经统一入口按来源课维度更新 ELO + 情绪；
  * 3. 只写 checkpoints[level]：不发证、不解锁下一级、不写 completedLessons / lessonAttempts；
  * 4. 重考不更新 ELO，但错题仍按来源课写入 SRS 队列（checkpoint:l<n>:<qid>，route 回链来源课）。
  */

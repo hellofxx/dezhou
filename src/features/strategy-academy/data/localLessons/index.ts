@@ -1,6 +1,6 @@
 import type { Lesson } from '../../types';
 import { applyQuizBank } from '../../utils/applyQuizBank';
-import { LOCAL_QUIZ_BANK } from '../lessons/variants/standard/quizBank';
+import { LOCAL_QUIZ_BANK } from '../lessons/variants/standard/quizBank/local';
 import { LIMP_LESSONS } from './limp';
 import { STRADDLE_LESSONS } from './straddle';
 import { DEEP_STACK_LESSONS } from './deepStack';

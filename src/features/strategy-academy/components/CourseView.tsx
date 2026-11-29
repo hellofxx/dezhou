@@ -172,12 +172,12 @@ export default function CourseView() {
       const score = result.total > 0 ? Math.round((result.correct / result.total) * 100) : 0;
       setQuizScore(score);
       if (lessonId) {
-        completeCourse({ lessonId, score, mode: 'drill', lesson, drillResult: result });
+        completeCourse({ lessonId, score, mode: 'drill', lesson, drillResult: result, isPractice: !!lessonAttemptRecord });
       }
       setPhase('done');
       setDoneSlipOpen(true);
     },
-    [lessonId, lesson]
+    [lessonId, lesson, lessonAttemptRecord]
   );
 
   const handleDrillExit = useCallback(() => {
@@ -189,11 +189,12 @@ export default function CourseView() {
     (result: LessonQuizResult) => {
       setQuizScore(result.score);
       if (lessonId) completeCourse({ lessonId, score: result.score, mode: 'quiz', lesson,
-        wrongQuestionIds: result.wrongQuestionIds, correctCount: result.correct, totalQuestions: result.total });
+        wrongQuestionIds: result.wrongQuestionIds, correctCount: result.correct, totalQuestions: result.total,
+        isPractice: !!lessonAttemptRecord });
       setPhase('done');
       setDoneSlipOpen(true);
     },
-    [lessonId, lesson]
+    [lessonId, lesson, lessonAttemptRecord]
   );
 
   // P3: 支持 target 参数 — 'practice' 时重挂载 LessonContent 直达实战（接受 drill 重开）

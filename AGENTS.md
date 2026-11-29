@@ -34,9 +34,10 @@ This file provides guidance to Qoder (qoder.com) when working with code in this 
 ```powershell
 pnpm dev / build / preview
 pnpm typecheck / lint / test / test:unit / test:component / test:guards / test:watch / test:coverage
-pnpm verify / verify:parallel
+pnpm verify / verify:parallel / verify:release
+pnpm arch:check / content:check / release:check
 pnpm size:check / repo:check / docs:check
-pnpm typecheck:e2e / test:e2e / verify:e2e
+pnpm typecheck:e2e / lint:e2e / test:e2e / test:e2e:cross
 pnpm agents:map / agents:map:check
 ```
 
@@ -99,7 +100,8 @@ src/
 | 结果页装配 | `shared/components/feedback/ResultSlip.tsx` / `ResultHeader.tsx` / `ResultActions.tsx` | 结果纸条统一壳层（overlay / page）+ 标题默认 h2（壳层持有唯一 h1）+ 动作组唯一实现；材质外壳留在模块 |
 | 返回入口 | `shared/components/layout/BackLink.tsx` + `shared/utils/courseBack.ts` | BackLink：`to` / `historyBack` 与文本·胶囊·按钮三变体；icon-only 必填 `aria-label`；触摸目标 ≥44px。课程区**来源感知返回**：`hubFrom` / `theoryMapFrom` / `academyMapFrom` 携带 `courseFrom` state，`resolveCourseBack` 唯一解析返回目标（主线 `/lesson[#hub-stage-N]` / `/theory` / `/academy`，深链兜底 `/lesson`），模块内禁止另写来源判定（规则 R1–R10 见 `docs/TDD.md` §17） |
 | 导师人格化 | `shared/constants/mentorStyles.ts` | `renderMentorFeedback`；缺省降级 i18n |
-| 事件总线 | `shared/stores/trainingEvents.ts` | 训练后 emit；hand-history / help-center 豁免 |
+| 学习完成协议 | `features/progress/utils/completeLearning.ts` + `utils/learningSemantics.ts` | 逐题学习经 `progressCommands.recordLearningAnswer`、完成经 `progressCommands.completeLearning`；外部禁止直接 `trainingEvents.emit` / `recordTrainingDay` / `updateElo` / `recordAnswer` / SRS 写命令。完成、首考、练习、复习的 records / ELO / SRS / Emotion / Streak 副作用以语义表为单源（复习完成计 Streak）（守卫 `src/guards/learningCompletion.guard.test.ts`） |
+| 事件总线 | `features/progress/utils/completeLearning.ts` | 由 progress 内部完成协调器发布，store bootstrap 订阅；hand-history / help-center 豁免 |
 | progress 公共入口 | `features/progress/index.ts` + `api.ts` / `api.types.ts` / `ui.ts` | 跨模块只经公共入口：业务读写走 `api`（`useProgressState` / `progressCommands`，主题弱项 `getLearningWeakness`、模块弱项 `getModuleWeakness`、记录加载态 `recordsLoaded`）、展示走 `ui`、学院只读快照走 `useAcademyLearningStages` / `useAcademyProgressSnapshot`；禁止深引 `store` / `components/*` / `utils/*` / `types` / `data/*`（守卫 `src/guards/progressPublicApi.guard.test.ts`）。装配例外仅 `src/main.tsx` 的 `store.bootstrap` 与 `src/app/routes.tsx` 的页面 lazy import |
 | 课程阶段/双泳道 | `shared/types/academyDataSource.ts` + `shared/types/theoryDataSource.ts` + `shared/utils/academyJourneyGroups.ts` | `AcademyLearningStage.theoryChapterIds` 由 strategy 生成；理论只读 `getLearningSnapshot` / `getChapterCatalog` 经现有 registry（目录条目带 `tier`：未锚定 `basic` 章进「基础必读」常驻区，其余进折叠「补充阅读」）；`/lesson` 课程枢纽只做投影 + 单一变体切换命令（`TheoryDataSource.getActiveVariant` / `switchVariant`），不新增 store/registry、不改 persist。地图角色：`/academy`=实战地图、`/theory`=理论地图（`nav.academy` / `nav.theory` 单源文案），地图根只回课程主线，规则见 `docs/TDD.md` §17 |
 | 掌握度/SRS 派生 | `strategy-academy/utils/academyMastery.ts`（枢纽掌握度，策略与理论投影共用）+ `shared/utils/academySrs.ts` | 首次成绩 `resolveFirstScore` 口径与理论复习判定 `isTheoryReviewItem`；禁止模块内另写第二套阈值/判定 |
@@ -135,14 +137,14 @@ src/
 
 ## 质量门禁
 
-- **唯一出口**：`pnpm verify` = `typecheck && lint && repo:check && docs:check && agents:map:check && test`；任一失败即中止；构建 `pnpm build`，体积 `pnpm size:check`。
+- **唯一出口**：`pnpm verify` = `arch:check && content:check && typecheck && lint && repo:check && docs:check && agents:map:check && test`；任一失败即中止；构建 `pnpm build`，体积 `pnpm size:check`。
 - **typecheck / lint / test**：`tsc --noEmit`、`eslint src`（模块隔离 + 禁 any）、`vitest run` 必须 exit 0。
 - **shared 准入**：`src/shared/admission-guard.test.ts`（分析器 `src/test-utils/admissionGraph.ts`）按 import 图 + 传递闭包判定 —— 0 生产消费者直接失败；1 生产消费者失败，仅 baseline 条目可临时存在（baseline 当前为空，只降不升且双向校验）；`components/ui/**` 豁免 ≥2 但仍禁 0 消费；`utils/localStorageStub` / `utils/persistShape` 按测试消费者计数豁免。
-- **全局守卫**：i18n 双语对称、静态 key、颜色 token、CSS 颜色、行数棘轮、测试体系自检、文档检查、progress 公共入口（禁深引）；清单见 `src/guards/README.md`。
+- **全局守卫**：i18n 双语对称、静态 key、颜色 token、CSS 颜色、行数棘轮、测试体系自检、文档检查、架构/内容/发布制品、progress 公共入口与学习完成协议；清单见 `src/guards/README.md`。
 - **测试后缀**：`.test.ts` = unit（Node）；`.test.tsx` = component（jsdom）；禁止 `.spec.ts(x)` 与 `__tests__/`。persist store 必须有 `store.persist-shape.test.ts`（version > 1 还须 `store.migrate.test.ts`）。
 - **仓库 / 地图 / 文档**：`repo:check`、`agents:map:check`、`docs:check` 已接入 verify、CI 与 pre-commit。`docs:check` 额外校验内联路径、锚点、`pnpm` 脚本、孤儿文档与文件头新鲜度；历史记录只告警。
-- **E2E（Playwright）**：`pnpm typecheck:e2e`（`tsconfig.e2e.json`）→ `pnpm test:e2e`（`node e2e/require-build.mjs` 校验产物存在且不早于构建输入后跑根 `e2e/**/*.test.ts`）；用例只走真实 UI，禁止 `.only` / `.skip` / `.fixme` 与重试变绿（`src/guards/testSystem.guard.test.ts` 双向校验）。
-- **浏览器发布门禁**：`pnpm verify:e2e` = `verify && build && size:check && test:e2e` —— 触及路由 / 布局 / 持久化 / 离线的变更必须在真实浏览器跑通该链后才可发布；仅 `pnpm verify` 不足以证明浏览器行为。
+- **E2E（Playwright）**：`pnpm typecheck:e2e` / `pnpm lint:e2e` → `pnpm test:e2e`（校验产物新鲜度后跑 Chromium 全量、移动 Chromium 与 Firefox/WebKit 关键闭环）；`pnpm test:e2e:cross` 可单跑跨浏览器用例。用例只走真实 UI，禁止 `.only` / `.skip` / `.fixme` 与重试变绿。
+- **浏览器发布门禁**：`pnpm verify:release` = `verify → typecheck:e2e → lint:e2e → build → release:check → size:check → test:e2e`；`verify:e2e` 为其兼容别名。触及路由 / 布局 / 持久化 / 离线的变更必须跑通该链后才可发布。
 - **Feature PR Checklist**：同步所有权与插件技能（模块 `AGENTS.md` / 本文 §Agent 协作）；行为变更补测试（缺陷附回归锁）；课程/题库变更同批过内容守卫；UI/路由改浏览器验证；新增守卫登记 README；新增跨模块边登记白名单；persist schema 变更 version + migrate；`pnpm verify` 全绿。
 
 ## 提交粒度
@@ -216,7 +218,7 @@ src/
 | 训练模块路由 | `src/features/progress/utils/moduleRoutes.ts`（经 progress 公共入口导出） | `MODULE_PRACTICE_ROUTES` / `MODULE_DRILL_MODES` 与 drill/progress 深链构造器为唯一事实源；DrillHub、进度中心、每日计划与模块入口不得复制路径 |
 | 五大系统集成（Streak / ELO / SRS / Emotion / Mentor）统一提交入口 | `src/features/progress/**`（经 `index.ts` / `api.ts` 公共入口） | 全部 trainer 经 progress 公开 API 提交训练结果（禁止各模块自写集成） |
 | SRS 复习题元数据 | `src/shared/utils/spacedRepetition.ts` + range / pot-odds 记录器 | `metadata.source` 是维度事实源，`metadata.difficulty` 由记录时 ELO 写入；QuickDrill 严格匹配模式与难度，缺难度旧项不猜测、不删除，仍保留通用 SRS 复习 |
-| trainingEvents emit / 订阅 | `src/shared/stores/trainingEvents.ts`（总线实现）+ 各模块自 emit | hand-history、help-center 合理豁免 emit |
+| trainingEvents emit / 订阅 | `src/features/progress/utils/completeLearning.ts`（progress 内部总线）+ 统一完成协调器 emit | hand-history、help-center 合理豁免；外部模块不再自 emit |
 | 调试解锁（9 处门禁） | `src/shared/stores/debugMode.ts` | 全局旁路，清单见 `docs/TDD.md` §16「调试解锁」 |
 | 阈值 / 评级源 | `src/features/range-trainer/constants.ts` / `src/shared/types/decisionFeedback.ts` | 位置解锁以 constants.ts；GRADE_THRESHOLDS 以 decisionFeedback.ts；worker 拷贝须 parity |
 | 每日计划生成（双源已消歧） | `src/features/strategy-academy/**` 持 `generateDailyPlan`（academy 内部）/ `src/features/progress/**` 持 `generateCrossModuleDailyPlan`（跨模块日训） | 两者命名已区分，禁止混用 |

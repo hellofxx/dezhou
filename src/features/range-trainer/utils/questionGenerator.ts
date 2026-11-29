@@ -3,6 +3,15 @@ import type { Position } from '@/shared/types/position';
 import type { RangePreset, QuizQuestion } from '../types';
 import { getAllHandNotations } from '@/shared/utils/deck';
 
+export function getEasyQuestion(position: Position, actionType: string): QuizQuestion {
+  return {
+    hand: 'AA',
+    position,
+    correctAction: 'raise',
+    context: `${position} ${actionType}`,
+  };
+}
+
 /** 生成短牌81种手牌表示 */
 export function getShortDeckHandNotations(): HandNotation[] {
   const rankLetters: Record<number, string> = {

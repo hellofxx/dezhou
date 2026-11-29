@@ -21,10 +21,13 @@ function variantElo(variant: PokerVariant): EloRating {
   return { ...DEFAULT_ELO, variant };
 }
 
+let sessionKey = 0;
+
 function resetStores(): void {
+  sessionKey += 1;
   useRangeTrainerStore.setState({
     gameVariant: 'standard',
-    quizState: { ...INITIAL_QUIZ_STATE, actionType: 'call-vs-raise', status: 'running' },
+    quizState: { ...INITIAL_QUIZ_STATE, actionType: 'call-vs-raise', status: 'running', questionStartTime: sessionKey },
   });
   useProgressStore.setState({
     activeVariant: 'standard',
@@ -48,14 +51,14 @@ describe('useQuizEngine SRS 复合键', () => {
 
   it('同一位置和手牌跨动作类型不覆盖，metadata.params 同步动作', () => {
     const { result } = renderHook(() => useQuizEngine());
-    act(() => result.current.recordSrsForAnswer(question, true, 1000));
+    act(() => result.current.recordAnswer(question, true, 1000));
 
     act(() => {
       useRangeTrainerStore.setState({
         quizState: { ...useRangeTrainerStore.getState().quizState, actionType: '3bet' },
       });
     });
-    act(() => result.current.recordSrsForAnswer(
+    act(() => result.current.recordAnswer(
       { ...question, correctAction: 'raise', context: 'BB 3bet' },
       true,
       1000,
@@ -77,12 +80,12 @@ describe('useQuizEngine SRS 复合键', () => {
 
   it('同一位置和手牌跨变体不覆盖，metadata.params 同步变体', () => {
     const { result } = renderHook(() => useQuizEngine());
-    act(() => result.current.recordSrsForAnswer(question, true, 1000));
+    act(() => result.current.recordAnswer(question, true, 1000));
 
     act(() => {
       useRangeTrainerStore.setState({ gameVariant: 'short-deck' });
     });
-    act(() => result.current.recordSrsForAnswer(question, true, 1000));
+    act(() => result.current.recordAnswer(question, true, 1000));
 
     const items = useProgressStore.getState().reviewItems;
     expect(items.map((item) => item.id)).toEqual([
@@ -94,8 +97,13 @@ describe('useQuizEngine SRS 复合键', () => {
 
   it('复合键完全相同时原地推进已有复习项', () => {
     const { result } = renderHook(() => useQuizEngine());
-    act(() => result.current.recordSrsForAnswer(question, true, 1000));
-    act(() => result.current.recordSrsForAnswer(question, true, 1000));
+    act(() => result.current.recordAnswer(question, true, 1000));
+    act(() => {
+      useRangeTrainerStore.setState((state) => ({
+        quizState: { ...state.quizState, questionStartTime: state.quizState.questionStartTime + 1 },
+      }));
+    });
+    act(() => result.current.recordAnswer(question, true, 1000));
 
     const items = useProgressStore.getState().reviewItems;
     expect(items).toHaveLength(1);
@@ -116,7 +124,7 @@ describe('useQuizEngine SRS 复合键', () => {
     }));
     const { result } = renderHook(() => useQuizEngine());
 
-    act(() => result.current.recordSrsForAnswer(question, true, 1000));
+    act(() => result.current.recordAnswer(question, true, 1000));
 
     expect(useProgressStore.getState().reviewItems[0]?.metadata?.difficulty).toBe(difficulty);
   });
@@ -131,7 +139,7 @@ describe('useQuizEngine SRS 复合键', () => {
     }));
     const { result } = renderHook(() => useQuizEngine());
 
-    act(() => result.current.recordSrsForAnswer(question, true, 1000));
+    act(() => result.current.recordAnswer(question, true, 1000));
 
     expect(useProgressStore.getState().reviewItems[0]?.metadata?.difficulty).toBe('advanced');
   });
@@ -146,7 +154,7 @@ describe('useQuizEngine SRS 复合键', () => {
     useProgressStore.setState({ reviewItems: [legacy] });
     const { result } = renderHook(() => useQuizEngine());
 
-    act(() => result.current.recordSrsForAnswer(question, true, 1000));
+    act(() => result.current.recordAnswer(question, true, 1000));
 
     const updated = useProgressStore.getState().reviewItems[0]!;
     expect(updated.id).toBe(legacy.id);

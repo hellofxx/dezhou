@@ -27,9 +27,9 @@ describe('deriveAcademyCourseFilesForLesson', () => {
   });
 
   it('变体 / 本土课 / Drill 课程映射到各自文件', () => {
-    expect(deriveAcademyCourseFilesForLesson('l3sd-something')[0]).toBe('short-deck');
-    expect(deriveAcademyCourseFilesForLesson('l3hu-something')[0]).toBe('heads-up-l3');
-    expect(deriveAcademyCourseFilesForLesson('l8hu-something')[0]).toBe('heads-up-l8');
+    expect(deriveAcademyCourseFilesForLesson('l3sd-intro')[0]).toBe('short-deck');
+    expect(deriveAcademyCourseFilesForLesson('l3hu-bn-aggression')[0]).toBe('heads-up-l3');
+    expect(deriveAcademyCourseFilesForLesson('l8hu-exploitative')[0]).toBe('heads-up-l8');
     expect(deriveAcademyCourseFilesForLesson('local-mental-tilt-recognition')[0]).toBe(
       'local-lessons',
     );

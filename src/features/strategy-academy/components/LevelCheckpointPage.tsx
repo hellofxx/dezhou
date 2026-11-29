@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState, useId } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ClipboardCheck, Lock } from 'lucide-react';
@@ -21,7 +21,7 @@ import {
   summarizeCheckpointResults,
   type CheckpointDimensionStat,
 } from '../utils/checkpoint';
-import { buildCheckpointReviewItems } from '../utils/checkpointSrs';
+import { buildCheckpointReviewItems, checkpointReviewIdPrefix } from '../utils/checkpointSrs';
 import { checkpointText } from '../utils/checkpointCopy';
 import { CheckpointQuizView } from './CheckpointQuizView';
 import { CheckpointResultView } from './CheckpointResultView';
@@ -42,7 +42,7 @@ interface CheckpointRoundResult {
  * 边界（PRD §5.16.13 / P2）：
  * - 门禁：仅本级核心课**全部完成**（store `isLevelLessonsCompleted`）后开放；URL 直达不渲染题目；
  * - 12 题混合测评（题池不足时全量），题目带来源课，错题回链来源课；
- * - 首轮逐题按来源课 ELO 维度更新 ELO + `recordAnswer`；重考不更新 ELO，但错题仍进 SRS；
+ * - 首轮逐题经统一入口按来源课维度更新 ELO / 情绪；重考只推进错题 SRS；
  * - 只写 `checkpoints[level]`：**不发证、不解锁下一级**，重考无冷却。
  */
 export default function LevelCheckpointPage() {
@@ -64,15 +64,15 @@ export default function LevelCheckpointPage() {
   const checkpoints = useAcademyStore((s) => s.checkpoints);
   const isLevelLessonsCompleted = useAcademyStore((s) => s.isLevelLessonsCompleted);
   const recordCheckpointAttempt = useAcademyStore((s) => s.recordCheckpointAttempt);
-  const updateElo = progressCommands.updateElo;
-  const recordAnswer = progressCommands.recordAnswer;
-  const addReviewItem = progressCommands.addReviewItem;
+  const recordLearningAnswer = progressCommands.recordLearningAnswer;
 
   const loadedLessons = useAcademyLessonsForLevel(levelEntries.length === 0 ? 0 : level);
   const mergedLessons = loadedLessons ?? [];
 
   const [phase, setPhase] = useState<'idle' | 'quiz' | 'result'>('idle');
   const [sessionSeed, setSessionSeed] = useState(() => Math.floor(Math.random() * 2 ** 31));
+  const checkpointId = useId();
+  const roundRef = useRef(0);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [answered, setAnswered] = useState(false);
@@ -96,6 +96,7 @@ export default function LevelCheckpointPage() {
   const backToAcademy = () => navigate('/academy');
 
   const startRound = () => {
+    roundRef.current += 1;
     setSessionSeed(Math.floor(Math.random() * 2 ** 31));
     setCurrentIndex(0);
     setSelectedIndex(null);
@@ -121,17 +122,33 @@ export default function LevelCheckpointPage() {
       score,
       questionIds: questions.map((item) => item.question.id),
     });
-    // 首轮才写 ELO / 情绪计数器（重考只更新成绩与复习队列）
+    const reviewItems = buildCheckpointReviewItems(level, questions, correctFlags);
+    const reviewPrefix = checkpointReviewIdPrefix(level);
+    const reviewByQuestionId = new Map(
+      reviewItems.map((item) => [item.id.slice(reviewPrefix.length), item]),
+    );
+    // 首轮逐题写 ELO / 情绪；错题同时经统一入口写 SRS。
     if (isFirstAttempt) {
       questions.forEach((item, index) => {
-        const isCorrect = correctFlags[index] === true;
-        updateElo(item.eloDimension, isCorrect, getLessonEloDifficulty(level));
-        recordAnswer(isCorrect);
+        recordLearningAnswer({
+          action: 'training',
+          answerKey: `${checkpointId}:${level}:${roundRef.current}:${item.question.id}`,
+          isCorrect: correctFlags[index] === true,
+          eloDimension: item.eloDimension,
+          difficulty: getLessonEloDifficulty(level),
+          reviewItem: reviewByQuestionId.get(item.question.id),
+        });
       });
-    }
-    // 错题按来源课入 SRS 队列（首轮与重考一致）
-    for (const item of buildCheckpointReviewItems(level, questions, correctFlags)) {
-      addReviewItem(item);
+    } else {
+      // 重考不改 ELO / 情绪，只以 review 语义推进错题 SRS。
+      for (const item of reviewItems) {
+        recordLearningAnswer({
+          action: 'review',
+          answerKey: `${checkpointId}:${level}:${roundRef.current}:srs:${item.id}`,
+          isCorrect: false,
+          reviewItem: item,
+        });
+      }
     }
     const record = useAcademyStore.getState().checkpoints[level];
     setResult({

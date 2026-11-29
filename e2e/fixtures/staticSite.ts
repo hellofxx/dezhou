@@ -6,7 +6,7 @@ import path from 'node:path';
  * 升级用例专用静态服务器（同 origin 依次提供 A / B 两套真实构建产物）。
  *
  * - 只映射 `/dezhou/` 子路径（与 vite base 一致），其余路径 404；
- * - 导航请求（无扩展名 / .html）回落 `index.html`，模拟 GitHub Pages 的 SPA 行为；
+ * - 导航请求（无扩展名 / .html）默认回落 index.html；pagesFallback 模式返回 404.html + HTTP 404；
  * - 缺失的哈希资产返回真 404（不回落 index.html），用于证明「切到 B 后 A-only chunk
  *   已从服务器消失，旧页面仍能靠旧 SW 缓存拿到」；
  * - `cache-control: no-store`：避免 HTTP 缓存把 A 的响应喂给 B 的安装期预缓存；
@@ -42,7 +42,12 @@ const MIME: Record<string, string> = {
   '.txt': 'text/plain; charset=utf-8',
 };
 
-export function startStaticSite(initialRoot: string): Promise<StaticSite> {
+export interface StaticSiteOptions {
+  /** Pages 语义：不存在的导航路径返回 404.html 字节与 HTTP 404；升级用例默认返回 200 index。 */
+  pagesFallback?: boolean;
+}
+
+export function startStaticSite(initialRoot: string, options: StaticSiteOptions = {}): Promise<StaticSite> {
   let rootDir = path.resolve(initialRoot);
 
   const server: Server = createServer((request, response) => {
@@ -80,17 +85,17 @@ export function startStaticSite(initialRoot: string): Promise<StaticSite> {
         response.end('not found');
         return;
       }
-      servedPath = path.join(rootDir, 'index.html');
+      servedPath = path.join(rootDir, options.pagesFallback ? '404.html' : 'index.html');
       if (!existsSync(servedPath)) {
         response.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });
-        response.end('index.html missing');
+        response.end(options.pagesFallback ? '404.html missing' : 'index.html missing');
         return;
       }
     }
 
     const contentType = MIME[path.extname(servedPath).toLowerCase()] ?? 'application/octet-stream';
     const size = statSync(servedPath).size;
-    response.writeHead(200, {
+    response.writeHead(!isFile && options.pagesFallback ? 404 : 200, {
       'content-type': contentType,
       'content-length': size,
       'cache-control': 'no-store',

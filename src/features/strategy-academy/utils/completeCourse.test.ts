@@ -1,6 +1,7 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { createLocalStorageStub } from '@/shared/utils/localStorageStub';
 import type { Lesson } from '../types';
+import type { TrainingRecord } from '@/shared/types/training';
 import { lessonTitleKey } from './titleKeys';
 
 /**
@@ -33,7 +34,8 @@ async function loadStores() {
   const { completeCourse } = await import('./completeCourse');
   const { useProgressStore } = await import('@/features/progress/store');
   const { useAcademyStore } = await import('../store');
-  return { completeCourse, useProgressStore, useAcademyStore };
+  const { trainingEvents } = await import('@/features/progress/utils/completeLearning');
+  return { completeCourse, useProgressStore, useAcademyStore, trainingEvents };
 }
 
 beforeEach(() => {
@@ -48,7 +50,7 @@ describe('completeCourse 复习项 label 语言中立', () => {
     const { completeCourse, useProgressStore } = await loadStores();
     const lesson = makeLesson();
 
-    completeCourse({ lessonId: lesson.id, score: 80, mode: 'quiz', lesson });
+    completeCourse({ lessonId: lesson.id, score: 80, mode: 'quiz', lesson, totalQuestions: 1 });
 
     const item = useProgressStore.getState().reviewItems.find((r) => r.id === lesson.id);
     expect(item).toBeDefined();
@@ -64,7 +66,7 @@ describe('completeCourse 复习项 label 语言中立', () => {
     const { completeCourse, useProgressStore } = await loadStores();
     const lesson = makeLesson({ id: 'l4-mdf', title: '最小防御频率 (MDF)' });
 
-    completeCourse({ lessonId: lesson.id, score: 95, mode: 'quiz', lesson });
+    completeCourse({ lessonId: lesson.id, score: 95, mode: 'quiz', lesson, totalQuestions: 1 });
 
     const item = useProgressStore.getState().reviewItems.find((r) => r.id === lesson.id);
     expect(item!.label).toBe('academy.lessonTitle.l4-mdf');
@@ -75,8 +77,8 @@ describe('completeCourse 复习项 label 语言中立', () => {
     const { completeCourse, useProgressStore } = await loadStores();
     const lesson = makeLesson({ id: 'l2-squeeze', title: 'Squeeze Play' });
 
-    completeCourse({ lessonId: lesson.id, score: 60, mode: 'quiz', lesson });
-    completeCourse({ lessonId: lesson.id, score: 90, mode: 'quiz', lesson });
+    completeCourse({ lessonId: lesson.id, score: 60, mode: 'quiz', lesson, totalQuestions: 1 });
+    completeCourse({ lessonId: lesson.id, score: 90, mode: 'quiz', lesson, totalQuestions: 1 });
 
     const items = useProgressStore.getState().reviewItems.filter((r) => r.id === lesson.id);
     expect(items).toHaveLength(1);
@@ -149,6 +151,48 @@ describe('completeCourse：题级 SRS 与尝试记录（P0 学习闭环）', () 
     expect(ids).toContain('drill-outs');
   });
 
+  it('首考与练习完成分别标记 learningAction，并保留本次错题复习项', async () => {
+    const { completeCourse, useProgressStore, useAcademyStore, trainingEvents } = await loadStores();
+    const lesson = makeLesson({ quiz });
+    const emitted: TrainingRecord[] = [];
+    const unsubscribe = trainingEvents.subscribe((record) => emitted.push(record));
+
+    completeCourse({
+      lessonId: lesson.id,
+      score: 50,
+      mode: 'quiz',
+      lesson,
+      wrongQuestionIds: ['q1'],
+      correctCount: 1,
+      totalQuestions: 2,
+    });
+    completeCourse({
+      lessonId: lesson.id,
+      score: 50,
+      mode: 'quiz',
+      lesson,
+      wrongQuestionIds: ['q2'],
+      correctCount: 1,
+      totalQuestions: 2,
+      isPractice: true,
+    });
+    unsubscribe();
+
+    expect(emitted.map((record) => record.learningAction)).toEqual([
+      'course-first',
+      'course-practice',
+    ]);
+    expect(useProgressStore.getState().reviewItems.map((item) => item.id)).toEqual([
+      'strategy:q1',
+      'strategy:q2',
+    ]);
+    expect(useAcademyStore.getState().lessonAttempts[lesson.id]).toMatchObject({
+      attempts: 2,
+      firstScore: 50,
+      lastScore: 50,
+    });
+  });
+
   it('每次完成（含重考）都写尝试记录与训练日，首考分不被重考覆盖', async () => {
     const { completeCourse, useAcademyStore, useProgressStore } = await loadStores();
     const lesson = makeLesson({ quiz });
@@ -156,7 +200,7 @@ describe('completeCourse：题级 SRS 与尝试记录（P0 学习闭环）', () 
     const trainingDaySpy = vi.spyOn(useProgressStore.getState(), 'recordTrainingDay');
 
     completeCourse({ lessonId: lesson.id, score: 100, mode: 'quiz', lesson, wrongQuestionIds: [], totalQuestions: 2 });
-    completeCourse({ lessonId: lesson.id, score: 50, mode: 'quiz', lesson, wrongQuestionIds: ['q1'], correctCount: 1, totalQuestions: 2 });
+    completeCourse({ lessonId: lesson.id, score: 50, mode: 'quiz', lesson, wrongQuestionIds: ['q1'], correctCount: 1, totalQuestions: 2, isPractice: true });
 
     expect(trainingDaySpy).toHaveBeenCalledTimes(2);
     trainingDaySpy.mockRestore();

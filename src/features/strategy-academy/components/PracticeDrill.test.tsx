@@ -4,6 +4,7 @@ import { cleanup, createEvent, fireEvent, render, screen, within } from '@testin
 import { MemoryRouter } from 'react-router-dom';
 import { PracticeDrillComponent } from './PracticeDrill';
 import { useProgressStore } from '@/features/progress/store';
+import { progressCommands } from '@/features/progress/api';
 import { createReviewItem } from '@/shared/utils/spacedRepetition';
 import { getLessonMeta } from '../data/lessonMeta';
 import { reviewItemToPracticeQuestion } from '../utils/quickDrillMix';
@@ -64,7 +65,10 @@ function renderDrill(onComplete = vi.fn(), children?: ReactNode) {
   return onComplete;
 }
 
-afterEach(() => cleanup());
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+});
 
 describe('PracticeDrill：答题与结算', () => {
   it('动作类选项按消极→激进排序，全对结算 accuracy=1 并携带逐题明细', () => {
@@ -189,6 +193,7 @@ describe('PracticeDrill：答题与结算', () => {
 
 describe('PracticeDrill：ELO 写入口径（P0）', () => {
   it('每题按 relatedLessonId → lessonMeta 维度写 ELO，情绪计数只记一次', () => {
+    const recordLearningAnswer = vi.spyOn(progressCommands, 'recordLearningAnswer');
     const relatedDrill: PracticeDrill = {
       id: 'elo-drill',
       questions: [
@@ -223,8 +228,14 @@ describe('PracticeDrill：ELO 写入口径（P0）', () => {
     expect(after[dimension]).toBeGreaterThan(before[dimension]);
     // 关联课程维度生效（l3-cbet → postflop，而非 lessonId 的 handReading）
     expect(dimension).not.toBe(getLessonMeta('l1-basics').eloDimension);
-    // recordAnswer 每题只调一次
+    // 统一逐题入口每题只调一次
     expect(useProgressStore.getState().emotion.dailyQuestionsAnswered).toBe(beforeEmotion + 1);
+    expect(recordLearningAnswer).toHaveBeenCalledTimes(1);
+    expect(recordLearningAnswer).toHaveBeenCalledWith(expect.objectContaining({
+      action: 'training',
+      isCorrect: true,
+      eloDimension: dimension,
+    }));
   });
 
   it('无关联课程且课时未登记 lessonMeta 时回退 postflop', () => {

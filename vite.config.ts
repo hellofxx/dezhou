@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import path from 'path'
 import { readFileSync } from 'node:fs'
 import { swPrecachePlugin } from './scripts/sw-precache-plugin.ts'
+import { spaFallbackPlugin } from './scripts/spa-fallback-plugin.ts'
 import { resolveAppVersion } from './src/shared/constants/app'
 
 // 版本号 = package.json 语义版本 + 部署序号（GitHub Actions 每次部署 +1，不回写仓库）；
@@ -33,7 +34,7 @@ export default defineConfig({
   define: {
     __APP_BUILD_INFO__: JSON.stringify(appBuildInfo),
   },
-  plugins: [react(), tailwindcss(), swPrecachePlugin()],
+  plugins: [react(), tailwindcss(), swPrecachePlugin(), spaFallbackPlugin()],
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
@@ -62,22 +63,7 @@ export default defineConfig({
           if (id.includes('/strategy-academy/data/lessons/manifest/')) {
             return 'academy-manifest';
           }
-          if (id.includes('/strategy-academy/data/lessons/variants/short-deck/')) {
-            return 'academy-lessons-short-deck';
-          }
-          if (id.includes('/strategy-academy/data/lessons/variants/heads-up/')) {
-            return 'academy-lessons-heads-up';
-          }
-          if (id.includes('/strategy-academy/data/lessons/variants/standard/')) {
-            const levelMatch = /standardLevel([1-8])([ab])?/i.exec(id);
-            if (levelMatch) {
-              return `academy-lesson-l${levelMatch[1]}${(levelMatch[2] ?? '').toLowerCase()}`;
-            }
-            return 'academy-lessons-standard-index';
-          }
-          if (id.includes('/strategy-academy/data/localLessons/')) {
-            return 'academy-lessons-local';
-          }
+
           if (
             id.includes('/strategy-academy/data/learningTracks') ||
             id.includes('/strategy-academy/data/localTrack')

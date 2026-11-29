@@ -134,7 +134,7 @@ describe('initProgressStore 启动顺序与幂等', () => {
     const gate = deferred<TrainingRecord[]>();
     dbMock.getAll.mockReturnValue(gate.promise);
     const { store, initProgressStore } = await loadBootstrap();
-    const { trainingEvents } = await import('@/shared/stores/trainingEvents');
+    const { trainingEvents } = await import('@/features/progress/utils/completeLearning');
 
     const initializing = initProgressStore();
     trainingEvents.emit(buildRecord('early', 1000));
@@ -151,7 +151,7 @@ describe('initProgressStore 启动顺序与幂等', () => {
     const gate = deferred<TrainingRecord[]>();
     dbMock.getAll.mockReturnValue(gate.promise);
     const { initProgressStore } = await loadBootstrap();
-    const { trainingEvents } = await import('@/shared/stores/trainingEvents');
+    const { trainingEvents } = await import('@/features/progress/utils/completeLearning');
     const subscribe = vi.spyOn(trainingEvents, 'subscribe');
 
     const first = initProgressStore();
@@ -166,7 +166,7 @@ describe('initProgressStore 启动顺序与幂等', () => {
 
   it('init 失败后闸门复位，可再次调用重试', async () => {
     const { store, initProgressStore } = await loadBootstrap();
-    const { trainingEvents } = await import('@/shared/stores/trainingEvents');
+    const { trainingEvents } = await import('@/features/progress/utils/completeLearning');
     const subscribe = vi
       .spyOn(trainingEvents, 'subscribe')
       .mockImplementationOnce(() => {
@@ -332,7 +332,7 @@ describe('initProgressStore 事件总线订阅', () => {
     const checkAchievements = vi.fn(async (): Promise<void> => {});
     store.setState({ checkAchievements });
 
-    const { trainingEvents } = await import('@/shared/stores/trainingEvents');
+    const { trainingEvents } = await import('@/features/progress/utils/completeLearning');
 
     vi.useFakeTimers();
     trainingEvents.emit(buildRecord('e1', 1000));

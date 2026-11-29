@@ -35,10 +35,17 @@ Node 版本以 `.nvmrc` 为准，pnpm 版本以 `package.json` 的 `packageManag
 pnpm verify
 ```
 
-涉及路由、布局、持久化或离线行为时，还必须在真实浏览器跑通：
+涉及路由、布局、持久化、离线、学院内容或发布脚本时，运行统一发布门禁：
 
 ```powershell
-pnpm verify:e2e
+pnpm verify:release
+```
+
+仅需快速核对架构或内容生成物时：
+
+```powershell
+pnpm arch:check
+pnpm content:check
 ```
 
 文档变更至少运行：

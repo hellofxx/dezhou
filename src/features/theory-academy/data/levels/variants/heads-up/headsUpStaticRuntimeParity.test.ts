@@ -6,8 +6,8 @@ import { headsUpLevels } from './index';
 /**
  * 单挑「静态聚合（eager glob）↔ 运行时 loader（按 Level 懒加载）」双路径一致性守卫。
  *
- * 两条路径各自收集 core 章、`chapters/t*hu-*.ts` 新章、`quizBank/t*hu.ts` 题库与
- * `blocks/t*hu.ts` 块，再走同一个 `composeVariantChapters`。任一侧漏收的表现是
+ * 静态 barrel 与生成 registry 各自收集 core 章、`chapters/t*hu-*.ts` 新章、
+ * `quizBank/t*hu.ts` 题库与 `blocks/t*hu.ts` 块，再走同一个 `composeVariantChapters`。任一侧漏收的表现是
  * 「目录 37 章但章节页少题少章」——静态守卫（theoryIntegrity）抓不到这类分叉，
  * 因此这里对 id/order/content/quiz 做深比较。
  */

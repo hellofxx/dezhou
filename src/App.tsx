@@ -2,15 +2,15 @@ import { RouterProvider } from 'react-router-dom';
 import { router } from '@/app/routes';
 import { Providers } from '@/app/providers';
 import { Toaster } from '@/shared/components/ui/toast';
-import { ErrorBoundary } from '@/shared/components/system/ErrorBoundary';
+import { AppErrorBoundary } from '@/app/AppErrorBoundary';
 
 export default function App() {
   return (
-    <ErrorBoundary>
+    <AppErrorBoundary>
       <Providers>
         <RouterProvider router={router} />
         <Toaster />
       </Providers>
-    </ErrorBoundary>
+    </AppErrorBoundary>
   );
 }

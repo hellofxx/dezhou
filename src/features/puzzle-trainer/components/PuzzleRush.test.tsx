@@ -3,8 +3,8 @@
  *
  * 契约：
  *  - ?duration=3|5 决定时长与标题；倒计时 mm:ss、剩余命数 3、题号与实时分数展示；
- *  - 作答经 progress.recordAnswer 记账；答错扣命；下一题推进；
- *  - 剩余时间 < 30 秒进入紧急态；时间到 / 命耗尽结束会话（结果页 + 提交 store + 单处 emit）；
+ *  - 作答经 progress.recordLearningAnswer 记账；答错扣命；下一题推进；
+ *  - 剩余时间 < 30 秒进入紧急态；时间到 / 命耗尽结束会话（结果页 + 提交 store + completeLearning）；
  *  - 降级提示、每日题量上限守卫、退出跳转。
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -12,11 +12,10 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 
 const navigateMock = vi.hoisted(() => vi.fn());
-const emitMock = vi.hoisted(() => vi.fn());
 const searchParamsMock = vi.hoisted(() => ({ duration: '' }));
 const progressMock = vi.hoisted(() => ({
-  recordAnswer: vi.fn(),
-  recordTrainingDay: vi.fn(),
+  recordLearningAnswer: vi.fn(),
+  completeLearning: vi.fn(),
   shouldDownshift: false,
 }));
 
@@ -29,14 +28,10 @@ vi.mock('react-router-dom', () => ({
 // SessionLimitGuard 仍读真实 progress store，题量上限用 store seeding（见下）
 vi.mock('@/features/progress/api', () => ({
   progressCommands: {
-    recordAnswer: progressMock.recordAnswer,
-    recordTrainingDay: progressMock.recordTrainingDay,
+    recordLearningAnswer: progressMock.recordLearningAnswer,
+    completeLearning: progressMock.completeLearning,
     shouldDownshiftDifficulty: () => progressMock.shouldDownshift,
   },
-}));
-
-vi.mock('@/shared/stores/trainingEvents', () => ({
-  trainingEvents: { emit: emitMock },
 }));
 
 import PuzzleRush from './PuzzleRush';
@@ -139,13 +134,19 @@ describe('PuzzleRush 限时冲刺', () => {
   it('答对记分并显示二元反馈；答错扣一条命', () => {
     render();
     answerCurrent(true);
-    expect(progressMock.recordAnswer).toHaveBeenCalledWith(true);
+    expect(progressMock.recordLearningAnswer).toHaveBeenCalledWith(expect.objectContaining({
+      action: 'puzzle',
+      isCorrect: true,
+    }));
     expect(text()).toContain('回答正确');
     expect(text()).toMatch(/答对[:：]\s*1/);
 
     clickNext();
     answerCurrent(false);
-    expect(progressMock.recordAnswer).toHaveBeenCalledWith(false);
+    expect(progressMock.recordLearningAnswer).toHaveBeenCalledWith(expect.objectContaining({
+      action: 'puzzle',
+      isCorrect: false,
+    }));
     expect(text()).toMatch(/答错[:：]\s*1/);
     expect(filledLives()).toBe(2);
   });
@@ -169,15 +170,18 @@ describe('PuzzleRush 限时冲刺', () => {
     expect(clock()?.className).toContain('clay');
   });
 
-  it('时间到结束会话：结果页 + rushBest 落库 + recordTrainingDay/emit 各一次', () => {
+  it('时间到结束会话：结果页 + rushBest 落库 + completeLearning 一次', () => {
     render();
     act(() => {
       vi.advanceTimersByTime(THREE_MINUTES + 250);
     });
 
     expect(text()).toContain('冲刺结束');
-    expect(progressMock.recordTrainingDay).toHaveBeenCalledTimes(1);
-    expect(emitMock).toHaveBeenCalledTimes(1);
+    expect(progressMock.completeLearning).toHaveBeenCalledTimes(1);
+    expect(progressMock.completeLearning).toHaveBeenCalledWith(expect.objectContaining({
+      action: 'puzzle',
+      record: expect.objectContaining({ module: 'puzzle-trainer' }),
+    }));
     expect(usePuzzleStore.getState().history).toHaveLength(1);
     // 未作答 → 分数仅剩余命 3 × 200
     expect(usePuzzleStore.getState().rushBest?.bestScore).toBe(600);

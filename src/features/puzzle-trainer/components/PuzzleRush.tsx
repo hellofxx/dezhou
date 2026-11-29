@@ -22,7 +22,7 @@ import { Progress } from '@/shared/components/ui/progress';
 import { PuzzleCard } from './PuzzleCard';
 import { PuzzleResult } from './PuzzleResult';
 import { usePuzzleEngine } from '../hooks/usePuzzleEngine';
-// 会话接线（选中项 / recordAnswer / 完成提交 / emit）下沉至 usePuzzleSession
+// 会话接线（选中项 / recordLearningAnswer / 完成提交）下沉至 usePuzzleSession
 import { usePuzzleSession } from '../hooks/usePuzzleSession';
 import { RUSH_DURATIONS } from '../data/rushQuestions';
 import { progressCommands } from '@/features/progress/api';
@@ -49,7 +49,7 @@ export default function PuzzleRush() {
   // P2-5.4: 每日题量上限（早退在全部 hooks 之后，见下）
   const sessionLimitReached = useSessionLimitReached();
 
-  // 会话接线：选中状态 / recordAnswer / 完成提交（submitResult + recordTrainingDay + emit）
+  // 会话接线：选中状态 / recordLearningAnswer / 完成提交（submitResult + completeLearning）
   const { finalResult, selectedOptionId, handleSelect, handleRetry } = usePuzzleSession(engine);
 
   // 倒计时格式化

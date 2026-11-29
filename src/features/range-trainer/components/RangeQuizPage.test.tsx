@@ -26,7 +26,7 @@ import { getTodayString } from '@/shared/utils/spacedRepetition';
 import { useProgressStore, DEFAULT_STREAK_STATE } from '@/features/progress/store';
 import { DEFAULT_EMOTION_STATE } from '@/features/progress/types';
 import { useDebugModeStore } from '@/shared/stores/debugMode';
-import { trainingEvents } from '@/shared/stores/trainingEvents';
+import { trainingEvents } from '@/features/progress/utils/completeLearning';
 import { useRangeTrainerStore, INITIAL_QUIZ_STATE } from '../store';
 import { PRESET_RANGES, ADVANCED_PRESET_RANGES } from '../constants';
 import RangeQuizPage from './RangeQuizPage';

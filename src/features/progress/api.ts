@@ -1,5 +1,6 @@
 import { useProgressStore } from './store';
 import type { ProgressCommands, ProgressReadModel } from './api.types';
+import { completeLearningTask, recordLearningAnswerTask } from './utils/completeLearning';
 
 /**
  * progress 跨模块公共入口。
@@ -20,9 +21,10 @@ export const progressCommands: ProgressCommands = {
     useProgressStore.getState().updateElo(dimension, isCorrect, difficulty),
   seedEloFromOnboardingAbility: (ability) =>
     useProgressStore.getState().seedEloFromOnboardingAbility(ability),
-  recordAnswer: (isCorrect) => useProgressStore.getState().recordAnswer(isCorrect),
+  recordLearningAnswer: (input) => recordLearningAnswerTask(input, useProgressStore.getState()),
   addReviewItem: (item) => useProgressStore.getState().addReviewItem(item),
   updateReviewItem: (item) => useProgressStore.getState().updateReviewItem(item),
+  completeLearning: (input) => completeLearningTask(input, useProgressStore.getState()),
   recordTrainingDay: () => useProgressStore.getState().recordTrainingDay(),
   shouldDownshiftDifficulty: () => useProgressStore.getState().shouldDownshiftDifficulty(),
   completeOnboardingStep: (step, data) =>

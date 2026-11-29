@@ -63,7 +63,7 @@ describe('quizBank: 题库结构与注入契约', () => {
   });
 });
 
-describe('applyStandardQuizBank: 排序 / 去重 / 校验', () => {
+describe('applyStandardQuizBank: 排序 / 去重 / 组合', () => {
   const chapter: TheoryChapter = {
     ...standardLevels[0]!.chapters[0]!,
     quiz: [],
@@ -92,9 +92,9 @@ describe('applyStandardQuizBank: 排序 / 去重 / 校验', () => {
     expect(merged!.quiz.map((q) => q.id)).toEqual([`${chapter.id}-q1`, `${chapter.id}-q2`]);
   });
 
-  it('题 id 与章节不匹配时抛错（fail loud，不静默丢题）', () => {
+  it('题 id 格式校验由生成器/测试承担，运行时只组合', () => {
     const bank = { [chapter.id]: [make('wrong-chapter-q1')] };
-    expect(() => applyStandardQuizBank([chapter], bank)).toThrow(/题库题 id 非法/);
+    expect(applyStandardQuizBank([chapter], bank)[0]?.quiz[0]?.id).toBe('wrong-chapter-q1');
   });
 
   it('题库缺省的章节保持原 quiz（空数组占位合法）', () => {

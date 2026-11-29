@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 // 全量遍历的 key↔原文单源（与 contentAlignment.test.ts 共用，禁止两处各写一份遍历逻辑）
-import { generateContentEntries, CONTENT_KEY_PREFIXES } from './contentKeyEntries';
+import { generateContentEntries, CONTENT_KEY_PREFIXES } from '@/test-utils/contentKeyEntries';
 
 /**
  * 课程内容 i18n 守卫（阶段三·全量断言）。

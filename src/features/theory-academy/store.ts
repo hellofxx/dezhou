@@ -7,8 +7,9 @@ import type {
   TheoryPlacementResult,
   TheoryProgress,
 } from './types';
-import { trainingEvents } from '@/shared/stores/trainingEvents';
 import { isDebugUnlockActive } from '@/shared/stores/debugMode';
+import { progressCommands } from '@/features/progress/api';
+import type { ReviewItem } from '@/shared/utils/spacedRepetition';
 import {
   findLevelSummaryById,
   getCoreChaptersOfLevel,
@@ -32,14 +33,15 @@ interface TheoryStore {
   startChapter: (chapterId: string) => void;
   /**
    * 记录一次章末小测提交（取代旧 completeChapter 的单一完成语义）：
-   * 总是更新 chapterAttempts 与 quizScores 最高分；仅首次（attempts 由 0 变 1）写 completedChapters /
-   * firstScore-firstCorrect-firstTotal 并 emit 训练事件，重考不 emit、不改首次成绩。
+   * 总是更新 chapterAttempts 与 quizScores 最高分；仅首次写 completedChapters /
+   * firstScore-firstCorrect-firstTotal；首考与重考都经 completeLearning 记录学习会话，但重考不改首次成绩。
    */
   recordChapterAttempt: (
     chapterId: string,
     score: number,
     totalQuestions: number,
     correctAnswers: number,
+    reviewItems?: ReviewItem[],
   ) => void;
   isChapterCompleted: (chapterId: string) => boolean;
   /** Level 解锁：T1 恒解锁；Tn 需前一 Level 核心章完成、定位测评免修或 v5 宽限名单命中 */
@@ -77,8 +79,7 @@ export const useTheoryStore = create<TheoryStore>()(
           },
         })),
 
-      recordChapterAttempt: (chapterId, score, totalQuestions, correctAnswers) => {
-        // attempts === 0 即首次：先读一次快照决定是否发事件（副作用不进 updater）
+      recordChapterAttempt: (chapterId, score, totalQuestions, correctAnswers, reviewItems = []) => {
         const isFirstAttempt =
           (get().progress.chapterAttempts?.[chapterId]?.attempts ?? 0) === 0;
         set((state) => {
@@ -110,24 +111,25 @@ export const useTheoryStore = create<TheoryStore>()(
             },
           };
         });
-        if (!isFirstAttempt) return;
-        // 首次完成才发事件（状态已提交，订阅方读到含本章的最新进度）；增补章同样 emit，
-        // 但核心进度统计会忽略它（见 getLevelProgress）。
-        trainingEvents.emit({
-          id: `theory-quiz-${chapterId}-${Date.now()}`,
-          module: 'theory-academy',
-          mode: 'quiz',
-          result: {
-            sessionId: `theory-quiz-${chapterId}`,
+        progressCommands.completeLearning({
+          action: isFirstAttempt ? 'theory-first' : 'theory-practice',
+          record: {
+            id: `theory-quiz-${chapterId}-${Date.now()}`,
             module: 'theory-academy',
-            totalQuestions,
-            correctAnswers,
-            accuracy: totalQuestions > 0 ? correctAnswers / totalQuestions : 0,
-            averageTime: 0,
-            timestamp: Date.now(),
-            details: [],
+            mode: 'quiz',
+            result: {
+              sessionId: `theory-quiz-${chapterId}`,
+              module: 'theory-academy',
+              totalQuestions,
+              correctAnswers,
+              accuracy: totalQuestions > 0 ? correctAnswers / totalQuestions : 0,
+              averageTime: 0,
+              timestamp: Date.now(),
+              details: [],
+            },
+            createdAt: Date.now(),
           },
-          createdAt: Date.now(),
+          reviewItems,
         });
       },
 

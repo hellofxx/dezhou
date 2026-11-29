@@ -19,6 +19,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -38,55 +39,13 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # 类型检查门禁：tsc --noEmit，与 AGENTS.md 质量门禁序列一致（类型检查 → Lint → 测试 → 构建）
-      - name: Typecheck
-        run: pnpm typecheck
+      # 浏览器安装不是质量检查；所有门禁、构建与制品校验只由唯一入口串行执行。
+      - name: Install Playwright browsers
+        run: pnpm exec playwright install --with-deps chromium firefox webkit
 
-      # Lint 门禁：模块隔离（no-restricted-imports）与禁 any（no-explicit-any）
-      - name: Lint
-        run: pnpm lint
-
-      # 仓库卫生门禁：禁止嵌套 git 仓库、一次性生成物与临时脚本入库
-      - name: Repo Hygiene
-        run: pnpm repo:check
-
-      # 文档门禁：本地链接、Current/Historical 索引覆盖、状态声明
-      - name: Docs Check
-        run: pnpm docs:check
-
-      # 模块地图门禁：docs/agents/MODULE_MAP.md 必须与代码事实一致（模块 / 路由 / i18n 注册表）
-      - name: Agent Map Check
-        run: pnpm agents:map:check
-
-      # 测试门禁：persist 迁移、i18n 双语对称等回归测试必须通过才允许构建部署
-      - name: Test
-        run: pnpm test
-
-      # 版本号 = package.json 语义版本 + GITHUB_RUN_NUMBER（每次部署 patch +1，不回写仓库）；
-      # 构建时间由 vite.config.ts 注入 __APP_BUILD_INFO__，侧边栏展示
-      - name: Build
-        run: pnpm build
-
-      # P2-03: 构建体积门禁 - 防止首屏 JS 回潮
-      # 注意：预算已调整为 1.4MB 以支持跨平台构建差异（Windows/Linux）
-      - name: Bundle Size Check
-        run: pnpm run size:check
-
-      # ── E2E 门禁（L4）：在上传制品之前阻断，失败即不发布 ────────────────
-      # 只检查 e2e/ 与 playwright.config.ts（pnpm lint 仍只覆盖 src）
-      - name: E2E Typecheck
-        run: pnpm typecheck:e2e
-
-      - name: E2E Lint
-        run: pnpm exec eslint e2e playwright.config.ts
-
-      # --with-deps 安装 Chromium 及 Linux 系统依赖（runner 自带免密 sudo）
-      - name: Install Playwright Chromium
-        run: pnpm exec playwright install --with-deps chromium
-
-      # dist 已由 Build 步骤产出；test:e2e 缺构建会直接报错
-      - name: E2E (Playwright)
-        run: pnpm test:e2e
+      # 与本地 pnpm verify:release 完全同序列；404.html 由 Vite 构建期生成。
+      - name: Verify release
+        run: pnpm verify:release
 
       # 失败证据：trace / screenshot / HTML 报告（retries=0，不存在重试掩盖）
       - name: Upload E2E artifacts
@@ -99,11 +58,6 @@ jobs:
             test-results/
           retention-days: 7
           if-no-files-found: ignore
-
-      # SPA 路由回退：将 index.html 复制为 404.html，
-      # 这样在 GitHub Pages 上刷新 /dezhou/xxx 深层路由不会 404
-      - name: SPA fallback
-        run: cp dist/index.html dist/404.html
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5

@@ -6,11 +6,12 @@
 
 - 集中管理跨模块状态五大系统：Streak / ELO / SRS / Emotion / Mentor
 - persist version 以 `store.ts` 的 persist 配置为唯一事实源（文档不维护数值副本）
-- 订阅 `trainingEvents` 事件总线自动更新统计（训练模块 emit，本 store 订阅）
+- 通过 `completeLearning` 统一编排训练记录发布与训练日；`trainingEvents` 仍由本模块内部发布，store bootstrap 订阅
 
 ## 硬约束
 
 - 跨模块状态禁止分散到各 feature store（`quickDrillBest` / `quickDrillStreak` 等 QuickDrill 状态亦集中于本 store）
+- 外部逐题学习必须调用 `progressCommands.recordLearningAnswer`，完成必须调用 `progressCommands.completeLearning`；禁止直接 `trainingEvents.emit` / `recordTrainingDay` / `updateElo` / `recordAnswer` / SRS 写命令。守卫 `src/guards/learningCompletion.guard.test.ts`
 - "记录完成" action 必须幂等：`recordTrainingDay()` / `recordQuickDrillCompletion()` 同日均不重复计数（puzzle-trainer 的每日谜题标记 `markDailyCompleted()` 归属其自身 store，同样须幂等）
 - 自适应难度唯一入口：`shouldDownshiftDifficulty()`（无参调用），禁止各模块自行判定
 - 数据迁移：递增 version + 编写 migrate（防御性合并默认值）+ CHANGELOG 记录，老用户数据零丢失
@@ -20,7 +21,7 @@
 
 - 对外只暴露三层，其它一律视为内部实现：
   - `index.ts`：聚合入口（再导出 `api` / `api.types`，外加复习项工具、每日训练推荐、训练弱项派生、成就数据、QuickDrill 混合工具，以及课程枢纽使用的 `useAcademyLearningStages` / `useAcademyProgressSnapshot` / `useAcademyLessonAttemptsSnapshot` 只读 hook）
-  - `api.ts` + `api.types.ts`：读写契约 —— `useProgressState(selector)` 只返回 `ProgressReadModel` 白名单字段（含运行态 `recordsLoaded`），`progressCommands` 只委托既有 action（业务规则仍在本模块）
+  - `api.ts` + `api.types.ts`：读写契约 —— `useProgressState(selector)` 只返回 `ProgressReadModel` 白名单字段（含运行态 `recordsLoaded`），`progressCommands` 只委托既有 action/协调器（业务规则仍在本模块）；`completeLearning` 是训练/课程完成唯一入口
   - `ui.ts`：布局级展示件（`OnboardingGate` / `TiltWarning` / `MilestoneCelebrationHost` / `ProgressPersistErrorNotice`）
   - `sessionLimit.ts`：训练页止损守卫（`SessionLimitGuard` / `useSessionLimitReached` / `useSessionLimitStatus`），独立入口避免被布局 eager 依赖拉入首屏
 - 跨模块禁止深引 `store` / `store.bootstrap` / `components/*` / `utils/*` / `types` / `data/*`；需要新能力时在上述入口增补导出。守卫：`src/guards/progressPublicApi.guard.test.ts`（装配例外仅 `src/main.tsx` 的 `store.bootstrap` 与 `src/app/routes.tsx` 的页面 lazy import）。
@@ -51,6 +52,8 @@
 
 - `store.ts`：五大系统 + persist（唯一事实源）
 - `types.ts`：状态类型定义
+- `utils/completeLearning.ts`：逐题 ELO / SRS / Emotion 与完成编排统一入口，`answerKey` 运行态去重；有效 record 发布 + action 推导训练日 + 最终 SRS/成就，不写入 store，避免中枢行数增长
+- `utils/learningSemantics.ts`：完成 / 首考 / 练习 / 复习的副作用语义单源
 - `utils/`：statsAggregator（统计聚合）/ streakCalc（连续天数）/ spacedRepetition（SRS）/ dailyTrainingMix / dailyTrainingPlan / learningWeakness（训练明细主题弱项派生）/ moduleWeakness（近 30 天四训练模块弱项）/ moduleRoutes（训练路由与深链单源）/ indexedDB（牌局大数据）
 - `components/`：Dashboard / ProgressPage / ModuleStatsPanel / StreakTracker / SessionLimitGuard 等 20+ 组件
 - `data/achievements.ts`：成就定义

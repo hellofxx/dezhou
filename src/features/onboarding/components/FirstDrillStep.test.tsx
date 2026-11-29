@@ -1,9 +1,9 @@
 /**
  * FirstDrillStep 组件测试（jsdom，P2A-02 回归）：
- * 首次微训练完成动作（进入庆祝页之前）调用 recordTrainingDay 恰好一次。
- * 对照 CelebrationStep.test.tsx：庆祝页重挂载不再记训练日。
+ * 首次微训练完成动作（进入庆祝页之前）调用 completeLearning({ action: 'onboarding-drill' }) 恰好一次。
+ * 对照 CelebrationStep.test.tsx：庆祝页重挂载不再触发学习完成。
  * 生产侧只依赖 progress 公共入口（progressCommands + useProgressState），
- * 故契约断言打在 progressCommands 上，且顺序断言「recordTrainingDay 先于
+ * 故契约断言打在 progressCommands 上，且顺序断言「completeLearning 先于
  * completeOnboardingStep(3)」保持不变。
  * 不引入 testing-library，直接用 react-dom/client + act 渲染（对齐 TheoryQuiz 测试模式）。
  */
@@ -51,7 +51,7 @@ describe('FirstDrillStep 首胜记训练日（P2A-02）', () => {
   let container: HTMLDivElement;
   let root: Root;
   const commands = {
-    recordTrainingDay: vi.fn(),
+    completeLearning: vi.fn(),
     completeOnboardingStep: vi.fn(),
   };
 
@@ -59,9 +59,9 @@ describe('FirstDrillStep 首胜记训练日（P2A-02）', () => {
     container = document.createElement('div');
     document.body.appendChild(container);
     root = createRoot(container);
-    commands.recordTrainingDay.mockClear();
+    commands.completeLearning.mockClear();
     commands.completeOnboardingStep.mockClear();
-    vi.spyOn(progressCommands, 'recordTrainingDay').mockImplementation(commands.recordTrainingDay);
+    vi.spyOn(progressCommands, 'completeLearning').mockImplementation(commands.completeLearning);
     vi.spyOn(progressCommands, 'completeOnboardingStep').mockImplementation(
       commands.completeOnboardingStep,
     );
@@ -73,7 +73,7 @@ describe('FirstDrillStep 首胜记训练日（P2A-02）', () => {
     vi.restoreAllMocks();
   });
 
-  it('全对完成微训练：recordTrainingDay 恰好一次，且在 completeOnboardingStep(3) 前', async () => {
+  it('全对完成微训练：completeLearning 恰好一次，且在 completeOnboardingStep(3) 前', async () => {
     act(() => {
       root.render(
         <MemoryRouter>
@@ -90,14 +90,15 @@ describe('FirstDrillStep 首胜记训练日（P2A-02）', () => {
       await pumpFrames();
     }
     click(findButton(container, 'Raise')); // 末题答对
-    expect(commands.recordTrainingDay).not.toHaveBeenCalled(); // 未点完成前不记
+    expect(commands.completeLearning).not.toHaveBeenCalled(); // 未点完成前不记
     click(findButton(container, '完成训练'));
 
-    expect(commands.recordTrainingDay).toHaveBeenCalledTimes(1);
+    expect(commands.completeLearning).toHaveBeenCalledTimes(1);
+    expect(commands.completeLearning).toHaveBeenCalledWith({ action: 'onboarding-drill' });
     expect(commands.completeOnboardingStep).toHaveBeenCalledTimes(1);
     expect(commands.completeOnboardingStep).toHaveBeenCalledWith(3);
     // 首胜记录发生在进入庆祝页之前
-    expect(commands.recordTrainingDay.mock.invocationCallOrder[0]!).toBeLessThan(
+    expect(commands.completeLearning.mock.invocationCallOrder[0]!).toBeLessThan(
       commands.completeOnboardingStep.mock.invocationCallOrder[0]!,
     );
   });
@@ -132,7 +133,8 @@ describe('FirstDrillStep 首胜记训练日（P2A-02）', () => {
     click(findButton(container, 'Raise')); // 补救题答对
     click(findButton(container, '完成训练'));
 
-    expect(commands.recordTrainingDay).toHaveBeenCalledTimes(1);
+    expect(commands.completeLearning).toHaveBeenCalledTimes(1);
+    expect(commands.completeLearning).toHaveBeenCalledWith({ action: 'onboarding-drill' });
     expect(commands.completeOnboardingStep).toHaveBeenCalledWith(3);
   });
 });

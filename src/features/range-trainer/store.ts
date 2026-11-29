@@ -3,8 +3,7 @@ import type { HandNotation, GameVariant } from '@/shared/types/poker';
 import { Position } from '@/shared/types/position';
 import type { RangePreset, QuizSessionState, LearnState, QuizSlice } from './types';
 import { getPresetsForVariantAndPlayerCount } from './constants';
-import { generateQuestions } from './utils/questionGenerator';
-import { getEasyQuestion } from './hooks/useQuizEngine';
+import { generateQuestions, getEasyQuestion } from './utils/questionGenerator';
 
 interface RangeTrainerCoreSlice {
   // 游戏变体配置

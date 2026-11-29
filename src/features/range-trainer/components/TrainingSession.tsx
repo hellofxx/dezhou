@@ -44,9 +44,7 @@ export function TrainingSession({
     pauseQuiz,
     resumeQuiz,
     buildResult,
-    recordEloForAnswer,
-    recordSrsForAnswer,
-    recordAnswerForEmotion,
+    recordAnswer,
     shouldDownshiftDifficulty,
   } = useQuizEngine();
 
@@ -101,17 +99,13 @@ export function TrainingSession({
     setDecisionFeedback(buildRangeFeedback(false, q));
     setShowFeedback(true);
 
-    // P1-2.4: 超时视为答错，更新 ELO
-    recordEloForAnswer(false);
-    // P1-3.1: 超时视为答错（quality=1），更新 SRS 复习队列（P1A-14：含暂停前已耗时）
+    // 超时视为答错（quality=1），统一更新 ELO / SRS / Emotion（含暂停前耗时）
     const timeTakenMs = quizState.pausedElapsed + (Date.now() - quizState.questionStartTime);
-    recordSrsForAnswer(q, false, timeTakenMs);
-    // P2-5.2: 情绪管理 — 记录答错
-    recordAnswerForEmotion(false);
+    recordAnswer(q, false, timeTakenMs);
 
     // 超时按答错处理：保留反馈与决策分析，等待用户主动下一题
     feedbackAdvanceModeRef.current = 'manual';
-  }, [quizState.status, quizState.questionStartTime, quizState.pausedElapsed, feedback, getCurrentQuestion, answerQuestion, recordEloForAnswer, recordSrsForAnswer, recordAnswerForEmotion]);
+  }, [quizState.status, quizState.questionStartTime, quizState.pausedElapsed, feedback, getCurrentQuestion, answerQuestion, recordAnswer]);
 
   const { timeRemaining, start: startTimer, pause: pauseTimer, reset: resetTimer } = useTimer({
     timeLimit: timeLimit,
@@ -168,18 +162,14 @@ export function TrainingSession({
       setDecisionFeedback(buildRangeFeedback(isCorrect, q));
       setShowFeedback(true);
 
-      // P1-2.4: 答题后更新 preflop 维度 ELO
-      recordEloForAnswer(isCorrect);
-      // P1-3.1: 答题后更新 SRS 复习队列
-      recordSrsForAnswer(q, isCorrect, timeTakenMs);
-      // P2-5.2: 情绪管理 — 记录答题
-      recordAnswerForEmotion(isCorrect);
+      // 逐题 ELO / SRS / Emotion 统一入口
+      recordAnswer(q, isCorrect, timeTakenMs);
 
       // 答对自动推进；答错保留反馈，等待用户下一题 / Space
       feedbackAdvanceModeRef.current = isCorrect ? 'auto' : 'manual';
       if (isCorrect) scheduleFeedbackAdvance(FEEDBACK_AUTO_ADVANCE_MS);
     },
-    [showFeedback, quizState.status, quizState.questionStartTime, quizState.pausedElapsed, getCurrentQuestion, answerQuestion, scheduleFeedbackAdvance, pauseTimer, recordEloForAnswer, recordSrsForAnswer, recordAnswerForEmotion],
+    [showFeedback, quizState.status, quizState.questionStartTime, quizState.pausedElapsed, getCurrentQuestion, answerQuestion, scheduleFeedbackAdvance, pauseTimer, recordAnswer],
   );
 
   // 手动推进：仅运行中的已反馈题可推进；答对也可提前跳过自动等待。

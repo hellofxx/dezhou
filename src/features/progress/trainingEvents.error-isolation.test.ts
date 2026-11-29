@@ -4,7 +4,7 @@
  * 验证当订阅者抛出异常时，不会中断主线程循环
  */
 import { describe, it, expect } from 'vitest';
-import { trainingEvents } from '@/shared/stores/trainingEvents';
+import { trainingEvents } from './utils/completeLearning';
 import type { TrainingRecord } from '@/shared/types/training';
 
 describe('trainingEvents error isolation (P1-02)', () => {

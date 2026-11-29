@@ -1,10 +1,10 @@
-import { existsSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 
 /**
  * `pnpm test:e2e` 前置校验：E2E 跑的是最新生产构建产物，不是旧 dist，也不是 dev server。
  *
- * 1. dist/index.html 必须存在；
+ * 1. dist/index.html 与 dist/404.html 必须存在且字节一致；
  * 2. dist 不得早于任何构建输入（src / public / index.html / vite.config.ts / scripts / package.json）。
  *    旧 dist 会让浏览器验收与本地修复错位，把「没重建」误诊成「应用坏了」。
  *
@@ -12,6 +12,7 @@ import path from 'node:path';
  */
 const ROOT = process.cwd();
 const DIST_INDEX = path.join(ROOT, 'dist', 'index.html');
+const DIST_FALLBACK = path.join(ROOT, 'dist', '404.html');
 const BUILD_INPUTS = ['src', 'public', 'index.html', 'vite.config.ts', 'scripts', 'package.json'];
 const IGNORED = [/\.test\.(ts|tsx)$/, /[\\/]test-utils([\\/]|$)/];
 
@@ -45,15 +46,19 @@ function formatTime(mtimeMs) {
   return new Date(mtimeMs).toISOString();
 }
 
-if (!existsSync(DIST_INDEX)) {
+if (!existsSync(DIST_INDEX) || !existsSync(DIST_FALLBACK)) {
   console.error(
-    '[test:e2e] 未找到 dist/index.html：E2E 门禁只跑生产构建。\n' +
-      '  修复：pnpm build（或直接运行 pnpm verify:e2e = verify → build → size:check → test:e2e）',
+    '[test:e2e] 未找到 dist/index.html 或 dist/404.html：E2E 门禁只跑完整生产构建。\n' +
+      '  修复：pnpm build（或直接运行 pnpm verify:release）',
   );
   process.exit(1);
 }
 
-const distMtime = statSync(DIST_INDEX).mtimeMs;
+const distMtime = Math.min(statSync(DIST_INDEX).mtimeMs, statSync(DIST_FALLBACK).mtimeMs);
+if (!readFileSync(DIST_INDEX).equals(readFileSync(DIST_FALLBACK))) {
+  console.error('[test:e2e] dist/404.html 与 index.html 不一致：请重新运行 pnpm build。');
+  process.exit(1);
+}
 
 let newest = null;
 for (const input of BUILD_INPUTS) {
@@ -67,8 +72,8 @@ if (newest && newest.mtimeMs > distMtime) {
   console.error(
     '[test:e2e] dist 早于构建输入，拒绝用旧构建验收：\n' +
       `  最新输入：${path.relative(ROOT, newest.file)} @ ${formatTime(newest.mtimeMs)}\n` +
-      `  dist/index.html @ ${formatTime(distMtime)}\n` +
-      '  修复：pnpm build 后重跑（或直接运行 pnpm verify:e2e）',
+      `  dist shell @ ${formatTime(distMtime)}\n` +
+      '  修复：pnpm build 后重跑（或直接运行 pnpm verify:release）',
   );
   process.exit(1);
 }

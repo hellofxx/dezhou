@@ -11,13 +11,13 @@ import { useProgressStore } from '@/features/progress/store';
 import { DEFAULT_EMOTION_STATE } from '@/features/progress/types';
 import { DEFAULT_ELO } from '@/shared/types/elo';
 import { useDebugModeStore } from '@/shared/stores/debugMode';
-import { trainingEvents } from '@/shared/stores/trainingEvents';
+import { trainingEvents } from '@/features/progress/utils/completeLearning';
 import type { TrainingRecord } from '@/shared/types/training';
 import type { PotOddsQuizQuestion } from '../types';
 
 /**
  * PotOddsQuizPage 完整会话（L2 / jsdom）：
- * 19 题（末题被替换为简单题）全对 → 结算面板 + trainingEvents.emit + recordTrainingDay；
+ * 19 题（末题被替换为简单题）全对 → 结算面板 + completeLearning 统一发布记录与训练日；
  * 末题答错 → 追加固定 id 的补救题（total 变 20），补救答对后以最后一题答对收尾。
  * 同时锁定"再来一轮"重置与"返回计算器"跳转。
  */

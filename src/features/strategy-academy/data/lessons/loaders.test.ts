@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
   getLoadedAcademyLessonsForLesson,
+  getLoadedAcademyLessonsForLevel,
   loadAcademyLessonsForLesson,
+  loadAcademyLessonsForLevel,
   loadAcademyLessonsForQuickDrill,
 } from './loaders';
 import { getAllLessonSummaries } from '../../utils/academyMeta';
@@ -14,6 +16,14 @@ import { getAllLessonSummaries } from '../../utils/academyMeta';
  */
 
 describe('academy 完整课程按 Level/变体懒加载', () => {
+  it('并发请求共享 in-flight，成功后命中缓存', async () => {
+    const first = loadAcademyLessonsForLevel(8);
+    const second = loadAcademyLessonsForLevel(8);
+    expect(second).toBe(first);
+    await first;
+    expect(getLoadedAcademyLessonsForLevel(8)).toBe(await first);
+  });
+
   it('未加载时同步查询为 null，加载后命中缓存', async () => {
     expect(getLoadedAcademyLessonsForLesson('l1-basics')).toBeNull();
     const lessons = await loadAcademyLessonsForLesson('l1-basics');

@@ -11,6 +11,9 @@ import type { ReviewItem } from '@/shared/utils/spacedRepetition';
 import type { MentorStyle } from '@/shared/types/mentor';
 import type { EloDimension, EloRating, PokerVariant, RankUpEvent } from '@/shared/types/elo';
 import type { LearningWeaknessSnapshot } from './utils/learningWeakness';
+import type { LearningActionKind } from '@/shared/types/training';
+
+export type { LearningActionKind } from '@/shared/types/training';
 
 /**
  * progress 对外只读模型。
@@ -40,14 +43,34 @@ export interface ProgressReadModel {
 /** onboarding 四维定位能力（ELO 播种输入） */
 export type OnboardingAbility = OnboardingState['initialAbility'];
 
+export interface LearningAnswerInput {
+  action: LearningActionKind;
+  answerKey: string;
+  isCorrect: boolean;
+  timeTakenMs?: number;
+  eloDimension?: EloDimension;
+  difficulty?: number;
+  reviewItem?: ReviewItem;
+}
+
+export interface LearningCompletionInput {
+  action: LearningActionKind;
+  record?: TrainingRecord;
+  reviewItems?: ReviewItem[];
+}
+
 /** progress 对外业务命令：仅委托既有 action，不复制业务规则。 */
 export interface ProgressCommands {
   updateSettings(partial: Partial<UserSettings>): void;
   updateElo(dimension: EloDimension, isCorrect: boolean, difficulty: number): void;
   seedEloFromOnboardingAbility(ability: OnboardingAbility): void;
-  recordAnswer(isCorrect: boolean): void;
+  /** 统一逐题学习副作用；answerKey 在当前运行时内去重。 */
+  recordLearningAnswer(input: LearningAnswerInput): void;
   addReviewItem(item: ReviewItem): void;
   updateReviewItem(item: ReviewItem): void;
+  /** 统一学习完成编排：由 action 推导 record、SRS、训练日与成就副作用。 */
+  completeLearning(input: LearningCompletionInput): void;
+  /** 仅供 progress 内部或显式补记场景；外部完成路径必须使用 completeLearning。 */
   recordTrainingDay(): void;
   shouldDownshiftDifficulty(): boolean;
   completeOnboardingStep(step: number, data?: Partial<OnboardingState>): void;

@@ -18,7 +18,7 @@ import type { TheoryChapter, TheoryQuizQuestion } from '../../types';
  * 完整数据懒加载映射守卫：
  * - 章节页按 Level 加载，单个 Level 不能串入其他章节；
  * - 全变体加载（疑难清单）与 manifest 的 Level/章节目录一致；
- * - 单挑：新章 / 独立题库 / 富文本块经 glob 并入后，loader 与静态聚合同序同内容。
+ * - 单挑：新章 / 独立题库 / 富文本块经生成 registry 并入后，loader 与静态聚合同序同内容。
  */
 
 const VARIANTS: PokerVariant[] = ['standard', 'short-deck', 'heads-up'];
@@ -44,6 +44,14 @@ function makeQuestion(id: string): TheoryQuizQuestion {
 }
 
 describe('theory 完整数据按变体懒加载', () => {
+  it('并发请求共享 in-flight，成功后命中缓存', async () => {
+    const first = loadTheoryLevelById('t9hu');
+    const second = loadTheoryLevelById('t9hu');
+    expect(second).toBe(first);
+    const level = await first;
+    expect(getLoadedTheoryLevel('t9hu')).toBe(level);
+  });
+
   it('未加载时 getLoadedTheoryLevels 返回 null，且不会误报已就绪', () => {
     expect(getLoadedTheoryLevels(['short-deck'])).toBeNull();
   });
@@ -152,7 +160,7 @@ describe('变体章节组合（composeVariantChapters）', () => {
         makeQuestion('t2hu-a-q2'),
       ],
     };
-    const composed = composeVariantChapters({ core, blocks, quizBank, strictQuizBank: true });
+    const composed = composeVariantChapters({ core, blocks, quizBank });
 
     expect(composed[0]?.content.map((section) => section.content)).toEqual(['t2hu-a', '要点']);
     expect(composed[0]?.quiz.map((question) => question.id)).toEqual([
@@ -167,28 +175,19 @@ describe('变体章节组合（composeVariantChapters）', () => {
     expect(core[0]?.quiz).toEqual([]);
   });
 
-  it('题库 strict：未知章节键抛错；非 strict 时静默忽略', () => {
+  it('未知题库键在运行时忽略；数据校验由生成器与 registry parity 测试承担', () => {
     const core = [makeChapter('t2hu-a', 1)];
     const quizBank = { 't2hu-missing': [makeQuestion('t2hu-missing-q1')] };
-    expect(() => composeVariantChapters({ core, quizBank, strictQuizBank: true })).toThrow(
-      /未知章节/,
-    );
     expect(composeVariantChapters({ core, quizBank })[0]).toBe(core[0]);
   });
 
-  it('题 id 不符合 <chapterId>-q<n> 或章节 id 重复时抛错', () => {
-    expect(() =>
-      composeVariantChapters({
-        core: [makeChapter('t2hu-a', 1)],
-        quizBank: { 't2hu-a': [makeQuestion('t2hu-a-1')] },
-      }),
-    ).toThrow(/题 id 非法/);
-    expect(() =>
-      composeVariantChapters({
-        core: [makeChapter('t2hu-a', 1)],
-        extra: [makeChapter('t2hu-b', 2), makeChapter('t2hu-b', 3)],
-      }),
-    ).toThrow(/章节 id 重复/);
+  it('题 id 格式校验不在运行时重复执行', () => {
+    const core = [makeChapter('t2hu-a', 1)];
+    const composed = composeVariantChapters({
+      core,
+      quizBank: { 't2hu-a': [makeQuestion('t2hu-a-1')] },
+    });
+    expect(composed[0]?.quiz.map((question) => question.id)).toEqual(['t2hu-a-1']);
   });
 
   it('额外章与核心章撞名时以核心章为准（Level 文件显式 import 与 chapters/ glob 两种写法并存）', () => {

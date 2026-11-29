@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { renderSwSource, swPrecachePlugin } from '../../scripts/sw-precache-plugin.ts';
+import { spaFallbackPlugin } from '../../scripts/spa-fallback-plugin.ts';
 
 /**
  * Service Worker 全量预缓存守卫（P0-1，ADR-0004）。
@@ -86,6 +87,12 @@ describe('sw.js 模板不变式', () => {
     );
   });
 
+  it('导航离线唯一回退 index，Pages 404 不进入 SW 源码或缓存契约', () => {
+    expect(TEMPLATE).toContain("const OFFLINE_NAVIGATION_FALLBACK = BASE + 'index.html';");
+    expect(TEMPLATE).not.toContain('404.html');
+    expect(TEMPLATE).not.toContain("caches.match(BASE + 'index.html'");
+  });
+
   it('扫描面自检：模板 ≥80 行（防路径失效空跑）', () => {
     expect(TEMPLATE.split('\n').length).toBeGreaterThanOrEqual(80);
   });
@@ -113,6 +120,18 @@ describe('renderSwSource 确定性与注入', () => {
     expect(source.includes(`const MANIFEST_HASH = '${hash}' || 'dev';`)).toBe(true);
   });
 
+  it('显式排除 404.html / sw.js / source map，避免 Pages 壳污染离线导航', () => {
+    const { source, urls: rendered } = renderSwSource(TEMPLATE, [
+      '/dezhou/index.html',
+      '/dezhou/404.html',
+      '/dezhou/sw.js',
+      '/dezhou/assets/app.js.map',
+      '/dezhou/assets/app.js',
+    ]);
+    expect(rendered).toEqual(['/dezhou/assets/app.js', '/dezhou/index.html']);
+    expect(extractManifest(source)).toEqual(rendered);
+  });
+
   it('乱序 / 重复输入结果不变（同版本重部署缓存名稳定）', () => {
     const a = renderSwSource(TEMPLATE, ['/dezhou/b.js', '/dezhou/a.js', '/dezhou/a.js']);
     const b = renderSwSource(TEMPLATE, ['/dezhou/a.js', '/dezhou/b.js']);
@@ -127,6 +146,8 @@ describe('swPrecachePlugin 钩子与接线', () => {
     const config = readFileSync(VITE_CONFIG_URL, 'utf8');
     expect(config.includes('swPrecachePlugin()')).toBe(true);
     expect(config.includes('./scripts/sw-precache-plugin.ts')).toBe(true);
+    expect(config.includes('spaFallbackPlugin()')).toBe(true);
+    expect(config.includes('./scripts/spa-fallback-plugin.ts')).toBe(true);
   });
 
   it('generateBundle(post)：排除 .map / sw.js，base 前缀，public 文件补入清单', () => {
@@ -164,6 +185,7 @@ describe('swPrecachePlugin 钩子与接线', () => {
       'assets/app.js.map': {},
       'sw.js': {},
       'index.html': {},
+      '404.html': {},
     } as unknown as BundleArg;
     // 扫描面自检：假 bundle ≥5 key
     expect(Object.keys(fakeBundle).length).toBeGreaterThanOrEqual(5);
@@ -181,6 +203,7 @@ describe('swPrecachePlugin 钩子与接线', () => {
     expect(manifest).toContain('/dezhou/index.html');
     expect(manifest.some((url) => url.endsWith('.map'))).toBe(false);
     expect(manifest).not.toContain('/dezhou/sw.js');
+    expect(manifest).not.toContain('/dezhou/404.html');
     // public 四文件（sw.js 自身排除）
     for (const file of ['cards/back.svg', 'icons/icon-192.svg', 'icons/icon-512.svg', 'manifest.json']) {
       expect(manifest).toContain('/dezhou/' + file);
@@ -190,5 +213,38 @@ describe('swPrecachePlugin 钩子与接线', () => {
       (url) => !url.startsWith('/dezhou/assets/') && url !== '/dezhou/index.html',
     );
     expect(publicFiles.length).toBeGreaterThanOrEqual(4);
+  });
+});
+
+describe('spaFallbackPlugin 构建期 404 制品', () => {
+  it('generateBundle(post) 从最终 index 资产复制字节一致的 404.html', () => {
+    const plugin = spaFallbackPlugin();
+    expect(plugin.apply).toBe('build');
+    const generateBundle = plugin.generateBundle;
+    if (!generateBundle || typeof generateBundle === 'function') {
+      throw new Error('generateBundle 应为对象钩子');
+    }
+    expect(generateBundle.order).toBe('post');
+
+    const handler = generateBundle.handler;
+    type HandlerContext = ThisParameterType<typeof handler>;
+    type OutputOptionsArg = Parameters<typeof handler>[0];
+    type BundleArg = Parameters<typeof handler>[1];
+    const indexSource = new TextEncoder().encode('<html>final index</html>');
+    const emitted: Array<{ fileName: string; source: string | Uint8Array }> = [];
+    const context = {
+      emitFile: (file: { type: string; fileName: string; source: string | Uint8Array }) => {
+        emitted.push({ fileName: file.fileName, source: file.source });
+        return 'fallback-ref';
+      },
+    } as unknown as HandlerContext;
+    const bundle = {
+      'index.html': { type: 'asset', fileName: 'index.html', source: indexSource },
+    } as unknown as BundleArg;
+
+    handler.call(context, {} as OutputOptionsArg, bundle, true);
+    expect(emitted).toHaveLength(1);
+    expect(emitted[0]?.fileName).toBe('404.html');
+    expect(emitted[0]?.source).toBe(indexSource);
   });
 });

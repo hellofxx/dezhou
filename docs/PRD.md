@@ -473,7 +473,7 @@
 | 5.5.3 | 能力雷达 | 五维能力雷达图（翻前 / 翻后 / 数学 / 牌局阅读 / 心态），按标准 / 短牌 / 单挑变体独立维护 |
 | 5.5.4 | 薄弱点分析 | 按模块 / 位置 / 街道维度定位错误集中区 |
 | 5.5.5 | 训练日历 | 打卡日历（配合 §5.8 Streak） |
-| 5.5.6 | 状态中枢 | 五大系统（Streak / ELO / SRS / Emotion / Mentor）统一管理，实现以 `src/features/progress/store.ts` 为唯一事实源；统计上游由训练模块经 `trainingEvents` 事件总线上报（实现见 `src/shared/stores/trainingEvents.ts`），hand-history / help-center 为合理豁免（见 CHANGELOG） |
+| 5.5.6 | 状态中枢 | 五大系统（Streak / ELO / SRS / Emotion / Mentor）统一管理，实现以 `src/features/progress/store.ts` 为唯一事实源；统计上游由训练模块经 `progressCommands.completeLearning` 上报，progress 内部事件总线订阅（实现见 `src/features/progress/utils/completeLearning.ts`），hand-history / help-center 为合理豁免（见 CHANGELOG） |
 | 5.5.7 | 保存状态可见 | 训练记录写入失败时，界面明确告知「仅本次可见，刷新可能丢失」或「历史记录未能加载」，并给出「重试」「前往设置」「下载当前数据」三个出口；不把已进入本次会话的记录说成已保存 |
 | 5.5.8 | 数据管理范围 | 导出当前已加载的训练记录、设置与牌局数据，不包含 ELO / SRS / 学院进度；牌局加载失败时必须标为部分备份。导入逐条校验，内存重复记录重新确认落库结果后再计为重复；清除只清训练记录，不动 ELO / SRS / 设置 / 学院进度 / 牌局 |
 | 5.5.9 | 今日优先补强 | 训练场基于近 30 天、至少 10 题、仅四个训练模块的正确率给出优先补强建议；记录加载中显示加载态，无足量数据不展示分析 CTA。点击后进入进度中心并聚焦同名模块卡 |

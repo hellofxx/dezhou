@@ -1,4 +1,4 @@
-import { useState, useMemo, useRef } from 'react';
+import { useState, useMemo, useRef, useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle2, XCircle, ArrowRight, RotateCcw, Trophy, BookOpen } from 'lucide-react';
@@ -49,8 +49,8 @@ export function LessonQuiz({
   onReview,
 }: LessonQuizProps) {
   const { t } = useTranslation();
-  const updateElo = progressCommands.updateElo;
-  const recordAnswer = progressCommands.recordAnswer;
+  const quizId = useId();
+  const recordLearningAnswer = progressCommands.recordLearningAnswer;
   // 答案位置偏差治理：渲染前先 t() 解析（key 缺失回退数据层中文），再抽题（lessonId + attempt
   // 种子稳定、重考换题），最后重排选项（数值升序 / id 稳定种子洗牌）——
   // 选项种子只依赖题 id，zh/en 顺序一致，源数据不变
@@ -70,6 +70,7 @@ export function LessonQuiz({
   const [finished, setFinished] = useState(false);
   // 答错题 id（供上层写题级 SRS）。用 ref：只在事件处理器内追加、不参与渲染
   const wrongQuestionIdsRef = useRef<string[]>([]);
+  const retryRef = useRef(0);
 
   const question = orderedQuestions[currentIndex];
 
@@ -94,12 +95,13 @@ export function LessonQuiz({
     } else {
       wrongQuestionIdsRef.current = [...wrongQuestionIdsRef.current, question.id];
     }
-    // 首次作答才计入 ELO 与情绪系统（重考为练习态：不写 ELO/情绪，只收集错题）
-    // 维度取 lessonMeta（T3 填充；未登记回退 postflop）
-    if (!isPractice) {
-      updateElo(getLessonMeta(lessonId).eloDimension, correct, getLessonEloDifficulty(level));
-      recordAnswer(correct);
-    }
+    recordLearningAnswer({
+      action: isPractice ? 'course-practice' : 'course-first',
+      answerKey: `${lessonId}:${attemptNumber}:${quizId}:${retryRef.current}:${question.id}`,
+      isCorrect: correct,
+      eloDimension: getLessonMeta(lessonId).eloDimension,
+      difficulty: getLessonEloDifficulty(level),
+    });
   };
 
   const handleNext = () => {
@@ -119,6 +121,7 @@ export function LessonQuiz({
     setShowExplanation(false);
     setCorrectCount(0);
     wrongQuestionIdsRef.current = [];
+    retryRef.current += 1;
     setFinished(false);
   };
 

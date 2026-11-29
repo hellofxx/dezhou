@@ -1,8 +1,9 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createLocalStorageStub } from '@/shared/utils/localStorageStub';
-import { trainingEvents } from '@/shared/stores/trainingEvents';
+import { trainingEvents } from '@/features/progress/utils/completeLearning';
 import { useDebugModeStore } from '@/shared/stores/debugMode';
 import type { TrainingRecord } from '@/shared/types/training';
+import { createReviewItem } from '@/shared/utils/spacedRepetition';
 import type { TheoryProgress } from './types';
 import {
   findLevelSummaryById,
@@ -29,6 +30,7 @@ type TheoryStoreModule = typeof import('./store');
 
 let storeModule: TheoryStoreModule;
 let useTheoryStore: TheoryStoreModule['useTheoryStore'];
+let useProgressStore: typeof import('@/features/progress/store')['useProgressStore'];
 let pristine: TheoryProgress;
 let emitted: TrainingRecord[] = [];
 let unsubscribe: (() => void) | undefined;
@@ -60,11 +62,13 @@ beforeAll(async () => {
 
   storeModule = await import('./store');
   useTheoryStore = storeModule.useTheoryStore;
+  ({ useProgressStore } = await import('@/features/progress/store'));
   pristine = structuredClone(useTheoryStore.getState().progress);
 });
 
 beforeEach(() => {
   useTheoryStore.setState({ progress: structuredClone(pristine) });
+  useProgressStore.setState({ reviewItems: [] });
   emitted = [];
   unsubscribe = trainingEvents.subscribe((record) => emitted.push(record));
 });
@@ -131,10 +135,30 @@ describe('recordChapterAttempt 首次完成', () => {
     expect(attempt!.lastAt).toBeGreaterThan(0);
   });
 
-  it('题量为 0 时准确率兜底为 0（不产生 NaN）', () => {
+  it('首考与重考分别标记 learningAction，并保留本次 reviewItems', () => {
+    const chapterId = coreOf('t1')[0]!.id;
+    const firstItem = createReviewItem('theory:first-review', '首考错题', 'theory');
+    const practiceItem = createReviewItem('theory:practice-review', '重考错题', 'theory');
+
+    useTheoryStore.getState().recordChapterAttempt(chapterId, 50, 4, 2, [firstItem]);
+    useTheoryStore.getState().recordChapterAttempt(chapterId, 75, 4, 3, [practiceItem]);
+
+    expect(emitted.map((record) => record.learningAction)).toEqual([
+      'theory-first',
+      'theory-practice',
+    ]);
+    expect(useProgressStore.getState().reviewItems).toEqual([firstItem, practiceItem]);
+    expect(useTheoryStore.getState().progress.chapterAttempts?.[chapterId]).toMatchObject({
+      attempts: 2,
+      firstScore: 50,
+      lastScore: 75,
+    });
+  });
+
+  it('题量为 0 时不发布无效训练记录', () => {
     const chapterId = coreOf('t1')[2]!.id;
     useTheoryStore.getState().recordChapterAttempt(chapterId, 0, 0, 0);
-    expect(emitted[0]!.result.accuracy).toBe(0);
+    expect(emitted).toEqual([]);
   });
 
   it('未完成时 isChapterCompleted 为 false', () => {
@@ -143,7 +167,7 @@ describe('recordChapterAttempt 首次完成', () => {
 });
 
 describe('recordChapterAttempt 重考', () => {
-  it('重复提交幂等：不重复计数、quizScores 取历史最高、不重复发事件', () => {
+  it('重复提交完成态幂等、quizScores 取历史最高，每次练习都发记录', () => {
     const chapterId = coreOf('t1')[1]!.id;
     complete(chapterId, 60);
     complete(chapterId, 100);
@@ -152,7 +176,7 @@ describe('recordChapterAttempt 重考', () => {
     const { progress } = useTheoryStore.getState();
     expect(progress.completedChapters.filter((id) => id === chapterId)).toHaveLength(1);
     expect(progress.quizScores[chapterId]).toBe(100);
-    expect(emitted).toHaveLength(1);
+    expect(emitted).toHaveLength(3);
   });
 
   it('重考只更新练习口径：attempts 累加、bestScore 取最大、首次成绩不变', () => {
@@ -170,8 +194,8 @@ describe('recordChapterAttempt 重考', () => {
       bestScore: 100,
       lastScore: 40,
     });
-    // 训练事件仅首次一条
-    expect(emitted).toHaveLength(1);
+    // 首考与重考都记录真实学习会话；ELO/掌握度仍只认首考。
+    expect(emitted).toHaveLength(3);
   });
 });
 

@@ -25,7 +25,8 @@ test('GTO 模拟器：Exploit 门禁、答题反馈与结果路由校验', async
   await expect(page.getByText(/场景 1 \//)).toBeVisible();
 
   await page.getByRole('button', { name: 'Fold' }).click();
-  await expect(page.getByText(/最优决策！|与参考策略一致|偏离参考策略/)).toBeVisible();
+  await expect(page.getByText(/最优决策|与参考策略一致|偏离参考策略|不够精确/).first()).toBeVisible();
+  await expect(page.getByRole('button', { name: /下一步|下一个场景/ })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Fold' })).toBeHidden();
 
   await page.goto('/dezhou/gto-simulator/result/unknown-session');

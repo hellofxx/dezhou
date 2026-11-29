@@ -267,7 +267,7 @@ export default function AppLayout() {
               exit="exit"
               className="h-full"
             >
-              <ErrorBoundary>
+              <ErrorBoundary t={t}>
                 <OnboardingGate>
                   <Outlet />
                 </OnboardingGate>

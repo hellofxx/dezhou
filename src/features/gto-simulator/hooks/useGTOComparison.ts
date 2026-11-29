@@ -1,4 +1,5 @@
 import { useMemo, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { HandNotation } from '@/shared/types/poker';
 import { Suit, Rank } from '@/shared/types/poker';
 import { Position } from '@/shared/types/position';
@@ -99,6 +100,7 @@ export function useGTOComparison(
   previousActions?: PreviousAction[],
   playerCount: number = 6
 ) {
+  const { t } = useTranslation();
   const handNotation = useMemo(() => {
     if (!heroHand) return null;
     return classifyHand(heroHand[0], heroHand[1]);
@@ -131,7 +133,7 @@ export function useGTOComparison(
   const evaluateDecision = (decision: Decision, potSize: number, heroEquity: number = 0.5, callAmount: number = 1) => {
     if (!gtoStrategy || !position) return null;
     const heroInvested = computeHeroInvestment(previousActions ?? [], position, 'preflop', playerCount);
-    return compareDecision(decision, gtoStrategy, potSize, heroEquity, callAmount, heroInvested);
+    return compareDecision(decision, gtoStrategy, potSize, heroEquity, callAmount, heroInvested, t);
   };
 
   // 最优动作
@@ -156,25 +158,18 @@ export function useGTOComparison(
   };
 }
 
-/**
- * P1-2.4: GTO 训练 ELO 记录器（维度=postflop）
- *
- * 调用方（GTOSessionPage）在 submitDecision 后调用返回的 recordEloForAnswer 函数。
- * 难度推断：
- *   - 若 scenario.difficulty 字段存在，映射为 0.3/0.6/0.9
- *   - 否则根据当前 postflop ELO 推断（高分用户题目难度高，简化映射：ELO 0-3000 → 难度 0-1）
- */
 const GTO_DIFFICULTY_MAP: Record<Difficulty, number> = {
   beginner: 0.3,
   intermediate: 0.6,
   advanced: 0.9,
 };
 
-export function useGtoEloRecorder() {
+export function useGtoLearningRecorder() {
   const postflopElo = useProgressState((s) => s.eloByVariant[s.activeVariant].postflop);
+  const reviewItems = useProgressState((s) => s.reviewItems);
 
   return useCallback(
-    (isCorrect: boolean, difficulty?: Difficulty | number) => {
+    (scenario: Scenario, isOptimal: boolean, timeTakenMs: number, answerKey: string, difficulty?: Difficulty | number) => {
       let diff: number;
       if (typeof difficulty === 'number') {
         diff = Math.min(1, Math.max(0, difficulty));
@@ -183,40 +178,11 @@ export function useGtoEloRecorder() {
       } else {
         diff = Math.min(1, Math.max(0, postflopElo / 3000));
       }
-      progressCommands.updateElo('postflop', isCorrect, diff);
-    },
-    [postflopElo]
-  );
-}
 
-/**
- * P1-3.2: GTO 训练 SRS 记录器
- *
- * 调用方（GTOSessionPage）在 submitDecision 后调用返回的 recordSrsForAnswer 函数。
- * 题目 → ReviewItem 映射：使用变体、人数、筹码、spot/街道/板面与手牌
- * 组成稳定语义 id，metadata 携带静态 i18n key 与最优动作参数。
- *
- * 注：GTO 训练为开放式决策（无固定选项），复习模式回退为自评 UI：
- * 用户对照 back（最优动作）自评是否记得，quality 由用户在 ReviewSession 中选择。
- * 此处仅在训练答题时注册/更新到复习队列，quality 由 isOptimal 推断。
- *
- * quality 评分：最优决策且用时<5秒→5，最优决策→4，非最优→1
- */
-export function useGtoSrsRecorder() {
-  const reviewItems = useProgressState((s) => s.reviewItems);
-
-  return useCallback(
-    (scenario: Scenario, isOptimal: boolean, timeTakenMs: number) => {
-      // 载荷构造抽为纯函数（utils/gtoSrs.buildGtoReviewItemInput）：
-      // id 沿用稳定语义键（不含时间戳，同一 spot+手牌可去重）；
-      // 场景为运行时生成、无现成 locale key，故 label/front/back 一律存**静态 key**，
-      // 位置/手牌/底池/筹码/金额等存入 metadata.params 由渲染层 t(key, params) 组装。
-      // 禁止把 scenario.description / name 等动态文本写入持久化载荷（跨语言会裸显原文）。
       const firstNode = scenario.decisionNodes?.[0];
       const optimal = firstNode ? getOptimalAction(firstNode.gtoStrategy) : null;
       const { id, label, metadata } = buildGtoReviewItemInput(scenario, optimal);
-
-      const { item: updated, isNew } = upsertReviewItem(
+      const { item } = upsertReviewItem(
         reviewItems,
         id,
         label,
@@ -225,13 +191,17 @@ export function useGtoSrsRecorder() {
         answerQuality(isOptimal, timeTakenMs),
       );
 
-      if (isNew) {
-        progressCommands.addReviewItem(updated);
-      } else {
-        progressCommands.updateReviewItem(updated);
-      }
+      progressCommands.recordLearningAnswer({
+        action: 'training',
+        answerKey,
+        isCorrect: isOptimal,
+        timeTakenMs,
+        eloDimension: 'postflop',
+        difficulty: diff,
+        reviewItem: item,
+      });
     },
-    [reviewItems]
+    [postflopElo, reviewItems]
   );
 }
 
@@ -261,16 +231,4 @@ export function buildGtoFeedback(
     explanation: result.explanation,
     relatedLessonId,
   };
-}
-
-/**
- * P2-5.2: GTO 训练情绪管理记录器
- *
- * 调用方（GTOSessionPage）在 submitDecision 后调用返回的 recordAnswerForEmotion 函数。
- * 内部转发到 progressStore.recordAnswer，用于更新连续答错数 / 每日题量 / accuracyHistory。
- */
-export function useGtoEmotionRecorder() {
-  return useCallback((isCorrect: boolean) => {
-    progressCommands.recordAnswer(isCorrect);
-  }, []);
 }

@@ -1,8 +1,13 @@
 import i18n from './config';
 import { normalizeLanguage, type I18nLanguage } from './moduleRegistry';
+import {
+  THEORY_CHAPTER_CONTENT_BUNDLES,
+  THEORY_CONTENT_BUNDLE_IDS,
+  THEORY_CONTENT_BUNDLE_LOADERS,
+} from './theoryContentBundles.generated';
 
 /**
- * 理论学院课程内容按 level 懒加载。
+ * 理论学院课程内容按生成 level bundle registry 懒加载。
  *
  * theory.json 只保留目录/UI 文案；正文、题目与目标拆到 theory-content/<level>.json，
  * 由章节页、疑难清单与首页复习项按需注入同一 theory.* 命名空间（deep merge）。
@@ -10,34 +15,11 @@ import { normalizeLanguage, type I18nLanguage } from './moduleRegistry';
  * 语言切换时由 preload.preloadTouched 对已访问 level 补加载目标语言。
  */
 
-const THEORY_LEVEL_RE = /^(t\d(?:sd|hu)?)-/;
-
 type ContentBundle = Record<string, unknown> & { default?: Record<string, unknown> };
 type ContentLoader = () => Promise<ContentBundle>;
 
-function buildLevelLoaders(
-  modules: Record<string, ContentLoader>,
-): Map<string, ContentLoader> {
-  const map = new Map<string, ContentLoader>();
-  for (const [filePath, loader] of Object.entries(modules)) {
-    const levelId = filePath.split('/').pop()?.replace('.json', '');
-    if (levelId) map.set(levelId, loader);
-  }
-  return map;
-}
-
-const levelLoaders: Record<I18nLanguage, Map<string, ContentLoader>> = {
-  zh: buildLevelLoaders(
-    import.meta.glob('./locales/zh/theory-content/*.json', {
-      import: 'default',
-    }) as Record<string, ContentLoader>,
-  ),
-  en: buildLevelLoaders(
-    import.meta.glob('./locales/en/theory-content/*.json', {
-      import: 'default',
-    }) as Record<string, ContentLoader>,
-  ),
-};
+const levelLoaders: Record<I18nLanguage, Record<string, ContentLoader>> =
+  THEORY_CONTENT_BUNDLE_LOADERS;
 
 const loadedLevels = new Set<string>();
 const levelPromises = new Map<string, Promise<void>>();
@@ -48,7 +30,7 @@ function levelIdsFromChapterIds(chapterIds: readonly string[]): string[] {
   return [
     ...new Set(
       chapterIds
-        .map((chapterId) => THEORY_LEVEL_RE.exec(chapterId)?.[1])
+        .map((chapterId) => THEORY_CHAPTER_CONTENT_BUNDLES[chapterId])
         .filter((levelId): levelId is string => levelId !== undefined),
     ),
   ];
@@ -60,7 +42,7 @@ function loadLevel(lng: I18nLanguage, levelId: string): Promise<void> {
   if (loadedLevels.has(id)) return Promise.resolve();
   const inflight = levelPromises.get(id);
   if (inflight) return inflight;
-  const loader = levelLoaders[lng].get(levelId);
+  const loader = levelLoaders[lng]?.[levelId];
   if (!loader) {
     console.warn(`[i18n] 未找到理论内容包 ${lng}/${levelId}`);
     return Promise.resolve();
@@ -90,7 +72,7 @@ export function loadTheoryContentForLevels(
   );
 }
 
-/** 按章节 id 加载（章节页入口；level 前缀 t<n>[sd|hu]-） */
+/** 按章节 id 加载（章节页入口；chapter→level 由生成 registry 提供） */
 export function loadTheoryContentForChapters(
   chapterIds: readonly string[],
   lng?: I18nLanguage,
@@ -140,7 +122,7 @@ export function isTheoryContentBundleLoaded(
 /** 预加载全部 level（测试环境全量就绪；运行时请按需调用） */
 export function loadAllTheoryContent(lng?: I18nLanguage): Promise<void> {
   const lang = lng ?? normalizeLanguage(i18n.language);
-  return loadTheoryContentForLevels([...levelLoaders[lang].keys()], lang);
+  return loadTheoryContentForLevels(THEORY_CONTENT_BUNDLE_IDS, lang);
 }
 
 /** 已访问过的 level 列表（preload.preloadTouched 语言切换补加载用） */

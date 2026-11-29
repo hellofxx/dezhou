@@ -35,6 +35,10 @@ test('首次加载完成预缓存后，离线仍可渲染从未访问过的深�
     if (!registration.active) throw new Error('service worker 未激活，预缓存未完成');
   });
 
+  // 404.html 只供 Pages 在线深链；离线导航必须只命中 index.html。
+  expect(await page.evaluate(() => caches.match('/dezhou/404.html'))).toBeUndefined();
+  expect(await page.evaluate(() => caches.match('/dezhou/index.html'))).toBeDefined();
+
   // 首次加载不会被新 SW 接管（模板不 claim），用正常重载取得控制权
   await page.reload();
   await expect

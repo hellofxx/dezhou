@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { LessonQuiz, LESSON_QUIZ_DRAW_SIZE } from './LessonQuiz';
 import { useProgressStore } from '@/features/progress/store';
+import { progressCommands } from '@/features/progress/api';
 import { drawByAttempt } from '@/shared/utils/academyQuizDraw';
 import { getLessonMeta } from '../data/lessonMeta';
 import type { QuizQuestion } from '../types';
@@ -41,7 +42,10 @@ const baseProps = {
   isPractice: false,
 };
 
-afterEach(() => cleanup());
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+});
 
 describe('LessonQuiz：作答与结算', () => {
   it('数值选项升序展示，答对后展示解析与下一题', async () => {
@@ -142,6 +146,7 @@ describe('LessonQuiz：抽题（按尝试次数）', () => {
 
 describe('LessonQuiz：ELO 与 SRS 口径', () => {
   it('首次作答逐题写 ELO（维度取 lessonMeta）与情绪计数', () => {
+    const recordLearningAnswer = vi.spyOn(progressCommands, 'recordLearningAnswer');
     const dimension = getLessonMeta(baseProps.lessonId).eloDimension;
     const before = useProgressStore.getState().eloByVariant.standard;
     render(<LessonQuiz {...baseProps} questions={[twinA]} onComplete={() => {}} />);
@@ -152,9 +157,15 @@ describe('LessonQuiz：ELO 与 SRS 口径', () => {
     expect(after[dimension]).toBeGreaterThan(before[dimension]);
     // 情绪系统记录答题（每日题量递增）
     expect(useProgressStore.getState().emotion.dailyQuestionsAnswered).toBeGreaterThan(0);
+    expect(recordLearningAnswer).toHaveBeenCalledWith(expect.objectContaining({
+      action: 'course-first',
+      isCorrect: true,
+      eloDimension: dimension,
+    }));
   });
 
   it('练习态（重考）不写 ELO/情绪，但仍上报错题 id', () => {
+    const recordLearningAnswer = vi.spyOn(progressCommands, 'recordLearningAnswer');
     const onComplete = vi.fn();
     const before = useProgressStore.getState().eloByVariant.standard;
     const beforeEmotion = useProgressStore.getState().emotion.dailyQuestionsAnswered;
@@ -167,6 +178,10 @@ describe('LessonQuiz：ELO 与 SRS 口径', () => {
 
     expect(useProgressStore.getState().eloByVariant.standard).toEqual(before);
     expect(useProgressStore.getState().emotion.dailyQuestionsAnswered).toBe(beforeEmotion);
+    expect(recordLearningAnswer).toHaveBeenCalledWith(expect.objectContaining({
+      action: 'course-practice',
+      isCorrect: false,
+    }));
     expect(onComplete).toHaveBeenCalledWith({
       score: 0,
       correct: 0,

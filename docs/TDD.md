@@ -343,7 +343,7 @@ src/
 
 ### 3.2 模块间依赖规则
 
-1. **Feature 模块间不直接依赖** — 通过 `shared/stores/trainingEvents.ts` 事件总线通信
+1. **Feature 模块间不直接依赖** — 通过 `features/progress/utils/completeLearning.ts` 内部事件总线与 `completeLearning` 公共命令通信
 2. **Feature → Shared** — 所有 feature 模块可引用 shared 中的类型、组件、工具
 3. **Shared 不依赖 Feature** — shared 层不引入任何 feature 模块代码
 4. **Layouts 仅依赖 Shared** — 布局组件不直接引用 feature 内部
@@ -1455,6 +1455,15 @@ interface DailyRecommendation {
 
 > 本节汇总 Streak / ELO / SRS / Emotion / Mentor 五大跨模块系统，以及 v2.1 新增的反馈闭环 / 位置渐进解锁 / 自适应难度三大系统、选项排序治理系统的技术设计。这些系统横切多个 feature 模块，状态统一收敛在 `progress` store，通过 persist 持久化。
 
+**学习完成协议**（2026-11 架构治理）
+
+- 外部逐题学习统一调用 `progressCommands.recordLearningAnswer`，完成统一调用 `progressCommands.completeLearning({ action, record?, reviewItems? })`；训练日由 `action` 推导，禁止调用方自传布尔开关。禁止直接 `trainingEvents.emit`、`recordTrainingDay`、`updateElo`、`recordAnswer` 或 SRS 写命令。
+- 协调器位于 `features/progress/utils/completeLearning.ts`，不扩充单 store 写路径；`answerKey` 在有界运行态集合内去重，避免 StrictMode/effect 重放重复副作用。
+- 有效 `TrainingRecord` 才发布事件；空会话不发布、不计训练日。新记录携带 `learningAction`，旧记录缺省视为 legacy-unknown，不从 `mode` 猜测。事件仍由 `trainingEvents` 同步广播，progress bootstrap 订阅后 `addRecord` 并 debounce 检查成就。
+- `features/progress/utils/learningSemantics.ts` 是副作用语义单源：普通训练按题更新 ELO/SRS/Emotion，完成时写 record/训练日；课程首考更新 ELO/Emotion，重考只写练习记录、SRS 与训练日；复习逐题只推进 SRS，复习完成计入当日 Streak，但不写 record/ELO/Emotion。
+- 策略与理论重考都记录真实学习会话，但首次成绩仍是掌握度与 ELO 的唯一来源；“完成”不等于“通过”。
+- 守卫：`src/guards/learningCompletion.guard.test.ts` 锁定完成入口与复习边界。
+
 **选项排序治理系统**（2026-07 新增，2026-11 收口为共享策略；产品规格见 PRD 5.26）
 
 消除题库静态数据"正确答案位置固定"的可作弊模式，选项顺序处理全部在出口/渲染前由纯函数完成，源题库数据零重排。
@@ -1505,7 +1514,7 @@ interface DailyRecommendation {
 
 | 模块 | 最后一题简单辅助函数 | 调用方 |
 |---|---|---|
-| range-trainer | `getEasyQuestion()` → QuizQuestion（AA@BTN raise） | `useQuizEngine` / `store.ts` 的 `startQuiz` + `nextQuestion` |
+| range-trainer | `utils/questionGenerator.getEasyQuestion()` → QuizQuestion（AA raise） | `useQuizEngine` / `store.ts` 的 `startQuiz` + `nextQuestion`；纯工具位置避免 store ↔ hook 文件环 |
 | pot-odds | `getEasyOddsQuestion()` → PotOddsQuizQuestion（底池 100 / 下注 0 / 跟注 +EV） | `PotOddsQuizPage` 的 `effectiveQuestions` memo + `handleNext` |
 | gto-simulator | `getEasyGTOScenario(index)` → Scenario（BTN AA open，GTO 100% raise） | `useScenarioEngine.generateScenarios` + store `nextScenario` |
 
@@ -1547,7 +1556,8 @@ interface DailyRecommendation {
 
 | Action | 描述 |
 |---|---|
-| `recordTrainingDay()` | 更新 streak（含 gap=2 免费自动恢复），今日成功记录时触发 `checkMilestone`（幂等）。计入口径（专批 B 统一）：**任何一次实质训练完成都计入训练日**——含各训练模块会话结算、theory 章节完成、strategy 课程测验/Drill 完成（CourseView）、QuickDrill 快速/普通模式完成 |
+| `completeLearning()` | 外部学习完成唯一入口：发布有效训练记录并按语义计入训练日；底层调用 `recordTrainingDay()` |
+| `recordTrainingDay()` | progress 内部动作：更新 streak（含 gap=2 免费自动恢复），今日成功记录时触发 `checkMilestone`（幂等）。计入口径：各训练模块会话结算、theory 章节首考/重考、strategy 课程测验/Drill、QuickDrill 快速/普通模式 |
 | `useStreakFreeze()` | 手动使用一张冻结卡为今天请假，返回布尔值（判定与状态变更收敛在 `streakCalc.applyManualFreeze`） |
 | `checkMilestone()` | 检查并标记新达成的里程碑，返回里程碑天数或 null |
 | `awardStreakFreeze(count?)` | 奖励指定数量冻结卡（默认 1） |
@@ -2101,11 +2111,12 @@ E2E 已落地：用例位于仓库根 `e2e/**/*.test.ts`，跑生产构建（`vi
 ### 12.1 静态构建输出
 
 ```bash
-pnpm build    # tsc -b && vite build
+pnpm build    # content:check && tsc -b && vite build
 ```
 
 输出到 `dist/` 目录：
 - `index.html` — 入口
+- `404.html` — 构建期生成，与 index.html 字节一致，供 Pages 在线深链回退
 - `assets/` — JS chunks、CSS、字体
 - 所有资源路径为绝对路径，可部署到任意静态服务器
 
@@ -2118,7 +2129,8 @@ pnpm build    # tsc -b && vite build
 - 全量预缓存：install 时 shell 三件套以 `cache:'reload'` 强制拉新，其余清单按 32 条/批串行 `addAll`，失败重试一次后抛出（不容忍 404）；首次打开后全部路由离线可用
 - 缓存名为 `poker-training-<版本号>-<清单hash>`：版本号经 SW 注册 URL 查询参数 `v` 传入（`APP_VERSION` 常量，由 `main.tsx` 在注册时动态注入）；清单 hash 为排序去重清单 JSON 的 sha256 前 8 位，同版本重部署也会更换缓存名
 - 更新与保留：新 SW 不跳过等待、不立即接管，旧标签页全部关闭后才激活；activate 经 `poker-training-meta` 缓存记录上一版，仅保留当前 + 上一版 + meta，删除其余 `poker-training-*` 缓存，杜绝部署后旧标签页懒加载 chunk 失败
-- fetch 三规则：导航 network-first（仅 `response.ok` 回写 shell 缓存，离线回退缓存首页）；`assets/` 哈希资产 cache-first（匹配 `ignoreVary`：模块请求带 Origin 头而预缓存请求没有，兼容服务器 `Vary: Origin`）；其余同源 GET network-first 且成功响应不回写，网络失败时先回退全量预缓存（manifest / icon / public 资源），仍未命中才返回 503
+- fetch 三规则：导航 network-first（仅 `response.ok` 回写 shell 缓存，离线唯一回退 `index.html`）；`assets/` 哈希资产 cache-first（匹配 `ignoreVary`：模块请求带 Origin 头而预缓存请求没有，兼容服务器 `Vary: Origin`）；其余同源 GET network-first 且成功响应不回写，网络失败时先回退全量预缓存（manifest / icon / public 资源），仍未命中才返回 503
+- `404.html` 只供 Pages 在线深链，显式排除 SW 预缓存；`release:check` 锁定 index/404 同源、清单无 404/map/sw、每个 URL 都有制品。
 - dev 直接服务模板：占位符降级为空清单 + `dev` hash，不污染生产缓存
 - 守卫：`src/guards/swPrecache.guard.test.ts`（模板不变式 / 注入确定性 / 插件钩子 / 接线与扫描面自检）
 
@@ -2472,8 +2484,9 @@ persist `version` 数值以各 store 代码中的 `persist` 配置为唯一事�
 - **key 命名**：静态 key 一律 camelCase（如 `selectVariant` / `rulesDifference`）；kebab-case 仅用于与枚举值 / 路由参数一一对应的动态 key（如 `variant.name.short-deck`）。
 - **模块注册表**：`src/i18n/moduleRegistry.ts` 是唯一契约源；模块增删须同步 `I18nModuleKey` / `ALL_MODULES` / `loadModule`（/ `CORE_MODULES` / `FEATURE_GROUPS`）。
 - **课程内容双轨**：数据层保留中文原文 + 渲染层 i18n key 覆盖，zh 侧存在与原文逐字一致的镜像 key；新增/修改课程文本必须同批同步 zh 与 en。正文 / 选项 / 解析 / 小测 / 双语 locale 是**同一原子变更单元**（规则见 PRD §6.7.4，口径见 §12.4.3）。
-- **理论学院内容分层**：`theory.json` 只保留目录/UI；正文/小测/目标按 level 拆分于 `src/i18n/locales/<lng>/theory-content/`，由章节页/复习出口经 `i18n/theoryContent.ts` 按需加载。首页/store 只读 `data/levels/manifest` 摘要，禁止静态引用完整 `data/levels/variants/**`。**6-max 现金增补章**位于 `data/levels/variants/standard/chapters/`，目录摘要透传 `supplemental` / `pathTags`；增补章不计入 Level 解锁与核心进度（core = `!supplemental`），完成增补章不回锁，数据改动后须运行 `pnpm theory:manifest`。
-- **策略学院加载分层**：首页/store/轨道/图谱只读 `data/lessons/manifest` 摘要；完整课程经 `data/lessons/loaders.ts` 按 Level/变体懒载。`academy-course` 文案由 `i18n/academyCourse.ts` 按文件加载，路由入口禁止整批 `loadAcademyCourses`。
+- **理论学院内容分层**：`theory.json` 只保留目录/UI；正文/小测/目标按 level 拆分于 `src/i18n/locales/<lng>/theory-content/`，由章节页/复习出口经 `i18n/theoryContent.ts` 按需加载。首页/store 只读 `data/levels/manifest` 摘要，运行时只消费生成的 `contentLoaders.generated.ts` / `theoryContentBundles.generated.ts`，禁止静态引用完整 `data/levels/variants/**`。**6-max 现金增补章**位于 `data/levels/variants/standard/chapters/`，目录摘要透传 `supplemental` / `pathTags`；增补章不计入 Level 解锁与核心进度（core = `!supplemental`），完成增补章不回锁，数据改动后须运行 `pnpm content:generate` 并通过 `pnpm content:check`。
+- **策略学院加载分层**：首页/store/轨道/图谱只读 `data/lessons/manifest` 摘要；完整课程经 `data/lessons/loaders.ts` 消费生成的 `contentLoaders.generated.ts` 按 Level/变体懒载。`academy-course` 文案由 `i18n/academyCourse.ts` 消费 `academyContentBundles.generated.ts`，路由入口禁止整批 `loadAcademyCourses`。新增课程/变体只加内容与 locale，再运行 `pnpm content:generate`，不得手改 loader 或 Vite 分包表。
+- **内容工具层**：`generateContentEntries` 等全量 key/内容校验只供测试与生成脚本使用，物理位于 `src/test-utils/` 或 `scripts/`，由架构守卫禁止进入运行时可达图。
 - **复习类持久状态必须存 i18n key**（SRS 队列的 label 与 `metadata.front/back` 等），禁止存任何语言的原文；且渲染于首页的复习界面必须保证来源包按需可得——两者是**配对要求**，只做其一比原状更糟（PRD §12.4.3）。
 
 
@@ -2584,7 +2597,7 @@ persist `version` 数值以各 store 代码中的 `persist` 配置为唯一事�
 
 #### 事件总线
 
-- 实现 `src/shared/stores/trainingEvents.ts`；feature 完成训练后必须 `trainingEvents.emit(event)`，progress store 自动订阅更新统计。hand-history 为复盘分析工具而非交互式训练，合理豁免 emit（见其 store.ts 顶部说明与 CHANGELOG）。
+- 实现 `src/features/progress/utils/completeLearning.ts`；外部 feature 完成训练必须调用 `progressCommands.completeLearning`，由 progress 内部协调器 emit，store bootstrap 自动订阅更新统计。hand-history 为复盘分析工具而非交互式训练，合理豁免（见其 store.ts 顶部说明与 CHANGELOG）。
 - 五大系统的「记录」action 在答题/反馈环节同步调用（不走事件总线）：Streak / ELO / SRS / Emotion 直接记录，Mentor 经 `renderMentorFeedback` 渲染。
 
 #### progress 公共入口与保存语义
@@ -2786,7 +2799,7 @@ graph TD
 | L1 | 单元 | Node | 纯函数、store action、parser、迁移、排序、公式 | `pnpm test:unit` | 同上 |
 | L2 | 组件 | jsdom | 渲染、交互、键盘、a11y、双语真实文案 | `pnpm test:component` | 同上 |
 | L3 | 全局不变式 | Node（少数 jsdom） | 跨模块快照、i18n 对称、课程 / 题库完整性、设计 token、行数棘轮 | `pnpm test:guards` / `pnpm test` | 同上 |
-| L4 | 浏览器验收（E2E） | 真实 Chromium + 生产构建（`vite preview`） | 关键用户路径、跨页状态、离线可用 | `pnpm test:e2e`（需先 `pnpm build`）/ `pnpm verify:e2e` | PR CI + main CI（deploy 上传制品前） |
+| L4 | 浏览器验收（E2E） | Chromium / Firefox / WebKit + 生产构建（`vite preview`） | 关键用户路径、跨页状态、离线可用、跨浏览器关键闭环 | `pnpm test:e2e` / `pnpm test:e2e:cross` / `pnpm verify:release` | PR CI + main CI（deploy 上传制品前） |
 | R | 发布 | Node + Vite | 生产构建、首屏体积 | `pnpm build && pnpm size:check` | main CI / 发布 |
 
 ```mermaid
@@ -2805,7 +2818,7 @@ flowchart LR
 
 L4 由 Playwright 自动门禁 + 人工验收共同承担：
 
-- **自动化部分**（`e2e/**/*.test.ts`，配置 `playwright.config.ts`）：跑**生产构建**（`vite preview`，base `/dezhou/`，禁止复用已有预览服务），当前覆盖学习闭环、首页习惯任务、GTO 会话、课程枢纽与来源返回、帮助中心检索、移动端底栏与反馈、持久化失败、离线深层路由、Service Worker 升级、设置页与牌局导入。`forbidOnly: true` + `retries: 0`，失败保留 trace / screenshot 作为证据。
+- **自动化部分**（`e2e/**/*.test.ts`，配置 `playwright.config.ts`）：跑**生产构建**（`vite preview`，base `/dezhou/`，禁止复用已有预览服务），当前覆盖学习闭环、首页习惯任务、GTO 会话、课程枢纽与来源返回、学院内容按 Level 懒加载、帮助中心检索、移动端底栏与反馈、持久化失败、离线深层路由、Service Worker 升级、设置页与牌局导入；Firefox/WebKit 只跑范围训练、课程返回与 Pages 404 英文深链三条关键闭环。`forbidOnly: true` + `retries: 0`，失败保留 trace / screenshot 作为证据。
 - **仍属人工的部分**（见 §11 已知缺口）：视觉细节与响应式断点、动效、真实滚动、性能感知、跨浏览器（非 Chromium）兼容、部署后的 Pages 环境验证。PR 描述仍需记录“已验证 / 未验证 + 原因”。
 
 > PR CI 的阻断力依赖仓库分支保护：需把 `CI` workflow 设为 required check；workflow 本身只负责执行与报告。
@@ -2996,7 +3009,7 @@ PR 自检（与 `AGENTS.md` Feature PR Checklist 同步）：
 
 已知缺口（按风险排序）：
 
-1. **E2E 覆盖面仍窄（已落地，范围待扩）**：学习闭环、习惯任务、GTO 会话、课程枢纽、帮助中心、移动端、持久化失败、离线与 SW 升级、设置页、牌局导入均已纳入 PR CI / main CI；赔率训练、牌局回放、英文界面与跨浏览器（非 Chromium）尚未纳入。扩面原则：只加**真实闭环 + 可观察断言**（真实文案、真实题量、刷新后数据仍在），禁止退化成“页面存在即通过”。
+1. **E2E 覆盖面仍窄（已落地，范围待扩）**：学习闭环、习惯任务、GTO 会话、课程枢纽、帮助中心、移动端、持久化失败、离线与 SW 升级、设置页、牌局导入均已纳入 PR CI / main CI；赔率训练与牌局回放尚未纳入；Firefox/WebKit 关键闭环已配置并由 CI 执行，本机未安装这两套浏览器时仍需在 CI 或授权环境验证。扩面原则：只加**真实闭环 + 可观察断言**（真实文案、真实题量、刷新后数据仍在），禁止退化成“页面存在即通过”。
 2. **入口 / 组合壳不做直接单测**：`src/main.tsx`（启动副作用、SW 注册）与 `src/App.tsx`（路由 + Providers + Toaster 组合）由 `routes.test.tsx` / `providers.test.tsx` 间接覆盖；如出现入口回归，再补 bootstrap 集成测试。
 3. **浏览器专属行为**：真实滚动、动画、响应式布局、IDB quota / blocked、Worker 运行时崩溃等只能在真实浏览器或专用 polyfill 下验证；jsdom 测试锁可观察契约，L4 手工验收补足。
 4. **不可达 / 防御分支**：如 `detectVariant`（无消费方）、穷尽联合类型的 `default`、不可触发的空态守卫等，不为覆盖率硬造非法数据；确认死代码时按仓库流程清理，并在 CHANGELOG 记录。

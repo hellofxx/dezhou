@@ -6,12 +6,11 @@ import type { Card } from '@/shared/types/poker';
 import { HandDisplay } from '@/shared/components/poker/HandDisplay';
 import { PositionBadge } from '@/shared/components/poker/PositionBadge';
 import { useScenarioEngine } from '../hooks/useScenarioEngine';
-import { useGTOComparison, useGtoEloRecorder, useGtoSrsRecorder, useGtoEmotionRecorder, buildGtoFeedback } from '../hooks/useGTOComparison';
+import { useGTOComparison, useGtoLearningRecorder, buildGtoFeedback } from '../hooks/useGTOComparison';
 import { useGTOSimulatorStore, getLegalActionContext } from '../store';
 import { ActionSelector } from './ActionSelector';
 import { GTOFeedback } from './GTOFeedback';
 import { DecisionTree } from './DecisionTree';
-import { trainingEvents } from '@/shared/stores/trainingEvents';
 import type { TrainingRecord } from '@/shared/types/training';
 import { cn } from '@/shared/utils/cn';
 import { getOptimalAction } from '../utils/strategyCompare';
@@ -70,12 +69,7 @@ export default function GTOSessionPage() {
   const heroHand = scenario?.heroHand ?? null;
   const { handNotation } = useGTOComparison(heroHand, scenario?.position ?? null);
 
-  // P1-2.4: GTO 训练 ELO 记录器（维度=postflop）
-  const recordEloForAnswer = useGtoEloRecorder();
-  // P1-3.2: GTO 训练 SRS 记录器
-  const recordSrsForAnswer = useGtoSrsRecorder();
-  // P2-5.2: GTO 训练情绪管理记录器
-  const recordAnswerForEmotion = useGtoEmotionRecorder();
+  const recordLearningAnswer = useGtoLearningRecorder();
   // P1-3.2: 每个场景的开始时间戳（用于 SRS quality 评分），随场景切换重置
   const scenarioStartRef = useRef<number>(Date.now());
   useEffect(() => {
@@ -133,14 +127,17 @@ export default function GTOSessionPage() {
       if (latestFeedback && scenario) {
         // P1C-06: ELO 仅在首决策节点记录（对齐 SRS/Emotion）
         if (currentNodeIndex === 0) {
-          recordEloForAnswer(latestFeedback.isOptimal, scenario?.difficulty);
-          const timeTakenMs = Date.now() - scenarioStartRef.current;
-          recordSrsForAnswer(scenario, latestFeedback.isOptimal, timeTakenMs);
-          recordAnswerForEmotion(latestFeedback.isOptimal);
+          recordLearningAnswer(
+            scenario,
+            latestFeedback.isOptimal,
+            Date.now() - scenarioStartRef.current,
+            `${session?.startTime ?? scenario.id}:${scenario.id}`,
+            scenario.difficulty,
+          );
         }
       }
     },
-    [submitDecision, recordEloForAnswer, recordSrsForAnswer, recordAnswerForEmotion, scenario, currentNodeIndex]
+    [submitDecision, recordLearningAnswer, scenario, currentNodeIndex, session?.startTime]
   );
 
   const handleContinue = useCallback(() => {
@@ -165,10 +162,7 @@ export default function GTOSessionPage() {
           },
           createdAt: Date.now(),
         };
-        trainingEvents.emit(record);
-        // 计入每日连续训练（与 puzzle / theory 模块同模式：完成时同步调用，不走事件总线）
-        // Streak 记账内部幂等并检查里程碑
-        progressCommands.recordTrainingDay();
+        progressCommands.completeLearning({ action: 'training', record });
         navigate(`/gto-simulator/result/${result.sessionId}`);
       }
     }

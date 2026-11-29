@@ -1,6 +1,6 @@
 # 架构决策记录（DECISIONS）
 
-> 状态：Current · 最后复核：2026-11-26
+> 状态：Current · 最后复核：2026-11-29
 > 本文件合并自原 adr 目录（已归档到本地 .archive，历史见 git），是架构决策的唯一事实源。
 > 规则：只追加，不改写历史；新决策加在末尾；取代旧决策时把旧条目标为 `Superseded` 并链接到新条目。
 
@@ -132,6 +132,66 @@ PokerLab 是单人、长期使用的德州扑克训练工具，部署在 GitHub 
 - `README.md` §部署与回滚 — 发布后验证
 - `scripts/sw-precache-plugin.ts` / `public/sw.js` — 实现
 - `src/guards/swPrecache.guard.test.ts` — 守卫
+
+## ADR-0005：学习完成语义单源与统一完成入口
+
+- 状态：Accepted
+- 日期：2026-11-29
+
+### Context
+
+训练、课程小测、重考与 SRS 复习此前分别编排训练记录、ELO、Emotion、Streak 和成就副作用。完成、通过、首次尝试、练习与复习口径分散，新增训练模块容易漏写某个系统，也使进度指标难以追溯。
+
+### Decision
+
+- 外部逐题学习统一调用 `progressCommands.recordLearningAnswer`，完成统一调用 `progressCommands.completeLearning`；训练日由 action 推导，禁止 feature 直接 `trainingEvents.emit`、`recordTrainingDay`、`updateElo`、`recordAnswer` 或 SRS 写命令。
+- 协调器放在 progress 内部独立模块，不扩充单 store 持久化写路径；`answerKey` 运行态去重，有效 `TrainingRecord` 才发布事件并携带 `learningAction`。
+- `learningSemantics.ts` 定义首考、练习、复习的副作用矩阵；重考记录真实学习会话，但 ELO/掌握度仍只认首次成绩；复习逐题只推进 SRS，复习完成按 PRD 计入当日 Streak。
+- 学习完成守卫与表驱动测试锁定入口和语义边界。
+
+### Consequences
+
+- 新增训练模块只需实现自身判分/SRS 构造，再调用统一完成入口。
+- 统计记录可追溯到明确的学习动作，但理论重考现在也会生成训练记录，历史趋势会体现更多真实练习量。
+- 不改变 persist schema；若未来需要拆 store，仍需新 ADR 与迁移方案。
+
+### References
+
+- `src/features/progress/utils/completeLearning.ts`
+- `src/features/progress/utils/learningSemantics.ts`
+- `src/guards/learningCompletion.guard.test.ts`
+- `docs/TDD.md` §5.9
+
+## ADR-0006：唯一发布门禁与 Pages 404/SW 回退契约
+
+- 状态：Accepted
+- 日期：2026-11-29
+
+### Context
+
+本地 `verify:e2e` 与 CI 的 E2E 类型/Lint 步骤不一致，且 `404.html` 在构建与 E2E 之后才生成，导致本地制品、预缓存清单与 Pages 部署产物不完全同源。
+
+### Decision
+
+- 本地、PR CI 与 main 部署统一调用 `verify:release`，失败即中止，不使用重试变绿。
+- Vite 构建期生成与 `index.html` 完全一致的 `404.html`；Service Worker 显式排除 404，导航离线回退唯一固定为缓存的 `index.html`。
+- 新增制品检查与发布守卫，锁定 404 同源、SW 占位符、清单资产存在、无 404/map/sw 混入预缓存。
+- Firefox/WebKit 只验证在线关键学习闭环；Service Worker 离线与升级继续限定 Chromium。
+
+### Consequences
+
+- 本地构建即可得到可部署 Pages 制品，发布门禁与 CI 同序列。
+- 404 不占用预缓存；在线深链由 Pages 404 shell 承接，离线深链由 index fallback 承接。
+- 跨浏览器证据覆盖关键交互，但 PWA 安装、配额与真机 Safari 仍需设备验收。
+- 回滚继续依赖 SW 当前+上一版策略，不启用 `skipWaiting/clients.claim`。
+
+### References
+
+- `scripts/verify-release.mjs`
+- `scripts/spa-fallback-plugin.ts`
+- `scripts/check-release.mjs`
+- `src/guards/releasePipeline.guard.test.ts`
+- `docs/TDD.md` §12 / §18
 
 ## 新增决策模板
 

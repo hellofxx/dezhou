@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import i18n from '@/i18n/config';
 import { Position } from '@/shared/types/position';
 import type { Decision } from '@/shared/types/action';
 import type { Scenario, ScenarioConfig, GTOSession, GTODecision, HandStrategy, GTOResult, DecisionNode, StrategyCalibration } from './types';
@@ -132,7 +133,15 @@ export const useGTOSimulatorStore = create<GTOSimulatorStore>((set, get) => ({
       scenario.playerCount
     );
 
-    const result = compareDecision(decision, scoringStrategy, nodePotSize, heroEquity, callAmount, heroInvested);
+    const result = compareDecision(
+      decision,
+      scoringStrategy,
+      nodePotSize,
+      heroEquity,
+      callAmount,
+      heroInvested,
+      i18n.t.bind(i18n),
+    );
 
     // P1C-19: timeTaken 使用每题开始时间戳
     const gtoDecision: GTODecision = {

@@ -21,7 +21,7 @@ import { Progress } from '@/shared/components/ui/progress';
 import { PuzzleCard } from './PuzzleCard';
 import { PuzzleResult } from './PuzzleResult';
 import { usePuzzleEngine } from '../hooks/usePuzzleEngine';
-// 会话接线（选中项 / recordAnswer / 完成提交 / emit）下沉至 usePuzzleSession
+// 会话接线（选中项 / recordLearningAnswer / 完成提交）下沉至 usePuzzleSession
 import { usePuzzleSession } from '../hooks/usePuzzleSession';
 import { getDailyCompletionCount } from '../utils/dateSeed';
 import { usePuzzleStore } from '../store';
@@ -47,7 +47,7 @@ export default function DailyPuzzle() {
 
   const alreadyCompleted = dateKey !== null && isDailyCompleted(dateKey);
 
-  // 会话接线：选中状态 / recordAnswer / 完成提交（submitResult + recordTrainingDay + emit）
+  // 会话接线：选中状态 / recordLearningAnswer / 完成提交（submitResult + completeLearning）
   const { finalResult, selectedOptionId, handleSelect, handleRetry } = usePuzzleSession(engine, {
     // 完成标记与本次题目同源；跨午夜不得改记到新日期。
     onComplete: () => {

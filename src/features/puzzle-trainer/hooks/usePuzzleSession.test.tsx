@@ -5,30 +5,24 @@
  * 旧实现 handleRetry 未重置 submittedRef，重试后的第二次会话结束时
  * 提交 effect 被 `!submittedRef.current` 挡住，导致：
  *  - submitResult 不执行（best/history 不更新）
- *  - recordTrainingDay 不执行（Streak 漏记）
- *  - trainingEvents.emit 不执行（progress 全局统计漏记）
+ *  - completeLearning 不执行（Streak 与 progress 全局统计漏记）
  */
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { createLocalStorageStub } from '@/shared/utils/localStorageStub';
 
-const { recordAnswerMock, recordTrainingDayMock, emitMock } = vi.hoisted(() => ({
-  recordAnswerMock: vi.fn(),
-  recordTrainingDayMock: vi.fn(),
-  emitMock: vi.fn(),
+const { recordLearningAnswerMock, completeLearningMock } = vi.hoisted(() => ({
+  recordLearningAnswerMock: vi.fn(),
+  completeLearningMock: vi.fn(),
 }));
 
 // 迁移后生产侧只经 @/features/progress/api 调用 progressCommands，mock 与调用面对齐
 vi.mock('@/features/progress/api', () => ({
   progressCommands: {
-    recordAnswer: recordAnswerMock,
-    recordTrainingDay: recordTrainingDayMock,
+    recordLearningAnswer: recordLearningAnswerMock,
+    completeLearning: completeLearningMock,
   },
-}));
-
-vi.mock('@/shared/stores/trainingEvents', () => ({
-  trainingEvents: { emit: emitMock },
 }));
 
 import { usePuzzleEngine, type UsePuzzleEngineReturn } from './usePuzzleEngine';
@@ -89,8 +83,16 @@ describe('usePuzzleSession retry 后二次会话提交（BUG-PZL-001）', () => 
     // 第一次会话完成
     completeSession();
     expect(usePuzzleStore.getState().history).toHaveLength(1);
-    expect(recordTrainingDayMock).toHaveBeenCalledTimes(1);
-    expect(emitMock).toHaveBeenCalledTimes(1);
+    expect(recordLearningAnswerMock).toHaveBeenCalledTimes(1);
+    expect(recordLearningAnswerMock.mock.calls[0]?.[0]).toMatchObject({
+      action: 'puzzle',
+      isCorrect: true,
+    });
+    expect(completeLearningMock).toHaveBeenCalledTimes(1);
+    expect(completeLearningMock.mock.calls[0]?.[0]).toMatchObject({
+      action: 'puzzle',
+      record: { module: 'puzzle-trainer' },
+    });
 
     // 再试一次 → 新会话完成
     act(() => {
@@ -100,8 +102,14 @@ describe('usePuzzleSession retry 后二次会话提交（BUG-PZL-001）', () => 
 
     completeSession();
     expect(usePuzzleStore.getState().history).toHaveLength(2);
-    expect(recordTrainingDayMock).toHaveBeenCalledTimes(2);
-    expect(emitMock).toHaveBeenCalledTimes(2);
+    expect(recordLearningAnswerMock).toHaveBeenCalledTimes(2);
+    expect(recordLearningAnswerMock.mock.calls[1]?.[0]).toMatchObject({
+      action: 'puzzle',
+      isCorrect: true,
+    });
+    expect(recordLearningAnswerMock.mock.calls[0]?.[0]?.answerKey)
+      .not.toBe(recordLearningAnswerMock.mock.calls[1]?.[0]?.answerKey);
+    expect(completeLearningMock).toHaveBeenCalledTimes(2);
 
     act(() => {
       root.unmount();

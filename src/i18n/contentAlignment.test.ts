@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { generateContentEntries, CONTENT_KEY_PREFIXES } from './contentKeyEntries';
+import { generateContentEntries, CONTENT_KEY_PREFIXES } from '@/test-utils/contentKeyEntries';
 import { DRIFT_BASELINE } from './contentAlignment.baseline';
 
 /**

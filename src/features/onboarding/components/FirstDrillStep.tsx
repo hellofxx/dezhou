@@ -18,7 +18,7 @@ import {
 export default function FirstDrillStep() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { completeOnboardingStep, recordTrainingDay } = progressCommands;
+  const { completeOnboardingStep, completeLearning } = progressCommands;
   const mentorStyle = useProgressState((s) => s.mentorStyle);
 
   const [drill, setDrill] = useState(createDrillState);
@@ -40,10 +40,10 @@ export default function FirstDrillStep() {
     const result = advanceDrill(drill);
     if (result.done) {
       // P2A-02：首胜达成时刻（微训练完成、进入庆祝页之前）记 Day 1 训练日。
-      // recordTrainingDay 幂等防同日重复；庆祝页只做展示，
+      // completeLearning 幂等防同日重复；庆祝页只做展示，
       // 跨日卡在庆祝页重新挂载不会再触发本回调 → 不再重复记训练日
       completingRef.current = true;
-      recordTrainingDay();
+      completeLearning({ action: 'onboarding-drill' });
       completeOnboardingStep(3);
       return;
     }

@@ -61,65 +61,6 @@ export function useOddsCalculation(): OddsResult {
 }
 
 /**
- * P1-2.4: pot-odds ELO 记录器（维度=math）
- *
- * 调用方（PotOddsQuizPage）在答题后调用返回的 recordEloForAnswer 函数。
- * 难度推断：pot-odds 题目无统一 difficulty 字段，根据当前 math ELO 推断
- * （高分用户对应高难度题目，简化映射：ELO 0-3000 → 难度 0-1）
- */
-export function useOddsEloRecorder() {
-  const mathElo = useProgressState((s) => s.eloByVariant[s.activeVariant].math);
-
-  return useCallback(
-    (isCorrect: boolean, difficulty?: number) => {
-      const diff =
-        typeof difficulty === 'number'
-          ? Math.min(1, Math.max(0, difficulty))
-          : Math.min(1, Math.max(0, mathElo / 3000));
-      progressCommands.updateElo('math', isCorrect, diff);
-    },
-    [mathElo]
-  );
-}
-
-/**
- * P1-3.2: pot-odds SRS 记录器
- *
- * 调用方（PotOddsQuizPage）在答题后调用返回的 recordSrsForAnswer 函数。
- * 题目 → ReviewItem 载荷映射由纯函数 `utils/oddsSrs.buildOddsReviewItemInput` 承担
- * （id 用 `odds:<questionId>` 命名空间，metadata 携带完整选项，复习模式可渲染为选择题；
- * label / front / back 一律存完整 i18n key，禁止摘要截断）。
- *
- * quality 评分：答对且用时<5秒→5，答对→4，答错→1
- */
-export function useOddsSrsRecorder() {
-  const reviewItems = useProgressState((s) => s.reviewItems);
-  const mathElo = useProgressState((s) => s.eloByVariant[s.activeVariant].math);
-
-  return useCallback(
-    (question: PotOddsQuizQuestion, isCorrect: boolean, timeTakenMs: number) => {
-      const { id, label, metadata } = buildOddsReviewItemInput(question, mathElo);
-
-      const { item: updated, isNew } = upsertReviewItem(
-        reviewItems,
-        id,
-        label,
-        'odds',
-        metadata,
-        answerQuality(isCorrect, timeTakenMs),
-      );
-
-      if (isNew) {
-        progressCommands.addReviewItem(updated);
-      } else {
-        progressCommands.updateReviewItem(updated);
-      }
-    },
-    [reviewItems, mathElo]
-  );
-}
-
-/**
  * P2-2.3: 根据赔率题答题对错构造五级 DecisionFeedback。
  *
  * pot-odds 题目为选择题，没有 evLoss 字段，使用以下默认映射：
@@ -145,14 +86,45 @@ export function buildOddsFeedback(
 }
 
 /**
- * P2-5.2: pot-odds 情绪管理记录器
+ * pot-odds 逐题学习记录器：统一写入 math ELO、SRS 与情绪计数。
  *
- * 调用方（PotOddsQuizPage）在答题后调用返回的 recordAnswerForEmotion 函数。
- * 内部经 progress 公共入口 progressCommands.recordAnswer 转发，
- * 用于更新连续答错数 / 每日题量 / accuracyHistory。
+ * 题目无统一 difficulty 字段，缺省按当前 math ELO 映射到 [0, 1]；
+ * answerKey 由会话层提供，确保同一题在不同训练轮次都能独立记账。
  */
-export function useOddsEmotionRecorder() {
-  return useCallback((isCorrect: boolean) => {
-    progressCommands.recordAnswer(isCorrect);
-  }, []);
+export function useOddsLearningRecorder() {
+  const mathElo = useProgressState((s) => s.eloByVariant[s.activeVariant].math);
+
+  return useCallback(
+    (
+      question: PotOddsQuizQuestion,
+      isCorrect: boolean,
+      timeTakenMs: number,
+      answerKey: string,
+      difficulty?: number,
+    ) => {
+      const diff = typeof difficulty === 'number'
+        ? Math.min(1, Math.max(0, difficulty))
+        : Math.min(1, Math.max(0, mathElo / 3000));
+      const { id, label, metadata } = buildOddsReviewItemInput(question, mathElo);
+      const { item } = upsertReviewItem(
+        progressCommands.getReviewItemsSnapshot(),
+        id,
+        label,
+        'odds',
+        metadata,
+        answerQuality(isCorrect, timeTakenMs),
+      );
+
+      progressCommands.recordLearningAnswer({
+        action: 'training',
+        answerKey,
+        isCorrect,
+        timeTakenMs,
+        eloDimension: 'math',
+        difficulty: diff,
+        reviewItem: item,
+      });
+    },
+    [mathElo],
+  );
 }

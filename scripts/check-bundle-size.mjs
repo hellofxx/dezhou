@@ -20,6 +20,15 @@ const BUDGETS = {
   maxSingleChunkSize: 500 * 1024,
 };
 
+const ACADEMY_CONTENT_MARKERS = [
+  'STANDARD_LEVEL_1_CHAPTERS',
+  'STANDARD_LEVEL_1_LESSONS',
+  'HEADS_UP_LEVEL_1_CHAPTERS',
+  'LEVEL_1_QUIZ_BANK',
+  'academy.lessonContent.',
+  'theory.content.',
+];
+
 function formatBytes(bytes) {
   if (bytes === 0) return '0 Bytes';
   const k = 1024;
@@ -77,6 +86,7 @@ async function checkBundleSize() {
   const chunkStats = [];
   const oversizedChunks = [];
   const initialChartChunks = [];
+  const initialAcademyContentChunks = [];
   
   for (const file of normalizedFiles) {
     // 去掉可能的根路径前缀
@@ -88,12 +98,16 @@ async function checkBundleSize() {
       totalSize += size;
       
       chunkStats.push({ path: file, size });
+      const source = readFileSync(fullPath, 'utf-8');
 
       // 图表库守卫：recharts 只允许出现在按页懒载的 chunk。
       // 其依赖 clsx / use-sync-external-store 与启动层共享，若图表库被并入
       // 共享 vendor chunk，会经 cn()/react-i18next 被整个拖进首屏。
-      if (readFileSync(fullPath, 'utf-8').includes('defaultTooltipEventType')) {
+      if (source.includes('defaultTooltipEventType')) {
         initialChartChunks.push({ path: file, size });
+      }
+      if (ACADEMY_CONTENT_MARKERS.some((marker) => source.includes(marker))) {
+        initialAcademyContentChunks.push({ path: file, size });
       }
       
       if (size > BUDGETS.maxSingleChunkSize) {
@@ -101,6 +115,18 @@ async function checkBundleSize() {
       }
     } catch (error) {
       console.warn(`⚠️ 无法读取文件：${file}`);
+    }
+  }
+
+  const academyOversizedChunks = [];
+  const assetFiles = await readdir(join(DIST_DIR, 'assets'));
+  for (const file of assetFiles.filter((name) => name.endsWith('.js'))) {
+    const fullPath = join(DIST_DIR, 'assets', file);
+    const size = (await stat(fullPath)).size;
+    if (size <= BUDGETS.maxSingleChunkSize) continue;
+    const source = readFileSync(fullPath, 'utf-8');
+    if (ACADEMY_CONTENT_MARKERS.some((marker) => source.includes(marker))) {
+      academyOversizedChunks.push({ path: `assets/${file}`, size });
     }
   }
 
@@ -151,6 +177,26 @@ async function checkBundleSize() {
     );
   } else {
     console.log(`✅ 图表库未进入首屏静态图`);
+  }
+
+  if (initialAcademyContentChunks.length > 0) {
+    issues.push(
+      `❌ 首屏静态图包含学院正文/题库：${initialAcademyContentChunks
+        .map(({ path, size }) => `${path} (${formatBytes(size)})`)
+        .join(', ')}`,
+    );
+  } else {
+    console.log(`✅ 学院正文/题库未进入首屏静态图`);
+  }
+
+  if (academyOversizedChunks.length > 0) {
+    issues.push(
+      `❌ 学院单 chunk 超过 500KB：${academyOversizedChunks
+        .map(({ path, size }) => `${path} (${formatBytes(size)})`)
+        .join(', ')}`,
+    );
+  } else {
+    console.log(`✅ 学院单 chunk 未超过 500KB`);
   }
 
   // 5. 报告结果

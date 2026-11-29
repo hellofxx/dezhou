@@ -1,4 +1,4 @@
-import { useState, useCallback, useRef, useMemo, useEffect } from 'react';
+import { useState, useCallback, useRef, useMemo, useEffect, useId } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Trans, useTranslation } from 'react-i18next';
@@ -206,6 +206,7 @@ export function PracticeDrillComponent({ drill, lessonId, mode = 'normal', onCom
   const [timeoutCount, setTimeoutCount] = useState(0);
   const [showCooldown, setShowCooldown] = useState(false);
   const startTimeRef = useRef<number>(Date.now());
+  const practiceId = useId();
   // P1E-05（专批 B）：逐题作答明细（供 QuickDrill 对 review-* 复习题做 SRS 回写）
   const answersRef = useRef<PracticeAnswerDetail[]>([]);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -222,10 +223,8 @@ export function PracticeDrillComponent({ drill, lessonId, mode = 'normal', onCom
   const { t } = useTranslation();
   const { adaptiveConfig, recordPracticeResult, recentPracticeResults } = useAcademyStore();
   const settings = useProgressState((s) => s.settings);
-  // P2-5.2: 情绪管理 — 记录答题用于连续答错检测与每日题量统计
-  const recordAnswerForEmotion = progressCommands.recordAnswer;
-  // P0 学习闭环：实战每题写 ELO（维度取关联课程 lessonMeta，未关联/未登记回退 postflop）
-  const updateElo = progressCommands.updateElo;
+  // P0 学习闭环：每题经统一入口写 ELO 与情绪计数。
+  const recordLearningAnswer = progressCommands.recordLearningAnswer;
 
   // 同步音效开关
   useEffect(() => {
@@ -346,12 +345,16 @@ export function PracticeDrillComponent({ drill, lessonId, mode = 'normal', onCom
         });
       }
 
-      // 记录自适应难度窗口（不写能力评估）+ ELO（每题按关联课程维度计一次）
+      // 记录自适应难度窗口（不写能力评估）；ELO 与情绪由统一学习入口编排。
       recordPracticeResult({ isCorrect: gradedCorrect, timeTaken: elapsed, difficulty: questionDifficulty });
-      updateElo(getLessonMeta(currentQuestion?.relatedLessonId ?? lessonId).eloDimension, gradedCorrect, getQuestionEloDifficulty(questionDifficulty));
-
-      // P2-5.2: 情绪管理 — 记录答题
-      recordAnswerForEmotion(gradedCorrect);
+      recordLearningAnswer({
+        action: 'training',
+        answerKey: `${lessonId}:${drill.id}:${practiceId}:${currentIndex}:${currentQuestion?.id ?? 'unknown'}`,
+        isCorrect: gradedCorrect,
+        timeTakenMs: elapsed * 1000,
+        eloDimension: getLessonMeta(currentQuestion?.relatedLessonId ?? lessonId).eloDimension,
+        difficulty: getQuestionEloDifficulty(questionDifficulty),
+      });
 
       if (gradedCorrect) {
         setCorrectCount((c) => c + 1);
@@ -392,7 +395,7 @@ export function PracticeDrillComponent({ drill, lessonId, mode = 'normal', onCom
         checkDifficultyAdjustment(recentResults);
       }
     },
-    [isAnswered, currentQuestion, times, currentIndex, adaptive, recordPracticeResult, checkDifficultyAdjustment, initSound, timeLimit, consecutiveWrong, isPressure, recordAnswerForEmotion, updateElo, lessonId]
+    [isAnswered, currentQuestion, times, currentIndex, adaptive, recordPracticeResult, checkDifficultyAdjustment, initSound, timeLimit, consecutiveWrong, isPressure, recordLearningAnswer, lessonId, drill.id, practiceId]
   );
 
   // 超时处理（P1E-13: 系统代选仅用于展示，判分强制计错 — 见 handleSelect 的 gradedCorrect）

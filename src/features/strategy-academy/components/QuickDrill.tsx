@@ -70,7 +70,6 @@ export default function QuickDrill() {
   // P0 口径：弱点维度与自适应难度改读 progress 标准变体 ELO（eloByVariant 单一事实源），
   // 不再读 strategy 能力评估 / onboarding.initialAbility
   const standardElo = useProgressState((s) => s.eloByVariant.standard);
-  const recordTrainingDay = progressCommands.recordTrainingDay;
   // P1-4.2: SRS 复习队列
   const reviewItems = useProgressState((s) => s.reviewItems);
   const getStatsSummary = useProgressState((s) => s.getStatsSummary);
@@ -229,20 +228,14 @@ export default function QuickDrill() {
 
   const handleComplete = useCallback(
     (result: PracticeResult) => {
-      recordPracticeScore({ ...result, lessonId: 'quick-drill' }, 'quick-drill');
-      setFinalResult(result);
-
-      // P1E-07（专批 B）：训练日 streak 口径统一 — 普通模式完成同样是实质训练，
-      // 与快速模式/theory 等模块一致计入训练日（recordTrainingDay 幂等，同日重复安全）
-      recordTrainingDay();
-
       // P1E-05（专批 B）：review-* 复习题 SRS 回写闭环 — 按逐题作答明细推进
       // ReviewItem（SM-2：对+快→5 / 对→4 / 错→1）。普通模式不混复习题，天然无操作。
       const writeBacks = computeReviewWriteBacks(
         progressCommands.getReviewItemsSnapshot(),
         result.answers ?? [],
       );
-      writeBacks.forEach((item) => progressCommands.updateReviewItem(item));
+      recordPracticeScore({ ...result, lessonId: 'quick-drill' }, 'quick-drill', writeBacks);
+      setFinalResult(result);
 
       if (isQuickMode) {
         // P1-4.1: 计算综合分数并提交到 puzzle store
@@ -263,7 +256,7 @@ export default function QuickDrill() {
 
       setIsFinished(true);
     },
-    [recordPracticeScore, recordTrainingDay, isQuickMode, submitQuickDrillResult, recordQuickDrillCompletion]
+    [recordPracticeScore, isQuickMode, submitQuickDrillResult, recordQuickDrillCompletion]
   );
 
   const handleStart = () => {

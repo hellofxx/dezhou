@@ -18,7 +18,6 @@ export { OPPONENT_PROFILES, getOpponentProfile, OPPONENT_DRILL_QUESTIONS, getOpp
 export type { OpponentDrillQuestion } from './data/opponentProfiles';
 export { LEARNING_TRACKS, isTrackPrerequisiteMet, getPrerequisiteHint } from './data/learningTracks';
 export { LOCAL_TRACK } from './data/localTrack';
-export { LOCAL_LESSONS, getLocalLesson } from './data/localLessons';
 export { CONCEPT_NODES, getConceptNode, getConceptsForLesson, getConceptsForModule } from './data/conceptNodes';
 export type {
   CourseLevel,

@@ -42,8 +42,11 @@ pnpm test:unit       # 仅 unit 项目
 pnpm test:component  # 仅 component 项目
 pnpm test:guards     # 全局守卫 + i18n + 跨模块守卫
 pnpm test:coverage   # 覆盖率报告（非门禁）
-pnpm verify          # typecheck + lint + repo:check + docs:check + agents:map:check + test
+pnpm verify          # arch:check + typecheck + lint + repo:check + docs:check + agents:map:check + test
+pnpm verify:release  # 本地/CI 唯一发布门禁：verify + E2E 类型/Lint + build + release/size + E2E
 pnpm verify:parallel # 并行变体
+pnpm arch:check      # 架构依赖/循环/跨模块边/热点预算
+pnpm content:check   # 学院 manifest / loader registry / i18n bundle 新鲜度
 pnpm size:check      # 构建产物体积门禁
 pnpm repo:check      # 仓库卫生检查
 pnpm docs:check      # 文档链接 / 内联路径 / 锚点 / 新鲜度 / 索引 / 状态
@@ -56,10 +59,10 @@ pnpm agents:map:check  # 校验模块地图与代码事实一致
 `pnpm verify` 是提交前唯一入口，当前序列为：
 
 ```text
-typecheck → lint → repo:check → docs:check → agents:map:check → test
+arch:check → content:check → typecheck → lint → repo:check → docs:check → agents:map:check → test
 ```
 
-CI 的 `ci.yml` 在 PR / 非 `main` 分支执行 `verify → build → size:check`；`deploy.yml` 在 push `main` 时执行完整门禁并发布 GitHub Pages。发布与回滚见下文。
+`pnpm verify:release` 是本地、PR CI 与 main 部署共同使用的发布入口；`deploy.yml` 在 push `main` 时执行同一门禁并发布 GitHub Pages。发布与回滚见下文。
 
 ## 部署与回滚
 
@@ -69,25 +72,20 @@ CI 的 `ci.yml` 在 PR / 非 `main` 分支执行 `verify → build → size:chec
 
 | 场景 | 工作流 | 门禁序列 |
 |---|---|---|
-| push `main` | `deploy.yml` | install → verify → build → size:check → E2E（typecheck / lint / Chromium / test）→ SPA fallback → upload → deploy |
-| PR / 非 `main` push | `ci.yml` | install → verify → build → size:check → E2E |
+| push `main` | `deploy.yml` | install → verify:release → upload → deploy |
+| PR / 非 `main` push | `ci.yml` | install → verify:release |
 
-`pnpm verify` 的唯一定义以 `package.json` 为准；E2E 跑生产构建（`vite preview`），失败即不可发布。
+`verify:release` 固定顺序为 `verify → typecheck:e2e → lint:e2e → build → release:check → size:check → test:e2e`；E2E 跑生产构建（`vite preview`），失败即不可发布。
 
 ### 发布前本地检查
 
 ```powershell
 pnpm install --frozen-lockfile
-pnpm verify
-pnpm build
-pnpm size:check
-pnpm exec playwright install chromium
-pnpm typecheck:e2e
-pnpm exec eslint e2e playwright.config.ts
-pnpm test:e2e
+pnpm exec playwright install --with-deps chromium firefox webkit
+pnpm verify:release
 ```
 
-等价一条命令：`pnpm verify:e2e`。失败即视为不可发布；trace / screenshot 在 `test-results/`，HTML 报告在 `playwright-report/`，禁止用重试或放宽断言放行。
+`verify:e2e` 是 `verify:release` 的兼容别名；`pnpm test:e2e:cross` 可单独跑 Firefox/WebKit 关键闭环。失败即视为不可发布；trace / screenshot 在 `test-results/`，HTML 报告在 `playwright-report/`，禁止用重试或放宽断言放行。
 
 - `vite.config.ts` 的 `base` 必须为 `/dezhou/`；路由 `basename` 使用 `import.meta.env.BASE_URL`。
 - 不提交 `dist/`；`404.html` 由 CI 在构建后生成。
@@ -150,10 +148,11 @@ git config core.hooksPath .git-hooks
 ## 架构概览
 
 - **纯前端架构**：React 19 + TypeScript 7 + Vite 8
-- **状态管理**：Zustand 5（persist + IndexedDB）
-- **测试**：Vitest（unit + component 双项目）
+- **状态管理**：Zustand 5（persist + IndexedDB）；学习逐题/完成副作用经 progress 统一命令
+- **内容分层**：两院 manifest + 生成 loader/i18n bundle registry，正文按 Level/变体懒载
+- **测试**：Vitest（unit + component）+ Playwright（Chromium/Firefox/WebKit 关键闭环）
 - **国际化**：i18next（中英双语，路由级懒加载）
-- **质量门禁**：ESLint + TypeScript strict + pnpm verify
+- **质量门禁**：ESLint + TypeScript strict + 架构/内容/发布制品检查 + pnpm verify
 
 ## AI 代理协作
 

@@ -1,6 +1,6 @@
 # 变更日志（CHANGELOG）
 
-> 状态：Historical · 最后复核：2026-11-28
+> 状态：Historical · 最后复核：2026-11-29
 > 本文件归档德州扑克训练平台的版本演进，仅保留当月变更。
 > 跨月记录从 git 历史追溯；本地 `.archive/` 仅作备份，不入库、不作事实源。
 > PRD.md 与 TDD.md 仅保留当前规格，执行历史统一汇集于此。
@@ -8,6 +8,15 @@
 ---
 
 ## [Unreleased]
+
+### 2026-11-29 架构治理 · 学习语义、内容分层与发布门禁
+
+- **学习完成协议**：新增 `progressCommands.recordLearningAnswer` / `completeLearning` 统一逐题与完成编排，外部禁止直接 emit/recordTrainingDay/updateElo/recordAnswer/SRS 写命令；首考、练习、复习副作用由语义表单源锁定，理论重考记录真实学习会话但不再重复更新 ELO/情绪；复习完成按 PRD 计入当日 Streak。
+- **结构例外**：range `getEasyQuestion` 下沉纯工具以打断 store/hook 文件环；删除失效 `STORAGE_KEYS`；hand-history IndexedDB 契约收敛 shared 适配器；shared ErrorBoundary 与 GTO 纯工具改为翻译注入。
+- **学院内容分层**：manifest 之外生成 loader registry 与 i18n bundle registry，运行时只消费摘要/registry；全量内容 key 枚举迁入 test-utils，新增内容不再手改 loader。
+- **发布与架构门禁**：统一 `verify:release`，构建期生成 Pages 404，SW 明确排除 404 并固定 index fallback；新增依赖/循环/热点预算检查与 Firefox/WebKit 关键闭环。
+- **数据边界**：不实现完整学习档案备份（按本轮范围排除），不改 persist schema。
+- **验证**：`pnpm verify` 通过（546 个测试文件 / 4209 条用例）；`content:check`、`arch:check`、E2E 类型/Lint、生产构建、`release:check`、`size:check` 均通过；Chromium 桌面/移动 E2E 34/34 通过。Firefox/WebKit 用例已接入，但本机按用户选择未安装/运行。
 
 ### 2026-11-28 浏览器验收收口 · 新鲜度、覆盖与文档同步
 
