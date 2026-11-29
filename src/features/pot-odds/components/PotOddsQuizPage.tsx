@@ -263,6 +263,13 @@ export default function PotOddsQuizPage() {
 
   // ─── Quiz View ──────────────────────────────────────────────────────────────
   const correctOption = currentQuestion.options.find((o) => o.isCorrect);
+  const isLastQuestion = currentIndex + 1 >= totalQuestions;
+  const willAppendRescue = isLastQuestion && selectedOption?.isCorrect === false && !rescueUsed;
+  const nextActionLabel = willAppendRescue
+    ? t('feedback.tryAgain')
+    : isLastQuestion
+      ? t('potOdds.quiz.viewResult')
+      : t('potOdds.quiz.next');
 
   return (
     <div className="min-h-screen bg-[var(--felt-deep)] flex flex-col items-center justify-center p-4">
@@ -381,7 +388,7 @@ export default function PotOddsQuizPage() {
                       {t('common.ui.viewFeedback')}
                     </Button>
                     <Button variant="default" onClick={handleNext}>
-                      {currentIndex + 1 >= totalQuestions ? t('potOdds.quiz.viewResult') : t('potOdds.quiz.next')}
+                      {nextActionLabel}
                       <ArrowRight className="w-4 h-4" />
                     </Button>
                   </>
@@ -493,7 +500,7 @@ export default function PotOddsQuizPage() {
             {/* Next button */}
             <div className="flex justify-end">
               <Button variant="default" onClick={handleNext}>
-                {currentIndex + 1 >= totalQuestions ? t('potOdds.quiz.viewResult') : t('potOdds.quiz.next')}
+                {nextActionLabel}
                 <ArrowRight className="w-4 h-4" />
               </Button>
             </div>

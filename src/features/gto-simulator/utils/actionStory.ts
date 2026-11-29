@@ -17,11 +17,15 @@ function isInvestmentAction(action: ActionType): boolean {
 export function computeHeroInvestment(
   actions: PreviousAction[],
   heroPosition: Position,
-  street: Street
+  street: Street,
+  playerCount: number = 6
 ): number {
   let blind = 0;
-  if (street === 'preflop' && heroPosition === Position.SB) blind = 0.5;
-  if (street === 'preflop' && heroPosition === Position.BB) blind = 1;
+  if (street === 'preflop') {
+    if (heroPosition === Position.BB) blind = 1;
+    if (playerCount === 2 && heroPosition === Position.BTN) blind = 0.5;
+    if (playerCount !== 2 && heroPosition === Position.SB) blind = 0.5;
+  }
   return actions.reduce((invested, action) => {
     const onStreet = street === 'preflop'
       ? action.street === undefined || action.street === 'preflop'

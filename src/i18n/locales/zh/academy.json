@@ -614,6 +614,7 @@
     "pressure": "压力模式",
     "timeUp": "⏰ 时间到！",
     "evLossBB": "BB/100",
+    "reviewLabel": "复习",
     "reviewLink": "去复习相关课程 →",
     "opponentHintPrefix": "💡 面对 {{name}} 对手，",
     "opponentTipCorrect": "你的应对正确！",

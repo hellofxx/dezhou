@@ -26,6 +26,24 @@ describe('progress 公共 API', () => {
     expect('saveToStore' in api).toBe(false);
   });
 
+  it('setGameVariant 同步当前游戏变体与活动 ELO 变体', async () => {
+    const { useProgressStore } = await import('./store');
+
+    useProgressStore.getState().setGameVariant('short-deck');
+
+    expect(useProgressStore.getState().currentGameVariant).toBe('short-deck');
+    expect(useProgressStore.getState().activeVariant).toBe('short-deck');
+  });
+
+  it('switchActiveVariant 反向同步活动 ELO 变体与当前游戏变体', async () => {
+    const { useProgressStore } = await import('./store');
+
+    useProgressStore.getState().switchActiveVariant('heads-up');
+
+    expect(useProgressStore.getState().activeVariant).toBe('heads-up');
+    expect(useProgressStore.getState().currentGameVariant).toBe('heads-up');
+  });
+
   it('命令委托既有 action；读取快照反映最新状态', async () => {
     const api = await import('./api');
     const { useProgressStore } = await import('./store');

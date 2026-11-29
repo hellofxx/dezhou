@@ -213,6 +213,7 @@ src/
 | QuickDrill / composeDailyMix / quickDrillStreak / awardStreakFreeze | `src/features/progress/store.ts` + `src/features/progress/utils/`（composeDailyMix） | 状态与逻辑定义于 progress store（quickDrillBest / quickDrillStreak / awardStreakFreeze / recordQuickDrillCompletion / submitQuickDrillResult）；strategy-academy（QuickDrill 界面）与 puzzle-trainer 为消费方 |
 | 训练弱项回流 | `src/features/progress/utils/learningWeakness.ts`（经 progress 公共入口导出） | puzzle-trainer 在训练明细写 `topic` / `relatedLessonId`；progress 派生近 30 天弱项课程；strategy-academy QuickDrill 优先抽题。谜题不直接写 ELO / SRS |
 | 五大系统集成（Streak / ELO / SRS / Emotion / Mentor）统一提交入口 | `src/features/progress/**`（经 `index.ts` / `api.ts` 公共入口） | 全部 trainer 经 progress 公开 API 提交训练结果（禁止各模块自写集成） |
+| SRS 复习题元数据 | `src/shared/utils/spacedRepetition.ts` + range / pot-odds 记录器 | `metadata.source` 是维度事实源，`metadata.difficulty` 由记录时 ELO 写入；QuickDrill 严格匹配模式与难度，缺难度旧项不猜测、不删除，仍保留通用 SRS 复习 |
 | trainingEvents emit / 订阅 | `src/shared/stores/trainingEvents.ts`（总线实现）+ 各模块自 emit | hand-history、help-center 合理豁免 emit |
 | 调试解锁（9 处门禁） | `src/shared/stores/debugMode.ts` | 全局旁路，清单见 `docs/TDD.md` §16「调试解锁」 |
 | 阈值 / 评级源 | `src/features/range-trainer/constants.ts` / `src/shared/types/decisionFeedback.ts` | 位置解锁以 constants.ts；GRADE_THRESHOLDS 以 decisionFeedback.ts；worker 拷贝须 parity |

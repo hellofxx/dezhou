@@ -87,6 +87,17 @@ describe('BlankLayout a11y (shortcuts overlay)', () => {
     expect(dialog?.textContent).toContain('键盘快捷键');
   });
 
+  it('main-content 可作为对话框关闭后的焦点回退目标', async () => {
+    await renderLayout();
+    const main = document.getElementById('main-content');
+
+    expect(main).toBeTruthy();
+    expect(main?.getAttribute('tabindex')).toBe('-1');
+    expect(main?.className).toContain('outline-none');
+    act(() => main?.focus());
+    expect(document.activeElement).toBe(main);
+  });
+
   it('closes the shortcuts overlay on Escape', async () => {
     await renderLayout();
     await pressShortcutKey();

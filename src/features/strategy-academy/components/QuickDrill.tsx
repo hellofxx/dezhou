@@ -170,13 +170,14 @@ export default function QuickDrill() {
     return null;
   }, [lessons, focusLessonIds, effectiveDifficulty]);
 
-  // P1-4.2: 今日待复习项先按模式过滤，严格模式不混入异维度/未知来源
+  // P1-4.2: 今日待复习项先按模式与当前难度过滤，提示数量与实际可混入队列一致
   const todayReviewItems = useMemo(
     () => filterQuickDrillReviewItems(
       getTodayReviewItems(reviewItems),
       isQuickMode ? mode : 'mixed',
+      effectiveDifficulty,
     ),
-    [reviewItems, isQuickMode, mode],
+    [reviewItems, isQuickMode, mode, effectiveDifficulty],
   );
 
   // 用户最近正确率（用于 composeDailyMix 决定复习比例；快速模式下读取）
@@ -213,6 +214,7 @@ export default function QuickDrill() {
 
     const mixed = composeQuickDrillQuestions(newQuestions, todayReviewItems, questionCount, userAccuracy, {
       mode: isQuickMode ? mode : 'mixed',
+      difficulty: effectiveDifficulty,
       resolveText: resolveReviewText,
     });
     return { drillQuestions: mixed.questions, reviewCount: mixed.reviewCount };

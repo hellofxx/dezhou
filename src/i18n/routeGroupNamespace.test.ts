@@ -62,6 +62,12 @@ describe('反馈路由组命名空间覆盖', () => {
     expect(FEATURE_GROUPS['/onboarding']).toContain('rangeTrainer');
   });
 
+  it('/quick 加载 rangeTrainer 与 potOdds（SRS 复习题 key 解析）', () => {
+    expect(FEATURE_GROUPS['/quick']).toEqual(
+      expect.arrayContaining(['rangeTrainer', 'potOdds']),
+    );
+  });
+
   it.each(FEEDBACK_ROUTES)('$group 的 CORE ∪ 路由组覆盖组件所需命名空间', ({ group, components }) => {
     const available = new Set<I18nModuleKey>([
       ...CORE_MODULES,

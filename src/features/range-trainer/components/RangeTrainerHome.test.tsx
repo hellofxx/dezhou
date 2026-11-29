@@ -13,7 +13,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { Position } from '@/shared/types/position';
 import RangeTrainerHome from './RangeTrainerHome';
 import { useRangeTrainerStore, INITIAL_QUIZ_STATE } from '../store';
-import { PRESET_RANGES } from '../constants';
+import { PRESET_RANGES, getPresetsForVariantAndPlayerCount } from '../constants';
 import { countRangeCombos } from '../utils/rangeCombos';
 import { progressCommands } from '@/features/progress/api';
 import { useProgressStore } from '@/features/progress/store';
@@ -94,6 +94,12 @@ describe('RangeTrainerHome 回归（RNG-002 / RNG-003）', () => {
 
   it('挂载时以 progress.activeVariant 校正本地短牌变体与题库', () => {
     progressCommands.switchActiveVariant('short-deck');
+    useRangeTrainerStore.setState({
+      learnState: {
+        ...useRangeTrainerStore.getState().learnState,
+        selectedPreset: PRESET_RANGES.find((preset) => preset.id === 'utg-open')!,
+      },
+    });
     expect(useRangeTrainerStore.getState().gameVariant).toBe('standard');
 
     act(() => {
@@ -106,7 +112,58 @@ describe('RangeTrainerHome 回归（RNG-002 / RNG-003）', () => {
 
     expect(useRangeTrainerStore.getState().gameVariant).toBe('short-deck');
     expect(useRangeTrainerStore.getState().presets.some((preset) => preset.id === 'sd-co-open')).toBe(true);
+    // 默认 UTG 在短牌题库无匹配项：回退到首个可用 CO Open，并同步位置/动作。
+    expect(useRangeTrainerStore.getState().learnState.selectedPreset?.id).toBe('sd-co-open');
+    expect(useRangeTrainerStore.getState().learnState.selectedPosition).toBe(Position.CO);
+    const handCountLabel = Array.from(container.querySelectorAll('div')).find(
+      (element) => element.textContent?.trim() === '手牌数',
+    );
+    expect(Number(handCountLabel?.previousElementSibling?.textContent?.trim())).toBeGreaterThan(0);
+    const selectedCells = Array.from(container.querySelectorAll<HTMLElement>('div[title]')).filter(
+      (cell) => cell.classList.contains('bg-[var(--brass-fill)]'),
+    );
+    expect(selectedCells.length).toBeGreaterThan(0);
     expect(useProgressStore.getState().activeVariant).toBe('short-deck');
+  });
+
+  it('短牌刷新竞态：旧变体 preset 不残留，统计与网格回到当前短牌范围', () => {
+    progressCommands.switchActiveVariant('short-deck');
+    const shortDeckPresets = getPresetsForVariantAndPlayerCount('short-deck', 6);
+    const stalePreset = PRESET_RANGES.find((preset) => preset.id === 'co-open')!;
+    useRangeTrainerStore.setState({
+      gameVariant: 'short-deck',
+      playerCount: 6,
+      presets: shortDeckPresets,
+      learnState: {
+        selectedPreset: stalePreset,
+        selectedPosition: Position.CO,
+        selectedActionType: 'open',
+        highlightedHand: null,
+      },
+    });
+
+    act(() => {
+      root.render(
+        <MemoryRouter>
+          <RangeTrainerHome />
+        </MemoryRouter>,
+      );
+    });
+
+    const state = useRangeTrainerStore.getState();
+    expect(state.learnState.selectedPreset?.id).toBe('sd-co-open');
+    expect(state.presets.includes(state.learnState.selectedPreset!)).toBe(true);
+    const expectedHandCount = state.learnState.selectedPreset!.hands.length;
+    expect(expectedHandCount).toBeGreaterThan(0);
+
+    const handCountLabel = Array.from(container.querySelectorAll('div')).find(
+      (element) => element.textContent?.trim() === '手牌数',
+    );
+    expect(handCountLabel?.previousElementSibling?.textContent?.trim()).toBe(String(expectedHandCount));
+    const selectedCells = Array.from(container.querySelectorAll<HTMLElement>('div[title]')).filter(
+      (cell) => cell.classList.contains('bg-[var(--brass-fill)]'),
+    );
+    expect(selectedCells).toHaveLength(expectedHandCount);
   });
 
   it('RNG-003：点击短牌同步 progress，Home 页范围占比按 630 组合计算', () => {

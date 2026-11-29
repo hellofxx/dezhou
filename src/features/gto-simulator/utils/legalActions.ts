@@ -14,7 +14,7 @@ export function computeCallAmount(
 ): number {
   const actions = node?.previousActions ?? scenario.previousActions;
   const street = node?.street ?? scenario.street;
-  const heroInvested = computeHeroInvestment(actions, scenario.position, street);
+  const heroInvested = computeHeroInvestment(actions, scenario.position, street, scenario.playerCount);
 
   if (street === 'preflop') {
     const raises = actions.filter(

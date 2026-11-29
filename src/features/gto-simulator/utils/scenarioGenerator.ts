@@ -139,7 +139,7 @@ export function generateScenario(config: ScenarioConfig, index: number, seed?: n
       generatePreviousActions('preflop', config.position, config.playerCount, config.difficulty, rng),
       'preflop'
     );
-    potSize = computePreflopPot(previousActions);
+    potSize = computePreflopPot(previousActions, config.playerCount);
     // BUG-GTO-009：出口过滤——preflop 场景必须命中 GTO 表。若源头约束失效返回
     // null 的 spot，视为理论不可达 / 生成缺陷，强制回退到已保证命中的 open 场景。
     if (resolveSpotKey(config.position, previousActions) === null) {
@@ -158,14 +158,14 @@ export function generateScenario(config: ScenarioConfig, index: number, seed?: n
               .map((pos) => ({ position: pos as Position, action: ActionType.Fold })),
         'preflop'
       );
-      potSize = computePreflopPot(previousActions);
+      potSize = computePreflopPot(previousActions, config.playerCount);
     }
   } else {
     previousActions = tagStreet(
       generatePreviousActions(street, config.position, config.playerCount, config.difficulty, rng),
       'preflop'
     );
-    const preflopPot = computePreflopPot(previousActions);
+    const preflopPot = computePreflopPot(previousActions, config.playerCount);
     // P1C-01：发公共牌时排除 hero 手牌，确保 hero 2 张 + board 5 张全局唯一
     const { cards: flopCards, texture: flopTexture } = generateFlop(variant, heroHand, rng);
     const betStory = (history: PreviousAction[], betStreet: 'flop' | 'turn' | 'river', pot: number, multiplier: number) =>

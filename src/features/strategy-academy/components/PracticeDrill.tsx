@@ -34,6 +34,7 @@ import { evImpactToneClass } from '../utils/evImpactTone';
 import { DifficultyStairChart, type DifficultyChange } from './DifficultyStairChart';
 import { DrillResultView } from './drills/DrillResultView';
 import { DrillProgressHeader } from './drills/DrillProgressHeader';
+import { ReviewScenarioCard } from './ReviewScenarioCard';
 
 export type DrillMode = 'normal' | 'pressure';
 
@@ -373,7 +374,7 @@ export function PracticeDrillComponent({ drill, lessonId, mode = 'normal', onCom
         }
 
         const scenario = currentQuestion?.scenario;
-        if (scenario) {
+        if (scenario && !currentQuestion.review) {
           setWeakPoints((prev) => [
             ...prev,
             `${scenario.heroPosition} ${scenario.street} - ${option.action}`,
@@ -556,8 +557,8 @@ export function PracticeDrillComponent({ drill, lessonId, mode = 'normal', onCom
   if (!currentQuestion) return null;
 
   const { scenario, options } = currentQuestion;
-  const heroCards = scenario.heroHand.map(stringToCard);
-  const boardCards = scenario.board?.map(stringToCard) ?? [];
+  const heroCards = currentQuestion.review ? [] : scenario.heroHand.map(stringToCard);
+  const boardCards = currentQuestion.review ? [] : scenario.board?.map(stringToCard) ?? [];
   const correctOption = options.find((o) => o.isCorrect);
   const questionDifficulty = currentQuestion.difficulty ?? 'beginner';
 
@@ -732,90 +733,96 @@ export function PracticeDrillComponent({ drill, lessonId, mode = 'normal', onCom
         )}
 
         <div className="relative z-10 flex flex-col items-center gap-4">
-          {/* Board */}
-          {boardCards.length > 0 && (
-            <div className="flex gap-2">
-              {boardCards.map((card, i) => (
-                <PokerCard key={i} card={card} size="sm" animationDelay={i * 0.08} />
-              ))}
-            </div>
-          )}
-
-          {/* Actions + Info */}
-          {scenario.previousActions.length > 0 && (
-            <div className="flex flex-wrap items-center justify-center gap-2">
-              {scenario.previousActions.map((act, i) => (
-                <span key={i} className="inline-flex items-center gap-1 rounded-full bg-black/30 px-2 py-0.5 text-[11px] text-[var(--ivory-dim)]">
-                  <span className="font-bold text-[var(--ivory)]">{act.player}</span>
-                  <span className="font-mono">{act.action}</span>
-                </span>
-              ))}
-            </div>
-          )}
-
-          {/* Separator */}
-          <div className="w-2/3 h-px bg-[var(--walnut-border)] opacity-40" />
-
-          {/* Hero */}
-          <div className="flex items-center gap-3">
-            <PositionBadge position={scenario.heroPosition as Position} active />
-            <div className="flex gap-2.5">
-              {heroCards.map((card, i) => (
-                <PokerCard key={i} card={card} size="sm" animationDelay={i * 0.1} />
-              ))}
-            </div>
-          </div>
-
-          {/* Pot + Stack */}
-          <div className="flex items-center gap-4 text-[11px] text-[var(--ivory-muted)]">
-            <span className="inline-flex items-center gap-1.5">
-              <Chip amount={scenario.potSize} color="green" size="sm" />
-              {t('academy.drill.potLabel')} <b className="text-[var(--brass-text)] font-mono">{formatBB(scenario.potSize)}</b>
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Chip amount={scenario.effectiveStack} color="blue" size="sm" />
-              {t('academy.drill.stackLabel')} <b className="text-[var(--ivory)] font-mono">{formatBB(scenario.effectiveStack)}</b>
-            </span>
-          </div>
-
-          {/* Opponent Badge */}
-          {scenario.opponent && (
-            <div className="flex items-center gap-2 bg-black/25 rounded-md px-3 py-1.5">
-              <OpponentGlyph iconId={scenario.opponent.iconId} size={16} />
-              <span
-                className="text-xs font-bold px-1.5 py-0.5 rounded"
-                style={{ backgroundColor: scenario.opponent.color + '30', color: scenario.opponent.color }}
-              >
-                {scenario.opponent.shortName}
-              </span>
-              <span className="text-[11px] text-[var(--ivory-muted)]">
-                VPIP {scenario.opponent.stats.vpip}% · PFR {scenario.opponent.stats.pfr}%
-              </span>
-            </div>
-          )}
-
-          {/* Game Context Tags */}
-          {scenario.gameContext && (
-            <div className="flex flex-wrap items-center justify-center gap-1.5">
-              <span className="px-1.5 py-0.5 rounded text-[10px] bg-[var(--poker-indigo)]/25 text-[var(--poker-indigo-bright)]">
-                {scenario.gameContext.gameType === 'cash'
-                  ? t('academy.gameContext.cash')
-                  : scenario.gameContext.gameType === 'mtt'
-                    ? t('academy.gameContext.mtt')
-                    : t('academy.gameContext.sng')}
-              </span>
-              {scenario.gameContext.icmPressure && scenario.gameContext.icmPressure !== 'low' && (
-                <span className="px-1.5 py-0.5 rounded text-[10px] bg-[var(--poker-danger)]/20 text-[var(--danger-text)]">
-                  {t('academy.gameContext.icmPressure')}
-                  {scenario.gameContext.icmPressure === 'high' ? t('academy.gameContext.icmHigh') : t('academy.gameContext.icmMedium')}
-                </span>
+          {currentQuestion.review ? (
+            <ReviewScenarioCard review={currentQuestion.review} />
+          ) : (
+            <>
+              {/* Board */}
+              {boardCards.length > 0 && (
+                <div className="flex gap-2">
+                  {boardCards.map((card, i) => (
+                    <PokerCard key={i} card={card} size="sm" animationDelay={i * 0.08} />
+                  ))}
+                </div>
               )}
-              {scenario.gameContext.tableDescription && (
-                <span className="text-[10px] text-[var(--ivory-muted)]">
-                  "{scenario.gameContext.tableDescription}"
-                </span>
+
+              {/* Actions + Info */}
+              {scenario.previousActions.length > 0 && (
+                <div className="flex flex-wrap items-center justify-center gap-2">
+                  {scenario.previousActions.map((act, i) => (
+                    <span key={i} className="inline-flex items-center gap-1 rounded-full bg-black/30 px-2 py-0.5 text-[11px] text-[var(--ivory-dim)]">
+                      <span className="font-bold text-[var(--ivory)]">{act.player}</span>
+                      <span className="font-mono">{act.action}</span>
+                    </span>
+                  ))}
+                </div>
               )}
-            </div>
+
+              {/* Separator */}
+              <div className="w-2/3 h-px bg-[var(--walnut-border)] opacity-40" />
+
+              {/* Hero */}
+              <div className="flex items-center gap-3">
+                <PositionBadge position={scenario.heroPosition as Position} active />
+                <div className="flex gap-2.5">
+                  {heroCards.map((card, i) => (
+                    <PokerCard key={i} card={card} size="sm" animationDelay={i * 0.1} />
+                  ))}
+                </div>
+              </div>
+
+              {/* Pot + Stack */}
+              <div className="flex items-center gap-4 text-[11px] text-[var(--ivory-muted)]">
+                <span className="inline-flex items-center gap-1.5">
+                  <Chip amount={scenario.potSize} color="green" size="sm" />
+                  {t('academy.drill.potLabel')} <b className="text-[var(--brass-text)] font-mono">{formatBB(scenario.potSize)}</b>
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Chip amount={scenario.effectiveStack} color="blue" size="sm" />
+                  {t('academy.drill.stackLabel')} <b className="text-[var(--ivory)] font-mono">{formatBB(scenario.effectiveStack)}</b>
+                </span>
+              </div>
+
+              {/* Opponent Badge */}
+              {scenario.opponent && (
+                <div className="flex items-center gap-2 bg-black/25 rounded-md px-3 py-1.5">
+                  <OpponentGlyph iconId={scenario.opponent.iconId} size={16} />
+                  <span
+                    className="text-xs font-bold px-1.5 py-0.5 rounded"
+                    style={{ backgroundColor: scenario.opponent.color + '30', color: scenario.opponent.color }}
+                  >
+                    {scenario.opponent.shortName}
+                  </span>
+                  <span className="text-[11px] text-[var(--ivory-muted)]">
+                    VPIP {scenario.opponent.stats.vpip}% · PFR {scenario.opponent.stats.pfr}%
+                  </span>
+                </div>
+              )}
+
+              {/* Game Context Tags */}
+              {scenario.gameContext && (
+                <div className="flex flex-wrap items-center justify-center gap-1.5">
+                  <span className="px-1.5 py-0.5 rounded text-[10px] bg-[var(--poker-indigo)]/25 text-[var(--poker-indigo-bright)]">
+                    {scenario.gameContext.gameType === 'cash'
+                      ? t('academy.gameContext.cash')
+                      : scenario.gameContext.gameType === 'mtt'
+                        ? t('academy.gameContext.mtt')
+                        : t('academy.gameContext.sng')}
+                  </span>
+                  {scenario.gameContext.icmPressure && scenario.gameContext.icmPressure !== 'low' && (
+                    <span className="px-1.5 py-0.5 rounded text-[10px] bg-[var(--poker-danger)]/20 text-[var(--danger-text)]">
+                      {t('academy.gameContext.icmPressure')}
+                      {scenario.gameContext.icmPressure === 'high' ? t('academy.gameContext.icmHigh') : t('academy.gameContext.icmMedium')}
+                    </span>
+                  )}
+                  {scenario.gameContext.tableDescription && (
+                    <span className="text-[10px] text-[var(--ivory-muted)]">
+                      "{scenario.gameContext.tableDescription}"
+                    </span>
+                  )}
+                </div>
+              )}
+            </>
           )}
         </div>
       </div>

@@ -115,7 +115,9 @@ describe('reviewItemToPracticeQuestion', () => {
     );
     const q = reviewItemToPracticeQuestion(item, resolveText);
 
-    expect(q?.scenario.previousActions[0]?.action).toBe('rangeTrainer.srs.howToAct:AKs:BTN');
+    expect(q?.review?.front).toBe('rangeTrainer.srs.howToAct:AKs:BTN');
+    expect(q?.scenario.heroHand).toEqual(['', '']);
+    expect(q?.scenario.heroPosition).toBe('');
     expect(q?.options.map((option) => option.action)).toEqual([
       'rangeTrainer.srs.optionFold:AKs:BTN',
       'rangeTrainer.srs.optionCall:AKs:BTN',
@@ -131,6 +133,57 @@ describe('reviewItemToPracticeQuestion', () => {
     expect(resolveText).toHaveBeenNthCalledWith(4, 'rangeTrainer.srs.optionCall', params);
     expect(resolveText).toHaveBeenNthCalledWith(5, 'rangeTrainer.srs.callExplanation', params);
   });
+
+  it('range 项使用有效 notation/位置的真实代表牌面，并继承难度与翻前 ELO 关联', () => {
+    const item = makeReview('range:standard:open:UTG:22', true, {
+      source: 'range',
+      front: 'range.front',
+      params: { hand: '22', position: 'UTG' },
+      difficulty: 'intermediate',
+    });
+    const q = reviewItemToPracticeQuestion(item);
+
+    expect(q?.review?.front).toBe('range.front');
+    expect(q?.scenario.heroHand).toEqual(['2s', '2h']);
+    expect(q?.scenario.heroPosition).toBe('UTG');
+    expect(q?.scenario.previousActions).toEqual([]);
+    expect(q?.difficulty).toBe('intermediate');
+    expect(q?.relatedLessonId).toBe('l1-hand-selection');
+  });
+
+  it('range 项 notation 或位置无效时不填入半真半假的牌桌场景', () => {
+    const item = makeReview('range:standard:open:UTG:22', true, {
+      source: 'range',
+      params: { hand: '22', position: 'LJ' },
+    });
+    const q = reviewItemToPracticeQuestion(item);
+
+    expect(q?.scenario.heroHand).toEqual(['', '']);
+    expect(q?.scenario.heroPosition).toBe('');
+    expect(q?.scenario.potSize).toBe(0);
+    expect(q?.scenario.effectiveStack).toBe(0);
+  });
+
+  it('odds 项解析真实题干/场景，不携带虚构手牌、位置或底池，并关联数学 ELO', () => {
+    const item = makeReview('odds:3', true, {
+      source: 'odds',
+      front: 'odds.front',
+      scenario: 'odds.scenario',
+      difficulty: 'advanced',
+    });
+    const q = reviewItemToPracticeQuestion(item, (text) => `resolved:${text}`);
+
+    expect(q?.review).toEqual({
+      front: 'resolved:odds.front',
+      scenario: 'resolved:odds.scenario',
+    });
+    expect(q?.scenario.heroHand).toEqual(['', '']);
+    expect(q?.scenario.heroPosition).toBe('');
+    expect(q?.scenario.potSize).toBe(0);
+    expect(q?.scenario.effectiveStack).toBe(0);
+    expect(q?.difficulty).toBe('advanced');
+    expect(q?.relatedLessonId).toBe('l1-basics');
+  });
 });
 
 describe('composeQuickDrillQuestions：文本解析器', () => {
@@ -143,7 +196,7 @@ describe('composeQuickDrillQuestions：文本解析器', () => {
     const result = composeQuickDrillQuestions([], [item], 5, 0.8, {
       resolveText: (text, params) => `${text}:${params?.hand}`,
     });
-    expect(result.questions[0]?.scenario.previousActions[0]?.action).toBe('review.front:QQ');
+    expect(result.questions[0]?.review?.front).toBe('review.front:QQ');
     expect(result.questions[0]?.options[0]?.action).toBe('review.call:QQ');
   });
 });
@@ -160,18 +213,18 @@ describe('QuickDrill SRS 模式过滤', () => {
     { ...makeReview('category-only', true), category: 'range' },
     makeReview('arrange:q1', true),
     makeReview('range:conflicting', true, { source: 'strategy' }),
+    makeReview('theory:t4-preflop-structure-q1', true, { source: 'theory' }),
   ];
 
-  it('range 仅收 source=range 或 id 含 range/preflop 标记的项', () => {
+  it('range 严格模式以 source 为准，仅 source 缺失时回退 id 标记', () => {
     expect(filterQuickDrillReviewItems(items, 'range').map((item) => item.id)).toEqual([
       'source-range',
       'range:standard:open:BTN:AKs',
       'preflop:q1',
-      'range:conflicting',
     ]);
   });
 
-  it('odds 仅收 source=odds 或 id 含 odds/math 标记的项', () => {
+  it('odds 严格模式以 source 为准，仅 source 缺失时回退 id 标记', () => {
     expect(filterQuickDrillReviewItems(items, 'odds').map((item) => item.id)).toEqual([
       'source-odds',
       'odds:3',
@@ -181,6 +234,14 @@ describe('QuickDrill SRS 模式过滤', () => {
 
   it('mixed 全收，未知来源不排除', () => {
     expect(filterQuickDrillReviewItems(items, 'mixed')).toEqual(items);
+  });
+
+  it('theory:t4-preflop-structure-q1 的显式 theory 来源不被 range 模式收下', () => {
+    const theoryItem = makeReview('theory:t4-preflop-structure-q1', true, { source: 'theory' });
+    const legacyItem = makeReview('theory:t4-preflop-structure-q1', true);
+
+    expect(filterQuickDrillReviewItems([theoryItem], 'range')).toEqual([]);
+    expect(filterQuickDrillReviewItems([legacyItem], 'range')).toEqual([legacyItem]);
   });
 
   it.each([
@@ -201,6 +262,46 @@ describe('QuickDrill SRS 模式过滤', () => {
     );
     expect(result.reviewCount).toBe(1);
     expect(result.questions[0]?.id).toBe(`review-${expectedId}`);
+  });
+
+  it('严格难度在分配 review 配额前过滤，异难度与缺难度项不占配额', () => {
+    const reviews = [
+      makeReview('range:advanced', true, { source: 'range', difficulty: 'advanced' }),
+      makeReview('range:legacy', true, { source: 'range' }),
+      makeReview('range:beginner', true, { source: 'range', difficulty: 'beginner' }),
+    ];
+    const result = composeQuickDrillQuestions(
+      Array.from({ length: 5 }, (_, index) => makePQ(`new-${index}`)),
+      reviews,
+      5,
+      0.8,
+      { mode: 'range', difficulty: 'beginner' },
+    );
+
+    expect(result.reviewCount).toBe(1);
+    expect(result.questions[0]?.id).toBe('review-range:beginner');
+    expect(result.questions.filter((question) => question.id.startsWith('review-'))).toHaveLength(1);
+    expect(result.questions).toHaveLength(5);
+  });
+
+  it('没有匹配难度时全部回填新题，且不修改原复习队列', () => {
+    const reviews = [
+      makeReview('range:advanced', true, { source: 'range', difficulty: 'advanced' }),
+      makeReview('range:legacy', true, { source: 'range' }),
+    ];
+    const result = composeQuickDrillQuestions(
+      Array.from({ length: 3 }, (_, index) => makePQ(`new-${index}`)),
+      reviews,
+      3,
+      0.8,
+      { mode: 'range', difficulty: 'beginner' },
+    );
+
+    expect(result).toEqual({
+      questions: [makePQ('new-0'), makePQ('new-1'), makePQ('new-2')],
+      reviewCount: 0,
+    });
+    expect(reviews).toHaveLength(2);
   });
 
   it('严格模式未知来源全部排除时不产生复习题', () => {

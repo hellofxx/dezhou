@@ -9,22 +9,24 @@ import { appendCurrentStreetBet, computeHeroInvestment, getLastStreetBetAmount, 
 
 // ─── 真实底池累加（P1C-20）───────────────────────
 
-/** 翻前底池按位置累计：SB=.5 / BB=1，raise/call/all-in 到注额取 max。 */
-export function computePreflopPot(previousActions: PreviousAction[]): number {
-  const positions = new Set<Position>([Position.SB, Position.BB]);
+/** 翻前底池按位置累计：HU 为 BTN(SB)=.5 / BB=1，其余为 SB=.5 / BB=1。 */
+export function computePreflopPot(previousActions: PreviousAction[], playerCount: number = 6): number {
+  const positions = new Set<Position>(playerCount === 2
+    ? [Position.BTN, Position.BB]
+    : [Position.SB, Position.BB]);
   for (const action of previousActions) {
     if (action.street === undefined || action.street === 'preflop') positions.add(action.position);
   }
   const pot = [...positions].reduce(
-    (sum, position) => sum + computeHeroInvestment(previousActions, position, 'preflop'),
+    (sum, position) => sum + computeHeroInvestment(previousActions, position, 'preflop', playerCount),
     0
   );
   return Math.round(pot * 10) / 10;
 }
 
 /** 多步故事线的翻后起始底池与单步场景共用同一贡献额口径。 */
-function potAfterPreflopCall(preflopActions: PreviousAction[]): number {
-  return computePreflopPot(preflopActions);
+function potAfterPreflopCall(preflopActions: PreviousAction[], playerCount: number): number {
+  return computePreflopPot(preflopActions, playerCount);
 }
 
 /**
@@ -63,7 +65,7 @@ export function generateDecisionNodes(
       : actionOrder.slice(0, heroIdx).map((pos) => ({ position: pos, action: ActionType.Fold })),
     'preflop'
   );
-  const preflopPot = computePreflopPot(preflopActions);
+  const preflopPot = computePreflopPot(preflopActions, playerCount);
   // P1C-05：首节点用与单步一致的 preflop 查表逻辑（不再硬编码）
   const preflopStrategy = getPreflopHandStrategy(position, preflopActions, heroHand) ?? PREFLOP_FALLBACK;
   nodes.push({
@@ -104,7 +106,7 @@ export function generateDecisionNodes(
     });
 
   // Flop 节点（P1C-01：排除 hero 手牌；P1C-20：真实底池累加）
-  const flopPot = potAfterPreflopCall(postflopPreflop);
+  const flopPot = potAfterPreflopCall(postflopPreflop, playerCount);
   const { cards: flopCards, texture: flopTexture } = generateFlop(variant, heroHand, rng);
   const flopBoard = buildBoard(flopCards);
   let flopHistory = betStory(postflopPreflop, 'flop', flopPot, getCbetSizingMultiplier(flopTexture));

@@ -24,7 +24,7 @@ describe('computeCallAmount（P1-01 node 实际 board texture）', () => {
       stakes: { smallBlind: 0.5, bigBlind: 1 },
       effectiveStack: 100,
       position: Position.BTN,
-      playerCount: 2,
+      playerCount: 6,
       street: 'flop',
       board: board ?? {
         flop: [
@@ -107,6 +107,18 @@ describe('computeCallAmount（P1-01 node 实际 board texture）', () => {
     expect(computeCallAmount(preflopScenario, undefined)).toBe(0.5);
   });
 
+  it('HU BTN 未面对加注时只需补足 0.5BB', () => {
+    const preflopScenario: Scenario = {
+      ...makeScenario(undefined),
+      playerCount: 2,
+      position: Position.BTN,
+      street: 'preflop',
+      board: undefined,
+      previousActions: [],
+    };
+    expect(computeCallAmount(preflopScenario, undefined)).toBe(0.5);
+  });
+
   it('hero 已 raise-to 2.5BB，面对 9BB 3-bet 需再跟 6.5BB', () => {
     const preflopScenario: Scenario = {
       ...makeScenario(undefined),
@@ -148,6 +160,38 @@ describe('computeCallAmount（P1-01 node 实际 board texture）', () => {
     const equity = estimateHeroEquity(scenario.heroHand, undefined, 'preflop');
     expect(useGTOSimulatorStore.getState().feedback!.userEV).toBeCloseTo(
       calculateEVFromAction('raise', equity, 4, 1.5, 3),
+      10
+    );
+  });
+
+  it('store 用 HU BTN 实际已投入 0.5BB 转换 raise-to EV', () => {
+    const scenario: Scenario = {
+      ...makeScenario(undefined),
+      playerCount: 2,
+      position: Position.BTN,
+      street: 'preflop',
+      board: undefined,
+      potSize: 1.5,
+      previousActions: [],
+      decisionNodes: [{
+        id: 'hu-btn-raise',
+        street: 'preflop',
+        description: 'HU BTN raise-to 2.5',
+        potSize: 1.5,
+        heroHand: makeScenario(undefined).heroHand,
+        gtoStrategy: { fold: 0, call: 0, raise: 1, raiseAmount: 2.5 },
+        previousActions: [],
+      }],
+    };
+    const store = useGTOSimulatorStore.getState();
+    store.resetSession();
+    useGTOSimulatorStore.setState({ exploitMode: false, selectedOpponent: null });
+    store.startSession([scenario]);
+    store.submitDecision({ action: ActionType.Raise, amount: 2.5 });
+
+    const equity = estimateHeroEquity(scenario.heroHand, undefined, 'preflop');
+    expect(useGTOSimulatorStore.getState().feedback!.userEV).toBeCloseTo(
+      calculateEVFromAction('raise', equity, 1.5, 0.5, 2),
       10
     );
   });

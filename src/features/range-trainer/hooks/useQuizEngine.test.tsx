@@ -4,6 +4,7 @@ import { Position } from '@/shared/types/position';
 import { DEFAULT_ELO } from '@/shared/types/elo';
 import type { EloRating, PokerVariant } from '@/shared/types/elo';
 import { useProgressStore } from '@/features/progress/store';
+import { createReviewItem } from '@/shared/utils/spacedRepetition';
 import { DEFAULT_EMOTION_STATE } from '@/features/progress/types';
 import { useRangeTrainerStore, INITIAL_QUIZ_STATE } from '../store';
 import type { QuizQuestion } from '../types';
@@ -27,6 +28,7 @@ function resetStores(): void {
   });
   useProgressStore.setState({
     activeVariant: 'standard',
+    currentGameVariant: 'standard',
     reviewItems: [],
     emotion: { ...DEFAULT_EMOTION_STATE },
     eloByVariant: {
@@ -98,5 +100,58 @@ describe('useQuizEngine SRS 复合键', () => {
     const items = useProgressStore.getState().reviewItems;
     expect(items).toHaveLength(1);
     expect(items[0]?.repetitions).toBe(2);
+  });
+
+  it.each([
+    [699, 'beginner'],
+    [700, 'intermediate'],
+    [1199, 'intermediate'],
+    [1200, 'advanced'],
+  ] as const)('preflop ELO %i 映射 SRS difficulty 为 %s', (preflop, difficulty) => {
+    useProgressStore.setState((state) => ({
+      eloByVariant: {
+        ...state.eloByVariant,
+        standard: { ...state.eloByVariant.standard, preflop },
+      },
+    }));
+    const { result } = renderHook(() => useQuizEngine());
+
+    act(() => result.current.recordSrsForAnswer(question, true, 1000));
+
+    expect(useProgressStore.getState().reviewItems[0]?.metadata?.difficulty).toBe(difficulty);
+  });
+
+  it('difficulty 取当前活动变体的 preflop ELO，不取标准变体', () => {
+    useProgressStore.setState((state) => ({
+      activeVariant: 'short-deck',
+      eloByVariant: {
+        ...state.eloByVariant,
+        'short-deck': { ...state.eloByVariant['short-deck'], preflop: 1200 },
+      },
+    }));
+    const { result } = renderHook(() => useQuizEngine());
+
+    act(() => result.current.recordSrsForAnswer(question, true, 1000));
+
+    expect(useProgressStore.getState().reviewItems[0]?.metadata?.difficulty).toBe('advanced');
+  });
+
+  it('legacy 复习项仍按原复合键推进，不补写或猜测 difficulty', () => {
+    const legacy = createReviewItem(
+      'range:standard:call-vs-raise:BB:AA',
+      'legacy range item',
+      'range',
+      { front: 'rangeTrainer.srs.howToAct', back: 'call' },
+    );
+    useProgressStore.setState({ reviewItems: [legacy] });
+    const { result } = renderHook(() => useQuizEngine());
+
+    act(() => result.current.recordSrsForAnswer(question, true, 1000));
+
+    const updated = useProgressStore.getState().reviewItems[0]!;
+    expect(updated.id).toBe(legacy.id);
+    expect(updated.repetitions).toBe(legacy.repetitions + 1);
+    expect(updated.metadata).toEqual(legacy.metadata);
+    expect(updated.metadata?.difficulty).toBeUndefined();
   });
 });

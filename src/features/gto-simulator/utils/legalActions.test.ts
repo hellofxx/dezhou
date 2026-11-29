@@ -52,6 +52,14 @@ describe('computeCallAmount 翻前', () => {
     expect(computeCallAmount(scenario(), undefined)).toBe(1);
   });
 
+  it('HU BTN 无人加注时只需补足 0.5BB（BTN 兼任 SB）', () => {
+    expect(computeCallAmount(scenario({
+      playerCount: 2,
+      position: Position.BTN,
+      previousActions: [],
+    }), undefined)).toBe(0.5);
+  });
+
   it('hero 已 raise-to 2.5BB 面对 9BB 3-bet 需再跟 6.5BB', () => {
     expect(computeCallAmount(scenario({
       position: Position.CO,

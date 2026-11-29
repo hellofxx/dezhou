@@ -314,7 +314,7 @@ export function calculateEVLoss(
   heroEquity: number,
   potSize: number,
   callAmount: number,
-  heroInvested: number = 0
+  heroInvested: number
 ): number {
   return computeDecisionEVs(userAction, userAmount, gtoStrategy, heroEquity, potSize, callAmount, heroInvested).evLoss;
 }
@@ -338,6 +338,8 @@ type TranslateFn = (key: string, params?: Record<string, unknown>) => string;
  *
  * explanation 按当前语言生成（经 t 翻译，缺省用全局 i18n 实例）。
  * 说明：该文案为即时反馈、不持久化，语言切换后新答题即用新语言生成。
+ * 参数顺序固定为 decision / strategy / pot / equity / call / heroInvested / t；
+ * heroInvested 必填，翻译函数始终位于末位。
  */
 export function compareDecision(
   userAction: Decision,
@@ -345,7 +347,7 @@ export function compareDecision(
   potSize: number,
   heroEquity: number = 0.5,
   callAmount: number = 1,
-  heroInvested: number = 0,
+  heroInvested: number,
   t: TranslateFn = (key, params) => i18n.t(key, params)
 ): CompareResult {
   const { userEV, optimalEV, evLoss } = computeDecisionEVs(

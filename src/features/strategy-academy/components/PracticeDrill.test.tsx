@@ -4,7 +4,9 @@ import { cleanup, createEvent, fireEvent, render, screen, within } from '@testin
 import { MemoryRouter } from 'react-router-dom';
 import { PracticeDrillComponent } from './PracticeDrill';
 import { useProgressStore } from '@/features/progress/store';
+import { createReviewItem } from '@/shared/utils/spacedRepetition';
 import { getLessonMeta } from '../data/lessonMeta';
+import { reviewItemToPracticeQuestion } from '../utils/quickDrillMix';
 import type { PracticeDrill, PracticeQuestion } from '../types';
 
 /**
@@ -252,5 +254,97 @@ describe('PracticeDrill：ELO 写入口径（P0）', () => {
     const after = useProgressStore.getState().eloByVariant.standard;
     expect(after.gamesPlayed).toBe(before.gamesPlayed + 1);
     expect(after.postflop).toBeGreaterThan(before.postflop);
+  });
+});
+
+describe('PracticeDrill：SRS 复习专用场景卡', () => {
+  function renderReviewQuestion(question: PracticeQuestion) {
+    const onComplete = vi.fn();
+    const { container } = render(
+      <MemoryRouter>
+        <PracticeDrillComponent
+          drill={{ id: 'review-fixture', questions: [question] }}
+          lessonId="quick-drill"
+          onComplete={onComplete}
+          adaptive={false}
+        />
+      </MemoryRouter>,
+    );
+    return { container, onComplete };
+  }
+
+  it('22@UTG 复习显示真实题干，不渲染 AsKs/BTN 占位牌面或 0BB', () => {
+    const item = createReviewItem('range:standard:open:UTG:22', '22 @ UTG', 'range', {
+      source: 'range',
+      front: 'range.front',
+      params: { hand: '22', position: 'UTG' },
+      difficulty: 'beginner',
+      options: [
+        { text: 'Fold', isCorrect: false, explanation: '弃牌。' },
+        { text: 'Call', isCorrect: true, explanation: '跟注。' },
+      ],
+    });
+    const question = reviewItemToPracticeQuestion(item, (text, params) =>
+      text === 'range.front' ? `${params?.hand} 在 ${params?.position} 该如何行动？` : text,
+    );
+    expect(question).not.toBeNull();
+    const { container, onComplete } = renderReviewQuestion(question!);
+    const beforePreflop = useProgressStore.getState().eloByVariant.standard.preflop;
+
+    expect(container.querySelector('[data-question-id]')?.getAttribute('data-question-id'))
+      .toBe('review-range:standard:open:UTG:22');
+    expect(screen.getByText('复习')).toBeTruthy();
+    expect(screen.getByText('22 在 UTG 该如何行动？')).toBeTruthy();
+    expect(container.querySelector('.position-badge')).toBeNull();
+    expect(container.querySelector('.scenario-card')?.querySelector('svg')).toBeNull();
+    expect(container.textContent).not.toContain('BTN');
+    expect(container.textContent).not.toMatch(/0bb/i);
+
+    fireEvent.click(screen.getByText('Call'));
+    expect(screen.getByText('正确')).toBeTruthy();
+    expect(useProgressStore.getState().eloByVariant.standard.preflop).toBeGreaterThan(beforePreflop);
+    fireEvent.click(screen.getByText('查看成绩'));
+    expect(onComplete.mock.calls[0]![0].answers).toEqual([
+      expect.objectContaining({ questionId: 'review-range:standard:open:UTG:22', isCorrect: true }),
+    ]);
+  });
+
+  it('odds 复习只显示题干/场景，不出现虚构手牌、位置、底池与 0BB', () => {
+    const item = createReviewItem('odds:3', '底池赔率', 'odds', {
+      source: 'odds',
+      front: 'odds.front',
+      scenario: 'odds.scenario',
+      difficulty: 'beginner',
+      options: [
+        { text: 'Fold', isCorrect: false, explanation: '弃牌。' },
+        { text: 'Call', isCorrect: true, explanation: '跟注。' },
+      ],
+    });
+    const question = reviewItemToPracticeQuestion(item, (text) => {
+      if (text === 'odds.front') return '底池 $80，对手下注 $80，你应该如何行动？';
+      if (text === 'odds.scenario') return '需要 50% 胜率才能跟注';
+      return text;
+    });
+    expect(question).not.toBeNull();
+    const { container, onComplete } = renderReviewQuestion(question!);
+    const beforeMath = useProgressStore.getState().eloByVariant.standard.math;
+
+    expect(screen.getByText('复习')).toBeTruthy();
+    expect(screen.getByText('底池 $80，对手下注 $80，你应该如何行动？')).toBeTruthy();
+    expect(screen.getByText('需要 50% 胜率才能跟注')).toBeTruthy();
+    expect(container.querySelector('.position-badge')).toBeNull();
+    expect(container.querySelector('.scenario-card')?.querySelector('svg')).toBeNull();
+    expect(screen.queryByText('底池')).toBeNull();
+    expect(screen.queryByText('有效筹码')).toBeNull();
+    expect(container.textContent).not.toContain('BTN');
+    expect(container.textContent).not.toMatch(/0bb/i);
+
+    fireEvent.click(screen.getByText('Call'));
+    expect(screen.getByText('正确')).toBeTruthy();
+    expect(useProgressStore.getState().eloByVariant.standard.math).toBeGreaterThan(beforeMath);
+    fireEvent.click(screen.getByText('查看成绩'));
+    expect(onComplete.mock.calls[0]![0].answers).toEqual([
+      expect.objectContaining({ questionId: 'review-odds:3', isCorrect: true }),
+    ]);
   });
 });

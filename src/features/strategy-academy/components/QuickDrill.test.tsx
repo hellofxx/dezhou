@@ -74,6 +74,7 @@ function makeDueReviewItem(): ReviewItem {
     nextReviewDate: getTodayString(),
     metadata: {
       front: '会话开始后是否仍保留这道复习题？',
+      difficulty: 'beginner',
       options: [
         { text: 'Fold', isCorrect: false, explanation: '保留冻结会话' },
         { text: 'Call', isCorrect: true, explanation: '保留冻结会话' },
@@ -91,6 +92,7 @@ function makeI18nDueReviewItem(): ReviewItem {
       source: 'range',
       front: 'rangeTrainer.srs.howToAct',
       params: { hand: 'AKs', position: 'BTN' },
+      difficulty: 'beginner',
       options: [
         { text: 'rangeTrainer.srs.optionFold', isCorrect: false },
         { text: 'rangeTrainer.srs.optionCall', isCorrect: true },
@@ -381,5 +383,18 @@ describe('QuickDrill：ELO 驱动的弱点与自适应难度（P0）', () => {
     setStandardElo(overrides);
     renderAt('/academy/quick-drill?quick=true&mode=mixed');
     expect(screen.getByText(label)).toBeTruthy();
+  });
+
+  it('速训按自适应难度排除异难度复习题，不把 beginner 项放到进阶会话', () => {
+    resetStandardElo();
+    setStandardElo({ preflop: 900, postflop: 900, math: 900, handReading: 900, mental: 900 });
+    useProgressStore.setState({ reviewItems: [makeI18nDueReviewItem()] });
+    const { container } = renderAt('/quick?mode=range');
+
+    expect(container.textContent).not.toContain('今日有');
+    fireEvent.click(screen.getByText('开始速训'));
+
+    expect(currentQuestionId(container)).not.toBe('review-range:standard:open:BTN:AKs');
+    expect(screen.queryByText('AKs 在 BTN 该如何行动？')).toBeNull();
   });
 });

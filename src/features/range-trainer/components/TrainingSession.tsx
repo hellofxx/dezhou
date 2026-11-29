@@ -53,10 +53,13 @@ export function TrainingSession({
   const [feedback, setFeedback] = useState<QuestionFeedback | null>(null);
   const [decisionFeedback, setDecisionFeedback] = useState<DecisionFeedback | null>(null);
   const [showFeedback, setShowFeedback] = useState(false);
+  const [userPaused, setUserPaused] = useState(false);
+  const [overlayOpen, setOverlayOpen] = useState(false);
   const feedbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const feedbackAdvanceModeRef = useRef<'auto' | 'manual'>('auto');
   const completedRef = useRef(false);
   const pauseButtonRef = useRef<HTMLButtonElement>(null);
+  const userPausedRef = useRef(false);
   // 快捷键浮层开合状态 + "本次暂停由浮层触发"标记（关浮层时只恢复浮层造成的暂停）
   const overlayOpenRef = useRef(false);
   const pausedByOverlayRef = useRef(false);
@@ -189,6 +192,27 @@ export function TrainingSession({
     nextQuestion();
   }, [quizState.status, feedback, nextQuestion, clearFeedbackTimer]);
 
+  // 用户暂停与浮层暂停分开：只有前者拥有暂停 Dialog。
+  const handlePause = useCallback(() => {
+    if (quizState.status !== 'running') return;
+    clearFeedbackTimer();
+    userPausedRef.current = true;
+    setUserPaused(true);
+    pauseQuiz();
+    pauseTimer();
+  }, [quizState.status, clearFeedbackTimer, pauseQuiz, pauseTimer]);
+
+  const handleResume = useCallback(() => {
+    userPausedRef.current = false;
+    setUserPaused(false);
+    resumeQuiz();
+    startTimer();
+    // RNG-005：暂停打断的是自动推进；手动推进态恢复后不应自行跳题
+    if (showFeedback && feedbackAdvanceModeRef.current === 'auto') {
+      scheduleFeedbackAdvance(FEEDBACK_AUTO_ADVANCE_MS);
+    }
+  }, [resumeQuiz, startTimer, showFeedback, scheduleFeedbackAdvance]);
+
   // 键盘快捷键：Esc 暂停, Space 下一题（Sheet 内交互由 Radix 自行处理）
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -200,18 +224,9 @@ export function TrainingSession({
 
       if (e.key === 'Escape') {
         if (quizState.status === 'running') {
-          // RNG-005/006：Esc 暂停与按钮暂停行为对齐——清除反馈跳题定时器 + 同步停表
-          // （修复前 Esc 只暂停 store，倒计时在暂停遮罩下继续走，恢复后段起点错位）
-          clearFeedbackTimer();
-          pauseQuiz();
-          pauseTimer();
-        } else if (quizState.status === 'paused') {
-          // P1A-03 修复：恢复时同步重启倒计时（否则倒计时永久冻结）
-          resumeQuiz();
-          startTimer();
-          if (showFeedback && feedbackAdvanceModeRef.current === 'auto') {
-            scheduleFeedbackAdvance(FEEDBACK_AUTO_ADVANCE_MS);
-          }
+          handlePause();
+        } else if (quizState.status === 'paused' && userPausedRef.current) {
+          handleResume();
         }
         return;
       }
@@ -226,7 +241,7 @@ export function TrainingSession({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [quizState.status, showFeedback, pauseQuiz, resumeQuiz, startTimer, handleNext, clearFeedbackTimer, pauseTimer, scheduleFeedbackAdvance]);
+  }, [quizState.status, showFeedback, handlePause, handleResume, handleNext]);
 
   // 快捷键浮层（BlankLayout 经 TRAINING_OVERLAY_EVENT 派发）：浮层是模态，
   // 打开即暂停会话与倒计时；关闭后仅恢复"由浮层造成"的暂停，并接续被中断的自动推进。
@@ -237,6 +252,7 @@ export function TrainingSession({
       if (open) {
         if (overlayOpenRef.current) return;
         overlayOpenRef.current = true;
+        setOverlayOpen(true);
         clearFeedbackTimer();
         pausedByOverlayRef.current = quizState.status === 'running';
         pauseQuiz();
@@ -245,6 +261,7 @@ export function TrainingSession({
       }
 
       overlayOpenRef.current = false;
+      setOverlayOpen(false);
       if (!pausedByOverlayRef.current) return;
       pausedByOverlayRef.current = false;
       resumeQuiz();
@@ -258,23 +275,6 @@ export function TrainingSession({
     window.addEventListener(TRAINING_OVERLAY_EVENT, handleOverlay);
     return () => window.removeEventListener(TRAINING_OVERLAY_EVENT, handleOverlay);
   }, [quizState.status, showFeedback, clearFeedbackTimer, pauseQuiz, pauseTimer, resumeQuiz, startTimer, scheduleFeedbackAdvance]);
-
-  // 暂停处理
-  const handlePause = () => {
-    // RNG-005：清除反馈自动跳题定时器，暂停期间不切题（恢复时若仍在反馈中会重启定时器）
-    clearFeedbackTimer();
-    pauseQuiz();
-    pauseTimer();
-  };
-
-  const handleResume = () => {
-    resumeQuiz();
-    startTimer();
-    // RNG-005：暂停打断的是自动推进；手动推进态恢复后不应自行跳题
-    if (showFeedback && feedbackAdvanceModeRef.current === 'auto') {
-      scheduleFeedbackAdvance(FEEDBACK_AUTO_ADVANCE_MS);
-    }
-  };
 
   // 清理定时器
   useEffect(() => {
@@ -382,7 +382,7 @@ export function TrainingSession({
       </div>
 
       <TrainingPauseDialog
-        open={quizState.status === 'paused'}
+        open={userPaused && !overlayOpen}
         onResume={handleResume}
         onExit={onExit}
         returnFocusRef={pauseButtonRef}

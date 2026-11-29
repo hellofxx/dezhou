@@ -25,7 +25,7 @@
 | `progress` | `JourneyHome` | `store.ts（persist v18）` | `achievements`, `common`, `dailyChallenge`, `dashboard`, `downswing`, `elo`, `leaderboard`, `mood`, `nav`, `progress`, `rankUp`, `review`, `spacedRepetition`, `theory` | 71 | — | 84 |
 | `puzzle-trainer` | `PuzzleStation` | `store.ts（persist v3）` | `feedback`, `puzzle` | 25 | `progress` | 19 |
 | `range-trainer` | `DrillHub` | `store.ts（无 persist）` | `common`, `feedback`, `rangeTrainer` | 15 | `progress` | 20 |
-| `strategy-academy` | `LessonRoute` | `store.ts（persist v8）` | `academy`, `drills`, `gto`, `quickDrill`, `theory`, `variant` | 126 | `progress` | 133 |
+| `strategy-academy` | `LessonRoute` | `store.ts（persist v8）` | `academy`, `drills`, `gto`, `potOdds`, `quickDrill`, `rangeTrainer`, `theory`, `variant` | 126 | `progress` | 134 |
 | `theory-academy` | `TheoryHome` | `store.ts（persist v5）` | `academy`, `theory`, `variant` | 83 | `progress` | 72 |
 
 ## Lazy 路由表
@@ -168,7 +168,7 @@
 | `/lesson/:lessonId` | feature（随路由并行加载） | `academy`, `drills`, `gto`, `theory` |
 | `/lesson` | feature（随路由并行加载） | `academy`, `theory` |
 | `/drill` | feature（随路由并行加载） | `rangeTrainer` |
-| `/quick` | feature（随路由并行加载） | `quickDrill`, `academy` |
+| `/quick` | feature（随路由并行加载） | `quickDrill`, `academy`, `rangeTrainer`, `potOdds` |
 | `/academy/basics` | feature（随路由并行加载） | `academy` |
 | `/academy/concept-graph` | feature（随路由并行加载） | `academy` |
 | `/academy/tracks` | feature（随路由并行加载） | `academy` |

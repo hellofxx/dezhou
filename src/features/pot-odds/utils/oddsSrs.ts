@@ -1,4 +1,7 @@
 import type { PotOddsQuizQuestion } from '../types';
+import type { ReviewItemMetadata } from '@/shared/utils/spacedRepetition';
+
+type OddsReviewDifficulty = NonNullable<ReviewItemMetadata['difficulty']>;
 
 /**
  * 赔率训练答题 → SRS 复习项载荷构造（纯函数，无 store 依赖，可直接单测）。
@@ -21,6 +24,7 @@ export interface OddsReviewItemInput {
     options: { text: string; isCorrect: boolean; explanation: string }[];
     source: 'odds';
     scenario: string;
+    difficulty: OddsReviewDifficulty;
   };
 }
 
@@ -32,13 +36,23 @@ export function oddsReviewItemId(questionId: number | string): string {
   return `${ODDS_REVIEW_ID_PREFIX}${questionId}`;
 }
 
+/** 按当前 math ELO 映射复习项难度：<700 入门 / <1200 进阶 / 其余高级。 */
+export function getOddsReviewDifficulty(mathElo: number): OddsReviewDifficulty {
+  if (mathElo < 700) return 'beginner';
+  if (mathElo < 1200) return 'intermediate';
+  return 'advanced';
+}
+
 /**
  * 把一道赔率题转为复习项载荷。
  *
  * `metadata.back` 取正确选项文本（key），供自评模式对照；多选题模式下渲染层优先用
  * `metadata.options` 判分，`back` 不参与判分。
  */
-export function buildOddsReviewItemInput(question: PotOddsQuizQuestion): OddsReviewItemInput {
+export function buildOddsReviewItemInput(
+  question: PotOddsQuizQuestion,
+  mathElo: number,
+): OddsReviewItemInput {
   const correct = question.options.find((o) => o.isCorrect);
   return {
     id: oddsReviewItemId(question.id),
@@ -53,6 +67,7 @@ export function buildOddsReviewItemInput(question: PotOddsQuizQuestion): OddsRev
       })),
       source: 'odds',
       scenario: question.scenario,
+      difficulty: getOddsReviewDifficulty(mathElo),
     },
   };
 }

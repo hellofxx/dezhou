@@ -533,7 +533,7 @@ export const useProgressStore = create<ProgressStore>()(
 
       // 全局游戏变体
       currentGameVariant: 'standard' as GameVariant,
-      setGameVariant: (variant) => set({ currentGameVariant: variant }),
+      setGameVariant: (variant) => set({ currentGameVariant: variant, activeVariant: variant }),
 
       getStatsSummary: () => aggregateStats(get().records),
 
@@ -730,7 +730,7 @@ export const useProgressStore = create<ProgressStore>()(
       },
 
       // ===== P2-1: 变体 ELO 查询与切换 =====
-      switchActiveVariant: (variant) => set({ activeVariant: variant }),
+      switchActiveVariant: (variant) => set({ activeVariant: variant, currentGameVariant: variant }),
 
       getVariantElo: (variant, dimension) => get().eloByVariant[variant][dimension],
 

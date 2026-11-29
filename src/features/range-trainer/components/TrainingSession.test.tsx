@@ -12,7 +12,7 @@
  * 不引入 testing-library，直接用 react-dom/client + act 渲染（对齐 TheoryQuiz 测试模式）。
  */
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { act } from 'react';
+import { act, useEffect, useState } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { MemoryRouter } from 'react-router-dom';
 import { MotionGlobalConfig } from 'framer-motion';
@@ -21,6 +21,12 @@ import { DEFAULT_ELO } from '@/shared/types/elo';
 import type { EloRating, PokerVariant } from '@/shared/types/elo';
 import type { TrainingResult } from '@/shared/types/common';
 import { TRAINING_OVERLAY_EVENT } from '@/shared/constants/app';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from '@/shared/components/ui/dialog';
 import { useProgressStore, DEFAULT_STREAK_STATE } from '@/features/progress/store';
 import { DEFAULT_EMOTION_STATE } from '@/features/progress/types';
 import { TrainingSession } from './TrainingSession';
@@ -67,6 +73,29 @@ function dispatchOverlay(open: boolean) {
   });
 }
 
+/** 模拟 BlankLayout 的快捷键 Dialog，与 TrainingSession 暂停 Dialog 同时挂载。 */
+function ShortcutDialogHarness() {
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const handleOverlay = (event: Event) => {
+      const { open: nextOpen } = (event as CustomEvent<{ open?: boolean }>).detail ?? {};
+      setOpen(nextOpen === true);
+    };
+    window.addEventListener(TRAINING_OVERLAY_EVENT, handleOverlay);
+    return () => window.removeEventListener(TRAINING_OVERLAY_EVENT, handleOverlay);
+  }, []);
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogContent aria-describedby={undefined}>
+        <DialogHeader>
+          <DialogTitle>快捷键</DialogTitle>
+        </DialogHeader>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 const elo = (variant: PokerVariant): EloRating => ({ ...DEFAULT_ELO, variant });
 
 function resetRangeStore() {
@@ -78,6 +107,7 @@ function resetRangeStore() {
   });
   useProgressStore.setState({
     activeVariant: 'standard',
+    currentGameVariant: 'standard',
     eloByVariant: {
       standard: elo('standard'),
       'short-deck': elo('short-deck'),
@@ -102,19 +132,32 @@ describe('TrainingSession 会话流程', () => {
     });
   }
 
-  function renderSession(over: { timeLimit?: number; onComplete?: (r: TrainingResult) => void; onExit?: () => void } = {}) {
-    const { timeLimit = 10, onComplete = () => {}, onExit = () => {} } = over;
+  function renderSession(over: {
+    timeLimit?: number;
+    onComplete?: (r: TrainingResult) => void;
+    onExit?: () => void;
+    withShortcutDialog?: boolean;
+  } = {}) {
+    const {
+      timeLimit = 10,
+      onComplete = () => {},
+      onExit = () => {},
+      withShortcutDialog = false,
+    } = over;
     act(() => {
       root.render(
         <MemoryRouter>
-          <TrainingSession
-            position="UTG"
-            actionType="open"
-            timeLimit={timeLimit}
-            totalQuestions={20}
-            onComplete={onComplete}
-            onExit={onExit}
-          />
+          <>
+            <TrainingSession
+              position="UTG"
+              actionType="open"
+              timeLimit={timeLimit}
+              totalQuestions={20}
+              onComplete={onComplete}
+              onExit={onExit}
+            />
+            {withShortcutDialog ? <ShortcutDialogHarness /> : null}
+          </>
         </MemoryRouter>,
       );
     });
@@ -383,6 +426,16 @@ describe('TrainingSession 会话流程', () => {
     expect(quizState().currentIndex).toBe(1);
   });
 
+  it('X 打开用户暂停 Dialog，而不是直接退出会话', () => {
+    startSession(10, 10);
+    renderSession();
+
+    click(container.querySelector<HTMLButtonElement>('button[aria-label="退出训练"]')!);
+
+    expect(quizState().status).toBe('paused');
+    expect(document.querySelector('[role="dialog"]')?.textContent).toContain('已暂停');
+  });
+
   it('Esc 暂停显示遮罩，再次 Esc 恢复运行', () => {
     startSession(10, 10);
     renderSession();
@@ -413,18 +466,22 @@ describe('TrainingSession 会话流程', () => {
     expect(onExit).toHaveBeenCalledTimes(1);
   });
 
-  it('快捷键浮层 open 时暂停且不跳题，close 后恢复并继续自动推进', () => {
+  it('快捷键浮层 open 时只显示快捷键 Dialog，不叠加暂停 Dialog；close 后恢复并继续自动推进', async () => {
     startSession(10, 10);
-    renderSession();
+    renderSession({ withShortcutDialog: true });
 
     // 答对 → 反馈 + 1.5 秒自动跳题定时器已排
     answerCorrect();
     expect(quizState().status).toBe('running');
 
-    // 浮层打开：暂停会话（暂停遮罩出现），并清除自动跳题定时器
+    // 浮层打开：暂停会话与倒计时，但暂停 Dialog 属于用户暂停，不能同时出现。
     dispatchOverlay(true);
+    await flushDialogTimers();
     expect(quizState().status).toBe('paused');
-    expect(document.body.textContent).toContain('已暂停');
+    const dialogsDuringOverlay = document.querySelectorAll<HTMLElement>('[role="dialog"]');
+    expect(dialogsDuringOverlay).toHaveLength(1);
+    expect(dialogsDuringOverlay[0]?.textContent).toContain('快捷键');
+    expect(dialogsDuringOverlay[0]?.textContent).not.toContain('已暂停');
 
     act(() => {
       vi.advanceTimersByTime(1600);
@@ -433,13 +490,37 @@ describe('TrainingSession 会话流程', () => {
 
     // 浮层关闭：恢复运行，且重排被中断的自动推进
     dispatchOverlay(false);
+    await flushDialogTimers();
     expect(quizState().status).toBe('running');
-    expect(document.body.textContent).not.toContain('已暂停');
+    expect(document.querySelector('[role="dialog"]')).toBeNull();
 
     act(() => {
       vi.advanceTimersByTime(1600);
     });
     expect(quizState().currentIndex).toBe(1);
+  });
+
+  it('用户已暂停时打开浮层：临时隐藏暂停 Dialog，关闭浮层后恢复暂停 Dialog', async () => {
+    startSession(10, 10);
+    renderSession({ withShortcutDialog: true });
+
+    click(container.querySelector<HTMLButtonElement>('button[aria-label="暂停"]')!);
+    await flushDialogTimers();
+    expect(document.querySelector('[role="dialog"]')?.textContent).toContain('已暂停');
+
+    dispatchOverlay(true);
+    await flushDialogTimers();
+    expect(quizState().status).toBe('paused');
+    const dialogsDuringOverlay = document.querySelectorAll<HTMLElement>('[role="dialog"]');
+    expect(dialogsDuringOverlay).toHaveLength(1);
+    expect(dialogsDuringOverlay[0]?.textContent).toContain('快捷键');
+
+    dispatchOverlay(false);
+    await flushDialogTimers();
+    expect(quizState().status).toBe('paused');
+    const dialogsAfterOverlay = document.querySelectorAll<HTMLElement>('[role="dialog"]');
+    expect(dialogsAfterOverlay).toHaveLength(1);
+    expect(dialogsAfterOverlay[0]?.textContent).toContain('已暂停');
   });
 
   describe('移动端反馈 Sheet', () => {

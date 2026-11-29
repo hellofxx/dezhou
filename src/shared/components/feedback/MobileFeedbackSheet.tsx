@@ -25,6 +25,17 @@ interface MobileFeedbackSheetProps {
   ariaLabel?: string;
 }
 
+const DISMISSED_FOCUS_SELECTOR = 'button:not(:disabled), a[href]';
+
+function focusFirstAvailable(candidates: Iterable<HTMLElement | null | undefined>): boolean {
+  for (const candidate of candidates) {
+    if (!candidate?.isConnected || candidate.matches(':disabled')) continue;
+    candidate.focus();
+    if (document.activeElement === candidate) return true;
+  }
+  return false;
+}
+
 export function MobileFeedbackSheet({
   open,
   onOpenChange,
@@ -36,8 +47,9 @@ export function MobileFeedbackSheet({
   const closeLabel = t('common.ui.close');
   // 本 Sheet 由消费方受控打开、没有 DialogTrigger，Radix 默认的「关闭后焦点归还」
   // 依赖 triggerRef，无 trigger 时焦点会掉到 body（WCAG 2.4.3 焦点顺序丢失）。
-  // 故在自动聚焦前记录打开者，关闭时显式归还。
+  // 故记录打开者；若它已卸载/禁用，则回退到续做区首个动作，最后回到主内容。
   const restoreFocusRef = useRef<HTMLElement | null>(null);
+  const dismissedContentRef = useRef<HTMLDivElement>(null);
 
   return (
     <>
@@ -54,13 +66,16 @@ export function MobileFeedbackSheet({
               active instanceof HTMLElement && active !== document.body ? active : null;
           }}
           onCloseAutoFocus={(event) => {
-            const target = restoreFocusRef.current?.isConnected
-              ? restoreFocusRef.current
-              : document.getElementById('main-content');
-            if (target) {
-              event.preventDefault();
-              target.focus();
-            }
+            const dismissedCandidates = dismissedContentRef.current
+              ?.querySelectorAll<HTMLElement>(DISMISSED_FOCUS_SELECTOR);
+            const restored = focusFirstAvailable([
+              restoreFocusRef.current,
+              ...(dismissedCandidates
+                ? Array.from(dismissedCandidates).filter((candidate) => candidate.tabIndex >= 0)
+                : []),
+              document.getElementById('main-content'),
+            ]);
+            if (restored) event.preventDefault();
           }}
         >
           {/* 标题 sr-only：Radix 以 aria-labelledby 关联，保证 Sheet 有可读名称 */}
@@ -87,7 +102,7 @@ export function MobileFeedbackSheet({
       </DialogPrimitive.Portal>
       </DialogPrimitive.Root>
       {!open && dismissedContent ? (
-        <div className="mt-3 grid grid-cols-2 gap-3">{dismissedContent}</div>
+        <div ref={dismissedContentRef} className="mt-3 grid grid-cols-2 gap-3">{dismissedContent}</div>
       ) : null}
     </>
   );

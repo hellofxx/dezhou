@@ -18,8 +18,14 @@ describe('computeHeroInvestment', () => {
       { position: Position.BB, action: ActionType.Raise, amount: 9 },
       { position: Position.BB, action: ActionType.Call, amount: 9 },
     ], 'preflop');
-    expect(computeHeroInvestment(history, Position.BB, 'preflop')).toBe(9);
+    expect(computeHeroInvestment(history, Position.BB, 'preflop', 6)).toBe(9);
     expect(computeHeroInvestment(history, Position.SB, 'preflop')).toBe(0.5);
+  });
+
+  it('HU BTN 兼任 SB，未行动时已投入 0.5BB，且不产生 phantom SB', () => {
+    expect(computeHeroInvestment([], Position.BTN, 'preflop', 2)).toBe(0.5);
+    expect(computeHeroInvestment([], Position.BB, 'preflop', 2)).toBe(1);
+    expect(computeHeroInvestment([], Position.SB, 'preflop', 2)).toBe(0);
   });
 
   it('翻后只累计当前街，并识别 All-In 到注额', () => {
@@ -28,8 +34,8 @@ describe('computeHeroInvestment', () => {
       { position: Position.CO, action: ActionType.Call, amount: 2.1, street: 'flop' },
       { position: Position.CO, action: ActionType.AllIn, amount: 5, street: 'turn' },
     ];
-    expect(computeHeroInvestment(history, Position.CO, 'flop')).toBe(2.1);
-    expect(computeHeroInvestment(history, Position.CO, 'turn')).toBe(5);
+    expect(computeHeroInvestment(history, Position.CO, 'flop', 6)).toBe(2.1);
+    expect(computeHeroInvestment(history, Position.CO, 'turn', 6)).toBe(5);
   });
 });
 

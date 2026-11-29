@@ -9,6 +9,7 @@ import { useProgressState, progressCommands } from '@/features/progress/api';
 import {
   answerQuality,
   upsertReviewItem,
+  type ReviewItemMetadata,
 } from '@/shared/utils/spacedRepetition';
 // P2-2.3: 五级反馈
 import type { DecisionFeedback } from '@/shared/types/decisionFeedback';
@@ -218,9 +219,15 @@ export function useQuizEngine() {
       const actionType = quizState.actionType;
       const id = `range:${gameVariant}:${actionType}:${question.position}:${question.hand}`;
       const label = `${question.hand} @ ${question.position}${question.context ? ` (${question.context})` : ''}`;
+      const difficulty: ReviewItemMetadata['difficulty'] = preflopElo < 700
+        ? 'beginner'
+        : preflopElo < 1200
+          ? 'intermediate'
+          : 'advanced';
       const metadata = {
         front: 'rangeTrainer.srs.howToAct',
         back: question.correctAction,
+        difficulty,
         options: [
           { text: 'rangeTrainer.srs.optionFold', isCorrect: question.correctAction === 'fold' },
           { text: 'rangeTrainer.srs.optionCall', isCorrect: question.correctAction === 'call' },
@@ -250,7 +257,7 @@ export function useQuizEngine() {
         updateReviewItem(updated);
       }
     },
-    [reviewItems, addReviewItem, updateReviewItem, gameVariant, quizState.actionType]
+    [reviewItems, addReviewItem, updateReviewItem, gameVariant, quizState.actionType, preflopElo]
   );
 
   return {

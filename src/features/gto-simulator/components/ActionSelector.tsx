@@ -5,6 +5,8 @@ import type { Decision } from '@/shared/types/action';
 import { cn } from '@/shared/utils/cn';
 import { actionTerm, actionLabel } from '../utils/actionTerms';
 
+const SHORTCUT_BLOCKED_TARGET = '[role="dialog"], input, textarea, select, [contenteditable]:not([contenteditable="false"])';
+
 interface ActionSelectorProps {
   potSize: number;
   effectiveStack: number;
@@ -64,7 +66,15 @@ export function ActionSelector({
   // 快捷键
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
-      if (disabled) return;
+      const target = e.target;
+      if (
+        disabled ||
+        e.defaultPrevented ||
+        e.ctrlKey ||
+        e.metaKey ||
+        e.altKey ||
+        (target instanceof Element && target.closest(SHORTCUT_BLOCKED_TARGET) !== null)
+      ) return;
       switch (e.key) {
         case '1':
           onDecision({ action: ActionType.Fold });

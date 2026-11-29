@@ -12,7 +12,7 @@ import type { PreviousAction, Scenario, Street } from '../types';
 // 自相矛盾序列（hero 先加注再跟注自己）。修复后应为 [hero open, 下家 call]。
 function potBeforeStreet(history: PreviousAction[], street: Street): number {
   const order: Street[] = ['preflop', 'flop', 'turn', 'river'];
-  let pot = computePreflopPot(history);
+  let pot = computePreflopPot(history, 6);
   for (const completedStreet of order.slice(1, order.indexOf(street))) {
     const positions = new Set(
       history.filter((action) => action.street === completedStreet).map((action) => action.position)
@@ -53,6 +53,34 @@ describe('短筹码多街金额', () => {
     expect(bet).toBeGreaterThan(0);
     expect(scenario.potSize).toBe(potBeforeStreet(scenario.previousActions, street));
     expect(computeCallAmount(scenario, undefined)).toBe(bet);
+  });
+});
+
+describe('HU 场景金额', () => {
+  it.each([
+    { position: Position.BTN, potSize: 1.5, callAmount: 0.5 },
+    { position: Position.BB, potSize: 3.5, callAmount: 1.5 },
+  ])('$position 翻前 pot/call 使用 BTN(SB) 与 BB 盲注', ({ position, potSize, callAmount }) => {
+    const config = {
+      gameType: 'cash' as const,
+      effectiveStack: 100,
+      position,
+      playerCount: 2,
+      gameVariant: 'standard' as const,
+      difficulty: 'beginner' as const,
+      scenarioCount: 1,
+    };
+    let scenario: Scenario | undefined;
+    for (let seed = 0; seed < 50 && !scenario; seed++) {
+      const candidate = generateScenario(config, seed, seed + 1);
+      if (candidate.street === 'preflop') scenario = candidate;
+    }
+    expect(scenario).toBeDefined();
+    if (!scenario) throw new Error('No HU preflop scenario generated');
+
+    expect(scenario.previousActions.some((action) => action.position === Position.SB)).toBe(false);
+    expect(scenario.potSize).toBe(potSize);
+    expect(computeCallAmount(scenario, undefined)).toBe(callAmount);
   });
 });
 

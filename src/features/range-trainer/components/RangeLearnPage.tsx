@@ -10,6 +10,7 @@ import { RangeGrid } from './RangeGrid';
 import { RangeSelector } from './RangeSelector';
 import { RangeInfo } from './RangeInfo';
 import { useRangeTrainerStore } from '../store';
+import { useRangeVariantSync } from '../hooks/useRangeVariantSync';
 
 const EMPTY_HANDS: HandNotation[] = [];
 
@@ -54,6 +55,8 @@ function LearnRangeGrid({ selectedHands, variant }: LearnRangeGridProps) {
 export default function RangeLearnPage() {
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const variantSynced = useRangeVariantSync();
+  const presetFallbackVariantRef = React.useRef<GameVariant | null>(null);
   const selectedPreset = useRangeTrainerStore((state) => state.learnState.selectedPreset);
   const selectedPosition = useRangeTrainerStore((state) => state.learnState.selectedPosition);
   const selectedActionType = useRangeTrainerStore((state) => state.learnState.selectedActionType);
@@ -62,20 +65,31 @@ export default function RangeLearnPage() {
   const setSelectedActionType = useRangeTrainerStore((state) => state.setSelectedActionType);
   const presets = useRangeTrainerStore((state) => state.presets);
   const gameVariant = useRangeTrainerStore((state) => state.gameVariant);
+  const allowFirstPresetFallback = presetFallbackVariantRef.current !== gameVariant;
 
-  const selectedHands = selectedPreset?.hands ?? EMPTY_HANDS;
-
-  // 自动选择第一个匹配的预设
-  // P1A-11 修复：改用 store 的变体化 presets（含 ADVANCED / HU / 短牌 / 4-max），
-  // 不再直接读 6-max 基础 PRESET_RANGES
-  React.useEffect(() => {
-    if (!selectedPreset) {
-      const match = presets.find(
+  // 深链 / 变体切换后拒绝旧题库 preset，并同步回写当前匹配项。
+  const activePreset = variantSynced
+    ? selectedPreset !== null && presets.includes(selectedPreset)
+      ? selectedPreset
+      : presets.find(
         (p) => p.position === selectedPosition && p.actionType === selectedActionType
-      );
-      if (match) setSelectedPreset(match);
+      ) ?? (allowFirstPresetFallback ? presets[0] ?? null : null)
+    : null;
+  const selectedHands = activePreset?.hands ?? EMPTY_HANDS;
+
+  React.useEffect(() => {
+    if (!variantSynced) return;
+    presetFallbackVariantRef.current = gameVariant;
+    if (selectedPreset === activePreset) return;
+    if (activePreset && (
+      selectedPosition !== activePreset.position ||
+      selectedActionType !== activePreset.actionType
+    )) {
+      setSelectedPosition(activePreset.position);
+      setSelectedActionType(activePreset.actionType);
     }
-  }, [selectedPreset, selectedPosition, selectedActionType, presets, setSelectedPreset]);
+    setSelectedPreset(activePreset);
+  }, [activePreset, gameVariant, selectedPreset, selectedPosition, selectedActionType, setSelectedPreset, setSelectedPosition, setSelectedActionType, variantSynced]);
 
   return (
     <div className="min-h-screen bg-[var(--background)]">
@@ -127,7 +141,7 @@ export default function RangeLearnPage() {
                 <CardTitle className="text-base">{t('rangeTrainer.rangeInfo.title')}</CardTitle>
               </CardHeader>
               <CardContent>
-                <LearnRangeInfo preset={selectedPreset} variant={gameVariant} />
+                <LearnRangeInfo preset={activePreset} variant={gameVariant} />
               </CardContent>
             </Card>
           </div>

@@ -128,7 +128,8 @@ export const useGTOSimulatorStore = create<GTOSimulatorStore>((set, get) => ({
     const heroInvested = computeHeroInvestment(
       node?.previousActions ?? scenario.previousActions,
       scenario.position,
-      nodeStreet
+      nodeStreet,
+      scenario.playerCount
     );
 
     const result = compareDecision(decision, scoringStrategy, nodePotSize, heroEquity, callAmount, heroInvested);

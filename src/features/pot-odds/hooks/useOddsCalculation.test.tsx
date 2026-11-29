@@ -210,9 +210,19 @@ describe('useOddsSrsRecorder（复习队列）', () => {
     expect(item.metadata?.front).toBe(question.question);
     expect(item.metadata?.source).toBe('odds');
     expect(item.metadata?.scenario).toBe(question.scenario);
+    expect(item.metadata?.difficulty).toBe('beginner');
     expect(item.metadata?.options).toHaveLength(question.options.length);
     expect(item.repetitions).toBe(1);
     expect(item.interval).toBe(1);
+  });
+
+  it('新复习项使用当前 math ELO 对应的难度元数据', () => {
+    resetProgress(1200);
+    const { result } = renderHook(() => useOddsSrsRecorder());
+
+    act(() => result.current(question, true, 1000));
+
+    expect(useProgressStore.getState().reviewItems[0]!.metadata?.difficulty).toBe('advanced');
   });
 
   it('同一题再次答题原地更新，不产生重复复习项', () => {

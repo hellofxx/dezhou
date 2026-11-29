@@ -4,6 +4,7 @@ import { buildOddsReviewItemInput } from './oddsSrs';
 import type { PotOddsQuizQuestion } from '../types';
 import zhPotOdds from '@/i18n/locales/zh/potOdds.json';
 import enPotOdds from '@/i18n/locales/en/potOdds.json';
+import { DEFAULT_ELO } from '@/shared/types/elo';
 
 /**
  * 赔率复习项的 i18n key 契约守卫。
@@ -25,7 +26,7 @@ function getByPath(obj: unknown, path: string): unknown {
 }
 
 function allItemKeys(questionIndex: number): string[] {
-  const { label, metadata } = buildOddsReviewItemInput(QUIZ_QUESTIONS[questionIndex]!);
+  const { label, metadata } = buildOddsReviewItemInput(QUIZ_QUESTIONS[questionIndex]!, DEFAULT_ELO.math);
   return [
     label,
     metadata.front,
@@ -37,13 +38,28 @@ function allItemKeys(questionIndex: number): string[] {
 
 describe('buildOddsReviewItemInput（复习项载荷）', () => {
   it('id 使用 odds: 命名空间，与理论 theory: 前缀隔离', () => {
-    const { id } = buildOddsReviewItemInput(QUIZ_QUESTIONS[0]!);
+    const { id } = buildOddsReviewItemInput(QUIZ_QUESTIONS[0]!, DEFAULT_ELO.math);
     expect(id).toBe(`odds:${QUIZ_QUESTIONS[0]!.id}`);
+  });
+
+  it.each([
+    [699, 'beginner'],
+    [700, 'intermediate'],
+    [1199, 'intermediate'],
+    [1200, 'advanced'],
+  ] as const)('math ELO %i 映射难度为 %s', (mathElo, difficulty) => {
+    const question = QUIZ_QUESTIONS[0]!;
+    const { id, label, metadata } = buildOddsReviewItemInput(question, mathElo);
+
+    expect(metadata.difficulty).toBe(difficulty);
+    expect(id).toBe(`odds:${question.id}`);
+    expect(label).toBe(question.scenario);
+    expect(metadata.options).toEqual(question.options);
   });
 
   it('back 取正确选项文本，且随正确选项变化', () => {
     for (const q of QUIZ_QUESTIONS) {
-      const { metadata } = buildOddsReviewItemInput(q);
+      const { metadata } = buildOddsReviewItemInput(q, DEFAULT_ELO.math);
       const correctText = q.options.find((o) => o.isCorrect)?.text;
       expect(metadata.back).toBe(correctText);
       expect(metadata.back).not.toBe('');
@@ -61,7 +77,7 @@ describe('buildOddsReviewItemInput（复习项载荷）', () => {
       ],
     };
 
-    const { metadata } = buildOddsReviewItemInput(malformed);
+    const { metadata } = buildOddsReviewItemInput(malformed, DEFAULT_ELO.math);
     expect(metadata.back).toBe('');
   });
 

@@ -9,7 +9,10 @@
  */
 import type { ReviewItem } from '@/shared/utils/spacedRepetition';
 import { composeDailyMix } from '@/features/progress';
-import type { PracticeQuestion } from '../types';
+import { notationToCards } from '@/shared/components/quiz/quizCardModel';
+import { cardToString, getAllHandNotations } from '@/shared/utils/deck';
+import { Position } from '@/shared/types/position';
+import type { PracticeQuestion, QuestionDifficulty } from '../types';
 import type { QuickDrillMode } from './quickDrill';
 
 export type QuickDrillTextResolver = (
@@ -24,57 +27,118 @@ const REVIEW_ID_MARKERS: Record<Exclude<QuickDrillMode, 'mixed'>, readonly strin
   odds: ['odds', 'math'],
 };
 
+const VALID_HAND_NOTATIONS = new Set(getAllHandNotations());
+const VALID_POSITIONS = new Set<string>(Object.values(Position));
+
+type StrictQuickDrillMode = Exclude<QuickDrillMode, 'mixed'>;
+
+/** source 是显式事实源；只有缺失 source 的旧数据才允许按 id 标记推断维度。 */
+function resolveReviewMode(item: ReviewItem): StrictQuickDrillMode | null {
+  const source = item.metadata?.source;
+  if (source !== undefined) {
+    return source === 'range' || source === 'odds' ? source : null;
+  }
+
+  const idTokens = item.id.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  if (REVIEW_ID_MARKERS.range.some((marker) => idTokens.includes(marker))) return 'range';
+  if (REVIEW_ID_MARKERS.odds.some((marker) => idTokens.includes(marker))) return 'odds';
+  return null;
+}
+
 /**
- * SRS 模式过滤：mixed 全收；严格模式仅收 source 或 id 标记命中本模式的项。
- * category 不作为维度证据，未知且无匹配 id 的复习项在 range/odds 中排除。
+ * SRS 模式过滤：mixed 全收；严格模式以 metadata.source 为准，
+ * 仅 source 缺失的旧数据回退到 id 标记。category 不作为维度证据。
+ * 传入 difficulty 时同步执行严格难度过滤，缺难度元数据的旧项不会进入速训。
  */
 export function filterQuickDrillReviewItems(
   items: readonly ReviewItem[],
   mode: QuickDrillMode = 'mixed',
+  difficulty?: QuestionDifficulty,
 ): ReviewItem[] {
-  if (mode === 'mixed') return [...items];
+  if (mode === 'mixed') {
+    return difficulty === undefined
+      ? [...items]
+      : items.filter((item) => item.metadata?.difficulty === difficulty);
+  }
+  return items.filter((item) =>
+    resolveReviewMode(item) === mode &&
+    (difficulty === undefined || item.metadata?.difficulty === difficulty),
+  );
+}
 
-  const expectedSource = mode === 'range' ? 'range' : 'odds';
-  const markers = REVIEW_ID_MARKERS[mode];
-  return items.filter((item) => {
-    if (item.metadata?.source === expectedSource) return true;
+function createEmptyReviewScenario(): PracticeQuestion['scenario'] {
+  return {
+    heroHand: ['', ''],
+    heroPosition: '',
+    previousActions: [],
+    street: 'preflop',
+    potSize: 0,
+    effectiveStack: 0,
+  };
+}
 
-    const idTokens = item.id.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
-    return markers.some((marker) => idTokens.includes(marker));
-  });
+/** range 复习项仅在 notation 与位置都有效时填入真实代表牌面，否则不伪造牌桌信息。 */
+function createRangeReviewScenario(params: Record<string, string | number> | undefined): PracticeQuestion['scenario'] {
+  const hand = params?.hand;
+  const position = params?.position;
+  if (
+    typeof hand !== 'string' ||
+    !VALID_HAND_NOTATIONS.has(hand) ||
+    typeof position !== 'string' ||
+    !VALID_POSITIONS.has(position)
+  ) {
+    return createEmptyReviewScenario();
+  }
+
+  const cards = notationToCards(hand);
+  const first = cards[0];
+  const second = cards[1];
+  if (!first || !second) return createEmptyReviewScenario();
+
+  return {
+    ...createEmptyReviewScenario(),
+    heroHand: [cardToString(first), cardToString(second)],
+    heroPosition: position,
+  };
 }
 
 /**
  * 将 ReviewItem 转换为 PracticeQuestion。
  *
- * 复习题通常没有完整的 scenario（手牌/位置/底池），合成一个占位场景，
- * 把题目文本放在 previousActions 中显示。仅支持带 metadata.options 的选择题，
- * 否则返回 null（由 composeQuickDrillQuestions 统一回填）。
+ * 复习原文放入 review 字段，由 PracticeDrill 使用复习专用场景卡；scenario 只保留
+ * range 项可验证的真实代表牌面/位置，其余项不伪造手牌、位置或底池。
+ * 仅支持带 metadata.options 的选择题，否则返回 null（由组合层统一回填）。
  */
 export function reviewItemToPracticeQuestion(
   item: ReviewItem,
   resolveText: QuickDrillTextResolver = identityTextResolver,
 ): PracticeQuestion | null {
-  if (!item.metadata?.options || item.metadata.options.length === 0) return null;
-  const params = item.metadata.params;
+  const metadata = item.metadata;
+  if (!metadata?.options || metadata.options.length === 0) return null;
+
+  const params = metadata.params;
+  const mode = resolveReviewMode(item);
+  const front = resolveText(metadata.front ?? item.label, params);
+  const scenario = metadata.scenario ? resolveText(metadata.scenario, params) : undefined;
+
   return {
     id: `review-${item.id}`,
-    scenario: {
-      heroHand: ['As', 'Ks'], // 占位卡片（复习题不依赖具体场景）
-      heroPosition: 'BTN',
-      previousActions: [
-        { player: '📚 复习', action: resolveText(item.metadata.front ?? item.label, params) },
-      ],
-      street: 'preflop',
-      potSize: 0,
-      effectiveStack: 0,
+    scenario: mode === 'range' ? createRangeReviewScenario(params) : createEmptyReviewScenario(),
+    review: {
+      front,
+      ...(scenario ? { scenario } : {}),
     },
-    options: item.metadata.options.map((opt) => ({
+    options: metadata.options.map((opt) => ({
       action: resolveText(opt.text, params),
       isCorrect: opt.isCorrect,
       explanation: resolveText(opt.explanation ?? '', params),
     })),
-    difficulty: 'beginner',
+    difficulty: metadata.difficulty,
+    relatedLessonId: mode === 'range'
+      ? 'l1-hand-selection'
+      : mode === 'odds'
+        ? 'l1-basics'
+        : undefined,
   };
 }
 
@@ -87,13 +151,15 @@ export interface QuickDrillMixResult {
 
 export interface QuickDrillMixOptions {
   mode?: QuickDrillMode;
+  /** 严格速训难度；缺省时保留通用 SRS 混合行为，不猜测旧项难度 */
+  difficulty?: QuestionDifficulty;
   resolveText?: QuickDrillTextResolver;
 }
 
 /**
  * 组合快速训练题目：SRS 模式过滤 + 复习题混合 + 合格新题缺口回填。
  *
- * 1. 严格模式先过滤 source/id，mixed 保留全维度复习项
+ * 1. 严格模式先过滤 source/id 与难度，mixed 保留全维度复习项
  * 2. 调用 composeDailyMix 决定复习题/新题名额（依据用户最近正确率）
  * 3. 复习项转选择题，无 options 的项被丢弃；缺口仅从传入新题池回填
  */
@@ -104,7 +170,7 @@ export function composeQuickDrillQuestions(
   userAccuracy: number,
   options: QuickDrillMixOptions = {},
 ): QuickDrillMixResult {
-  const eligibleReviewItems = filterQuickDrillReviewItems(todayReviewItems, options.mode);
+  const eligibleReviewItems = filterQuickDrillReviewItems(todayReviewItems, options.mode, options.difficulty);
   if (eligibleReviewItems.length === 0) {
     return { questions: newQuestions.slice(0, questionCount), reviewCount: 0 };
   }

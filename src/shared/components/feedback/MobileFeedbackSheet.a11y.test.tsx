@@ -29,16 +29,26 @@ const pressEscape = async (dialog: HTMLElement | null) => {
 function ControlledSheet({
   onOpenChangeSpy,
   withDismissedContent = false,
+  disableTriggerOnOpen = false,
 }: {
   onOpenChangeSpy?: (open: boolean) => void;
   withDismissedContent?: boolean;
+  disableTriggerOnOpen?: boolean;
 }) {
   const [open, setOpen] = useState(false);
+  const [triggerDisabled, setTriggerDisabled] = useState(false);
 
   return (
     <main id="main-content" tabIndex={-1}>
       <h1>Test</h1>
-      <button type="button" onClick={() => setOpen(true)}>
+      <button
+        type="button"
+        disabled={triggerDisabled}
+        onClick={() => {
+          setTriggerDisabled(disableTriggerOnOpen);
+          setOpen(true);
+        }}
+      >
         显示答题反馈
       </button>
       <MobileFeedbackSheet
@@ -47,7 +57,12 @@ function ControlledSheet({
           setOpen(next);
           onOpenChangeSpy?.(next);
         }}
-        dismissedContent={withDismissedContent ? <button type="button">继续训练</button> : undefined}
+        dismissedContent={withDismissedContent ? (
+          <>
+            <button type="button" onClick={() => setOpen(true)}>查看反馈</button>
+            <button type="button">继续训练</button>
+          </>
+        ) : undefined}
       >
         <p>本轮 5 题全部正确</p>
       </MobileFeedbackSheet>
@@ -71,9 +86,19 @@ describe('MobileFeedbackSheet a11y (WCAG 2.1 AA smoke)', () => {
     container.remove();
   });
 
-  const openSheet = async (spy?: (open: boolean) => void, withDismissedContent = false) => {
+  const openSheet = async (
+    spy?: (open: boolean) => void,
+    withDismissedContent = false,
+    disableTriggerOnOpen = false,
+  ) => {
     await act(async () => {
-      root.render(<ControlledSheet onOpenChangeSpy={spy} withDismissedContent={withDismissedContent} />);
+      root.render(
+        <ControlledSheet
+          onOpenChangeSpy={spy}
+          withDismissedContent={withDismissedContent}
+          disableTriggerOnOpen={disableTriggerOnOpen}
+        />,
+      );
     });
     const trigger = container.querySelector('button');
     expect(trigger).toBeTruthy();
@@ -134,5 +159,41 @@ describe('MobileFeedbackSheet a11y (WCAG 2.1 AA smoke)', () => {
     );
     expect(continuation).toBeTruthy();
     expect(continuation?.disabled).toBe(false);
+  });
+
+  it('falls back to the first dismissed action when the opener becomes disabled', async () => {
+    const { dialog } = await openSheet(undefined, true, true);
+
+    await pressEscape(dialog);
+
+    const viewFeedback = Array.from(container.querySelectorAll('button')).find(
+      (button) => button.textContent === '查看反馈',
+    );
+    expect(viewFeedback).toBeTruthy();
+    expect(document.activeElement).toBe(viewFeedback);
+  });
+
+  it('重开再关闭后焦点落在查看反馈', async () => {
+    const { dialog } = await openSheet(undefined, true);
+    await pressEscape(dialog);
+
+    const viewFeedback = Array.from(container.querySelectorAll('button')).find(
+      (button) => button.textContent === '查看反馈',
+    );
+    expect(viewFeedback).toBeTruthy();
+    act(() => {
+      viewFeedback?.focus();
+      viewFeedback?.click();
+    });
+    await flushTimers();
+    const reopenedDialog = document.querySelector<HTMLElement>('[role="dialog"]');
+    expect(reopenedDialog).toBeTruthy();
+
+    await pressEscape(reopenedDialog);
+
+    const restoredViewFeedback = Array.from(container.querySelectorAll('button')).find(
+      (button) => button.textContent === '查看反馈',
+    );
+    expect(document.activeElement).toBe(restoredViewFeedback);
   });
 });
