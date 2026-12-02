@@ -101,7 +101,7 @@ function SectionRenderer({ section }: { section: HelpSection }) {
             {t(`help.${section.key}`)}
           </p>
           <ol className="space-y-1.5 pl-1">
-            {(section.stepKeys ?? []).map((stepKey, index) => (
+            {section.stepKeys.map((stepKey, index) => (
               <li key={stepKey} className="flex items-start gap-2 text-sm text-[var(--ivory-muted)]">
                 <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--brass)]/15 text-[10px] font-bold text-[var(--brass-bright)] mt-0.5" aria-hidden="true">
                   {index + 1}
@@ -122,21 +122,17 @@ function SectionRenderer({ section }: { section: HelpSection }) {
         </div>
       );
 
-    case 'link': {
-      const to = section.to;
+    case 'link':
       return (
         <div className="flex flex-wrap items-center gap-3">
           <p className="text-sm text-[var(--ivory-muted)] flex-1 min-w-0">
             {t(`help.${section.key}`)}
           </p>
-          {to ? (
-            <Button variant="outline" size="sm" asChild>
-              <Link to={to}>{t('help.article.useModule')}</Link>
-            </Button>
-          ) : null}
+          <Button variant="outline" size="sm" asChild>
+            <Link to={section.modulePath}>{t('help.article.useModule')}</Link>
+          </Button>
         </div>
       );
-    }
 
     default:
       return null;

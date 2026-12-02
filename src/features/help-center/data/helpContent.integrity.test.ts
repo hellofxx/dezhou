@@ -31,22 +31,16 @@ describe('helpContent integrity', () => {
     }
   });
 
-  it('HELP_ARTICLES modulePath 以 / 开头', () => {
-    for (const article of HELP_ARTICLES) {
-      expect(article.modulePath.startsWith('/')).toBe(true);
-    }
-  });
-
   it('HELP_ARTICLES sections 非空且 key 非空', () => {
     for (const article of HELP_ARTICLES) {
       expect(article.sections.length).toBeGreaterThan(0);
       for (const section of article.sections) {
         expect(section.key.length).toBeGreaterThan(0);
         if (section.type === 'steps') {
-          expect(section.stepKeys?.length, `${article.id} 缺少步骤 key`).toBeGreaterThan(0);
+          expect(section.stepKeys.length, `${article.id} 缺少步骤 key`).toBeGreaterThan(0);
         }
         if (section.type === 'link') {
-          expect(section.to?.startsWith('/'), `${article.id} 链接缺少路由`).toBe(true);
+          expect(section.modulePath.startsWith('/'), `${article.id} 链接缺少路由`).toBe(true);
         }
       }
     }
@@ -114,7 +108,9 @@ function collectDataKeys(): string[] {
     keys.push(article.titleKey, article.introKey);
     for (const section of article.sections) {
       keys.push(section.key);
-      for (const stepKey of section.stepKeys ?? []) keys.push(stepKey);
+      if (section.type === 'steps') {
+        for (const stepKey of section.stepKeys) keys.push(stepKey);
+      }
     }
   }
   for (const step of QUICK_START_STEPS) keys.push(step.key);

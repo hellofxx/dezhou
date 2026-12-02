@@ -6,26 +6,22 @@ import { Button } from '@/shared/components/ui/button';
 import { SLIDE_DOWN } from '@/shared/utils/motion';
 import { HELP_ARTICLES, CONCEPT_CARDS, FAQ_ITEMS } from '../data/helpContent';
 
-export type HelpHeroAnchor = 'quickstart' | 'articles' | 'faq';
+const RULES = [
+  { anchor: 'quickstart', targetId: 'help-quickstart', num: '01' },
+  { anchor: 'articles', targetId: 'help-articles', num: '02' },
+  { anchor: 'faq', targetId: 'help-faq', num: '03' },
+] as const;
+
+export type HelpHeroAnchor = (typeof RULES)[number]['anchor'];
+
+const QUICK_START_RULE = RULES[0];
 
 interface HelpHeroProps {
   onRuleClick: (anchor: HelpHeroAnchor) => void;
 }
 
-const ANCHOR_IDS: Record<HelpHeroAnchor, string> = {
-  quickstart: 'help-quickstart',
-  articles: 'help-articles',
-  faq: 'help-faq',
-};
-
 export default function HelpHero({ onRuleClick }: HelpHeroProps) {
   const { t } = useTranslation();
-
-  const rules: Array<{ anchor: HelpHeroAnchor; num: string }> = [
-    { anchor: 'quickstart', num: '01' },
-    { anchor: 'articles', num: '02' },
-    { anchor: 'faq', num: '03' },
-  ];
 
   const handleAnchorClick = (event: MouseEvent<HTMLAnchorElement>, anchor: HelpHeroAnchor) => {
     // 修饰键点击保留浏览器原生行为（新标签页打开锚点）
@@ -51,7 +47,7 @@ export default function HelpHero({ onRuleClick }: HelpHeroProps) {
           <p className="help-hero-sub">{t('help.hero.subtitle')}</p>
           <div className="help-hero-actions">
             <Button asChild className="help-hero-cta">
-              <a href={`#${ANCHOR_IDS.quickstart}`} onClick={(event) => handleAnchorClick(event, 'quickstart')}>
+              <a href={`#${QUICK_START_RULE.targetId}`} onClick={(event) => handleAnchorClick(event, QUICK_START_RULE.anchor)}>
                 {t('help.hero.cta')}
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
@@ -72,10 +68,10 @@ export default function HelpHero({ onRuleClick }: HelpHeroProps) {
             <div className="house-rules-eyebrow">{t('help.hero.cardEyebrow')}</div>
             <div className="house-rules-divider" aria-hidden="true" />
             <ol className="house-rules-list">
-              {rules.map((rule) => (
+              {RULES.map((rule) => (
                 <li key={rule.anchor}>
                   <a
-                    href={`#${ANCHOR_IDS[rule.anchor]}`}
+                    href={`#${rule.targetId}`}
                     onClick={(event) => handleAnchorClick(event, rule.anchor)}
                     className="house-rules-item"
                   >

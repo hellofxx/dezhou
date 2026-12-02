@@ -23,61 +23,50 @@ export default function HelpHome() {
   const faqRef = useRef<HTMLElement>(null);
 
   // 检索语料只在语言切换时重建，按键仅过滤预建文本
-  const articleCorpus = useMemo(
-    () => HELP_ARTICLES.map((article) => ({
-      article,
-      text: [
-        t(`help.${article.titleKey}`),
-        t(`help.${article.introKey}`),
-        ...article.sections.flatMap((section) => [
-          t(`help.${section.key}`),
-          ...(section.stepKeys ?? []).map((stepKey) => t(`help.${stepKey}`)),
-        ]),
-      ].join(' '),
-    })),
+  const searchCorpus = useMemo(
+    () => ({
+      articles: HELP_ARTICLES.map((article) => ({
+        article,
+        text: [
+          t(`help.${article.titleKey}`),
+          t(`help.${article.introKey}`),
+          ...article.sections.flatMap((section) => [
+            t(`help.${section.key}`),
+            ...(section.type === 'steps'
+              ? section.stepKeys.map((stepKey) => t(`help.${stepKey}`))
+              : []),
+          ]),
+        ].join(' '),
+      })),
+      concepts: CONCEPT_CARDS.map((card) => ({
+        card,
+        text: [t(`help.${card.key}.title`), t(`help.${card.key}.body`)].join(' '),
+      })),
+      faq: FAQ_ITEMS.map((item) => ({
+        item,
+        text: [t(`help.${item.questionKey}`), t(`help.${item.answerKey}`)].join(' '),
+      })),
+      steps: QUICK_START_STEPS.map((step) => ({ step, text: t(`help.${step.key}`) })),
+    }),
     [t],
   );
 
-  const conceptCorpus = useMemo(
-    () => CONCEPT_CARDS.map((card) => ({
-      card,
-      text: [t(`help.${card.key}.title`), t(`help.${card.key}.body`)].join(' '),
-    })),
-    [t],
+  const filtered = useMemo(
+    () => ({
+      articles: filterHelpItems(searchCorpus.articles, query, (entry) => entry.text).map((entry) => entry.article),
+      concepts: filterHelpItems(searchCorpus.concepts, query, (entry) => entry.text).map((entry) => entry.card),
+      faq: filterHelpItems(searchCorpus.faq, query, (entry) => entry.text).map((entry) => entry.item),
+      steps: filterHelpItems(searchCorpus.steps, query, (entry) => entry.text).map((entry) => entry.step),
+    }),
+    [searchCorpus, query],
   );
 
-  const faqCorpus = useMemo(
-    () => FAQ_ITEMS.map((item) => ({
-      item,
-      text: [t(`help.${item.questionKey}`), t(`help.${item.answerKey}`)].join(' '),
-    })),
-    [t],
-  );
-
-  const stepCorpus = useMemo(
-    () => QUICK_START_STEPS.map((step) => ({ step, text: t(`help.${step.key}`) })),
-    [t],
-  );
-
-  const filteredArticles = useMemo(
-    () => filterHelpItems(articleCorpus, query, (entry) => entry.text).map((entry) => entry.article),
-    [articleCorpus, query],
-  );
-
-  const filteredConcepts = useMemo(
-    () => filterHelpItems(conceptCorpus, query, (entry) => entry.text).map((entry) => entry.card),
-    [conceptCorpus, query],
-  );
-
-  const filteredFaq = useMemo(
-    () => filterHelpItems(faqCorpus, query, (entry) => entry.text).map((entry) => entry.item),
-    [faqCorpus, query],
-  );
-
-  const filteredSteps = useMemo(
-    () => filterHelpItems(stepCorpus, query, (entry) => entry.text).map((entry) => entry.step),
-    [stepCorpus, query],
-  );
+  const {
+    articles: filteredArticles,
+    concepts: filteredConcepts,
+    faq: filteredFaq,
+    steps: filteredSteps,
+  } = filtered;
 
   const hasQuery = normalizeHelpQuery(query).length > 0;
   const matchCount = filteredSteps.length + filteredArticles.length + filteredConcepts.length + filteredFaq.length;

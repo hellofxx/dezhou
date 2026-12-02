@@ -13,10 +13,11 @@ import {
   BarChart3,
   BookOpen,
   Settings,
+  type LucideIcon,
 } from 'lucide-react';
 import type { HelpArticle } from '../types';
 
-const ICON_MAP: Record<HelpArticle['icon'], React.ComponentType<{ size?: number; className?: string }>> = {
+const ICON_MAP: Record<HelpArticle['icon'], LucideIcon> = {
   'target': Target,
   'calculator': Calculator,
   'gamepad2': Gamepad2,

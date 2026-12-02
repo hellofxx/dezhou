@@ -6,4 +6,4 @@
  */
 export { default as HelpHome } from './components/HelpHome';
 export { default as HelpArticle } from './components/HelpArticle';
-export type { HelpArticle as HelpArticleType, HelpSection, FaqItem, HelpAccent, HelpSectionType } from './types';
+export type { HelpArticle as HelpArticleType, HelpSection, FaqItem, HelpAccent } from './types';
