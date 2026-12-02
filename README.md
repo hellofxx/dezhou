@@ -33,7 +33,7 @@ pnpm dev
 
 ```powershell
 pnpm dev             # 开发服务器
-pnpm build           # tsc -b && vite build
+pnpm build           # content:check + tsc -b + vite build
 pnpm preview         # 预览生产构建
 pnpm typecheck       # 类型检查
 pnpm lint            # ESLint
@@ -42,7 +42,7 @@ pnpm test:unit       # 仅 unit 项目
 pnpm test:component  # 仅 component 项目
 pnpm test:guards     # 全局守卫 + i18n + 跨模块守卫
 pnpm test:coverage   # 覆盖率报告（非门禁）
-pnpm verify          # arch:check + typecheck + lint + repo:check + docs:check + agents:map:check + test
+pnpm verify          # arch:check + content:check + typecheck + lint + repo:check + docs:check + agents:map:check + test
 pnpm verify:release  # 本地/CI 唯一发布门禁：verify + E2E 类型/Lint + build + release/size + E2E
 pnpm verify:parallel # 并行变体
 pnpm arch:check      # 架构依赖/循环/跨模块边/热点预算
@@ -85,7 +85,7 @@ pnpm exec playwright install --with-deps chromium firefox webkit
 pnpm verify:release
 ```
 
-`verify:e2e` 是 `verify:release` 的兼容别名；`pnpm test:e2e:cross` 可单独跑 Firefox/WebKit 关键闭环。失败即视为不可发布；trace / screenshot 在 `test-results/`，HTML 报告在 `playwright-report/`，禁止用重试或放宽断言放行。
+`verify:e2e` 是 `verify:release` 的兼容别名；`pnpm test:e2e:cross` 可单独跑 Firefox/WebKit 关键闭环，并与完整 E2E 一样先校验构建新鲜度。失败即视为不可发布；trace / screenshot 在 `test-results/`，HTML 报告在 `playwright-report/`，禁止用重试或放宽断言放行。
 
 - `vite.config.ts` 的 `base` 必须为 `/dezhou/`；路由 `basename` 使用 `import.meta.env.BASE_URL`。
 - 不提交 `dist/`；`404.html` 由 CI 在构建后生成。

@@ -9,6 +9,16 @@
 
 ## [Unreleased]
 
+### 2026-11-29 架构审查整改 · 学习回归与门禁闭环
+
+- **学习会话**：谜题 answerKey 加入挂载代次，避免重新进入同一会话时吞掉合法重答；SRS 复习打开时冻结题目快照，按实际作答数完成，单题不漏记、多题不提前记 Streak。
+- **副作用边界**：理论 Checkpoint 首轮只写 ELO 与错题 SRS，不再写 Emotion；零作答 Basics 完成不再虚增训练日；课程首考/重考标签改由 `recordLessonAttempt` 的返回值判定。
+- **完成协议**：`LearningCompletionInput` 改为判别联合，协调器统一执行 SRS policy；`wrong-answers` / `review-only` / `false` 不再被完成载荷绕过。
+- **数据完整性**：hand-history 批量写同步失败时 abort 事务，备份导入过滤非法牌局 id，避免提示失败却部分落库。
+- **发布与架构门禁**：SW 清单 hash 重算比对；E2E 使用构建输入与全部 dist 制品的 `.build-fingerprint` 内容指纹，避免 public 旧 mtime 误报并拒绝旧/被修改 JS；cross 命令接入同一检查；本地 Chrome 兜底只跑 Chromium；架构扫描补入口、shared 分层、feature 预算与 AST 导入/导出/变体 action 覆盖；并行 verify 同步新增门禁。
+- **学院内容**：体积守卫使用真实 payload marker 与 fixture；生成器校验全部 bundle registry；学院懒加载 E2E 先完成 Basics，再断言 L1 正文/题库 payload。
+- **文档**：TDD/README/PRD/AGENTS/DECISIONS 清理旧 `trainingEvents` 外部通道与旧发布链描述，Current 文档统一到 `completeLearning` / `verify:release`。
+
 ### 2026-11-29 架构治理 · 学习语义、内容分层与发布门禁
 
 - **学习完成协议**：新增 `progressCommands.recordLearningAnswer` / `completeLearning` 统一逐题与完成编排，外部禁止直接 emit/recordTrainingDay/updateElo/recordAnswer/SRS 写命令；首考、练习、复习副作用由语义表单源锁定，理论重考记录真实学习会话但不再重复更新 ELO/情绪；复习完成按 PRD 计入当日 Streak。

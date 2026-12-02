@@ -98,7 +98,7 @@
 │        │                  │                  │               │
 │        ▼                  ▼                  ▼               │
 │  ┌──────────┐   ┌────────────────┐   ┌────────────┐         │
-│  │  Zustand  │   │ trainingEvents │   │ Web Worker │         │
+│  │  Zustand  │   │ completeLearning │   │ Web Worker │         │
 │  │  Stores   │   │ (事件总线)     │   │ (GTO计算)  │         │
 │  └──────────┘   └────────────────┘   └────────────┘         │
 │        │                  │                                  │
@@ -262,7 +262,7 @@ src/
 │   │   └── poker.ts              # 扑克常量（花色/牌面/总数）
 │   ├── stores/
 │   │   ├── debugMode.ts          # 调试解锁 store（persist name=poker-debug-mode）
-│   │   ├── trainingEvents.ts     # 训练事件总线
+│   │   ├── handHistoryDatabase.ts # 牌局 IndexedDB 唯一契约
 │   │   └── achievementRegistry.ts / academyDataSourceRegistry.ts / theoryDataSourceRegistry.ts
 │   ├── hooks/
 │   │   ├── useIsMobile.ts
@@ -776,8 +776,8 @@ interface DailyRecommendation {
    - `PotOddsQuizPage` 接入 `buildOddsFeedback`，输出 `DecisionFeedback`，按五级评级渲染（best/correct/inaccuracy/wrong/blunder）
    - 连续答错 ≥3 次时调用 `progress.shouldDownshiftDifficulty()`，显示降级提示 banner
 
-6. **trainingEvents.emit 合规**（v2.0 新增）：
-   - `PotOddsQuizPage` 完成测验后调用 `trainingEvents.emit(record)`，progress store 自动收集训练记录
+6. **学习完成合规**（2026-11 更新）：
+   - `PotOddsQuizPage` 完成测验后调用 `progressCommands.completeLearning({ action: 'training', record })`，由 progress 统一收集训练记录并计训练日
    - `relatedLessonId` 反馈闭环已确认合规（`useOddsCalculation.ts` 调用 `buildOddsFeedback` 时携带 `relatedLessonId`）
 
 ### 5.3 GTO Simulator（GTO 模拟器）
@@ -947,24 +947,10 @@ interface DailyRecommendation {
 
 **关键算法**：
 
-1. **事件总线设计**（跨模块通信）：
-   ```typescript
-   // trainingEvents.ts — 发布/订阅模式
-   export const trainingEvents = {
-     subscribe: (cb) => { callbacks.push(cb); return unsubscribe; },
-     emit: (record: TrainingRecord) => { callbacks.forEach(cb => cb(record)); },
-   };
-
-   // progress store 启动时订阅
-   trainingEvents.subscribe((record) => {
-     useProgressStore.getState().addRecord(record);
-   });
-   ```
-   各 feature 模块训练完成后调用 `trainingEvents.emit(record)`，progress store 自动收集。
-
-   **emit 合规状态**（v2.0 更新）：range-trainer / gto-simulator / strategy-academy / pot-odds / puzzle-trainer 均已合规 emit；theory-academy（2026-07 新增）章末小测完成时 emit；hand-history 经评估为复盘分析工具（非交互式训练），标注为合理豁免。
-
-   **addRecord 去重**（v2.0 新增）：`addRecord` 内部检查 `state.records.some(r => r.id === record.id)`，相同 id 的记录不重复添加，防止事件总线重复 emit 导致训练记录膨胀。
+1. **学习完成协议**（跨模块通信）：
+   - 外部逐题学习调用 `progressCommands.recordLearningAnswer`，会话完成调用 `progressCommands.completeLearning({ action, record, reviewItems })`。
+   - `completeLearning` 位于 progress 内部，按 `learningSemantics.ts` 编排训练记录、SRS、训练日与成就；有效记录才通过内部 `trainingEvents` 广播。
+   - progress bootstrap 订阅内部事件后 `addRecord`，按记录 id 去重；外部模块不得直接 emit 或写 Streak/ELO/Emotion/SRS。
 
 2. **统计聚合算法** (`statsAggregator.ts`)：
    - `aggregateStats(records)` → 总会话数、总题数、总正确率、平均用时、连续天数
@@ -1108,7 +1094,7 @@ interface DailyRecommendation {
 
 6. **反馈系统**：五级反馈复用 `DecisionFeedback` 与 `GRADE_DISPLAY_CONFIG`，根据 EV 损失自动评级（best/correct/inaccuracy/wrong/blunder）。
 
-7. **独立 Store**：独立 zustand store（不触碰 progress store 的 elo 字段），persist name: `puzzle-trainer-store`；任一模式完成时调用 `progressStore.recordTrainingDay()` 计入 Streak。
+7. **独立 Store**：独立 zustand store（不触碰 progress store 的 elo 字段），persist name: `puzzle-trainer-store`；任一模式完成时调用 `progressCommands.completeLearning({ action: 'puzzle', record })`，由 progress 统一计 Streak 并发布记录。
 
 8. **选项语义排序**（`utils/optionOrder.ts`）：`parseOptionSortKey(text)` 从选项文本解析（动作类别, 尺度），类别优先级 Fold < Check < Call < Limp < Bet/C-bet < Raise/3bet/4bet/5bet < 全下类，同类按 BB 数值升序；`sortOptionsCanonically(options)` 稳定排序。题库出口 `getAllPuzzles()` / `getPuzzlesByTheme()` 逐题应用（源题库静态数据不重排），详见 5.9 选项排序治理系统。
 
@@ -1117,9 +1103,9 @@ interface DailyRecommendation {
    - `PuzzleAnswerRecord` 类型新增 `relatedLessonId?: string` 字段
    - `PuzzleCard` 在 wrong/blunder 级别显示"去复习"链接，跳转对应课程
 
-10. **trainingEvents.emit 合规**（v2.0 新增）：
-   - `PuzzleRush` / `DailyPuzzle` / `ThemeDrill` 三种模式完成后均调用 `trainingEvents.emit(record)`，progress store 自动收集训练记录
-   - emit 的 `record.module` 为 `'puzzle-trainer'`
+10. **学习完成合规**（2026-11 更新）：
+   - `PuzzleRush` / `DailyPuzzle` / `ThemeDrill` 三种模式完成后均经 `usePuzzleSession` 调用 `progressCommands.completeLearning({ action: 'puzzle', record })`，progress 统一收集训练记录
+   - 记录携带 `learningAction: 'puzzle'`，`record.module` 为 `'puzzle-trainer'`
    - 每条 `result.details[]` 写入 `topic = question.theme` 与 `relatedLessonId = answer.relatedLessonId`，作为速训弱项回流的数据源；不直接更新 ELO / SRS
 
 11. **自适应难度接入**（v2.0 新增）：
@@ -1288,21 +1274,21 @@ interface DailyRecommendation {
    - **章数与题量不在本文档维护副本**：以 `data/levels/variants/**` 与理论结构守卫测试（`theoryIntegrity.test.ts`）为唯一事实源
    - **内容编辑准则（段落类型覆盖、公式须含推导、牌例数量下限、误区显式化、解析须解释错误选项）见 `docs/PRD.md` §6.7.1**，本文件只记录其判定落点：段落类型枚举以 `types.ts` 的 `TheorySectionType` 为准，题量区间与内容非空由 `theoryIntegrity.test.ts` 断言
    - **教材对照基线与版权合规边界见 `docs/PRD.md` §5.27.4 / §6.7.2**；实现侧仅约定标注落点：出处以内联「（概念源自：教材名 章节）」写在 `content` 段落文本中（无独立结构化字段），如需按教材聚合统计请对 `data/levels/variants/**` 做文本检索
-   - **目录摘要与完整数据分层**：`data/levels/manifest/`（`pnpm theory:manifest` 生成）提供 Level/章节目录，`utils/theoryMeta.ts` 供 Home/store/成就检查；完整章节数据经 `data/levels/loaders.ts` 按 Level 动态 import（章节页 `useTheoryLevel`），需要全变体的疑难清单用 `useTheoryLevels` 逐 Level 组合。`manifest.parity.test.ts` 与 `loaders.test.ts` 守卫映射一致
+   - **目录摘要与完整数据分层**：`data/levels/manifest/`（`pnpm content:generate` 生成）提供 Level/章节目录，`utils/theoryMeta.ts` 供 Home/store/成就检查；完整章节数据经 `data/levels/loaders.ts` 消费生成的 `contentLoaders.generated.ts` 按 Level 动态 import，运行时禁止静态引用完整 `variants/**`。`manifest.parity.test.ts` / `contentLoaders.parity.test.ts` 守卫映射一致
    - **增补章独立单文件**：6-max 现金增补章位于 `data/levels/variants/standard/chapters/t<level>-<topic>.ts`（每文件单章、单数组导出），与 `standardLevelN.ts` 的 core 章分离——Level 文件已触到单文件行数约束，且增补章可整批增删而不改动 core 文件。`standard/index.ts` 按 Level 拼接 `[...core, ...supplemental]`，`toSorted(order)` 后再统一打标，`standardLevels` 与摘要生成因此同源
    - **集中打标 `chapterMeta.ts`**（位于 `chapters/` 同级的 `variants/standard/` 下，避免被 loader 的 glob 命中）：维护 `SUPPLEMENTAL_CHAPTER_IDS`（据此置 `supplemental: true`）与 `PATH_TAGS`（章节 → 路径标签），导出幂等 `applyStandardChapterMeta(chapters)`。`standard/index.ts` 与 `loaders.ts` 都在「拼接 → 排序 → 附实践推荐」之后调它，故章节文件本身不书写这两个字段
-   - **loader 二次 glob 合并**：`loaders.ts` 在既有 `standardLevel*.ts` glob 之外新增 `import.meta.glob('./variants/standard/chapters/t*-*.ts')`，按 `/chapters\/t(\d+)-[^/]+\.ts$/` 归组到 Level；加载单 Level 时 `Promise.all([base, ...supplemental])` → flatten → `toSorted(order)` → `applyChapterPractice` → `applyStandardChapterMeta`。章节页仍只取当前 Level 的 chunk（增补章与 Level 文件同为独立 chunk），`chapterMeta.ts` 落在一个常驻小 chunk
+   - **生成 loader registry**：`contentLoaders.generated.ts` 由 `pnpm content:generate` 从源数据与 locale 原子生成，`content:check` 拒绝手工漂移；新增 Level/变体/增补章只改内容与双语文案，不手改 loader 或 Vite 分包表
    - **目录摘要透传**：`pnpm theory:manifest` 的章节投影增加条件字段 `supplemental` / `pathTags`（无值不写键），`manifest.parity.test.ts` 同步断言，故摘要层足以支撑 core/增补进度、掌握度与路径展示；数据层改动后必须重跑
 
 3. **Store**（`store.ts`，persist name `theory-academy-progress`，version 以该文件 persist 配置为唯一事实源）：
    - 状态（v5）：`progress: { completedChapters / quizScores / chapterAttempts / checkpoints / placement / bookmarkedChapters / chapterNotes / currentChapter / startedAt / flaggedQuestions / activeVariant / variantMetadata / legacyUnlockedLevels }`
-   - `recordChapterAttempt(id, score, total, correct)`：总是记录 attempts/best/last；首次写 `completedChapters`、`firstScore` 与 `quizScores` 并 `trainingEvents.emit`（module `'theory-academy'`）；重考只做练习（不更新 ELO/recordAnswer/掌握度，仍可进 SRS）。`completeChapter` 已移除
+   - `recordChapterAttempt(id, score, total, correct)`：总是记录 attempts/best/last；首次写 `completedChapters`、`firstScore` 与 `quizScores`；重考只做练习（不更新 ELO/Emotion/掌握度，仍可进 SRS）。章节完成由 `TheoryChapterView` 经 `progressCommands.completeLearning` 发布真实学习会话，`completeChapter` 已移除
    - `recordPlacement` / `recordCheckpointAttempt` / `toggleBookmark` / `saveChapterNote`：分别写定位免修（creditLevels 并集）、checkpoint 成绩、书签、笔记（上限 2000 字）
    - `isTheoryLevelUnlocked(levelId)`：首行 `isDebugUnlockActive()` 短路；T1 默认解锁，Tn 需 T(n-1) 全部**核心**章节完成，或前一 Level 在 `placement.creditLevels` 内（增补章不参与判定，完成增补章不回锁）
    - `getLevelProgress` / `getTotalProgress`：分子与分母都只取 core（增补章完成不改变百分比）；总进度仍按 `activeVariant` 序列自洽统计；免修不写完成态，故不计入进度
    - `resetProgress`
 
-4. **ELO 集成**：`TheoryQuiz` **仅首次作答**调用 `progress.updateElo(chapter.eloDimension, isCorrect, getChapterDifficulty(level))` + `progress.recordAnswer(isCorrect)`（难度映射：T1≈0.2 递增至 T9≈0.8）；重考走练习态、跳过 ELO/recordAnswer。章节完成调 `progress.recordTrainingDay()`（首次与重考都记真实学习日）。
+4. **ELO 集成**：`TheoryQuiz` **仅首次作答**调用 `progressCommands.recordLearningAnswer({ action: 'theory-first', ... })` 写入 ELO 与情绪；重考走 `'theory-practice'`，跳过 ELO/Emotion。章节完成经 `progressCommands.completeLearning` 记真实学习日（首次与重考都记）。`TheoryCheckpoint` 首轮使用 `'checkpoint-first'`，只写 ELO 与错题 SRS，不写 Emotion、训练记录或训练日。
 
 5. **选项排序治理**：`utils/quizOrder.ts` 的 `orderTheoryQuizQuestion` 与 `utils/placement.ts` 的 `orderPlacementOptions` 为薄包装，策略（数值升序 / id 哈希种子洗牌 + correctIndex 重映射）由 `shared/utils/optionOrder.ts` 编排，接入 5.9 选项排序治理。
 
@@ -1365,7 +1351,7 @@ interface DailyRecommendation {
     | Level 全完成 / Level 进度 / 总进度 | 分子与分母都只取 core |
     | 活跃 Level / 续学建议 / 首页统计 / 掌握度 | 只由 core 决定；增补章经理论阶梯或学习路径进入 |
     | 「6-max 补强」计数 | 增补章完成的独立计数（可选、界面标注不影响解锁） |
-    | 完成记录 / 小测成绩 / ELO / SRS / trainingEvents | 增补章照常写入（学习行为真实发生），只是不计入核心进度 |
+    | 完成记录 / 小测成绩 / ELO / SRS / 学习事件 | 增补章照常写入（学习行为真实发生），只是不计入核心进度 |
 
     - `utils/theoryMeta.ts` 增 `isSupplementalChapter` / `getCoreChaptersOfLevel` / `getSupplementalChaptersOfLevel` / `getCoreChapterCount` / `getSupplementalChapterCount`；保留 `getTotalChapterCount` 原语义（总章数）以免影响既有调用方
     - `isLevelUnlockedByCompleted` / `isLevelFullyCompleted` 的 `.every()` 只遍历 core；`getNextChapterSummary`：当前章为 core 时优先同变体下一个 core、无 core 则回退到下一个增补章；当前章为增补章时按扁平顺序取下一章
@@ -1457,10 +1443,11 @@ interface DailyRecommendation {
 
 **学习完成协议**（2026-11 架构治理）
 
-- 外部逐题学习统一调用 `progressCommands.recordLearningAnswer`，完成统一调用 `progressCommands.completeLearning({ action, record?, reviewItems? })`；训练日由 `action` 推导，禁止调用方自传布尔开关。禁止直接 `trainingEvents.emit`、`recordTrainingDay`、`updateElo`、`recordAnswer` 或 SRS 写命令。
-- 协调器位于 `features/progress/utils/completeLearning.ts`，不扩充单 store 写路径；`answerKey` 在有界运行态集合内去重，避免 StrictMode/effect 重放重复副作用。
+- 外部逐题学习统一调用 `progressCommands.recordLearningAnswer`，完成统一调用 `progressCommands.completeLearning`；判别联合要求 record-bearing action 必须带有效 `record`，`review` / `onboarding-drill` / `checkpoint-first` 不得带 record。训练日由 `action` 推导，禁止调用方自传布尔开关。禁止直接 `trainingEvents.emit`、`recordTrainingDay`、`updateElo`、`recordAnswer` 或 SRS 写命令。
+- 协调器位于 `features/progress/utils/completeLearning.ts`，不扩充单 store 写路径；`answerKey` 必须包含每次挂载/会话唯一 token，并在有界运行态集合内去重，只拦截 StrictMode/effect 重放，不吞合法重答。
 - 有效 `TrainingRecord` 才发布事件；空会话不发布、不计训练日。新记录携带 `learningAction`，旧记录缺省视为 legacy-unknown，不从 `mode` 猜测。事件仍由 `trainingEvents` 同步广播，progress bootstrap 订阅后 `addRecord` 并 debounce 检查成就。
-- `features/progress/utils/learningSemantics.ts` 是副作用语义单源：普通训练按题更新 ELO/SRS/Emotion，完成时写 record/训练日；课程首考更新 ELO/Emotion，重考只写练习记录、SRS 与训练日；复习逐题只推进 SRS，复习完成计入当日 Streak，但不写 record/ELO/Emotion。
+- `features/progress/utils/learningSemantics.ts` 是副作用语义单源：普通训练按题更新 ELO/SRS/Emotion，完成时写 record/训练日；课程首考更新 ELO/Emotion，重考只写练习记录、SRS 与训练日；理论 Checkpoint 首轮只写 ELO 与错题 SRS，不写 Emotion/record/训练日；复习逐题只推进已有 SRS，会话打开时冻结队列，完成后计入当日 Streak，但不写 record/ELO/Emotion。
+- 零作答的 Basics 阅读完成不计训练日；`onboarding-drill` 仅用于 onboarding 的真实微训练。课程首考/重考标签由 `recordLessonAttempt` 返回的 `isFirstAttempt` 推导，不再由调用方重复传布尔值。
 - 策略与理论重考都记录真实学习会话，但首次成绩仍是掌握度与 ELO 的唯一来源；“完成”不等于“通过”。
 - 守卫：`src/guards/learningCompletion.guard.test.ts` 锁定完成入口与复习边界。
 
@@ -1713,17 +1700,25 @@ persist(
 ### 6.3 跨模块通信方案
 
 ```
-┌────────────────┐     emit      ┌─────────────────┐     subscribe     ┌──────────────┐
-│ Range Trainer  │──────────────▶│                 │◀──────────────────│ Progress     │
-│ Pot Odds       │──────────────▶│ trainingEvents  │                   │ Store        │
-│ GTO Simulator  │──────────────▶│ (事件总线)       │──────────────────▶│ (自动写入)    │
-│ Puzzle Trainer │──────────────▶│                 │                   │              │
-│ Strategy Acad  │──────────────▶│                 │                   │              │
-└────────────────┘               └─────────────────┘                   └──────────────┘
+┌────────────────┐  recordLearningAnswer / completeLearning  ┌─────────────────────┐
+│ Range Trainer  │──────────────────────────────────────────▶│ progress public API │
+│ Pot Odds       │──────────────────────────────────────────▶│ + learningSemantics │
+│ GTO Simulator  │──────────────────────────────────────────▶│                     │
+│ Puzzle Trainer │──────────────────────────────────────────▶│                     │
+│ Strategy Acad  │──────────────────────────────────────────▶│                     │
+│ Theory Academy │──────────────────────────────────────────▶│                     │
+└────────────────┘                                           └──────────┬──────────┘
+                                                                       │ valid record
+                                                                       ▼
+                                                            ┌─────────────────────┐
+                                                            │ internal events     │
+                                                            │ → progress bootstrap│
+                                                            │ → addRecord / Streak│
+                                                            └─────────────────────┘
 ```
 
-- **发布方**（v2.0 更新）：range-trainer / pot-odds / gto-simulator / puzzle-trainer / strategy-academy 五个模块在会话结束时创建 `TrainingRecord` 并 `emit`；theory-academy（2026-07）在章末小测完成时 emit；hand-history 为复盘工具，合理豁免
-- **订阅方**：progress store 在模块加载时 `subscribe`，自动 `addRecord`（v2.0 新增 id 去重）
+- **发布方**：各训练/课程模块经 `progressCommands.recordLearningAnswer` 逐题记账，会话结束经 `progressCommands.completeLearning` 提交；action 与语义表决定 ELO/SRS/Emotion/训练日。hand-history 为复盘工具，合理豁免。
+- **订阅方**：progress bootstrap 订阅内部 `trainingEvents`，仅接收有效 `TrainingRecord` 并 `addRecord`（按 id 去重）；外部模块不得直接访问事件总线。
 
 ### 6.4 各 Store 数据结构
 
@@ -2167,8 +2162,8 @@ pnpm build    # content:check && tsc -b && vite build
 
 2. 在 `src/app/routes.tsx` 添加路由（lazy import）
 3. 在 `src/layouts/AppLayout.tsx` 添加导航项
-4. 如需跨模块通信，通过 `trainingEvents` 事件总线发布训练结果
-5. Progress store 自动收集，无需额外修改
+4. 如需跨模块通信，经 `progress` 公开 API；逐题学习用 `recordLearningAnswer`，完成用 `completeLearning`
+5. progress 按 action 语义统一编排记录、ELO/SRS/Emotion、训练日与成就，无需模块自行发布事件
 
 ### 13.2 架构边界与扩展触发
 
@@ -2191,8 +2186,8 @@ interface TrainingModule {
 
 新增训练模块只需：
 1. 实现上述接口
-2. 训练结束时 `trainingEvents.emit(record)`
-3. 在 progress 的统计聚合中自动识别新 `module` 标识
+2. 逐题调用 `progressCommands.recordLearningAnswer`，结束时调用 `progressCommands.completeLearning({ action, record })`
+3. 在 `LearningActionKind` / `learningSemantics.ts` 登记副作用语义，并在 progress 统计聚合中识别新 `module` 标识
 
 这使得未来可以轻松添加如 ICM 训练、手牌阅读器、位置意识训练等新模块。
 
@@ -2819,7 +2814,7 @@ flowchart LR
 L4 由 Playwright 自动门禁 + 人工验收共同承担：
 
 - **自动化部分**（`e2e/**/*.test.ts`，配置 `playwright.config.ts`）：跑**生产构建**（`vite preview`，base `/dezhou/`，禁止复用已有预览服务），当前覆盖学习闭环、首页习惯任务、GTO 会话、课程枢纽与来源返回、学院内容按 Level 懒加载、帮助中心检索、移动端底栏与反馈、持久化失败、离线深层路由、Service Worker 升级、设置页与牌局导入；Firefox/WebKit 只跑范围训练、课程返回与 Pages 404 英文深链三条关键闭环。`forbidOnly: true` + `retries: 0`，失败保留 trace / screenshot 作为证据。
-- **仍属人工的部分**（见 §11 已知缺口）：视觉细节与响应式断点、动效、真实滚动、性能感知、跨浏览器（非 Chromium）兼容、部署后的 Pages 环境验证。PR 描述仍需记录“已验证 / 未验证 + 原因”。
+- **仍属人工的部分**（见 §11 已知缺口）：视觉细节与响应式断点、动效、真实滚动、性能感知、真实设备与 Safari/PWA 安装/配额验收、部署后的 Pages 环境验证。Firefox/WebKit 的关键闭环已自动化，但不替代真机兼容验收。PR 描述仍需记录“已验证 / 未验证 + 原因”。
 
 > PR CI 的阻断力依赖仓库分支保护：需把 `CI` workflow 设为 required check；workflow 本身只负责执行与报告。
 
@@ -2831,13 +2826,13 @@ L4 由 Playwright 自动门禁 + 人工验收共同承担：
 | 配置 | `playwright.config.ts`：`testDir: './e2e'`、`testMatch: '**/*.test.ts'`、`forbidOnly: true`、`retries: 0`、`trace: 'retain-on-failure'`、`screenshot: 'only-on-failure'` |
 | 运行目标 | **生产构建**：`webServer` 起 `vite preview --port 4173`（`baseURL` `http://127.0.0.1:4173`，路径一律带 `/dezhou/` 前缀）；`reuseExistingServer: false`，禁止复用可能仍在内存中服务旧构建的已有进程 |
 | 类型检查 | `pnpm typecheck:e2e`（独立 `tsconfig.e2e.json`，strict + `@/*` paths） |
-| 运行 | `pnpm test:e2e`（先校验 `dist/index.html` 存在且不早于构建输入，缺失或陈旧即报错提示 `pnpm build`） |
-| 全链路 | `pnpm verify:e2e` = `verify` → `build` → `size:check` → `test:e2e` |
-| Lint | `pnpm exec eslint e2e playwright.config.ts`（`pnpm lint` 仍只覆盖 `src`） |
+| 运行 | `pnpm test:e2e`（先校验 index/404 一致，再比对构建输入与全部 dist 制品的 `.build-fingerprint` 内容指纹；缺失、陈旧或被修改即报错提示 `pnpm build`） |
+| 全链路 | `pnpm verify:release` = `verify` → `typecheck:e2e` → `lint:e2e` → `build` → `release:check` → `size:check` → `test:e2e`；`verify:e2e` 为兼容别名 |
+| Lint | `pnpm lint:e2e`（`pnpm lint` 仍只覆盖 `src`） |
 | CI 位置 | `.github/workflows/ci.yml`（PR / 非 main push）与 `.github/workflows/deploy.yml`（push main，在上传 Pages 制品**之前**阻断） |
 | 失败证据 | trace / screenshot / HTML 报告落在 `test-results/` 与 `playwright-report/`（已 gitignore），CI 失败时以 `playwright-artifacts` 上传 |
-| 浏览器 | 本机 `pnpm exec playwright install chromium`；CI `pnpm exec playwright install --with-deps chromium` |
-| 本地兜底 | 本机网络无法下载 Playwright Chromium 时，可用 `PLAYWRIGHT_LOCAL_CHANNEL=chrome pnpm test:e2e` 借用系统 Chrome 做一次本地验证（环境变量驱动，CI 不设置，门禁事实源仍是 bundled Chromium） |
+| 浏览器 | 本机与 CI 均安装 `chromium firefox webkit`；CI 使用 `pnpm exec playwright install --with-deps chromium firefox webkit` |
+| 本地兜底 | 本机网络无法下载 Playwright 浏览器时，可用 `PLAYWRIGHT_LOCAL_CHANNEL=chrome pnpm test:e2e` 借用系统 Chrome；该通道只启用 Chromium/移动 Chromium，CI 不设置，仍跑完整三内核矩阵 |
 
 约定：
 
@@ -2950,10 +2945,10 @@ L4 由 Playwright 自动门禁 + 人工验收共同承担：
 | 覆盖率审计 | `pnpm test:coverage` | unit + component v8 报告 | 仅定位缺口，不阻断；结果记录于 CHANGELOG |
 | 提交前 | `pnpm lint` + `pnpm test:guards`（hook 负责 lint 与 agent map；建议手动加跑守卫层） | 快 | 不把 focused 测试 / 守卫清单漂移带进提交 |
 | 推送前 | `pnpm verify` | 全量 | 与 CI 同序列 |
-| E2E（本地） | `pnpm verify:e2e`（或 `pnpm build` + `pnpm test:e2e`） | 生产构建 + Chromium | 学习闭环 / 离线冒烟通过；失败先看 `test-results/` 的 trace |
-| E2E（CI） | `ci.yml` / `deploy.yml` 的 E2E 步骤 | `typecheck:e2e` + E2E lint + `playwright install --with-deps chromium` + `test:e2e` | PR 与发布前必过；deploy 失败即不上传制品 |
-| PR CI | `.github/workflows/ci.yml` | `pnpm verify` + `pnpm build` + `pnpm size:check` | 合并前必过（需在 GitHub 分支保护中设为 required check） |
-| main / 发布 | `.github/workflows/deploy.yml` | 同上门禁 + 部署 | 不通过不部署 |
+| E2E（本地） | `pnpm verify:release`（或 `pnpm build` + `pnpm test:e2e`） | 生产构建 + Chromium / Firefox / WebKit 关键闭环 | 学习闭环 / 离线冒烟通过；失败先看 `test-results/` 的 trace |
+| E2E（CI） | `ci.yml` / `deploy.yml` 统一调用 `verify:release` | verify + E2E 类型/Lint + build + release/size + 三内核 E2E | PR 与发布前必过；deploy 失败即不上传制品 |
+| PR CI | `.github/workflows/ci.yml` | `pnpm verify:release` | 合并前必过（需在 GitHub 分支保护中设为 required check） |
+| main / 发布 | `.github/workflows/deploy.yml` | `pnpm verify:release` + 部署 | 不通过不部署 |
 | 本地排障 | `pnpm verify:parallel` | 并行 + 分级重试 | 仅用于本地基础设施抖动；不得据此判定测试稳定 |
 
 失败处理：

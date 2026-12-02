@@ -67,7 +67,7 @@ src/
 
 ### 关键约束
 
-- **模块间禁止直接引用**：只允许 `shared/`、`progress` 公开 API 或 `trainingEvents`；允许边以 `eslint.config.js` 的 `ALLOWED_CROSS_IMPORTS` 为唯一事实源（收紧只删不加）。
+- **模块间禁止直接引用**：只允许 `shared/` 或 `progress` 公开 API（学习完成统一走 `completeLearning`）；允许边以 `eslint.config.js` 的 `ALLOWED_CROSS_IMPORTS` 为唯一事实源（收紧只删不加）。
 - **shared/ 准入**：被 ≥2 个模块使用才可放入；单消费者代码留在模块内。由 `src/shared/admission-guard.test.ts`（import 图 + 传递闭包）硬校验，规则见 §质量门禁「shared 准入」。
 - **跨模块状态集中 progress**：Streak / ELO / SRS / Emotion / Mentor 五大系统与 QuickDrill 状态（`quickDrillBest` / `quickDrillStreak`）统一在 `src/features/progress/store.ts`，禁止分散。
 - **文件语义归属**：新文件直接放入语义归属模块；已分裂时以唯一消费方为归属方，并同步模块 `AGENTS.md` 与 §跨模块能力归属登记表。
@@ -143,7 +143,7 @@ src/
 - **全局守卫**：i18n 双语对称、静态 key、颜色 token、CSS 颜色、行数棘轮、测试体系自检、文档检查、架构/内容/发布制品、progress 公共入口与学习完成协议；清单见 `src/guards/README.md`。
 - **测试后缀**：`.test.ts` = unit（Node）；`.test.tsx` = component（jsdom）；禁止 `.spec.ts(x)` 与 `__tests__/`。persist store 必须有 `store.persist-shape.test.ts`（version > 1 还须 `store.migrate.test.ts`）。
 - **仓库 / 地图 / 文档**：`repo:check`、`agents:map:check`、`docs:check` 已接入 verify、CI 与 pre-commit。`docs:check` 额外校验内联路径、锚点、`pnpm` 脚本、孤儿文档与文件头新鲜度；历史记录只告警。
-- **E2E（Playwright）**：`pnpm typecheck:e2e` / `pnpm lint:e2e` → `pnpm test:e2e`（校验产物新鲜度后跑 Chromium 全量、移动 Chromium 与 Firefox/WebKit 关键闭环）；`pnpm test:e2e:cross` 可单跑跨浏览器用例。用例只走真实 UI，禁止 `.only` / `.skip` / `.fixme` 与重试变绿。
+- **E2E（Playwright）**：`pnpm typecheck:e2e` / `pnpm lint:e2e` → `pnpm test:e2e`（校验全量构建新鲜度后跑 Chromium 全量、移动 Chromium 与 Firefox/WebKit 关键闭环）；`pnpm test:e2e:cross` 可单跑跨浏览器用例；`PLAYWRIGHT_LOCAL_CHANNEL` 本地兜底只启用 Chromium/移动 Chromium。用例只走真实 UI，禁止 `.only` / `.skip` / `.fixme` 与重试变绿。
 - **浏览器发布门禁**：`pnpm verify:release` = `verify → typecheck:e2e → lint:e2e → build → release:check → size:check → test:e2e`；`verify:e2e` 为其兼容别名。触及路由 / 布局 / 持久化 / 离线的变更必须跑通该链后才可发布。
 - **Feature PR Checklist**：同步所有权与插件技能（模块 `AGENTS.md` / 本文 §Agent 协作）；行为变更补测试（缺陷附回归锁）；课程/题库变更同批过内容守卫；UI/路由改浏览器验证；新增守卫登记 README；新增跨模块边登记白名单；persist schema 变更 version + migrate；`pnpm verify` 全绿。
 
@@ -162,7 +162,7 @@ src/
 - **模块树即所有权**：`src/features/<module>/**` 归该模块；`src/shared/**` 为跨模块层；`src/app/`、`src/layouts/`、`src/i18n/`、`src/guards/`、`src/styles/`、`scripts/` 为平台层；`docs/**`、`README.md` 为文档层。机器事实（入口 / store / i18n / 允许跨模块引用）见 [`docs/agents/MODULE_MAP.md`](docs/agents/MODULE_MAP.md)。
 - **单一写者**：同一文件同一时间只允许一个执行者修改；跨模块变更先定接口契约与唯一写者，再并行。
 - **shared/ 准入**：被 ≥2 个模块使用才可放入；触碰 `src/shared/**` 须由平台视角复核，feature 侧不得自行扩大写域。
-- **禁止越界**：模块间禁止直接引用（只允许 `shared/`、`progress` 公开 API 或 `trainingEvents`）；允许边以 `eslint.config.js` 的 `ALLOWED_CROSS_IMPORTS` 为唯一事实源。
+- **禁止越界**：模块间禁止直接引用（只允许 `shared/` 或 `progress` 公开 API（学习完成统一走 `completeLearning`））；允许边以 `eslint.config.js` 的 `ALLOWED_CROSS_IMPORTS` 为唯一事实源。
 - **就近约束**：模块级红线写在 `src/features/<module>/AGENTS.md` 或 `src/shared/AGENTS.md`，不得与本文冲突。
 
 ### 新增页面/组件标准路径（Workflow 单源）
@@ -181,7 +181,7 @@ src/
 #### 新增模块
 
 1. 建 `src/features/<module>/`：至少 `components/`、`store.ts`、`types.ts`、`index.ts`；纯静态模块可豁免 store 并在模块 `AGENTS.md` 或 `index.ts` 头注释声明。
-2. 实现只改本模块；跨模块走 `shared/`、progress 公开 API 或 `trainingEvents`；新增 shared 须满足 ≥2 模块消费。
+2. 实现只改本模块；跨模块走 `shared/` 或 progress 公开 API（学习完成统一走 `completeLearning`）；新增 shared 须满足 ≥2 模块消费。
 3. i18n：同步 `src/i18n/moduleRegistry.ts` 的 `I18nModuleKey` / `ALL_MODULES` / `FEATURE_GROUPS`；新增 zh/en locale；仅首屏必需才加入 `CORE_MODULES`。
 4. 路由：在 `src/app/routes.tsx` 用 `React.lazy()` + `<LazyWrapper>` 注册；平台层文件先确认唯一写者。
 5. 测试：按下方「新增或修改测试」执行；persist store 必须有 `store.persist-shape.test.ts`（version > 1 还需 `store.migrate.test.ts`）。

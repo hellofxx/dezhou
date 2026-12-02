@@ -120,7 +120,7 @@
 | 功能覆盖 | 使用 ≥ 2 个训练模块的用户占比 | ≥ 50% | 模块覆盖去重 |
 | 成就解锁 | 至少解锁 1 个成就的用户占比 | ≥ 60% | 成就系统数据 |
 
-> **度量口径**：所有指标基于本地训练事件统计，无服务端埋点；"训练完成"定义以 `progress` 模块的训练记录（trainingEvents）为唯一事实源。
+> **度量口径**：所有指标基于本地训练记录统计，无服务端埋点；"训练完成"定义以 `progress` 模块经 `completeLearning` 提交的有效 `TrainingRecord` 为唯一事实源。
 
 ---
 
@@ -1210,12 +1210,12 @@
 
 ### 9.1 质量门禁（持续强制）
 
-- `pnpm verify`（typecheck → lint → repo:check → docs:check → agents:map:check → test，串行短路；唯一事实源为 `package.json` 的 `verify` script）必须全绿后方可发布
+- `pnpm verify`（arch:check → content:check → typecheck → lint → repo:check → docs:check → agents:map:check → test，串行短路；唯一事实源为 `package.json` 的 `verify` script）必须全绿后方可发布
 - 类型检查 exit 0（TypeScript strict + `noUncheckedIndexedAccess`）
 - lint exit 0（`no-restricted-imports` 模块边界 + `no-explicit-any`）
 - 仓库卫生、文档链接/路径/新鲜度、模块地图与全量测试均 exit 0；测试含 i18n 双语键对称、静态 key 引用、UI 颜色合规与各模块数据完整性守卫
 - `pnpm build` 成功产出 `dist/`，预发布用 `pnpm preview` 冒烟
-- 触及路由 / 布局 / 持久化 / 离线的变更必须通过 `pnpm verify:e2e`（verify → build → size:check → test:e2e）浏览器发布门禁
+- 触及路由 / 布局 / 持久化 / 离线的变更必须通过 `pnpm verify:release`（verify → typecheck:e2e → lint:e2e → build → release:check → size:check → test:e2e）浏览器发布门禁
 - 发布流程定义以 CI 工作流（`.github/workflows/`）为唯一事实源
 
 ### 9.2 可验证交付标准

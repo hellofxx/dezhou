@@ -48,7 +48,7 @@ PokerLab 是单人、长期使用的德州扑克训练工具，部署在 GitHub 
 
 - 每个 feature 自包含：`components/` / `hooks/` / `utils/` / `data/` / `store.ts` / `types.ts` / `index.ts`（纯静态模块可豁免 store）。
 - `shared/` 只接收被 ≥2 个模块使用的代码；单模块代码留在模块内。
-- 跨模块只允许两种通道：引用 `progress` 的公开 API，或经 `trainingEvents` 事件总线；允许边清单以 `eslint.config.js` 的 `ALLOWED_CROSS_IMPORTS` 为唯一事实源，收紧时只删不加。
+- 跨模块只允许 `shared/` 与 `progress` 公开 API；自 ADR-0005 起 `trainingEvents` 收敛为 progress 内部实现，不再作为外部模块通道。允许边清单以 `eslint.config.js` 的 `ALLOWED_CROSS_IMPORTS` 为唯一事实源，收紧时只删不加。
 - 数据源采用注册表倒置（`academyDataSourceRegistry` / `achievementRegistry`），避免 progress 反向依赖学院模块。
 - 每个 feature 与模块 `AGENTS.md`（或 `index.ts` 头注释）1:1 绑定职责说明；模块增删同步 `docs/agents/MODULE_MAP.md`。
 
@@ -145,8 +145,8 @@ PokerLab 是单人、长期使用的德州扑克训练工具，部署在 GitHub 
 ### Decision
 
 - 外部逐题学习统一调用 `progressCommands.recordLearningAnswer`，完成统一调用 `progressCommands.completeLearning`；训练日由 action 推导，禁止 feature 直接 `trainingEvents.emit`、`recordTrainingDay`、`updateElo`、`recordAnswer` 或 SRS 写命令。
-- 协调器放在 progress 内部独立模块，不扩充单 store 持久化写路径；`answerKey` 运行态去重，有效 `TrainingRecord` 才发布事件并携带 `learningAction`。
-- `learningSemantics.ts` 定义首考、练习、复习的副作用矩阵；重考记录真实学习会话，但 ELO/掌握度仍只认首次成绩；复习逐题只推进 SRS，复习完成按 PRD 计入当日 Streak。
+- 协调器放在 progress 内部独立模块，不扩充单 store 持久化写路径；`answerKey` 必须含每次挂载/会话唯一 token，在有界运行态集合内只去重 StrictMode/effect 重放；有效 `TrainingRecord` 才发布事件并携带 `learningAction`。
+- `learningSemantics.ts` 定义首考、练习、复习的副作用矩阵；重考记录真实学习会话，但 ELO/掌握度仍只认首次成绩；理论 Checkpoint 首轮只写 ELO 与错题 SRS；复习逐题只推进已有 SRS，会话冻结题目快照，完成后按 PRD 计入当日 Streak。
 - 学习完成守卫与表驱动测试锁定入口和语义边界。
 
 ### Consequences
