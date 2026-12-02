@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render } from '@testing-library/react';
+import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import ReviewSession from './ReviewSession';
-import { useProgressStore } from '../../store';
+import { DEFAULT_STREAK_STATE, useProgressStore } from '../../store';
 import { progressCommands } from '../../api';
-import type { ReviewItem } from '@/shared/utils/spacedRepetition';
+import { getTodayReviewItems, getTodayString, type ReviewItem } from '@/shared/utils/spacedRepetition';
 import { trainingEvents } from '@/features/progress/utils/completeLearning';
 import type { TrainingRecord } from '@/shared/types/training';
 
@@ -78,10 +78,31 @@ function renderSession(items: ReviewItem[]) {
   return { ...view, onOpenChange };
 }
 
+/** 复刻 JourneyHome：父组件随 store 实时派生 initialItems。 */
+function LiveReviewHarness({
+  open,
+  onOpenChange,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}) {
+  const reviewItems = useProgressStore((s) => s.reviewItems);
+  return (
+    <ReviewSession
+      open={open}
+      onOpenChange={onOpenChange}
+      initialItems={getTodayReviewItems(reviewItems)}
+    />
+  );
+}
+
 afterEach(() => {
   cleanup();
-  useProgressStore.setState({ reviewItems: [] });
   vi.restoreAllMocks();
+  useProgressStore.setState({
+    reviewItems: [],
+    streak: { ...DEFAULT_STREAK_STATE },
+  });
 });
 
 describe('ReviewSession 空态', () => {
@@ -215,5 +236,95 @@ describe('ReviewSession 退化自评与队列推进', () => {
 
     fireEvent.click(getByText('确认'));
     expect(onOpenChange).toHaveBeenCalledWith(false);
+  });
+});
+
+describe('ReviewSession 会话快照', () => {
+  it('缺省 initialItems 时冻结 store 队列，单题答后仍可完成并记训练日', () => {
+    const completeLearning = vi.spyOn(progressCommands, 'completeLearning');
+    useProgressStore.setState({
+      reviewItems: [mcItem('live-single')],
+      streak: { ...DEFAULT_STREAK_STATE },
+    });
+    const { baseElement, getByText, queryByText } = render(
+      <ReviewSession open onOpenChange={vi.fn()} />,
+    );
+
+    fireEvent.click(getByText('加注'));
+
+    expect(storedItem('live-single')?.nextReviewDate).not.toBe('2026-01-01');
+    expect(queryByText('今天没有待复习的内容，下次训练后再来吧！')).toBeNull();
+    expect(queryByText('完成复习')).not.toBeNull();
+    expect(completeLearning).not.toHaveBeenCalled();
+
+    fireEvent.click(getByText('完成复习'));
+
+    expect(completeLearning).toHaveBeenCalledTimes(1);
+    expect(completeLearning).toHaveBeenCalledWith({ action: 'review' });
+    expect(useProgressStore.getState().streak).toMatchObject({
+      currentStreak: 1,
+      lastTrainingDate: getTodayString(),
+    });
+    expect(baseElement.textContent).toContain('总题数1');
+  });
+
+  it('生产式实时 initialItems 不收缩，多题必须答完快照全部题才可完成', () => {
+    const completeLearning = vi.spyOn(progressCommands, 'completeLearning');
+    const items = [
+      selfEvalItem('live-q1'),
+      { ...selfEvalItem('live-q2'), metadata: { front: '什么是冷跟注？', back: '不开池直接跟注' } },
+    ];
+    useProgressStore.setState({ reviewItems: items });
+    const { baseElement, getByText, queryByText } = render(
+      <LiveReviewHarness open onOpenChange={vi.fn()} />,
+    );
+
+    fireEvent.click(getByText('显示答案'));
+    fireEvent.click(getByText('记得'));
+
+    expect(queryByText('完成复习')).toBeNull();
+    expect(queryByText('下一题')).not.toBeNull();
+    expect(completeLearning).not.toHaveBeenCalled();
+
+    fireEvent.click(getByText('下一题'));
+    expect(baseElement.textContent).toContain('2 / 2');
+    expect(baseElement.textContent).toContain('什么是冷跟注？');
+    expect(queryByText('完成复习')).toBeNull();
+
+    fireEvent.click(getByText('显示答案'));
+    fireEvent.click(getByText('不记得'));
+    expect(queryByText('完成复习')).not.toBeNull();
+    expect(completeLearning).not.toHaveBeenCalled();
+
+    fireEvent.click(getByText('完成复习'));
+    expect(completeLearning).toHaveBeenCalledTimes(1);
+    expect(baseElement.textContent).toContain('总题数2');
+  });
+
+  it('关闭重开时重新冻结最新队列并重置作答状态', () => {
+    const onOpenChange = vi.fn();
+    useProgressStore.setState({ reviewItems: [mcItem('before-close')] });
+    const view = render(<LiveReviewHarness open onOpenChange={onOpenChange} />);
+
+    fireEvent.click(view.getByText('加注'));
+    expect(view.queryByText('完成复习')).not.toBeNull();
+
+    view.rerender(<LiveReviewHarness open={false} onOpenChange={onOpenChange} />);
+    act(() => {
+      useProgressStore.setState({
+        reviewItems: [{
+          ...mcItem('after-reopen'),
+          metadata: {
+            ...mcItem('after-reopen').metadata,
+            front: '重开后的新题',
+          },
+        }],
+      });
+    });
+    view.rerender(<LiveReviewHarness open onOpenChange={onOpenChange} />);
+
+    expect(view.baseElement.textContent).toContain('重开后的新题');
+    expect(view.baseElement.textContent).toContain('1 / 1');
+    expect(view.queryByText('完成复习')).toBeNull();
   });
 });

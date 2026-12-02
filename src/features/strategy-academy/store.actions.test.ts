@@ -156,11 +156,11 @@ describe('strategy-academy store actions', () => {
   it('quick-drill 完成保留 reviewItems 回写并标记统一学习动作', async () => {
     const { useAcademyStore, trainingEvents } = await load();
     const { useProgressStore } = await import('@/features/progress/store');
-    useProgressStore.setState({ reviewItems: [] });
     const reviewItem = createReviewItem('odds:quick-review', '赔率复习', 'odds', {
       source: 'odds',
       front: 'odds.front',
     });
+    useProgressStore.setState({ reviewItems: [{ ...reviewItem, interval: 1 }] });
     const received: TrainingRecord[] = [];
     const unsubscribe = trainingEvents.subscribe((record) => received.push(record));
 
@@ -194,26 +194,38 @@ describe('strategy-academy store actions', () => {
     expect(results.some((r) => r.lessonId === 'seed-0')).toBe(false);
   });
 
-  it('基础入门步骤推进 / 不伪造训练记录 / 重置', async () => {
+  it('基础入门步骤推进 / 不伪造训练记录 / 不计训练日或 Streak / 重置', async () => {
     const { useAcademyStore, trainingEvents } = await load();
+    const { useProgressStore } = await import('@/features/progress/store');
     const received: TrainingRecord[] = [];
     const unsubscribe = trainingEvents.subscribe((record) => received.push(record));
+    const streakBefore = useProgressStore.getState().streak;
+    const trainingDaySpy = vi.spyOn(useProgressStore.getState(), 'recordTrainingDay');
+    const achievementsSpy = vi.spyOn(useProgressStore.getState(), 'checkAchievements');
 
-    useAcademyStore.getState().updateBasicsStep(3);
-    expect(useAcademyStore.getState().basicsProgress.currentStep).toBe(3);
+    try {
+      useAcademyStore.getState().updateBasicsStep(3);
+      expect(useAcademyStore.getState().basicsProgress.currentStep).toBe(3);
 
-    useAcademyStore.getState().completeBasics();
-    unsubscribe();
-    const basics = useAcademyStore.getState().basicsProgress;
-    expect(basics.completed).toBe(true);
-    expect(basics.completedAt).toBe(Date.now());
-    expect(received).toEqual([]);
+      useAcademyStore.getState().completeBasics();
+      const basics = useAcademyStore.getState().basicsProgress;
+      expect(basics.completed).toBe(true);
+      expect(basics.completedAt).toBe(Date.now());
+      expect(received).toEqual([]);
+      expect(trainingDaySpy).not.toHaveBeenCalled();
+      expect(achievementsSpy).not.toHaveBeenCalled();
+      expect(useProgressStore.getState().streak).toEqual(streakBefore);
 
-    useAcademyStore.getState().resetBasics();
-    expect(useAcademyStore.getState().basicsProgress).toEqual({
-      currentStep: 0,
-      completed: false,
-    });
+      useAcademyStore.getState().resetBasics();
+      expect(useAcademyStore.getState().basicsProgress).toEqual({
+        currentStep: 0,
+        completed: false,
+      });
+    } finally {
+      unsubscribe();
+      trainingDaySpy.mockRestore();
+      achievementsSpy.mockRestore();
+    }
   });
 
   it('recordPracticeResult 只维护自适应难度窗口，recentPracticeResults 只保留最近 50 条', async () => {

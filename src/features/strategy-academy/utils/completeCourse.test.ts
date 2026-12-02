@@ -151,7 +151,7 @@ describe('completeCourse：题级 SRS 与尝试记录（P0 学习闭环）', () 
     expect(ids).toContain('drill-outs');
   });
 
-  it('首考与练习完成分别标记 learningAction，并保留本次错题复习项', async () => {
+  it('首考与重复完成分别标记 course-first/course-practice，并保留本次错题复习项', async () => {
     const { completeCourse, useProgressStore, useAcademyStore, trainingEvents } = await loadStores();
     const lesson = makeLesson({ quiz });
     const emitted: TrainingRecord[] = [];
@@ -174,7 +174,6 @@ describe('completeCourse：题级 SRS 与尝试记录（P0 学习闭环）', () 
       wrongQuestionIds: ['q2'],
       correctCount: 1,
       totalQuestions: 2,
-      isPractice: true,
     });
     unsubscribe();
 
@@ -200,7 +199,7 @@ describe('completeCourse：题级 SRS 与尝试记录（P0 学习闭环）', () 
     const trainingDaySpy = vi.spyOn(useProgressStore.getState(), 'recordTrainingDay');
 
     completeCourse({ lessonId: lesson.id, score: 100, mode: 'quiz', lesson, wrongQuestionIds: [], totalQuestions: 2 });
-    completeCourse({ lessonId: lesson.id, score: 50, mode: 'quiz', lesson, wrongQuestionIds: ['q1'], correctCount: 1, totalQuestions: 2, isPractice: true });
+    completeCourse({ lessonId: lesson.id, score: 50, mode: 'quiz', lesson, wrongQuestionIds: ['q1'], correctCount: 1, totalQuestions: 2 });
 
     expect(trainingDaySpy).toHaveBeenCalledTimes(2);
     trainingDaySpy.mockRestore();

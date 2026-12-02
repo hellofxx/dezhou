@@ -1,9 +1,6 @@
 /**
- * P1-3.5: 复习模式会话组件（Dialog-based）。
- *
- * 按 ReviewItem.metadata 渲染多选、自评或退化自评；逐题经 processReview 计算 SRS，
- * 再走统一学习入口，完成后仅记训练日并展示总结。label / front / back / options
- * 均为语言中立的 i18n key，缺失翻译包时由 useEnsureReviewSourceI18n 按需补加载。
+ * Dialog 复习会话：打开时冻结题目快照，逐题经 processReview 与统一学习入口记账。
+ * label / front / back / options 为 i18n key，缺失翻译包时按需补加载。
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState, useId } from 'react';
@@ -32,7 +29,6 @@ interface ReviewSessionProps {
   initialItems?: ReviewItem[];
 }
 
-/** 分类标签颜色 */
 const CATEGORY_COLORS: Record<string, string> = {
   strategy: 'text-[var(--poker-indigo-bright)] bg-[var(--poker-indigo)]/15',
   range: 'text-[var(--poker-info)] bg-[var(--poker-info-bg)]',
@@ -41,7 +37,6 @@ const CATEGORY_COLORS: Record<string, string> = {
   theory: 'text-[var(--poker-frost)] bg-[var(--poker-frost-bg)]',
 };
 
-// PROG-04：存 i18n key（review.category.*），渲染时 t() 解析
 const CATEGORY_LABELS: Record<string, string> = {
   strategy: 'review.category.strategy',
   range: 'review.category.range',
@@ -65,17 +60,20 @@ export default function ReviewSession({ open, onOpenChange, initialItems }: Revi
   const reviewSessionId = useId();
   const storeReviewItems = useProgressStore((s) => s.reviewItems);
 
-  // 实时读取今日待复习项；initialItems 优先（外部门控已确定快照）
-  const todayItems = useMemo(() => {
+  const liveItems = useMemo(() => {
     if (initialItems && initialItems.length > 0) return initialItems;
     return getTodayReviewItems(storeReviewItems);
   }, [initialItems, storeReviewItems]);
+  const liveItemsRef = useRef(liveItems);
+  const [todayItems, setTodayItems] = useState<readonly ReviewItem[]>(liveItems);
+  useEffect(() => {
+    liveItemsRef.current = liveItems;
+  }, [liveItems]);
 
   // front / back / label 存的是跨模块 i18n key，本组件渲染于 Dashboard 路由（其分组不含这些包）
   // → 按需补加载，注入后由 bindI18nStore:'added' 触发重渲染，t() 即命中译文
   useEnsureReviewSourceI18n(todayItems);
 
-  // 会话状态
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<AnswerRecord[]>([]);
   const [showAnswer, setShowAnswer] = useState(false); // 自评模式：是否已显示答案
@@ -88,6 +86,7 @@ export default function ReviewSession({ open, onOpenChange, initialItems }: Revi
   // 重置会话状态（每次打开时）
   useEffect(() => {
     if (open) {
+      setTodayItems(liveItemsRef.current);
       setCurrentIndex(0);
       setAnswers([]);
       setShowAnswer(false);
@@ -112,7 +111,7 @@ export default function ReviewSession({ open, onOpenChange, initialItems }: Revi
   // 提交一题的答案（多选或自评共用）
   const submitAnswer = useCallback(
     (isCorrect: boolean) => {
-      if (!currentItem) return;
+      if (!currentItem || answers.length > currentIndex) return;
       const timeTakenMs = Date.now() - questionStartRef.current;
 
       // quality 评分：答对+快→5，答对→4，答错→1（自评"记得"=5，"不记得"=1）
@@ -129,7 +128,7 @@ export default function ReviewSession({ open, onOpenChange, initialItems }: Revi
         { itemId: currentItem.id, isCorrect, timeTakenMs },
       ]);
     },
-    [currentItem, recordLearningAnswer, reviewSessionId]
+    [answers.length, currentIndex, currentItem, recordLearningAnswer, reviewSessionId]
   );
 
   // 多选题：点击选项
@@ -155,13 +154,13 @@ export default function ReviewSession({ open, onOpenChange, initialItems }: Revi
 
   // 下一题 / 完成
   const handleNext = useCallback(() => {
-    if (currentIndex + 1 >= totalCount) {
+    if (answers.length >= totalCount) {
       if (completedRef.current) return;
       completedRef.current = true; completeLearning({ action: 'review' }); setIsFinished(true);
     } else {
       setCurrentIndex((i) => i + 1);
     }
-  }, [currentIndex, totalCount, completeLearning]);
+  }, [answers.length, totalCount, completeLearning]);
 
   // 关闭 Dialog
   const handleClose = useCallback(() => {
@@ -180,7 +179,6 @@ export default function ReviewSession({ open, onOpenChange, initialItems }: Revi
     return 'minimal';
   })();
 
-  // 多选题反馈状态
   const hasAnswered = selectedOption !== null;
   const correctOptionIdx = currentItem?.metadata?.options?.findIndex((o) => o.isCorrect) ?? -1;
 
@@ -265,7 +263,7 @@ export default function ReviewSession({ open, onOpenChange, initialItems }: Revi
   }
 
   // 主复习界面
-  const progressPercent = totalCount > 0 ? ((currentIndex + (hasAnswered || showAnswer ? 1 : 0)) / totalCount) * 100 : 0;
+  const progressPercent = totalCount > 0 ? (answers.length / totalCount) * 100 : 0;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -285,7 +283,6 @@ export default function ReviewSession({ open, onOpenChange, initialItems }: Revi
           </DialogDescription>
         </DialogHeader>
 
-        {/* 进度条 */}
         <div className="h-1.5 bg-[var(--walnut-raised)] rounded-full overflow-hidden">
           <motion.div
             className="h-full bg-gradient-to-r from-[var(--brass)] to-[var(--poker-info)] rounded-full"
@@ -313,7 +310,6 @@ export default function ReviewSession({ open, onOpenChange, initialItems }: Revi
                 </span>
               </div>
 
-              {/* 题干 */}
               <div className="p-3 rounded-lg bg-[var(--walnut-raised)]/30 border border-[var(--walnut-border)]/40">
                 <p className="text-sm text-[var(--ivory)] leading-relaxed">
                   {currentItem.metadata?.front
@@ -383,7 +379,6 @@ export default function ReviewSession({ open, onOpenChange, initialItems }: Revi
                   exit={{ opacity: 0, y: -8 }}
                   className="space-y-2"
                 >
-                  {/* 答案区域 */}
                   {showAnswer ? (
                     <div className="p-3 rounded-lg bg-[var(--brass)]/10 border border-[var(--brass)]/30">
                       <div className="text-[10px] uppercase tracking-wider text-[var(--brass-bright)] mb-1">
@@ -467,13 +462,12 @@ export default function ReviewSession({ open, onOpenChange, initialItems }: Revi
               )}
             </AnimatePresence>
 
-            {/* 下一题按钮（仅在已答题后出现） */}
             {(hasAnswered || (showAnswer && answers.length > currentIndex)) && (
               <Button
                 onClick={handleNext}
                 className="w-full bg-[var(--brass-fill)] text-[var(--brass-fill-ink)] hover:[background:var(--brass-fill-gradient-hover)]"
               >
-                {currentIndex + 1 >= totalCount
+                {answers.length >= totalCount
                   ? t('review.finish', { defaultValue: '完成复习' })
                   : t('review.next', { defaultValue: '下一题' })}
                 <ArrowRight className="w-4 h-4 ml-1" />

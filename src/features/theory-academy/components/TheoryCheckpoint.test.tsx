@@ -187,23 +187,27 @@ describe('TheoryCheckpoint 提交口径', () => {
     }
   }
 
-  it('首次检查：写记录 + 12 题逐题更新 ELO，不变更 completedChapters', async () => {
+  it('首次检查：写记录 + 逐题 ELO/错题 SRS，Emotion/题量不变且不改 completedChapters', async () => {
     await renderAndStart();
     const completedBefore = [...useTheoryStore.getState().progress.completedChapters];
     const eloBefore = gamesPlayed();
+    const emotionBefore = useProgressStore.getState().emotion;
     const t3UnlockedBefore = useTheoryStore.getState().isTheoryLevelUnlocked('t3');
     const questions = await expectedQuestions(1);
+    const wrongMask = questions.map((_item, index) => index === 0);
 
-    await answerAll(
-      questions,
-      questions.map(() => false),
-    );
+    await answerAll(questions, wrongMask);
 
     const record = useTheoryStore.getState().progress.checkpoints?.t1;
+    const expectedScore = Math.round(((questions.length - 1) / questions.length) * 100);
     expect(record?.attempts).toBe(1);
-    expect(record?.lastScore).toBe(100);
+    expect(record?.lastScore).toBe(expectedScore);
     expect(record?.questionIds).toHaveLength(questions.length);
     expect(gamesPlayed()).toBe(eloBefore + questions.length);
+    expect(useProgressStore.getState().emotion).toEqual(emotionBefore);
+    expect(useProgressStore.getState().emotion.dailyQuestionsAnswered)
+      .toBe(emotionBefore.dailyQuestionsAnswered);
+    expect(reviewItemIds()).toContain(`theory:${questions[0]!.question.id}`);
     expect(useTheoryStore.getState().progress.completedChapters).toEqual(completedBefore);
     expect(useTheoryStore.getState().isTheoryLevelUnlocked('t3')).toBe(t3UnlockedBefore);
     expect(container.textContent).toContain(t('theory.checkpoint.noCertificate'));

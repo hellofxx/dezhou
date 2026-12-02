@@ -58,6 +58,13 @@ export const LEARNING_ACTION_SEMANTICS: Record<LearningActionKind, LearningActio
     srs: 'wrong-answers',
     emotion: false,
   },
+  'checkpoint-first': {
+    record: false,
+    trainingDay: false,
+    elo: 'first-attempt',
+    srs: 'wrong-answers',
+    emotion: false,
+  },
   review: {
     record: false,
     trainingDay: true,

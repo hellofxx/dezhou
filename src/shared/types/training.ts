@@ -8,6 +8,7 @@ export type LearningActionKind =
   | 'course-practice'
   | 'theory-first'
   | 'theory-practice'
+  | 'checkpoint-first'
   | 'review'
   | 'onboarding-drill';
 

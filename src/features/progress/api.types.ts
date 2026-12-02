@@ -43,21 +43,35 @@ export interface ProgressReadModel {
 /** onboarding 四维定位能力（ELO 播种输入） */
 export type OnboardingAbility = OnboardingState['initialAbility'];
 
-export interface LearningAnswerInput {
+interface LearningAnswerInputBase {
   action: LearningActionKind;
   answerKey: string;
   isCorrect: boolean;
   timeTakenMs?: number;
-  eloDimension?: EloDimension;
-  difficulty?: number;
   reviewItem?: ReviewItem;
 }
 
-export interface LearningCompletionInput {
-  action: LearningActionKind;
-  record?: TrainingRecord;
+export type LearningAnswerInput = LearningAnswerInputBase & (
+  | { eloDimension: EloDimension; difficulty: number }
+  | { eloDimension?: never; difficulty?: never }
+);
+
+type RecordBearingLearningAction = Exclude<
+  LearningActionKind,
+  'checkpoint-first' | 'review' | 'onboarding-drill'
+>;
+
+interface LearningCompletionInputBase {
   reviewItems?: ReviewItem[];
 }
+
+export type LearningCompletionInput = LearningCompletionInputBase & (
+  | { action: RecordBearingLearningAction; record: TrainingRecord }
+  | {
+      action: 'checkpoint-first' | 'review' | 'onboarding-drill';
+      record?: never;
+    }
+);
 
 /** progress 对外业务命令：仅委托既有 action，不复制业务规则。 */
 export interface ProgressCommands {
