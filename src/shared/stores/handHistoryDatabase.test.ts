@@ -39,10 +39,18 @@ function openRequest(handler: 'onblocked' | 'onerror', error?: unknown): IDBOpen
   return request as unknown as IDBOpenDBRequest;
 }
 
-function mockTransactionDatabase(outcome: 'complete' | 'error' | 'abort' | 'cursor-error'): void {
+function mockTransactionDatabase(
+  outcome: 'complete' | 'error' | 'abort' | 'cursor-error',
+  failure?: { put?: unknown; abort?: unknown },
+): void {
   vi.spyOn(indexedDB, 'open').mockImplementation(() => {
+    let putCalls = 0;
     const objectStore = {
-      put: () => ({}),
+      put: () => {
+        putCalls += 1;
+        if (putCalls === 2 && failure?.put !== undefined) throw failure.put;
+        return {};
+      },
       delete: () => ({}),
       clear: () => ({}),
       openCursor: () => {
@@ -67,6 +75,9 @@ function mockTransactionDatabase(outcome: 'complete' | 'error' | 'abort' | 'curs
           oncomplete: null,
           onerror: null,
           onabort: null,
+          abort: () => {
+            if (failure?.abort !== undefined) throw failure.abort;
+          },
           objectStore: () => objectStore,
         };
         if (outcome !== 'cursor-error') {
@@ -182,6 +193,25 @@ describe('hand-history IndexedDB 游标与事务', () => {
 
     await database.clearHandHistoryRecords();
     expect(await database.readAllHandHistoryRecords()).toEqual([]);
+  });
+
+  it('批量 put 同步抛错时 abort 已排队写入，原错误 reject 且读取为空', async () => {
+    const abort = vi.spyOn(IDBTransaction.prototype, 'abort');
+
+    await expect(database.putHandHistoryRecords([{ id: 'valid' }, {}])).rejects.toMatchObject({
+      name: 'DataError',
+    });
+
+    expect(abort).toHaveBeenCalledTimes(1);
+    await expect(database.readAllHandHistoryRecords()).resolves.toEqual([]);
+  });
+
+  it('abort 自身抛错不覆盖原始 put 错误', async () => {
+    const writeError = new DOMException('invalid hand', 'DataError');
+    const abortError = new DOMException('abort failed', 'AbortError');
+    mockTransactionDatabase('complete', { put: writeError, abort: abortError });
+
+    await expect(database.putHandHistoryRecords([{ id: 'h1' }, {}])).rejects.toBe(writeError);
   });
 
   it('游标请求 error 时 reject', async () => {
