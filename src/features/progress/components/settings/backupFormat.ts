@@ -4,7 +4,7 @@
  * 纯函数，无 React / store 依赖；导入策略在此收口：
  * - 训练记录逐条校验关键字段与数值范围；
  * - settings / preferences 只接受白名单字段，未知字段丢弃、非法值忽略；
- * - hands 由调用方独立处理（IndexedDB），解析阶段只过滤对象项。
+ * - hands 由调用方独立处理（IndexedDB），解析阶段只保留带非空字符串 id 的对象项。
  */
 import { MENTOR_PROFILES } from '@/shared/types/mentor';
 import type { MentorStyle } from '@/shared/types/mentor';
@@ -51,6 +51,10 @@ export interface BackupPreferences {
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function isBackupHand(value: unknown): value is BackupHand {
+  return isPlainObject(value) && typeof value.id === 'string' && value.id.trim() !== '';
 }
 
 function isFiniteNumber(value: unknown): value is number {
@@ -118,7 +122,7 @@ export function sanitizeImportedPreferences(value: unknown): BackupPreferences {
 export function readBackupPayload(raw: unknown): BackupPayload | null {
   if (!isPlainObject(raw)) return null;
   const records = Array.isArray(raw.records) ? raw.records : [];
-  const hands = Array.isArray(raw.hands) ? raw.hands.filter(isPlainObject) : [];
+  const hands = Array.isArray(raw.hands) ? raw.hands.filter(isBackupHand) : [];
   const hasSettings = isPlainObject(raw.settings);
   const hasPreferences = isPlainObject(raw.preferences);
   if (records.length === 0 && hands.length === 0 && !hasSettings && !hasPreferences) return null;
