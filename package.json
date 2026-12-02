@@ -18,7 +18,7 @@
     "typecheck:e2e": "node node_modules/typescript/bin/tsc -p tsconfig.e2e.json",
     "lint:e2e": "eslint e2e playwright.config.ts",
     "test:e2e": "node e2e/require-build.mjs && playwright test",
-    "test:e2e:cross": "playwright test e2e/cross-browser.test.ts --project=firefox --project=webkit",
+    "test:e2e:cross": "node e2e/require-build.mjs && playwright test e2e/cross-browser.test.ts --project=firefox --project=webkit",
     "arch:check": "node scripts/check-architecture.mjs",
     "release:check": "node scripts/check-release.mjs",
     "size:check": "node scripts/check-bundle-size.mjs",

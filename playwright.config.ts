@@ -40,14 +40,27 @@ export default defineConfig({
     // 应用默认语言为 zh（i18n config lng: 'zh'），断言依赖真实中文文案
     locale: 'zh-CN',
   },
-  projects: [
+  projects: selectProjects(localChannel),
+  webServer: {
+    // base 为 '/dezhou/'（vite.config.ts），测试路径一律带 /dezhou/ 前缀
+    command: `pnpm exec vite preview --host ${HOST} --port ${PORT} --strictPort`,
+    url: `${BASE_URL}/dezhou/`,
+    // 禁止复用已有预览服务：进程可能仍在内存中服务旧构建，导致验收对象与 dist 不一致
+    reuseExistingServer: false,
+    timeout: 120_000,
+  },
+});
+
+/** 本地系统 Chrome 兜底不要求额外安装 Firefox / WebKit；CI 未设置通道时保留完整矩阵。 */
+export function selectProjects(channel: string | undefined) {
+  const chromiumProjects = [
     {
       name: 'chromium',
       // 移动视口与跨浏览器闭环各自独占文件；离线 / 升级仍只跑 Chromium。
       testIgnore: ['**/mobile.test.ts', '**/cross-browser.test.ts'],
       use: {
         ...devices['Desktop Chrome'],
-        ...(localChannel ? { channel: localChannel } : {}),
+        ...(channel ? { channel } : {}),
       },
     },
     {
@@ -56,9 +69,11 @@ export default defineConfig({
       testMatch: '**/mobile.test.ts',
       use: {
         ...devices['Pixel 7'],
-        ...(localChannel ? { channel: localChannel } : {}),
+        ...(channel ? { channel } : {}),
       },
     },
+  ];
+  const crossBrowserProjects = [
     {
       // 关键学习闭环跨 Gecko 内核；不扩散到离线 / 升级等 Chromium-only 用例。
       name: 'firefox',
@@ -71,13 +86,6 @@ export default defineConfig({
       testMatch: '**/cross-browser.test.ts',
       use: { ...devices['Desktop Safari'] },
     },
-  ],
-  webServer: {
-    // base 为 '/dezhou/'（vite.config.ts），测试路径一律带 /dezhou/ 前缀
-    command: `pnpm exec vite preview --host ${HOST} --port ${PORT} --strictPort`,
-    url: `${BASE_URL}/dezhou/`,
-    // 禁止复用已有预览服务：进程可能仍在内存中服务旧构建，导致验收对象与 dist 不一致
-    reuseExistingServer: false,
-    timeout: 120_000,
-  },
-});
+  ];
+  return [...chromiumProjects, ...(channel ? [] : crossBrowserProjects)];
+}
