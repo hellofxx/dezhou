@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -103,6 +104,15 @@ export function validateRelease(distDir) {
   }
   if (JSON.stringify(precache) !== JSON.stringify([...new Set(precache)].toSorted())) {
     violations.push('PRECACHE_MANIFEST 必须排序且去重');
+  }
+  const expectedManifestHash = createHash('sha256')
+    .update(JSON.stringify(precache))
+    .digest('hex')
+    .slice(0, 8);
+  if (manifestHash && /^[0-9a-f]{8}$/.test(manifestHash) && manifestHash !== expectedManifestHash) {
+    violations.push(
+      `sw.js MANIFEST_HASH 与 PRECACHE_MANIFEST 不匹配: 期望 ${expectedManifestHash}，实际 ${manifestHash}`,
+    );
   }
 
   const precacheSet = new Set(precache);
