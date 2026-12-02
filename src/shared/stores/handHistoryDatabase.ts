@@ -97,6 +97,11 @@ function writeTransaction(context: string, write: (store: IDBObjectStore) => voi
       write(tx.objectStore(HAND_HISTORY_DB.storeName));
     } catch (error) {
       reject(error);
+      try {
+        tx.abort();
+      } catch {
+        // 已按原始写错误 reject；abort 失败不得覆盖该原因。
+      }
     }
   }));
 }
