@@ -29,7 +29,7 @@ export default function ConceptCard({ cardKey, iconKey }: Props) {
   return (
     <article className="concept-card">
       <div className="concept-card-icon" aria-hidden="true">
-        {Icon ? <Icon className="w-4 h-4" /> : null}
+        <Icon className="w-4 h-4" />
       </div>
       <h3 className="concept-card-title">{t(`help.${cardKey}.title`)}</h3>
       <p className="concept-card-body">{t(`help.${cardKey}.body`)}</p>
