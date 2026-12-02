@@ -49,7 +49,7 @@ export default function CourseView() {
   const { t } = useTranslation();
   const { startLesson } = useAcademy();
   const recordPracticeScore = useAcademyStore((s) => s.recordPracticeScore);
-  // 首考/重考判定唯一输入（store.lessonAttempts）：attempts + 1 = 本次作答序号
+  // 测验 UI 的首考/重考判定唯一输入（store.lessonAttempts）：attempts + 1 = 本次作答序号
   const lessonAttemptRecord = useAcademyStore((s) => (lessonId ? s.lessonAttempts[lessonId] : undefined));
   const [phase, setPhase] = useState<Phase>('reading');
   const [quizScore, setQuizScore] = useState(0);
@@ -172,12 +172,12 @@ export default function CourseView() {
       const score = result.total > 0 ? Math.round((result.correct / result.total) * 100) : 0;
       setQuizScore(score);
       if (lessonId) {
-        completeCourse({ lessonId, score, mode: 'drill', lesson, drillResult: result, isPractice: !!lessonAttemptRecord });
+        completeCourse({ lessonId, score, mode: 'drill', lesson, drillResult: result });
       }
       setPhase('done');
       setDoneSlipOpen(true);
     },
-    [lessonId, lesson, lessonAttemptRecord]
+    [lessonId, lesson]
   );
 
   const handleDrillExit = useCallback(() => {
@@ -189,12 +189,11 @@ export default function CourseView() {
     (result: LessonQuizResult) => {
       setQuizScore(result.score);
       if (lessonId) completeCourse({ lessonId, score: result.score, mode: 'quiz', lesson,
-        wrongQuestionIds: result.wrongQuestionIds, correctCount: result.correct, totalQuestions: result.total,
-        isPractice: !!lessonAttemptRecord });
+        wrongQuestionIds: result.wrongQuestionIds, correctCount: result.correct, totalQuestions: result.total });
       setPhase('done');
       setDoneSlipOpen(true);
     },
-    [lessonId, lesson, lessonAttemptRecord]
+    [lessonId, lesson]
   );
 
   // P3: 支持 target 参数 — 'practice' 时重挂载 LessonContent 直达实战（接受 drill 重开）

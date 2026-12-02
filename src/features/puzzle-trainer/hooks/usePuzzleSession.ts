@@ -9,7 +9,7 @@
  *   buildPuzzleResult / puzzleResultToTrainingRecord 同源）
  * - 重试（onRetry 钩子 + engine.reset）
  */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 // 跨模块公共入口：progressCommands 为模块级稳定引用（内部委托 progress store 既有 action）
 import { progressCommands } from '@/features/progress/api';
 import { usePuzzleStore } from '../store';
@@ -33,6 +33,7 @@ export function usePuzzleSession(
 ) {
   const submitResult = usePuzzleStore((s) => s.submitResult);
   const { completeLearning, recordLearningAnswer } = progressCommands;
+  const mountId = useId();
   const sessionRef = useRef(0);
 
   const [finalResult, setFinalResult] = useState<EnrichedPuzzleResult | null>(null);
@@ -50,7 +51,7 @@ export function usePuzzleSession(
       if (lastAnswer) {
         recordLearningAnswer({
           action: 'puzzle',
-          answerKey: `${sessionRef.current}:${lastAnswer.questionId}:${engine.state.answers.length}`,
+          answerKey: `${mountId}:${sessionRef.current}:${lastAnswer.questionId}:${engine.state.answers.length}`,
           isCorrect: lastAnswer.isCorrect,
         });
       }

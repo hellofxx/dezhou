@@ -69,7 +69,7 @@ interface CheckpointResultView {
  * 边界（PRD §5.27.8）：
  * - 门禁：仅本级**核心章全部完成**后开放（增补章不参与；不接入 debug 之外的额外旁路）；
  * - 提交只写 `recordCheckpointAttempt`（成绩 + 抽中题 id）；
- * - 首次检查点按题经统一入口更新 ELO / 情绪（维度取来源章），重考只推进错题 SRS；
+ * - 首次检查点按题经统一入口更新 ELO，重考只推进错题 SRS；
  * - 错题按来源章写入 SRS 复习队列（复习项路由回该章）；
  * - **不解锁下一级、不发证书**（结果卡显式标注），也不写 completedChapters。
  */
@@ -157,11 +157,11 @@ export function TheoryCheckpoint({ levelId, onExit, className }: TheoryCheckpoin
     const reviewByQuestionId = new Map(
       reviewItems.map((item) => [item.id.slice('theory:'.length), item]),
     );
-    // 首次检查点逐题写 ELO / 情绪；错题同时经统一入口写 SRS。
+    // 首次检查点逐题写 ELO；错题同时经统一入口写 SRS。
     if (isFirstCheckpointAttempt(checkpoints, levelId)) {
       questions.forEach((item, index) => {
         recordLearningAnswer({
-          action: 'training',
+          action: 'checkpoint-first',
           answerKey: `${checkpointId}:${levelId}:${attemptNumber}:${item.question.id}`,
           isCorrect: flags[index] === true,
           eloDimension: item.eloDimension,

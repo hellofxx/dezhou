@@ -337,19 +337,14 @@ export const useAcademyStore = create<AcademyStore>()(
           basicsProgress: { ...state.basicsProgress, currentStep: step },
         })),
 
-      completeBasics: () => {
-        // 先同步提交状态（纯状态归约，不在 updater 内做副作用）
+      completeBasics: () =>
         set((state) => ({
           basicsProgress: {
             ...state.basicsProgress,
             completed: true,
             completedAt: Date.now(),
           },
-        }));
-        // 状态提交后再发事件：避免 updater 被重放（StrictMode 等）导致重复发事件，
-        // 也保证订阅方同步读取时看到的是 basics 已完成的最新状态（对齐 theory-academy 基准写法）
-        progressCommands.completeLearning({ action: 'onboarding-drill' });
-      },
+        })),
 
       resetBasics: () =>
         set({ basicsProgress: { ...initialBasicsProgress } }),

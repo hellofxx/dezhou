@@ -41,7 +41,7 @@ export const ALLOWED_CROSS_IMPORTS = {
 const featureIsolationBlocks = FEATURES.map((feature) => {
   const allowed = [feature, ...ALLOWED_CROSS_IMPORTS[feature]];
   const forbidden = FEATURES.filter((f) => !allowed.includes(f));
-  const message = `模块隔离（AGENTS.md）：features 模块间禁止直接引用，必须走 shared/ 层或 trainingEvents 事件总线；${feature} 当前允许的目标见 eslint.config.js 的 ALLOWED_CROSS_IMPORTS。`;
+  const message = `模块隔离（AGENTS.md）：features 模块间禁止直接引用，必须走 shared/ 层或 progress 公开 API（学习完成统一走 completeLearning）；${feature} 当前允许的目标见 eslint.config.js 的 ALLOWED_CROSS_IMPORTS。`;
   return {
     files: [`src/features/${feature}/**/*.{ts,tsx}`],
     rules: {

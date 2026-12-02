@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { ReviewItem } from '@/shared/utils/spacedRepetition';
+import type { LearningAnswerInput } from '../api.types';
 import { recordLearningAnswerTask } from './completeLearning';
 
 function makeReviewItem(id = 'range:standard:open:BTN:AA'): ReviewItem {
@@ -42,6 +43,53 @@ describe('recordLearningAnswerTask', () => {
     expect(store.updateElo).toHaveBeenCalledWith('preflop', true, 0.4);
     expect(store.recordAnswer).toHaveBeenCalledWith(true);
     expect(store.addReviewItem).toHaveBeenCalledWith(item);
+  });
+
+  it('首考动作更新 ELO/情绪，正确题不写 SRS', () => {
+    const store = makeStore();
+    const item = makeReviewItem('strategy:first-correct');
+
+    recordLearningAnswerTask({
+      action: 'course-first',
+      answerKey: 'course-first:correct',
+      isCorrect: true,
+      eloDimension: 'postflop',
+      difficulty: 0.5,
+      reviewItem: item,
+    }, store);
+
+    expect(store.updateElo).toHaveBeenCalledWith('postflop', true, 0.5);
+    expect(store.recordAnswer).toHaveBeenCalledWith(true);
+    expect(store.addReviewItem).not.toHaveBeenCalled();
+    expect(store.updateReviewItem).not.toHaveBeenCalled();
+  });
+
+  it('首次检查点更新 ELO，仅错题写 SRS 且不记录情绪', () => {
+    const store = makeStore();
+    const correctItem = makeReviewItem('theory:checkpoint-correct');
+    const wrongItem = makeReviewItem('theory:checkpoint-wrong');
+
+    recordLearningAnswerTask({
+      action: 'checkpoint-first',
+      answerKey: 'checkpoint:correct',
+      isCorrect: true,
+      eloDimension: 'preflop',
+      difficulty: 0.2,
+      reviewItem: correctItem,
+    }, store);
+    recordLearningAnswerTask({
+      action: 'checkpoint-first',
+      answerKey: 'checkpoint:wrong',
+      isCorrect: false,
+      eloDimension: 'preflop',
+      difficulty: 0.2,
+      reviewItem: wrongItem,
+    }, store);
+
+    expect(store.updateElo).toHaveBeenCalledTimes(2);
+    expect(store.recordAnswer).not.toHaveBeenCalled();
+    expect(store.addReviewItem).toHaveBeenCalledTimes(1);
+    expect(store.addReviewItem).toHaveBeenCalledWith(wrongItem);
   });
 
   it('同一 answerKey 只处理一次', () => {
@@ -93,6 +141,46 @@ describe('recordLearningAnswerTask', () => {
     expect(store.updateElo).not.toHaveBeenCalled();
     expect(store.recordAnswer).not.toHaveBeenCalled();
     expect(store.updateReviewItem).toHaveBeenCalledWith(item);
+  });
+
+  it('review-only 只更新已有 SRS 项，不新增', () => {
+    const existing = makeReviewItem('odds:quick-existing');
+    const updated = { ...existing, interval: 2 };
+    const missing = makeReviewItem('odds:quick-missing');
+    const store = makeStore([existing]);
+
+    recordLearningAnswerTask({
+      action: 'quick-drill',
+      answerKey: 'quick-drill:existing',
+      isCorrect: false,
+      reviewItem: updated,
+    }, store);
+    recordLearningAnswerTask({
+      action: 'quick-drill',
+      answerKey: 'quick-drill:missing',
+      isCorrect: false,
+      reviewItem: missing,
+    }, store);
+
+    expect(store.updateReviewItem).toHaveBeenCalledTimes(1);
+    expect(store.updateReviewItem).toHaveBeenCalledWith(updated);
+    expect(store.addReviewItem).not.toHaveBeenCalled();
+  });
+
+  it('ELO 维度与难度缺失或非法时不产生副作用', () => {
+    const store = makeStore();
+    const invalidInputs = [
+      { action: 'training', answerKey: 'invalid:no-difficulty', isCorrect: false, eloDimension: 'preflop' },
+      { action: 'training', answerKey: 'invalid:no-dimension', isCorrect: false, difficulty: 0.4 },
+      { action: 'training', answerKey: 'invalid:non-finite', isCorrect: false, eloDimension: 'preflop', difficulty: Number.NaN },
+    ] as unknown as LearningAnswerInput[];
+
+    for (const input of invalidInputs) recordLearningAnswerTask(input, store);
+
+    expect(store.updateElo).not.toHaveBeenCalled();
+    expect(store.recordAnswer).not.toHaveBeenCalled();
+    expect(store.addReviewItem).not.toHaveBeenCalled();
+    expect(store.updateReviewItem).not.toHaveBeenCalled();
   });
 
   it('谜题只记录情绪，不写 ELO/SRS', () => {

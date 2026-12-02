@@ -23,6 +23,16 @@ describe('学习动作语义单源', () => {
     });
   });
 
+  it('首次检查点只更新 ELO 与错题 SRS，不写记录/训练日/情绪', () => {
+    expect(LEARNING_ACTION_SEMANTICS['checkpoint-first']).toEqual({
+      record: false,
+      trainingDay: false,
+      elo: 'first-attempt',
+      srs: 'wrong-answers',
+      emotion: false,
+    });
+  });
+
   it('复习逐题只推进 SRS，复习完成计入当日 Streak', () => {
     expect(LEARNING_ACTION_SEMANTICS.review).toEqual({
       record: false,

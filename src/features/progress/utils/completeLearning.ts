@@ -29,22 +29,42 @@ export const trainingEvents = {
   },
 };
 
-interface LearningAnswerStore {
+interface LearningReviewStore {
   reviewItems: readonly ReviewItem[];
-  updateElo(dimension: EloDimension, isCorrect: boolean, difficulty: number): void;
-  recordAnswer(isCorrect: boolean): void;
   addReviewItem(item: ReviewItem): void;
   updateReviewItem(item: ReviewItem): void;
+}
+
+interface LearningAnswerStore extends LearningReviewStore {
+  updateElo(dimension: EloDimension, isCorrect: boolean, difficulty: number): void;
+  recordAnswer(isCorrect: boolean): void;
 }
 
 const processedAnswers = new Set<string>();
 const answerOrder: string[] = [];
 const MAX_PROCESSED_ANSWERS = 1000;
 
+function upsertReviewItem(
+  store: LearningReviewStore,
+  item: ReviewItem,
+  allowInsert: boolean,
+): void {
+  const exists = store.reviewItems.some((entry) => entry.id === item.id);
+  if (exists) store.updateReviewItem(item);
+  else if (allowInsert) store.addReviewItem(item);
+}
+
 export function recordLearningAnswerTask(
   input: LearningAnswerInput,
   store: LearningAnswerStore,
 ): void {
+  const policy = LEARNING_ACTION_SEMANTICS[input.action];
+  if (!policy) return;
+  const hasDimension = input.eloDimension !== undefined;
+  const hasDifficulty = input.difficulty !== undefined;
+  if (hasDimension !== hasDifficulty) return;
+  if (input.difficulty !== undefined && !Number.isFinite(input.difficulty)) return;
+
   const key = `${input.action}:${input.answerKey}`;
   if (processedAnswers.has(key)) return;
   processedAnswers.add(key);
@@ -54,24 +74,21 @@ export function recordLearningAnswerTask(
     if (expired) processedAnswers.delete(expired);
   }
 
-  const policy = LEARNING_ACTION_SEMANTICS[input.action];
-  if (policy.elo !== false && input.eloDimension) {
-    store.updateElo(input.eloDimension, input.isCorrect, input.difficulty ?? 0);
+  const updatesElo = policy.elo === 'per-answer' || policy.elo === 'first-attempt';
+  if (updatesElo && input.eloDimension !== undefined) {
+    store.updateElo(input.eloDimension, input.isCorrect, input.difficulty);
   }
-  if (policy.emotion !== false) {
-    store.recordAnswer(input.isCorrect);
-  }
+  const recordsEmotion = policy.emotion === 'per-answer' || policy.emotion === 'first-attempt';
+  if (recordsEmotion) store.recordAnswer(input.isCorrect);
+
   const reviewItem = input.reviewItem;
-  if (policy.srs !== false && reviewItem) {
-    const exists = store.reviewItems.some((item) => item.id === reviewItem.id);
-    if (exists) store.updateReviewItem(reviewItem);
-    else store.addReviewItem(reviewItem);
-  }
+  if (!reviewItem || policy.srs === false) return;
+  if (policy.srs === 'wrong-answers' && input.isCorrect) return;
+  upsertReviewItem(store, reviewItem, policy.srs !== 'review-only');
 }
 
-interface LearningCompletionStore {
+interface LearningCompletionStore extends LearningReviewStore {
   recordTrainingDay(): void;
-  addReviewItem(item: ReviewItem): void;
   checkAchievements(): void | Promise<void>;
 }
 
@@ -80,11 +97,18 @@ export function completeLearningTask(
   store: LearningCompletionStore,
 ): void {
   const policy = LEARNING_ACTION_SEMANTICS[input.action];
-  if (policy.record && (!input.record || !isPersistableRecord(input.record))) return;
-  if (!policy.record && input.record) return;
+  if (!policy) return;
+  if (policy.record) {
+    if (!input.record || !isPersistableRecord(input.record)) return;
+  } else if (input.record) {
+    return;
+  }
 
-  for (const item of input.reviewItems ?? []) {
-    store.addReviewItem(item);
+  if (policy.srs !== false) {
+    for (const item of input.reviewItems ?? []) {
+      // wrong-answers 的完成载荷由调用方仅传入本次错题；review-only 不补新项。
+      upsertReviewItem(store, item, policy.srs !== 'review-only');
+    }
   }
 
   if (policy.record && input.record) {

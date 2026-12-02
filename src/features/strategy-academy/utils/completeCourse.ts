@@ -33,8 +33,6 @@ export interface CompleteCourseParams {
   drillResult?: DrillResult;
   /** 本次答错的题 id（quiz 模式；缺省视为未上报，按满分口径保留课时级复习项） */
   wrongQuestionIds?: string[];
-  /** 是否为重考练习；首考与练习使用不同 ELO/Emotion 语义。 */
-  isPractice?: boolean;
   /** 本次实际答题量与答对数（缺省按分数与题量推算） */
   correctCount?: number;
   totalQuestions?: number;
@@ -44,7 +42,7 @@ export interface CompleteCourseParams {
  * 完成课程/Drill 的统一处理函数（不负责 setPhase / setQuizScore 等 UI 状态，调用方自理）。
  */
 export function completeCourse(params: CompleteCourseParams): void {
-  const { lessonId, score, mode, lesson, drillResult, wrongQuestionIds, isPractice = false } = params;
+  const { lessonId, score, mode, lesson, drillResult, wrongQuestionIds } = params;
   const store = useAcademyStore.getState();
 
   const totalQuestions = params.totalQuestions ?? (mode === 'drill' ? drillResult?.total ?? 0 : lesson?.quiz.length ?? 0);
@@ -54,7 +52,11 @@ export function completeCourse(params: CompleteCourseParams): void {
   store.recordQuizScore(lessonId, score);
   store.completeLesson(lessonId);
   // 尝试记录：首次写 firstScore/firstCorrect/firstTotal（掌握度口径），每次更新 best/last
-  store.recordLessonAttempt(lessonId, { score, correct: correctCount, total: totalQuestions });
+  const { isFirstAttempt } = store.recordLessonAttempt(lessonId, {
+    score,
+    correct: correctCount,
+    total: totalQuestions,
+  });
 
   const record: TrainingRecord = {
     id: `academy-${lessonId}-${Date.now()}`,
@@ -99,7 +101,7 @@ export function completeCourse(params: CompleteCourseParams): void {
   }
 
   progressCommands.completeLearning({
-    action: isPractice ? 'course-practice' : 'course-first',
+    action: isFirstAttempt ? 'course-first' : 'course-practice',
     record,
     reviewItems,
   });
