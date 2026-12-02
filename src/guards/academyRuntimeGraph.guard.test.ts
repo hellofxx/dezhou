@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { stripComments } from '@/test-utils/admissionGraph';
 
 /**
  * 学院内容生产/运行时分层守卫。
@@ -97,6 +96,7 @@ const ALL_FILES = walk(SRC_DIR);
 const FILE_SET = new Set(ALL_FILES);
 const GRAPH_FILES = ALL_FILES.filter(
   (file) =>
+    /\.tsx?$/.test(file) &&
     !/\.(?:test|spec)\.(?:ts|tsx)$/.test(file) &&
     !file.startsWith('src/guards/') &&
     !file.startsWith('src/i18n/locales/'),
@@ -109,6 +109,17 @@ interface Edge {
   kind: 'static' | 'dynamic';
   line: number;
 }
+
+type ModuleReference = {
+  specifier: string;
+  kind: 'static-import' | 're-export' | 'dynamic-import' | 'type-import' | 'require';
+  typeOnly: boolean;
+  line: number;
+};
+
+const { scanModuleReferences } = await import(
+  new URL('../../scripts/check-architecture.mjs', import.meta.url).href
+) as { scanModuleReferences: (source: string, file: string) => ModuleReference[] };
 
 function resolveSpecifier(fromFile: string, specifier: string): string | null {
   const base = specifier.startsWith('@/')
@@ -128,42 +139,38 @@ function resolveSpecifier(fromFile: string, specifier: string): string | null {
   return candidates.find((candidate) => FILE_SET.has(candidate)) ?? null;
 }
 
-const STATIC_REFERENCE_RE =
-  /(?:import|export)\s+(?:type\s+)?(?:[^'"]*?\s+from\s+)?['"]([^'"]+)['"]/g;
-const DYNAMIC_REFERENCE_RE = /\bimport\s*\(\s*['"]([^'"]+)['"]\s*\)/g;
-
-function scanReferences(file: string): Array<{ specifier: string; kind: Edge['kind']; line: number }> {
-  const source = stripComments(fs.readFileSync(path.join(REPO_ROOT, file), 'utf8'));
-  const references: Array<{ specifier: string; kind: Edge['kind']; line: number }> = [];
-  const add = (specifier: string, kind: Edge['kind'], index: number, statement: string) => {
-    if (kind === 'static' && /^(?:import|export)\s+type\b/.test(statement)) return;
-    references.push({
-      specifier,
-      kind,
-      line: source.slice(0, index).split('\n').length,
-    });
-  };
-
-  STATIC_REFERENCE_RE.lastIndex = 0;
-  let match: RegExpExecArray | null;
-  while ((match = STATIC_REFERENCE_RE.exec(source))) {
-    add(match[1]!, 'static', match.index, match[0]);
-  }
-  DYNAMIC_REFERENCE_RE.lastIndex = 0;
-  while ((match = DYNAMIC_REFERENCE_RE.exec(source))) {
-    add(match[1]!, 'dynamic', match.index, match[0]);
-  }
-  return references;
+function scanReferences(
+  file: string,
+  source = fs.readFileSync(path.join(REPO_ROOT, file), 'utf8'),
+): Array<{ specifier: string; kind: Edge['kind']; line: number }> {
+  return scanModuleReferences(source, file)
+    .filter((reference) => reference.kind !== 'type-import')
+    .filter((reference) => !reference.typeOnly || reference.kind === 'dynamic-import')
+    .map((reference) => ({
+      specifier: reference.specifier,
+      kind: reference.kind === 'dynamic-import' ? 'dynamic' : 'static',
+      line: reference.line,
+    }));
 }
 
-const EDGES: Edge[] = GRAPH_FILES.flatMap((file) =>
-  scanReferences(file).flatMap((reference) => {
+const TOOL_REFERENCES: Array<{ file: string; specifier: string; line: number }> = [];
+const EDGES: Edge[] = GRAPH_FILES.flatMap((file) => {
+  const references = scanReferences(file);
+  for (const reference of references) {
+    if (
+      reference.specifier.includes('generate-academy-manifest') ||
+      reference.specifier.includes('generate-theory-manifest')
+    ) {
+      TOOL_REFERENCES.push({ file, ...reference });
+    }
+  }
+  return references.flatMap((reference) => {
     const target = resolveSpecifier(file, reference.specifier);
     return target
       ? [{ from: file, to: target, specifier: reference.specifier, kind: reference.kind, line: reference.line }]
       : [];
-  }),
-);
+  });
+});
 
 function runtimeReachable(): Set<string> {
   const reachable = new Set<string>();
@@ -203,6 +210,16 @@ function contentBoundaryViolations(): string[] {
 }
 
 describe('学院内容运行时图（生产/工具分层）', () => {
+  it('AST 解析自检：模板动态 import 命中，注释/字符串/type import 不误报', () => {
+    const references = scanReferences('src/demo.ts', [
+      'const load = () => import(/* chunk */ `./payload`);',
+      "const fake = \"import('./not-real')\";",
+      "// import './comment-only';",
+      "import type { Demo } from './types';",
+    ].join('\n'));
+    expect(references).toEqual([{ specifier: './payload', kind: 'dynamic', line: 1 }]);
+  });
+
   it('扫描面自检：生产图、内容叶子与四个 registry 均达到下限', () => {
     expect(GRAPH_FILES.length).toBeGreaterThan(500);
     expect(PAYLOAD_FILES.filter((file) => STRATEGY_PAYLOAD_RE.test(file)).length).toBeGreaterThan(40);
@@ -217,12 +234,7 @@ describe('学院内容运行时图（生产/工具分层）', () => {
       REACHABLE.has(file),
     );
     expect(forbidden).toEqual([]);
-    const toolReferences = GRAPH_FILES.flatMap(scanReferences).filter(
-      (reference) =>
-        reference.specifier.includes('generate-academy-manifest') ||
-        reference.specifier.includes('generate-theory-manifest'),
-    );
-    expect(toolReferences).toEqual([]);
+    expect(TOOL_REFERENCES).toEqual([]);
   });
 
   it('四个生成 registry 全部运行时可达，且各自至少动态加载一个内容叶子', () => {

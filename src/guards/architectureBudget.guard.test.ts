@@ -13,6 +13,7 @@ type ArchitectureReport = {
     productionFiles: number;
     unresolvedInternal: number;
     runtimeFiles: number;
+    sharedFeatureEdges: number;
   };
   cycles: {
     files: string[][];
@@ -21,6 +22,8 @@ type ArchitectureReport = {
     runtimeModules: string[][];
   };
   crossFeatureEdges: Array<{ from: string; to: string }>;
+  sharedFeatureEdges: Array<{ from: string; to: string; line: number }>;
+  featureModules: string[];
   files: Array<{ file: string; lines: number; fanIn: number; fanOut: number }>;
   modules: Array<{ id: string; files: number }>;
   unresolvedInternal: Array<{ file: string; line: number; specifier: string }>;
@@ -74,6 +77,24 @@ function createSourceFixture() {
   return root;
 }
 
+function createBudget(): ArchitectureBudget {
+  return {
+    version: 1,
+    scan: { minProductionFiles: 1 },
+    limits: { unresolvedInternalImports: 0, runtimeCycles: 0 },
+    allowedCrossFeatureEdges: { alpha: ['beta'], beta: [] },
+    allowedCycles: {
+      files: [['src/features/alpha/index.ts', 'src/features/beta/index.ts']],
+      modules: [['feature:alpha', 'feature:beta']],
+      runtimeModules: [['feature:alpha', 'feature:beta']],
+    },
+    files: {
+      'src/features/alpha/index.ts': { maxLines: 1, maxFanIn: 1, maxFanOut: 0 },
+    },
+    modules: { 'feature:alpha': { maxFiles: 1 }, 'feature:beta': { maxFiles: 1 } },
+  };
+}
+
 describe('架构扫描与预算证据', () => {
   it('Tarjan SCC 返回环且忽略无环节点', () => {
     const adjacency = new Map([
@@ -103,22 +124,7 @@ describe('架构扫描与预算证据', () => {
 
   it('预算同时拦截运行时环、未批准跨 feature 边、fan-in/out、行数与模块文件数', () => {
     const report = architecture.collectArchitecture(createSourceFixture());
-    const budget: ArchitectureBudget = {
-      version: 1,
-      scan: { minProductionFiles: 1 },
-      limits: { unresolvedInternalImports: 0, runtimeCycles: 0 },
-      allowedCrossFeatureEdges: { alpha: ['beta'], beta: [] },
-      allowedCycles: {
-        files: [['src/features/alpha/index.ts', 'src/features/beta/index.ts']],
-        modules: [['feature:alpha', 'feature:beta']],
-        runtimeModules: [['feature:alpha', 'feature:beta']],
-      },
-      files: {
-        'src/features/alpha/index.ts': { maxLines: 1, maxFanIn: 1, maxFanOut: 0 },
-      },
-      modules: { 'feature:alpha': { maxFiles: 1 } },
-    };
-    const violations = architecture.evaluateBudget(report, budget);
+    const violations = architecture.evaluateBudget(report, createBudget());
     expect(violations.some((item) => item.includes('未解析内部 import'))).toBe(true);
     expect(violations.some((item) => item.includes('运行时文件循环超预算'))).toBe(true);
     expect(violations.some((item) => item.includes('beta -> alpha'))).toBe(true);
@@ -139,15 +145,53 @@ describe('架构扫描与预算证据', () => {
       kind: 'dynamic-import',
     });
   });
+
+  it('运行时入口缺失必须失败，不能静默产出空图', () => {
+    const root = createSourceFixture();
+    rmSync(path.join(root, 'src', 'main.tsx'));
+    expect(() => architecture.collectArchitecture(root)).toThrow('运行时入口不存在: src/main.tsx');
+  });
+
+  it('shared 经别名或相对路径依赖 feature 均被拦截', () => {
+    const root = createSourceFixture();
+    mkdirSync(path.join(root, 'src/shared/utils'), { recursive: true });
+    writeFileSync(path.join(root, 'src/shared/utils/alias.ts'), "export { alpha } from '@/features/alpha';\n");
+    writeFileSync(path.join(root, 'src/shared/utils/relative.ts'), "import '../../features/alpha';\n");
+    const report = architecture.collectArchitecture(root);
+    expect(report.counts.sharedFeatureEdges).toBe(2);
+    expect(report.sharedFeatureEdges.map((edge) => edge.from)).toEqual([
+      'src/shared/utils/alias.ts',
+      'src/shared/utils/relative.ts',
+    ]);
+    const violations = architecture.evaluateBudget(report, createBudget());
+    expect(violations.filter((item) => item.includes('shared 禁止依赖 feature'))).toHaveLength(2);
+  });
+
+  it('feature 集合与模块预算双向一致，空新目录也不能绕过', () => {
+    const root = createSourceFixture();
+    mkdirSync(path.join(root, 'src/features/gamma'));
+    const report = architecture.collectArchitecture(root);
+    const budget = createBudget();
+    budget.modules = { 'feature:alpha': { maxFiles: 1 }, 'feature:ghost': { maxFiles: 1 } };
+    const violations = architecture.evaluateBudget(report, budget);
+    expect(violations).toContainEqual(expect.stringContaining('缺少预算: feature:beta, feature:gamma'));
+    expect(violations).toContainEqual(expect.stringContaining('多余预算: feature:ghost'));
+  });
 });
 
 describe('架构门禁接线与仓库预算', () => {
-  it('verify 首先执行 arch:check，报告固定写入 .playwright/architecture/report.json', () => {
+  it('verify 首先执行 arch:check，parallel runner 与 verify 命令集合一致', () => {
     const pkg = JSON.parse(readFileSync(path.join(ROOT, 'package.json'), 'utf8')) as {
       scripts: Record<string, string>;
     };
     expect(pkg.scripts['arch:check']).toBe('node scripts/check-architecture.mjs');
     expect(pkg.scripts.verify?.startsWith('pnpm arch:check && ')).toBe(true);
+    const verifyCommands = [...pkg.scripts.verify!.matchAll(/pnpm ([\w:-]+)/g)].map((match) => match[1]!);
+    const parallel = readFileSync(path.join(ROOT, 'scripts', 'parallel-verify.ps1'), 'utf8');
+    const parallelCommands = [...parallel.matchAll(/Name = '([^']+)';\s+Cmd = 'pnpm ([\w:-]+)'/g)]
+      .map((match) => ({ name: match[1], command: match[2] }));
+    expect(parallelCommands.map(({ name, command }) => ({ name, command: `pnpm ${command}` })))
+      .toEqual(verifyCommands.map((command) => ({ name: command, command: `pnpm ${command}` })));
     const scanner = readFileSync(path.join(ROOT, 'scripts', 'check-architecture.mjs'), 'utf8');
     expect(scanner).toContain("path.join(ROOT, '.playwright', 'architecture', 'report.json')");
   });
@@ -175,8 +219,10 @@ describe('架构门禁接线与仓库预算', () => {
     )) as ArchitectureReport;
     expect(report.counts.productionFiles).toBeGreaterThanOrEqual(750);
     expect(report.counts.unresolvedInternal).toBe(0);
+    expect(report.sharedFeatureEdges).toEqual([]);
     expect(report.cycles.runtimeFiles).toEqual([]);
     const budget = JSON.parse(readFileSync(path.join(ROOT, 'architecture-budget.json'), 'utf8')) as ArchitectureBudget;
+    expect(report.featureModules).toEqual(Object.keys(budget.modules).toSorted());
     expect(report.cycles.runtimeModules).toEqual(budget.allowedCycles.runtimeModules);
     expect(report.violations).toEqual([]);
   }, 60_000);

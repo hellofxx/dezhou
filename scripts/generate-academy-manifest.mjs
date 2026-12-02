@@ -500,11 +500,7 @@ try {
     ...standard.flatMap((level) => level.lessons),
     ...variantLevels('short-deck').flatMap((level) => level.lessons),
     ...variantLevels('heads-up').flatMap((level) => level.lessons),
-  ].map((lesson) => {
-    const primary = primaryBundleFor(lesson);
-    if (!bundleSet.has(primary)) throw new Error(`[academy-manifest] 课程 ${lesson.id} 缺少文案包 ${primary}`);
-    return [lesson.id, [primary, ...extras]];
-  });
+  ].map((lesson) => [lesson.id, [primaryBundleFor(lesson), ...extras]]);
   const levelBundles = standardLevelNumbers.map((level) => {
     const primary = [
       ...new Set(
@@ -524,6 +520,17 @@ try {
     ),
     ...extras,
   ];
+  const basicsBundles = ['basics'];
+  const registryBundles = [
+    ...lessonBundles.flatMap(([, bundles]) => bundles),
+    ...levelBundles.flatMap(([, bundles]) => bundles),
+    ...quickDrillBundles,
+    ...basicsBundles,
+  ];
+  const missingBundles = [...new Set(registryBundles.filter((bundleId) => !bundleSet.has(bundleId)))].toSorted();
+  if (missingBundles.length > 0) {
+    throw new Error(`[academy-manifest] registry 缺少文案包：${missingBundles.join(', ')}`);
+  }
 
   const outputs = [
     ...['standard', 'short-deck', 'heads-up'].map((file) => {

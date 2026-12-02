@@ -8,6 +8,7 @@ import { ALL_VARIANT_LEVEL_SUMMARIES } from '@/features/theory-academy/data/leve
 import {
   ACADEMY_CONTENT_BUNDLE_IDS,
   ACADEMY_CONTENT_BUNDLE_LOADERS,
+  ACADEMY_BASICS_CONTENT_BUNDLES,
   ACADEMY_LESSON_CONTENT_BUNDLES,
   ACADEMY_LEVEL_CONTENT_BUNDLES,
   ACADEMY_QUICK_DRILL_CONTENT_BUNDLES,
@@ -46,15 +47,19 @@ describe('academy content bundle registry parity', () => {
       (left, right) => left - right,
     );
     expect(Object.keys(ACADEMY_LEVEL_CONTENT_BUNDLES).map(Number)).toEqual(levels);
-    const known = new Set(ACADEMY_CONTENT_BUNDLE_IDS);
-    for (const bundles of [
-      ...Object.values(ACADEMY_LESSON_CONTENT_BUNDLES),
-      ...Object.values(ACADEMY_LEVEL_CONTENT_BUNDLES),
-      ACADEMY_QUICK_DRILL_CONTENT_BUNDLES,
-    ]) {
-      expect(bundles.filter((bundle) => !known.has(bundle))).toEqual([]);
+    const registryBundles = [
+      ...ACADEMY_CONTENT_BUNDLE_IDS,
+      ...Object.values(ACADEMY_LESSON_CONTENT_BUNDLES).flat(),
+      ...Object.values(ACADEMY_LEVEL_CONTENT_BUNDLES).flat(),
+      ...ACADEMY_QUICK_DRILL_CONTENT_BUNDLES,
+      ...ACADEMY_BASICS_CONTENT_BUNDLES,
+    ];
+    for (const language of ['zh', 'en'] as const) {
+      const localeBundles = new Set(bundleFiles(language, 'academy-course'));
+      expect([...new Set(registryBundles)].filter((bundle) => !localeBundles.has(bundle))).toEqual([]);
     }
     expect(ACADEMY_LEVEL_CONTENT_BUNDLES[7]).toContain('local-lessons');
+    expect(ACADEMY_BASICS_CONTENT_BUNDLES).toEqual(['basics']);
     expect(ACADEMY_QUICK_DRILL_CONTENT_BUNDLES).toEqual(
       expect.arrayContaining([...levels.map((level) => `level${level}`), 'local-lessons']),
     );

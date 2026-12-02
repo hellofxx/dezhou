@@ -2,23 +2,20 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parser } from 'typescript-eslint';
-
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BUDGET_PATH = path.join(ROOT, 'architecture-budget.json');
 const REPORT_PATH = path.join(ROOT, '.playwright', 'architecture', 'report.json');
+const RUNTIME_ENTRY = 'src/main.tsx';
 const SOURCE_EXTENSIONS = ['.ts', '.tsx', '.mts', '.cts', '.js', '.jsx', '.mjs', '.cjs', '.json', '.css'];
-
 function toPosix(filePath) {
   return filePath.split(path.sep).join('/');
 }
-
 function isProductionSource(relativePath) {
   return /^src\/.+\.(?:ts|tsx)$/.test(relativePath) &&
     !relativePath.endsWith('.d.ts') &&
     !relativePath.includes('/test-utils/') &&
     !/\.(?:test|spec)\.(?:ts|tsx)$/.test(relativePath);
 }
-
 function walkSources(srcDir) {
   const files = [];
   for (const entry of fs.readdirSync(srcDir, { withFileTypes: true })) {
@@ -28,7 +25,6 @@ function walkSources(srcDir) {
   }
   return files.toSorted();
 }
-
 export function moduleOf(relativePath) {
   if (relativePath.startsWith('src/features/')) return `feature:${relativePath.split('/')[2]}`;
   if (relativePath.startsWith('src/shared/components/')) {
@@ -42,7 +38,6 @@ export function moduleOf(relativePath) {
   if (relativePath.startsWith('src/styles/')) return 'platform:styles';
   return 'platform:root';
 }
-
 function resolveInternal(fromFile, specifier, root) {
   const unresolvedBase = specifier.startsWith('@/')
     ? path.join(root, 'src', specifier.slice(2))
@@ -63,7 +58,6 @@ function resolveInternal(fromFile, specifier, root) {
   const relativePath = toPosix(path.relative(root, resolved));
   return { file: isProductionSource(relativePath) ? relativePath : null };
 }
-
 function visitAst(node, visitor) {
   if (Array.isArray(node)) {
     for (const item of node) visitAst(item, visitor);
@@ -76,7 +70,6 @@ function visitAst(node, visitor) {
     visitAst(value, visitor);
   }
 }
-
 function stringSpecifier(node) {
   if (!node) return null;
   if (node.type === 'Literal' && typeof node.value === 'string') return node.value;
@@ -85,16 +78,13 @@ function stringSpecifier(node) {
   }
   return null;
 }
-
 function typeOnlyImport(node) {
   if (node.importKind === 'type') return true;
   return node.specifiers.length > 0 && node.specifiers.every(
     (specifier) => specifier.type === 'ImportSpecifier' && specifier.importKind === 'type',
   );
 }
-
-/** 使用现有 typescript-eslint AST，不把注释、字符串或模板正文误判为 import。 */
-function scanModuleReferences(text, file) {
+export function scanModuleReferences(text, file) {
   const { ast } = parser.parseForESLint(text, {
     filePath: file,
     sourceType: 'module',
@@ -122,8 +112,6 @@ function scanModuleReferences(text, file) {
   });
   return references;
 }
-
-/** Tarjan SCC；仅返回 size > 1 或自环的强连通分量。 */
 export function stronglyConnectedComponents(nodes, adjacency) {
   let nextIndex = 0;
   const stack = [];
@@ -131,14 +119,12 @@ export function stronglyConnectedComponents(nodes, adjacency) {
   const indices = new Map();
   const lowLinks = new Map();
   const components = [];
-
   const visit = (node) => {
     indices.set(node, nextIndex);
     lowLinks.set(node, nextIndex);
     nextIndex += 1;
     stack.push(node);
     onStack.add(node);
-
     for (const target of [...(adjacency.get(node) ?? [])].toSorted()) {
       if (!indices.has(target)) {
         visit(target);
@@ -147,7 +133,6 @@ export function stronglyConnectedComponents(nodes, adjacency) {
         lowLinks.set(node, Math.min(lowLinks.get(node) ?? 0, indices.get(target) ?? 0));
       }
     }
-
     if (lowLinks.get(node) === indices.get(node)) {
       const component = [];
       let member;
@@ -162,17 +147,14 @@ export function stronglyConnectedComponents(nodes, adjacency) {
       }
     }
   };
-
   for (const node of [...nodes].toSorted()) if (!indices.has(node)) visit(node);
   return components.toSorted((a, b) => b.length - a.length || a.join('\0').localeCompare(b.join('\0')));
 }
-
 function makeAdjacency(nodes, edges) {
   const adjacency = new Map(nodes.map((node) => [node, new Set()]));
   for (const edge of edges) adjacency.get(edge.from)?.add(edge.to);
   return adjacency;
 }
-
 function moduleEdgeSummary(edges) {
   const summaries = new Map();
   for (const edge of edges) {
@@ -188,16 +170,18 @@ function moduleEdgeSummary(edges) {
   }
   return [...summaries.values()].toSorted((a, b) => b.count - a.count || a.from.localeCompare(b.from) || a.to.localeCompare(b.to));
 }
-
 function featureName(moduleId) {
   return moduleId.startsWith('feature:') ? moduleId.slice('feature:'.length) : null;
 }
-
-/** 收集源码证据；不读取预算，便于测试与初始基线生成。 */
 export function collectArchitecture(root = ROOT) {
   const srcDir = path.join(root, 'src');
   const allFiles = walkSources(srcDir).map((absolutePath) => toPosix(path.relative(root, absolutePath)));
   const files = allFiles.filter(isProductionSource).toSorted();
+  if (!files.includes(RUNTIME_ENTRY)) throw new Error(`运行时入口不存在: ${RUNTIME_ENTRY}`);
+  const featureModules = fs.readdirSync(path.join(root, 'src/features'), { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => `feature:${entry.name}`)
+    .toSorted();
   const edges = [];
   const unresolvedInternal = [];
   const externalImports = new Map();
@@ -224,7 +208,6 @@ export function collectArchitecture(root = ROOT) {
       }
     }
   }
-
   const fanIn = new Map(files.map((file) => [file, new Set()]));
   const fanOut = new Map(files.map((file) => [file, new Set()]));
   for (const edge of edges) {
@@ -238,11 +221,10 @@ export function collectArchitecture(root = ROOT) {
     fanIn: fanIn.get(file)?.size ?? 0,
     fanOut: fanOut.get(file)?.size ?? 0,
   })).toSorted((a, b) => a.file.localeCompare(b.file));
-
   const runtimeEdges = edges.filter((edge) => !edge.typeOnly);
   const runtimeAdjacency = makeAdjacency(files, runtimeEdges);
   const reachable = new Set();
-  const queue = ['src/main.tsx'];
+  const queue = [RUNTIME_ENTRY];
   while (queue.length > 0) {
     const file = queue.shift();
     if (!file || reachable.has(file)) continue;
@@ -263,12 +245,14 @@ export function collectArchitecture(root = ROOT) {
   const runtimeModuleAdjacency = new Map(runtimeModuleIds.map((id) => [id, new Set()]));
   for (const edge of moduleEdges) moduleAdjacency.get(edge.from)?.add(edge.to);
   for (const edge of runtimeModuleEdges) runtimeModuleAdjacency.get(edge.from)?.add(edge.to);
-
   const crossFeatureEdges = edges.filter((edge) => {
     const from = featureName(moduleOf(edge.from));
     const to = featureName(moduleOf(edge.to));
     return from !== null && to !== null && from !== to;
   });
+  const sharedFeatureEdges = edges.filter((edge) =>
+    moduleOf(edge.from).startsWith('shared:') && featureName(moduleOf(edge.to)) !== null,
+  );
   const crossFeatureSummaries = new Map();
   for (const edge of crossFeatureEdges) {
     const from = featureName(moduleOf(edge.from));
@@ -280,7 +264,6 @@ export function collectArchitecture(root = ROOT) {
     if (current.samples.length < 5 && !current.samples.includes(sample)) current.samples.push(sample);
     crossFeatureSummaries.set(key, current);
   }
-
   const modules = moduleIds.map((id) => ({
     id,
     files: fileMetrics.filter((file) => file.module === id).length,
@@ -306,8 +289,10 @@ export function collectArchitecture(root = ROOT) {
       runtimeFiles: reachableFiles.length,
       runtimeEdges: reachableRuntimeEdges.length,
       crossFeatureEdges: crossFeatureSummaries.size,
+      sharedFeatureEdges: sharedFeatureEdges.length,
       unresolvedInternal: unresolvedInternal.length,
     },
+    featureModules,
     modules,
     moduleEdges,
     runtimeModuleEdges,
@@ -318,6 +303,7 @@ export function collectArchitecture(root = ROOT) {
       runtimeModules: stronglyConnectedComponents(runtimeModuleIds, runtimeModuleAdjacency),
     },
     crossFeatureEdges: [...crossFeatureSummaries.values()].toSorted((a, b) => a.from.localeCompare(b.from) || a.to.localeCompare(b.to)),
+    sharedFeatureEdges,
     files: fileMetrics,
     topFanIn: [...fileMetrics].toSorted((a, b) => b.fanIn - a.fanIn || a.file.localeCompare(b.file)).slice(0, 40),
     topFanOut: [...fileMetrics].toSorted((a, b) => b.fanOut - a.fanOut || a.file.localeCompare(b.file)).slice(0, 40),
@@ -327,7 +313,6 @@ export function collectArchitecture(root = ROOT) {
     unresolvedInternal: unresolvedInternal.toSorted((a, b) => a.file.localeCompare(b.file) || a.line - b.line),
   };
 }
-
 export function loadBudget(budgetPath = BUDGET_PATH) {
   const budget = JSON.parse(fs.readFileSync(budgetPath, 'utf8'));
   if (budget.version !== 1) throw new Error(`不支持的 architecture-budget version: ${budget.version}`);
@@ -336,11 +321,9 @@ export function loadBudget(budgetPath = BUDGET_PATH) {
   }
   return budget;
 }
-
 function componentKey(component) {
   return JSON.stringify(component);
 }
-
 export function evaluateBudget(report, budget) {
   const violations = [];
   if (report.counts.productionFiles < budget.scan.minProductionFiles) {
@@ -373,6 +356,16 @@ export function evaluateBudget(report, budget) {
       violations.push(`未批准的跨 feature 边: ${edge.from} -> ${edge.to}`);
     }
   }
+  for (const edge of report.sharedFeatureEdges) {
+    violations.push(`shared 禁止依赖 feature: ${edge.from}:${edge.line} -> ${edge.to}`);
+  }
+  const actualFeatures = new Set(report.featureModules);
+  const budgetFeatures = Object.keys(budget.modules);
+  const missingBudgets = report.featureModules.filter((id) => !budgetFeatures.includes(id));
+  const staleBudgets = budgetFeatures.filter((id) => !actualFeatures.has(id)).toSorted();
+  if (missingBudgets.length > 0 || staleBudgets.length > 0) {
+    violations.push(`feature 集合与 budget.modules 不一致（缺少预算: ${missingBudgets.join(', ')}；多余预算: ${staleBudgets.join(', ')}）`);
+  }
 
   const filesByPath = new Map(report.files.map((file) => [file.file, file]));
   for (const [file, limits] of Object.entries(budget.files)) {
@@ -400,7 +393,6 @@ export function evaluateBudget(report, budget) {
   }
   return violations;
 }
-
 export function checkArchitecture(root = ROOT, budgetPath = BUDGET_PATH) {
   const budget = loadBudget(budgetPath);
   const report = collectArchitecture(root);
@@ -408,7 +400,6 @@ export function checkArchitecture(root = ROOT, budgetPath = BUDGET_PATH) {
   report.violations = evaluateBudget(report, budget);
   return report;
 }
-
 function main() {
   try {
     const report = checkArchitecture();
