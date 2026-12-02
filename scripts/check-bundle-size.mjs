@@ -1,6 +1,6 @@
 // P2-03: 构建体积门禁 - 防止首屏 JS 回潮
 import { readdir, stat } from 'fs/promises';
-import { readFileSync } from 'fs';
+import { readFileSync, readdirSync } from 'fs';
 import { join } from 'path';
 
 const DIST_DIR = './dist';
@@ -20,14 +20,58 @@ const BUDGETS = {
   maxSingleChunkSize: 500 * 1024,
 };
 
+// 只匹配构建产物中的真实数据导出别名或 locale 正文结构；loader/key-builder 中的裸导出名与
+// 运行时拼接 prefix 不能证明正文已进入首屏。改标记须同步更新下方 --marker-fixture 自检。
 const ACADEMY_CONTENT_MARKERS = [
-  'STANDARD_LEVEL_1_CHAPTERS',
-  'STANDARD_LEVEL_1_LESSONS',
-  'HEADS_UP_LEVEL_1_CHAPTERS',
-  'LEVEL_1_QUIZ_BANK',
-  'academy.lessonContent.',
-  'theory.content.',
+  ' as STANDARD_LEVEL_',
+  ' as SHORT_DECK_LEVEL_',
+  ' as HEADS_UP_LESSON',
+  ' as HEADS_UP_CHAPTERS',
+  ' as LEVEL_',
+  ' as LOCAL_QUIZ_BANK',
+  ' as LIMP_LESSONS',
+  ' as STRADDLE_LESSONS',
+  ' as DEEP_STACK_LESSONS',
+  ' as EXPLOIT_LESSONS',
+  ' as OPP_DRILL_LESSONS',
+  ' as GTO_BALANCE_LESSONS',
+  ' as MENTAL_LESSONS',
+  ' as QUIZ_BANK',
+  ' as lessonContent',
+  ' as chapterObjectives',
+  ' as basicsContent',
+  ' as term',
+  'tag:{name:',
+  ' as opponentDrill',
+  ' as CONTENT_BLOCKS',
+  'id:`basics-goal`',
 ];
+
+function containsAcademyContent(source) {
+  return ACADEMY_CONTENT_MARKERS.some((marker) => source.includes(marker));
+}
+
+/** 可执行 fixture：每个 marker 必须命中真实内容 chunk，且不得命中 loader/key-builder chunk。 */
+function runMarkerFixture() {
+  const assetsDir = join(DIST_DIR, 'assets');
+  const sources = readdirSync(assetsDir)
+    .filter((name) => name.endsWith('.js'))
+    .map((name) => ({ name, source: readFileSync(join(assetsDir, name), 'utf8') }));
+  const invalid = [];
+  for (const marker of ACADEMY_CONTENT_MARKERS) {
+    const matches = sources.filter(({ source }) => source.includes(marker));
+    const payloadMatches = matches.filter(({ name }) =>
+      !name.includes('contentLoaders.generated') && !name.includes('loaders-') && !name.includes('contentKeys') && !name.includes('theorySrs'),
+    );
+    if (payloadMatches.length === 0 || payloadMatches.length !== matches.length) {
+      invalid.push(`${marker} -> ${matches.map(({ name }) => name).join(', ') || '无匹配'}`);
+    }
+  }
+  if (invalid.length > 0) {
+    throw new Error(`学院正文 marker fixture 失败：\n- ${invalid.join('\n- ')}`);
+  }
+  console.log(`[bundle-size] marker fixture 通过：${ACADEMY_CONTENT_MARKERS.length} 个标记均命中真实 payload`);
+}
 
 function formatBytes(bytes) {
   if (bytes === 0) return '0 Bytes';
@@ -50,6 +94,8 @@ async function checkBundleSize() {
     console.error(`❌ dist 目录不存在或未构建\n请运行：pnpm build`);
     process.exit(1);
   }
+
+  runMarkerFixture();
 
   // 2. 解析 index.html 的 <link rel="modulepreload"> 列表
   const htmlContent = readFileSync(indexPath, 'utf-8');
@@ -106,7 +152,7 @@ async function checkBundleSize() {
       if (source.includes('defaultTooltipEventType')) {
         initialChartChunks.push({ path: file, size });
       }
-      if (ACADEMY_CONTENT_MARKERS.some((marker) => source.includes(marker))) {
+      if (containsAcademyContent(source)) {
         initialAcademyContentChunks.push({ path: file, size });
       }
       
@@ -125,7 +171,7 @@ async function checkBundleSize() {
     const size = (await stat(fullPath)).size;
     if (size <= BUDGETS.maxSingleChunkSize) continue;
     const source = readFileSync(fullPath, 'utf-8');
-    if (ACADEMY_CONTENT_MARKERS.some((marker) => source.includes(marker))) {
+    if (containsAcademyContent(source)) {
       academyOversizedChunks.push({ path: `assets/${file}`, size });
     }
   }
@@ -229,8 +275,12 @@ async function checkBundleSize() {
   }
 }
 
-checkBundleSize().catch(error => {
-  console.error('\n❌ 检查过程中发生错误:');
-  console.error(error);
-  process.exit(1);
-});
+if (process.argv.includes('--marker-fixture')) {
+  runMarkerFixture();
+} else {
+  checkBundleSize().catch(error => {
+    console.error('\n❌ 检查过程中发生错误:');
+    console.error(error);
+    process.exit(1);
+  });
+}

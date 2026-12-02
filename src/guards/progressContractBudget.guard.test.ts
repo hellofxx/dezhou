@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parser } from 'typescript-eslint';
 import { buildGraph, normalizePath, stripComments } from '@/test-utils/admissionGraph';
 
 const SRC_DIR = fileURLToPath(new URL('../', import.meta.url));
@@ -80,20 +81,69 @@ const files = walk(SRC_DIR).map((file) => normalizePath(path.relative(ROOT, file
 const graph = buildGraph(files, (file) => fs.readFileSync(path.join(ROOT, file), 'utf8'));
 const read = (file: string) => stripComments(fs.readFileSync(path.join(ROOT, file), 'utf8'));
 
-function exportNames(source: string): string[] {
-  const names = new Set<string>();
-  if (/export\s+default\b/.test(source)) names.add('default');
-  if (/export\s*\*\s*from\b/.test(source)) names.add('*');
-  for (const match of source.matchAll(/export\s+(?:type\s+)?\{([\s\S]*?)\}(?:\s*from\s*['"][^'"]+['"])?/g)) {
-    for (const item of match[1]!.split(',')) {
-      const name = item.trim().replace(/^type\s+/, '').split(/\s+as\s+/).at(-1)?.trim();
-      if (name) names.add(name);
-    }
+interface AstNode {
+  type: string;
+  name?: string;
+  value?: unknown;
+  id?: AstNode | null;
+  exported?: AstNode | null;
+  declaration?: AstNode | null;
+  declarations?: Array<{ id: AstNode }>;
+  specifiers?: AstNode[];
+  properties?: AstNode[];
+  elements?: Array<AstNode | null>;
+  argument?: AstNode;
+  left?: AstNode;
+  [key: string]: unknown;
+}
+
+function nodeName(node: AstNode | null | undefined): string | null {
+  if (!node) return null;
+  if (node.type === 'Identifier' && typeof node.name === 'string') return node.name;
+  if (node.type === 'Literal' && typeof node.value === 'string') return node.value;
+  return null;
+}
+
+function isAstNode(value: unknown): value is AstNode {
+  return typeof value === 'object' && value !== null &&
+    'type' in value && typeof (value as { type?: unknown }).type === 'string';
+}
+
+function bindingNames(node: AstNode): string[] {
+  const name = nodeName(node);
+  if (name) return [name];
+  if (node.type === 'ObjectPattern') {
+    return (node.properties ?? []).flatMap((property) => {
+      const value = isAstNode(property.value) ? property.value : property.argument ?? property;
+      return bindingNames(value);
+    });
   }
-  for (const match of source.matchAll(
-    /export\s+(?:declare\s+)?(?:async\s+)?(?:function|class|const|let|var|interface|type|enum)\s+([A-Za-z_$][\w$]*)/g,
-  )) {
-    names.add(match[1]!);
+  if (node.type === 'ArrayPattern') return (node.elements ?? []).flatMap((item) => item ? bindingNames(item) : []);
+  if (node.type === 'AssignmentPattern' && node.left) return bindingNames(node.left);
+  if (node.type === 'RestElement' && node.argument) return bindingNames(node.argument);
+  return [];
+}
+
+function declarationNames(node: AstNode | null | undefined): string[] {
+  if (!node) return [];
+  if (node.type === 'VariableDeclaration') return (node.declarations ?? []).flatMap((item) => bindingNames(item.id));
+  const name = nodeName(node.id);
+  return name ? [name] : [];
+}
+
+function exportNames(source: string): string[] {
+  const { ast } = parser.parseForESLint(source);
+  const names = new Set<string>();
+  for (const node of (ast as unknown as { body: AstNode[] }).body) {
+    if (node.type === 'ExportDefaultDeclaration') names.add('default');
+    else if (node.type === 'ExportAllDeclaration') names.add(nodeName(node.exported) ?? '*');
+    else if (node.type === 'ExportNamedDeclaration') {
+      for (const specifier of node.specifiers ?? []) {
+        const name = nodeName(specifier.exported);
+        if (name) names.add(name);
+      }
+      for (const name of declarationNames(node.declaration)) names.add(name);
+    }
   }
   return [...names].sort();
 }
@@ -130,17 +180,18 @@ describe('progress 公共契约预算', () => {
     expect(consumers.length).toBeGreaterThan(20);
   });
 
-  it('解析器自检：别名、type 导出与接口嵌套成员不误报', () => {
+  it('AST 解析自检：别名、type 导出、命名空间导出与接口嵌套成员不误报', () => {
     const source = stripComments(`export { foo, type Bar, baz as qux } from './demo';
 export const local = 1;
 export { localAlias };
 export * from './star';
+export * as extra from './extra';
 export default function App() {}
 export interface Sample {
   field: { nested: string };
   method(input: { value: number }): { result: number };
 }`);
-    expect(exportNames(source)).toEqual(['*', 'Bar', 'Sample', 'default', 'foo', 'local', 'localAlias', 'qux']);
+    expect(exportNames(source)).toEqual(['*', 'Bar', 'Sample', 'default', 'extra', 'foo', 'local', 'localAlias', 'qux']);
     expect(interfaceMembers(source, 'Sample')).toEqual(['field', 'method']);
   });
 

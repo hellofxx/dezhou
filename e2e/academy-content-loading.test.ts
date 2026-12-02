@@ -27,15 +27,24 @@ async function loadedPayloadSources(page: Page, urls: readonly string[]): Promis
 test('策略 L1 只加载当前 Level 正文与题库', async ({ page }) => {
   const guard = guardBrowserErrors(page);
   await skipOnboarding(page);
-  const urls = collectAssetResponses(page);
 
-  await page.goto(`${APP_ROOT}lesson/l1-basics`);
+  await page.goto(`${APP_ROOT}academy/basics`);
+  await expect(page).toHaveURL(/\/dezhou\/academy\/basics$/);
+  await expect(page.getByRole('heading', { level: 2, name: '德州扑克基础入门' })).toBeVisible();
+  await page.getByRole('button', { name: '核心术语词汇表', exact: true }).click();
+  await page.getByRole('button', { name: '完成入门', exact: true }).click();
+  const urls = collectAssetResponses(page);
+  await expect(page.getByText('基础入门完成！', { exact: true })).toBeVisible();
+
   await expect(page).toHaveURL(/\/dezhou\/lesson\/l1-basics$/);
   await expect(page.getByRole('heading', { level: 2 }).first()).toBeVisible();
   await page.waitForLoadState('networkidle');
 
-  expect(urls.some((url) => /\/basics-[^/]+\.js$/.test(url))).toBe(true);
-  expect(urls.some((url) => url.includes('standardLevel2'))).toBe(false);
+  const sources = await loadedPayloadSources(page, urls);
+  expect(sources).toContain('STANDARD_LEVEL_1_LESSONS');
+  expect(sources).toContain('LEVEL_1_QUIZ_BANK');
+  expect(sources).not.toMatch(/STANDARD_LEVEL_(?!1_)\d+[AB]?_LESSONS/);
+  expect(sources).not.toMatch(/LEVEL_(?!1_)\d+_QUIZ_BANK/);
   guard.assertClean();
 });
 
