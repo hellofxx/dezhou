@@ -103,6 +103,11 @@
   --paper-warning: #8a641f;          /* 纸条语义警告 */
   --paper-info: #3f6b5c;             /* 纸条语义信息 */
 
+  /* === 课程阶梯组件表面（DESIGN.md §5.25 / §2.8）===
+     组件级表面走 token，light 主题只翻 token、不加组件补丁。 */
+  --chip-inset: rgba(0,0,0,0.16);    /* 章节 / 课时 chip 基础态压暗层 */
+  --level-active-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brass) 6%, transparent), 0 6px 22px rgba(0,0,0,0.25); /* 当前 Level 行抬升 */
+
   /* Suits — for use on dark felt (clubs/spades are ivory for visibility) */
   --suit-heart: #d04545;
   --suit-diamond: #d04545;
