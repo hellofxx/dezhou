@@ -6,7 +6,6 @@ import { cn } from '@/shared/utils/cn';
 import { SectionLabel } from '@/shared/components/layout/SectionLabel';
 import { BackLink } from '@/shared/components/layout/BackLink';
 import { FOCUS_RING } from '@/shared/components/ui/focusRing';
-import { theoryMapFrom } from '@/shared/utils/courseBack';
 import { useTranslation } from 'react-i18next';
 import { useProgressState } from '@/features/progress/api';
 import { useTheoryStore } from '../store';
@@ -106,10 +105,10 @@ export default function TheoryHome() {
           transition={{ ...transitionStandard, delay: 0.05 }}
           className="panel variant-panel"
         >
-          <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:justify-between">
-            <div className="min-w-0">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+            <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1">
               <SectionLabel as="h2">{t('variant.title')}</SectionLabel>
-              <p className="text-xs text-[var(--ivory-muted)] mt-1">
+              <p className="m-0 text-xs text-[var(--ivory-muted)]">
                 {t(`variant.name.${activeVariant}`)}
                 {activeVariant === 'short-deck' && (
                   <span className="text-[var(--ivory-dim)]">
@@ -278,7 +277,7 @@ function PracticeBridge() {
       </SectionLabel>
       <button
         type="button"
-        onClick={() => navigate('/academy', { state: theoryMapFrom() })}
+        onClick={() => navigate('/academy')}
         className="w-full text-left rounded-lg border border-[var(--walnut-border)] bg-gradient-to-b from-[var(--walnut)] to-[var(--felt-deep)] p-3.5 hover:border-[var(--brass)]/50 transition-colors group"
       >
         <p className="text-xs text-[var(--ivory)] leading-relaxed">{t('theory.bridge.subtitle')}</p>

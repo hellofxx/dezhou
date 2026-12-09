@@ -6,6 +6,7 @@ import { BookOpen, Search, Tags } from 'lucide-react';
 import { cn } from '@/shared/utils/cn';
 import { SectionLabel } from '@/shared/components/layout/SectionLabel';
 import { FOCUS_RING } from '@/shared/components/ui/focusRing';
+import { theoryMapFrom } from '@/shared/utils/courseBack';
 import type { TheoryChapterSummary, TheoryGlossaryTerm } from '../types';
 import { findChapterSummaryById, findLevelSummaryByChapterId } from '../utils/theoryMeta';
 import { resolveChapterTitle } from '../utils/titleKeys';
@@ -173,6 +174,7 @@ export function TheoryGlossary({
                         <Link
                           key={chapter.id}
                           to={`/theory/chapter/${chapter.id}`}
+                          state={theoryMapFrom()}
                           className={`inline-flex items-center gap-1 text-[11px] text-[var(--brass-bright)] hover:underline rounded ${FOCUS_RING}`}
                         >
                           <BookOpen className="w-2.5 h-2.5" aria-hidden="true" />

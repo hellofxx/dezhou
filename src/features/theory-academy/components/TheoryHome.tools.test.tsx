@@ -94,13 +94,13 @@ describe('TheoryHome 地图根返回与桥接来源', () => {
     expect(back.getAttribute('href')).toBe('/lesson');
   });
 
-  it('实践桥接跳转策略学院时携带来源 state', () => {
+  it('实践桥接跳转实战地图时不携带来源 state（地图根按 R3 只回课程主线）', () => {
     mount();
     fireEvent.click(
       screen.getByRole('button', { name: new RegExp(i18n.t('theory.bridge.cta')) }),
     );
     expect(screen.getByTestId('location').textContent).toBe('/academy');
-    expect(screen.getByTestId('location-state').textContent).toBe('theory-map');
+    expect(screen.getByTestId('location-state').textContent).toBe('none');
   });
 });
 

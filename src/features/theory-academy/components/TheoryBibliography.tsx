@@ -4,6 +4,7 @@ import type { TFunction } from 'i18next';
 import { Link } from 'react-router-dom';
 import { SectionLabel } from '@/shared/components/layout/SectionLabel';
 import { FOCUS_RING } from '@/shared/components/ui/focusRing';
+import { theoryMapFrom } from '@/shared/utils/courseBack';
 import type { TheoryBibliographyEntry } from '../types';
 import { findChapterSummaryById } from '../utils/theoryMeta';
 import { resolveChapterTitle } from '../utils/titleKeys';
@@ -85,6 +86,7 @@ export function TheoryBibliography({ entries }: TheoryBibliographyProps) {
                           <Link
                             key={chapter.id}
                             to={`/theory/chapter/${chapter.id}`}
+                            state={theoryMapFrom()}
                             className={`inline-flex items-center gap-1 text-[11px] text-[var(--brass-bright)] hover:underline rounded ${FOCUS_RING}`}
                           >
                             {resolveChapterTitle(t, chapter)}

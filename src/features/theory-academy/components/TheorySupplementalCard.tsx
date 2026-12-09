@@ -4,6 +4,7 @@ import { ArrowRight, CheckCircle2, Lock, Sparkles } from 'lucide-react';
 import { transitionStandard } from '@/shared/utils/motion';
 import { SectionLabel } from '@/shared/components/layout/SectionLabel';
 import { FOCUS_RING } from '@/shared/components/ui/focusRing';
+import { theoryMapFrom } from '@/shared/utils/courseBack';
 import { useTranslation } from 'react-i18next';
 import type { TheoryLevelSummary } from '../types';
 import { getSupplementalChaptersOfLevel } from '../utils/theoryMeta';
@@ -84,6 +85,7 @@ export function TheorySupplementalCard({
         ) : next ? (
           <Link
             to={`/theory/chapter/${next.chapter.id}`}
+            state={theoryMapFrom()}
             className={`inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--brass-bright)] hover:gap-2.5 transition-all rounded-sm ${FOCUS_RING}`}
           >
             {t('theory.supplemental.cta')}

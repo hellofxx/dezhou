@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { useNavigate } from 'react-router-dom';
 import { AcademySearchShell } from '@/shared/components/academy';
+import { theoryMapFrom } from '@/shared/utils/courseBack';
 import type { AcademySearchItem, AcademySearchSection } from '@/shared/types/academy';
 import type { TheoryChapterSummary, TheoryLevelInfo } from '../types';
 import {
@@ -201,7 +202,7 @@ export function TheorySearch({ onNavigate, className }: TheorySearchProps) {
         resultAriaLabel={(item) => `${t('theory.search.open')} · ${item.title}`}
         onNavigate={(route) => {
           onNavigate?.();
-          navigate(route);
+          navigate(route, { state: theoryMapFrom() });
         }}
       />
       {needle.length === 0 && (

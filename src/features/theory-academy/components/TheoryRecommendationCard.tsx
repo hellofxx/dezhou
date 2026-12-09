@@ -6,6 +6,7 @@ import { transitionStandard } from '@/shared/utils/motion';
 import { cn } from '@/shared/utils/cn';
 import { SectionLabel } from '@/shared/components/layout/SectionLabel';
 import { FOCUS_RING } from '@/shared/components/ui/focusRing';
+import { theoryMapFrom } from '@/shared/utils/courseBack';
 import type { TheoryChapterRecommendation } from '../data/theoryRecommendations';
 import { findChapterSummaryById } from '../utils/theoryMeta';
 import { resolveChapterSubtitle, resolveChapterTitle } from '../utils/titleKeys';
@@ -61,6 +62,7 @@ export function TheoryRecommendationCard({
         </p>
         <Link
           to={`/theory/chapter/${chapter.id}`}
+          state={theoryMapFrom()}
           aria-label={`${t('theory.recommendation.cta')} · ${resolveChapterTitle(t, chapter)}`}
           className={cn(
             'inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-[var(--brass-bright)]',

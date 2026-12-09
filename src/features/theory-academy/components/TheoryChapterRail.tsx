@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft, BookMarked, CheckCircle2 } from 'lucide-react';
 import { cn } from '@/shared/utils/cn';
@@ -31,6 +31,8 @@ export function TheoryChapterRail({
   backLabel,
 }: TheoryChapterRailProps) {
   const { t } = useTranslation();
+  // 导轨切换章节沿用当前来源 state，返回目标与文案保持不变（§17 R1）
+  const location = useLocation();
   const current = level.chapters.find((chapter) => chapter.id === currentChapterId);
   const completedInLevel = level.chapters.filter((chapter) =>
     completedChapters.includes(chapter.id),
@@ -73,6 +75,7 @@ export function TheoryChapterRail({
               <li key={chapter.id}>
                 <Link
                   to={`/theory/chapter/${chapter.id}`}
+                  state={location.state}
                   aria-current={isCurrent ? 'page' : undefined}
                   className={cn(
                     'flex items-center gap-2.5 rounded-md px-2 py-2 text-xs transition-colors',

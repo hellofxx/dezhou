@@ -6,6 +6,7 @@ import { transitionStandard } from '@/shared/utils/motion';
 import { cn } from '@/shared/utils/cn';
 import { SectionLabel } from '@/shared/components/layout/SectionLabel';
 import { FOCUS_RING } from '@/shared/components/ui/focusRing';
+import { theoryMapFrom } from '@/shared/utils/courseBack';
 import { useDebugModeStore } from '@/shared/stores/debugMode';
 import { useTheoryStore } from '../store';
 import { findLevelSummaryByChapterId, isLevelUnlockedByCompleted } from '../utils/theoryMeta';
@@ -111,6 +112,7 @@ export function TheoryLearningPaths() {
               ) : card.state === 'open' && card.nextChapterId ? (
                 <Link
                   to={`/theory/chapter/${card.nextChapterId}`}
+                  state={theoryMapFrom()}
                   className={cn(
                     'inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-[var(--brass-bright)] hover:underline',
                     'rounded-md',
