@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import type { ReactNode } from 'react';
 import { BookOpen, Target } from 'lucide-react';
 import { ProgressRing } from '@/shared/components/data-display/ProgressRing';
 import type { HubProgressSummary, HubStage } from '../../utils/hubStages';
@@ -8,6 +9,8 @@ interface CourseHubHeaderProps {
   currentStage: HubStage | undefined;
   theoryKnown: boolean;
   basicsCompleted: boolean;
+  /** 变体 canonical 切换控件（主线唯一入口，随定位条同屏呈现） */
+  variantSlot?: ReactNode;
 }
 
 export default function CourseHubHeader({
@@ -15,6 +18,7 @@ export default function CourseHubHeader({
   currentStage,
   theoryKnown,
   basicsCompleted,
+  variantSlot,
 }: CourseHubHeaderProps) {
   const { t } = useTranslation();
   const ratio = summary.totalLessons === 0 ? 0 : summary.doneLessons / summary.totalLessons;
@@ -63,17 +67,20 @@ export default function CourseHubHeader({
             </span>
           </div>
         </div>
-        <ProgressRing
-          value={ratio}
-          size={76}
-          variant="academy"
-          ariaLabel={t('academy.courseHub.ringAria', { pct: Math.round(ratio * 100) })}
-          center={
-            <span className="font-numeric text-base font-semibold text-[var(--brass-bright)]">
-              {Math.round(ratio * 100)}%
-            </span>
-          }
-        />
+        <div className="flex flex-wrap items-center gap-4">
+          {variantSlot}
+          <ProgressRing
+            value={ratio}
+            size={76}
+            variant="academy"
+            ariaLabel={t('academy.courseHub.ringAria', { pct: Math.round(ratio * 100) })}
+            center={
+              <span className="font-numeric text-base font-semibold text-[var(--brass-bright)]">
+                {Math.round(ratio * 100)}%
+              </span>
+            }
+          />
+        </div>
       </div>
     </section>
   );

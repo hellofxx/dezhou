@@ -232,24 +232,12 @@ export default function CourseHub() {
   return (
     <div className="h-full overflow-auto">
       <div className="py-4 space-y-5">
-        <div className="panel variant-panel" aria-labelledby="course-hub-variant-title">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="min-w-0">
-              <SectionLabel as="h2" id="course-hub-variant-title">
-                {t('variant.selectVariant')}
-              </SectionLabel>
-              <p className="mt-1 text-xs text-[var(--ivory-muted)]">
-                {t(`variant.name.${activeVariant}`)}
-              </p>
-            </div>
-            <VariantToggle active={activeVariant} onSelect={handleVariantSelect} />
-          </div>
-        </div>
         <CourseHubHeader
           summary={summary}
           currentStage={currentStage}
           theoryKnown={theoryKnown}
           basicsCompleted={basicsCompleted}
+          variantSlot={<VariantToggle active={activeVariant} onSelect={handleVariantSelect} />}
         />
         <NextActionCard action={nextAction} secondaryRoute={conceptPracticeRoute} />
 

@@ -90,12 +90,12 @@ export default function AcademyHome() {
           transition={{ ...transitionStandard, delay: 0.05 }}
           className="panel variant-panel"
         >
-          <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:justify-between">
-            <div className="min-w-0">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+            <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1">
               <SectionLabel as="h2">
                 {t('variant.title')}
               </SectionLabel>
-              <p className="text-xs text-[var(--ivory-muted)] mt-1">
+              <p className="m-0 text-xs text-[var(--ivory-muted)]">
                 {t(`variant.name.${activeVariant}`)}
                 {activeVariant !== 'standard' && (
                   <span className="text-[var(--ivory-dim)]">

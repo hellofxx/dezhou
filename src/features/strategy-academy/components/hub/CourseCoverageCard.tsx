@@ -1,6 +1,8 @@
+import { ChevronDown } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { SectionLabel } from '@/shared/components/layout/SectionLabel';
 import { StatPair } from '@/shared/components/data-display/StatPair';
+import { FOCUS_RING } from '@/shared/components/ui/focusRing';
 
 export interface CourseCoverageCardProps {
   /** 已关联实战课程的理论章节数（去重） */
@@ -26,27 +28,40 @@ export default function CourseCoverageCard({
   const { t } = useTranslation();
 
   return (
-    <section className="panel" aria-labelledby="course-hub-coverage-title">
-      <SectionLabel as="h2" id="course-hub-coverage-title" className="mb-2">
-        {t('academy.courseCoverage.title')}
-      </SectionLabel>
-      {unavailable ? (
-        <p className="m-0 text-xs leading-relaxed text-[var(--ivory-muted)]">
-          {t('academy.courseCoverage.unavailable')}
-        </p>
-      ) : (
-        <StatPair
-          className="flex flex-wrap gap-x-5 gap-y-1.5"
-          items={[
-            { value: mappedChapters, label: t('academy.courseCoverage.mappedLabel') },
-            { value: supplementalChapters, label: t('academy.courseCoverage.supplementalLabel') },
-            {
-              value: `${anchoredLessons}/${totalLessons}`,
-              label: t('academy.courseCoverage.practiceLabel'),
-            },
-          ]}
-        />
-      )}
+    <section aria-labelledby="course-hub-coverage-title">
+      {/* 覆盖度是元信息：默认折叠，主线首屏只留定位 / 下一步 / 阶段路径 */}
+      <details className="group">
+        <summary
+          className={`flex min-h-11 cursor-pointer list-none items-center gap-1 px-1 [&::-webkit-details-marker]:hidden ${FOCUS_RING}`}
+        >
+          <ChevronDown
+            className="w-3.5 h-3.5 text-[var(--ivory-muted)] transition-transform group-open:rotate-180"
+            aria-hidden="true"
+          />
+          <SectionLabel as="h2" id="course-hub-coverage-title">
+            {t('academy.courseCoverage.title')}
+          </SectionLabel>
+        </summary>
+        <div className="panel mt-2">
+          {unavailable ? (
+            <p className="m-0 text-xs leading-relaxed text-[var(--ivory-muted)]">
+              {t('academy.courseCoverage.unavailable')}
+            </p>
+          ) : (
+            <StatPair
+              className="flex flex-wrap gap-x-5 gap-y-1.5"
+              items={[
+                { value: mappedChapters, label: t('academy.courseCoverage.mappedLabel') },
+                { value: supplementalChapters, label: t('academy.courseCoverage.supplementalLabel') },
+                {
+                  value: `${anchoredLessons}/${totalLessons}`,
+                  label: t('academy.courseCoverage.practiceLabel'),
+                },
+              ]}
+            />
+          )}
+        </div>
+      </details>
     </section>
   );
 }
