@@ -1,3 +1,5 @@
+import type { PokerVariant } from './elo';
+
 /**
  * 学院课程数据源接口（progress store 依赖倒置）。
  * strategy-academy 在自身 store.bootstrap.ts 调用 registerAcademyDataSource 注册实现，
@@ -69,6 +71,11 @@ export interface AcademyDataSource {
    * 同一变体内多次调用须返回同一对象（否则 useSyncExternalStore 无限重渲染）。
    */
   getLearningStagesSnapshot(): AcademyLearningStagesSnapshot;
+  /**
+   * 当前 canonical 变体（主线切换命令的读侧；可选，未实现时消费方降级为未知）。
+   * 供跟随方（理论）在冷启动 / 深链进入时对齐，不构成第二处切换入口。
+   */
+  getActiveVariant?(): PokerVariant;
   /** 订阅状态变化，返回取消订阅函数 */
   subscribe(listener: () => void): () => void;
 }

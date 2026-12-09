@@ -6,6 +6,7 @@
  */
 import { registerAchievementSource } from '@/shared/stores/achievementRegistry';
 import { registerTheoryDataSource } from '@/shared/stores/theoryDataSourceRegistry';
+import { getAcademyDataSource, onAcademyDataRegister } from '@/shared/stores/academyDataSourceRegistry';
 import type {
   TheoryChapterAttemptSnapshot,
   TheoryChapterMeta,
@@ -112,3 +113,18 @@ registerTheoryDataSource({
   getActiveVariant: () => useTheoryStore.getState().progress.activeVariant,
   switchVariant: (variant) => useTheoryStore.getState().switchVariant(variant),
 });
+
+/**
+ * 变体跟随 canonical（§17 R5）：两院各自持久化变体字段，用户切换命令只由课程主线发出，
+ * 但冷启动 / 深链直进理论页时不会经过枢纽，故在此对齐一次（学院数据源注册晚于本模块时自愈）。
+ * 只读 canonical 后复用理论既有 action，不新增 store / persist 字段。
+ */
+function alignVariantToCanonical(): void {
+  const canonical = getAcademyDataSource()?.getActiveVariant?.();
+  if (!canonical) return;
+  const theory = useTheoryStore.getState();
+  if (theory.progress.activeVariant === canonical) return;
+  theory.switchVariant(canonical);
+}
+
+onAcademyDataRegister(alignVariantToCanonical);

@@ -85,6 +85,7 @@ registerAcademyDataSource({
   getAcademyProgressSnapshot: () => useAcademyStore.getState().progress,
   getLessonAttemptsSnapshot,
   getLearningStagesSnapshot,
+  getActiveVariant: () => useAcademyStore.getState().activeVariant,
   subscribe: (listener) => useAcademyStore.subscribe(listener),
 });
 
