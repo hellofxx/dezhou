@@ -9,6 +9,12 @@
 
 ## [Unreleased]
 
+### 2026-12-09 课程区收口 · 变体对齐、来源返回与展示层清理
+
+- **变体 canonical**：策略 store 为唯一 canonical，理论 bootstrap 在自身注册后与学院数据源注册时对齐一次（`AcademyDataSource.getActiveVariant` 新增可选读侧），关闭「深链 / 刷新直进理论页不经过枢纽」留下的两院变体漂移窗口；不新增 store、不改 persist schema / version。
+- **来源感知返回**：课程区进入执行页的前进链接全部携带 `courseFrom` state——概念图谱、学习轨道、策略检索、课时导轨、锁定视图、练习 Drill、认证结果锚点，以及理论侧术语、书目、学习路径、推荐卡、补强卡、章节导轨与检索；课时 / 章节导轨与理论支撑块改为沿用当前 `location.state`；理论支撑块由原生 `<a href>` 改为 router `Link`（不再整页刷新）。理论地图「实践桥接」跳实战地图不再传无效 state（地图根按 R3 只回主线）。
+- **展示层**：枢纽变体切换控件并入定位条（不再单独占一块面板），覆盖报告默认折叠；两张地图的只读变体面板压为单行；课程阶梯 chip 表面与当前 Level 行阴影抽为 `--chip-inset` / `--level-active-shadow` token（暗色值不变，浅色翻为抬升木色 / 暖棕投影，不新增组件级 light 补丁），完成态徽章与 chip 边框改用 `--poker-success` 混色；`level-row-head` / `academy-tool-tile` 边框统一到 `--walnut-border`。
+
 ### 2026-11-29 架构审查整改 · 学习回归与门禁闭环
 
 - **学习会话**：谜题 answerKey 加入挂载代次，避免重新进入同一会话时吞掉合法重答；SRS 复习打开时冻结题目快照，按实际作答数完成，单题不漏记、多题不提前记 Streak。

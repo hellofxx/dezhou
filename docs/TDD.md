@@ -1,6 +1,6 @@
 # 德州扑克训练平台 — 技术设计文档 (TDD)
 
-> 状态：Current · 最后复核：2026-11-29
+> 状态：Current · 最后复核：2026-12-09
 
 ## 1. 文档信息
 
@@ -2572,7 +2572,7 @@ persist `version` 数值以各 store 代码中的 `persist` 配置为唯一事�
 - `/lesson` 是课程枢纽（CourseHub），`/lesson/:id` 仍是课时深链；`theory:` 前缀与 `/academy/lesson/:id` 旧链保持兼容。
 - 阶段契约：`AcademyLearningStage.theoryChapterIds` 由 strategy `learningStages.ts` 从 `lessonMeta.theoryAnchors` 生成（去重保序，短牌为 `[]`）；四段归并与阶段状态在 `shared/utils/academyJourneyGroups.ts` / `academyJourneyProgress.ts`。
 - 理论只读契约：`TheoryDataSource.getLearningSnapshot()`（completedChapters / chapterAttempts / quizScores）与 `getChapterCatalog(variant)`（chapterId / levelId / practiceLessonIds），仍由 theory bootstrap 注册，经 shared registry 消费。
-- 变体上下文契约：`TheoryDataSource` 提供可选 `getActiveVariant()` / `switchVariant(variant)`；课程枢纽（`CourseHub`）是变体 canonical 切换入口，地图与执行页只读当前变体，不得各自持久化第二份选择。切换经两院既有 action 落地，registry 机制与 persist 均不变；实现方未提供该可选方法时，消费方降级为只读展示（模块内不得另写变体切换旁路）。规则见 §17 R5。
+- 变体上下文契约：`TheoryDataSource` 提供可选 `getActiveVariant()` / `switchVariant(variant)`；课程枢纽（`CourseHub`）是变体 canonical 切换入口，地图与执行页只读当前变体，不得各自持久化第二份选择。切换经两院既有 action 落地，registry 机制与 persist 均不变；实现方未提供该可选方法时，消费方降级为只读展示（模块内不得另写变体切换旁路）。规则见 §17 R5。策略侧 `AcademyDataSource.getActiveVariant()` 提供 canonical 读侧；理论 bootstrap 在自身注册后与学院数据源注册时对齐 canonical 一次（深链 / 刷新直进理论页不经过枢纽），只读 canonical 并复用理论既有 action，不新增 store / persist 字段。
 - nextAction 顺序：基础入门 → 理论 SRS → 通用 SRS → 段内弱概念 → 段内下一实战 → 段内未读概念 → 全部完成；阈值复用 `ACADEMY_MASTERY_THRESHOLDS`。
 - 不新增 store / registry、不改 persist；短牌无锚点时概念泳道显示「概念关联待补充」，实战泳道与下一步照常。
 - 学习闭环呈现（批次 4）：阶段卡步骤 `01 概念 / 02 实战 / 03 自查`，步骤③仅标准变体、链 `/academy#assessment`（不直链检查点页，保持 R2 → R3 闭环）；双迷你进度环只呈现（`complete` / 解锁仍由实战驱动）；实战 chip 副标题取 `lessonMeta.theoryAnchors[0]`。掌握度派生 `academyMastery` 为单消费，位于 `strategy-academy/utils/`；地图掌握度卡已移除，单源为枢纽 `CourseMasteryDualCard`。
@@ -2692,7 +2692,7 @@ graph TD
 | **R2 工具页回地图** | 地图下的工具页（定位、检查点、认证、收藏、书目、术语、搜索、疑难复习、概念图谱）返回所属地图，不落回主题线 | 两院工具页 `nav.backToTheoryMap` / `nav.backToAcademyMap` |
 | **R3 地图根回主线** | 两张地图的根页只提供「返回课程目录」→ `/lesson`；地图根不承担「下一步」语义 | `nav.backToCourseHub` + 两院地图根头 |
 | **R4 锚点回位** | 主线来源返回时按 `#hub-stage-N` 回位阶段卡；`scrollIntoView` 尊重 `prefers-reduced-motion`（降级为 `auto`），短延迟等待阶段卡挂载 | `CourseHub` 的 hash 效应；阶段卡 `id=hub-stage-N` / `data-hub-stage` |
-| **R5 变体 canonical 在主线** | 变体（标准 / 短牌 / 单挑）的唯一 canonical 切换点在课程主线；地图与执行页只读当前变体，不各自持久化第二份选择。批次 2 落地：主线经 `TheoryDataSource.switchVariant` 发出唯一切换命令，地图只读显示 | `shared/types/theoryDataSource.ts`（`getActiveVariant` / `switchVariant`）+ `CourseHub` |
+| **R5 变体 canonical 在主线** | 变体（标准 / 短牌 / 单挑）的唯一 canonical 切换点在课程主线；地图与执行页只读当前变体，不各自持久化第二份选择。批次 2 落地：主线经 `TheoryDataSource.switchVariant` 发出唯一切换命令，地图只读显示；冷启动 / 深链对齐由理论 bootstrap 读 `AcademyDataSource.getActiveVariant` 完成，不构成第二处用户切换入口 | `shared/types/theoryDataSource.ts`（`getActiveVariant` / `switchVariant`）+ `shared/types/academyDataSource.ts`（canonical 读侧）+ `CourseHub` |
 | **R6 前进带 state** | 枢纽 → 执行页的前进链接必须携带来源 state（`courseFrom`），执行页不靠 referrer 猜来源 | `courseBack` 的 `COURSE_FROM_KEY`；阶段卡 chip |
 | **R7 显式返回** | 课程区的返回一律是显式控件（回到确定目标），不依赖浏览器返回键；浏览器返回键仅作为额外通路 | `BackLink` |
 | **R8 返回入口单源（目标）** | 返回入口统一使用 `shared/components/layout/BackLink`（`to` / `onClick` / `historyBack` 三选一，文本 / 胶囊 / 按钮三变体）；icon-only 必填 `aria-label`；触摸目标 ≥44px。当前 `TheoryChapterView` 面包屑仍使用原生 `<button>`，属待收敛例外，不得宣称已全覆盖 | `BackLink.tsx` + DESIGN §13.7 |
@@ -2706,7 +2706,7 @@ graph TD
 ### 6. 数据边界
 
 - **两院 store 不合并**：策略与理论各自持有 store / persist；课程区只做跨院只读投影，不新增第二套状态。
-- **单一变体切换命令**：变体上下文由 `TheoryDataSource` 可选 `getActiveVariant` / `switchVariant` 承载，课程主线是唯一命令发出方；切换复用两院既有 action / 字段，地图与执行页只读，不新增 store、不写第二份 persist 字段。
+- **单一变体切换命令**：变体上下文由 `TheoryDataSource` 可选 `getActiveVariant` / `switchVariant` 承载，课程主线是唯一命令发出方；切换复用两院既有 action / 字段，地图与执行页只读，不新增 store、不写第二份 persist 字段。冷启动 / 深链的对齐只读策略 canonical（`AcademyDataSource.getActiveVariant`），由理论 bootstrap 单点承担。
 - **理论经 registry**：策略与中枢侧只经 `shared/stores/theoryDataSourceRegistry` 读理论快照 / 目录，禁止 `progress` import 理论模块。
 - **persist 不变**：课程 IA 只读与路由语义调整，不改两院 store 的 schema / version / migrate。
 - **进度只经公共入口**：课程区读进度走 progress 公共入口（`api` / `ui` / 只读快照 hook），禁止深引模块内部。
