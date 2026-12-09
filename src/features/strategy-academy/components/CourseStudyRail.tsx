@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { BookMarked, CheckCircle2, Clock, HelpCircle } from 'lucide-react';
 import { cn } from '@/shared/utils/cn';
@@ -20,6 +20,8 @@ interface CourseStudyRailProps {
  */
 export function CourseStudyRail({ lesson, levelEntry, completedLessons }: CourseStudyRailProps) {
   const { t } = useTranslation();
+  // 导轨切换课时沿用当前来源 state，返回目标与文案保持不变（§17 R1）
+  const location = useLocation();
   const currentIndex = levelEntry.lessons.findIndex((item) => item.id === lesson.id);
   const completedInLevel = levelEntry.lessons.filter((item) =>
     completedLessons.includes(item.id),
@@ -66,6 +68,7 @@ export function CourseStudyRail({ lesson, levelEntry, completedLessons }: Course
               <li key={item.id}>
                 <Link
                   to={`/lesson/${item.id}`}
+                  state={location.state}
                   aria-current={isCurrent ? 'page' : undefined}
                   className={cn(
                     'flex items-center gap-2.5 rounded-md px-2 py-2 text-xs transition-colors',

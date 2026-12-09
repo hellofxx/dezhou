@@ -1,4 +1,5 @@
 import { ExternalLink } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { LessonSection } from '../../types';
 
@@ -32,6 +33,8 @@ function resolveLink(data: Record<string, unknown> | undefined): string | null {
 /** 理论支撑块：info 系边框 + ExternalLink 图标；data.theoryChapterId / data.lessonId 存在时标签可点击跳转 */
 export function TheoryReferenceBlock({ section, contentKey }: TheoryReferenceBlockProps) {
   const { t } = useTranslation();
+  // 跳转沿用当前课时页的来源 state，返回目标与文案保持不变（§17 R1/R6）
+  const location = useLocation();
   const href = resolveLink(section.data);
   const content = contentKey ? t(contentKey, { defaultValue: section.content }) : section.content;
   return (
@@ -41,13 +44,14 @@ export function TheoryReferenceBlock({ section, contentKey }: TheoryReferenceBlo
         <div className="min-w-0 flex-1">
           <div className="mb-1.5">
             {href ? (
-              <a
-                href={href}
+              <Link
+                to={href}
+                state={location.state}
                 className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--info)] underline decoration-dotted underline-offset-4 hover:text-[var(--ivory)] transition-colors"
               >
                 {t('academy.content.theoryReference')}
                 <ExternalLink className="w-3 h-3" />
-              </a>
+              </Link>
             ) : (
               <p className="text-xs font-semibold text-[var(--info)]">{t('academy.content.theoryReference')}</p>
             )}

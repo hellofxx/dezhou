@@ -5,6 +5,7 @@ import { BackLink } from '@/shared/components/layout/BackLink';
 import { RefreshCw, Search } from 'lucide-react';
 import { AcademySearchShell } from '@/shared/components/academy';
 import { FOCUS_RING } from '@/shared/components/ui/focusRing';
+import { academyMapFrom } from '@/shared/utils/courseBack';
 import type { AcademySearchItem, AcademySearchSection } from '@/shared/types/academy';
 import { useAcademyStore } from '../store';
 import {
@@ -153,7 +154,7 @@ export default function StrategySearchPage() {
             sections={sections}
             emptyTitle={emptyTitle}
             emptyHint={emptyHint}
-            onNavigate={(route) => navigate(route)}
+            onNavigate={(route) => navigate(route, { state: academyMapFrom() })}
           />
 
           {isLoading && hasInstant ? (

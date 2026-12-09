@@ -2,6 +2,7 @@ import { useMemo, useRef, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { BackLink } from '@/shared/components/layout/BackLink';
+import { academyMapFrom } from '@/shared/utils/courseBack';
 import { motion } from 'framer-motion';
 // UI-01: 动效单源 — 统一使用 motion.ts 预设，禁止内联 duration/ease 字面量
 import { transitionSlow, transitionStandard } from '@/shared/utils/motion';
@@ -174,7 +175,7 @@ export default function LearningTracksView() {
                         <button
                           onClick={() =>
                             firstMissingLessonId
-                              ? navigate(`/lesson/${firstMissingLessonId}`)
+                              ? navigate(`/lesson/${firstMissingLessonId}`, { state: academyMapFrom() })
                               : navigate('/academy/basics')
                           }
                           className="ml-auto text-[var(--brass-bright)] underline underline-offset-2 whitespace-nowrap"
@@ -220,7 +221,7 @@ export default function LearningTracksView() {
                               <li key={lesson.id}>
                                 <button
                                   type="button"
-                                  onClick={() => navigate(`/lesson/${lesson.id}`)}
+                                  onClick={() => navigate(`/lesson/${lesson.id}`, { state: academyMapFrom() })}
                                   className="flex w-full items-center justify-between gap-2 rounded-md border border-[var(--walnut-border)] bg-[var(--felt)] px-3 py-2 text-left text-xs text-[var(--ivory-dim)] hover:border-[var(--brass)]/50 hover:bg-[var(--felt-raised)]/40"
                                 >
                                   <span className="min-w-0 truncate">
@@ -257,7 +258,7 @@ export default function LearningTracksView() {
                       </button>
                       {trackNextLesson && (
                         <button
-                          onClick={() => navigate(`/lesson/${trackNextLesson}`)}
+                          onClick={() => navigate(`/lesson/${trackNextLesson}`, { state: academyMapFrom() })}
                           disabled={!prereqMet}
                           className={`inline-flex items-center gap-1 text-xs px-3 py-1.5 rounded-md transition-colors ${
                             !prereqMet

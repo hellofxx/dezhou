@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Lock, Home, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { LEVEL_SUMMARIES as LEVELS } from '../utils/academyMeta';
@@ -30,6 +30,8 @@ export function CourseLockedView({
   backLabel,
 }: CourseLockedViewProps) {
   const navigate = useNavigate();
+  // 去完成前置课时沿用当前来源 state，返回目标与文案保持不变（§17 R1）
+  const location = useLocation();
   const { t } = useTranslation();
 
   // 无显式前置时回退到前一个条目标题（如 l4b → "进阶思维·范围与EV"）
@@ -116,7 +118,7 @@ export function CourseLockedView({
                         </span>
                       ) : firstIncomplete ? (
                         <button
-                          onClick={() => navigate(`/lesson/${firstIncomplete.id}`)}
+                          onClick={() => navigate(`/lesson/${firstIncomplete.id}`, { state: location.state })}
                           className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[var(--brass-fill)] text-[var(--brass-fill-ink)] font-semibold text-xs hover:opacity-90 transition-opacity shrink-0"
                         >
                           {t('academy.courseView.goComplete', { defaultValue: '去完成' })}
@@ -147,7 +149,7 @@ export function CourseLockedView({
                             (l) => !completedLessons.includes(l.id)
                           );
                           if (firstIncomplete) {
-                            navigate(`/lesson/${firstIncomplete.id}`);
+                            navigate(`/lesson/${firstIncomplete.id}`, { state: location.state });
                           }
                         }
                       }}
@@ -172,7 +174,7 @@ export function CourseLockedView({
             {missingPrereqLessonIds.map((id) => (
               <button
                 key={id}
-                onClick={() => navigate(`/lesson/${id}`)}
+                onClick={() => navigate(`/lesson/${id}`, { state: location.state })}
                 className="flex items-center gap-2 rounded-lg bg-[var(--walnut-raised)] border border-[var(--walnut-border)] px-4 py-2.5 text-left w-full hover:border-[var(--brass-bright)]/50 transition-colors group"
               >
                 <span className="text-xs text-[var(--ivory)] group-hover:text-[var(--brass-bright)] transition-colors">

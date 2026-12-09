@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { ArrowRight, CheckCircle2, XCircle, Lock } from 'lucide-react';
 import { Button } from '@/shared/components/ui/button';
 import { cn } from '@/shared/utils/cn';
+import { academyMapFrom } from '@/shared/utils/courseBack';
 import { useAcademyStore, REQUIRED_ACCURACY } from '../store';
 import type { CertificationAttemptResult } from '../types';
 import { useAcademyCourseI18n } from '../hooks/useAcademyCourseI18n';
@@ -195,7 +196,7 @@ export default function LevelCertification() {
         now={now}
         onRetry={handleRestart}
         onBack={() => navigate('/academy')}
-        onOpenAnchor={(anchor) => navigate(`/theory/chapter/${anchor}`)}
+        onOpenAnchor={(anchor) => navigate(`/theory/chapter/${anchor}`, { state: academyMapFrom() })}
       />
     );
   }

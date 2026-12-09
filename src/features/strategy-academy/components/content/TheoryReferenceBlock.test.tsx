@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
+import { MemoryRouter } from 'react-router-dom';
 import { TheoryReferenceBlock } from './TheoryReferenceBlock';
 import type { LessonSection } from '../../types';
 
@@ -10,6 +11,7 @@ import type { LessonSection } from '../../types';
  * 背景：课时数据的 theory-reference 段落携带的是 data.theoryChapterId（而非 data.lessonId），
  * 早期 resolveLink 只认 lessonId，导致全部引用退化为不可点击的纯文本标签。
  * 本测试断言 DOM 中确实渲染出带正确 href 的 <a>（可点击），并覆盖 lessonId 回退与无引用降级。
+ * 跳转走 router Link（沿用当前来源 state），故需 Router 上下文。
  */
 
 function makeSection(data?: Record<string, unknown>): LessonSection {
@@ -33,7 +35,11 @@ describe('TheoryReferenceBlock 跳转链接', () => {
 
   function render(data?: Record<string, unknown>) {
     act(() => {
-      root.render(<TheoryReferenceBlock section={makeSection(data)} />);
+      root.render(
+        <MemoryRouter>
+          <TheoryReferenceBlock section={makeSection(data)} />
+        </MemoryRouter>,
+      );
     });
     return container.querySelector('a');
   }

@@ -1,5 +1,5 @@
 import { useState, useCallback, useRef, useMemo, useEffect, useId } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Trans, useTranslation } from 'react-i18next';
 import { t } from 'i18next';
@@ -220,6 +220,8 @@ export function PracticeDrillComponent({ drill, lessonId, mode = 'normal', onCom
   const cooldownTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const navigate = useNavigate();
+  // 去复习关联课时沿用当前来源 state，返回目标与文案保持不变（§17 R1）
+  const location = useLocation();
   const { t } = useTranslation();
   const { adaptiveConfig, recordPracticeResult, recentPracticeResults } = useAcademyStore();
   const settings = useProgressState((s) => s.settings);
@@ -959,7 +961,7 @@ export function PracticeDrillComponent({ drill, lessonId, mode = 'normal', onCom
                 <div className="mt-2">
                   <RelatedLessonChip
                     lessonId={currentQuestion.relatedLessonId}
-                    onOpen={(id) => navigate(`/lesson/${id}`)}
+                    onOpen={(id) => navigate(`/lesson/${id}`, { state: location.state })}
                     label={t('academy.drill.reviewLink')}
                   />
                 </div>

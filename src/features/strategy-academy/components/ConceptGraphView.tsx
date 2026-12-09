@@ -4,6 +4,7 @@ import { transitionSlow, transitionStandard } from '@/shared/utils/motion';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { BackLink } from '@/shared/components/layout/BackLink';
+import { academyMapFrom } from '@/shared/utils/courseBack';
 import { Brain, BookOpen, Lock, Link2 } from 'lucide-react';
 import { ConceptGraph } from './ConceptGraph';
 import { useAcademyStore } from '../store';
@@ -21,7 +22,7 @@ export default function ConceptGraphView() {
   const remainingCount = totalLessons - completedCount;
 
   const handleNodeClick = (lessonId: string) => {
-    navigate(`/lesson/${lessonId}`);
+    navigate(`/lesson/${lessonId}`, { state: academyMapFrom() });
   };
 
   return (
