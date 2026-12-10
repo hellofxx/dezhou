@@ -26,15 +26,19 @@
 }
 .course-card.locked { border-left-color: var(--walnut-raised); opacity: 0.7; }
 .course-card:hover { border-color: var(--walnut-border); }
-.course-level {
-  display: inline-block; font-size: 9px; font-weight: 700; text-transform: uppercase;
-  letter-spacing: 0.1em; padding: 2px 7px; border-radius: 3px;
-  background: color-mix(in srgb, var(--brass) 10%, transparent); color: var(--brass);
-  align-self: flex-start;
+/* 入 @layer components：未分层规则在级联中优先于 Tailwind 的 @layer utilities，
+   会让消费方的 text-xs / rounded-full / px-3 py-1 等工具类全部失效（见 CourseHeader / TheoryChapterHeader）。 */
+@layer components {
+  .course-level {
+    display: inline-block; font-size: 9px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.1em; padding: 2px 7px; border-radius: 3px;
+    background: color-mix(in srgb, var(--brass) 10%, transparent); color: var(--brass);
+    align-self: flex-start;
+  }
+  .course-level.lv-beginner { background: var(--poker-success-bg); color: var(--poker-success); }
+  .course-level.lv-intermediate { background: color-mix(in srgb, var(--brass) 10%, transparent); color: var(--brass); }
+  .course-level.lv-advanced { background: var(--poker-danger-bg); color: var(--danger-text); }
 }
-.course-level.lv-beginner { background: var(--poker-success-bg); color: var(--poker-success); }
-.course-level.lv-intermediate { background: color-mix(in srgb, var(--brass) 10%, transparent); color: var(--brass); }
-.course-level.lv-advanced { background: var(--poker-danger-bg); color: var(--danger-text); }
 .course-title { font-family: var(--font-display); font-size: 15px; font-weight: 600; color: var(--ivory); font-variation-settings: 'opsz' 144; }
 .course-lessons { font-size: 11px; color: var(--ivory-muted); font-family: var(--font-mono); }
 
