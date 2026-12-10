@@ -3,7 +3,6 @@ import type { Lesson, LessonSection } from '../../../../types';
 
 // ===== l2-3bet-basics 分段常量（引用相等契约：content 与手写 units.sections 共享同一批对象） =====
 const L2_3BET_U1_SECTIONS: LessonSection[] = [
-  { type: 'heading', content: '什么是 3-bet？' },
   {
     type: 'text',
     content:
@@ -12,7 +11,6 @@ const L2_3BET_U1_SECTIONS: LessonSection[] = [
 ];
 
 const L2_3BET_U2_SECTIONS: LessonSection[] = [
-  { type: 'heading', content: '3-bet 的目的' },
   {
     type: 'text',
     content:

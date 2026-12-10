@@ -1,10 +1,8 @@
 {
   "lessonContent": {
     "l3-cbet": [
-      "What Is a C-Bet?",
       "A C-Bet (Continuation Bet) is when the last preflop raiser continues betting on the flop. For example, you raise preflop, an opponent calls, and you're first to bet on the flop — that's a C-Bet.",
       "The core logic of the C-Bet: most of the time the flop doesn't help either player much. As the preflop aggressor, you have a range advantage.",
-      "C-Bet Size",
       "Standard C-Bet size: 50-75% of the pot\nDry boards (e.g. K-7-2 rainbow): 33-50% pot\nWet boards (e.g. J-T-9 two-tone): 66-75% pot",
       "Don't C-Bet 100% of the time. The right approach is to C-Bet on favorable boards and Check on unfavorable ones. Cultivate \"selective aggression\".",
       "C-Bet EV formula (including fold equity and showdown equity):\nBet EV = opponent fold rate × current pot + (1-fold rate) × (equity × net win - loss rate × bet size)\nwhere net win = new pot − your bet size (your own bet is returned when called and is not counted as profit)\n\nExample: pot 6BB, C-Bet 4BB, fold rate 40%, equity 20%\nNet win = (6+4+4) − 4 = 10BB\nEV = 0.4×6 + 0.6×(0.2×10 - 0.8×4) = 2.4 + 0.6×(2.0-3.2) = 2.4 - 0.72 = +1.68BB",
@@ -12,9 +10,7 @@
       "Counter-intuitive: a C-Bet doesn't need a strong hand. As long as you have enough fold equity (the opponent folds often enough), even if your hand completely missed the board, the C-Bet is still +EV. That's why GTO strategies can C-Bet at up to 60-70% frequency, including plenty of bluffs."
     ],
     "l3-draws": [
-      "Common Draw Types",
       "Flush draw: 9 outs, about 35% equity (flop to river)\nOpen-ended straight draw: 8 outs, about 31% equity\nGutshot straight draw: 4 outs, about 16% equity\nTwo overcards: 6 outs (pairing either overcard)",
-      "How to Play Draws",
       "Passive play (recommended for beginners): call to see the next card, seeing more cards at minimum cost\nSemi-bluff (advanced): bet/raise with a draw, gaining fold equity\nAll-in: when the pot odds are good enough",
       "Always calculate pot odds! If your equity > pot odds, calling is +EV.",
       "Pros choose their draw line based on position and opponent tendencies. Semi-bluffing with draws from position is a very effective strategy.",

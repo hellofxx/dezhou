@@ -2,7 +2,6 @@ import type { Lesson, LessonSection } from '../../../../types';
 
 // ===== l1-position 分段常量（引用相等契约：content 与手写 units.sections 共享同一批对象） =====
 const L1_POSITION_U1_SECTIONS: LessonSection[] = [
-  { type: 'heading', content: '为什么位置如此重要？' },
   {
     type: 'text',
     content:
@@ -15,7 +14,6 @@ const L1_POSITION_U1_SECTIONS: LessonSection[] = [
 ];
 
 const L1_POSITION_U2_SECTIONS: LessonSection[] = [
-  { type: 'heading', content: '位置分类' },
   {
     type: 'text',
     content:
@@ -34,7 +32,6 @@ const L1_POSITION_U2_SECTIONS: LessonSection[] = [
 ];
 
 const L1_POSITION_U3_SECTIONS: LessonSection[] = [
-  { type: 'heading', content: '位置优势的体现' },
   {
     type: 'text',
     content:

@@ -174,9 +174,7 @@
       "Counter-intuitive: the bigger your raise, the more opponents fold — but your success rate isn't necessarily higher. A larger raise makes calling more expensive, but it also risks more to win a limited pot. 2.5BB is the optimized balance point."
     ],
     "l2-3bet-basics": [
-      "What Is a 3-bet?",
       "A 3-bet is a re-raise against an open raise preflop. The \"3\" comes from the blinds counting as the first bet, the open raise as the second, and the re-raise as the third.",
-      "The Purpose of 3-betting",
       "1. Value: build a big pot with strong hands (AA/KK/QQ/AKs)\n2. Fold equity: force folds and win the pot directly\n3. Initiative: take control of postflop betting (initiative)\n4. Isolation: play heads-up against a specific opponent, avoiding multiway pots",
       "Beginners should start with a \"linear 3-bet range\" (3-betting only strong hands), then add a \"polarized 3-bet range\" (strong hands + some weak hands as bluffs) once comfortable.",
       "3-bet frequency is a key indicator of aggression. Being too passive (rarely 3-betting) loses value; being too aggressive lets opponents exploit you.",

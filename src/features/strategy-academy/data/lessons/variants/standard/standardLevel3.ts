@@ -3,7 +3,6 @@ import type { Lesson, LessonSection } from '../../../../types';
 
 // ===== l3-cbet 分段常量（引用相等契约：content 与手写 units.sections 共享同一批对象） =====
 const L3_CBET_U1_SECTIONS: LessonSection[] = [
-  { type: 'heading', content: '什么是 C-Bet？' },
   {
     type: 'text',
     content:
@@ -16,7 +15,6 @@ const L3_CBET_U1_SECTIONS: LessonSection[] = [
 ];
 
 const L3_CBET_U2_SECTIONS: LessonSection[] = [
-  { type: 'heading', content: 'C-Bet 大小' },
   {
     type: 'text',
     content:
@@ -44,7 +42,6 @@ const L3_CBET_U2_SECTIONS: LessonSection[] = [
 
 // ===== l3-draws 分段常量（引用相等契约：content 与手写 units.sections 共享同一批对象） =====
 const L3_DRAWS_U1_SECTIONS: LessonSection[] = [
-  { type: 'heading', content: '常见听牌类型' },
   {
     type: 'text',
     content:
@@ -53,7 +50,6 @@ const L3_DRAWS_U1_SECTIONS: LessonSection[] = [
 ];
 
 const L3_DRAWS_U2_SECTIONS: LessonSection[] = [
-  { type: 'heading', content: '听牌打法' },
   {
     type: 'text',
     content:
