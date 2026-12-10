@@ -374,7 +374,11 @@
   box-shadow: 0 2px 8px color-mix(in srgb, var(--brass) 25%, transparent), inset 0 1px 0 rgba(255,240,200,0.4);
 }
 @media (max-width: 480px) {
-  .variant-seg-btn { flex: 1 1 0; justify-content: center; padding: 8px 8px; }
+  /* 窄屏占满整行：作为 flex item 时默认 shrink 会把分段控件压到内容宽度以下，
+     导致按钮内文字折行（zh「标准德州」/ en "Texas Hold'em"）。按钮按内容伸缩，
+     放不下时整颗按钮换行而非词内折行。 */
+  .variant-seg { width: 100%; }
+  .variant-seg-btn { flex: 1 1 auto; justify-content: center; padding: 8px 6px; white-space: nowrap; }
 }
 
 /* ---- Academy Home responsive ---- */
