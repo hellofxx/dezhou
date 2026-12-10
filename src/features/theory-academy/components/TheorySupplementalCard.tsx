@@ -86,7 +86,7 @@ export function TheorySupplementalCard({
           <Link
             to={`/theory/chapter/${next.chapter.id}`}
             state={theoryMapFrom()}
-            className={`inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--brass-bright)] hover:gap-2.5 transition-all rounded-sm ${FOCUS_RING}`}
+            className={`inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-[var(--brass-bright)] hover:gap-2.5 transition-all rounded-sm ${FOCUS_RING}`}
           >
             {t('theory.supplemental.cta')}
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />

@@ -307,6 +307,7 @@
 .lesson-chip {
   display: flex; align-items: center; gap: 8px;
   width: 100%;
+  min-height: 44px;
   padding: 8px 10px; border-radius: 7px;
   border: 1px solid var(--walnut-border);
   background: var(--chip-inset);
@@ -359,6 +360,7 @@
 }
 .variant-seg-btn {
   display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px;
   padding: 7px 14px; border-radius: 8px;
   border: 1px solid transparent;
   color: var(--ivory-muted); font-size: 12px; font-weight: 600;
@@ -383,7 +385,7 @@
   .level-node { width: 32px; }
   .level-node-badge { width: 32px; height: 32px; }
   .level-row-head { padding: 10px 12px; }
-  .lesson-chip { padding: 10px 10px; min-height: 40px; }
+  .lesson-chip { padding: 10px 10px; min-height: 44px; }
 }
 @media (max-width: 480px) {
   .lesson-chip-grid { grid-template-columns: 1fr; }

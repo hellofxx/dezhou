@@ -241,7 +241,7 @@ function ReadingStats({
           <Link
             to="/theory/review"
             aria-label={t('theory.stats.flaggedEntryAria', { count: flaggedCount })}
-            className={`group/flagged flex items-center gap-3 pt-2 mt-0.5 border-t border-[var(--walnut-border)]/60 rounded-md hover:bg-[var(--felt-raised)]/40 transition-colors ${FOCUS_RING}`}
+            className={`group/flagged flex min-h-11 items-center gap-3 pt-2 mt-0.5 border-t border-[var(--walnut-border)]/60 rounded-md hover:bg-[var(--felt-raised)]/40 transition-colors ${FOCUS_RING}`}
           >
             <span className="w-7 h-7 rounded-md bg-[var(--poker-terra)]/15 flex items-center justify-center text-[var(--poker-terra-bright)] shrink-0">
               <Flag className={cn('w-3.5 h-3.5', flaggedCount === 0 && 'opacity-50')} />

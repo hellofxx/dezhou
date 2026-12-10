@@ -59,7 +59,7 @@ export default function NextActionCard({ action, secondaryRoute }: NextActionCar
               {t('academy.courseHub.next.practiceCta')}
             </Link>
           ) : null}
-          <Button asChild data-hub-action="next">
+          <Button asChild className="min-h-11" data-hub-action="next">
             <Link to={action.route} state={linkState}>
               {t(ctaKey)}
               <ArrowRight className="w-4 h-4" aria-hidden="true" />

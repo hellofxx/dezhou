@@ -29,7 +29,7 @@ export function SectionNav({ units, activeId, completedIds, onNavigate, lessonId
                 })
               : resolveUnitTitle(unit, (key) => t(key));
 
-            let className = 'px-3 py-2.5 rounded-md text-xs transition-colors whitespace-nowrap ';
+            let className = 'min-h-11 px-3 py-2.5 rounded-md text-xs transition-colors whitespace-nowrap ';
             if (isActive) {
               className += 'bg-[var(--brass-fill)] text-[var(--brass-fill-ink)] font-semibold';
             } else if (isCompleted) {

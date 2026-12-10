@@ -288,7 +288,7 @@ export function LessonContent({ lesson, onComplete, onPracticeComplete, initialV
 
         {/* 顺序推进 CTA（移动端 sticky 底部，桌面内联右对齐） */}
         <AcademyStickyCta>
-          <Button variant="default" onClick={handleNext}>
+          <Button variant="default" className="min-h-11" onClick={handleNext}>
             {nextCtaLabel}
             <ArrowRight className="w-4 h-4" />
           </Button>

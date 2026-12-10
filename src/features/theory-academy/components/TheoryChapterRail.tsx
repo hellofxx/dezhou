@@ -78,7 +78,7 @@ export function TheoryChapterRail({
                   state={location.state}
                   aria-current={isCurrent ? 'page' : undefined}
                   className={cn(
-                    'flex items-center gap-2.5 rounded-md px-2 py-2 text-xs transition-colors',
+                    'flex min-h-11 items-center gap-2.5 rounded-md px-2 py-2 text-xs transition-colors',
                     FOCUS_RING,
                     isCurrent
                       ? 'bg-[var(--brass-glow)] font-medium text-[var(--brass-text)]'

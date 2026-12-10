@@ -99,7 +99,7 @@ export function TheoryChapterChip({
           aria-pressed={bookmarked}
           aria-label={`${bookmarked ? t('theory.bookmarks.remove') : t('theory.bookmarks.add')} · ${title}`}
           className={cn(
-            'inline-flex min-h-11 min-w-9 items-center justify-center rounded-md transition-colors',
+            'inline-flex min-h-11 min-w-11 items-center justify-center rounded-md transition-colors',
             FOCUS_RING,
             bookmarked
               ? 'text-[var(--brass-bright)]'

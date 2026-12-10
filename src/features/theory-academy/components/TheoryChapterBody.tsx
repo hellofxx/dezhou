@@ -125,12 +125,13 @@ export function TheoryChapterBody({
             <Button
               variant="quiet"
               size="sm"
+              className="min-h-11"
               onClick={() => setRevealedCount((count) => Math.min(count + 1, groups.length))}
             >
               {t('theory.chapterView.continueNext')}
               <ArrowRight className="h-3.5 w-3.5" />
             </Button>
-            <Button variant="quiet" size="sm" onClick={() => setRevealedCount(groups.length)}>
+            <Button variant="quiet" size="sm" className="min-h-11" onClick={() => setRevealedCount(groups.length)}>
               {t('theory.chapterView.expandAll')}
             </Button>
           </div>
