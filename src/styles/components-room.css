@@ -146,63 +146,6 @@
   margin-top: 10px;
 }
 
-.lesson-chip {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  width: 100%;
-  min-height: 44px;
-  padding: 5px 8px;
-  border-radius: 6px;
-  border: 1px solid color-mix(in srgb, var(--walnut-border) 55%, transparent);
-  background: color-mix(in srgb, var(--walnut-raised) 52%, transparent);
-  color: var(--ivory-dim);
-  font-size: 11px;
-  font-weight: 500;
-  text-align: left;
-  transition:
-    border-color var(--poker-duration-fast) var(--poker-ease-standard),
-    background var(--poker-duration-fast) var(--poker-ease-standard);
-}
-
-.lesson-chip:hover {
-  border-color: color-mix(in srgb, var(--brass) 30%, transparent);
-}
-
-.lesson-chip .chip-state {
-  margin-left: auto;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-
-.lesson-chip.done {
-  color: var(--room-ink-muted);
-}
-
-.lesson-chip.done .chip-state {
-  color: var(--room-accent-text);
-}
-
-.lesson-chip.current {
-  color: var(--brass-bright);
-  border-color: color-mix(in srgb, var(--brass) 60%, transparent);
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--brass) 18%, transparent),
-    color-mix(in srgb, var(--brass) 6%, transparent)
-  );
-}
-
-.lesson-chip.current .chip-state {
-  color: var(--brass-bright);
-}
-
-.lesson-chip.locked {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
 .next-lesson {
   display: flex;
   align-items: center;
