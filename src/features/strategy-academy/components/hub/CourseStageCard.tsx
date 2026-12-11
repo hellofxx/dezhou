@@ -222,7 +222,7 @@ export default function CourseStageCard({
         </div>
       </div>
 
-      <div className={cn('mt-4 grid gap-4', stage.unlocked ? 'md:grid-cols-2' : 'opacity-60')}>
+      <div className={cn('mt-4 grid gap-4', stage.unlocked ? 'md:grid-cols-2' : 'saturate-50')}>
         <Lane
           title={t('academy.courseHub.lanes.theory')}
           step="01"
@@ -255,7 +255,7 @@ export default function CourseStageCard({
       </div>
 
 {showCheckStep ? (
-        <div className={cn('mt-3 border-t border-[var(--walnut-border)]/50 pt-2', !stage.unlocked && 'opacity-60')}>
+        <div className={cn('mt-3 border-t border-[var(--walnut-border)]/50 pt-2', !stage.unlocked && 'saturate-50')}>
           <Link
             to="/academy#assessment"
             className={cn(
