@@ -58,7 +58,8 @@
     "next": "下一题",
     "viewResult": "查看结果",
     "reviewLesson": "回顾本课",
-    "peek": "查看原文"
+    "peek": "查看原文",
+    "optionAria": "选项 {{letter}}: {{option}}"
   },
   "pathBanner": {
     "title": "本土低级别盈利路径",

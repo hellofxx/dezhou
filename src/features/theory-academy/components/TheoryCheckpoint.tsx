@@ -2,9 +2,10 @@ import { useMemo, useRef, useState, useId } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
-import { ArrowRight, CheckCircle2, ClipboardCheck, Lock, XCircle } from 'lucide-react';
+import { ArrowRight, ClipboardCheck, Lock } from 'lucide-react';
 import { cn } from '@/shared/utils/cn';
 import { Button } from '@/shared/components/ui/button';
+import { AcademyQuizExplanation, AcademyQuizOption } from '@/shared/components/academy';
 import { FOCUS_RING } from '@/shared/components/ui/focusRing';
 import { ComponentSkeleton } from '@/shared/components/feedback/LoadingState';
 import { progressCommands } from '@/features/progress/api';
@@ -302,38 +303,30 @@ export function TheoryCheckpoint({ levelId, onExit, className }: TheoryCheckpoin
         </h3>
         <div className="space-y-2.5">
           {question.question.options.map((option, index) => {
-            const isSelected = selectedIndex === index;
-            const isCorrectOption = index === question.question.correctIndex;
+            const state = !answered
+              ? 'idle'
+              : index === question.question.correctIndex
+                ? 'correct'
+                : selectedIndex === index
+                  ? 'wrong'
+                  : 'dim';
             return (
-              <button
+              <AcademyQuizOption
                 key={index}
-                onClick={() => handleSelect(index)}
+                label={option}
+                state={state}
                 disabled={answered}
-                className={cn(
-                  'w-full min-h-11 text-left px-4 py-3 rounded-lg border text-sm transition-all duration-200',
-                  FOCUS_RING,
-                  !answered &&
-                    'border-[var(--walnut-border)] bg-[var(--felt)] text-[var(--ivory-dim)] hover:border-[var(--brass)]/50 hover:bg-[var(--felt-raised)]/40',
-                  answered && isCorrectOption && 'border-[var(--poker-success)]/50 bg-[var(--poker-success-bg)] text-[var(--poker-success)]',
-                  answered && isSelected && !isCorrectOption && 'border-[var(--poker-danger)]/50 bg-[var(--poker-danger-bg)] text-[var(--danger-text)]',
-                  answered && !isSelected && !isCorrectOption &&
-                    'border-[var(--walnut-border)]/50 bg-[var(--felt)]/50 text-[var(--ivory-muted)] opacity-60',
-                )}
-              >
-                <span className="flex items-center gap-3">
-                  <span className="flex-1">{option}</span>
-                  {answered && isCorrectOption && <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />}
-                  {answered && isSelected && !isCorrectOption && <XCircle className="w-4 h-4 shrink-0" aria-hidden="true" />}
-                </span>
-              </button>
+                onSelect={() => handleSelect(index)}
+                ariaLabel={t('theory.checkpoint.optionAria', { option })}
+              />
             );
           })}
         </div>
-        {answered && (
-          <div className="rounded-lg border border-[var(--walnut-border)] bg-[var(--felt)]/40 p-4 text-sm leading-relaxed text-[var(--ivory-dim)]">
+        {answered ? (
+          <AcademyQuizExplanation tone="neutral">
             {question.question.explanation}
-          </div>
-        )}
+          </AcademyQuizExplanation>
+        ) : null}
         {answered && (
           <div className="flex justify-end">
             <Button variant="default" onClick={handleNext} className="min-h-11">

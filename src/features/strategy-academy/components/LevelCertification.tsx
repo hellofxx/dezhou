@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { PageSkeleton } from '@/shared/components/feedback/LoadingState';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, CheckCircle2, XCircle, Lock } from 'lucide-react';
+import { ArrowRight, Lock } from 'lucide-react';
 import { Button } from '@/shared/components/ui/button';
+import { AcademyQuizExplanation, AcademyQuizOption } from '@/shared/components/academy';
 import { cn } from '@/shared/utils/cn';
 import { academyMapFrom } from '@/shared/utils/courseBack';
 import { useAcademyStore, REQUIRED_ACCURACY } from '../store';
@@ -250,61 +250,36 @@ export default function LevelCertification() {
 
         <div className="space-y-2.5">
           {question.options.map((option, index) => {
-            const isSelected = selectedIndex === index;
-            const isCorrectOption = index === question.correctIndex;
+            const letter = String.fromCharCode(65 + index);
+            const state = !showExplanation
+              ? 'idle'
+              : index === question.correctIndex
+                ? 'correct'
+                : selectedIndex === index
+                  ? 'wrong'
+                  : 'dim';
             return (
-              <button
+              <AcademyQuizOption
                 key={option}
-                onClick={() => handleSelect(index)}
+                label={option}
+                letter={letter}
+                state={state}
                 disabled={showExplanation}
-                className={cn(
-                  'w-full text-left px-4 py-3 rounded-lg border text-sm transition-all duration-200',
-                  !showExplanation &&
-                    'border-[var(--walnut-border)] bg-[var(--felt)] hover:border-[var(--brass)]/50 text-[var(--ivory-dim)]',
-                  showExplanation &&
-                    isCorrectOption &&
-                    'border-[var(--poker-success)]/50 bg-[var(--poker-success-bg)] text-[var(--poker-success)]',
-                  showExplanation &&
-                    isSelected &&
-                    !isCorrectOption &&
-                    'border-[var(--poker-danger)]/50 bg-[var(--poker-danger-bg)] text-[var(--danger-text)]',
-                  showExplanation && !isSelected && !isCorrectOption && 'opacity-40',
-                )}
-              >
-                <span className="flex items-center gap-3">
-                  <span className="w-5 h-5 rounded-full border border-current flex items-center justify-center text-[11px] shrink-0 font-numeric">
-                    {String.fromCharCode(65 + index)}
-                  </span>
-                  {option}
-                  {showExplanation && isCorrectOption && (
-                    <CheckCircle2 className="w-4 h-4 ml-auto shrink-0" />
-                  )}
-                  {showExplanation && isSelected && !isCorrectOption && (
-                    <XCircle className="w-4 h-4 ml-auto shrink-0" />
-                  )}
-                </span>
-              </button>
+                onSelect={() => handleSelect(index)}
+                ariaLabel={t('academy.quiz.optionAria', { letter, option })}
+              />
             );
           })}
         </div>
 
-        {showExplanation && (
-          <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            className={cn(
-              'mt-4 rounded-lg p-4 text-sm leading-relaxed',
-              isCorrect
-                ? 'bg-[var(--poker-success-bg)] border border-[var(--poker-success)]/30 text-[var(--poker-success)]/90'
-                : 'bg-[var(--poker-danger-bg)] border border-[var(--poker-danger)]/30 text-[var(--danger-text)]/90',
-            )}
-          >
+        {showExplanation ? (
+          <AcademyQuizExplanation tone={isCorrect ? 'correct' : 'wrong'} className="mt-4">
             <p className="font-semibold mb-1">
               {isCorrect ? t('academy.quiz.correctMark') : t('academy.quiz.wrongMark')}
             </p>
             <p>{question.explanation}</p>
-          </motion.div>
-        )}
+          </AcademyQuizExplanation>
+        ) : null}
 
         {showExplanation && (
           <div className="mt-5 flex justify-end">

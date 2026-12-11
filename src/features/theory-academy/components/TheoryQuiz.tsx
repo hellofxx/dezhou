@@ -1,10 +1,11 @@
 import { useState, useMemo, useEffect, useRef, useId } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { CheckCircle2, XCircle, ArrowRight, Flag, BookOpen } from 'lucide-react';
+import { ArrowRight, Flag, BookOpen } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { transitionFast } from '@/shared/utils/motion';
 import { cn } from '@/shared/utils/cn';
 import { Button } from '@/shared/components/ui/button';
+import { AcademyQuizOption } from '@/shared/components/academy';
 import { FOCUS_RING } from '@/shared/components/ui/focusRing';
 import { progressCommands } from '@/features/progress/api';
 import { useTheoryStore } from '../store';
@@ -218,34 +219,24 @@ export function TheoryQuiz({ chapter, onComplete, onReview }: TheoryQuizProps) {
 
           <div className="space-y-2.5">
             {question.options.map((option, index) => {
-              const isSelected = selectedIndex === index;
-              const isCorrectOption = index === question.correctIndex;
+              const letter = String.fromCharCode(65 + index);
+              const state = !showExplanation
+                ? 'idle'
+                : index === question.correctIndex
+                  ? 'correct'
+                  : selectedIndex === index
+                    ? 'wrong'
+                    : 'dim';
               return (
-                <button
+                <AcademyQuizOption
                   key={index}
-                  onClick={() => handleSelect(index)}
+                  label={option}
+                  letter={letter}
+                  state={state}
                   disabled={showExplanation}
-                  aria-label={t('theory.quiz.optionAria', { letter: String.fromCharCode(65 + index), option })}
-                  className={cn(
-                    'w-full text-left min-h-11 px-4 py-3 rounded-lg border text-sm transition-all duration-200',
-                    FOCUS_RING,
-                    !showExplanation &&
-                      'border-[var(--walnut-border)] bg-[var(--felt)] hover:border-[var(--brass)]/50 hover:bg-[var(--felt-raised)]/40 text-[var(--ivory-dim)]',
-                    showExplanation && isCorrectOption && 'border-[var(--poker-success)]/50 bg-[var(--poker-success-bg)] text-[var(--poker-success)]',
-                    showExplanation && isSelected && !isCorrectOption && 'border-[var(--poker-danger)]/50 bg-[var(--poker-danger-bg)] text-[var(--danger-text)]',
-                    showExplanation && !isSelected && !isCorrectOption &&
-                      'border-[var(--walnut-border)]/50 bg-[var(--felt)]/50 text-[var(--ivory-muted)] opacity-60'
-                  )}
-                >
-                  <span className="flex items-center gap-3">
-                    <span className="w-5 h-5 rounded-full border border-current flex items-center justify-center text-[11px] shrink-0 font-numeric">
-                      {String.fromCharCode(65 + index)}
-                    </span>
-                    {option}
-                    {showExplanation && isCorrectOption && <CheckCircle2 className="w-4 h-4 ml-auto shrink-0" />}
-                    {showExplanation && isSelected && !isCorrectOption && <XCircle className="w-4 h-4 ml-auto shrink-0" />}
-                  </span>
-                </button>
+                  onSelect={() => handleSelect(index)}
+                  ariaLabel={t('theory.quiz.optionAria', { letter, option })}
+                />
               );
             })}
           </div>

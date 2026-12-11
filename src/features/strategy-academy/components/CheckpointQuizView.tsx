@@ -1,9 +1,8 @@
 import { useTranslation } from 'react-i18next';
-import { motion } from 'framer-motion';
-import { ArrowRight, CheckCircle2, XCircle } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { cn } from '@/shared/utils/cn';
 import { Button } from '@/shared/components/ui/button';
-import { FOCUS_RING } from '@/shared/components/ui/focusRing';
+import { AcademyQuizExplanation, AcademyQuizOption } from '@/shared/components/academy';
 import type { CheckpointQuestion } from '../utils/checkpoint';
 import { checkpointText } from '../utils/checkpointCopy';
 
@@ -74,56 +73,30 @@ export function CheckpointQuizView({
 
         <div className="space-y-2.5">
           {item.options.map((option, index) => {
-            const isSelected = selectedIndex === index;
-            const isCorrectOption = index === item.correctIndex;
+            const letter = String.fromCharCode(65 + index);
+            const state = !answered
+              ? 'idle'
+              : index === item.correctIndex
+                ? 'correct'
+                : selectedIndex === index
+                  ? 'wrong'
+                  : 'dim';
             return (
-              <button
+              <AcademyQuizOption
                 key={option}
-                onClick={() => onSelect(index)}
+                label={option}
+                letter={letter}
+                state={state}
                 disabled={answered}
-                className={cn(
-                  'w-full min-h-11 text-left px-4 py-3 rounded-lg border text-sm transition-all duration-200',
-                  FOCUS_RING,
-                  !answered &&
-                    'border-[var(--walnut-border)] bg-[var(--felt)] text-[var(--ivory-dim)] hover:border-[var(--brass)]/50',
-                  answered &&
-                    isCorrectOption &&
-                    'border-[var(--poker-success)]/50 bg-[var(--poker-success-bg)] text-[var(--poker-success)]',
-                  answered &&
-                    isSelected &&
-                    !isCorrectOption &&
-                    'border-[var(--poker-danger)]/50 bg-[var(--poker-danger-bg)] text-[var(--danger-text)]',
-                  answered && !isSelected && !isCorrectOption && 'opacity-40',
-                )}
-              >
-                <span className="flex items-center gap-3">
-                  <span className="w-5 h-5 rounded-full border border-current flex items-center justify-center text-[11px] shrink-0 font-numeric">
-                    {String.fromCharCode(65 + index)}
-                  </span>
-                  <span className="flex-1">{option}</span>
-                  {answered && isCorrectOption && (
-                    <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  )}
-                  {answered && isSelected && !isCorrectOption && (
-                    <XCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  )}
-                </span>
-              </button>
+                onSelect={() => onSelect(index)}
+                ariaLabel={t('academy.quiz.optionAria', { letter, option })}
+              />
             );
           })}
         </div>
 
-        {answered && (
-          <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            className={cn(
-              'mt-4 rounded-lg p-4 text-sm leading-relaxed border',
-              isCorrect
-                ? 'bg-[var(--poker-success-bg)] border-[var(--poker-success)]/30 text-[var(--poker-success)]/90'
-                : 'bg-[var(--poker-danger-bg)] border-[var(--poker-danger)]/30 text-[var(--danger-text)]/90',
-            )}
-          >
+        {answered ? (
+          <AcademyQuizExplanation tone={isCorrect ? 'correct' : 'wrong'} className="mt-4">
             <p className="font-semibold mb-1">
               {isCorrect
                 ? t('academy.quiz.correctMark')
@@ -135,8 +108,8 @@ export function CheckpointQuizView({
                 lessonId: question.lessonId,
               })}
             </p>
-          </motion.div>
-        )}
+          </AcademyQuizExplanation>
+        ) : null}
 
         {answered && (
           <div className="mt-5 flex justify-end">

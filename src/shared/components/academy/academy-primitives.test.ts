@@ -5,9 +5,10 @@
  * `<button>` / `<input>` / `<textarea>` / `<select>` 与 primitive 等价样式，
  * 交互状态必须由 `ui/Button` / `ui/Input` / `ui/Textarea` 提供。
  *
- * 当前唯一豁免是 `ContentIssueReportDialog` 的「附带上下文」原生 checkbox
- * （单消费者场景，待第二个 checkbox 需求再抽 `ui/Checkbox`，G1 时会升级为
- * `src/guards/sharedPrimitiveUsage.guard.test.ts` 并登记 allowlist）。
+ * 当前豁免两条：`ContentIssueReportDialog` 的「附带上下文」原生 checkbox
+ * （单消费者场景，待第二个 checkbox 需求再抽 `ui/Checkbox`），以及
+ * `AcademyQuizOption` 的四态答题选项卡（平权选项 + 答后语义覆盖，套 ui/Button 会破坏整卡视觉）。
+ * 两者均已同步登记到 `src/guards/sharedPrimitiveUsage.guard.test.ts`。
  */
 import { describe, expect, it } from 'vitest';
 import * as fs from 'node:fs';
@@ -23,6 +24,11 @@ const RAW_CONTROL_ALLOWLIST: ReadonlyArray<{ file: string; pattern: RegExp; reas
     // 自闭合或多行 checkbox 均可命中：<input ... type="checkbox" ... />
     pattern: /<input\b(?:(?!"\/?>)[\s\S])*?type="checkbox"(?:(?!"\/?>)[\s\S])*?\/?>/g,
     reason: '「附带上下文」勾选框为单消费者场景，待第二个 checkbox 需求再抽 ui/Checkbox',
+  },
+  {
+    file: 'AcademyQuizOption.tsx',
+    pattern: /<button\b[\s\S]*?>/g,
+    reason: '四态答题选项卡是特化交互（平权选项 + 答后 success/danger 覆盖），套 ui/Button 会破坏整卡视觉与 disabled 语义',
   },
 ];
 
@@ -94,6 +100,9 @@ describe('shared academy 只使用 ui 基础件（无裸 button / input / textar
       entry.pattern.lastIndex = 0;
     }
 
-    expect(hits.map((hit) => toPosix(hit.file))).toEqual(['ContentIssueReportDialog.tsx']);
+    expect(hits.map((hit) => toPosix(hit.file))).toEqual([
+      'ContentIssueReportDialog.tsx',
+      'AcademyQuizOption.tsx',
+    ]);
   });
 });

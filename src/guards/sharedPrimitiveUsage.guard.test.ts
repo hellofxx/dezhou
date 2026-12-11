@@ -21,6 +21,8 @@ const FILE_ALLOWLIST: Readonly<Record<string, string>> = {
   'feedback/RelatedLessonChip.tsx': 'chip 是全局 CSS 类驱动的专用 pill，保留原生 button 语义',
   'quiz/QuizCard.tsx': 'fold/call/raise 三平权动作按钮为专用色阶与 motion 交互',
   'system/ErrorBoundary.tsx': '整页错误兜底脱离布局渲染，保留原生按钮与既有 btn-brass 样式',
+  'academy/AcademyQuizOption.tsx':
+    '四态答题选项卡是特化交互（平权选项 + 答后 success/danger 覆盖），套 ui/Button 会破坏整卡视觉与 disabled 语义',
 };
 
 /** 目录豁免：扑克可视化组件包含专用可交互牌面/筹码控件 */

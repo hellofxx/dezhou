@@ -86,7 +86,7 @@
     },
     "src/shared/utils/cn.ts": {
       "maxLines": 20,
-      "maxFanIn": 111
+      "maxFanIn": 113
     },
     "src/shared/utils/motion.ts": {
       "maxLines": 200,
@@ -124,8 +124,8 @@
     },
     "src/shared/components/academy/index.ts": {
       "maxLines": 80,
-      "maxFanIn": 20,
-      "maxFanOut": 13
+      "maxFanIn": 26,
+      "maxFanOut": 15
     },
     "src/app/routes.tsx": {
       "maxLines": 200,

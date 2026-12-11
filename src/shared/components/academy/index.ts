@@ -45,3 +45,9 @@ export { FormulaDerivation, HighlightFormulaLine } from './FormulaDerivation';
 export { AcademyTakeawayCard } from './AcademyTakeawayCard';
 export { AcademyPeek } from './AcademyPeek';
 export { AcademyStickyCta } from './AcademyStickyCta';
+
+// 答题选项与解析框（两院 6 处答题卡共用；无障碍口径单源）
+export { AcademyQuizOption } from './AcademyQuizOption';
+export type { AcademyQuizOptionProps, QuizOptionState } from './AcademyQuizOption';
+export { AcademyQuizExplanation } from './AcademyQuizExplanation';
+export type { AcademyQuizExplanationProps, QuizExplanationTone } from './AcademyQuizExplanation';

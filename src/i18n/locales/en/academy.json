@@ -58,7 +58,8 @@
     "next": "Next Question",
     "viewResult": "View Results",
     "reviewLesson": "Review this lesson",
-    "peek": "Show lesson text"
+    "peek": "Show lesson text",
+    "optionAria": "Option {{letter}}: {{option}}"
   },
   "pathBanner": {
     "title": "Local Low-Stakes Profit Path",

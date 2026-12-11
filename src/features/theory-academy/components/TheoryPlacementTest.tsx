@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, CheckCircle2, Compass, XCircle } from 'lucide-react';
+import { ArrowRight, Compass } from 'lucide-react';
 import { cn } from '@/shared/utils/cn';
 import { Button } from '@/shared/components/ui/button';
+import { AcademyQuizExplanation, AcademyQuizOption } from '@/shared/components/academy';
 import { FOCUS_RING } from '@/shared/components/ui/focusRing';
 import { useTheoryStore } from '../store';
 import {
@@ -223,42 +224,31 @@ export function TheoryPlacementTest({ onExit, className }: TheoryPlacementTestPr
 
         <div className="space-y-2.5">
           {orderedOptions.map((option) => {
-            const isSelected = selectedIndex === option.originalIndex;
-            const showCorrect = answered && option.isCorrect;
-            const showWrong = answered && isSelected && !option.isCorrect;
+            const state = !answered
+              ? 'idle'
+              : option.isCorrect
+                ? 'correct'
+                : selectedIndex === option.originalIndex
+                  ? 'wrong'
+                  : 'dim';
             return (
-              <button
+              <AcademyQuizOption
                 key={option.originalIndex}
-                onClick={() => handleSelect(option.originalIndex)}
+                label={option.text}
+                state={state}
                 disabled={answered}
-                className={cn(
-                  'w-full min-h-11 text-left px-4 py-3 rounded-lg border text-sm transition-all duration-200',
-                  FOCUS_RING,
-                  !answered &&
-                    'border-[var(--walnut-border)] bg-[var(--felt)] text-[var(--ivory-dim)] hover:border-[var(--brass)]/50 hover:bg-[var(--felt-raised)]/40',
-                  showCorrect && 'border-[var(--poker-success)]/50 bg-[var(--poker-success-bg)] text-[var(--poker-success)]',
-                  showWrong && 'border-[var(--poker-danger)]/50 bg-[var(--poker-danger-bg)] text-[var(--danger-text)]',
-                  answered &&
-                    !showCorrect &&
-                    !showWrong &&
-                    'border-[var(--walnut-border)]/50 bg-[var(--felt)]/50 text-[var(--ivory-muted)] opacity-60',
-                )}
-              >
-                <span className="flex items-center gap-3">
-                  <span className="flex-1">{option.text}</span>
-                  {showCorrect && <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />}
-                  {showWrong && <XCircle className="w-4 h-4 shrink-0" aria-hidden="true" />}
-                </span>
-              </button>
+                onSelect={() => handleSelect(option.originalIndex)}
+                ariaLabel={t('theory.placement.optionAria', { option: option.text })}
+              />
             );
           })}
         </div>
 
-        {answered && (
-          <div className="rounded-lg border border-[var(--walnut-border)] bg-[var(--felt)]/40 p-4 text-sm leading-relaxed text-[var(--ivory-dim)]">
+        {answered ? (
+          <AcademyQuizExplanation tone="neutral">
             {t(placementExplanationKey(question.id))}
-          </div>
-        )}
+          </AcademyQuizExplanation>
+        ) : null}
 
         {answered && (
           <div className="flex justify-end">
