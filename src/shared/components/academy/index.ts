@@ -51,3 +51,7 @@ export { AcademyQuizOption } from './AcademyQuizOption';
 export type { AcademyQuizOptionProps, QuizOptionState } from './AcademyQuizOption';
 export { AcademyQuizExplanation } from './AcademyQuizExplanation';
 export type { AcademyQuizExplanationProps, QuizExplanationTone } from './AcademyQuizExplanation';
+
+// 学习导轨（理论章节页 / 策略课时页共用；路由与文案由消费者注入）
+export { AcademyStudyRail } from './AcademyStudyRail';
+export type { AcademyStudyRailProps, AcademyStudyRailItem } from './AcademyStudyRail';
