@@ -4,6 +4,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parser } from 'typescript-eslint';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BUDGET_PATH = path.join(ROOT, 'architecture-budget.json');
+const BASELINE_PATH = path.join(ROOT, 'architecture-budget.baseline.json');
 const REPORT_PATH = path.join(ROOT, '.playwright', 'architecture', 'report.json');
 const RUNTIME_ENTRY = 'src/main.tsx';
 const SOURCE_EXTENSIONS = ['.ts', '.tsx', '.mts', '.cts', '.js', '.jsx', '.mjs', '.cjs', '.json', '.css'];
@@ -393,11 +394,120 @@ export function evaluateBudget(report, budget) {
   }
   return violations;
 }
-export function checkArchitecture(root = ROOT, budgetPath = BUDGET_PATH) {
+export function loadBaseline(baselinePath = BASELINE_PATH) {
+  const baseline = JSON.parse(fs.readFileSync(baselinePath, 'utf8'));
+  if (baseline.version !== 1) throw new Error(`不支持的 architecture-budget.baseline version: ${baseline.version}`);
+  if (!baseline.complexity?.files || !baseline.complexity?.modules || !baseline.reuse?.files) {
+    throw new Error('architecture-budget.baseline.json 缺少 complexity.files / complexity.modules / reuse.files');
+  }
+  return baseline;
+}
+
+/** 复杂度型指标：增长即负债，只减不增，放宽须先记 ADR 并同步基线。 */
+const COMPLEXITY_FILE_METRICS = ['maxLines', 'maxFanOut'];
+/** 复用型指标：随共享件被更多模块消费而天然增长，允许上调但必须登记。 */
+const REUSE_FILE_METRICS = ['maxFanIn'];
+const BASELINE_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+/**
+ * 棘轮锁：预算与基线必须逐项相等。
+ * - 放宽（预算 > 基线）一律失败：复杂度型须先记 ADR，复用型须登记新值 + reason + date。
+ * - 未同步收紧（预算 < 基线）同样失败：基线条目失效即红，防止基线与预算长期漂移。
+ * - 缺项 / 多项 / 指标未声明一律失败。
+ */
+export function evaluateRatchet(budget, baseline) {
+  const violations = [];
+  const budgetFiles = budget.files ?? {};
+  const baselineComplexity = baseline.complexity.files;
+  const baselineReuse = baseline.reuse.files;
+
+  for (const [file, limits] of Object.entries(budgetFiles)) {
+    const complexity = baselineComplexity[file];
+    for (const metric of COMPLEXITY_FILE_METRICS) {
+      const value = limits[metric];
+      if (value === undefined) continue;
+      const approved = complexity?.[metric];
+      if (approved === undefined) {
+        violations.push(`棘轮基线缺少复杂度条目: ${file} ${metric}`);
+      } else if (value > approved) {
+        violations.push(`复杂度指标放宽未登记: ${file} ${metric} ${approved} -> ${value}（须先在 docs/DECISIONS.md 记 ADR 并同步基线）`);
+      } else if (value < approved) {
+        violations.push(`复杂度基线未同步收紧: ${file} ${metric} 基线 ${approved} > 预算 ${value}（请同步下调基线）`);
+      }
+    }
+
+    const reuse = baselineReuse[file];
+    for (const metric of REUSE_FILE_METRICS) {
+      const value = limits[metric];
+      if (value === undefined) continue;
+      const registered = reuse?.[metric];
+      if (registered === undefined) {
+        violations.push(`棘轮基线缺少复用登记: ${file} ${metric}`);
+        continue;
+      }
+      if (value > registered) {
+        violations.push(`复用型上调未登记: ${file} ${metric} ${registered} -> ${value}（须在基线登记新值、reason 与 date）`);
+      } else if (value < registered) {
+        violations.push(`复用登记已失效: ${file} ${metric} 登记 ${registered} > 预算 ${value}（请同步收紧登记）`);
+      }
+      if (typeof reuse.reason !== 'string' || reuse.reason.trim().length === 0) {
+        violations.push(`复用登记缺少 reason: ${file} ${metric}`);
+      }
+      if (typeof reuse.date !== 'string' || !BASELINE_DATE_RE.test(reuse.date)) {
+        violations.push(`复用登记 date 非法（须 YYYY-MM-DD）: ${file} ${metric}`);
+      }
+    }
+  }
+
+  for (const [file, entry] of Object.entries(baselineComplexity)) {
+    if (!budgetFiles[file]) {
+      violations.push(`棘轮基线条目已失效（预算中不存在该文件）: complexity ${file}`);
+      continue;
+    }
+    for (const metric of COMPLEXITY_FILE_METRICS) {
+      if (entry[metric] !== undefined && budgetFiles[file][metric] === undefined) {
+        violations.push(`棘轮基线条目已失效（预算未声明 ${metric}）: ${file}`);
+      }
+    }
+  }
+  for (const [file, entry] of Object.entries(baselineReuse)) {
+    if (!budgetFiles[file]) {
+      violations.push(`棘轮基线条目已失效（预算中不存在该文件）: reuse ${file}`);
+      continue;
+    }
+    for (const metric of REUSE_FILE_METRICS) {
+      if (entry[metric] !== undefined && budgetFiles[file][metric] === undefined) {
+        violations.push(`棘轮基线条目已失效（预算未声明 ${metric}）: ${file}`);
+      }
+    }
+  }
+
+  const budgetModules = budget.modules ?? {};
+  const baselineModules = baseline.complexity.modules;
+  for (const [id, limits] of Object.entries(budgetModules)) {
+    const approved = baselineModules[id]?.maxFiles;
+    if (approved === undefined) {
+      violations.push(`棘轮基线缺少模块条目: ${id} maxFiles`);
+    } else if (limits.maxFiles > approved) {
+      violations.push(`复杂度指标放宽未登记: ${id} maxFiles ${approved} -> ${limits.maxFiles}（须先在 docs/DECISIONS.md 记 ADR 并同步基线）`);
+    } else if (limits.maxFiles < approved) {
+      violations.push(`复杂度基线未同步收紧: ${id} maxFiles 基线 ${approved} > 预算 ${limits.maxFiles}（请同步下调基线）`);
+    }
+  }
+  for (const id of Object.keys(baselineModules)) {
+    if (!budgetModules[id]) violations.push(`棘轮基线条目已失效（预算中不存在该模块）: module ${id}`);
+  }
+
+  return violations;
+}
+
+export function checkArchitecture(root = ROOT, budgetPath = BUDGET_PATH, baselinePath = BASELINE_PATH) {
   const budget = loadBudget(budgetPath);
+  const baseline = loadBaseline(baselinePath);
   const report = collectArchitecture(root);
   report.budget = { version: budget.version, path: toPosix(path.relative(root, budgetPath)) };
-  report.violations = evaluateBudget(report, budget);
+  report.ratchet = { version: baseline.version, path: toPosix(path.relative(root, baselinePath)) };
+  report.violations = [...evaluateBudget(report, budget), ...evaluateRatchet(budget, baseline)];
   return report;
 }
 function main() {
