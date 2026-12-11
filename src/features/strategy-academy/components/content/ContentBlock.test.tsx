@@ -27,11 +27,21 @@ function cssClassOf(el: Element | null): string {
 }
 
 describe('ContentBlock：按 section.type 分发', () => {
-  it('heading 渲染为二级标题', () => {
+  it('heading 默认渲染为三级标题（消费方按嵌套位置覆盖）', () => {
     const { container } = renderBlock({ type: 'heading', content: '为什么资金管理重要' });
-    const heading = container.querySelector('h2');
+    const heading = container.querySelector('h3');
     expect(heading?.textContent).toBe('为什么资金管理重要');
     expect(container.querySelector('p')).toBeNull();
+  });
+
+  it('headingLevel 覆盖标题层级（单元内小标题传 4）', () => {
+    const { container } = render(
+      <MemoryRouter>
+        <ContentBlock section={{ type: 'heading', content: '单元内小标题' }} headingLevel={4} />
+      </MemoryRouter>,
+    );
+    expect(container.querySelector('h4')?.textContent).toBe('单元内小标题');
+    expect(container.querySelector('h3')).toBeNull();
   });
 
   it('text 渲染为限宽正文段落', () => {
@@ -134,7 +144,7 @@ describe('ContentBlock：按 section.type 分发', () => {
         />
       </MemoryRouter>,
     );
-    const headingText = heading.container.querySelector('h2')?.textContent;
+    const headingText = heading.container.querySelector('h3')?.textContent;
     expect(headingText).toBe('返回实战地图');
     expect(headingText).not.toBe('数据层标题');
     heading.unmount();

@@ -69,9 +69,9 @@ export function TheorySectionRenderer({
         section.data,
         <div className="mt-6 first:mt-0">
           {sectionNumber !== undefined && <span className="section-number">{sectionNumber}</span>}
-          <h2 className="font-display text-[20px] text-[var(--ivory)] tracking-wide">
+          <h3 className="font-display text-[20px] text-[var(--ivory)] tracking-wide">
             {content}
-          </h2>
+          </h3>
         </div>,
       );
 

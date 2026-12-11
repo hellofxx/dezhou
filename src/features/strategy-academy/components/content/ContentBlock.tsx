@@ -12,6 +12,11 @@ interface ContentBlockProps {
   section: LessonSection;
   /** i18n content key（渲染层 key 覆盖）：命中取译文，缺省回退数据层原文 */
   contentKey?: string;
+  /**
+   * heading 块的标题层级：消费方按自身嵌套位置传入
+   * （单元内小标题传 4，peek 内整课原文传 3），避免与课时标题 h2 同级。
+   */
+  headingLevel?: 2 | 3 | 4;
 }
 
 /**
@@ -19,16 +24,18 @@ interface ContentBlockProps {
  * 统一骨架：rounded-lg p-4 / 图标 20px 语义色 shrink-0 / 标签 text-xs font-semibold /
  * 正文 text-sm text-[var(--ivory-dim)] leading-relaxed。
  */
-export function ContentBlock({ section, contentKey }: ContentBlockProps) {
+export function ContentBlock({ section, contentKey, headingLevel = 3 }: ContentBlockProps) {
   const { t } = useTranslation();
   const resolvedContent = contentKey ? t(contentKey, { defaultValue: section.content }) : section.content;
   switch (section.type) {
-    case 'heading':
+    case 'heading': {
+      const Heading = headingLevel === 2 ? 'h2' : headingLevel === 4 ? 'h4' : 'h3';
       return (
-        <h2 className="font-display text-[20px] text-[var(--ivory)] tracking-wide mt-6 first:mt-0">
+        <Heading className="font-display text-[20px] text-[var(--ivory)] tracking-wide mt-6 first:mt-0">
           {resolvedContent}
-        </h2>
+        </Heading>
       );
+    }
 
     case 'text':
       return (

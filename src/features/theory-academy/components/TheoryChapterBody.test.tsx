@@ -20,7 +20,7 @@ import type { TheoryChapter } from '../types';
 MotionGlobalConfig.skipAnimations = true;
 
 const HAN = /[㐀-鿿]/;
-/** 标准章：4 个 heading、无显式 takeaway、无演练槽（h2 计数不受 CalcDrill 干扰） */
+/** 标准章：4 个 heading、无显式 takeaway、无演练槽（h3 计数不受 CalcDrill 干扰） */
 const AUTO_CHAPTER = 't1-combinatorics';
 /** 单挑变体章：含显式 takeaway 块（自动卡须短路不双卡） */
 const EXPLICIT_CHAPTER = 't4hu-preflop-structure';
@@ -97,8 +97,8 @@ describe('TheoryChapterBody 渐进披露', () => {
     await mount(AUTO_CHAPTER);
     const headings = chapter(AUTO_CHAPTER).content.filter((s) => s.type === 'heading');
     expect(headings.length).toBeGreaterThan(2);
-    // 首组 heading 已渲染，其余组只有折叠头（h2 计数 = 1）
-    expect(container.querySelectorAll('h2')).toHaveLength(1);
+    // 首组 heading 已渲染，其余组只有折叠头（h3 计数 = 1）
+    expect(container.querySelectorAll('h3')).toHaveLength(1);
     expect(collapsedHeads()).toHaveLength(headings.length - 1);
     // 第二组正文（text 段，不会出现在要点卡里）缺席
     expect(container.textContent).not.toContain('总组合数为 C(52,2)');
@@ -111,11 +111,11 @@ describe('TheoryChapterBody 渐进披露', () => {
     const headings = chapter(AUTO_CHAPTER).content.filter((s) => s.type === 'heading');
 
     await click(buttonByText(i18n.t('theory.chapterView.continueNext')));
-    expect(container.querySelectorAll('h2')).toHaveLength(2);
+    expect(container.querySelectorAll('h3')).toHaveLength(2);
     expect(container.textContent).toContain('总组合数为 C(52,2)');
 
     await click(buttonByText(i18n.t('theory.chapterView.expandAll')));
-    expect(container.querySelectorAll('h2')).toHaveLength(headings.length);
+    expect(container.querySelectorAll('h3')).toHaveLength(headings.length);
     expect(collapsedHeads()).toHaveLength(0);
     expect(buttonByText(i18n.t('theory.chapterView.expandAll'))).toBeUndefined();
   });
@@ -126,7 +126,7 @@ describe('TheoryChapterBody 渐进披露', () => {
     expect(heads.length).toBeGreaterThan(1);
     // 展开最后一个折叠头：末组正文出现，但第二组仍折叠
     await click(heads[heads.length - 1]);
-    expect(container.querySelectorAll('h2')).toHaveLength(2);
+    expect(container.querySelectorAll('h3')).toHaveLength(2);
     expect(container.textContent).not.toContain('总组合数为 C(52,2)');
     expect(buttonByText(i18n.t('theory.chapterView.continueNext'))).toBeDefined();
   });

@@ -48,7 +48,7 @@ export function LessonUnitSection({
   if (collapsible && !revealed) {
     return (
       <section id={unit.id} className="scroll-mt-24">
-        <h2 className="font-display text-[20px] text-[var(--ivory)] tracking-wide">
+        <h3 className="font-display text-[20px] text-[var(--ivory)] tracking-wide">
           <button
             type="button"
             onClick={() => onExpand(unit.id)}
@@ -67,17 +67,17 @@ export function LessonUnitSection({
             </span>
             <ChevronDown className="h-4 w-4 shrink-0 text-[var(--ivory-muted)]" aria-hidden="true" />
           </button>
-        </h2>
+        </h3>
       </section>
     );
   }
 
   return (
     <section id={unit.id} className="scroll-mt-24 space-y-4">
-      <h2 className="font-display text-[20px] text-[var(--ivory)] tracking-wide">
+      <h3 className="font-display text-[20px] text-[var(--ivory)] tracking-wide">
         <span className="section-number">{sectionNumber}</span>
         {title}
-      </h2>
+      </h3>
       {unit.sections.length === 0 && !example ? (
         <p className="text-xs text-[var(--ivory-muted)]">
           {t('academy.lessonUnit.noContent')}
@@ -90,6 +90,7 @@ export function LessonUnitSection({
             key={j}
             section={s}
             contentKey={idx >= 0 ? lessonContentKey(lesson.id, idx) : undefined}
+            headingLevel={4}
           />
         );
       })}
