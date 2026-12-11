@@ -111,12 +111,21 @@ function hasDefaultValue(node: EsNode): boolean {
   });
 }
 
+/**
+ * typescript-eslint 的 parseForESLint 类型签名只声明 1 个参数，但运行时支持
+ * （code, options）；scripts/check-architecture.mjs 同样传两个参数。此处显式收窄为本地签名。
+ */
+const parseForESLint = parser.parseForESLint as unknown as (
+  code: string,
+  options: Record<string, unknown>,
+) => { ast: EsNode };
+
 function scanFile(filePath: string): { callSites: number; violations: Violation[] } {
-  const { ast } = parser.parseForESLint(readFileSync(filePath, 'utf8'), {
+  const { ast } = parseForESLint(readFileSync(filePath, 'utf8'), {
     filePath,
     sourceType: 'module',
     ecmaFeatures: { jsx: filePath.endsWith('.tsx') },
-  }) as { ast: EsNode };
+  });
   const relative = path.relative(ROOT, filePath).split(path.sep).join('/');
   const violations: Violation[] = [];
   let callSites = 0;
