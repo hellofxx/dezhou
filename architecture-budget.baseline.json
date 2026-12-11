@@ -165,67 +165,67 @@
       "src/features/progress/store.ts": {
         "maxFanIn": 33,
         "reason": "2026-12-11 棘轮加锁时的既有值（历史复用增长，未逐次登记）",
-        "date": "2026-12-11"
+        "date": "2026-12-12"
       },
       "src/features/strategy-academy/store.ts": {
         "maxFanIn": 25,
         "reason": "2026-12-11 棘轮加锁时的既有值（历史复用增长，未逐次登记）",
-        "date": "2026-12-11"
+        "date": "2026-12-12"
       },
       "src/features/strategy-academy/types.ts": {
         "maxFanIn": 144,
         "reason": "2026-12-11 棘轮加锁时的既有值（历史复用增长，未逐次登记）",
-        "date": "2026-12-11"
+        "date": "2026-12-12"
       },
       "src/features/theory-academy/types.ts": {
         "maxFanIn": 143,
         "reason": "2026-12-11 棘轮加锁时的既有值（历史复用增长，未逐次登记）",
-        "date": "2026-12-11"
+        "date": "2026-12-12"
       },
       "src/shared/utils/cn.ts": {
         "maxFanIn": 114,
         "reason": "2026-12-11 棘轮加锁时的既有值（历史复用增长，未逐次登记）",
-        "date": "2026-12-11"
+        "date": "2026-12-12"
       },
       "src/shared/utils/motion.ts": {
         "maxFanIn": 67,
         "reason": "2026-12-11 棘轮加锁时的既有值（历史复用增长，未逐次登记）",
-        "date": "2026-12-11"
+        "date": "2026-12-12"
       },
       "src/shared/components/ui/button.tsx": {
         "maxFanIn": 67,
         "reason": "2026-12-11 棘轮加锁时的既有值（历史复用增长，未逐次登记）",
-        "date": "2026-12-11"
+        "date": "2026-12-12"
       },
       "src/features/progress/api.ts": {
         "maxFanIn": 39,
         "reason": "2026-12-11 棘轮加锁时的既有值（历史复用增长，未逐次登记）",
-        "date": "2026-12-11"
+        "date": "2026-12-12"
       },
       "src/features/theory-academy/data/levels/variants/variantRules.ts": {
         "maxFanIn": 33,
         "reason": "2026-12-11 棘轮加锁时的既有值（历史复用增长，未逐次登记）",
-        "date": "2026-12-11"
+        "date": "2026-12-12"
       },
       "src/shared/components/layout/BackLink.tsx": {
         "maxFanIn": 32,
         "reason": "2026-12-11 棘轮加锁时的既有值（历史复用增长，未逐次登记）",
-        "date": "2026-12-11"
+        "date": "2026-12-12"
       },
       "src/shared/utils/spacedRepetition.ts": {
         "maxFanIn": 34,
         "reason": "2026-12-11 棘轮加锁时的既有值（历史复用增长，未逐次登记）",
-        "date": "2026-12-11"
+        "date": "2026-12-12"
       },
       "src/features/progress/types.ts": {
         "maxFanIn": 21,
         "reason": "2026-12-11 棘轮加锁时的既有值（历史复用增长，未逐次登记）",
-        "date": "2026-12-11"
+        "date": "2026-12-12"
       },
       "src/shared/components/academy/index.ts": {
         "maxFanIn": 28,
         "reason": "2026-12-11 棘轮加锁时的既有值（历史复用增长，未逐次登记）",
-        "date": "2026-12-11"
+        "date": "2026-12-12"
       }
     }
   }

@@ -198,7 +198,7 @@ describe('架构门禁接线与仓库预算', () => {
 
   it('预算保留 progress/store.ts 行数棘轮，跨 feature 白名单与 ESLint 同源', async () => {
     const budget = JSON.parse(readFileSync(path.join(ROOT, 'architecture-budget.json'), 'utf8')) as ArchitectureBudget;
-    // 1263 = 实际 1202 行 × ADR-0007 授予的 +5% 行数余量带（2026-12-11 一次性再基线）。
+    // 1263 = 实际 1202 行 × ADR-0007 授予的 +5% 行数余量带（2026-12-12 一次性再基线）。
     // 行数硬约束另由 src/guards/line-count-guard.test.ts 的 allowlist（1202，只减不增）独立把关。
     expect(budget.files['src/features/progress/store.ts']?.maxLines).toBe(1263);
     expect(budget.limits).toEqual({ unresolvedInternalImports: 0, runtimeCycles: 0 });
