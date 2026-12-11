@@ -161,8 +161,11 @@ export default function TheoryChapterView() {
 
   return (
     <div ref={scrollRef} className="h-full overflow-auto">
-      {/* §13.3.4 移动端阅读进度条（fixed top，仅 <768px 显示） */}
-      <div className="reading-progress-bar" style={{ width: `${readPct}%` }} />
+      {/* §13.3.4 移动端阅读进度条（fixed top，仅 <768px 显示）；仅阅读阶段挂载，
+          与 CourseView 的 phase === 'reading' 守卫对齐（DESIGN.md §13.7.5 不得残留） */}
+      {phase === 'reading' && (
+        <div className="reading-progress-bar" style={{ width: `${readPct}%` }} />
+      )}
       {/* 阅读页双栏：主阅读列 768（<xl 居中单栏）+ xl 学习导轨（本级章节目录）；
           外层 main 已提供 p-4 md:p-6 + G1 全局限宽 */}
       <div className="py-6">
