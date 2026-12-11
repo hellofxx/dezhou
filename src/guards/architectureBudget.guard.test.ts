@@ -43,6 +43,7 @@ type ArchitectureBudget = {
 type ArchitectureModule = {
   collectArchitecture: (root: string) => ArchitectureReport;
   evaluateBudget: (report: ArchitectureReport, budget: ArchitectureBudget) => string[];
+  evaluateHeadroom: (report: ArchitectureReport, budget: ArchitectureBudget) => string[];
   stronglyConnectedComponents: (nodes: string[], adjacency: Map<string, Set<string>>) => string[][];
 };
 
@@ -227,5 +228,59 @@ describe('架构门禁接线与仓库预算', () => {
     expect(report.featureModules).toEqual(Object.keys(budget.modules).toSorted());
     expect(report.cycles.runtimeModules).toEqual(budget.allowedCycles.runtimeModules);
     expect(report.violations).toEqual([]);
+  }, 60_000);
+});
+
+describe('余量告警（只告警不失败）', () => {
+  const report = {
+    files: [
+      { file: 'src/features/alpha/store.ts', lines: 300, fanIn: 4, fanOut: 6 },
+      { file: 'src/shared/utils/cn.ts', lines: 7, fanIn: 114, fanOut: 0 },
+    ],
+    modules: [{ id: 'feature:alpha', files: 5 }],
+  } as unknown as ArchitectureReport;
+
+  const budget = {
+    files: {
+      'src/features/alpha/store.ts': { maxLines: 300, maxFanOut: 6, maxFanIn: 4 },
+      'src/shared/utils/cn.ts': { maxFanIn: 114 },
+    },
+    modules: { 'feature:alpha': { maxFiles: 5 } },
+  } as unknown as ArchitectureBudget;
+
+  it('余量耗尽（实际等于上限）触发告警', () => {
+    const warnings = architecture.evaluateHeadroom(report, budget);
+    expect(warnings).toContainEqual(expect.stringContaining('余量告警: src/features/alpha/store.ts lines 300/300'));
+    expect(warnings).toContainEqual(expect.stringContaining('余量告警: src/features/alpha/store.ts fanOut 6/6'));
+    expect(warnings).toContainEqual(expect.stringContaining('余量告警: feature:alpha 文件数 5/5'));
+  });
+
+  it('复用型 fan-in 到登记值不告警（由棘轮锁要求登记）', () => {
+    expect(architecture.evaluateHeadroom(report, budget).some((warning) => warning.includes('fanIn'))).toBe(false);
+  });
+
+  it('ADR-0007 余量带内不告警', () => {
+    const banded = {
+      files: [{ file: 'src/features/alpha/store.ts', lines: 300, fanIn: 4, fanOut: 6 }],
+      modules: [{ id: 'feature:alpha', files: 5 }],
+    } as unknown as ArchitectureReport;
+    const bandedBudget = {
+      files: { 'src/features/alpha/store.ts': { maxLines: 315, maxFanOut: 7 } },
+      modules: { 'feature:alpha': { maxFiles: 6 } },
+    } as unknown as ArchitectureBudget;
+
+    expect(architecture.evaluateHeadroom(banded, bandedBudget)).toEqual([]);
+  });
+
+  it('真实仓库 warnings 与 violations 分离，告警不改变通过结论', () => {
+    execFileSync(process.execPath, ['scripts/check-architecture.mjs'], { cwd: ROOT, stdio: 'pipe' });
+    const real = JSON.parse(readFileSync(
+      path.join(ROOT, '.playwright', 'architecture', 'report.json'),
+      'utf8',
+    )) as { violations: string[]; warnings: string[] };
+
+    expect(Array.isArray(real.warnings)).toBe(true);
+    for (const warning of real.warnings) expect(warning.startsWith('余量告警: ')).toBe(true);
+    expect(real.violations).toEqual([]);
   }, 60_000);
 });

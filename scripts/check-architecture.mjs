@@ -501,6 +501,41 @@ export function evaluateRatchet(budget, baseline) {
   return violations;
 }
 
+/** 余量告警阈值：剩余余量占上限不足 2% 时告警（只告警，不失败）。 */
+export const HEADROOM_WARN_RATIO = 0.02;
+
+/**
+ * 逼近上限告警：ADR-0007 授予的余量带用尽前提前可见。
+ * 只覆盖复杂度型指标（行数 / fan-out / 模块文件数）；复用型 fan-in 随共享件消费增长，
+ * 到登记值时由棘轮锁直接要求登记，不在此告警。
+ */
+export function evaluateHeadroom(report, budget) {
+  const warnings = [];
+  const filesByPath = new Map(report.files.map((file) => [file.file, file]));
+  for (const [file, limits] of Object.entries(budget.files ?? {})) {
+    const actual = filesByPath.get(file);
+    if (!actual) continue;
+    for (const [metric, key] of [['lines', 'maxLines'], ['fanOut', 'maxFanOut']]) {
+      const maximum = limits[key];
+      if (maximum === undefined || maximum <= 0) continue;
+      const remaining = maximum - actual[metric];
+      if (remaining / maximum < HEADROOM_WARN_RATIO) {
+        warnings.push(`余量告警: ${file} ${metric} ${actual[metric]}/${maximum}（剩余 ${remaining}，不足 ${HEADROOM_WARN_RATIO * 100}%）`);
+      }
+    }
+  }
+  const modulesById = new Map(report.modules.map((module) => [module.id, module]));
+  for (const [id, limits] of Object.entries(budget.modules ?? {})) {
+    const actual = modulesById.get(id);
+    if (!actual || limits.maxFiles === undefined || limits.maxFiles <= 0) continue;
+    const remaining = limits.maxFiles - actual.files;
+    if (remaining / limits.maxFiles < HEADROOM_WARN_RATIO) {
+      warnings.push(`余量告警: ${id} 文件数 ${actual.files}/${limits.maxFiles}（剩余 ${remaining}，不足 ${HEADROOM_WARN_RATIO * 100}%）`);
+    }
+  }
+  return warnings;
+}
+
 export function checkArchitecture(root = ROOT, budgetPath = BUDGET_PATH, baselinePath = BASELINE_PATH) {
   const budget = loadBudget(budgetPath);
   const baseline = loadBaseline(baselinePath);
@@ -508,6 +543,7 @@ export function checkArchitecture(root = ROOT, budgetPath = BUDGET_PATH, baselin
   report.budget = { version: budget.version, path: toPosix(path.relative(root, budgetPath)) };
   report.ratchet = { version: baseline.version, path: toPosix(path.relative(root, baselinePath)) };
   report.violations = [...evaluateBudget(report, budget), ...evaluateRatchet(budget, baseline)];
+  report.warnings = evaluateHeadroom(report, budget);
   return report;
 }
 function main() {
@@ -523,6 +559,9 @@ function main() {
       process.exitCode = 1;
     } else {
       console.log('[arch:check] 通过');
+    }
+    if (report.warnings.length > 0) {
+      console.warn(`[arch:check] 余量告警（不阻断，共 ${report.warnings.length} 项）:\n- ${report.warnings.join('\n- ')}`);
     }
   } catch (error) {
     console.error(`[arch:check] ${error instanceof Error ? error.message : String(error)}`);
