@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { ContentIssueReportDialog } from '@/shared/components/academy';
 import { toast } from '@/shared/components/ui/toast';
 import { APP_VERSION } from '@/shared/constants/app';
+import { buildIssueMailto, buildIssueReport } from '@/shared/utils/contentIssueReport';
 
 /** 报告附带的环境上下文（纯前端静态信息，无用户标识） */
 export interface StrategyContentIssueInput {
@@ -20,34 +21,27 @@ export interface StrategyContentIssueInput {
   includeContext: boolean;
 }
 
-/**
- * 生成可粘贴的内容问题报告（纯函数）。
- * 上下文可关：用户只想描述问题时不强塞定位信息；App 版本与语言始终附带（复现必需）。
- */
 export function buildStrategyIssueReport(input: StrategyContentIssueInput): string {
-  const lines = [
-    '[Strategy Academy content issue]',
-    `App version: ${input.appVersion}`,
-    `Locale: ${input.locale}`,
-  ];
-  if (input.includeContext) {
-    lines.push(`Lesson: ${input.lessonId}`);
-    if (typeof input.sectionIndex === 'number') lines.push(`Section: ${input.sectionIndex}`);
-    if (input.questionId) lines.push(`Question: ${input.questionId}`);
-  }
-  lines.push(`Timestamp: ${new Date(input.timestamp).toISOString()}`);
-  lines.push('', 'Note:', input.note.trim());
-  return lines.join('\n');
+  return buildIssueReport({
+    scope: 'Strategy',
+    contextLabel: 'Lesson',
+    contextId: input.lessonId,
+    appVersion: input.appVersion,
+    locale: input.locale,
+    questionId: input.questionId,
+    sectionIndex: input.sectionIndex,
+    note: input.note,
+    timestamp: input.timestamp,
+    includeContext: input.includeContext,
+  });
 }
 
-/** 邮件通道 URL（subject 与 body 均做 URL 编码，换行不会破坏 mailto） */
 export function buildStrategyIssueMailto(
   email: string,
   report: string,
   subjectSuffix = '',
 ): string {
-  const subject = `[Strategy Academy] content issue${subjectSuffix ? ` · ${subjectSuffix}` : ''}`;
-  return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(report)}`;
+  return buildIssueMailto({ scope: 'Strategy', email, report, subjectSuffix });
 }
 
 /** 举报邮箱（构建期注入；未配置时只提供剪贴板通道） */
