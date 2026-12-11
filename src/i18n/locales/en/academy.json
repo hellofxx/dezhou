@@ -125,6 +125,8 @@
   "courseHub": {
     "eyebrow": "My Course · Two Lanes",
     "pathTitle": "Stage Path",
+    "stagesUnavailable": "Course stages unavailable",
+    "stagesUnavailableHint": "The course data failed to load. Return to the learning path to try again.",
     "summary": "Practice {{done}}/{{total}} · concepts keep pace",
     "ringAria": "Course completion {{pct}}%",
     "basicsFirstTitle": "Start with Basics",

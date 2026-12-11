@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useMemo } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { FileQuestion } from 'lucide-react';
 import {
   useAcademyLearningStages,
   useAcademyProgressSnapshot,
@@ -11,6 +12,7 @@ import { getTheoryDataSource } from '@/shared/stores/theoryDataSourceRegistry';
 import { isTheoryReviewItem } from '@/shared/utils/academySrs';
 import { summarizeMastery } from '../utils/academyMastery';
 import { PageSkeleton } from '@/shared/components/feedback/LoadingState';
+import { EmptyState } from '@/shared/components/feedback/EmptyState';
 import { SectionLabel } from '@/shared/components/layout/SectionLabel';
 import { VariantToggle } from './VariantToggle';
 import type { PokerVariant } from '@/shared/types/elo';
@@ -28,6 +30,9 @@ import CourseHubCatalog from './hub/CourseHubCatalog';
 import CourseMasteryDualCard, { type MasteryBlock } from './hub/CourseMasteryDualCard';
 import CourseCoverageCard from './hub/CourseCoverageCard';
 
+/** 阶段数据为空多久后改渲染空态（数据来自内存 store，同步可得，10s 足够排除慢设备误报） */
+const STAGES_UNAVAILABLE_TIMEOUT_MS = 10_000;
+
 /**
  * 课程枢纽（/lesson）：策略实战 + 理论概念双泳道。
  * 理论数据只经 shared TheoryDataSource 读取；progress 只经公共入口读取。
@@ -35,6 +40,7 @@ import CourseCoverageCard from './hub/CourseCoverageCard';
 export default function CourseHub() {
   const { t } = useTranslation();
   const location = useLocation();
+  const navigate = useNavigate();
   const { stages } = useAcademyLearningStages();
   const { completedLessons } = useAcademyProgressSnapshot();
   const basicsCompleted = useAcademyStore((s) => s.basicsProgress.completed);
@@ -225,8 +231,29 @@ export default function CourseHub() {
     return () => clearTimeout(timer);
   }, [location.hash, stages.length]);
 
+  // 骨架不区分「加载中」与「加载失败」：阶段数据来自内存 store，同步可得，
+  // 若持续为空即为数据源未就绪，超时后给出可见出口而非永久骨架。
+  const [stagesTimedOut, setStagesTimedOut] = useState(false);
+  useEffect(() => {
+    if (stages.length > 0) {
+      setStagesTimedOut(false);
+      return;
+    }
+    const timer = setTimeout(() => setStagesTimedOut(true), STAGES_UNAVAILABLE_TIMEOUT_MS);
+    return () => clearTimeout(timer);
+  }, [stages.length]);
+
   if (stages.length === 0) {
-    return <div className="py-6"><PageSkeleton /></div>;
+    return stagesTimedOut ? (
+      <EmptyState
+        icon={<FileQuestion size={28} aria-hidden="true" />}
+        title={t('academy.courseHub.stagesUnavailable')}
+        description={t('academy.courseHub.stagesUnavailableHint')}
+        action={{ label: t('nav.path'), onClick: () => navigate('/') }}
+      />
+    ) : (
+      <div className="py-6"><PageSkeleton /></div>
+    );
   }
 
   return (
