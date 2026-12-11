@@ -312,6 +312,35 @@ ADR-0004 确立 Service Worker 全量预缓存与「当前 + 上一版」保留�
 - `src/guards/swPrecache.guard.test.ts` — 模板不变式 + vm 沙箱行为自检
 - `docs/DECISIONS.md` ADR-0004 — 全量预缓存与当前 + 上一版保留
 
+## ADR-0011：两院收敛边界（组件 / hooks 收敛完成，store 与 types 不合并）
+
+- 状态：Accepted
+- 日期：2026-12-12
+
+### Context
+
+strategy-academy（223 个生产文件）与 theory-academy（175 个生产文件）长期平行演进：store / bootstrap / manifest / loaders / types / components / utils 各自一套。2026-11 至 12 的重构已把共享 UI 与流程抽到 `src/shared/components/academy/*` 与 `src/shared/utils/academy*`。需要明确收敛到哪里为止，避免「为了对称而合并」带来 persist 迁移风险。
+
+### Decision
+
+- **组件与 hooks 继续收敛到 shared**，两院只保留薄包装（文案、路由与来源状态各自注入）；共享件准入仍由 `src/shared/admission-guard.test.ts`（≥2 消费者）与架构预算把关。
+- **store 与 types 不合并**：progress persist v18 / strategy v8 / theory v5，合并 store 意味着持久化迁移；本仓库先例是「只追加、不迁移已发布 id」，不为此破例。
+- 收敛完成的判定口径：跨院 components / hooks / utils 的成对相似度扫描（按归一化行集合的 Jaccard 相似度）。实测 7493 个组合中仅 2 对 ≥0.6，且均为按约定保留的薄包装（`quizShuffle` ⇄ `quizOrder` 委托 `shared/utils/optionOrder`；`StrategyContentIssueReport` ⇄ `ContentIssueReport` 委托 `shared/components/academy/ContentIssueReportDialog`）；同名文件对仅 1 对 ≥0.5（两院 manifest 入口，0.50）。
+- 不新增「相似度棘轮」守卫：现有 shared 准入与架构预算已覆盖反向扩散，避免为偶发相似引入脆弱门禁。
+
+### Consequences
+
+- 新增共享 UI 一律进 `src/shared/components/academy/*`，两院不再各自实现同一交互。
+- 两院 store / types 继续各自演进，跨院只经 progress 公共入口与 academy 数据源 registry。
+- 若未来确需合并 store，必须先出迁移方案并新增 ADR 取代本条。
+
+### References
+
+- `src/shared/components/academy/*`、`src/shared/utils/academy*`
+- `src/shared/admission-guard.test.ts`
+- `architecture-budget.json` / `architecture-budget.baseline.json`（ADR-0007）
+- `AGENTS.md` §跨模块复用契约 — 学院共享组件 / 选项排序单源
+
 ## 新增决策模板
 
 ```md
