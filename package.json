@@ -28,9 +28,11 @@
     "academy:manifest": "node scripts/generate-academy-manifest.mjs",
     "content:generate": "node scripts/generate-academy-manifest.mjs && node scripts/generate-theory-manifest.mjs",
     "content:check": "node scripts/generate-academy-manifest.mjs --check && node scripts/generate-theory-manifest.mjs --check",
+    "content:fingerprint": "node scripts/generate-content-fingerprint.mjs",
+    "content:fingerprint:check": "node scripts/generate-content-fingerprint.mjs --check",
     "agents:map": "node scripts/generate-agent-map.mjs",
     "agents:map:check": "node scripts/generate-agent-map.mjs --check",
-    "verify": "pnpm arch:check && pnpm content:check && pnpm typecheck && pnpm lint && pnpm repo:check && pnpm docs:check && pnpm agents:map:check && pnpm test",
+    "verify": "pnpm arch:check && pnpm content:check && pnpm content:fingerprint:check && pnpm typecheck && pnpm lint && pnpm repo:check && pnpm docs:check && pnpm agents:map:check && pnpm test",
     "verify:parallel": "pwsh -NoProfile -File scripts/parallel-verify.ps1",
     "verify:release": "node scripts/verify-release.mjs",
     "verify:e2e": "pnpm verify:release"
