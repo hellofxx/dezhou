@@ -77,9 +77,7 @@ export function CourseHeader({
               value={
                 levelEntry.lessons.length > 0
                   ? Math.round(
-                      (levelEntry.lessons.filter(
-                        (l) => completedLessons.includes(l.id) && l.order < (lesson.order ?? 0)
-                      ).length /
+                      (levelEntry.lessons.filter((l) => completedLessons.includes(l.id)).length /
                         levelEntry.lessons.length) *
                         100
                     )
