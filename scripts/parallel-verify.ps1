@@ -3,7 +3,7 @@
 .SYNOPSIS
     Parallel Verify Runner for PokerLab
 .DESCRIPTION
-    并行运行 arch:check、content:check、typecheck、lint、repo:check、docs:check、agents:map:check、test 八条质量门禁
+    并行运行 arch:check、content:check、content:fingerprint:check、typecheck、lint、repo:check、docs:check、agents:map:check、test 九条质量门禁
     （命令集合与 package.json 的 verify 脚本一致），
     各自独立捕获 exit code，并支持分级重试。
 
@@ -23,6 +23,7 @@ $workspaceRoot = Split-Path -Parent $PSScriptRoot
 $commands = @(
     @{ Name = 'arch:check'; Cmd = 'pnpm arch:check'; MaxRetries = 1; Timeout = 300 }
     @{ Name = 'content:check'; Cmd = 'pnpm content:check'; MaxRetries = 1; Timeout = 300 }
+    @{ Name = 'content:fingerprint:check'; Cmd = 'pnpm content:fingerprint:check'; MaxRetries = 1; Timeout = 300 }
     @{ Name = 'typecheck'; Cmd = 'pnpm typecheck'; MaxRetries = 1; Timeout = 300 }
     @{ Name = 'lint';      Cmd = 'pnpm lint';      MaxRetries = 1; Timeout = 300 }
     @{ Name = 'repo:check'; Cmd = 'pnpm repo:check'; MaxRetries = 1; Timeout = 300 }

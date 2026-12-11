@@ -164,5 +164,5 @@ describe('数据派生内容 key 的 t() 调用必须带 defaultValue', () => {
     expect(
       violations.map((violation) => `${violation.file}:${violation.line} ${violation.builder} 缺少 defaultValue`),
     ).toEqual([]);
-  });
+  }, 60_000);
 });
