@@ -7,11 +7,13 @@ import {
 import { headsUpRules } from '@/shared/constants/headsUpRules';
 import {
   buildHeadsUpRuleRows,
-  type VariantRuleLabelKey,
   type VariantRuleRow,
   type VariantRuleRowId,
-  type VariantRuleValueKey,
 } from '@/shared/utils/academyVariantRules';
+import {
+  translateVariantRuleLabel,
+  translateVariantRuleValue,
+} from '@/shared/utils/academyVariantRuleI18n';
 import type { Lesson } from '../types';
 
 /** 课时级上下文行（共享纯函数在 `lesson.variantContext` 有值时才追加） */
@@ -22,56 +24,14 @@ const CONTEXT_ROW_IDS: readonly VariantRuleRowId[] = [
 ];
 
 /**
- * 行标签翻译：共享纯函数只产出 key，包装层用**字面量 key** 逐项展开。
- * 显式 switch 而非 `t(row.labelKey)` 模板调用，既让 staticKeyGuard 能静态校验词典，
- * 也让共享层新增行时在此处编译报错（强制同批补文案）。
- */
-function translateLabel(t: TFunction, key: VariantRuleLabelKey): string {
-  switch (key) {
-    case 'variant.headsUpRules.playersLabel':
-      return t('variant.headsUpRules.playersLabel');
-    case 'variant.headsUpRules.deckSizeLabel':
-      return t('variant.headsUpRules.deckSizeLabel');
-    case 'variant.headsUpRules.preflopFirstLabel':
-      return t('variant.headsUpRules.preflopFirstLabel');
-    case 'variant.headsUpRules.postflopFirstLabel':
-      return t('variant.headsUpRules.postflopFirstLabel');
-    case 'variant.headsUpRules.blindsLabel':
-      return t('variant.headsUpRules.blindsLabel');
-    case 'variant.headsUpRules.anteLabel':
-      return t('variant.headsUpRules.anteLabel');
-    case 'variant.headsUpRules.contextStackLabel':
-      return t('variant.headsUpRules.contextStackLabel');
-    case 'variant.headsUpRules.contextAnteLabel':
-      return t('variant.headsUpRules.contextAnteLabel');
-    case 'variant.headsUpRules.contextButtonLabel':
-      return t('variant.headsUpRules.contextButtonLabel');
-  }
-}
-
-/** 需要翻译的行值（方向 / Ante 有无）：同样逐项字面量展开 */
-function translateValue(t: TFunction, key: VariantRuleValueKey): string {
-  switch (key) {
-    case 'variant.headsUpRules.preflopFirstValue':
-      return t('variant.headsUpRules.preflopFirstValue');
-    case 'variant.headsUpRules.postflopFirstValue':
-      return t('variant.headsUpRules.postflopFirstValue');
-    case 'variant.headsUpRules.anteYes':
-      return t('variant.headsUpRules.anteYes');
-    case 'variant.headsUpRules.anteNo':
-      return t('variant.headsUpRules.anteNo');
-  }
-}
-
-/**
  * 行 → 卡片条目。语言中立值（人数 / 牌数 / 盲注 / 筹码深度 / 座位码）由共享纯函数原样透传，
  * 包装层不改写、不猜译名（新增上下文码时只动数据，不需要在此拼 key）。
  */
 function toItems(t: TFunction, rows: VariantRuleRow[]): AcademyVariantRuleItem[] {
   return rows.map((row) => ({
     id: row.id,
-    label: translateLabel(t, row.labelKey),
-    value: row.valueKey ? translateValue(t, row.valueKey) : (row.value ?? ''),
+    label: translateVariantRuleLabel(t, row.labelKey),
+    value: row.valueKey ? translateVariantRuleValue(t, row.valueKey) : (row.value ?? ''),
   }));
 }
 
