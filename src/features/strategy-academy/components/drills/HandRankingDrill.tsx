@@ -6,7 +6,6 @@
 import { useState, useRef, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import { CheckCircle2, XCircle, ArrowRight } from 'lucide-react';
 import { PokerCard } from '@/shared/components/poker/Card';
 import { stringToCard } from '@/shared/utils/deck';
 import { cn } from '@/shared/utils/cn';
@@ -14,6 +13,7 @@ import { orderResolvedOptions } from '../../utils/quizShuffle';
 import { HAND_RANKING_QUESTIONS } from './handRankingQuestions';
 import { DrillResultView } from './DrillResultView';
 import { DrillProgressHeader } from './DrillProgressHeader';
+import { DrillFeedbackPanel } from './DrillFeedbackPanel';
 import type { DrillProps, DrillResult } from './types';
 
 const TOTAL = HAND_RANKING_QUESTIONS.length;
@@ -184,51 +184,19 @@ export default function HandRankingDrill({ onComplete, onExit }: DrillProps) {
       </div>
 
       {/* Feedback */}
-      {isAnswered && (
-        <div
-          className={cn(
-            'rounded-lg border p-4',
-            selectedIndex === current.correctIndex
-              ? 'border-[var(--success)]/40 bg-[var(--success)]/10'
-              : 'border-[var(--danger)]/40 bg-[var(--danger)]/10',
-          )}
-        >
-          <div className="flex items-center gap-2 mb-2">
-            {selectedIndex === current.correctIndex ? (
-              <>
-                <CheckCircle2 className="w-4 h-4 text-[var(--success)]" />
-                <span className="text-sm font-bold text-[var(--success)]">
-                  {t('drills.common.correctFeedback')}
-                </span>
-              </>
-            ) : (
-              <>
-                <XCircle className="w-4 h-4 text-[var(--danger-text)]" />
-                <span className="text-sm font-bold text-[var(--danger-text)]">
-                  {t('drills.common.wrongFeedback')}
-                </span>
-                <span className="text-xs text-[var(--ivory-muted)] ml-2">
-                  {t('drills.common.correctAnswerPrefix', {
-                    answer: resolveOptionText(t, current, current.optionsKeys[current.correctIndex]!),
-                  })}
-                </span>
-              </>
-            )}
-          </div>
-          <p className="text-xs text-[var(--ivory-dim)] leading-relaxed">
-            {t(current.explanationKey)}
-          </p>
-          <div className="flex justify-end mt-3">
-            <button
-              onClick={handleNext}
-              className="inline-flex items-center gap-2 px-5 py-2 rounded-lg bg-[var(--brass-fill)] text-[var(--brass-fill-ink)] font-semibold text-sm hover:opacity-90 transition-opacity"
-            >
-              {currentIndex + 1 >= TOTAL ? t('drills.common.viewResult') : t('drills.common.next')}
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
-      )}
+      {isAnswered ? (
+        <DrillFeedbackPanel
+          isCorrect={selectedIndex === current.correctIndex}
+          correctLabel={t('drills.common.correctFeedback')}
+          wrongLabel={t('drills.common.wrongFeedback')}
+          correctAnswerText={t('drills.common.correctAnswerPrefix', {
+            answer: resolveOptionText(t, current, current.optionsKeys[current.correctIndex]!),
+          })}
+          explanation={t(current.explanationKey)}
+          nextLabel={currentIndex + 1 >= TOTAL ? t('drills.common.viewResult') : t('drills.common.next')}
+          onNext={handleNext}
+        />
+      ) : null}
     </div>
   );
 }

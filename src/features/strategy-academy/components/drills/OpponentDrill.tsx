@@ -7,7 +7,7 @@
 
 import { useState, useCallback, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, CheckCircle2, XCircle } from 'lucide-react';
+import { CheckCircle2, XCircle } from 'lucide-react';
 import { cn } from '@/shared/utils/cn';
 import { OPPONENT_DRILL_QUESTIONS, getOpponentProfile } from '../../data/opponentProfiles';
 import { OpponentGlyph } from '@/shared/components/poker/OpponentGlyph';
@@ -17,6 +17,7 @@ import { resolveOpponentDrillQuestion } from '../../utils/contentKeys';
 import { OpponentStatsPanel } from './OpponentStatsPanel';
 import { OpponentDrillResult } from './OpponentDrillResult';
 import { DrillProgressHeader } from './DrillProgressHeader';
+import { DrillFeedbackPanel } from './DrillFeedbackPanel';
 import type { DrillProps, DrillResult } from './types';
 
 const TOTAL = OPPONENT_DRILL_QUESTIONS.length;
@@ -181,54 +182,43 @@ export default function OpponentDrill({ onComplete, onExit }: DrillProps) {
       )}
 
       {/* 反馈 */}
-      {isAnswered && (
-        <div
-          className={cn(
-            'rounded-lg border p-4',
-            typeCorrect && strategyCorrect
-              ? 'border-[var(--success)]/40 bg-[var(--success)]/10'
-              : 'border-[var(--danger)]/40 bg-[var(--danger)]/10',
-          )}
-        >
-          <div className="flex items-center gap-3 mb-2">
-            <span className="inline-flex items-center gap-1 text-xs font-bold">
-              {typeCorrect
-                ? <CheckCircle2 className="w-4 h-4 text-[var(--success)]" />
-                : <XCircle className="w-4 h-4 text-[var(--danger-text)]" />}
-              <span className={typeCorrect ? 'text-[var(--success)]' : 'text-[var(--danger-text)]'}>
-                {t('drills.opponent.typeLabel')}
+      {isAnswered ? (
+        <DrillFeedbackPanel
+          isCorrect={typeCorrect && strategyCorrect}
+          explanation={current.explanation}
+          nextLabel={currentIndex + 1 >= TOTAL ? t('drills.common.viewResult') : t('drills.common.next')}
+          onNext={handleNext}
+          header={
+            <div className="flex items-center gap-3 mb-2">
+              <span className="inline-flex items-center gap-1 text-xs font-bold">
+                {typeCorrect
+                  ? <CheckCircle2 className="w-4 h-4 text-[var(--success)]" />
+                  : <XCircle className="w-4 h-4 text-[var(--danger-text)]" />}
+                <span className={typeCorrect ? 'text-[var(--success)]' : 'text-[var(--danger-text)]'}>
+                  {t('drills.opponent.typeLabel')}
+                </span>
               </span>
-            </span>
-            <span className="inline-flex items-center gap-1 text-xs font-bold">
-              {strategyCorrect
-                ? <CheckCircle2 className="w-4 h-4 text-[var(--success)]" />
-                : <XCircle className="w-4 h-4 text-[var(--danger-text)]" />}
-              <span className={strategyCorrect ? 'text-[var(--success)]' : 'text-[var(--danger-text)]'}>
-                {t('drills.opponent.strategyLabel')}
+              <span className="inline-flex items-center gap-1 text-xs font-bold">
+                {strategyCorrect
+                  ? <CheckCircle2 className="w-4 h-4 text-[var(--success)]" />
+                  : <XCircle className="w-4 h-4 text-[var(--danger-text)]" />}
+                <span className={strategyCorrect ? 'text-[var(--success)]' : 'text-[var(--danger-text)]'}>
+                  {t('drills.opponent.strategyLabel')}
+                </span>
               </span>
-            </span>
-            {!typeCorrect && (
-              <span className="text-xs text-[var(--ivory-muted)]">
-                {t('drills.common.correctAnswerPrefix', {
-                  answer: t(`gto.setup.opponentProfile.${current.correctType}.name`, {
-                    defaultValue: getOpponentProfile(current.correctType).name,
-                  }),
-                })}
-              </span>
-            )}
-          </div>
-          <p className="text-xs text-[var(--ivory-dim)] leading-relaxed">{current.explanation}</p>
-          <div className="flex justify-end mt-3">
-            <button
-              onClick={handleNext}
-              className="inline-flex items-center gap-2 px-5 py-2 rounded-lg bg-[var(--brass-fill)] text-[var(--brass-fill-ink)] font-semibold text-sm hover:opacity-90 transition-opacity"
-            >
-              {currentIndex + 1 >= TOTAL ? t('drills.common.viewResult') : t('drills.common.next')}
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
-      )}
+              {!typeCorrect && (
+                <span className="text-xs text-[var(--ivory-muted)]">
+                  {t('drills.common.correctAnswerPrefix', {
+                    answer: t(`gto.setup.opponentProfile.${current.correctType}.name`, {
+                      defaultValue: getOpponentProfile(current.correctType).name,
+                    }),
+                  })}
+                </span>
+              )}
+            </div>
+          }
+        />
+      ) : null}
     </div>
   );
 }
