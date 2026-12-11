@@ -10,7 +10,7 @@ import {
   REVIEW_TOPIC_UNIT_ANCHORS,
   updateAbilityScore,
 } from './adaptiveDifficulty';
-import { getAllLessons } from './courseProgress';
+import { standardLevels } from '../data/lessons/variants/standard';
 import type { AdaptiveConfig, LessonUnit, PracticeQuestion, QuestionDifficulty } from '../types';
 
 /**
@@ -66,7 +66,7 @@ describe('shouldRecommendReview：复习主题推荐', () => {
   });
 
   it('主题 id 在课程体系中真实存在且全部登记锚点表（无悬空引用）', () => {
-    const lessonIds = new Set(getAllLessons().map((l) => l.id));
+    const lessonIds = new Set(standardLevels.flatMap((level) => level.lessons).map((l) => l.id));
     for (const topic of [...REVIEW_TOPICS_SEVERE, ...REVIEW_TOPICS_MILD]) {
       expect(lessonIds.has(topic)).toBe(true);
       expect(REVIEW_TOPIC_UNIT_ANCHORS[topic]).toBeDefined();

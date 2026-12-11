@@ -39,7 +39,6 @@ const FULL_BARRELS_AND_FULL_QUERIES = [
   'src/features/strategy-academy/data/lessons/variants/standard/quizBank/index.ts',
   'src/features/strategy-academy/data/lessons/variants/heads-up/quizBank/index.ts',
   'src/features/strategy-academy/data/localLessons/index.ts',
-  'src/features/strategy-academy/utils/courseProgress.ts',
   'src/features/theory-academy/data/levels/index.ts',
   'src/features/theory-academy/data/levels/variants/index.ts',
   'src/features/theory-academy/data/levels/variants/standard/index.ts',

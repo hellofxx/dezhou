@@ -12,9 +12,9 @@
 import { describe, expect, it } from 'vitest';
 import { orderPracticeOptions } from './practiceOptionOrder';
 import { collectAllPracticeQuestions } from './quickDrill';
-import { getAllLessons } from './courseProgress';
+import { standardLevels } from '../data/lessons/variants/standard';
 
-const BANK = collectAllPracticeQuestions(getAllLessons());
+const BANK = collectAllPracticeQuestions(standardLevels.flatMap((level) => level.lessons));
 const BY_ID = new Map(BANK.map((q) => [q.id, q]));
 
 /** id → [选项置换, 正确项展示位置] */

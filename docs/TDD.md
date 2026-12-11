@@ -1122,7 +1122,7 @@ interface DailyRecommendation {
 | components | 课程组件 + drills/ | AcademyHome / BasicsIntro / CourseView / LessonContent / SectionNav / LessonIntroCard / PredictionPrompt / ConceptGraphView / PracticeDrill + 4 个 Drill + ChoiceDrillRenderer.tsx |
 | data | courses.ts / learningTracks / levels/ / localLessons/ / opponentProfiles | 课程数据（courses.ts 现为 re-export 兼容层）、学习路径、分级课程数据、本地课程、对手形象 |
 | hooks | useAcademy | 学院进度 hook |
-| utils | courseProgress / lessonUnits | 进度计算工具 / 课程小节派生（显式 units 优先 → heading 分节 → 兜底单 unit → examples 分配 → 综合示例尾节标识符，`resolveUnitTitle` 渲染层翻译） |
+| utils | lessonUnits | 课程小节派生（显式 units 优先 → heading 分节 → 兜底单 unit → examples 分配 → 综合示例尾节标识符，`resolveUnitTitle` 渲染层翻译） |
 | store | store.ts | Zustand store（lessonAttempts / placement / checkpoints / bookmarkedLessons / lessonNotes；v8 起无 abilityAssessment 与首末次得分镜像） |
 | types.ts | 类型定义 | Course / Lesson / LearningTrack / OpponentProfile 等 |
 
