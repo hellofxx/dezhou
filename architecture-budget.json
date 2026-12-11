@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "P1-3/P2-1 架构棘轮：未解析内部 import 与运行时文件循环必须为零；全图 SCC、跨 feature 边、热点 fan-in/out、行数与模块文件数只允许在评审后收紧。",
+  "description": "P1-3/P2-1 架构棘轮：未解析内部 import 与运行时文件循环必须为零；全图 SCC 与跨 feature 边只允许在评审后收紧。预算指标分两类——复杂度型（files[].maxLines、files[].maxFanOut、modules[].maxFiles）增长即负债，只减不增，放宽须先在 docs/DECISIONS.md 记 ADR；复用型（files[].maxFanIn）随共享件被更多模块消费而天然增长，允许上调，但须登记原因与日期。",
   "scan": {
     "minProductionFiles": 750
   },
