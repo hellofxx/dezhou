@@ -255,6 +255,35 @@ ADR-0001 确立纯前端、零后端、本地优先：所有数据只存在当�
 - `src/features/progress/components/settings/sections/DataSection.tsx` — 导出 / 导入 / 清除
 - `docs/PRD.md` — 产品定位与范围
 
+## ADR-0009：内容与代码的边界（数据层 TS 为源，不外置内容）
+
+- 状态：Accepted
+- 日期：2026-12-12
+
+### Context
+
+课程内容以 TS 数据文件存在（策略 / 理论 / 题库三个 data 目录约 4.6 万行），zh locale 是它的逐字镜像，en 是翻译。改一次正文要同步「数据 + zh JSON + en JSON」三处；内容更新必须走完整构建、发布与 Service Worker 预缓存（当前 dist 约 9.3MB、548 个 JS chunk）。曾评估把内容外置为运行时数据文件（JSON/JSONL + 版本清单 + 按需拉取），让内容更新不再触发代码发布。
+
+### Decision
+
+- 数据层 TS 仍是内容唯一事实源，**不外置为运行时数据文件**：在离线优先与全量预缓存契约下，外置会引入版本协商、缓存失效与离线缺口，复杂度与风险大于收益；当前内容规模仍在单人可维护范围内。
+- zh 镜像由命令生成（`pnpm content:zh`），不再手改；en 保持人工翻译，由翻译新鲜度台账检测陈旧。
+- 内容更新的发布成本通过**预缓存复用**降低（见后续 ADR），而不是通过内容外置。
+- 重新评估的触发条件：内容体积导致首屏或预缓存超预算、内容更新频率高于发布频率，或需要非开发者参与内容生产。
+
+### Consequences
+
+- 改内容的固定流程：改数据 → `pnpm content:zh` → 改 en → `pnpm content:fingerprint` → 发布。
+- 新增条目仍需一次性落位到对应 zh 文件（生成器与 contentAlignment 都会报出未落位条目）。
+- 内容仍受发布流水线约束；zh 渲染依赖数据派生 key 的 `defaultValue`（守卫强制），因此 zh 镜像在运行时是冗余副本——这是后续可考虑退场的前提，但本决策不做退场。
+
+### References
+
+- `scripts/write-zh-mirror.mjs` / `src/i18n/zhContentMirror.test.ts` — zh 镜像生成器
+- `scripts/generate-content-fingerprint.mjs` / `src/i18n/contentTranslationFingerprint.json` — 翻译新鲜度台账
+- `src/guards/contentDefaultValue.guard.test.ts` — 数据派生 key 必须带 defaultValue
+- `src/i18n/contentAlignment.test.ts` — zh 逐字镜像与 en 健康度
+
 ## 新增决策模板
 
 ```md
