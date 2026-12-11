@@ -284,6 +284,34 @@ ADR-0001 确立纯前端、零后端、本地优先：所有数据只存在当�
 - `src/guards/contentDefaultValue.guard.test.ts` — 数据派生 key 必须带 defaultValue
 - `src/i18n/contentAlignment.test.ts` — zh 逐字镜像与 en 健康度
 
+## ADR-0010：预缓存复用上一版哈希资产（ADR-0004 契约不变）
+
+- 状态：Accepted
+- 日期：2026-12-12
+
+### Context
+
+ADR-0004 确立 Service Worker 全量预缓存与「当前 + 上一版」保留策略。实现上每次发版都用新的缓存名（清单 hash）并对整份清单 `addAll`，导致用户每次发版重下全部产物（实测 dist 约 9.3MB、548 个 JS chunk）。Vite 产物文件名带内容 hash，URL 不变即内容不变，全量重下是纯浪费；而 public 文件（图标、manifest.json、cards 等）没有 hash，不能复用。
+
+### Decision
+
+- install 阶段先从上一版缓存复用 `/assets/` 下的哈希资产（URL 相同即内容相同），只对缺失项执行分批 `addAll`，重试语义不变。
+- public 文件与 App shell 三件套**不复用**：shell 继续强制 `cache: 'reload'`，public 文件始终重新拉取，避免无 hash 资源长期滞留旧内容。
+- 复用失败、上一版缓存不存在或缓存名与当前相同，一律退化为全量拉取，不使 install 失败。
+- ADR-0004 的契约不变：仍然全量预缓存、仍然保留当前 + 上一版、不引入跳过等待 / 立即接管。
+
+### Consequences
+
+- 发版流量从「全量重下」降为「仅变更资产 + shell」；首次安装仍需全量下载。
+- 上一版缓存成为复用来源，保留上一版的策略必须维持；删除上一版只退化为全量拉取，不影响正确性。
+- 行为由 vm 沙箱守卫覆盖（复用 / 不复用 / 无上一版 / 复用失败退化）；真实浏览器离线行为仍以 e2e 为准。
+
+### References
+
+- `public/sw.js` — `reuseFromPrevious` / `readPreviousCacheName`
+- `src/guards/swPrecache.guard.test.ts` — 模板不变式 + vm 沙箱行为自检
+- `docs/DECISIONS.md` ADR-0004 — 全量预缓存与当前 + 上一版保留
+
 ## 新增决策模板
 
 ```md

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { renderSwSource, swPrecachePlugin } from '../../scripts/sw-precache-plugin.ts';
 import { spaFallbackPlugin } from '../../scripts/spa-fallback-plugin.ts';
@@ -69,6 +70,20 @@ describe('sw.js 模板不变式', () => {
     expect(TEMPLATE.includes("BASE + 'assets/'")).toBe(true);
     expect(TEMPLATE.includes('url.origin !== self.location.origin')).toBe(true);
     expect(TEMPLATE.includes('if (response.ok)')).toBe(true);
+  });
+
+  it('install 复用上一版缓存中的哈希资产，且只复用 /assets/ 不可变资产', () => {
+    // ADR-0010：发版时同 URL 的内容哈希资产直接拷入新缓存，避免全量重下；
+    // public 文件（图标 / manifest.json 等）无 hash，必须重新拉取。
+    expect(TEMPLATE.includes("const REUSABLE_PREFIX = BASE + 'assets/';")).toBe(true);
+    expect(TEMPLATE.includes('async function reuseFromPrevious(cache, urls)')).toBe(true);
+    expect(TEMPLATE.includes('if (!url.startsWith(REUSABLE_PREFIX)) continue;')).toBe(true);
+    expect(TEMPLATE.includes('const reused = await reuseFromPrevious(cache, rest);')).toBe(true);
+    expect(TEMPLATE.includes('const missing = rest.filter((url) => !reused.has(url));')).toBe(true);
+    // 复用不得绕过 shell 强制 reload
+    expect(
+      TEMPLATE.includes("cache.addAll(STATIC_ASSETS.map((url) => new Request(url, { cache: 'reload' })))"),
+    ).toBe(true);
   });
 
   it('资产匹配必须 ignoreVary（模块请求带 Origin 头而预缓存请求没有，Vary: Origin 下会离线 miss）', () => {
@@ -213,6 +228,160 @@ describe('swPrecachePlugin 钩子与接线', () => {
       (url) => !url.startsWith('/dezhou/assets/') && url !== '/dezhou/index.html',
     );
     expect(publicFiles.length).toBeGreaterThanOrEqual(4);
+  });
+});
+
+describe('install 预缓存复用行为（沙箱执行 public/sw.js）', () => {
+  const MANIFEST = [
+    '/dezhou/index.html',
+    '/dezhou/assets/app-aaa.js',
+    '/dezhou/assets/level1-bbb.js',
+    '/dezhou/icons/icon-192.svg',
+  ];
+  /** 模板的 STATIC_ASSETS 三件套：install 时强制 reload，始终进入当前缓存。 */
+  const SHELL = ['/dezhou/index.html', '/dezhou/', '/dezhou/manifest.json'];
+  const EXPECTED_KEYS = [...new Set([...MANIFEST, ...SHELL])].toSorted();
+
+  type Store = Map<string, string>;
+
+  function createSandbox(options: { manifest: string[]; previous?: Record<string, string> }) {
+    const stores = new Map<string, Store>();
+    const fetched: string[] = [];
+
+    const toUrl = (key: unknown): string =>
+      typeof key === 'string' ? key : (key as { url: string }).url;
+
+    class FakeRequest {
+      url: string;
+      cache?: string;
+      constructor(input: string | { url: string }, init?: { cache?: string }) {
+        this.url = typeof input === 'string' ? input : input.url;
+        this.cache = init?.cache;
+      }
+    }
+
+    const fetchImpl = async (input: unknown): Promise<Response> => {
+      const url = toUrl(input);
+      fetched.push(url);
+      if (url.includes('missing')) return new Response('not found', { status: 404 });
+      return new Response(`fresh:${url}`, { status: 200 });
+    };
+
+    const caches = {
+      open: async (name: string) => {
+        if (!stores.has(name)) stores.set(name, new Map());
+        const store = stores.get(name) as Store;
+        return {
+          addAll: async (requests: unknown[]) => {
+            for (const request of requests) {
+              const url = toUrl(request);
+              const response = await fetchImpl(request);
+              if (!response.ok) throw new Error(`addAll 失败: ${url}`);
+              store.set(url, await response.text());
+            }
+          },
+          put: async (key: unknown, response: Response) => {
+            store.set(toUrl(key), await response.text());
+          },
+          match: async (key: unknown) => {
+            const body = store.get(toUrl(key));
+            return body === undefined ? undefined : new Response(body);
+          },
+        };
+      },
+      keys: async () => [...stores.keys()],
+      delete: async (name: string) => stores.delete(name),
+      match: async (key: unknown) => {
+        for (const store of stores.values()) {
+          const body = store.get(toUrl(key));
+          if (body !== undefined) return new Response(body);
+        }
+        return undefined;
+      },
+    };
+
+    const self = {
+      location: { pathname: '/dezhou/sw.js', origin: 'https://example.test', search: '?v=1' },
+      addEventListener: () => {},
+      __PRECACHE_MANIFEST__: options.manifest,
+      __MANIFEST_HASH__: 'deadbeef',
+    };
+
+    // 在隔离的 vm 上下文中执行仓库内的 public/sw.js（可信源文件，非外部输入），
+    // 顶层函数声明成为上下文属性，便于直接调用 precacheAll 做行为验证。
+    const context = vm.createContext({
+      self,
+      caches,
+      fetch: fetchImpl,
+      Request: FakeRequest,
+      Response,
+      URL,
+      URLSearchParams,
+    });
+    vm.runInContext(TEMPLATE, context);
+    const api = context as unknown as {
+      precacheAll: () => Promise<void>;
+      reuseFromPrevious: (cache: unknown, urls: string[]) => Promise<Set<string>>;
+    };
+
+    return { api, stores, fetched, caches };
+  }
+
+  it('上一版缓存已有的哈希资产直接复用，不再重新下载', async () => {
+    const sandbox = createSandbox({ manifest: MANIFEST });
+    // 预置上一版缓存与 meta 当前缓存名
+    const previous = await sandbox.caches.open('poker-training-1-oldhash');
+    await previous.put('/dezhou/assets/app-aaa.js', new Response('old:app'));
+    await previous.put('/dezhou/assets/level1-bbb.js', new Response('old:level1'));
+    const meta = await sandbox.caches.open('poker-training-meta');
+    await meta.put('/dezhou/.sw-meta-current', new Response('poker-training-1-oldhash'));
+
+    await sandbox.api.precacheAll();
+
+    const current = sandbox.stores.get('poker-training-1-deadbeef') as Store;
+    expect(current.get('/dezhou/assets/app-aaa.js')).toBe('old:app');
+    expect(current.get('/dezhou/assets/level1-bbb.js')).toBe('old:level1');
+    // 复用的资产不得重新请求
+    expect(sandbox.fetched).not.toContain('/dezhou/assets/app-aaa.js');
+    expect(sandbox.fetched).not.toContain('/dezhou/assets/level1-bbb.js');
+    // 未命中的哈希资产与 public 文件仍要拉取
+    expect(sandbox.fetched).toContain('/dezhou/icons/icon-192.svg');
+    expect(sandbox.fetched).toContain('/dezhou/index.html');
+  });
+
+  it('public 文件即使上一版已缓存也必须重新拉取（无内容 hash）', async () => {
+    const sandbox = createSandbox({ manifest: MANIFEST });
+    const previous = await sandbox.caches.open('poker-training-1-oldhash');
+    await previous.put('/dezhou/icons/icon-192.svg', new Response('old:icon'));
+    const meta = await sandbox.caches.open('poker-training-meta');
+    await meta.put('/dezhou/.sw-meta-current', new Response('poker-training-1-oldhash'));
+
+    await sandbox.api.precacheAll();
+
+    const current = sandbox.stores.get('poker-training-1-deadbeef') as Store;
+    expect(current.get('/dezhou/icons/icon-192.svg')).toBe('fresh:/dezhou/icons/icon-192.svg');
+    expect(sandbox.fetched).toContain('/dezhou/icons/icon-192.svg');
+  });
+
+  it('无上一版缓存时全量拉取，且 shell 强制 reload', async () => {
+    const sandbox = createSandbox({ manifest: MANIFEST });
+
+    await sandbox.api.precacheAll();
+
+    const current = sandbox.stores.get('poker-training-1-deadbeef') as Store;
+    expect([...current.keys()].toSorted()).toEqual(EXPECTED_KEYS);
+    expect(sandbox.fetched).toContain('/dezhou/index.html');
+    expect(sandbox.fetched).toContain('/dezhou/assets/app-aaa.js');
+  });
+
+  it('复用失败或缓存缺失时退化为全量拉取，不使 install 失败', async () => {
+    const sandbox = createSandbox({ manifest: MANIFEST });
+    const meta = await sandbox.caches.open('poker-training-meta');
+    await meta.put('/dezhou/.sw-meta-current', new Response('poker-training-1-missing-cache'));
+
+    await expect(sandbox.api.precacheAll()).resolves.toBeUndefined();
+    const current = sandbox.stores.get('poker-training-1-deadbeef') as Store;
+    expect([...current.keys()].toSorted()).toEqual(EXPECTED_KEYS);
   });
 });
 

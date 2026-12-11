@@ -44,12 +44,55 @@ async function addBatchWithRetry(cache, urls) {
   }
 }
 
+// 复用上一版缓存中的哈希资产：Vite 产物文件名带内容 hash，URL 不变即内容不变，
+// 发版时无需重下（实测 dist 约 9.3MB / 548 个 chunk，全量重下是主要流量成本）。
+// 只复用 /assets/ 下的不可变资产；public 文件（图标 / manifest.json 等）无 hash，
+// 必须重新拉取，否则会长期滞留旧内容。
+const REUSABLE_PREFIX = BASE + 'assets/';
+
+async function readPreviousCacheName() {
+  try {
+    const meta = await caches.open(META_CACHE);
+    const response = await meta.match(META_CURRENT_KEY);
+    return response ? await response.text() : '';
+  } catch {
+    return '';
+  }
+}
+
+/** 把上一版缓存中仍存在的哈希资产拷入新缓存，返回已复用的 URL 集合。 */
+async function reuseFromPrevious(cache, urls) {
+  const reused = new Set();
+  const previousName = await readPreviousCacheName();
+  if (!previousName || previousName === CACHE_NAME) return reused;
+  let previous;
+  try {
+    previous = await caches.open(previousName);
+  } catch {
+    return reused;
+  }
+  for (const url of urls) {
+    if (!url.startsWith(REUSABLE_PREFIX)) continue;
+    try {
+      const hit = await previous.match(url, { ignoreVary: true });
+      if (!hit) continue;
+      await cache.put(url, hit);
+      reused.add(url);
+    } catch {
+      // 复用失败按未命中处理，交由后续 addAll 拉取
+    }
+  }
+  return reused;
+}
+
 async function precacheAll() {
   const cache = await caches.open(CACHE_NAME);
   await cache.addAll(STATIC_ASSETS.map((url) => new Request(url, { cache: 'reload' })));
   const rest = PRECACHE_MANIFEST.filter((url) => !STATIC_ASSETS.includes(url));
-  for (let i = 0; i < rest.length; i += PRECACHE_BATCH_SIZE) {
-    await addBatchWithRetry(cache, rest.slice(i, i + PRECACHE_BATCH_SIZE));
+  const reused = await reuseFromPrevious(cache, rest);
+  const missing = rest.filter((url) => !reused.has(url));
+  for (let i = 0; i < missing.length; i += PRECACHE_BATCH_SIZE) {
+    await addBatchWithRetry(cache, missing.slice(i, i + PRECACHE_BATCH_SIZE));
   }
 }
 
