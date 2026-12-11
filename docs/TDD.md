@@ -1,6 +1,6 @@
 # 德州扑克训练平台 — 技术设计文档 (TDD)
 
-> 状态：Current · 最后复核：2026-12-09
+> 状态：Current · 最后复核：2026-12-11
 
 ## 1. 文档信息
 
@@ -1119,7 +1119,7 @@ interface DailyRecommendation {
 **内部结构**：
 | 层 | 文件 | 职责 |
 |----|------|------|
-| components | 课程组件 + drills/ | AcademyHome / BasicsIntro / CourseView / LessonContent / SectionNav / LessonIntroCard / PredictionPrompt / ConceptGraphView / LevelCard / PracticeDrill + 4 个 Drill + ChoiceDrillRenderer.tsx |
+| components | 课程组件 + drills/ | AcademyHome / BasicsIntro / CourseView / LessonContent / SectionNav / LessonIntroCard / PredictionPrompt / ConceptGraphView / PracticeDrill + 4 个 Drill + ChoiceDrillRenderer.tsx |
 | data | courses.ts / learningTracks / levels/ / localLessons/ / opponentProfiles | 课程数据（courses.ts 现为 re-export 兼容层）、学习路径、分级课程数据、本地课程、对手形象 |
 | hooks | useAcademy | 学院进度 hook |
 | utils | courseProgress / lessonUnits | 进度计算工具 / 课程小节派生（显式 units 优先 → heading 分节 → 兜底单 unit → examples 分配 → 综合示例尾节标识符，`resolveUnitTitle` 渲染层翻译） |
@@ -1157,7 +1157,7 @@ interface DailyRecommendation {
    - L8（高级剥削策略）需完成 L4B
    - 本土低级别盈利路径需完成 L1-L3
 
-   **等级解锁判定（区分 4A/4B）**：store 提供两个方法——`isLevelUnlocked(level: number)`（按 level 数字，同 level 数字任一条目满足即解锁，用于兼容旧调用）与 `isLevelEntryUnlocked(levelId: string)`（按 `LevelInfo.id` 精确判定，如 `l4a`/`l4b`）。UI 门禁（`CourseView` / `ConceptGraph` / `AcademyHome` / `LevelCard`）统一使用 `isLevelEntryUnlocked`，消除 L4A/L4B 同为 `level:4` 时 L4B 门禁被旁路的缺陷。`CourseView` 对本土课按 `LOCAL_TRACK.prerequisiteLevelIds` 单独判定。级别认证（`LevelCertification`）题池按 `LEVELS.filter(l.level === level)` 合并同 level 全部条目（Level 4 = 4A + 4B），`submitCertificationAttempt` 的 questionCount 以组件实考抽题结果传入，题池上限为 `min(合并题池, 20)`（legacy `attemptCertification` 已于 v8 移除）。
+   **等级解锁判定（区分 4A/4B）**：store 提供两个方法——`isLevelUnlocked(level: number)`（按 level 数字，同 level 数字任一条目满足即解锁，用于兼容旧调用）与 `isLevelEntryUnlocked(levelId: string)`（按 `LevelInfo.id` 精确判定，如 `l4a`/`l4b`）。UI 门禁（`CourseView` / `ConceptGraph` / `AcademyHome`）统一使用 `isLevelEntryUnlocked`，消除 L4A/L4B 同为 `level:4` 时 L4B 门禁被旁路的缺陷。`CourseView` 对本土课按 `LOCAL_TRACK.prerequisiteLevelIds` 单独判定。级别认证（`LevelCertification`）题池按 `LEVELS.filter(l.level === level)` 合并同 level 全部条目（Level 4 = 4A + 4B），`submitCertificationAttempt` 的 questionCount 以组件实考抽题结果传入，题池上限为 `min(合并题池, 20)`（legacy `attemptCertification` 已于 v8 移除）。
 
 4. **知识图谱**（ConceptGraphView）：
    - 使用 SVG + framer-motion 渲染节点和边

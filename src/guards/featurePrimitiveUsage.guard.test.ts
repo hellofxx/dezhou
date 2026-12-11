@@ -89,7 +89,6 @@ const BASELINE: Readonly<Record<string, number>> = {
   'src/features/strategy-academy/components/LessonBookmarkButton.tsx': 1,
   'src/features/strategy-academy/components/LessonQuiz.tsx': 2,
   'src/features/strategy-academy/components/LessonUnitSection.tsx': 1,
-  'src/features/strategy-academy/components/LevelCard.tsx': 1,
   'src/features/strategy-academy/components/LevelCertification.tsx': 3,
   'src/features/strategy-academy/components/LevelCheckpointPage.tsx': 3,
   'src/features/strategy-academy/components/LevelLadder.tsx': 4,
