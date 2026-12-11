@@ -169,8 +169,8 @@ const GraphNodeItem = React.memo(function GraphNodeItem({
       break;
     default:
       fill = 'var(--surface-raised)';
-      // §12.1 SVG 例外：ivory 白 25% 浅色描边（--ivory 方向）
-      stroke = 'rgba(255,255,255,0.25)';
+      // 未开始节点描边走 token：原 rgba(255,255,255,0.25) 在浅色 --felt-raised 上不可见
+      stroke = 'var(--ivory-muted)';
       textColor = 'var(--ivory)';
       dashArray = undefined;
   }
