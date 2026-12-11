@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { FileQuestion } from 'lucide-react';
 import {
   useAcademyLearningStages,
   useAcademyProgressSnapshot,
@@ -12,7 +11,6 @@ import { getTheoryDataSource } from '@/shared/stores/theoryDataSourceRegistry';
 import { isTheoryReviewItem } from '@/shared/utils/academySrs';
 import { summarizeMastery } from '../utils/academyMastery';
 import { PageSkeleton } from '@/shared/components/feedback/LoadingState';
-import { EmptyState } from '@/shared/components/feedback/EmptyState';
 import { SectionLabel } from '@/shared/components/layout/SectionLabel';
 import { VariantToggle } from './VariantToggle';
 import type { PokerVariant } from '@/shared/types/elo';
@@ -40,7 +38,6 @@ const STAGES_UNAVAILABLE_TIMEOUT_MS = 10_000;
 export default function CourseHub() {
   const { t } = useTranslation();
   const location = useLocation();
-  const navigate = useNavigate();
   const { stages } = useAcademyLearningStages();
   const { completedLessons } = useAcademyProgressSnapshot();
   const basicsCompleted = useAcademyStore((s) => s.basicsProgress.completed);
@@ -245,12 +242,14 @@ export default function CourseHub() {
 
   if (stages.length === 0) {
     return stagesTimedOut ? (
-      <EmptyState
-        icon={<FileQuestion size={28} aria-hidden="true" />}
-        title={t('academy.courseHub.stagesUnavailable')}
-        description={t('academy.courseHub.stagesUnavailableHint')}
-        action={{ label: t('nav.path'), onClick: () => navigate('/') }}
-      />
+      <div className="py-16 text-center">
+        <SectionLabel as="h2" className="mb-2">
+          {t('academy.courseHub.stagesUnavailable')}
+        </SectionLabel>
+        <p className="mx-auto max-w-md text-sm text-[var(--ivory-muted)]">
+          {t('academy.courseHub.stagesUnavailableHint')}
+        </p>
+      </div>
     ) : (
       <div className="py-6"><PageSkeleton /></div>
     );

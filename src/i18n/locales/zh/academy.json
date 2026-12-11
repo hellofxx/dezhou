@@ -126,7 +126,7 @@
     "eyebrow": "我的课程 · 双泳道",
     "pathTitle": "阶段路径",
     "stagesUnavailable": "课程阶段暂不可用",
-    "stagesUnavailableHint": "课程数据未能加载，返回学习路径重新进入。",
+    "stagesUnavailableHint": "课程数据未能加载。请稍后重试，或从左侧导航进入其他模块。",
     "summary": "实战 {{done}}/{{total}} · 概念同步推进",
     "ringAria": "课程完成度 {{pct}}%",
     "basicsFirstTitle": "先完成基础入门",
