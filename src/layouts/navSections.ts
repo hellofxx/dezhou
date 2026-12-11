@@ -101,6 +101,9 @@ export function resolvePageTitle(pathname: string, t: TFunction): string {
     ['/theory/glossary', t('nav.theoryGlossary')],
     ['/theory/search', t('nav.theorySearch')],
     ['/theory/bibliography', t('nav.theoryBibliography')],
+    // 章节执行页属课程主线（枢纽概念泳道进出、返回回 /lesson#hub-stage-N），不是地图；
+    // 须先于 /theory 匹配，否则会被误标成地图角色名「理论地图」（DESIGN.md §5.25.1）
+    ['/theory/chapter', t('nav.course')],
     ['/theory', t('nav.theory')],
     ['/progress', t('nav.progressCenter')],
     ['/leaderboard', t('nav.leaderboard')],

@@ -78,7 +78,8 @@ describe('resolvePageTitle', () => {
 
   it('子路由回退到所属模块名（不断档成应用名）', () => {
     expect(resolvePageTitle('/lesson/l1-b', t)).toBe('nav.course');
-    expect(resolvePageTitle('/theory/chapter/l1', t)).toBe('nav.theory');
+    // 章节执行页属课程主线，不是地图：回退到「课程」而非地图角色名「理论地图」
+    expect(resolvePageTitle('/theory/chapter/l1', t)).toBe('nav.course');
     expect(resolvePageTitle('/academy/lesson/local-x', t)).toBe('nav.academy');
     expect(resolvePageTitle('/academy/checkpoint/3', t)).toBe('nav.academyCheckpoint');
     expect(resolvePageTitle('/academy/certification/3', t)).toBe('nav.academyCertification');
