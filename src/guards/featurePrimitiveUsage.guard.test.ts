@@ -189,14 +189,15 @@ describe('feature 层裸控件棘轮（只降不升）', () => {
   it('不得回潮：任一文件实际计数超过 baseline 即失败', () => {
     const regressions = [...actual.entries()]
       .filter(([file, count]) => count > (BASELINE[file] ?? 0))
-      .map(([file, count]) => `${file}：实际 ${count} > 基线 ${BASELINE[file]}`);
+      .map(([file, count]) => `${file}：实际 ${count} > 基线 ${BASELINE[file] ?? 0}`);
     expect(regressions, '裸控件回潮，feature 层存量只允许减少').toEqual([]);
   });
 
   it('双向校验：实际计数低于 baseline 时须同步下调', () => {
     const lowered = [...actual.entries()]
-      .filter(([file, count]) => count < BASELINE[file])
-      .map(([file, count]) => `${file}：实际 ${count} < 基线 ${BASELINE[file]}，须下调 BASELINE`);
+      .filter(([file]) => file in BASELINE)
+      .filter(([file, count]) => count < (BASELINE[file] ?? 0))
+      .map(([file, count]) => `${file}：实际 ${count} < 基线 ${BASELINE[file] ?? 0}，须下调 BASELINE`);
     expect(lowered, '存量已减少，请同步下调 BASELINE 以免棘轮失效').toEqual([]);
   });
 });
