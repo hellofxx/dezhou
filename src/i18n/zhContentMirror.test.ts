@@ -57,7 +57,11 @@ function collectLeafPaths(node: Json, segments: string[], out: string[][]): void
 
 function readLeaf(root: Json, segments: string[]): Json {
   let current: Json = root;
-  for (const segment of segments) current = (current as Record<string, Json>)[segment];
+  for (const segment of segments) {
+    const next = (current as Record<string, Json>)[segment];
+    if (next === undefined) throw new Error(`zh locale 路径不存在: ${segments.join('.')}`);
+    current = next;
+  }
   return current;
 }
 
@@ -68,7 +72,9 @@ function writeLeaf(root: Json, segments: string[], value: Json): void {
   for (let i = 0; i < segments.length - 1; i += 1) {
     const segment = segments[i];
     if (segment === undefined) return;
-    current = (current as Record<string, Json>)[segment];
+    const next = (current as Record<string, Json>)[segment];
+    if (next === undefined) return;
+    current = next;
   }
   (current as Record<string, Json>)[last] = value;
 }
