@@ -372,6 +372,7 @@ export default function CourseView() {
       {useReadingPlane && levelEntry ? (
         <AcademyReadingPlane
           railLabel={t('academy.courseView.railTitle')}
+          contentClassName="space-y-5"
           rail={
             <div className="space-y-3">
               <CourseConceptRail lessonId={lesson.id} onNavigate={(route) => navigate(route, { state: location.state })} />
