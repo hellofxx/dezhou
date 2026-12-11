@@ -1,6 +1,6 @@
 # 架构决策记录（DECISIONS）
 
-> 状态：Current · 最后复核：2026-11-29
+> 状态：Current · 最后复核：2026-12-11
 > 本文件合并自原 adr 目录（已归档到本地 .archive，历史见 git），是架构决策的唯一事实源。
 > 规则：只追加，不改写历史；新决策加在末尾；取代旧决策时把旧条目标为 `Superseded` 并链接到新条目。
 
@@ -192,6 +192,39 @@ PokerLab 是单人、长期使用的德州扑克训练工具，部署在 GitHub 
 - `scripts/check-release.mjs`
 - `src/guards/releasePipeline.guard.test.ts`
 - `docs/TDD.md` §12 / §18
+
+## ADR-0007：架构预算棘轮的指标分类、余量带与放宽流程
+
+- 状态：Accepted
+- 日期：2026-12-11
+
+### Context
+
+`architecture-budget.json` 是架构门禁自身的事实源，可在同一个 commit 里被放宽。实测自创建 commit `1ab7509`（2026-11-29）以来 5 次变更全部是上调、0 次收紧，与文件自述的「只允许在评审后收紧」矛盾。同时棘轮余量已被吃满：10 个 feature 模块中 9 个文件数余量为 0；33 条文件预算中 19 条 fan-out 余量为 0、4 条行数余量为 0。任何新增 import 或新增文件都会撞门禁，结构性改动事实上只能靠改预算通过，棘轮从护栏退化成天花板。
+
+### Decision
+
+- 指标分两类：**复杂度型**（`files[].maxLines`、`files[].maxFanOut`、`modules[].maxFiles`）增长即负债；**复用型**（`files[].maxFanIn`）随共享件被更多模块消费而天然增长。
+- 批准上限移到独立台账 `architecture-budget.baseline.json`，预算与台账必须逐项相等；棘轮锁由 `scripts/check-architecture.mjs` 的 `evaluateRatchet` 与 `src/guards/architectureBudgetRatchet.guard.test.ts` 强制。
+- 复杂度型放宽须先在本文件记 ADR 并同步台账；复用型上调须在台账登记新值 + `reason` + `date`，**不绑 commit**（避免守卫依赖 git 历史深度，浅克隆 / CI 下失效）。
+- 授予一次性余量带：单文件行数 +5%、fan-out +10%、模块文件数 +10%（按实际值向上取整），仅补齐余量不足的条目，不回收既有已批准余量。余量带**用完即止**，不自动续期；再次放宽须新 ADR。
+- 行数硬约束仍由 `src/guards/line-count-guard.test.ts` 的 allowlist（只减不增）独立把关，本决策不放宽该守卫。
+
+### Consequences
+
+- 预算文件不再能被同一 commit 静默放宽：放宽必须同时改台账，复杂度型还必须有 ADR。
+- 结构改动获得明确余量，不再每次撞门禁；但余量是上限而非目标，接近上限需评审。
+- 台账与预算构成双文件，双向校验（未同步收紧、缺项、多项、指标未声明）保证不漂移。
+- 复用型登记只记原因与日期，追溯依赖 git 历史而非台账本身。
+- 回收既有已批准余量需逐条评审下调，不在本决策范围内。
+
+### References
+
+- `architecture-budget.json` / `architecture-budget.baseline.json`
+- `scripts/check-architecture.mjs` — `evaluateRatchet` / `loadBaseline`
+- `src/guards/architectureBudgetRatchet.guard.test.ts`
+- `src/guards/architectureBudget.guard.test.ts`
+- `src/guards/line-count-guard.test.ts`
 
 ## 新增决策模板
 

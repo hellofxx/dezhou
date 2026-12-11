@@ -9,16 +9,30 @@
     "runtimeCycles": 0
   },
   "allowedCrossFeatureEdges": {
-    "gto-simulator": ["progress"],
+    "gto-simulator": [
+      "progress"
+    ],
     "hand-history": [],
     "help-center": [],
-    "onboarding": ["progress"],
-    "pot-odds": ["progress"],
+    "onboarding": [
+      "progress"
+    ],
+    "pot-odds": [
+      "progress"
+    ],
     "progress": [],
-    "puzzle-trainer": ["progress"],
-    "range-trainer": ["progress"],
-    "strategy-academy": ["progress"],
-    "theory-academy": ["progress"]
+    "puzzle-trainer": [
+      "progress"
+    ],
+    "range-trainer": [
+      "progress"
+    ],
+    "strategy-academy": [
+      "progress"
+    ],
+    "theory-academy": [
+      "progress"
+    ]
   },
   "allowedCycles": {
     "files": [
@@ -32,38 +46,38 @@
   },
   "files": {
     "src/features/puzzle-trainer/data/puzzleBank.ts": {
-      "maxLines": 3632
+      "maxLines": 3801
     },
     "src/features/progress/store.ts": {
-      "maxLines": 1202,
+      "maxLines": 1263,
       "maxFanIn": 33,
-      "maxFanOut": 19
+      "maxFanOut": 21
     },
     "src/features/strategy-academy/components/PracticeDrill.tsx": {
-      "maxLines": 1001,
-      "maxFanOut": 28
+      "maxLines": 1045,
+      "maxFanOut": 31
     },
     "src/features/strategy-academy/components/ConceptGraph.tsx": {
-      "maxLines": 664
+      "maxLines": 697
     },
     "src/features/pot-odds/components/PotOddsQuizPage.tsx": {
       "maxLines": 536,
-      "maxFanOut": 19
+      "maxFanOut": 21
     },
     "src/features/strategy-academy/store.ts": {
       "maxLines": 520,
       "maxFanIn": 25,
-      "maxFanOut": 14
+      "maxFanOut": 16
     },
     "src/features/progress/components/srs/ReviewSession.tsx": {
-      "maxLines": 516
+      "maxLines": 532
     },
     "src/features/range-trainer/constants.ts": {
-      "maxLines": 516
+      "maxLines": 542
     },
     "src/features/strategy-academy/components/QuickDrill.tsx": {
-      "maxLines": 513,
-      "maxFanOut": 17
+      "maxLines": 524,
+      "maxFanOut": 19
     },
     "src/features/hand-history/store.ts": {
       "maxLines": 477
@@ -72,17 +86,17 @@
       "maxLines": 452
     },
     "src/shared/data/opponentProfiles.ts": {
-      "maxLines": 436
+      "maxLines": 458
     },
     "src/features/strategy-academy/types.ts": {
-      "maxLines": 400,
+      "maxLines": 420,
       "maxFanIn": 144,
-      "maxFanOut": 4
+      "maxFanOut": 5
     },
     "src/features/theory-academy/types.ts": {
       "maxLines": 300,
       "maxFanIn": 143,
-      "maxFanOut": 2
+      "maxFanOut": 3
     },
     "src/shared/utils/cn.ts": {
       "maxLines": 20,
@@ -95,7 +109,7 @@
     "src/shared/components/ui/button.tsx": {
       "maxLines": 100,
       "maxFanIn": 67,
-      "maxFanOut": 2
+      "maxFanOut": 3
     },
     "src/features/progress/api.ts": {
       "maxLines": 120,
@@ -105,99 +119,99 @@
     "src/features/theory-academy/data/levels/variants/variantRules.ts": {
       "maxLines": 40,
       "maxFanIn": 33,
-      "maxFanOut": 2
+      "maxFanOut": 3
     },
     "src/shared/components/layout/BackLink.tsx": {
       "maxLines": 150,
       "maxFanIn": 32,
-      "maxFanOut": 3
+      "maxFanOut": 4
     },
     "src/shared/utils/spacedRepetition.ts": {
       "maxLines": 400,
       "maxFanIn": 34,
-      "maxFanOut": 1
+      "maxFanOut": 2
     },
     "src/features/progress/types.ts": {
       "maxLines": 200,
       "maxFanIn": 21,
-      "maxFanOut": 1
+      "maxFanOut": 2
     },
     "src/shared/components/academy/index.ts": {
       "maxLines": 80,
       "maxFanIn": 28,
-      "maxFanOut": 16
+      "maxFanOut": 18
     },
     "src/app/routes.tsx": {
       "maxLines": 200,
-      "maxFanOut": 53
+      "maxFanOut": 59
     },
     "src/features/strategy-academy/components/CourseView.tsx": {
-      "maxLines": 400,
-      "maxFanOut": 30
+      "maxLines": 419,
+      "maxFanOut": 33
     },
     "src/features/strategy-academy/data/lessons/loaders.ts": {
       "maxLines": 200,
       "maxFanOut": 25
     },
     "src/features/theory-academy/components/TheoryChapterView.tsx": {
-      "maxLines": 300,
-      "maxFanOut": 22
+      "maxLines": 307,
+      "maxFanOut": 24
     },
     "src/features/strategy-academy/components/CourseHub.tsx": {
-      "maxLines": 300,
-      "maxFanOut": 21
+      "maxLines": 314,
+      "maxFanOut": 24
     },
     "src/features/strategy-academy/index.ts": {
       "maxLines": 80,
-      "maxFanOut": 21
+      "maxFanOut": 22
     },
     "src/features/progress/components/replay/ProgressOverview.tsx": {
-      "maxLines": 240,
-      "maxFanOut": 19
+      "maxLines": 251,
+      "maxFanOut": 21
     },
     "src/features/theory-academy/components/TheoryHome.tsx": {
       "maxLines": 350,
-      "maxFanOut": 18
+      "maxFanOut": 19
     },
     "src/features/progress/components/path/JourneyHome.tsx": {
-      "maxLines": 140,
-      "maxFanOut": 17
+      "maxLines": 146,
+      "maxFanOut": 19
     },
     "src/layouts/AppLayout.tsx": {
-      "maxLines": 300,
-      "maxFanOut": 14
+      "maxLines": 307,
+      "maxFanOut": 16
     }
   },
   "modules": {
     "feature:gto-simulator": {
-      "maxFiles": 28
+      "maxFiles": 31
     },
     "feature:hand-history": {
-      "maxFiles": 24
+      "maxFiles": 27
     },
     "feature:help-center": {
-      "maxFiles": 12
+      "maxFiles": 14
     },
     "feature:onboarding": {
-      "maxFiles": 11
+      "maxFiles": 13
     },
     "feature:pot-odds": {
-      "maxFiles": 19
+      "maxFiles": 21
     },
     "feature:progress": {
-      "maxFiles": 101
+      "maxFiles": 111
     },
     "feature:puzzle-trainer": {
-      "maxFiles": 26
+      "maxFiles": 29
     },
     "feature:range-trainer": {
-      "maxFiles": 23
+      "maxFiles": 26
     },
     "feature:strategy-academy": {
-      "maxFiles": 223
+      "maxFiles": 246
     },
     "feature:theory-academy": {
-      "maxFiles": 175
+      "maxFiles": 193
     }
   }
 }
