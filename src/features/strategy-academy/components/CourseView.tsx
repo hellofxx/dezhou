@@ -212,7 +212,7 @@ export default function CourseView() {
   // 所有 hooks 之后再分派状态：异步加载中不能提前 return，否则 hook 数量在加载前后不一致
   if (loadedLessons === null) return <div className="py-6"><PageSkeleton /></div>;
   if (!lessonSummary || !lesson) {
-    return <CourseNotFound message={t('academy.courseView.notFound', { defaultValue: '课程未找到' })} backLabel={t(back.labelKey)} onBack={() => navigate(back.to)} />;
+    return <CourseNotFound message={t('academy.courseView.notFound')} hint={t('academy.courseView.notFoundHint')} backLabel={t(back.labelKey)} onBack={() => navigate(back.to)} />;
   }
 
   // P4 修复（4.1-P1-1 + 4.1-P2-1）+ 审计 1.1：未解锁的课程显示锁定提示（按所属条目取前置）

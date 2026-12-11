@@ -77,6 +77,7 @@
   },
   "courseView": {
     "notFound": "课程未找到",
+    "notFoundHint": "该课时可能已调整或链接有误，返回课程目录继续学习。",
     "backToAcademy": "返回实战地图",
     "lessonOf": "第 {{current}}/{{total}} 课",
     "localLessonBadge": "本土课 · L7 扩展",

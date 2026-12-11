@@ -77,6 +77,7 @@
   },
   "courseView": {
     "notFound": "Course not found",
+    "notFoundHint": "This lesson may have been reorganised or the link is broken. Return to the course hub to keep learning.",
     "backToAcademy": "Back to practice map",
     "lessonOf": "Lesson {{current}}/{{total}}",
     "localLessonBadge": "Local Lesson · L7 Extension",
