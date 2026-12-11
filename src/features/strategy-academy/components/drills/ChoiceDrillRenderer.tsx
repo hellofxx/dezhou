@@ -1,7 +1,7 @@
 // ChoiceDrillRenderer — 通用选择题 Drill 渲染器
 // 用于 L2-L8 的 ChoiceDrill 类型课程，数据来自 lesson.drillData
 
-import { useState, useRef, useCallback, useMemo } from 'react';
+import { useState, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/shared/utils/cn';
 import { orderDrillOptions } from '../../utils/quizShuffle';
@@ -10,6 +10,7 @@ import { resolveDrillQuestion } from '../../utils/contentKeys';
 import { DrillResultView } from './DrillResultView';
 import { DrillProgressHeader } from './DrillProgressHeader';
 import { DrillFeedbackPanel } from './DrillFeedbackPanel';
+import { useDrillFlow } from './useDrillFlow';
 import type { DrillProps, DrillResult } from './types';
 import type { Lesson } from '../../types';
 
@@ -27,12 +28,9 @@ export default function ChoiceDrillRenderer({ onComplete, onExit, lesson }: Choi
   );
   const TOTAL = questions.length;
 
-  const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const [isAnswered, setIsAnswered] = useState(false);
-  const [correctCount, setCorrectCount] = useState(0);
-  const [finished, setFinished] = useState(false);
-  const overallStartRef = useRef<number>(Date.now());
+  const { currentIndex, isAnswered, correctCount, finished, answer, next, elapsedMs } =
+    useDrillFlow(TOTAL);
 
   const current = questions[currentIndex];
 
@@ -40,33 +38,25 @@ export default function ChoiceDrillRenderer({ onComplete, onExit, lesson }: Choi
     (idx: number) => {
       if (isAnswered || !current) return;
       setSelectedIndex(idx);
-      setIsAnswered(true);
-      if (current.options[idx]?.isCorrect) {
-        setCorrectCount((c) => c + 1);
-      }
+      answer(Boolean(current.options[idx]?.isCorrect));
     },
-    [isAnswered, current],
+    [isAnswered, current, answer],
   );
 
   const handleNext = useCallback(() => {
     if (!current) return;
-    if (currentIndex + 1 >= TOTAL) {
-      setFinished(true);
-      return;
-    }
-    setCurrentIndex((i) => i + 1);
+    next();
     setSelectedIndex(null);
-    setIsAnswered(false);
-  }, [currentIndex, TOTAL, current]);
+  }, [current, next]);
 
   const handleFinish = useCallback(() => {
     const result: DrillResult = {
       correct: correctCount,
       total: TOTAL,
-      timeTaken: Date.now() - overallStartRef.current,
+      timeTaken: elapsedMs(),
     };
     onComplete(result);
-  }, [correctCount, TOTAL, onComplete]);
+  }, [correctCount, TOTAL, onComplete, elapsedMs]);
 
   if (TOTAL === 0) {
     return (
@@ -78,7 +68,7 @@ export default function ChoiceDrillRenderer({ onComplete, onExit, lesson }: Choi
 
   // ===== 完成结果页 =====
   if (finished || !current) {
-    const seconds = ((Date.now() - overallStartRef.current) / 1000).toFixed(1);
+    const seconds = (elapsedMs() / 1000).toFixed(1);
     return (
       <DrillResultView
         correct={correctCount}

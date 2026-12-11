@@ -5,7 +5,7 @@
 // 答案位置偏差治理：第 2 问策略选项用 orderResolvedOptions 按 id 种子洗牌，
 // correctStrategyIndex 同步重映射（第 1 问按 profile id 判定，非位置型，不处理）
 
-import { useState, useCallback, useMemo, useRef } from 'react';
+import { useState, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CheckCircle2, XCircle } from 'lucide-react';
 import { cn } from '@/shared/utils/cn';
@@ -18,18 +18,25 @@ import { OpponentStatsPanel } from './OpponentStatsPanel';
 import { OpponentDrillResult } from './OpponentDrillResult';
 import { DrillProgressHeader } from './DrillProgressHeader';
 import { DrillFeedbackPanel } from './DrillFeedbackPanel';
+import { useDrillFlow } from './useDrillFlow';
 import type { DrillProps, DrillResult } from './types';
 
 const TOTAL = OPPONENT_DRILL_QUESTIONS.length;
 
 export default function OpponentDrill({ onComplete, onExit }: DrillProps) {
   const { t } = useTranslation();
-  const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedType, setSelectedType] = useState<string | null>(null);
   const [selectedStrategy, setSelectedStrategy] = useState<number | null>(null);
-  const [correctCount, setCorrectCount] = useState(0);
-  const [finished, setFinished] = useState(false);
-  const overallStartRef = useRef<number>(Date.now());
+  const {
+    currentIndex,
+    isAnswered,
+    correctCount,
+    finished,
+    startedAt,
+    answer,
+    next,
+    elapsedMs,
+  } = useDrillFlow(TOTAL);
 
   const raw = OPPONENT_DRILL_QUESTIONS[currentIndex]!;
   // 渲染层 key 覆盖：先 t() 解析（key 缺失回退数据层中文），再重排第 2 问策略选项
@@ -45,7 +52,6 @@ export default function OpponentDrill({ onComplete, onExit }: DrillProps) {
     );
     return { ...resolved, strategyOptions: ordered.options, correctStrategyIndex: ordered.correctIndex };
   }, [raw, t]);
-  const isAnswered = selectedStrategy !== null;
   const { typeCorrect, strategyCorrect } = scoreOpponentAnswer(current, selectedType, selectedStrategy);
 
   const handleSelectType = useCallback(
@@ -60,31 +66,25 @@ export default function OpponentDrill({ onComplete, onExit }: DrillProps) {
     (index: number) => {
       if (selectedType === null || selectedStrategy !== null) return;
       setSelectedStrategy(index);
-      if (scoreOpponentAnswer(current, selectedType, index).isFullyCorrect) {
-        setCorrectCount((c) => c + 1);
-      }
+      answer(scoreOpponentAnswer(current, selectedType, index).isFullyCorrect);
     },
-    [selectedType, selectedStrategy, current],
+    [selectedType, selectedStrategy, current, answer],
   );
 
   const handleNext = useCallback(() => {
-    if (currentIndex + 1 >= TOTAL) {
-      setFinished(true);
-      return;
-    }
-    setCurrentIndex((i) => i + 1);
+    next();
     setSelectedType(null);
     setSelectedStrategy(null);
-  }, [currentIndex]);
+  }, [next]);
 
   const handleFinish = useCallback(() => {
     const result: DrillResult = {
       correct: correctCount,
       total: TOTAL,
-      timeTaken: Date.now() - overallStartRef.current,
+      timeTaken: elapsedMs(),
     };
     onComplete(result);
-  }, [correctCount, onComplete]);
+  }, [correctCount, onComplete, elapsedMs]);
 
   // ===== 完成结果页 =====
   if (finished) {
@@ -92,7 +92,7 @@ export default function OpponentDrill({ onComplete, onExit }: DrillProps) {
       <OpponentDrillResult
         correctCount={correctCount}
         total={TOTAL}
-        startTime={overallStartRef.current}
+        startTime={startedAt}
         onFinish={handleFinish}
       />
     );

@@ -3,7 +3,7 @@
 // 答案位置偏差治理：选项经 t() 解析后用 orderResolvedOptions 重排
 // （百分比题按 id 哈希定向单调排列；跟注/弃牌文字题按 id 种子洗牌）
 
-import { useState, useCallback, useMemo, useRef } from 'react';
+import { useState, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { cn } from '@/shared/utils/cn';
@@ -12,18 +12,16 @@ import { POT_ODDS_QUESTIONS } from './potOddsQuestions';
 import { DrillResultView } from './DrillResultView';
 import { DrillProgressHeader } from './DrillProgressHeader';
 import { DrillFeedbackPanel } from './DrillFeedbackPanel';
+import { useDrillFlow } from './useDrillFlow';
 import type { DrillProps, DrillResult } from './types';
 
 const TOTAL = POT_ODDS_QUESTIONS.length;
 
 export default function PotOddsDrill({ onComplete, onExit }: DrillProps) {
   const { t, i18n } = useTranslation();
-  const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const [isAnswered, setIsAnswered] = useState(false);
-  const [correctCount, setCorrectCount] = useState(0);
-  const [finished, setFinished] = useState(false);
-  const overallStartRef = useRef<number>(Date.now());
+  const { currentIndex, isAnswered, correctCount, finished, answer, next, elapsedMs } =
+    useDrillFlow(TOTAL);
 
   const raw = POT_ODDS_QUESTIONS[currentIndex]!;
   const language = i18n.language;
@@ -41,36 +39,28 @@ export default function PotOddsDrill({ onComplete, onExit }: DrillProps) {
     (idx: number) => {
       if (isAnswered) return;
       setSelectedIndex(idx);
-      setIsAnswered(true);
-      if (idx === current.correctIndex) {
-        setCorrectCount((c) => c + 1);
-      }
+      answer(idx === current.correctIndex);
     },
-    [isAnswered, current],
+    [isAnswered, current, answer],
   );
 
   const handleNext = useCallback(() => {
-    if (currentIndex + 1 >= TOTAL) {
-      setFinished(true);
-      return;
-    }
-    setCurrentIndex((i) => i + 1);
+    next();
     setSelectedIndex(null);
-    setIsAnswered(false);
-  }, [currentIndex]);
+  }, [next]);
 
   const handleFinish = useCallback(() => {
     const result: DrillResult = {
       correct: correctCount,
       total: TOTAL,
-      timeTaken: Date.now() - overallStartRef.current,
+      timeTaken: elapsedMs(),
     };
     onComplete(result);
-  }, [correctCount, onComplete]);
+  }, [correctCount, onComplete, elapsedMs]);
 
   // ===== 完成结果页 =====
   if (finished) {
-    const seconds = ((Date.now() - overallStartRef.current) / 1000).toFixed(1);
+    const seconds = (elapsedMs() / 1000).toFixed(1);
     return (
       <DrillResultView
         correct={correctCount}
