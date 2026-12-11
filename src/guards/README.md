@@ -41,6 +41,7 @@
 | `overlayLayer.guard.test.ts` | 浮层契约：`src/{features,layouts,shared}` 非测试 `.tsx` 不得手写 `fixed inset-0` 裸遮罩（模态必须复用 shared Dialog 的焦点陷阱 / Escape / 纸条材质）；Dialog / Select / Tooltip 顶层统一 `z-[100]`，不得回落 `z-50`；allowlist 双向 + 失效检测 | `pnpm test src/guards/overlayLayer.guard.test.ts` |
 | `linkIntegrity.guard.test.ts` | 静态链接完整性：扫描 `src/{features,layouts,shared,app}` 非测试源码中的 `to` / `href` / `navigate()` / `route:` / `modulePath:` 字面量，与 `src/app/routes.tsx` 单源比对；未注册路径失败，旧重定向源仅在迁移 allowlist 内允许且 allowlist 只减不增；redirect 目标必须已注册；扫描面 / 路由数 / 链接数自检 + 匹配器合成用例 | `pnpm test src/guards/linkIntegrity.guard.test.ts` |
 | `reducedMotion.guard.test.ts` | 减少动效兜底双层在位：`app/providers.tsx` 必须以 `<MotionConfig reducedMotion="user">` 包住整棵子树（CSS kill switch 压不住 framer-motion 的 inline transform）且不得出现 `reducedMotion="never"`；`styles/base.css` 的 `@media (prefers-reduced-motion: reduce)` 块必须同时压 animation-duration / transition-duration / animation-iteration-count 且带 `!important`；两文件长度自检防路径失效空跑 | `pnpm test src/guards/reducedMotion.guard.test.ts` |
+| `featurePrimitiveUsage.guard.test.ts` | feature 层裸控件棘轮（只降不升）：`src/features/**` 非测试 `.tsx` 的 `<button>/<input>/<textarea>/<select>` 逐文件计数冻结在 2026-12-11 实测基线（99 文件 / 221 处，其中课程区 111）；未登记新文件出现裸控件即红；实际计数超基线即回潮；低于基线 / 条目清零 / 文件消失须同步下调或删除（双向校验）；扫描面 ≥200 文件自检。**基线条目不代表这些控件合理，只代表「已存在、不许再增加」**，与 sharedPrimitiveUsage 的 allowlist 语义不同 | `pnpm test src/guards/featurePrimitiveUsage.guard.test.ts` |
 
 ## 约定
 
