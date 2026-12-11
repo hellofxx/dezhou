@@ -141,11 +141,12 @@ src/
 - **typecheck / lint / test**：`tsc --noEmit`、`eslint src`（模块隔离 + 禁 any）、`vitest run` 必须 exit 0。
 - **shared 准入**：`src/shared/admission-guard.test.ts`（分析器 `src/test-utils/admissionGraph.ts`）按 import 图 + 传递闭包判定 —— 0 生产消费者直接失败；1 生产消费者失败，仅 baseline 条目可临时存在（baseline 当前为空，只降不升且双向校验）；`components/ui/**` 豁免 ≥2 但仍禁 0 消费；`utils/localStorageStub` / `utils/persistShape` 按测试消费者计数豁免。
 - **全局守卫**：i18n 双语对称、静态 key、颜色 token、CSS 颜色、行数棘轮、测试体系自检、文档检查、架构/内容/发布制品、progress 公共入口与学习完成协议；清单见 `src/guards/README.md`。
+- **架构预算棘轮**：`architecture-budget.json` 与台账 `architecture-budget.baseline.json` 必须逐项相等（`pnpm arch:check` + `src/guards/architectureBudgetRatchet.guard.test.ts` 强制）。预算变更分三类——**收紧**随时可做但须同步下调台账；**复用型**（`maxFanIn`）上调须在台账登记新值 + `reason` + `date`；**复杂度型**（`maxLines` / `maxFanOut` / `maxFiles`）放宽须先在 `docs/DECISIONS.md` 记 ADR 并同步台账。余量带与放宽流程见 ADR-0007（行数 +5%、fan-out +10%、模块文件数 +10%，用完即止，不自动续期）。行数硬约束另由 `src/guards/line-count-guard.test.ts` 的 allowlist 独立把关。
 - **测试后缀**：`.test.ts` = unit（Node）；`.test.tsx` = component（jsdom）；禁止 `.spec.ts(x)` 与 `__tests__/`。persist store 必须有 `store.persist-shape.test.ts`（version > 1 还须 `store.migrate.test.ts`）。
 - **仓库 / 地图 / 文档**：`repo:check`、`agents:map:check`、`docs:check` 已接入 verify、CI 与 pre-commit。`docs:check` 额外校验内联路径、锚点、`pnpm` 脚本、孤儿文档与文件头新鲜度；历史记录只告警。
 - **E2E（Playwright）**：`pnpm typecheck:e2e` / `pnpm lint:e2e` → `pnpm test:e2e`（校验全量构建新鲜度后跑 Chromium 全量、移动 Chromium 与 Firefox/WebKit 关键闭环）；`pnpm test:e2e:cross` 可单跑跨浏览器用例；`PLAYWRIGHT_LOCAL_CHANNEL` 本地兜底只启用 Chromium/移动 Chromium。用例只走真实 UI，禁止 `.only` / `.skip` / `.fixme` 与重试变绿。
 - **浏览器发布门禁**：`pnpm verify:release` = `verify → typecheck:e2e → lint:e2e → build → release:check → size:check → test:e2e`；`verify:e2e` 为其兼容别名。触及路由 / 布局 / 持久化 / 离线的变更必须跑通该链后才可发布。
-- **Feature PR Checklist**：同步所有权与插件技能（模块 `AGENTS.md` / 本文 §Agent 协作）；行为变更补测试（缺陷附回归锁）；课程/题库变更同批过内容守卫；UI/路由改浏览器验证；新增守卫登记 README；新增跨模块边登记白名单；persist schema 变更 version + migrate；`pnpm verify` 全绿。
+- **Feature PR Checklist**：同步所有权与插件技能（模块 `AGENTS.md` / 本文 §Agent 协作）；行为变更补测试（缺陷附回归锁）；课程/题库变更同批过内容守卫；UI/路由改浏览器验证；新增守卫登记 README；新增跨模块边登记白名单；persist schema 变更 version + migrate；架构预算变更须说明属于收紧 / 复用型登记 / 复杂度放宽（后者附 ADR 链接）；`pnpm verify` 全绿。
 
 ## 提交粒度
 
