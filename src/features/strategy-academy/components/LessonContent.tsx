@@ -210,7 +210,7 @@ export function LessonContent({ lesson, onComplete, onPracticeComplete, initialV
           onNavigate={handleNavigateUnit}
           lessonId={lesson.id}
         />
-        <div className="mt-4 space-y-4 max-w-4xl mx-auto">
+        <div className="mt-4 space-y-4">
           {/* 变体规则卡（单挑课时）：正文之前、课程路线图之前 */}
           {variantRuleCard}
           <LessonIntroCard
@@ -258,7 +258,7 @@ export function LessonContent({ lesson, onComplete, onPracticeComplete, initialV
         onNavigate={handleNavigateUnit}
         lessonId={lesson.id}
       />
-      <div className="mt-4 space-y-4 max-w-4xl mx-auto">
+      <div className="mt-4 space-y-4">
         {/* 变体规则卡（单挑课时）：正文之前、先行组织者卡之前 */}
         {variantRuleCard}
         {/* 先行组织者卡 */}
