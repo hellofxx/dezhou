@@ -12,6 +12,13 @@ export interface BrowserErrorGuard {
   allowConsoleError: (exactText: string, locationUrl?: string) => void;
   /** 登记一条精确的期望 HTTP 错误响应，并仅放行同 URL 且含该状态码的资源 console 错误 */
   allowResponse: (status: number, url: string) => void;
+  /**
+   * 登记文档导航请求（resourceType=document）的预期错误状态。
+   *
+   * Pages 语义下任何深链导航都返回 404 + 404.html 应用壳，这是部署协议而非资源错误；
+   * 资源请求（脚本 / 样式 / 字体 / 数据）仍严格判失败。
+   */
+  allowDocumentResponse: (status: number) => void;
   /** 断言除已登记项外没有其它错误 */
   assertClean: () => void;
   /** 清空累计证据，用于分段断言（如「在线阶段干净 / 离线阶段只有已登记错误」） */
@@ -29,7 +36,10 @@ function describeFailedRequest(request: Request): string {
 export function guardBrowserErrors(page: Page): BrowserErrorGuard {
   const allowedConsoleErrors: Array<{ text: string; locationUrl?: string }> = [];
   const allowedResponses: Array<{ status: number; url: string }> = [];
-  let consoleErrors: string[] = [];
+  const allowedDocumentStatuses = new Set<number>();
+  /** 已放行的文档响应，用于关联后到的 console 噪声（WebKit 会为 404 文档输出一条 console error） */
+  const allowedDocuments: Array<{ status: number; url: string }> = [];
+  let consoleErrors: Array<{ text: string; url: string }> = [];
   let pageErrors: string[] = [];
   let failedRequests: string[] = [];
   let badResponses: string[] = [];
@@ -37,11 +47,12 @@ export function guardBrowserErrors(page: Page): BrowserErrorGuard {
   page.on('console', (message: ConsoleMessage) => {
     if (message.type() !== 'error') return;
     const text = message.text();
+    const url = message.location().url;
     if (allowedConsoleErrors.some((allowed) =>
-      text.includes(allowed.text) && (!allowed.locationUrl || message.location().url === allowed.locationUrl))) return;
+      text.includes(allowed.text) && (!allowed.locationUrl || url === allowed.locationUrl))) return;
     if (allowedResponses.some((allowed) =>
-      allowed.url === message.location().url && text.includes(String(allowed.status)))) return;
-    consoleErrors.push(text);
+      allowed.url === url && text.includes(String(allowed.status)))) return;
+    consoleErrors.push({ text, url });
   });
 
   page.on('pageerror', (error: Error) => {
@@ -60,12 +71,23 @@ export function guardBrowserErrors(page: Page): BrowserErrorGuard {
     const status = response.status();
     if (status < 400) return;
     if (allowedResponses.some((allowed) => allowed.status === status && allowed.url === response.url())) return;
+    if (response.request().resourceType() === 'document' && allowedDocumentStatuses.has(status)) {
+      allowedDocuments.push({ status, url: response.url() });
+      return;
+    }
     badResponses.push(`${status} ${response.request().method()} ${response.url()}`);
   });
 
+  // 文档响应与它的 console 噪声到达顺序不固定，统一在断言时按已放行的文档 URL 关联
+  const visibleConsoleErrors = () =>
+    consoleErrors.filter((entry) =>
+      !allowedDocuments.some((allowed) => allowed.url === entry.url && entry.text.includes(String(allowed.status))));
+
   const report = (): string =>
     [
-      consoleErrors.length > 0 ? `console error:\n  - ${consoleErrors.join('\n  - ')}` : '',
+      visibleConsoleErrors().length > 0
+        ? `console error:\n  - ${visibleConsoleErrors().map((entry) => entry.text).join('\n  - ')}`
+        : '',
       pageErrors.length > 0 ? `pageerror:\n  - ${pageErrors.join('\n  - ')}` : '',
       failedRequests.length > 0 ? `failed request:\n  - ${failedRequests.join('\n  - ')}` : '',
       badResponses.length > 0 ? `bad response (>=400):\n  - ${badResponses.join('\n  - ')}` : '',
@@ -76,10 +98,13 @@ export function guardBrowserErrors(page: Page): BrowserErrorGuard {
   return {
     allowConsoleError: (exactText: string, locationUrl?: string) => {
       allowedConsoleErrors.push({ text: exactText, ...(locationUrl ? { locationUrl } : {}) });
-      consoleErrors = consoleErrors.filter((text) => !text.includes(exactText));
+      consoleErrors = consoleErrors.filter((entry) => !entry.text.includes(exactText));
     },
     allowResponse: (status: number, url: string) => {
       allowedResponses.push({ status, url });
+    },
+    allowDocumentResponse: (status: number) => {
+      allowedDocumentStatuses.add(status);
     },
     assertClean: () => {
       const detail = report();

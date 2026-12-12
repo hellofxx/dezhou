@@ -1,6 +1,6 @@
 # 德州扑克训练平台 — 技术设计文档 (TDD)
 
-> 状态：Current · 最后复核：2026-12-11
+> 状态：Current · 最后复核：2026-12-12
 
 ## 1. 文档信息
 
@@ -2839,7 +2839,7 @@ L4 由 Playwright 自动门禁 + 人工验收共同承担：
 - 断言必须落在**真实可见契约**上（真实文案、真实题量、刷新后数据仍在），不得退化为「页面存在即通过」。
 - 禁止 `.only` / `.skip` / `.fixme` / `test.fail`，由 `src/guards/testSystem.guard.test.ts` 的 E2E 段零容忍。
 - 禁止通过 `localStorage` / IndexedDB 直写或调试开关绕过 UI（同一守卫校验），用例必须走真实引导、真实导航、真实答题。
-- 零噪声：console error / pageerror / 失败请求 / 4xx-5xx 一律失败；确属场景注入的期望错误必须**逐条精确登记**（`e2e/fixtures/browserErrors.ts`）。当前训练闭环与离线冒烟都要求零噪声（离线用例不登记任何期望错误）。
+- 零噪声：console error / pageerror / 失败请求 / 4xx-5xx 一律失败；确属场景注入的期望错误必须**逐条精确登记**（`e2e/fixtures/browserErrors.ts`）。当前训练闭环与离线冒烟都要求零噪声（离线用例不登记任何期望错误）。唯一按类别放行的是**文档导航请求**的预期状态（`allowDocumentResponse`：Pages 语义下深链返回 404 + `404.html` 应用壳属部署协议），资源请求仍严格判失败。
 - 失败不得靠 retry 变绿：修实现或修断言；连续失败需记录复现命令与 trace 位置。
 
 ### 3. 文件放置与命名

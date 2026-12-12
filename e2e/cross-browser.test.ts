@@ -56,6 +56,8 @@ async function switchToEnglish(page: Page): Promise<void> {
 test('范围训练完成后进度中心刷新仍保留真实训练记录', async ({ page }) => {
   test.setTimeout(240_000);
   const guard = guardBrowserErrors(page);
+  // 站点按 Pages 语义服务：深链文档请求（测验入口 / 刷新进度页）返回 404 + 应用壳属预期
+  guard.allowDocumentResponse(404);
   await skipOnboardingAt(page);
 
   await runRangeQuizSession(page, 10);
@@ -70,6 +72,8 @@ test('范围训练完成后进度中心刷新仍保留真实训练记录', async
 
 test('课程枢纽进入理论章节后按来源返回课程主线并回位阶段', async ({ page }) => {
   const guard = guardBrowserErrors(page);
+  // 直达 /lesson 的文档请求按 Pages 语义返回 404 + 应用壳，属预期
+  guard.allowDocumentResponse(404);
   await skipOnboardingAt(page);
 
   await page.goto(`${site.origin}${APP_ROOT}lesson`);
