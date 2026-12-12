@@ -275,11 +275,11 @@ export default function AppLayout() {
           {/* G1: 全局限宽——操作台/统计页随 main 收敛（L1 1400）；课程总览走 L2 展宽 1680（DESIGN.md §6.5）；阅读型页面正文由各模块 agent 单独 max-w-prose */}
           <div
             className={cn(
-              'mx-auto w-full h-full',
+              'relative mx-auto w-full h-full',
               WIDE_ROUTES.includes(location.pathname) ? 'max-w-[1680px]' : 'max-w-[1400px]'
             )}
           >
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="popLayout">
             {pageElement}
           </AnimatePresence>
           </div>
