@@ -141,3 +141,43 @@ test('训练场 → 范围站 → 测验，浏览器返回键逐级回退', asyn
 
   guard.assertClean();
 });
+
+test('路由过渡只挂载一次新页面（退场包裹层不得渲染新路由）', async ({ page }) => {
+  const guard = guardBrowserErrors(page);
+
+  await skipOnboarding(page);
+
+  // 回归锁：退场中的旧包裹层若继续渲染新路由，新页面会先挂载一次、退场结束后再重挂，
+  // 焦点与瞬时状态随之丢失。按「进度中心」Tab 节点的去重计数观察挂载次数。
+  await page.evaluate(() => {
+    const state = window as unknown as { __pageMounts: number };
+    const seen = new WeakSet<Element>();
+    state.__pageMounts = 0;
+    new MutationObserver((records) => {
+      for (const record of records) {
+        for (const node of Array.from(record.addedNodes)) {
+          if (node.nodeType !== 1) continue;
+          const element = node as Element;
+          const tab = element.id === 'progress-tab-overview'
+            ? element
+            : element.querySelector('#progress-tab-overview');
+          if (tab && !seen.has(tab)) {
+            seen.add(tab);
+            state.__pageMounts += 1;
+          }
+        }
+      }
+    }).observe(document.body, { childList: true, subtree: true });
+  });
+
+  await navigateFromSidebar(page, '进度中心');
+  await expectPageHeading(page, '进度中心');
+  await expect(page.getByRole('tab', { name: '概览' })).toBeVisible();
+  // 等退场动画（200ms）走完后再读数，避免把「退场期间重挂」漏掉
+  await page.waitForTimeout(800);
+
+  const mounts = await page.evaluate(() => (window as unknown as { __pageMounts: number }).__pageMounts);
+  expect(mounts).toBe(1);
+
+  guard.assertClean();
+});

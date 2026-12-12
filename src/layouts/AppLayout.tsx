@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { Outlet, NavLink, useLocation } from 'react-router-dom';
+import { NavLink, useLocation, useOutlet } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence, motion } from 'framer-motion';
 import { cn } from '@/shared/utils/cn';
@@ -57,7 +57,28 @@ export default function AppLayout() {
   const [collapsed, setCollapsed] = useState(false);
   const [switching, setSwitching] = useState(false);
   const location = useLocation();
+  const outlet = useOutlet();
   const { t, i18n } = useTranslation();
+  // 页面包裹层按 pathname 冻结元素身份：AnimatePresence 靠子元素身份判断进出场，每次渲染
+  // 新建元素会让它反复重排（render 阶段 return null），页面被反复卸载重挂——新页面的懒加载
+  // 边界可能一直停在骨架屏，焦点与瞬时状态也会丢失；退场层因此持有旧路由自己的 outlet。
+  const pageElement = useMemo(
+    () => (
+      <motion.div
+        key={location.pathname}
+        variants={PAGE_TRANSITION}
+        initial="hidden"
+        animate="visible"
+        exit="exit"
+        className="h-full"
+      >
+        <ErrorBoundary t={t}>
+          <OnboardingGate>{outlet}</OnboardingGate>
+        </ErrorBoundary>
+      </motion.div>
+    ),
+    [location.pathname],
+  );
   const currentStreak = useProgressState((s) => s.streak.currentStreak);
 
   // 主题应用器：settings.theme（含 system）→ <html data-theme> / color-scheme
@@ -254,25 +275,12 @@ export default function AppLayout() {
           {/* G1: 全局限宽——操作台/统计页随 main 收敛（L1 1400）；课程总览走 L2 展宽 1680（DESIGN.md §6.5）；阅读型页面正文由各模块 agent 单独 max-w-prose */}
           <div
             className={cn(
-              'mx-auto w-full h-full',
+              'relative mx-auto w-full h-full',
               WIDE_ROUTES.includes(location.pathname) ? 'max-w-[1680px]' : 'max-w-[1400px]'
             )}
           >
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={location.pathname}
-              variants={PAGE_TRANSITION}
-              initial="hidden"
-              animate="visible"
-              exit="exit"
-              className="h-full"
-            >
-              <ErrorBoundary t={t}>
-                <OnboardingGate>
-                  <Outlet />
-                </OnboardingGate>
-              </ErrorBoundary>
-            </motion.div>
+          <AnimatePresence mode="popLayout">
+            {pageElement}
           </AnimatePresence>
           </div>
         </main>
