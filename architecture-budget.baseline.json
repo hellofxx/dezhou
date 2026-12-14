@@ -193,9 +193,9 @@
         "date": "2026-12-12"
       },
       "src/shared/components/ui/button.tsx": {
-        "maxFanIn": 67,
-        "reason": "2026-12-11 棘轮加锁时的既有值（历史复用增长，未逐次登记）",
-        "date": "2026-12-12"
+        "maxFanIn": 86,
+        "reason": "2026-12-14 主 CTA 金属族收口：特性层新增 Button 复用（GTO / 手牌复盘 / 学院 / 进度 / 理论）",
+        "date": "2026-12-14"
       },
       "src/features/progress/api.ts": {
         "maxFanIn": 39,

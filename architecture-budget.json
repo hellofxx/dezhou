@@ -108,7 +108,7 @@
     },
     "src/shared/components/ui/button.tsx": {
       "maxLines": 100,
-      "maxFanIn": 67,
+      "maxFanIn": 86,
       "maxFanOut": 3
     },
     "src/features/progress/api.ts": {
