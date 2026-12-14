@@ -76,7 +76,7 @@ export function RangeSelector({
                 aria-label={reason ?? pos}
                 className={cn(
                   'text-xs px-4 min-h-11',
-                  selectedPosition === pos && 'bg-[var(--brass-fill)] hover:[background:var(--brass-fill-gradient-hover)]',
+                  selectedPosition === pos && 'font-semibold',
                   disabled && 'opacity-50 cursor-not-allowed'
                 )}
                 onClick={() => !disabled && onPositionChange(pos)}
@@ -98,10 +98,7 @@ export function RangeSelector({
               key={at.value}
               variant={selectedActionType === at.value ? 'default' : 'outline'}
               size="sm"
-              className={cn(
-                'text-xs px-3 py-1.5 h-auto',
-                selectedActionType === at.value && 'bg-[var(--brass-fill)] hover:[background:var(--brass-fill-gradient-hover)]'
-              )}
+              className={cn('text-xs px-3 py-1.5 h-auto', selectedActionType === at.value && 'font-semibold')}
               onClick={() => onActionTypeChange(at.value)}
             >
               {at.label}
