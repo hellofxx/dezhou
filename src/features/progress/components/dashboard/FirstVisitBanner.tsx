@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { GraduationCap, ArrowRight, Compass } from 'lucide-react';
+import { Button } from '@/shared/components/ui/button';
 
 /**
  * FirstVisitBanner — 首次访问引导横幅。
@@ -35,22 +36,23 @@ export default function FirstVisitBanner() {
 
         {/* 按钮组 */}
         <div className="shrink-0 flex flex-col sm:flex-row items-center gap-2 w-full sm:w-auto">
-          <button
+          <Button
             type="button"
             onClick={() => navigate('/academy/basics')}
-            className="hover-bright w-full sm:w-auto px-5 py-2.5 rounded-md bg-[var(--brass-fill)] text-[var(--brass-fill-ink)] font-semibold text-sm transition-all shadow-[var(--shadow-brass)] inline-flex items-center justify-center gap-1.5"
+            className="w-full gap-1.5 px-5 py-2.5 sm:w-auto"
           >
             {t('progress.firstVisit.primaryCta')}
             <ArrowRight className="w-4 h-4" />
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
+            variant="outline"
             onClick={() => navigate('/lesson')}
-            className="w-full sm:w-auto px-4 py-2.5 rounded-md border border-[var(--walnut-border)] text-[var(--ivory-muted)] text-sm hover:text-[var(--ivory)] hover:border-[var(--brass)]/40 transition-colors inline-flex items-center justify-center gap-1.5"
+            className="w-full gap-1.5 px-4 py-2.5 text-[var(--ivory-muted)] sm:w-auto"
           >
             <Compass className="w-3.5 h-3.5" />
             {t('progress.firstVisit.secondaryCta')}
-          </button>
+          </Button>
         </div>
       </div>
     </div>

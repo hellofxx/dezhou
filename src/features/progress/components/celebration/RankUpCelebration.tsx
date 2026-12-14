@@ -10,6 +10,7 @@ import {
   DialogTitle,
   DialogDescription,
 } from '@/shared/components/ui/dialog';
+import { Button } from '@/shared/components/ui/button';
 import type { RankUpEvent } from '@/shared/types/elo';
 import { getRankForScore } from '../../utils/elo';
 
@@ -149,12 +150,9 @@ export default function RankUpCelebration({ rankUp, onClose }: RankUpCelebration
               </p>
 
               {/* 继续按钮 */}
-              <button
-                onClick={onClose}
-                className="hover-bright px-6 py-2.5 rounded-[var(--radius)] bg-[var(--brass-fill)] text-[var(--brass-fill-ink)] font-semibold text-sm transition-all shadow-[var(--shadow-brass)]"
-              >
+              <Button onClick={onClose} className="px-6 py-2.5">
                 {t('rankUp.continue')}
-              </button>
+              </Button>
             </motion.div>
           )}
         </AnimatePresence>
