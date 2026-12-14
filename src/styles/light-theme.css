@@ -84,6 +84,7 @@ html[data-theme="light"] {
   --shadow-lg: 0 12px 40px rgba(96,74,32,0.26);
   --shadow-brass: 0 4px 20px color-mix(in srgb, var(--brass) 22%, transparent);
   --shadow-brass-btn: 0 3px 10px rgba(150, 113, 44, 0.22), inset 0 1px 0 rgba(255, 250, 236, 0.65);
+  --room-inset: rgba(90, 70, 35, 0.1);
 
   /* 日间绿呢：保留瓶绿身份，去掉近黑收边（物理物件仍为深色） */
   --grad-felt-1: #2f6a47; --grad-felt-2: #2a6041; --grad-felt-3: #25563a;

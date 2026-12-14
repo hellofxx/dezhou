@@ -193,6 +193,7 @@
   --room-page: var(--felt-deep);
   --room-surface: var(--felt);
   --room-surface-raised: var(--felt-raised);
+  --room-inset: rgba(20, 14, 6, 0.28); /* 内嵌压暗块（统计小格 / 胶囊标签），light 换暖棕透底 */
   --room-line: var(--walnut-border);
   --room-line-strong: var(--walnut-light);
   --room-ink: var(--ivory);

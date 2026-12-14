@@ -58,8 +58,10 @@
   --font-sans: 'Inter Tight', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace;
 
-  --radius-lg: var(--radius);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-sm: calc(var(--radius) - 4px);
+  /* shadcn radius scale → DESIGN.md §4.1 圆角刻度（sm 4 / md 8 / lg 12 / xl 16） */
+  --radius-lg: var(--poker-radius-md);
+  --radius-md: var(--poker-radius-md);
+  --radius-sm: var(--poker-radius-sm);
+  --radius-xl: var(--poker-radius-lg);
 }
 
