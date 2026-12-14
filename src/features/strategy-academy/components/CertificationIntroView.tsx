@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { BackLink } from '@/shared/components/layout/BackLink';
+import { Button } from '@/shared/components/ui/button';
 import { Award, CheckCircle2, XCircle, Lock } from 'lucide-react';
 import type { CertificationState } from '../types';
 import { formatRemainingTime } from '../utils/certificationStatus';
@@ -126,13 +127,9 @@ export function CertificationIntroView({
 
           {/* 有效期内不可重考（store 同样拒绝）：只展示有效期，不渲染重考入口 */}
           {state.status !== 'valid' && state.status !== 'expiring' && (
-            <button
-              onClick={onStart}
-              disabled={!canStart}
-              className="w-full py-3 rounded-lg bg-[var(--brass-fill)] text-[var(--brass-fill-ink)] font-semibold text-sm hover:opacity-90 disabled:opacity-50"
-            >
+            <Button onClick={onStart} disabled={!canStart} className="w-full py-3">
               {startLabel}
-            </button>
+            </Button>
           )}
         </motion.section>
       </div>

@@ -115,7 +115,7 @@ export default function ChoiceDrillRenderer({ onComplete, onExit, lesson }: Choi
         {/* Scenario tag */}
         <div className="flex flex-wrap items-center justify-center gap-2 mb-3">
           {current.scenario && (
-            <span className="px-2 py-0.5 rounded-full bg-black/30 text-[11px] text-[var(--ivory-dim)]">
+            <span className="px-2 py-0.5 rounded-full bg-[var(--room-inset)] text-[11px] text-[var(--ivory-dim)]">
               {current.scenario}
             </span>
           )}

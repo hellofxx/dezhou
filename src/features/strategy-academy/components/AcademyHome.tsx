@@ -18,6 +18,7 @@ import AcademyAssessmentCard from './AcademyAssessmentCard';
 import { TheoryBridgeCard } from './TheoryBridgeCard';
 import { getLessonMeta } from '../data/lessonMeta';
 import { FOCUS_RING } from '@/shared/components/ui/focusRing';
+import { Button } from '@/shared/components/ui/button';
 import { cn } from '@/shared/utils/cn';
 
 export default function AcademyHome() {
@@ -182,13 +183,12 @@ function ZeroStateCard() {
         {t('academy.zeroState.description')}
       </p>
 
-      <Link
-        to="/academy/basics"
-        className="hover-bright mt-3 inline-flex min-h-11 items-center gap-2 px-5 py-2.5 rounded-md text-sm font-semibold [background:var(--brass-fill-gradient)] text-[var(--brass-fill-ink)] border border-[var(--brass-fill-border)] shadow-[var(--shadow-brass-btn)] transition-all"
-      >
-        <GraduationCap className="w-4 h-4" />
-        {t('academy.zeroState.cta')}
-      </Link>
+      <Button asChild className="mt-3 gap-2 min-h-11 px-5 py-2.5">
+        <Link to="/academy/basics">
+          <GraduationCap className="w-4 h-4" />
+          {t('academy.zeroState.cta')}
+        </Link>
+      </Button>
     </motion.section>
   );
 }

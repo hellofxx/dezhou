@@ -123,7 +123,7 @@ export function HandExampleComponent({
       <div className="scenario-card p-5 md:p-8">
         <div className="relative z-10 flex flex-col items-center gap-4">
           {/* Pot size indicator */}
-          <div className="bg-black/40 px-4 py-1.5 rounded-full">
+          <div className="bg-[var(--room-inset)] px-4 py-1.5 rounded-full">
             <span className="text-[var(--brass-text)] font-mono text-xs md:text-sm font-bold">Pot: {formatBB(resolvedExample.potSize)}</span>
           </div>
 
@@ -145,7 +145,7 @@ export function HandExampleComponent({
               {resolvedExample.previousActions.map((act, i) => (
                 <span
                   key={i}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-black/30 px-2.5 py-1 text-[11px] md:text-xs text-[var(--ivory-dim)]"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--room-inset)] px-2.5 py-1 text-[11px] md:text-xs text-[var(--ivory-dim)]"
                 >
                   <PositionBadge position={act.player as Position} className="!text-[11px] !px-1.5 !py-0" />
                   <span className="font-mono">{act.action}</span>

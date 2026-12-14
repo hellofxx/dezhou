@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 import { Check, Compass, X } from 'lucide-react';
 import { PageSkeleton } from '@/shared/components/feedback/LoadingState';
 import { transitionSlow } from '@/shared/utils/motion';
+import { Button } from '@/shared/components/ui/button';
 import { useAcademyStore } from '../store';
 import { useAcademyCourseI18n } from '../hooks/useAcademyCourseI18n';
 import { PLACEMENT_QUESTIONS } from '../data/placementQuestions';
@@ -225,16 +226,11 @@ export default function PlacementTestPage() {
           )}
 
           <div className="flex justify-end">
-            <button
-              type="button"
-              onClick={handleAdvance}
-              disabled={selectedIndex === null}
-              className="inline-flex items-center justify-center min-h-11 px-5 rounded-lg bg-[var(--brass-fill)] text-[var(--brass-fill-ink)] font-semibold text-sm hover:opacity-90 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed"
-            >
+            <Button type="button" onClick={handleAdvance} disabled={selectedIndex === null} className="min-h-11">
               {isLast
                 ? t('academy.placement.page.finish', { defaultValue: '查看结果' })
                 : t('academy.placement.page.next', { defaultValue: '下一题' })}
-            </button>
+            </Button>
           </div>
         </div>
       </div>
@@ -284,13 +280,9 @@ export default function PlacementTestPage() {
           </p>
         )}
 
-        <button
-          type="button"
-          onClick={handleStart}
-          className="w-full min-h-11 rounded-lg bg-[var(--brass-fill)] text-[var(--brass-fill-ink)] font-semibold text-sm hover:opacity-90 transition-opacity"
-        >
+        <Button type="button" onClick={handleStart} className="w-full min-h-11">
           {t('academy.placement.page.start', { defaultValue: '开始测评' })}
-        </button>
+        </Button>
       </motion.div>
     </div>
   );

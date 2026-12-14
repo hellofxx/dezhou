@@ -146,7 +146,7 @@ export default function ConceptGraphView() {
                   {concept.relatedModules.length > 0 && (
                     <div className="flex gap-1 mt-1.5 flex-wrap">
                       {concept.relatedModules.map((mod) => (
-                        <span key={mod} className="text-[9px] px-1.5 py-0.5 rounded bg-black/20">
+                        <span key={mod} className="text-[9px] px-1.5 py-0.5 rounded bg-[var(--room-inset)]">
                           {mod === 'pot-odds' ? t('academy.conceptGraph.moduleOdds') : mod === 'range-trainer' ? t('academy.conceptGraph.moduleRange') : mod === 'gto-simulator' ? t('academy.conceptGraph.moduleGto') : t('academy.conceptGraph.moduleReview')}
                         </span>
                       ))}

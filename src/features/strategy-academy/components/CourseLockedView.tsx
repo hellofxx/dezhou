@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Lock, Home, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { LEVEL_SUMMARIES as LEVELS } from '../utils/academyMeta';
 import { resolveLevelTitle } from '../utils/titleKeys';
-import { FOCUS_RING } from '@/shared/components/ui/focusRing';
+import { Button } from '@/shared/components/ui/button';
 import type { Lesson, LessonSummary } from '../types';
 
 interface CourseLockedViewProps {
@@ -117,13 +117,14 @@ export function CourseLockedView({
                           {t('academy.courseView.completed', { defaultValue: '已完成' })}
                         </span>
                       ) : firstIncomplete ? (
-                        <button
+                        <Button
+                          size="sm"
                           onClick={() => navigate(`/lesson/${firstIncomplete.id}`, { state: location.state })}
-                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[var(--brass-fill)] text-[var(--brass-fill-ink)] font-semibold text-xs hover:opacity-90 transition-opacity shrink-0"
+                          className="gap-1 shrink-0 px-3 py-1.5 text-xs"
                         >
                           {t('academy.courseView.goComplete', { defaultValue: '去完成' })}
                           <ArrowRight className="w-3 h-3" />
-                        </button>
+                        </Button>
                       ) : null}
                     </div>
                   );
@@ -141,7 +142,8 @@ export function CourseLockedView({
                         })}
                       </p>
                     </div>
-                    <button
+                    <Button
+                      size="sm"
                       onClick={() => {
                         const prevEntry = LEVELS[entryIdx - 1];
                         if (prevEntry) {
@@ -153,11 +155,11 @@ export function CourseLockedView({
                           }
                         }
                       }}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[var(--brass-fill)] text-[var(--brass-fill-ink)] font-semibold text-xs hover:opacity-90 transition-opacity shrink-0"
+                      className="gap-1 shrink-0 px-3 py-1.5 text-xs"
                     >
                       {t('academy.courseView.goComplete', { defaultValue: '去完成' })}
                       <ArrowRight className="w-3 h-3" />
-                    </button>
+                    </Button>
                   </div>
                 )}
           </div>
@@ -187,13 +189,13 @@ export function CourseLockedView({
         )}
       </div>
 
-      <button
+      <Button
         onClick={onBack ?? (() => navigate('/academy'))}
-        className={`inline-flex min-h-11 items-center gap-2 px-5 py-2 rounded-lg bg-[var(--brass-fill)] text-[var(--brass-fill-ink)] font-semibold text-sm hover:opacity-90 transition-opacity mt-2 ${FOCUS_RING}`}
+        className="mt-2 min-h-11 gap-2 px-5 py-2"
       >
         <Home className="w-4 h-4" />
         {backLabel ?? t('academy.courseView.backToAcademy', { defaultValue: '返回实战地图' })}
-      </button>
+      </Button>
     </div>
   );
 }

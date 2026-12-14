@@ -755,7 +755,7 @@ export function PracticeDrillComponent({ drill, lessonId, mode = 'normal', onCom
               {scenario.previousActions.length > 0 && (
                 <div className="flex flex-wrap items-center justify-center gap-2">
                   {scenario.previousActions.map((act, i) => (
-                    <span key={i} className="inline-flex items-center gap-1 rounded-full bg-black/30 px-2 py-0.5 text-[11px] text-[var(--ivory-dim)]">
+                    <span key={i} className="inline-flex items-center gap-1 rounded-full bg-[var(--room-inset)] px-2 py-0.5 text-[11px] text-[var(--ivory-dim)]">
                       <span className="font-bold text-[var(--ivory)]">{act.player}</span>
                       <span className="font-mono">{act.action}</span>
                     </span>
@@ -790,7 +790,7 @@ export function PracticeDrillComponent({ drill, lessonId, mode = 'normal', onCom
 
               {/* Opponent Badge */}
               {scenario.opponent && (
-                <div className="flex items-center gap-2 bg-black/25 rounded-md px-3 py-1.5">
+                <div className="flex items-center gap-2 bg-[var(--room-inset)] rounded-md px-3 py-1.5">
                   <OpponentGlyph iconId={scenario.opponent.iconId} size={16} />
                   <span
                     className="text-xs font-bold px-1.5 py-0.5 rounded"
@@ -870,7 +870,7 @@ export function PracticeDrillComponent({ drill, lessonId, mode = 'normal', onCom
               </span>
               {/* 快捷键标记 */}
               {!isAnswered && (
-                <span className="ml-2 inline-flex items-center justify-center w-4.5 h-4.5 rounded-full bg-black/25 text-[10px] font-mono opacity-50">{i + 1}</span>
+                <span className="ml-2 inline-flex items-center justify-center w-4.5 h-4.5 rounded-full bg-[var(--room-inset)] text-[10px] font-mono opacity-50">{i + 1}</span>
               )}
             </motion.button>
           );

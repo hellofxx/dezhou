@@ -18,6 +18,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { cn } from '@/shared/utils/cn';
+import { Button } from '@/shared/components/ui/button';
 import { BackLink } from '@/shared/components/layout/BackLink';
 import { transitionStandard } from '@/shared/utils/motion';
 import { useAcademyStore } from '../store';
@@ -190,33 +191,25 @@ export default function BasicsIntro() {
 
         {/* Bottom navigation */}
         <div className="flex items-center justify-between mt-6 pt-4 border-t border-[var(--walnut-border)]">
-          <button
+          <Button
+            variant="quiet"
             onClick={goPrev}
             disabled={currentStep === 0}
-            className={cn(
-              'flex items-center gap-1.5 px-4 py-2 rounded-md text-sm transition-colors',
-              currentStep === 0
-                ? 'text-[var(--ivory-muted)] cursor-not-allowed opacity-50'
-                : 'text-[var(--ivory-dim)] hover:text-[var(--ivory)] hover:bg-[var(--walnut-raised)]'
-            )}
+            className="gap-1.5 px-4 py-2 text-sm"
           >
             <ChevronLeft size={16} />
             {t('academy.basicsIntro.prev')}
-          </button>
+          </Button>
 
-          <button
+          <Button
+            variant={isLastStep ? 'default' : 'secondary'}
             onClick={goNext}
-            className={cn(
-              'flex items-center gap-1.5 px-5 py-2 rounded-md text-sm font-medium transition-colors',
-              isLastStep
-                ? 'bg-[var(--brass-fill)] text-[var(--brass-fill-ink)] hover:[background:var(--brass-fill-gradient-hover)]'
-                : 'bg-[var(--walnut-raised)] text-[var(--ivory)] hover:bg-[var(--walnut-raised)]/80'
-            )}
+            className="gap-1.5 px-5 py-2 text-sm"
           >
             {isLastStep ? t('academy.basicsIntro.finish') : t('academy.basicsIntro.next')}
             {!isLastStep && <ChevronRight size={16} />}
             {isLastStep && <CheckCircle2 size={16} />}
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -230,7 +223,7 @@ export default function BasicsIntro() {
             role="status"
             aria-live="polite"
             aria-atomic="true"
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--surface-overlay)] backdrop-blur-sm"
           >
             <motion.div
               initial={{ scale: 0.5, opacity: 0 }}

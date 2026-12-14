@@ -2,6 +2,7 @@ import { useState, useMemo, useCallback } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { BackLink } from '@/shared/components/layout/BackLink';
+import { Button } from '@/shared/components/ui/button';
 import { motion } from 'framer-motion';
 import { PageSkeleton } from '@/shared/components/feedback/LoadingState';
 import { Zap, Target, Sparkles } from 'lucide-react';
@@ -474,15 +475,15 @@ export default function QuickDrill() {
           </div>
 
           {/* Start button */}
-          <button
+          <Button
             onClick={handleStart}
             disabled={drillQuestions.length === 0}
-            className="w-full py-3 rounded-lg bg-[var(--brass-fill)] text-[var(--brass-fill-ink)] font-semibold text-sm hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full py-3"
           >
             {drillQuestions.length > 0
               ? t('quickDrill.start', { defaultValue: '开始速训' })
               : t('quickDrill.noQuestions', { defaultValue: '暂无可用题目' })}
-          </button>
+          </Button>
           <Link
             to={isQuickMode ? '/quick?quick=false' : '/quick'}
             className="block text-center text-xs text-[var(--ivory-muted)] underline-offset-4 hover:text-[var(--brass-bright)] hover:underline"

@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { Compass, Info, Lock, RotateCcw, ShieldCheck } from 'lucide-react';
 import { transitionSlow } from '@/shared/utils/motion';
+import { Button } from '@/shared/components/ui/button';
 import { findLevelSummaryById } from '../utils/academyMeta';
 import { levelTitleKey } from '../utils/titleKeys';
 
@@ -134,21 +135,13 @@ export default function PlacementResultView({
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
-        <button
-          type="button"
-          onClick={onRetest}
-          className="inline-flex items-center gap-2 min-h-11 px-4 rounded-lg bg-[var(--walnut-raised)] text-sm text-[var(--ivory)] hover:bg-[var(--walnut-light)] transition-colors"
-        >
+        <Button variant="secondary" onClick={onRetest} className="min-h-11 gap-2">
           <RotateCcw className="w-4 h-4" />
           {t('academy.placement.page.retest', { defaultValue: '重新测评' })}
-        </button>
-        <button
-          type="button"
-          onClick={onBack}
-          className="inline-flex items-center gap-2 min-h-11 px-5 rounded-lg bg-[var(--brass-fill)] text-[var(--brass-fill-ink)] font-semibold text-sm hover:opacity-90 transition-opacity"
-        >
+        </Button>
+        <Button type="button" onClick={onBack} className="min-h-11 gap-2">
           {t('nav.backToAcademyMap')}
-        </button>
+        </Button>
       </div>
     </motion.div>
   );

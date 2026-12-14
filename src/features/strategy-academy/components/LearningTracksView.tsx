@@ -2,6 +2,7 @@ import { useMemo, useRef, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { BackLink } from '@/shared/components/layout/BackLink';
+import { Button } from '@/shared/components/ui/button';
 import { academyMapFrom } from '@/shared/utils/courseBack';
 import { motion } from 'framer-motion';
 // UI-01: 动效单源 — 统一使用 motion.ts 预设，禁止内联 duration/ease 字面量
@@ -242,20 +243,16 @@ export default function LearningTracksView() {
 
                     {/* Actions — P1E-03: prereqMet=false 时禁用按钮 */}
                     <div className="flex items-center gap-2 mt-4">
-                      <button
+                      <Button
+                        variant={!prereqMet ? 'outline' : isActive ? 'secondary' : 'default'}
+                        size="sm"
                         onClick={() => setActiveTrack(isActive ? null : track.id)}
                         disabled={!prereqMet}
-                        className={`text-xs px-3 py-1.5 rounded-md transition-colors ${
-                          !prereqMet
-                            ? 'bg-[var(--walnut-raised)] text-[var(--ivory-muted)] opacity-50 cursor-not-allowed'
-                            : isActive
-                              ? 'bg-[var(--walnut-raised)] text-[var(--ivory-muted)] hover:text-[var(--ivory)]'
-                              : 'bg-[var(--brass-fill)] text-[var(--brass-fill-ink)] font-medium hover:opacity-90'
-                        }`}
+                        className="h-auto gap-1 px-3 py-1.5 text-xs"
                       >
-                        {!prereqMet && <Lock className="inline w-3 h-3 mr-1" />}
+                        {!prereqMet && <Lock className="inline w-3 h-3" />}
                         {isActive ? t('academy.tracks.deselectTrack') : t('academy.tracks.selectTrack')}
-                      </button>
+                      </Button>
                       {trackNextLesson && (
                         <button
                           onClick={() => navigate(`/lesson/${trackNextLesson}`, { state: academyMapFrom() })}
