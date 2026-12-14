@@ -5,6 +5,7 @@ import type { Decision } from '@/shared/types/action';
 import type { Card } from '@/shared/types/poker';
 import { HandDisplay } from '@/shared/components/poker/HandDisplay';
 import { PositionBadge } from '@/shared/components/poker/PositionBadge';
+import { Button } from '@/shared/components/ui/button';
 import { useScenarioEngine } from '../hooks/useScenarioEngine';
 import { useGTOComparison, useGtoLearningRecorder, buildGtoFeedback } from '../hooks/useGTOComparison';
 import { useGTOSimulatorStore, getLegalActionContext } from '../store';
@@ -178,12 +179,9 @@ export default function GTOSessionPage() {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen p-4">
         <div className="text-[var(--ivory-muted)] mb-4">{t('gto.session.noActive')}</div>
-        <button
-          onClick={() => navigate('/gto-simulator')}
-          className="px-4 py-2 rounded-lg bg-[var(--brass-fill)] text-[var(--brass-fill-ink)] text-sm font-display font-semibold"
-        >
+        <Button onClick={() => navigate('/gto-simulator')} className="font-display">
           {t('gto.session.backHome')}
-        </button>
+        </Button>
       </div>
     );
   }
@@ -303,18 +301,16 @@ export default function GTOSessionPage() {
           </MobileFeedbackSheet>
           {!sheetOpen && (
             <div className="grid grid-cols-2 gap-3">
-              <button
+              <Button
+                variant="secondary"
                 onClick={() => setSheetOpen(true)}
-                className="min-h-11 rounded-xl bg-[var(--walnut-raised)] text-[var(--ivory)] font-display font-semibold text-sm"
+                className="w-full font-display"
               >
                 {t('gto.session.viewFeedback')}
-              </button>
-              <button
-                onClick={handleContinue}
-                className="min-h-11 rounded-xl bg-[var(--brass-fill)] text-[var(--brass-fill-ink)] font-display font-bold text-sm"
-              >
+              </Button>
+              <Button onClick={handleContinue} className="w-full font-display">
                 {continueLabel}
-              </button>
+              </Button>
             </div>
           )}
         </>
@@ -348,12 +344,9 @@ export default function GTOSessionPage() {
           calibration={calibration}
           recommendedAction={recommendedAction}
         />
-        <button
-          onClick={handleContinue}
-          className="w-full py-3 rounded-xl bg-[var(--brass-fill)] text-[var(--brass-fill-ink)] font-display font-bold text-sm hover:[background:var(--brass-fill-gradient-hover)] transition-all active:scale-[0.98]"
-        >
+        <Button onClick={handleContinue} className="w-full py-3 font-display">
           {continueLabel}
-        </button>
+        </Button>
       </>
     );
   }

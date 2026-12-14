@@ -150,7 +150,7 @@ export function GTOFeedback({
       )}
 
       {!calibrated && (
-        <div className="rounded-lg bg-black/20 px-3 py-2 text-xs text-[var(--ivory-muted)]">
+        <div className="rounded-lg bg-[var(--room-inset)] px-3 py-2 text-xs text-[var(--ivory-muted)]">
           {t(calibration === 'unavailable'
             ? 'gto.feedback.unavailableNotice'
             : 'gto.feedback.heuristicNotice')}
@@ -159,20 +159,20 @@ export function GTOFeedback({
 
       {calibrated && (userEV !== undefined || optimalEV !== undefined) && (
         <div className="grid grid-cols-3 gap-2 text-center">
-          <div className="rounded-lg bg-black/20 p-2">
-            <div className="text-[10px] text-[var(--ivory-muted)] mb-0.5">{t('gto.feedback.yourEV')}</div>
+          <div className="rounded-lg bg-[var(--room-inset)] p-2">
+            <div className="text-[11px] text-[var(--ivory-muted)] mb-0.5">{t('gto.feedback.yourEV')}</div>
             <div className={cn('font-numeric font-bold text-sm', (userEV ?? 0) >= 0 ? 'text-[var(--sage-text)]' : 'text-[var(--clay-text)]')}>
               {(userEV ?? 0) >= 0 ? '+' : ''}{(userEV ?? 0).toFixed(2)} BB
             </div>
           </div>
-          <div className="rounded-lg bg-black/20 p-2">
-            <div className="text-[10px] text-[var(--ivory-muted)] mb-0.5">{t('gto.feedback.optimalEV')}</div>
+          <div className="rounded-lg bg-[var(--room-inset)] p-2">
+            <div className="text-[11px] text-[var(--ivory-muted)] mb-0.5">{t('gto.feedback.optimalEV')}</div>
             <div className="font-numeric font-bold text-sm text-[var(--brass-bright)]">
               {(optimalEV ?? 0) >= 0 ? '+' : ''}{(optimalEV ?? 0).toFixed(2)} BB
             </div>
           </div>
-          <div className="rounded-lg bg-black/20 p-2">
-            <div className="text-[10px] text-[var(--ivory-muted)] mb-0.5">{t('gto.feedback.heroEquity')}</div>
+          <div className="rounded-lg bg-[var(--room-inset)] p-2">
+            <div className="text-[11px] text-[var(--ivory-muted)] mb-0.5">{t('gto.feedback.heroEquity')}</div>
             <div className="font-numeric font-bold text-sm text-[var(--ivory)]">{Math.round((heroEquity ?? 0) * 100)}%</div>
           </div>
         </div>
@@ -183,7 +183,7 @@ export function GTOFeedback({
       )}
 
       {exploitMode && opponent && (
-        <div className="flex items-center gap-2 rounded-lg bg-black/20 px-3 py-2">
+        <div className="flex items-center gap-2 rounded-lg bg-[var(--room-inset)] px-3 py-2">
           <span
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full"
             style={{ backgroundColor: `${opponent.color}30` }}
@@ -195,7 +195,7 @@ export function GTOFeedback({
               {t('gto.feedback.opponentPrefix')}{' '}
               {t(`gto.setup.opponentProfile.${opponent.id}.name`, { defaultValue: opponent.name })}
             </span>
-            <div className="flex gap-2 text-[10px] font-numeric text-[var(--ivory-muted)]">
+            <div className="flex gap-2 text-[11px] font-numeric text-[var(--ivory-muted)]">
               <span>VPIP {opponent.stats.vpip}%</span>
               <span>PFR {opponent.stats.pfr}%</span>
               <span>3B {opponent.stats.threeBetPercent}%</span>
@@ -212,22 +212,22 @@ export function GTOFeedback({
           </div>
           <div className="flex h-6 rounded overflow-hidden">
             {gtoStrategy.raise > 0 && (
-              <div className="bg-[var(--brass-fill)] flex items-center justify-center text-[10px] font-bold text-[var(--brass-fill-ink)] transition-all font-numeric" style={{ width: `${gtoStrategy.raise * 100}%` }}>
+              <div className="bg-[var(--brass-fill)] flex items-center justify-center text-[11px] font-bold text-[var(--brass-fill-ink)] transition-all font-numeric" style={{ width: `${gtoStrategy.raise * 100}%` }}>
                 {gtoStrategy.raise >= 0.15 && `${Math.round(gtoStrategy.raise * 100)}%`}
               </div>
             )}
             {gtoStrategy.call > 0 && (
-              <div className="bg-[var(--sage-fill)] flex items-center justify-center text-[10px] font-bold text-[var(--stable-ivory)] transition-all font-numeric" style={{ width: `${gtoStrategy.call * 100}%` }}>
+              <div className="bg-[var(--sage-fill)] flex items-center justify-center text-[11px] font-bold text-[var(--stable-ivory)] transition-all font-numeric" style={{ width: `${gtoStrategy.call * 100}%` }}>
                 {gtoStrategy.call >= 0.15 && `${Math.round(gtoStrategy.call * 100)}%`}
               </div>
             )}
             {gtoStrategy.fold > 0 && (
-              <div className="bg-[var(--clay)] flex items-center justify-center text-[10px] font-bold text-[var(--stable-ivory)] transition-all font-numeric" style={{ width: `${gtoStrategy.fold * 100}%` }}>
+              <div className="bg-[var(--clay)] flex items-center justify-center text-[11px] font-bold text-[var(--stable-ivory)] transition-all font-numeric" style={{ width: `${gtoStrategy.fold * 100}%` }}>
                 {gtoStrategy.fold >= 0.15 && `${Math.round(gtoStrategy.fold * 100)}%`}
               </div>
             )}
           </div>
-          <div className="flex justify-between text-[10px] font-numeric">
+          <div className="flex justify-between text-[11px] font-numeric">
             <span className="text-[var(--brass-bright)]">{raiseTerm} {Math.round(gtoStrategy.raise * 100)}%</span>
             <span className="text-[var(--sage-text)]">{callTerm} {Math.round(gtoStrategy.call * 100)}%</span>
             <span className="text-[var(--clay-text)]">{foldTerm} {Math.round(gtoStrategy.fold * 100)}%</span>
@@ -245,27 +245,27 @@ export function GTOFeedback({
           <div className="text-xs font-medium opacity-80">{t('gto.feedback.exploitSuggestion', { name: opponent?.shortName ?? t('gto.feedback.opponentPrefix') })}</div>
           <div className="flex h-6 rounded overflow-hidden">
             {exploitStrategy.raise > 0 && (
-              <div className="bg-[var(--brass-fill)] flex items-center justify-center text-[10px] font-bold text-[var(--brass-fill-ink)] transition-all font-numeric" style={{ width: `${exploitStrategy.raise * 100}%` }}>
+              <div className="bg-[var(--brass-fill)] flex items-center justify-center text-[11px] font-bold text-[var(--brass-fill-ink)] transition-all font-numeric" style={{ width: `${exploitStrategy.raise * 100}%` }}>
                 {exploitStrategy.raise >= 0.15 && `${Math.round(exploitStrategy.raise * 100)}%`}
               </div>
             )}
             {exploitStrategy.call > 0 && (
-              <div className="bg-[var(--sage-fill)] flex items-center justify-center text-[10px] font-bold text-[var(--stable-ivory)] transition-all font-numeric" style={{ width: `${exploitStrategy.call * 100}%` }}>
+              <div className="bg-[var(--sage-fill)] flex items-center justify-center text-[11px] font-bold text-[var(--stable-ivory)] transition-all font-numeric" style={{ width: `${exploitStrategy.call * 100}%` }}>
                 {exploitStrategy.call >= 0.15 && `${Math.round(exploitStrategy.call * 100)}%`}
               </div>
             )}
             {exploitStrategy.fold > 0 && (
-              <div className="bg-[var(--clay)] flex items-center justify-center text-[10px] font-bold text-[var(--stable-ivory)] transition-all font-numeric" style={{ width: `${exploitStrategy.fold * 100}%` }}>
+              <div className="bg-[var(--clay)] flex items-center justify-center text-[11px] font-bold text-[var(--stable-ivory)] transition-all font-numeric" style={{ width: `${exploitStrategy.fold * 100}%` }}>
                 {exploitStrategy.fold >= 0.15 && `${Math.round(exploitStrategy.fold * 100)}%`}
               </div>
             )}
           </div>
-          <div className="flex justify-between text-[10px] font-numeric">
+          <div className="flex justify-between text-[11px] font-numeric">
             <span className="text-[var(--brass-bright)]">{raiseTerm} {Math.round(exploitStrategy.raise * 100)}%</span>
             <span className="text-[var(--sage-text)]">{callTerm} {Math.round(exploitStrategy.call * 100)}%</span>
             <span className="text-[var(--clay-text)]">{foldTerm} {Math.round(exploitStrategy.fold * 100)}%</span>
           </div>
-          <div className="text-[10px] text-[var(--ivory-muted)]">
+          <div className="text-[11px] text-[var(--ivory-muted)]">
             {t('gto.feedback.gtoRatio', { r: Math.round(gtoStrategy.raise * 100), c: Math.round(gtoStrategy.call * 100), f: Math.round(gtoStrategy.fold * 100) })}
             {' → '}
             {t('gto.feedback.exploitRatio', { r: Math.round(exploitStrategy.raise * 100), c: Math.round(exploitStrategy.call * 100), f: Math.round(exploitStrategy.fold * 100) })}

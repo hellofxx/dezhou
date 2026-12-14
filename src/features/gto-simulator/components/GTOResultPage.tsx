@@ -8,6 +8,7 @@ import { resolveSpotKey, getStrategiesForSpot } from '../utils/spotKey';
 import { PositionBadge } from '@/shared/components/poker/PositionBadge';
 import { ResultSummary } from './ResultSummary';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/components/ui/card';
+import { Button } from '@/shared/components/ui/button';
 import { MOTION_DURATION } from '@/shared/utils/motion';
 
 export default function GTOResultPage() {
@@ -38,12 +39,9 @@ export default function GTOResultPage() {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen p-4">
         <div className="text-[var(--ivory-muted)] mb-4">{t('gto.result.noData')}</div>
-        <button
-          onClick={() => navigate('/gto-simulator')}
-          className="px-4 py-2 rounded-md bg-[var(--brass-fill)] text-[var(--brass-fill-ink)] text-sm font-medium font-display"
-        >
+        <Button onClick={() => navigate('/gto-simulator')} className="font-display">
           {t('gto.session.backHome')}
-        </button>
+        </Button>
       </div>
     );
   }

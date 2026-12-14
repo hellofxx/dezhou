@@ -7,6 +7,7 @@ import { useGTOSimulatorStore } from '../store';
 import { cn } from '@/shared/utils/cn';
 import { OPPONENT_PROFILES, getOpponentProfile } from '@/shared/data/opponentProfiles';
 import { OpponentGlyph } from '@/shared/components/poker/OpponentGlyph';
+import { Button } from '@/shared/components/ui/button';
 
 // label/desc 存 i18n key（gto.setup.*），渲染时 t() 解析
 const GAME_TYPES: { value: GameType; label: string }[] = [
@@ -120,7 +121,7 @@ export function ScenarioSetup({ onStart }: ScenarioSetupProps) {
                 </p>
               )}
               {selectedProfile && (
-                <div className="rounded-lg bg-black/20 p-3 space-y-1">
+                <div className="rounded-lg bg-[var(--room-inset)] p-3 space-y-1">
                   <div className="text-xs font-display font-semibold" style={{ color: selectedProfile.color }}>
                     <OpponentGlyph iconId={selectedProfile.iconId} size={16} />{' '}
                     {t(`gto.setup.opponentProfile.${selectedProfile.id}.name`, { defaultValue: selectedProfile.name })}
@@ -303,13 +304,13 @@ export function ScenarioSetup({ onStart }: ScenarioSetupProps) {
       </div>
 
       {/* 开始按钮 */}
-      <button
+      <Button
         onClick={onStart}
         disabled={!canStart}
-        className="hover-bright w-full py-3 rounded-xl bg-[var(--brass-fill)] text-[var(--brass-fill-ink)] font-display font-bold text-lg shadow-lg transition-all hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+        className="w-full py-3 font-display font-bold text-lg"
       >
         {t('gto.setup.startGtoTraining')}
-      </button>
+      </Button>
     </div>
   );
 }

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { ActionType } from '@/shared/types/action';
 import type { Decision } from '@/shared/types/action';
 import { cn } from '@/shared/utils/cn';
+import { Button } from '@/shared/components/ui/button';
 import { actionTerm, actionLabel } from '../utils/actionTerms';
 
 const SHORTCUT_BLOCKED_TARGET = '[role="dialog"], input, textarea, select, [contenteditable]:not([contenteditable="false"])';
@@ -233,14 +234,14 @@ export function ActionSelector({
           </div>
 
           {/* 确认加注 */}
-          <button
+          <Button
             onClick={handleRaiseSubmit}
             disabled={raiseDisabled}
             aria-disabled={raiseDisabled || undefined}
-            className="w-full py-2.5 rounded-md bg-[var(--brass-fill)] text-[var(--brass-fill-ink)] font-display font-semibold hover:[background:var(--brass-fill-gradient-hover)] transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full py-2.5 font-display font-semibold"
           >
             {actionTerm(ActionType.Raise)} {raiseValue.toFixed(1)} BB
-          </button>
+          </Button>
         </div>
       )}
 
