@@ -2099,7 +2099,7 @@ Node 环境测 zustand persist migrate 需 stub `window.localStorage`（`src/sha
 
 E2E 已落地：用例位于仓库根 `e2e/**/*.test.ts`，跑生产构建（`vite preview`，base `/dezhou/`），由 `playwright.config.ts` 收集；PR CI 与 deploy 在发布前执行 `pnpm typecheck:e2e`、E2E lint 与 `pnpm test:e2e`。
 
-当前覆盖学习闭环、首页习惯任务、GTO 会话、课程枢纽→理论章节→来源返回、帮助中心检索、移动端底栏与反馈、持久化失败、离线深层路由、Service Worker 升级、设置页与牌局导入；赔率训练、牌局回放、英文界面与跨浏览器仍属扩面缺口。编写约束（真实 UI、零噪声、禁止 `.only` / `.skip` / 重试变绿）与完整执行矩阵见 §18。
+当前覆盖学习闭环、首页习惯任务、GTO 会话、课程枢纽→理论章节→来源返回、帮助中心检索、移动端底栏与反馈、持久化失败、离线深层路由、Service Worker 升级、设置页与牌局导入；Firefox / WebKit 只跑 `cross-browser.test.ts` 的关键学习闭环，移动视口只跑 `mobile.test.ts`，其余用例由 Chromium 独占——执行矩阵以 `playwright.config.ts` 的 `selectProjects` 为唯一事实源。赔率训练、牌局回放、英文界面与跨浏览器全量回归仍属扩面缺口。编写约束（真实 UI、零噪声、禁止 `.only` / `.skip` / 重试变绿）与完整执行矩阵见 §18。
 
 ## 12. 部署方案
 
