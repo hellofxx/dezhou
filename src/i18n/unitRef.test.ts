@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
+/* eslint-disable no-restricted-imports -- i18n 守卫需直读策略学院课程数据，校验 units.sections 与 lesson.content 的 key 引用一致性 */
 import { ALL_VARIANT_LESSONS } from '@/features/strategy-academy/data/lessons/variants';
 import { LOCAL_LESSONS } from '@/features/strategy-academy/data/localLessons';
+/* eslint-enable no-restricted-imports */
 
 function flattenLessons(lessons: readonly { content: unknown[]; units?: { sections: unknown[] }[]; id: string }[]): {
   id: string;

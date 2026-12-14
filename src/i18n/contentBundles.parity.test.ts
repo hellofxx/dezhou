@@ -3,8 +3,10 @@ import { readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 // 测试需直接读取两院 manifest，验证生成 bundle registry 与权威课程清单一致。
+/* eslint-disable no-restricted-imports -- i18n 守卫需直读两院 manifest，校验生成 bundle registry 与权威课程清单一致 */
 import { ALL_VARIANT_LESSON_SUMMARIES, STANDARD_LEVEL_SUMMARIES } from '@/features/strategy-academy/data/lessons/manifest';
 import { ALL_VARIANT_LEVEL_SUMMARIES } from '@/features/theory-academy/data/levels/manifest';
+/* eslint-enable no-restricted-imports */
 import {
   ACADEMY_CONTENT_BUNDLE_IDS,
   ACADEMY_CONTENT_BUNDLE_LOADERS,
