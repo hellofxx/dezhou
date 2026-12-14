@@ -6,6 +6,7 @@ import { theoryMapFrom } from '@/shared/utils/courseBack';
 import { useTranslation } from 'react-i18next';
 import { ProgressRing } from '@/shared/components/data-display/ProgressRing';
 import { StatPair } from '@/shared/components/data-display/StatPair';
+import { Button } from '@/shared/components/ui/button';
 import type { TheoryLevelSummary } from '../types';
 import { loadTheoryLevelById } from '../data/levels/loaders';
 import { resolveChapterTitle } from '../utils/titleKeys';
@@ -120,14 +121,10 @@ export function TheoryResume({
             <p className="text-xs text-[var(--ivory-dim)] mt-1">{sublineText}</p>
           )}
 
-          <button
-            type="button"
-            onClick={goCta}
-            className="hover-bright mt-2 inline-flex items-center gap-2 px-5 py-2.5 rounded-md text-sm font-semibold [background:var(--brass-fill-gradient)] text-[var(--brass-fill-ink)] border border-[var(--brass-fill-border)] shadow-[var(--shadow-brass-btn)] transition-all"
-          >
+          <Button onClick={goCta} className="mt-2 gap-2">
             <CtaIcon className="w-4 h-4" />
             {ctaLabel}
-          </button>
+          </Button>
         </div>
 
         {/* 右侧：进度环 + 三项统计 */}

@@ -6,7 +6,6 @@ import { ArrowRight, ClipboardCheck, Lock } from 'lucide-react';
 import { cn } from '@/shared/utils/cn';
 import { Button } from '@/shared/components/ui/button';
 import { AcademyQuizExplanation, AcademyQuizOption } from '@/shared/components/academy';
-import { FOCUS_RING } from '@/shared/components/ui/focusRing';
 import { ComponentSkeleton } from '@/shared/components/feedback/LoadingState';
 import { progressCommands } from '@/features/progress/api';
 import { useTheoryStore } from '../store';
@@ -261,28 +260,21 @@ export function TheoryCheckpoint({ levelId, onExit, className }: TheoryCheckpoin
           {t('theory.checkpoint.noCertificate')}
         </p>
         {certificationLevel !== undefined && (
-          <Link
-            to={`/academy/certification/${certificationLevel}`}
-            className={`inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[var(--brass-fill)] px-4 py-2.5 text-sm font-semibold text-[var(--brass-fill-ink)] transition-opacity hover:opacity-90 ${FOCUS_RING}`}
-          >
-            {t('theory.checkpoint.certificationCta')}
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </Link>
+          <Button asChild variant="default" className="w-full gap-2">
+            <Link to={`/academy/certification/${certificationLevel}`}>
+              {t('theory.checkpoint.certificationCta')}
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          </Button>
         )}
         <div className="flex flex-wrap items-center gap-3">
-          <button
-            onClick={start}
-            className={`inline-flex min-h-11 items-center gap-2 px-4 py-2 rounded-lg border border-[var(--walnut-border)] text-sm text-[var(--ivory-dim)] hover:text-[var(--ivory)] hover:border-[var(--brass)]/50 transition-colors ${FOCUS_RING}`}
-          >
+          <Button variant="outline" onClick={start} className="min-h-11">
             {t('theory.checkpoint.retry')}
-          </button>
+          </Button>
           {onExit && (
-            <button
-              onClick={onExit}
-              className={`inline-flex min-h-11 items-center gap-2 px-4 py-2 rounded-lg bg-[var(--walnut-raised)] text-sm text-[var(--ivory)] hover:opacity-90 transition-opacity ${FOCUS_RING}`}
-            >
+            <Button variant="secondary" onClick={onExit} className="min-h-11">
               {t('nav.backToTheoryMap')}
-            </button>
+            </Button>
           )}
         </div>
       </motion.div>
@@ -359,12 +351,9 @@ export function TheoryCheckpoint({ levelId, onExit, className }: TheoryCheckpoin
           <ArrowRight className="w-4 h-4" aria-hidden="true" />
         </Button>
         {onExit && (
-          <button
-            onClick={onExit}
-            className={`inline-flex min-h-11 items-center gap-2 px-4 py-2 rounded-lg border border-[var(--walnut-border)] text-sm text-[var(--ivory-dim)] hover:text-[var(--ivory)] hover:border-[var(--brass)]/50 transition-colors ${FOCUS_RING}`}
-          >
+          <Button variant="outline" onClick={onExit} className="min-h-11 gap-2">
             {t('nav.backToTheoryMap')}
-          </button>
+          </Button>
         )}
       </div>
       <p className="text-[11px] text-[var(--ivory-muted)]">{t('theory.checkpoint.noCertificate')}</p>
