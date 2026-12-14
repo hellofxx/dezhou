@@ -1,9 +1,386 @@
+---
+version: alpha
+name: PokerLab-Private-Card-Room
+description: "PokerLab 德州扑克训练平台的「私人牌室」设计系统：胡桃木房间、绒布绿呢牌桌、象牙纸条与单一黄铜强调。深色为默认主题，浅色「白天牌室」只翻转原语；包含完整组件令牌与状态（金属按钮族、纸张浮层、导航、反馈、数据与扑克物理件）。"
+colors:
+  primary: "#c9a25e"
+  primary-hover: "#e8c97e"
+  primary-active: "#a07d3d"
+  primary-disabled: "#8a6b30"
+  on-primary: "#1a1612"
+  ink: "#f3ebd9"
+  ink-dim: "#cabf9f"
+  ink-muted: "#b0a68c"
+  canvas: "#0e1a14"
+  surface: "#15301f"
+  surface-raised: "#1d4029"
+  surface-wood: "#241a10"
+  surface-wood-raised: "#3a2a18"
+  hairline: "#4a3825"
+  hairline-strong: "#4d3a24"
+  success: "#7fb883"
+  success-bg: "rgba(127,184,131,0.12)"
+  danger: "#c25a4c"
+  danger-bg: "rgba(194,90,76,0.12)"
+  danger-text: "#e3907b"
+  warning: "#c9a25e"
+  warning-bg: "rgba(201,162,94,0.12)"
+  info: "#8ba59b"
+  info-bg: "rgba(139,165,155,0.12)"
+  freeze: "#a8c4cf"
+  accent-text: "#c9a25e"
+  muted-text: "#b0a68c"
+  card-face: "#f8f2e2"
+  paper: "#f4ecda"
+  paper-raised: "#faf4e6"
+  paper-ink: "#241c10"
+  paper-ink-dim: "#4f452f"
+  paper-edge: "#d6c8a8"
+  paper-brass: "#8a641f"
+typography:
+  display-hero:
+    fontFamily: "Fraunces, 'Source Han Serif SC', 'Songti SC', serif"
+    fontSize: 48px
+    fontWeight: 500
+    lineHeight: 1.05
+    letterSpacing: "-0.01em"
+  display-page:
+    fontFamily: "Fraunces, 'Source Han Serif SC', 'Songti SC', serif"
+    fontSize: 22px
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: "0px"
+  display-panel:
+    fontFamily: "Fraunces, 'Source Han Serif SC', 'Songti SC', serif"
+    fontSize: 16px
+    fontWeight: 600
+    lineHeight: 1.3
+    letterSpacing: "0px"
+  heading-section:
+    fontFamily: "Inter Tight, system-ui, sans-serif"
+    fontSize: 14px
+    fontWeight: 600
+    lineHeight: 1.4
+    letterSpacing: "0px"
+  body-md:
+    fontFamily: "Inter Tight, system-ui, sans-serif"
+    fontSize: 13px
+    fontWeight: 400
+    lineHeight: 1.5
+    letterSpacing: "0px"
+  body-sm:
+    fontFamily: "Inter Tight, system-ui, sans-serif"
+    fontSize: 12px
+    fontWeight: 400
+    lineHeight: 1.5
+    letterSpacing: "0px"
+  reading-md:
+    fontFamily: "Inter Tight, system-ui, sans-serif"
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 1.7
+    letterSpacing: "0px"
+  caption:
+    fontFamily: "Inter Tight, system-ui, sans-serif"
+    fontSize: 11px
+    fontWeight: 400
+    lineHeight: 1.4
+    letterSpacing: "0px"
+  eyebrow:
+    fontFamily: "Inter Tight, system-ui, sans-serif"
+    fontSize: 10px
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: "0.2em"
+  numeric-lg:
+    fontFamily: "'JetBrains Mono', 'Cascadia Code', Consolas, monospace"
+    fontSize: 28px
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: "0px"
+  numeric-md:
+    fontFamily: "'JetBrains Mono', 'Cascadia Code', Consolas, monospace"
+    fontSize: 12px
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: "0px"
+  code-md:
+    fontFamily: "'JetBrains Mono', 'Cascadia Code', Consolas, monospace"
+    fontSize: 12px
+    fontWeight: 400
+    lineHeight: 1.5
+    letterSpacing: "0px"
+  button-md:
+    fontFamily: "Inter Tight, system-ui, sans-serif"
+    fontSize: 14px
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: "0px"
+  motto-sm:
+    fontFamily: "Fraunces, 'Source Han Serif SC', 'Songti SC', serif"
+    fontSize: 11px
+    fontWeight: 400
+    lineHeight: 1
+    letterSpacing: "0.15em"
+rounded:
+  none: 0px
+  sm: 4px
+  md: 8px
+  lg: 12px
+  xl: 16px
+  full: 9999px
+spacing:
+  xxs: 4px
+  xs: 8px
+  sm: 12px
+  md: 16px
+  lg: 20px
+  xl: 24px
+  xxl: 32px
+  section: 40px
+components:
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.button-md}"
+    rounded: "{rounded.md}"
+    padding: "10px 18px"
+    height: 40px
+  button-primary-hover:
+    backgroundColor: "{colors.primary-hover}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.button-md}"
+    rounded: "{rounded.md}"
+    padding: "10px 18px"
+    height: 40px
+  button-primary-active:
+    backgroundColor: "{colors.primary-active}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.button-md}"
+    rounded: "{rounded.md}"
+    padding: "10px 18px"
+    height: 40px
+  button-primary-disabled:
+    backgroundColor: "{colors.primary-disabled}"
+    textColor: "{colors.ink-muted}"
+    typography: "{typography.button-md}"
+    rounded: "{rounded.md}"
+    padding: "10px 18px"
+    height: 40px
+  button-secondary:
+    backgroundColor: "{colors.surface-wood-raised}"
+    textColor: "{colors.primary-hover}"
+    typography: "{typography.button-md}"
+    rounded: "{rounded.md}"
+    padding: "10px 18px"
+    height: 40px
+  button-quiet:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink-dim}"
+    typography: "{typography.button-md}"
+    rounded: "{rounded.md}"
+    padding: "10px 16px"
+    height: 40px
+  button-destructive:
+    backgroundColor: "{colors.danger-bg}"
+    textColor: "{colors.danger-text}"
+    typography: "{typography.button-md}"
+    rounded: "{rounded.md}"
+    padding: "10px 18px"
+    height: 40px
+  text-input:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.md}"
+    padding: "8px 12px"
+    height: 40px
+  text-input-focused:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.md}"
+  text-input-error:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.danger-text}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.md}"
+  panel:
+    backgroundColor: "{colors.surface-wood}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.md}"
+    padding: "20px"
+  dealer-slip:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.paper-ink}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.sm}"
+    padding: "24px"
+  badge-success:
+    backgroundColor: "{colors.success-bg}"
+    textColor: "{colors.success}"
+    typography: "{typography.caption}"
+    rounded: "{rounded.sm}"
+    padding: "4px 10px"
+  badge-danger:
+    backgroundColor: "{colors.danger-bg}"
+    textColor: "{colors.danger-text}"
+    typography: "{typography.caption}"
+    rounded: "{rounded.sm}"
+    padding: "4px 10px"
+  badge-info:
+    backgroundColor: "{colors.info-bg}"
+    textColor: "{colors.info}"
+    typography: "{typography.caption}"
+    rounded: "{rounded.sm}"
+    padding: "4px 10px"
+  nav-item:
+    backgroundColor: "{colors.surface-wood}"
+    textColor: "{colors.ink-muted}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.sm}"
+    padding: "8px 12px"
+    height: 32px
+  nav-item-active:
+    backgroundColor: "{colors.surface-wood-raised}"
+    textColor: "{colors.primary-hover}"
+    typography: "{typography.body-sm}"
+    rounded: "{rounded.sm}"
+    padding: "8px 12px"
+    height: 32px
+  progress-bar:
+    backgroundColor: "{colors.surface-wood-raised}"
+    textColor: "{colors.ink-dim}"
+    typography: "{typography.numeric-md}"
+    rounded: "{rounded.sm}"
+    height: 4px
+  playing-card:
+    backgroundColor: "{colors.card-face}"
+    textColor: "{colors.canvas}"
+    typography: "{typography.numeric-md}"
+    rounded: "{rounded.md}"
+    height: 80px
+    width: 56px
+  casino-plaque:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.paper-ink}"
+    typography: "{typography.display-page}"
+    rounded: "{rounded.sm}"
+    padding: "8px 14px"
+---
+
 # PokerLab · 设计语言文档
 
-> 状态：Current · 最后复核：2026-12-11 · 设计契约版本 v1.15.0
+> 状态：Current · 最后复核：2026-12-14 · 设计契约版本 v1.16.0
 > 品牌主题：**Private Card Room（私人牌室）**
 > 核心隐喻：胡桃木扶手、绒布绿呢、象牙牌面、黄铜点缀 — 复刻高端私人牌局的真实触感
+> 机器可读契约：文首 YAML frontmatter（DESIGN.md schema）是令牌与组件的机器入口；下列标准章节（Overview–Known Gaps）面向工具与代理，工程细则仍以 §1–§13 为唯一详述。
+> 可视化组件展示页：`design-review/design-system/index.html`（令牌、组件与状态，自包含静态页，不参与生产构建）。
 > 历史版本摘要见 git 历史；当前契约以本文正文为准。
+
+---
+
+## Overview
+
+**Private Card Room（私人牌室）** 是 PokerLab 的唯一视觉世界：**胡桃木房间**包住**绒布绿呢牌桌**，一次性信息由**象牙纸条**递出，**黄铜**只做镶嵌、发线、主 CTA 与焦点环。打开 App 不是「使用软件」，而是「落座牌桌」；默认深色模拟台灯下的牌室，浅色「白天牌室」只翻转原语，绿呢牌桌、牌背与场景卡仍是深色物理物件。
+
+- **三不原则**：不出现纯黑 `#000`、不出现纯白 `#fff`、除语义色外只使用黄铜一种强调色。
+- **材质契约**：Walnut 胡桃 = 房间（侧栏 / 顶栏 / 木框）；Felt 绿呢 = 画布（页面 / 牌桌 / 训练台面）；Ivory paper 象牙纸 = 纸条（Dialog / Sheet / 结果纸条 / 快捷键浮层）；Brass 黄铜 = 镶嵌（发线 / 主 CTA / 焦点环），不做大面积表面。
+- **单一强调**：主色 `{colors.primary}`（`#c9a25e` 黄铜）；语义色只用于反馈与状态，低饱和牌室化，绝不当作主 CTA。
+- **跨页签名**：顶栏正下方的桌沿铜钉 `.table-rail` 是所有页面共享印记，不可删除。
+- **实现权威**：色彩令牌 `src/styles/tokens.css` 与 `src/styles/light-theme.css`；组件样式 `src/styles/components-*.css`；React 基础件 `src/shared/components/ui/`；细粒度规则见 §1–§13。
+
+## Colors
+
+色彩分五层：**原语**（`--felt-*` / `--walnut-*` / `--ivory-*` / `--brass-*`）、**语义**（`--room-*`）、**文本专用阶**（`*-text`，只用于 `color`）、**纸张**（`--paper*`，只在纸条作用域重锚）与**功能色**。`{colors.canvas}`（felt-deep）是页面底，`{colors.surface}` / `{colors.surface-wood}` 是牌桌面板与房间面板，`{colors.ink}` / `{colors.ink-dim}` / `{colors.ink-muted}` 是文本三阶。
+
+- **主强调**：`{colors.primary}` 是黄铜；hover 用 `{colors.primary-hover}`，active 用 `{colors.primary-active}`，其上的文字固定 `{colors.on-primary}`。按钮主 CTA 是金属渐变件，不是平涂色块。
+- **语义反馈**：`{colors.success}`（苔藓绿）/ `{colors.danger}`（陶土红）/ `{colors.warning}`（黄铜）/ `{colors.info}`（鼠尾草灰绿）/ `{colors.freeze}`（霜钢蓝）；每个语义色配 12% 透明 `-bg` 底，hover 提至 18–20%，禁止霓虹高饱和色。
+- **文字纪律**：`{colors.danger-text}`、`{colors.accent-text}`、`{colors.muted-text}` 等 `*-text` 阶只用于文字；填充、描边与渐变停靠继续用原语，保证深/浅主题 ≥4.5:1（主文字 ≥7:1）。
+- **纸条作用域**：`{colors.paper}` / `{colors.paper-ink}` / `{colors.paper-brass}` 只在 `.dealer-slip` 内生效并重锚 ink / brass / 语义 token；纸上禁止复用暗色房间亮阶语义色。
+- **浅色主题**：`html[data-theme="light"]` 仅翻转原语（如 `{colors.canvas}` 在浅色为 `#ebe5d7`），并改用 `--brass-fill*` 蜜金填充族；物理物件保持深色。令牌数值以 `src/styles/tokens.css` 与 `src/styles/light-theme.css` 为唯一实现权威。
+
+## Typography
+
+三族分工：**Fraunces**（`.font-display`，标题 / 品牌 / 铭牌 / 大数字）、**Inter Tight**（正文 / 按钮 / UI 控件）、**JetBrains Mono**（`.font-numeric`，筹码、BB、胜率、计时器等一切数值，`tabular-nums`）。中文回退 `'Source Han Serif SC','Songti SC',serif`（display）与 `system-ui`（sans）；**禁止中文斜体**，中文格言用 `.motto-engraved`。
+
+- 字号层级以 frontmatter `typography` 为准：`{typography.display-hero}`（48px / 500 / 1.05）用于开局大标题，`{typography.display-page}`（22px / 600）用于壳层页名，`{typography.display-panel}`（16px）用于面板标题，`{typography.body-md}`（13px）为默认正文，`{typography.reading-md}`（14px / 1.7，65ch 阅读列）用于课程正文，`{typography.eyebrow}`（10px / 600 / tracking 0.2em）仅作装饰性分组标签。
+- 功能信息微文字（导航标签、选项字母、图例释义、数值、徽章计数、术语别名）**下限 11px**（`{typography.caption}`）；9–10px 只留给装饰性 eyebrow。
+- 数值、货币、百分比与计时一律 `{typography.numeric-lg}` / `{typography.numeric-md}`（JetBrains Mono）；中文段落中的强调用 `{colors.accent-text}` 而非斜体。
+- 格言用 `{typography.motto-sm}` + 两侧黄铜发线，英文可 italic，中文保持正体。
+
+## Layout
+
+布局基于 **4px 基准**（frontmatter `spacing`: 4 / 8 / 12 / 16 / 20 / 24 / 32 / 40），8px 圆角为控件默认，间距与组件内部 padding 取 `spacing` 档位；禁止出现 17px 等游离字号或非 4 倍间距。
+
+- **壳层**：桌面侧栏 168px（折叠 64px）+ 顶栏 56px + 桌沿 12px，构成包住绿呢画布的 L 形木框；移动 `<768px` 隐藏侧栏，底栏 5 项接管，顶栏 48px、桌沿 10px。
+- **内容宽度三档**：L1 操作台 `max-w-[1400px]`；L2 课程主线与地图 `max-w-[1680px]`（内部必须自适应分栏）；L3 阅读 / 作答 `max-w-prose`（65ch）或 `max-w-3xl`。阅读页 `xl` 起为 768px 阅读列 + 264px 学习导轨。
+- **断点**：`xl 1280` / `lg 1024` / `md 768` / `480` 小屏；桌面 ≥1024，平板 768–1023，移动 <768。
+- **触摸目标**：所有可点元素最小命中区域 44×44px（视觉尺寸可小于 44px，用 padding 或伪元素补足）。
+
+## Elevation & Depth
+
+阴影统一走 `--shadow-*` token，深色为带绿/棕调的暖投影，浅色改为暖棕投影；**禁止纯黑冷投影**，也禁止新增黄铜字面 rgba（用 `color-mix(in srgb, var(--brass) …)`）。
+
+- **层级**：`--shadow-sm`（卡片内小元素）→ `--shadow`（面板、按钮默认）→ `--shadow-lg`（弹窗、牌桌）→ `--shadow-brass-btn`（一级金属 CTA 的浮起）→ 纸张投影（`0 18px 40px rgba(20,14,6,.45)` + 顶高光）。
+- **Z 轴**：背景 0 / 灯晕 1 / 壳层 2 / 桌沿 3 / 牌桌物件 5 / 顶栏·侧栏 10–20 / 移动底栏·Toast 50 / 纸张浮层·下拉·Tooltip 100。
+- **材质层级**：房间面板（胡桃木渐变）→ 绿呢牌桌（内阴影暗角 + 双层胡桃木轨）→ 纸条浮层（象牙纸 + 暖投影 = 离用户最近的「发牌员递过来」层）。浮层与提示属于房间面控件，使用 `--color-popover`，不套纸张材质。
+- **动效**：缓动 `standard` / `out` / `in` / `spring`，时长 fast 200ms、standard 300ms、slow 500ms、loop 1800ms；只动 `transform` 与 `opacity`，`prefers-reduced-motion` 全局降级，详见 §8。
+
+## Shapes
+
+- **圆角**：`rounded` 刻度为 0 / 4 / 8 / 12 / 16 / full；8px（`{rounded.md}`）是按钮、输入框、面板默认，12px（`{rounded.lg}`）用于大卡片与弹窗，4px（`{rounded.sm}`）是纸条与紧凑标签，胶囊用 full。组件内部的 6px / 10px 属特化几何，不新增全局圆角档。
+- **牌桌**：椭圆牌桌使用 CSS `border-radius: 50% / 32%`（移动 `50% / 28%`），禁止用图片。
+- **纸牌**：5:7.1 比例，小 42×60 / 中 56×80 / 大 76×108，圆角 7px；牌背胡桃底 + 45° 条纹 + 2px 黄铜边。筹码与庄码为正圆。
+- **镶嵌线**：黄铜发线 `.hairline-brass` 为 1px 居中渐隐线；牌桌双线木边为内描 8px + 10px 双环；面板与卡片顶边用发线模拟嵌铜工艺。
+
+## Components
+
+组件库以 **class 分片 + React 基础件** 双轨实现：样式在 `src/styles/components-*.css`（或 Tailwind token 任意值），React 基础件在 `src/shared/components/ui/`（Button / Input / Textarea / Select / Dialog / Progress / Toast / Tooltip），领域组件在 `src/shared/components/{poker,feedback,academy,data-display,layout}/`。frontmatter `components` 是机器可读的组件令牌子集；具体视觉以 §5 与展示页为准。
+
+| 组件族 | frontmatter 令牌 | 变体 / 状态与规则 |
+|---|---|---|
+| Button 金属族 | `{components.button-primary}`、`{components.button-primary-hover}`、`{components.button-primary-active}`、`{components.button-primary-disabled}`、`{components.button-secondary}`、`{components.button-quiet}`、`{components.button-destructive}` | 一级 `.btn-brass` 金属渐变（每屏唯一主动作）、二级 `.btn-metal` 深胡桃金属、三级 `.btn-quiet` 透明；状态：hover 渐变提亮、active 下沉 1px、disabled opacity 50% + 禁点、focus-visible 黄铜 2px ring；`hover` / `focus-visible` / `disabled` 不得省略。 |
+| Input / Textarea / Select | `{components.text-input}`、`{components.text-input-focused}`、`{components.text-input-error}` | 胡桃 / 深底、1px 输入边、8px 圆角；focus-visible 黄铜 ring；error 用 `danger-text` 文案 + 语义边；disabled opacity 50%；placeholder 使用 `muted-text`。 |
+| 面板与卡片 | `{components.panel}` | `.panel` 胡桃渐变 + 20px padding；`.panel-live` 顶部黄铜发线 + 呼吸 `.live-dot`；`.module-card` 40px 图标方块（≤8% 微纹理）；`.rec-item` 3px 左侧色条；`.scenario-card` 绿呢微观场景。 |
+| 纸张浮层 | `{components.dealer-slip}` | `.dealer-slip` 象牙纸 + 顶部内缩黄铜发线 + 中央 10px 黄铜钉 + 暖投影；Dialog / 移动 Sheet（顶部 8px 圆角）/ 结果纸条共用；loading / 空态 / 错误态使用同一纸张壳层；入场 300ms 上浮 + 淡入，退场 200ms 淡出。 |
+| 导航 | `{components.nav-item}`、`{components.nav-item-active}` | 侧栏 `.nav-item` 默认 `muted-text`，hover 提亮，active 为黄铜亮字 + 左侧黄铜渐底 + 右侧庄码 D；移动底栏 ≥44px；顶栏只放快捷入口，不承载主导航。 |
+| 徽章与状态 | `{components.badge-success}`、`{components.badge-danger}`、`{components.badge-info}` | 语义 12% 底 + 同色文字 + 11px 下限；五级反馈 `.grade-best` ~ `.grade-blunder` 统一左色条；冻结卡用霜钢蓝、已完成用黄铜钢印 `.stamp`（不用绿色对勾）；warning 与主强调同色但只用于提示。 |
+| 数据展示 | `{components.progress-bar}` | 进度条 / 进度环 / 铭牌 / 统计卡 / 微图 / 权益条全部用 `font-numeric`；进度填充为黄铜渐变 + 弱 glow；空态与未开始用 `hairline` 虚线 / 低透明度轨道。 |
+| 扑克物理件 | `{components.playing-card}`、`{components.casino-plaque}` | 牌面象牙渐变 + 45° 暗纹；筹码径向渐变；庄码正圆黄铜 D；铭牌象牙底 + 内描双环 + Fraunces 数值；纸牌 / 筹码 / 牌桌全部 CSS 或 SVG，不用位图。 |
+| 教学与内容块 | `{colors.info}` / `{colors.success}` / `{colors.warning}` 语义组合 | `.content-block` 统一 `rounded-lg p-4` + 20px 图标 + 标签 + 正文；`key-point` / `pro-tip` / `formula` / `counter-intuitive` / `theory-reference` 等类型只在色相区分，不改骨架。 |
+
+**状态矩阵**：`focus-visible` 统一黄铜 2px outline + 2px offset（禁止默认蓝）；中性 hover 用 3–4% ivory 提亮或胡桃边亮化，语义元素 hover 仅抬升 `-bg` 透明度；active / selected 用黄铜填充族 + 深墨字；disabled 40–60% opacity + 禁点；loading 用骨架呼吸 / `.live-dot`；error 使用 `danger-text` + 语义边，绝不仅靠颜色传达（配图标与文案）。
+
+## Do's and Don'ts
+
+**Do**
+- 主 CTA 使用金属渐变族 `{components.button-primary}`，每屏只保留一个主 CTA；次要动作用 `{components.button-secondary}` 或 quiet。
+- 一次性信息载体（Dialog / Sheet / 结果 / 提示）用 `{components.dealer-slip}` 象牙纸条；常驻导航与外壳用胡桃木。
+- 用 `{colors.ink}` / `{colors.ink-dim}` / `{colors.ink-muted}` 建立文本层级，用 `{colors.accent-text}` 做黄铜强调文字。
+- 所有数值（筹码、BB、胜率、计时器）使用 JetBrains Mono + tabular-nums；所有交互图标使用 Lucide（1.5px stroke）。
+- 强调可达性：WCAG 2.1 AA、44px 触摸目标、focus-visible 黄铜焦点环、`prefers-reduced-motion` 降级、颜色之外提供图标 / 文案。
+
+**Don't**
+- 不出现纯黑 `#000`、纯白 `#fff`、高饱和霓虹色（`#4ade80` / `#f87171` / `#60a5fa` / `#fbbf24` 等）或蓝紫主 CTA。
+- 不用扁平纯色做一级主按钮；不把纸张材质用于常驻导航或大面积页面底色；不在纸上复用暗色房间亮阶语义色。
+- 不用 emoji 充当交互图标；不使用中文斜体；不用图片绘制椭圆牌桌；不删除 `.table-rail`。
+- 不新增第二套强调色、重复导航层或游离 token；改动画参数必须引用 `src/shared/utils/motion.ts` 与动效 token。
+
+## Responsive Behavior
+
+- **桌面 ≥1024px**：侧栏 + 顶栏构成 L 形木框，内容按 L1/L2/L3 三档限宽居中；课程主线与地图展宽到 L2 时内部用自适应分栏承接。
+- **平板 768–1023px**：侧栏保留，网格降为单列，训练场 2 列，桌沿保留。
+- **移动 <768px**：侧栏切换为底部导航（5 项，≥44px）；顶栏 48px；面板 padding 12px；训练场保持 2 列；答题按钮 2×2 grid、min-height 44px；所有区域不得出现横向滚动；椭圆牌桌紧凑为三分区。
+- **阅读**：移动端顶部 2px 黄铜阅读进度条；正文阅读列 max 65ch；`prefers-reduced-motion: reduce` 下去掉位移动画并保留淡入淡出或直接切换。
+
+## Known Gaps
+
+- `needs-design-decision`：当前无 Figma Variables / 外部令牌导出，色彩与尺寸的唯一权威是 `src/styles/tokens.css` 与 `src/styles/light-theme.css`；如引入设计工具，需先对齐本 frontmatter 与 CSS 变量名。
+- `needs-design-decision`：扩展主题（如 `[data-theme="vip"]`）仅在 §10.3 预留 token 入口，尚无视觉稿与对比度验证。
+- 组件展示页 `design-review/design-system/index.html` 是静态设计参考，不参与生产构建，不与 `src/` 组件共享运行时；实现行为以 `src/` 与测试为准。
+- 本版已校对浅色主题表格与 `light-theme.css` 的差异（§2.8）；如后续调整原语，须同步本文、frontmatter 与展示页。
 
 ---
 
@@ -183,21 +560,22 @@
 **架构（三层）**
 
 1. **Primitive**：`--felt-*` / `--walnut-*` / `--ivory-*` / `--brass-*` / `--poker-*`。`html[data-theme="light"]` 只覆盖这些原语。
-2. **Semantic**：组件只读 `--room-page` / `--room-surface` / `--room-surface-raised` / `--room-line` / `--room-ink*` / `--room-accent-text` / `--room-hairline` / `--hero-surface-gradient` / `--question-card-gradient`。
+2. **Semantic**：组件只读 `--room-page` / `--room-surface` / `--room-surface-raised` / `--room-inset` / `--room-line` / `--room-ink*` / `--room-accent-text` / `--room-hairline` / `--hero-surface-gradient` / `--question-card-gradient`。
 3. **Component**：`.panel`、`.course-card`、`.theme-card`、`.puzzle-card`、`.opponent-card`、`.mentor-card`、各 Hero 使用 semantic gradient；light 主题不再逐个组件写 surface 补丁。
 
 **Light token 要点**
 
 | Token | Light 值 | 说明 |
 |---|---|---|
-| `--felt-deep` | `#e9e1cd` | 页面羊皮纸底 |
-| `--felt` / `--felt-raised` | `#f4eee0` / `#faf6ea` | 面板 / 抬升面 |
-| `--walnut` / `--walnut-raised` | `#efe8d6` / `#e4dac1` | 浅木侧栏 / 抬升 |
+| `--felt-deep` | `#ebe5d7` | 页面羊皮纸底 |
+| `--felt` / `--felt-raised` | `#f5f0e4` / `#fcf8ee` | 面板 / 抬升面 |
+| `--walnut` / `--walnut-raised` | `#f0ead9` / `#e6dcc7` | 浅木侧栏 / 抬升 |
 | `--ivory` / `--ivory-dim` / `--ivory-muted` | `#2a2113` / `#4c4230` / `#665b43` | 深墨文字；muted 在 felt-deep 5.13:1、walnut-raised 4.80:1 |
 | `--brass-text` | `#7d5c22` | 黄铜文字深阶（felt 5.30:1） |
 | `--clay-text` / `--danger-text` / `--sage-text` | `#a8442f` / `#a63f30` / `#2f6b3a` | 语义文字深阶 |
 | `--hero-surface-gradient` | `felt → felt-raised` | Hero/panel 线性底；dark 为 `walnut → felt-deep` |
 | `--question-card-gradient` | `walnut → walnut-raised` | 题目卡专用 |
+| `--room-inset` | `rgba(90, 70, 35, 0.1)` | 通用内嵌压暗块（统计小格 / 胶囊标签）；dark 为 `rgba(20, 14, 6, 0.28)` |
 | `--chip-inset` | `var(--walnut-raised)` | 课程阶梯章节 / 课时 chip 基础态表面；dark 为 `rgba(0,0,0,0.16)` 压暗层 |
 | `--level-active-shadow` | `inset 发线 + var(--shadow)` | 当前 Level 行抬升；dark 为 `inset 发线 + 0 6px 22px rgba(0,0,0,0.25)` |
 

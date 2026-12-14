@@ -1,0 +1,355 @@
+/* =========================================================
+   PokerLab · Private Card Room — Design System tokens
+   从 src/styles/tokens.css 与 src/styles/light-theme.css 提炼的展示页副本。
+   生产实现的唯一权威仍是 src/styles；此处只服务于静态展示页，便于直接打开与复用。
+   ========================================================= */
+
+@font-face {
+  font-family: 'Fraunces';
+  src: url('../../src/fonts/fraunces-latin-wght.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter Tight';
+  src: url('../../src/fonts/inter-tight-latin-wght.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../../src/fonts/jetbrains-mono-latin-wght.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Felt — page background & primary surfaces */
+  --felt-deep: #0e1a14;
+  --felt: #15301f;
+  --felt-raised: #1d4029;
+  --felt-light: #245035;
+  --felt-center: #1f5233;
+
+  /* Walnut — room shell & wood panels */
+  --walnut: #241a10;
+  --walnut-raised: #3a2a18;
+  --walnut-border: #4a3825;
+  --walnut-light: #4d3a24;
+
+  /* Ivory — ink & card faces */
+  --ivory: #f3ebd9;
+  --ivory-dim: #cabf9f;
+  --ivory-muted: #b0a68c;
+
+  /* Brass — the single accent */
+  --brass: #c9a25e;
+  --brass-bright: #e8c97e;
+  --brass-deep: #a07d3d;
+  --brass-dark: #8a6b30;
+  --brass-muted: #b09050;
+  --brass-glow: color-mix(in srgb, var(--brass-bright) 12%, transparent);
+
+  /* Semantic — low-saturation card-room variants */
+  --poker-success: #7fb883;
+  --poker-success-bg: rgba(127, 184, 131, 0.12);
+  --poker-danger: #c25a4c;
+  --poker-danger-bg: rgba(194, 90, 76, 0.12);
+  --poker-warning: #c9a25e;
+  --poker-warning-bg: color-mix(in srgb, var(--brass) 14%, transparent);
+  --poker-info: #8ba59b;
+  --poker-info-bg: rgba(139, 165, 155, 0.12);
+  --poker-frost: #a8c4cf;
+  --poker-frost-deep: #5e8796;
+  --poker-frost-bg: rgba(168, 196, 207, 0.12);
+  --poker-leather: #c08a5a;
+  --poker-terra-bright: #c98a63;
+  --poker-indigo-bright: #8ea4c4;
+
+  /* Text-only scale — color only, never fill */
+  --clay-text: #e3907b;
+  --danger-text: #e3907b;
+  --sage-text: #9fc0a9;
+  --brass-text: #c9a25e;
+  --muted-text: #b0a68c;
+
+  /* Paper — dealer slip scope */
+  --paper: #f4ecda;
+  --paper-raised: #faf4e6;
+  --paper-edge: #d6c8a8;
+  --paper-ink: #241c10;
+  --paper-ink-dim: #4f452f;
+  --paper-ink-muted: #6f6449;
+  --paper-rule: rgba(90, 70, 35, 0.22);
+  --paper-brass: #8a641f;
+  --paper-success: #2f6b3a;
+  --paper-danger: #a63f30;
+  --paper-warning: #8a641f;
+  --paper-info: #3f6b5c;
+
+  /* Suits & stable anchors */
+  --suit-heart: #d04545;
+  --suit-diamond: #d04545;
+  --suit-club: #f3ebd9;
+  --suit-spade: #f3ebd9;
+  --stable-ink: #2a2113;
+  --stable-ivory: #f8f2e2;
+
+  /* Gradient stops */
+  --grad-felt-1: #215d38;
+  --grad-felt-2: #1a4f2f;
+  --grad-felt-3: #133f24;
+  --grad-felt-4: #0c2b18;
+  --grad-felt-5: #081e10;
+  --grad-felt-raised: #163825;
+  --grad-felt-deep-1: #0c1f13;
+  --grad-felt-deep-2: #060d09;
+  --grad-plaque: #e8dcc0;
+  --grad-frost-light: #d4e4eb;
+  --grad-brass-light: #d4b068;
+  --grad-brass-light-2: #b8914a;
+  --grad-brass-hover-1: #f0d892;
+  --grad-brass-bright-soft: #f0d48a;
+  --grad-walnut-dark-1: #4a3218;
+  --grad-walnut-dark-2: #2a1c0a;
+  --grad-walnut-hover-1: #5a3e20;
+  --grad-walnut-hover-2: #3a2810;
+
+  /* Semantic room layer */
+  --room-page: var(--felt-deep);
+  --room-surface: var(--felt);
+  --room-ink: var(--ivory);
+  --room-ink-dim: var(--ivory-dim);
+  --room-ink-muted: var(--ivory-muted);
+  --room-line: var(--walnut-border);
+  --hero-surface-gradient: linear-gradient(180deg, var(--walnut) 0%, var(--felt-deep) 100%);
+  --room-rail-bg: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--walnut) 72%, var(--stable-ink)) 0%,
+    var(--walnut-raised) 18%,
+    var(--walnut-raised) 82%,
+    color-mix(in srgb, var(--walnut) 72%, var(--stable-ink)) 100%
+  );
+
+  /* Metal fills — light theme swaps to honey gold */
+  --brass-fill: var(--brass);
+  --brass-fill-ink: var(--stable-ink);
+  --brass-fill-border: var(--brass-dark);
+  --brass-fill-gradient: linear-gradient(180deg, var(--grad-brass-bright-soft) 0%, var(--brass) 50%, var(--brass-deep) 100%);
+  --brass-fill-gradient-hover: linear-gradient(180deg, var(--grad-brass-hover-1) 0%, var(--grad-brass-light) 50%, var(--grad-brass-light-2) 100%);
+  --brass-fill-gradient-active: linear-gradient(180deg, var(--grad-brass-light-2) 0%, var(--brass-deep) 55%, var(--brass-dark) 100%);
+  --progress-track: #2d2214;
+
+  /* Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.55);
+  --shadow-brass: 0 4px 20px color-mix(in srgb, var(--brass) 15%, transparent);
+  --shadow-brass-btn: 0 2px 6px rgba(0, 0, 0, 0.45), 0 6px 18px color-mix(in srgb, var(--brass) 28%, transparent), inset 0 1px 0 rgba(255, 240, 200, 0.55);
+  --shadow-paper: 0 18px 40px rgba(20, 14, 6, 0.45), inset 0 1px 0 rgba(255, 250, 235, 0.35);
+
+  /* Typography */
+  --font-display: 'Fraunces', 'Source Han Serif SC', 'Songti SC', serif;
+  --font-body: 'Inter Tight', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace;
+
+  /* Motion */
+  --poker-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --poker-ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --poker-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --poker-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --poker-duration-fast: 200ms;
+  --poker-duration-standard: 300ms;
+  --poker-duration-slow: 500ms;
+  --poker-duration-loop: 1800ms;
+
+  /* Showcase shell (app uses 168px; 200px fits longer spec labels) */
+  --sidebar-w: 200px;
+  --topbar-h: 56px;
+  --rail-h: 12px;
+}
+
+/* =========================================================
+   Light theme — daylight card room (src/styles/light-theme.css)
+   Only primitives flip; felt tables, card backs & scenarios stay dark.
+   ========================================================= */
+html[data-theme="light"] {
+  color-scheme: light;
+
+  --felt-deep: #ebe5d7;
+  --felt: #f5f0e4;
+  --felt-raised: #fcf8ee;
+  --felt-light: #ddd3bd;
+
+  --walnut: #f0ead9;
+  --walnut-raised: #e6dcc7;
+  --walnut-border: #cdc0a5;
+  --walnut-light: #b7a681;
+
+  --ivory: #2a2113;
+  --ivory-dim: #4c4230;
+  --ivory-muted: #665b43;
+
+  --brass: #a1792d;
+  --brass-bright: #8a641f;
+  --brass-deep: #7d5c22;
+  --brass-dark: #6b4e1d;
+  --brass-muted: #94763a;
+  --brass-glow: color-mix(in srgb, var(--brass) 14%, transparent);
+
+  --poker-success: #2f6b3a;
+  --poker-success-bg: rgba(47, 107, 58, 0.12);
+  --poker-danger: #a63f30;
+  --poker-danger-bg: rgba(166, 63, 48, 0.12);
+  --poker-warning: #a1792d;
+  --poker-warning-bg: color-mix(in srgb, var(--brass) 14%, transparent);
+  --poker-info: #3f6b5c;
+  --poker-info-bg: rgba(63, 107, 92, 0.12);
+  --poker-frost: #4d7889;
+  --poker-frost-deep: #3a5f6e;
+  --poker-frost-bg: rgba(77, 120, 137, 0.12);
+  --poker-leather: #a9713f;
+  --poker-terra-bright: #b06a46;
+
+  --clay-text: #a8442f;
+  --danger-text: #a63f30;
+  --sage-text: #2f6b3a;
+  --brass-text: #7d5c22;
+  --muted-text: #665b43;
+
+  --progress-track: #d9cdb1;
+  --paper: #fbf6e8;
+  --paper-raised: #fffaf0;
+  --paper-edge: #cdbb95;
+  --paper-rule: rgba(90, 70, 35, 0.18);
+  --paper-brass: #7d5c22;
+
+  --suit-club: #2a2113;
+  --suit-spade: #2a2113;
+
+  --hero-surface-gradient: linear-gradient(180deg, var(--felt) 0%, var(--felt-raised) 100%);
+  --room-rail-bg: linear-gradient(
+    90deg,
+    var(--walnut-border) 0%,
+    var(--walnut-raised) 18%,
+    var(--walnut-raised) 82%,
+    var(--walnut-border) 100%
+  );
+
+  --shadow-sm: 0 1px 3px rgba(96, 74, 32, 0.16);
+  --shadow: 0 4px 14px rgba(96, 74, 32, 0.18);
+  --shadow-lg: 0 12px 40px rgba(96, 74, 32, 0.26);
+  --shadow-brass: 0 4px 20px color-mix(in srgb, var(--brass) 22%, transparent);
+  --shadow-brass-btn: 0 3px 10px rgba(150, 113, 44, 0.22), inset 0 1px 0 rgba(255, 250, 236, 0.65);
+  --room-inset: rgba(90, 70, 35, 0.1);
+
+  --grad-felt-1: #2f6a47;
+  --grad-felt-2: #2a6041;
+  --grad-felt-3: #25563a;
+  --grad-felt-4: #204c33;
+  --grad-felt-5: #1b432c;
+  --grad-felt-raised: #2a5b3e;
+  --grad-felt-deep-1: #1d4630;
+  --grad-felt-deep-2: #173b28;
+
+  --brass-fill: #c9a25e;
+  --brass-fill-ink: #241c10;
+  --brass-fill-border: #96712c;
+  --brass-fill-gradient: linear-gradient(180deg, #e6d09b 0%, #d2b273 48%, #bb9553 100%);
+  --brass-fill-gradient-hover: linear-gradient(180deg, #efdcae 0%, #ddc084 52%, #c8a25f 100%);
+  --brass-fill-gradient-active: linear-gradient(180deg, #c9a86a 0%, #b8944f 55%, #a57f3c 100%);
+}
+
+/* =========================================================
+   Base
+   ========================================================= */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--room-page);
+  color: var(--room-ink);
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+body::before {
+  background: radial-gradient(ellipse 75% 55% at 50% 25%, color-mix(in srgb, var(--brass-bright) 6%, transparent) 0%, transparent 65%);
+}
+body::after {
+  background: radial-gradient(ellipse 65% 55% at 50% 30%, transparent 50%, rgba(6, 13, 9, 0.35) 78%, rgba(6, 13, 9, 0.55) 100%);
+}
+html[data-theme="light"] body::before {
+  background: radial-gradient(ellipse 75% 55% at 50% 25%, color-mix(in srgb, var(--brass) 5%, transparent) 0%, transparent 65%);
+}
+html[data-theme="light"] body::after {
+  background: radial-gradient(ellipse 65% 55% at 50% 30%, transparent 50%, rgba(120, 95, 45, 0.07) 78%, rgba(120, 95, 45, 0.13) 100%);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--brass) 28%, transparent);
+  color: var(--ivory);
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--felt-deep); }
+::-webkit-scrollbar-thumb {
+  background: var(--walnut-border);
+  border-radius: 4px;
+  border: 2px solid var(--felt-deep);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--brass-deep); }
+
+*:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Display & numeric helpers */
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-variation-settings: 'opsz' 96, 'SOFT' 50;
+  letter-spacing: -0.012em;
+  font-weight: 500;
+}
+.font-numeric {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}

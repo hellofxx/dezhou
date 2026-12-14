@@ -1,0 +1,1004 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>PokerLab · 私人牌室设计规范</title>
+  <meta name="description" content="PokerLab Private Card Room 设计系统：令牌、组件库、状态与交互规范。">
+  <script>
+    try {
+      var saved = localStorage.getItem('poker-design-system-theme');
+      if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./components.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-sigma" viewBox="0 0 24 24"><path d="M18 5H6l6 7-6 7h12"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V18h6v-1.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2Z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 5a2 2 0 0 1 2-2h6v16H4a2 2 0 0 0-2 2V5ZM22 5a2 2 0 0 0-2-2h-6v16h6a2 2 0 0 1 2 2V5Z"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5-12-7.5Z"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 22c4 0 7-2.7 7-7 0-3.5-2.5-5.5-4-8-1 2-2 3-3 3.5C12 9 11 6 9 4c0 2.5-4 5-4 11 0 4.3 3 7 7 7Z"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/><path d="M12 21a3 3 0 0 1 0-6c1.5 0 2-1 2-2"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 13l9 5 9-5M3 17l9 4 9-4"/></symbol>
+    <symbol id="i-type" viewBox="0 0 24 24"><path d="M4 6V4h16v2M12 4v16M9 20h6"/></symbol>
+    <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M4 6l16 12M20 6 4 18M9 4l3 3 3-3M9 20l3-3 3 3"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">♠</span>
+        <div>
+          <div class="brand-name">PokerLab</div>
+          <div class="brand-sub">私人牌室 · 设计系统</div>
+        </div>
+      </div>
+      <nav class="side-nav" aria-label="设计规范目录">
+        <div class="side-group">
+          <p class="side-group-label"><span>00–04</span> 基础</p>
+          <a class="side-link active" href="#overview">概览</a>
+          <a class="side-link" href="#colors">色彩</a>
+          <a class="side-link" href="#typography">字体</a>
+          <a class="side-link" href="#layout">空间与形状</a>
+          <a class="side-link" href="#elevation">深度与动效</a>
+        </div>
+        <div class="side-group">
+          <p class="side-group-label"><span>05</span> 组件库</p>
+          <a class="side-link sub" href="#components">组件总览</a>
+          <a class="side-link sub" href="#buttons">按钮</a>
+          <a class="side-link sub" href="#inputs">表单</a>
+          <a class="side-link sub" href="#surfaces">面板与卡片</a>
+          <a class="side-link sub" href="#status">徽章与反馈</a>
+          <a class="side-link sub" href="#navigation">导航</a>
+          <a class="side-link sub" href="#data">数据展示</a>
+          <a class="side-link sub" href="#poker">纸牌与牌桌</a>
+          <a class="side-link sub" href="#overlays">浮层</a>
+          <a class="side-link sub" href="#content">内容块</a>
+        </div>
+        <div class="side-group">
+          <p class="side-group-label"><span>06</span> 规范</p>
+          <a class="side-link" href="#rules">宜与忌</a>
+        </div>
+      </nav>
+      <div class="side-footer">
+        <span class="version-chip">v1.16.0</span>
+        <p>DESIGN.md · 静态设计参考<br>不参与生产构建</p>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-title">
+          <span class="topbar-index">00</span>
+          <span class="topbar-sep" aria-hidden="true"></span>
+          <h1>设计规范</h1>
+        </div>
+        <div class="topbar-actions">
+          <span class="version-chip">PRIVATE CARD ROOM</span>
+          <button type="button" id="theme-toggle" class="icon-btn" aria-label="切换到浅色主题" aria-pressed="false">
+            <svg aria-hidden="true"><use href="#i-sun"></use></svg>
+          </button>
+        </div>
+      </header>
+
+      <nav class="subnav" aria-label="小节导航">
+        <a href="#overview" class="active">概览</a>
+        <a href="#colors">色彩</a>
+        <a href="#typography">字体</a>
+        <a href="#layout">空间</a>
+        <a href="#elevation">深度</a>
+        <a href="#components">组件</a>
+        <a href="#rules">规则</a>
+      </nav>
+
+      <div class="table-rail" aria-hidden="true">
+        <span class="rail-line"></span>
+        <span class="rail-stud"></span>
+        <span class="rail-line"></span>
+      </div>
+
+      <main class="content">
+        <section id="overview" class="section">
+          <div class="hero">
+            <div class="hero-copy">
+              <p class="eyebrow">PRIVATE CARD ROOM · DESIGN SYSTEM v1.16</p>
+              <h2>一间私人牌室的设计语言</h2>
+              <div class="motto-engraved">
+                <span class="motto-line"></span>
+                <span class="motto-text">知其道者 · 不惑于局</span>
+                <span class="motto-line"></span>
+              </div>
+              <p class="lede">胡桃木扶手、绒布绿呢、象牙牌面，与一道克制的黄铜发线。深色是默认气质，浅色是同一间牌室拉开窗帘 — 绿呢牌桌、牌背与场景卡仍是深色物理物件。</p>
+              <div class="hero-pills">
+                <span class="hero-pill">Walnut = 房间</span>
+                <span class="hero-pill">Felt = 画布</span>
+                <span class="hero-pill">Ivory paper = 纸条</span>
+                <span class="hero-pill">Brass = 镶嵌</span>
+              </div>
+            </div>
+            <div class="hero-scene">
+              <div class="table-composition" role="img" aria-label="椭圆绿呢牌桌：象牙铭牌、手牌、筹码与黄铜格言">
+                <div class="table-copy">
+                  <p class="arena-eyebrow">PRIVATE CARD ROOM</p>
+                  <p class="arena-title">从入门到精通</p>
+                  <div class="motto-engraved">
+                    <span class="motto-line"></span>
+                    <span class="motto-text">知其道者 · 不惑于局</span>
+                    <span class="motto-line"></span>
+                  </div>
+                </div>
+                <div class="arena-row">
+                  <div class="casino-plaque small">
+                    <span class="plaque-label">ELO</span>
+                    <span class="plaque-value">1180</span>
+                  </div>
+                  <div class="card-fan" aria-hidden="true">
+                    <div class="playing-card sm">
+                      <span class="pc-corner"><span class="pc-rank">A</span><span class="pc-suit">♠</span></span>
+                      <span class="pc-center">♠</span>
+                    </div>
+                    <div class="playing-card sm red">
+                      <span class="pc-corner"><span class="pc-rank">K</span><span class="pc-suit">♥</span></span>
+                      <span class="pc-center">♥</span>
+                    </div>
+                  </div>
+                  <div class="chip-stack" aria-hidden="true">
+                    <span class="chip chip-brass">25</span>
+                    <span class="chip chip-clay">5</span>
+                  </div>
+                  <div class="casino-plaque small">
+                    <span class="plaque-label">STREAK</span>
+                    <span class="plaque-value">4</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="material-grid">
+            <article class="material">
+              <div class="material-swatch material-walnut"></div>
+              <div class="material-body">
+                <strong>Walnut · 胡桃木</strong>
+                <span>房间：侧栏、顶栏、外壳木框。不做按钮底色。</span>
+              </div>
+            </article>
+            <article class="material">
+              <div class="material-swatch material-felt"></div>
+              <div class="material-body">
+                <strong>Felt · 绒布绿呢</strong>
+                <span>画布：页面底、牌桌、训练台面与场景卡。</span>
+              </div>
+            </article>
+            <article class="material">
+              <div class="material-swatch material-paper"></div>
+              <div class="material-body">
+                <strong>Ivory paper · 象牙纸</strong>
+                <span>纸条：Dialog、Sheet、结果纸条与快捷键浮层。</span>
+              </div>
+            </article>
+            <article class="material">
+              <div class="material-swatch material-brass"></div>
+              <div class="material-body">
+                <strong>Brass · 黄铜</strong>
+                <span>镶嵌：发线、主 CTA、焦点环；不做大面积表面。</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="principle-row">
+            <div class="principle"><strong>场域感优先</strong><span>打开即「落座牌桌」，不是在使用软件。</span></div>
+            <div class="principle"><strong>物理质感</strong><span>牌、筹码、庄码、铭牌、木框与铜灯各有真实原型。</span></div>
+            <div class="principle"><strong>单重点缀</strong><span>整屏只有一个高亮色（黄铜），视觉重心由它引导。</span></div>
+            <div class="principle"><strong>克制的奢华</strong><span>多数时间沉在胡桃木与绿呢暗色里，细节用发线与雕刻表达。</span></div>
+          </div>
+
+          <div class="callout" style="margin-top:14px">
+            <svg aria-hidden="true"><use href="#i-alert"></use></svg>
+            <div><strong>三不原则</strong>　不出现纯黑 <code>#000</code>、不出现纯白 <code>#fff</code>、除语义色外只使用黄铜一种强调色；禁用高饱和霓虹色。</div>
+          </div>
+        </section>
+        <section id="colors" class="section">
+          <div class="section-head">
+            <p class="kicker">01 · COLOR</p>
+            <h2 class="section-title">色彩系统</h2>
+            <p class="lede">四大家族（Felt / Walnut / Ivory / Brass）+ 低饱和语义色 + 纸张色板，全部来自 CSS 变量。点击色卡可复制令牌；切换右上角主题可查看「白天牌室」如何只翻转原语。</p>
+          </div>
+
+          <div id="swatch-groups" class="stack" style="gap:14px"></div>
+
+          <div class="grid grid-2" style="margin-top:14px">
+            <div class="panel">
+              <h3 class="panel-title"><svg aria-hidden="true"><use href="#i-type"></use></svg>文本专用色阶</h3>
+              <p>原语兼作填充与文字时对比度不足；文字一律改用专用阶，<code>*-text</code> 只用于 <code>color</code>，不得用作 <code>bg-*</code> / <code>border-*</code>。</p>
+              <div class="text-scale-row">
+                <span class="text-token text-token--danger">--danger-text · 错误 / -EV</span>
+                <span class="text-token text-token--sage">--sage-text · 中性数据</span>
+                <span class="text-token text-token--brass">--brass-text · 黄铜强调</span>
+                <span class="text-token text-token--clay">--clay-text · 陶土语义</span>
+                <span class="text-token text-token--muted">--ivory-muted · 最低阶说明</span>
+              </div>
+            </div>
+            <div class="panel">
+              <h3 class="panel-title"><svg aria-hidden="true"><use href="#i-layers"></use></svg>浅色主题「白天牌室」</h3>
+              <p>同一间牌室拉开窗帘：页面与面板转为羊皮纸 / 浅木，黄铜加深为可读深阶；绿呢牌桌、牌背与场景卡仍是深色物理物件。</p>
+              <div class="row" style="margin-top:12px">
+                <span class="bp-pill">html[data-theme="light"]</span>
+                <span class="bp-pill">只翻原语</span>
+                <span class="bp-pill">--brass-fill* 蜜金填充</span>
+                <span class="bp-pill">对比度 ≥ 4.5:1</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="paper-stage" style="margin-top:14px">
+            <div class="between" style="margin-bottom:14px">
+              <h3 class="panel-title" style="margin:0"><svg aria-hidden="true"><use href="#i-book"></use></svg>纸张色板 · 发牌员纸条作用域</h3>
+              <span class="muted" style="font-size:11px">只在 .dealer-slip 内重锚 ink / brass / 语义 token</span>
+            </div>
+            <div class="dealer-slip" style="max-width:560px">
+              <h4 class="slip-title">这是一张发牌员递来的纸条</h4>
+              <p class="slip-body">纸条承载一次性信息：Dialog、移动 Sheet、结果纸条、快捷键浮层。纸上的黄铜与语义色统一取深阶，禁止复用暗色房间的亮阶语义色。</p>
+              <div id="paper-swatches" class="paper-swatches"></div>
+            </div>
+          </div>
+        </section>
+        <section id="typography" class="section">
+          <div class="section-head">
+            <p class="kicker">02 · TYPOGRAPHY</p>
+            <h2 class="section-title">字体系统</h2>
+            <p class="lede">三族分工：Fraunces 负责标题、铭牌与大数字；Inter Tight 负责正文、按钮与 UI 控件；JetBrains Mono 负责一切数值（tabular-nums）。中文回退思源宋体 / 系统黑体，禁止中文斜体。</p>
+          </div>
+
+          <div class="grid grid-3">
+            <article class="font-card">
+              <p class="font-specimen font-display">Aa 牌</p>
+              <div class="font-meta">
+                <strong>Fraunces</strong>
+                <span>Display · 标题 / 品牌 / 铭牌 / 大数字<br>opsz 144 · SOFT 30 · WONK 1</span>
+              </div>
+            </article>
+            <article class="font-card">
+              <p class="font-specimen" style="font-weight:500">Aa 牌</p>
+              <div class="font-meta">
+                <strong>Inter Tight</strong>
+                <span>Body · 正文 / 按钮 / UI 控件<br>400 / 500 / 600</span>
+              </div>
+            </article>
+            <article class="font-card">
+              <p class="font-specimen font-numeric">0123</p>
+              <div class="font-meta">
+                <strong>JetBrains Mono</strong>
+                <span>Numeric · 筹码 / BB / 胜率 / 计时<br>tabular-nums，防止数字跳动</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="panel" style="margin-top:14px; padding:14px 18px">
+            <div class="type-list">
+              <div class="type-row">
+                <div class="type-meta"><strong>Display Hero</strong><span>Fraunces 500 · 48px · 1.05</span></div>
+                <div class="type-sample t-hero">知其道者，不惑于局</div>
+              </div>
+              <div class="type-row">
+                <div class="type-meta"><strong>Display Page</strong><span>Fraunces 600 · 22px · 1.2</span></div>
+                <div class="type-sample t-page">学习路径</div>
+              </div>
+              <div class="type-row">
+                <div class="type-meta"><strong>Display Panel</strong><span>Fraunces 600 · 16px · 1.3</span></div>
+                <div class="type-sample t-panel">今日计划 · 手牌范围训练</div>
+              </div>
+              <div class="type-row">
+                <div class="type-meta"><strong>Heading Section</strong><span>Inter Tight 600 · 14px · 1.4</span></div>
+                <div class="type-sample t-section">位置就是权力</div>
+              </div>
+              <div class="type-row">
+                <div class="type-meta"><strong>Body</strong><span>Inter Tight 400 · 13px · 1.5</span></div>
+                <div class="type-sample t-body">翻前在 BTN 的开池范围约为 45%，面对 3-bet 时需收紧至 15% 左右。</div>
+              </div>
+              <div class="type-row">
+                <div class="type-meta"><strong>Lesson Reading</strong><span>Inter Tight 400 · 14px · 1.7 · 65ch</span></div>
+                <div class="type-sample t-reading">底池赔率的本质是比较跟注成本与获胜概率：当胜率高于所需赔率时，跟注即为正期望。</div>
+              </div>
+              <div class="type-row">
+                <div class="type-meta"><strong>Caption</strong><span>Inter Tight 400 · 11px（功能微文字下限）</span></div>
+                <div class="type-sample t-caption">间隔 1 天 · 第 2 次复习</div>
+              </div>
+              <div class="type-row">
+                <div class="type-meta"><strong>Eyebrow</strong><span>Inter Tight 600 · 10px · tracking 0.2em</span></div>
+                <div class="type-sample t-eyebrow">SECTION 01 · RANGE</div>
+              </div>
+              <div class="type-row">
+                <div class="type-meta"><strong>Numeric Big</strong><span>JetBrains Mono 700 · 28px · 1</span></div>
+                <div class="type-sample t-numeric">1180 <span style="font-size:12px;color:var(--ivory-muted)">ELO</span></div>
+              </div>
+              <div class="type-row">
+                <div class="type-meta"><strong>Code / Formula</strong><span>JetBrains Mono 400 · 12px · 1.5</span></div>
+                <div class="type-sample t-code">EV = P(win) × Pot − P(lose) × Call</div>
+              </div>
+              <div class="type-row">
+                <div class="type-meta"><strong>Motto</strong><span>Fraunces 400 · 11px · tracking 0.15em</span></div>
+                <div class="type-sample t-motto">KNOW THE ODDS · HOLD THE LINE</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rule-chips">
+            <span class="rule-chip">禁止中文斜体（用 .motto-engraved）</span>
+            <span class="rule-chip">功能微文字 ≥ 11px</span>
+            <span class="rule-chip">9–10px 仅装饰 eyebrow</span>
+            <span class="rule-chip">数值一律 JetBrains Mono</span>
+          </div>
+        </section>
+        <section id="layout" class="section">
+          <div class="section-head">
+            <p class="kicker">03 · LAYOUT &amp; SHAPE</p>
+            <h2 class="section-title">空间与形状</h2>
+            <p class="lede">4px 基准控制间距与组件内边距；8px 圆角是控件默认，12px 用于大卡片与弹窗，4px 是纸条与紧凑标签。椭圆牌桌用 CSS 圆角绘制，不用图片。</p>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="panel">
+              <h3 class="panel-title"><svg aria-hidden="true"><use href="#i-layers"></use></svg>间距刻度 · spacing</h3>
+              <div class="scale-row"><span class="scale-name">xxs</span><span class="scale-track"><span class="scale-bar" style="width:10px"></span></span><span class="scale-value">4px</span></div>
+              <div class="scale-row"><span class="scale-name">xs</span><span class="scale-track"><span class="scale-bar" style="width:20px"></span></span><span class="scale-value">8px</span></div>
+              <div class="scale-row"><span class="scale-name">sm</span><span class="scale-track"><span class="scale-bar" style="width:30px"></span></span><span class="scale-value">12px</span></div>
+              <div class="scale-row"><span class="scale-name">md</span><span class="scale-track"><span class="scale-bar" style="width:40px"></span></span><span class="scale-value">16px</span></div>
+              <div class="scale-row"><span class="scale-name">lg</span><span class="scale-track"><span class="scale-bar" style="width:50px"></span></span><span class="scale-value">20px</span></div>
+              <div class="scale-row"><span class="scale-name">xl</span><span class="scale-track"><span class="scale-bar" style="width:60px"></span></span><span class="scale-value">24px</span></div>
+              <div class="scale-row"><span class="scale-name">xxl</span><span class="scale-track"><span class="scale-bar" style="width:80px"></span></span><span class="scale-value">32px</span></div>
+              <div class="scale-row"><span class="scale-name">section</span><span class="scale-track"><span class="scale-bar" style="width:100px"></span></span><span class="scale-value">40px</span></div>
+            </div>
+            <div class="panel">
+              <h3 class="panel-title"><svg aria-hidden="true"><use href="#i-target"></use></svg>圆角刻度 · rounded</h3>
+              <div class="radius-grid">
+                <div class="radius-tile" style="border-radius: var(--radius-sm)">4px<span>--radius-sm</span></div>
+                <div class="radius-tile" style="border-radius: var(--radius-md)">8px<span>--radius-md</span></div>
+                <div class="radius-tile" style="border-radius: var(--radius-lg)">12px<span>--radius-lg</span></div>
+                <div class="radius-tile" style="border-radius: var(--radius-xl)">16px<span>--radius-xl</span></div>
+                <div class="radius-tile" style="border-radius: 9999px">full<span>pill / 筹码</span></div>
+              </div>
+              <div class="callout" style="margin-top:14px">
+                <svg aria-hidden="true"><use href="#i-bulb"></use></svg>
+                <div>牌桌椭圆 <code>50% / 32%</code>，移动 <code>50% / 28%</code>；纸牌固定 5:7.1（42×60 / 56×80 / 76×108）。</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-2" style="margin-top:14px">
+            <div class="panel">
+              <h3 class="panel-title"><svg aria-hidden="true"><use href="#i-layers"></use></svg>内容宽度三档</h3>
+              <div class="stack">
+                <div class="tier-card">
+                  <strong>L1 · 操作台 1400px</strong>
+                  <p>仪表盘、训练模块、设置、复盘 — 扫读与操作的舒适带宽。</p>
+                  <div class="tier-bar l1"></div>
+                </div>
+                <div class="tier-card">
+                  <strong>L2 · 概览展宽 1680px</strong>
+                  <p>课程主线与两张地图；内部必须自适应分栏承接宽屏空间。</p>
+                  <div class="tier-bar l2"></div>
+                </div>
+                <div class="tier-card">
+                  <strong>L3 · 阅读 / 作答 65ch</strong>
+                  <p>课程正文、认证考试、专注作答 — 保持可读行长。</p>
+                  <div class="tier-bar l3"></div>
+                </div>
+              </div>
+            </div>
+            <div class="panel">
+              <h3 class="panel-title"><svg aria-hidden="true"><use href="#i-target"></use></svg>壳层、断点与触摸目标</h3>
+              <p>桌面侧栏 168px（折叠 64px）+ 顶栏 56px + 桌沿 12px，构成包住绿呢画布的 L 形木框；移动端隐藏侧栏，由底栏接管。</p>
+              <div class="bp-row" style="margin-top:12px">
+                <span class="bp-pill">xl 1280</span>
+                <span class="bp-pill">lg 1024</span>
+                <span class="bp-pill">md 768</span>
+                <span class="bp-pill">小屏 480</span>
+              </div>
+              <div class="callout" style="margin-top:14px">
+                <svg aria-hidden="true"><use href="#i-check"></use></svg>
+                <div><strong>触摸目标 ≥ 44×44px</strong>　视觉尺寸可更小，但必须以 padding 或伪元素补足命中区；移动端面板 padding 12px、训练场保持 2 列、禁止横向滚动。</div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="elevation" class="section">
+          <div class="section-head">
+            <p class="kicker">04 · DEPTH &amp; MOTION</p>
+            <h2 class="section-title">深度与动效</h2>
+            <p class="lede">阴影统一走 --shadow-* token，深色为暖调投影，浅色改为暖棕投影；禁止纯黑冷投影。动效是「发牌员递牌」的触觉延伸：绝大多数时间静止，只在状态切换的瞬间出现。</p>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="shadow-card sh-sm">
+              <div><strong>--shadow-sm</strong><span>卡片内小元素、筹码</span></div>
+              <span class="mono" style="font-size:10px">0 1px 3px rgba(0,0,0,.35)</span>
+            </div>
+            <div class="shadow-card sh-md">
+              <div><strong>--shadow</strong><span>面板、按钮默认</span></div>
+              <span class="mono" style="font-size:10px">0 4px 14px rgba(0,0,0,.45)</span>
+            </div>
+            <div class="shadow-card sh-lg">
+              <div><strong>--shadow-lg</strong><span>弹窗、悬浮面板、牌桌</span></div>
+              <span class="mono" style="font-size:10px">0 12px 40px rgba(0,0,0,.55)</span>
+            </div>
+            <div class="shadow-card sh-brass">
+              <div><strong>--shadow-brass-btn</strong><span>一级金属 CTA 的浮起</span></div>
+              <span class="mono" style="font-size:10px">shadow-brass-btn</span>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-top:14px">
+            <div class="between" style="margin-bottom:4px">
+              <h3 class="panel-title" style="margin:0"><svg aria-hidden="true"><use href="#i-play"></use></svg>缓动曲线 · 悬停卡片预览</h3>
+              <div class="duration-row">
+                <span class="duration-chip">fast 200ms</span>
+                <span class="duration-chip">standard 300ms</span>
+                <span class="duration-chip">slow 500ms</span>
+                <span class="duration-chip">loop 1800ms</span>
+              </div>
+            </div>
+            <div class="ease-grid" style="margin-top:12px">
+              <div class="ease-card" tabindex="0" style="--ease: cubic-bezier(0.4, 0, 0.2, 1)">
+                <strong>standard</strong><span>cubic-bezier(.4,0,.2,1)</span>
+                <div class="ease-track"><span class="ease-dot"></span></div>
+              </div>
+              <div class="ease-card" tabindex="0" style="--ease: cubic-bezier(0, 0, 0.2, 1)">
+                <strong>out</strong><span>cubic-bezier(0,0,.2,1)</span>
+                <div class="ease-track"><span class="ease-dot"></span></div>
+              </div>
+              <div class="ease-card" tabindex="0" style="--ease: cubic-bezier(0.4, 0, 1, 1)">
+                <strong>in</strong><span>cubic-bezier(.4,0,1,1)</span>
+                <div class="ease-track"><span class="ease-dot"></span></div>
+              </div>
+              <div class="ease-card" tabindex="0" style="--ease: cubic-bezier(0.34, 1.56, 0.64, 1)">
+                <strong>spring</strong><span>cubic-bezier(.34,1.56,.64,1)</span>
+                <div class="ease-track"><span class="ease-dot"></span></div>
+              </div>
+            </div>
+            <p class="muted" style="margin:12px 0 0;font-size:11px">只动画 transform 与 opacity；循环动效（live-dot、面板光）必须尊重 prefers-reduced-motion 全局降级。</p>
+          </div>
+
+          <div class="grid grid-2" style="margin-top:14px">
+            <div class="panel">
+              <h3 class="panel-title"><svg aria-hidden="true"><use href="#i-layers"></use></svg>Z 轴层级</h3>
+              <div class="z-list">
+                <div class="z-row"><span class="mono">z 0–1</span><span>背景 / 灯晕</span><span class="z-bar" style="width:20%"></span></div>
+                <div class="z-row"><span class="mono">z 2–3</span><span>壳层 / 桌沿</span><span class="z-bar" style="width:34%"></span></div>
+                <div class="z-row"><span class="mono">z 5</span><span>牌桌物件</span><span class="z-bar" style="width:46%"></span></div>
+                <div class="z-row"><span class="mono">z 10–20</span><span>顶栏 / 侧栏</span><span class="z-bar" style="width:60%"></span></div>
+                <div class="z-row"><span class="mono">z 50</span><span>移动底栏 / Toast</span><span class="z-bar" style="width:76%"></span></div>
+                <div class="z-row"><span class="mono">z 100</span><span>纸条浮层 / 下拉 / Tooltip</span><span class="z-bar" style="width:100%"></span></div>
+              </div>
+            </div>
+            <div class="panel">
+              <h3 class="panel-title"><svg aria-hidden="true"><use href="#i-book"></use></svg>材质层级</h3>
+              <p><strong style="color:var(--ivory)">房间面板</strong>（胡桃木渐变）→ <strong style="color:var(--ivory)">绿呢牌桌</strong>（内阴影暗角 + 双层胡桃木轨）→ <strong style="color:var(--ivory)">纸条浮层</strong>（象牙纸 + 暖投影 = 离用户最近的「发牌员递过来」层）。</p>
+              <div class="callout" style="margin-top:12px">
+                <svg aria-hidden="true"><use href="#i-alert"></use></svg>
+                <div>下拉菜单与 Tooltip 属于房间面控件（<code>--color-popover</code>），不套纸张材质；纸张只承载一次性信息。</div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="components" class="section">
+          <div class="section-head">
+            <p class="kicker">05 · COMPONENTS</p>
+            <h2 class="section-title">组件库</h2>
+            <p class="lede">金属按钮族、表单、面板与卡片、徽章反馈、导航、数据展示、扑克物理件、纸条浮层与教学内容块。每块展示真实令牌与状态；样式集中在 <code>components.css</code>，可直接复用到静态页或原型。</p>
+          </div>
+
+          <section id="buttons" class="sub-section">
+            <h3 class="sub-title">按钮 · Button</h3>
+            <div class="grid grid-2">
+              <div class="demo">
+                <p class="demo-label">金属族 · 三级层次</p>
+                <div class="demo-row">
+                  <button type="button" class="btn btn-brass">
+                    <svg aria-hidden="true"><use href="#i-play"></use></svg>开始速训
+                  </button>
+                  <button type="button" class="btn btn-metal">查看详情</button>
+                  <button type="button" class="btn btn-quiet">稍后再说</button>
+                </div>
+                <p class="demo-label" style="margin-top:14px">语义 / 结构变体</p>
+                <div class="demo-row">
+                  <button type="button" class="btn btn-danger">弃牌</button>
+                  <button type="button" class="btn btn-outline">筛选</button>
+                  <button type="button" class="btn-link">相关课程</button>
+                  <button type="button" class="btn btn-brass" disabled>已锁定</button>
+                </div>
+              </div>
+              <div class="demo">
+                <p class="demo-label">尺寸与状态（默认 / hover / active / focus / disabled）</p>
+                <div class="demo-row">
+                  <button type="button" class="btn btn-brass btn-sm">Small</button>
+                  <button type="button" class="btn btn-brass">Default</button>
+                  <button type="button" class="btn btn-brass btn-lg">Large</button>
+                  <button type="button" class="btn btn-metal btn-icon" aria-label="图标按钮">
+                    <svg aria-hidden="true"><use href="#i-play"></use></svg>
+                  </button>
+                </div>
+                <div class="demo-row">
+                  <button type="button" class="btn btn-brass">默认</button>
+                  <button type="button" class="btn btn-brass is-hover">Hover</button>
+                  <button type="button" class="btn btn-brass is-active">Active</button>
+                  <button type="button" class="btn btn-brass is-focus">Focus</button>
+                </div>
+              </div>
+            </div>
+            <div class="grid grid-2" style="margin-top:14px">
+              <div class="demo">
+                <p class="demo-label">Pill 筛选 · 点击切换选中态</p>
+                <div class="row" data-toggle-group>
+                  <button type="button" class="pill active">BTN</button>
+                  <button type="button" class="pill">CO</button>
+                  <button type="button" class="pill">SB</button>
+                  <button type="button" class="pill">BB</button>
+                </div>
+              </div>
+              <div class="demo">
+                <p class="demo-label">行动按钮 · 平权三选项（fold / call / raise）</p>
+                <div class="act-row">
+                  <button type="button" class="act-btn act-fold">弃牌 Fold</button>
+                  <button type="button" class="act-btn act-call">跟注 Call</button>
+                  <button type="button" class="act-btn act-raise">加注 Raise</button>
+                </div>
+                <p class="muted" style="margin:8px 0 0;font-size:10.5px">三者视觉权重相当且互相可辨；答前不出现 success / danger 反馈色。</p>
+              </div>
+            </div>
+          </section>
+
+          <section id="inputs" class="sub-section">
+            <h3 class="sub-title">表单 · Form</h3>
+            <div class="grid grid-3">
+              <div class="field">
+                <label class="field-label" for="demo-input">默认输入框</label>
+                <input id="demo-input" class="input" value="BTN 开牌范围">
+                <span class="field-hint">placeholder 使用 muted-text</span>
+              </div>
+              <div class="field">
+                <label class="field-label" for="demo-focus">聚焦态</label>
+                <input id="demo-focus" class="input is-focus" value="范围训练">
+                <span class="field-hint">聚焦：黄铜边 + 柔和 ring</span>
+              </div>
+              <div class="field">
+                <label class="field-label" for="demo-error">错误态</label>
+                <input id="demo-error" class="input is-error" value="AA" aria-invalid="true" aria-describedby="demo-error-msg">
+                <span id="demo-error-msg" class="field-error">
+                  <svg aria-hidden="true"><use href="#i-alert"></use></svg>请输入有效的手牌组合
+                </span>
+              </div>
+            </div>
+            <div class="grid grid-3" style="margin-top:14px">
+              <div class="field">
+                <label class="field-label" for="demo-select">Select</label>
+                <div class="select-wrap">
+                  <select id="demo-select" class="select">
+                    <option>标准变体</option>
+                    <option>单挑变体</option>
+                    <option>短牌变体</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="demo-disabled">禁用态</label>
+                <input id="demo-disabled" class="input" value="未解锁" disabled>
+              </div>
+              <div class="field">
+                <span class="field-label">开关 Switch</span>
+                <div class="row" style="min-height:40px">
+                  <label class="switch">
+                    <input type="checkbox" checked>
+                    <span class="switch-track"></span>
+                    <span>动效反馈</span>
+                  </label>
+                  <label class="switch">
+                    <input type="checkbox">
+                    <span class="switch-track"></span>
+                    <span>严格模式</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div class="field" style="margin-top:14px">
+              <label class="field-label" for="demo-textarea">Textarea</label>
+              <textarea id="demo-textarea" class="textarea" placeholder="记录一条牌局笔记…"></textarea>
+            </div>
+          </section>
+
+          <section id="surfaces" class="sub-section">
+            <h3 class="sub-title">面板与卡片 · Surfaces</h3>
+            <div class="grid grid-2">
+              <div class="panel panel-live">
+                <div class="between" style="align-items:flex-start">
+                  <h4 class="panel-title" style="margin:0"><svg aria-hidden="true"><use href="#i-target"></use></svg>今日计划</h4>
+                  <span class="live-dot" aria-hidden="true"></span>
+                </div>
+                <p style="margin-top:10px">活面板：顶部黄铜发线 + live 呼吸点，用于「进行中 / 待办」区域。普通 <code>.panel</code> 为胡桃渐变 + 1px 胡桃边 + 8px 圆角 + 20px padding。</p>
+              </div>
+              <div class="stack">
+                <div class="theme-card"><strong>范围训练</strong><span>13×13 网格 · 按位置记忆开牌范围</span></div>
+                <div class="theme-card"><strong>底池赔率</strong><span>二四法则 · 补牌表 · EV 计算</span></div>
+              </div>
+            </div>
+            <div class="grid grid-2" style="margin-top:14px">
+              <div class="stack">
+                <button type="button" class="module-card">
+                  <span class="module-icon" data-accent="brass"><svg aria-hidden="true"><use href="#i-palette"></use></svg></span>
+                  <span class="module-body"><strong>范围训练</strong><span>13×13 网格 · 按位置记忆开牌范围</span></span>
+                  <span class="module-go"><svg aria-hidden="true"><use href="#i-chevron-right"></use></svg></span>
+                </button>
+                <button type="button" class="module-card">
+                  <span class="module-icon" data-accent="success"><svg aria-hidden="true"><use href="#i-book"></use></svg></span>
+                  <span class="module-body"><strong>策略学院</strong><span>四段路径 · 课后检验与认证</span></span>
+                  <span class="module-go"><svg aria-hidden="true"><use href="#i-chevron-right"></use></svg></span>
+                </button>
+                <div class="rec-item" style="--rec-accent: var(--brass)">
+                  <span class="rec-icon"><svg aria-hidden="true"><use href="#i-play"></use></svg></span>
+                  <span class="rec-body"><strong>继续课程 · 位置就是权力</strong><span>课程 · 6 分钟</span></span>
+                  <button type="button" class="rec-go" aria-label="打开课程">
+                    <svg aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="scenario-card">
+                <p class="scenario-eyebrow">CURRENT HAND · BTN vs BB</p>
+                <div class="scenario-row">
+                  <span class="position-badge">BTN</span>
+                  <div class="card-fan" aria-hidden="true">
+                    <div class="playing-card sm">
+                      <span class="pc-corner"><span class="pc-rank">A</span><span class="pc-suit">♠</span></span>
+                      <span class="pc-center">♠</span>
+                    </div>
+                    <div class="playing-card sm red">
+                      <span class="pc-corner"><span class="pc-rank">K</span><span class="pc-suit">♥</span></span>
+                      <span class="pc-center">♥</span>
+                    </div>
+                  </div>
+                  <div class="scenario-meta"><strong>Pot 12.5 BB</strong><span>有效筹码 100 BB · 翻前</span></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="status" class="sub-section">
+            <h3 class="sub-title">徽章、状态与反馈</h3>
+            <div class="grid grid-2">
+              <div class="demo">
+                <p class="demo-label">语义徽章</p>
+                <div class="demo-row">
+                  <span class="badge badge-success"><svg aria-hidden="true"><use href="#i-check"></use></svg>已掌握</span>
+                  <span class="badge badge-danger"><svg aria-hidden="true"><use href="#i-x"></use></svg>-EV 决策</span>
+                  <span class="badge badge-warning"><svg aria-hidden="true"><use href="#i-alert"></use></svg>注意</span>
+                  <span class="badge badge-info"><svg aria-hidden="true"><use href="#i-bulb"></use></svg>GTO 推荐</span>
+                  <span class="badge badge-freeze">霜钢冻结</span>
+                </div>
+                <p class="demo-label" style="margin-top:14px">牌室物理徽章</p>
+                <div class="demo-row">
+                  <span class="streak-badge"><svg aria-hidden="true"><use href="#i-flame"></use></svg>4 天</span>
+                  <span class="position-badge">BB</span>
+                  <span class="freeze-chip" title="冻结卡"><svg aria-hidden="true"><use href="#i-snow"></use></svg></span>
+                  <span class="stamp"><svg aria-hidden="true"><use href="#i-check"></use></svg>已完成</span>
+                  <span class="rank-dots" aria-label="掌握度 3 / 5">
+                    <i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>
+                  </span>
+                </div>
+              </div>
+              <div class="demo">
+                <p class="demo-label">五级反馈 · grade rows</p>
+                <div class="stack" style="gap:8px">
+                  <div class="feedback-grade grade-best">
+                    <svg class="grade-ico" aria-hidden="true"><use href="#i-check"></use></svg>
+                    <span class="grade-label">最优 Best</span><span class="grade-desc">与 GTO 推荐一致</span><span class="grade-ev">+0.42 EV</span>
+                  </div>
+                  <div class="feedback-grade grade-correct">
+                    <svg class="grade-ico" aria-hidden="true"><use href="#i-check"></use></svg>
+                    <span class="grade-label">正确 Correct</span><span class="grade-desc">可接受的小偏差</span><span class="grade-ev">+0.18 EV</span>
+                  </div>
+                  <div class="feedback-grade grade-inaccuracy">
+                    <svg class="grade-ico" aria-hidden="true"><use href="#i-alert"></use></svg>
+                    <span class="grade-label">不精确 Inaccuracy</span><span class="grade-desc">下注尺寸偏离</span><span class="grade-ev">-0.06 EV</span>
+                  </div>
+                  <div class="feedback-grade grade-wrong">
+                    <svg class="grade-ico" aria-hidden="true"><use href="#i-x"></use></svg>
+                    <span class="grade-label">错误 Wrong</span><span class="grade-desc">弃掉了可盈利范围</span><span class="grade-ev">-0.31 EV</span>
+                  </div>
+                  <div class="feedback-grade grade-blunder">
+                    <svg class="grade-ico" aria-hidden="true"><use href="#i-x"></use></svg>
+                    <span class="grade-label">严重失误 Blunder</span><span class="grade-desc">损失大量 EV</span><span class="grade-ev">-0.88 EV</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="navigation" class="sub-section">
+            <h3 class="sub-title">导航 · Navigation</h3>
+            <div class="grid grid-2">
+              <div class="demo">
+                <p class="demo-label">侧栏导航项（默认 / hover / active + 庄码 D）</p>
+                <nav class="demo-nav" aria-label="导航示例">
+                  <a class="nav-item" href="#navigation"><svg aria-hidden="true"><use href="#i-target"></use></svg>范围训练</a>
+                  <a class="nav-item" href="#navigation"><svg aria-hidden="true"><use href="#i-play"></use></svg>每日速训</a>
+                  <a class="nav-item active" href="#navigation" aria-current="page">
+                    <svg aria-hidden="true"><use href="#i-book"></use></svg>课程学习<span class="dealer-d">D</span>
+                  </a>
+                  <a class="nav-item" href="#navigation"><svg aria-hidden="true"><use href="#i-palette"></use></svg>进度中心</a>
+                </nav>
+                <p class="muted" style="margin:10px 0 0;font-size:10.5px">桌面唯一主导航；顶栏只放快捷入口，不承载第二套导航。</p>
+              </div>
+              <div class="demo">
+                <p class="demo-label">周打卡条 · streak rail</p>
+                <div class="streak-rail">
+                  <div class="streak-rail-item">
+                    <svg aria-hidden="true"><use href="#i-flame"></use></svg><strong>4</strong><span>连续天数</span>
+                  </div>
+                  <div class="streak-rail-dots">
+                    <span class="streak-dot done"><span>一</span><em>3/3</em></span>
+                    <span class="streak-dot done"><span>二</span><em>2/3</em></span>
+                    <span class="streak-dot done"><span>三</span><em>3/3</em></span>
+                    <span class="streak-dot today"><span>四</span><em>1/3</em></span>
+                    <span class="streak-dot missed"><span>五</span><em>—</em></span>
+                    <span class="streak-dot missed"><span>六</span><em>—</em></span>
+                    <span class="streak-dot missed"><span>日</span><em>—</em></span>
+                  </div>
+                  <span class="streak-rail-divider" aria-hidden="true"></span>
+                  <div class="streak-rail-item"><strong>66%</strong><span>今日正确率</span></div>
+                </div>
+                <p class="demo-label" style="margin-top:16px">移动底栏（&lt;768px，命中区 ≥ 44px）</p>
+                <div class="mobile-nav-demo" role="navigation" aria-label="移动底栏示例">
+                  <span class="active"><svg aria-hidden="true"><use href="#i-target"></use></svg>路径</span>
+                  <span><svg aria-hidden="true"><use href="#i-book"></use></svg>课程</span>
+                  <span><svg aria-hidden="true"><use href="#i-palette"></use></svg>训练</span>
+                  <span><svg aria-hidden="true"><use href="#i-play"></use></svg>速训</span>
+                  <span><svg aria-hidden="true"><use href="#i-layers"></use></svg>进度</span>
+                </div>
+              </div>
+            </div>
+            <div class="row" style="margin-top:14px">
+              <a class="backlink" href="#navigation"><svg aria-hidden="true"><use href="#i-chevron-left"></use></svg>返回课程目录</a>
+              <span class="muted" style="font-size:11px">BackLink · pill 变体：显式目标、min-height 44px、图标与文案保持同义。</span>
+            </div>
+          </section>
+
+          <section id="data" class="sub-section">
+            <h3 class="sub-title">数据展示 · Data display</h3>
+            <div class="grid grid-2">
+              <div class="demo stack">
+                <div>
+                  <div class="progress-head"><span>本周学习进度</span><strong>66%</strong></div>
+                  <div class="progress-track lg" role="progressbar" aria-valuenow="66" aria-valuemin="0" aria-valuemax="100" aria-label="本周学习进度">
+                    <div class="progress-fill" style="width:66%"></div>
+                  </div>
+                </div>
+                <div class="ring-wrap">
+                  <div class="ring">
+                    <svg viewBox="0 0 56 56" aria-hidden="true">
+                      <circle class="ring-track" cx="28" cy="28" r="23"></circle>
+                      <circle class="ring-value" cx="28" cy="28" r="23" stroke-dasharray="144.5" stroke-dashoffset="49.1"></circle>
+                    </svg>
+                    <span class="ring-center">66%</span>
+                  </div>
+                  <div class="ring">
+                    <svg viewBox="0 0 56 56" aria-hidden="true">
+                      <circle class="ring-track" cx="28" cy="28" r="23"></circle>
+                      <circle class="ring-value success" cx="28" cy="28" r="23" stroke-dasharray="144.5" stroke-dashoffset="0"></circle>
+                    </svg>
+                    <span class="ring-center">100%</span>
+                  </div>
+                  <div class="stat-card">
+                    <div class="stat-label">ELO 评分</div>
+                    <div class="stat-value">1180</div>
+                    <div class="stat-sub">当前段位 · 白银</div>
+                  </div>
+                  <div class="stat-card">
+                    <div class="stat-label">连续训练</div>
+                    <div class="stat-value">4 <span style="font-size:12px;font-family:var(--font-body)">天</span></div>
+                    <div class="stat-sub">今日已完成</div>
+                  </div>
+                </div>
+              </div>
+              <div class="demo stack">
+                <div>
+                  <p class="demo-label">7 日正确率 · sparkline</p>
+                  <svg class="sparkline" viewBox="0 0 220 44" role="img" aria-label="最近七日正确率趋势">
+                    <defs>
+                      <linearGradient id="spark-fill" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" style="stop-color: var(--brass); stop-opacity: 0.22"></stop>
+                        <stop offset="100%" style="stop-color: var(--brass); stop-opacity: 0"></stop>
+                      </linearGradient>
+                    </defs>
+                    <path d="M0 32 L36 26 L72 29 L108 18 L144 20 L180 12 L216 8 L216 44 L0 44 Z"></path>
+                    <polyline points="0,32 36,26 72,29 108,18 144,20 180,12 216,8"></polyline>
+                  </svg>
+                </div>
+                <div>
+                  <p class="demo-label">权益分布 · equity bar</p>
+                  <div class="equity-bar"><span class="equity-a">Hero 64%</span><span class="equity-b">Villain 36%</span></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="poker" class="sub-section">
+            <h3 class="sub-title">扑克与牌桌物理件</h3>
+            <div class="grid grid-2">
+              <div class="demo">
+                <p class="demo-label">Playing card · 5:7.1（small / medium / large）+ card back</p>
+                <div class="demo-row" style="gap:16px; align-items:flex-end">
+                  <div class="playing-card sm">
+                    <span class="pc-corner"><span class="pc-rank">A</span><span class="pc-suit">♠</span></span>
+                    <span class="pc-center">♠</span>
+                  </div>
+                  <div class="playing-card red">
+                    <span class="pc-corner"><span class="pc-rank">K</span><span class="pc-suit">♥</span></span>
+                    <span class="pc-corner bottom"><span class="pc-rank">K</span><span class="pc-suit">♥</span></span>
+                    <span class="pc-center">♥</span>
+                  </div>
+                  <div class="playing-card lg red">
+                    <span class="pc-corner"><span class="pc-rank">Q</span><span class="pc-suit">♦</span></span>
+                    <span class="pc-corner bottom"><span class="pc-rank">Q</span><span class="pc-suit">♦</span></span>
+                    <span class="pc-center">♦</span>
+                  </div>
+                  <div class="playing-card card-back" aria-label="牌背"></div>
+                </div>
+              </div>
+              <div class="demo">
+                <p class="demo-label">Chips · Dealer button · Casino plaque</p>
+                <div class="demo-row" style="gap:18px; align-items:center">
+                  <div class="chip-stack">
+                    <span class="chip chip-brass">25</span>
+                    <span class="chip chip-clay">5</span>
+                    <span class="chip chip-frost">1</span>
+                  </div>
+                  <span class="dealer-btn" aria-label="庄码 D">D</span>
+                  <div class="casino-plaque">
+                    <span class="plaque-label">ELO 评分</span>
+                    <span class="plaque-value">1180</span>
+                    <span class="plaque-sub">白银 · 4 连胜</span>
+                  </div>
+                </div>
+                <p class="muted" style="margin:12px 0 0;font-size:10.5px">纸牌 / 筹码 / 庄码 / 铭牌全部使用 CSS 或 SVG，不用位图；纸牌为象牙渐变 + 45° 暗纹。</p>
+              </div>
+            </div>
+          </section>
+
+          <section id="overlays" class="sub-section">
+            <h3 class="sub-title">浮层 · Overlays</h3>
+            <div class="demo">
+              <p class="demo-label">Dealer slip · Dialog 纸条 / Toast / Tooltip</p>
+              <div class="demo-row">
+                <button type="button" class="btn btn-brass" data-open-dialog>
+                  <svg aria-hidden="true"><use href="#i-book"></use></svg>打开发牌员纸条
+                </button>
+                <button type="button" class="btn btn-metal" data-toast="已保存当前进度">触发 Toast</button>
+                <span class="tip" data-tip="黄铜焦点环：2px outline + 2px offset">
+                  <button type="button" class="btn btn-outline">悬停查看 Tooltip</button>
+                </span>
+              </div>
+              <p class="muted" style="margin:12px 0 0;font-size:11px">Dialog 使用原生 <code>&lt;dialog&gt;</code> 提供焦点陷阱与 Esc 关闭；纸条材质自带顶部黄铜发线、中央黄铜钉与暖投影。Toast 与移动底栏同层（z 50）。</p>
+            </div>
+          </section>
+
+          <section id="content" class="sub-section">
+            <h3 class="sub-title">教学内容块 · Content blocks</h3>
+            <div class="grid grid-2">
+              <div class="content-block cb-highlight">
+                <svg aria-hidden="true"><use href="#i-alert"></use></svg>
+                <div><strong>注意 Highlight</strong>在 BTN 面对 3-bet 时，KQo 属于边缘弃牌组合，避免过度跟注。</div>
+              </div>
+              <div class="content-block cb-key">
+                <svg aria-hidden="true"><use href="#i-check"></use></svg>
+                <div><strong>关键要点 Key point</strong>底池赔率 = 跟注成本 ÷ 跟注后底池；只需比较它与胜率的大小。</div>
+              </div>
+              <div class="content-block cb-tip">
+                <svg aria-hidden="true"><use href="#i-bulb"></use></svg>
+                <div><strong>职业牌手说 Pro tip</strong>先记位置与范围，再学下注尺度；前者决定你能不能进池。</div>
+              </div>
+              <div class="content-block cb-formula">
+                <svg aria-hidden="true"><use href="#i-sigma"></use></svg>
+                <div>
+                  <strong>公式推导 Formula</strong>
+                  <div class="formula-line">EV = P(win) × Pot − P(lose) × Call</div>
+                </div>
+              </div>
+              <div class="content-block cb-terra">
+                <svg aria-hidden="true"><use href="#i-bulb"></use></svg>
+                <div><strong>反直觉点 Counter-intuitive</strong>玩家越少，位置优势反而越容易被高估 — 单挑时价值下注频率更关键。</div>
+              </div>
+              <div class="content-block cb-info">
+                <svg aria-hidden="true"><use href="#i-book"></use></svg>
+                <div><strong>理论支撑 Reference</strong>范围优势与坚果优势在翻牌后的两条主线 — 参见理论地图。</div>
+              </div>
+            </div>
+          </section>
+        </section>
+        <section id="rules" class="section">
+          <div class="section-head">
+            <p class="kicker">06 · RULES</p>
+            <h2 class="section-title">宜与忌</h2>
+            <p class="lede">这些规则同时约束人类设计与 AI 生成：优先使用 token 与既有组件族，宁可克制，不要发明第二套语言。</p>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="rule-card do">
+              <h3><svg aria-hidden="true"><use href="#i-check"></use></svg>Do</h3>
+              <ul>
+                <li>主 CTA 使用金属渐变族 <code>.btn-brass</code>，每屏只保留一个主 CTA；次动作用 <code>.btn-metal</code> / <code>.btn-quiet</code>。</li>
+                <li>一次性信息载体（Dialog / Sheet / 结果 / 提示）用 <code>.dealer-slip</code> 象牙纸条；常驻导航与外壳用胡桃木。</li>
+                <li>用 <code>--ivory</code> / <code>--ivory-dim</code> / <code>--ivory-muted</code> 建立文本层级，用 <code>--brass-text</code> 做黄铜强调文字。</li>
+                <li>所有数值（筹码、BB、胜率、计时器）用 JetBrains Mono + tabular-nums；交互图标用 Lucide（1.5px stroke）。</li>
+                <li>强调可达性：WCAG 2.1 AA、44px 触摸目标、focus-visible 黄铜焦点环、reduced-motion 降级、颜色之外给图标 / 文案。</li>
+              </ul>
+            </div>
+            <div class="rule-card dont">
+              <h3><svg aria-hidden="true"><use href="#i-x"></use></svg>Don't</h3>
+              <ul>
+                <li>不出现纯黑 <code>#000</code>、纯白 <code>#fff</code>、高饱和霓虹色或蓝紫主 CTA。</li>
+                <li>不用扁平纯色做一级主按钮；不把纸张材质用于常驻导航或大面积页面底色。</li>
+                <li>不在纸上复用暗色房间的亮阶语义色；<code>*-text</code> 专用阶不得用作 bg / border / fill。</li>
+                <li>不用 emoji 充当交互图标；不使用中文斜体；不用图片绘制椭圆牌桌；不删除 <code>.table-rail</code>。</li>
+                <li>不新增第二套强调色、重复导航层或游离 token；改动画参数必须引用 motion token。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-top:14px">
+            <h3 class="panel-title"><svg aria-hidden="true"><use href="#i-layers"></use></svg>令牌 → 实现映射</h3>
+            <pre class="code-block">/* 颜色 / 圆角 / 阴影原语 */      src/styles/tokens.css
+/* 浅色主题（仅翻原语） */      src/styles/light-theme.css
+/* 组件类分片 */                src/styles/components-*.css
+/* React 基础件 */              src/shared/components/ui/
+/* 设计契约（frontmatter + §1–§13） */  DESIGN.md
+/* 本展示页（静态参考，不入构建） */     design-review/design-system/</pre>
+          </div>
+
+          <footer class="footer">
+            <div class="footer-row">
+              <span><strong>PokerLab · Private Card Room</strong> — 静态设计规范参考页，不参与生产构建。</span>
+              <span class="mono">v1.16.0 · 2026-12-14</span>
+            </div>
+          </footer>
+        </section>
+
+        <dialog id="slip-dialog" class="dealer-slip dialog-paper" aria-labelledby="slip-title">
+          <button type="button" class="slip-close" data-close-dialog aria-label="关闭纸条">
+            <svg aria-hidden="true"><use href="#i-x"></use></svg>
+          </button>
+          <h4 id="slip-title" class="slip-title">本课已完成</h4>
+          <p class="slip-sub">位置就是权力 · 课后检验 3 / 3</p>
+          <div class="row" style="gap:8px">
+            <span class="stamp"><svg aria-hidden="true"><use href="#i-check"></use></svg>已完成</span>
+            <span class="badge badge-success">+32 ELO</span>
+          </div>
+          <div class="slip-rule"></div>
+          <p class="slip-body">「位置越靠后，信息越多。」下一课：BTN 开牌范围宽度。纸条是发牌员递给你的一次性信息载体，带暖投影与中央黄铜钉。</p>
+          <div class="slip-metrics">
+            <div class="slip-metric"><span>ELO</span><strong>1212</strong></div>
+            <div class="slip-metric"><span>正确率</span><strong>92%</strong></div>
+            <div class="slip-metric"><span>连击</span><strong>5 天</strong></div>
+          </div>
+          <div class="slip-actions">
+            <button type="button" class="btn btn-brass" data-close-dialog>继续学习</button>
+            <button type="button" class="btn btn-quiet" data-close-dialog>回到课程目录</button>
+          </div>
+        </dialog>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
