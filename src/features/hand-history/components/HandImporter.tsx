@@ -7,6 +7,7 @@ import { parseGGPokerHand, parseGGPokerMultiple } from '../parsers/gg-poker';
 import { parsePartyPokerHand, parsePartyPokerMultiple } from '../parsers/partypoker';
 import type { ImportResult, ImportMessage } from '../types';
 import { Upload, FileText, Check, AlertCircle, AlertTriangle, Loader2 } from 'lucide-react';
+import { Button } from '@/shared/components/ui/button';
 
 export function HandImporter() {
   const { t } = useTranslation();
@@ -184,14 +185,14 @@ export function HandImporter() {
       )}
 
       {/* Import button */}
-      <button
+      <Button
         onClick={handleImport}
         disabled={!text.trim() || importing}
-        className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[var(--brass-fill)] text-[var(--brass-fill-ink)] text-sm font-display font-semibold disabled:opacity-40 disabled:cursor-not-allowed hover:[background:var(--brass-fill-gradient-hover)] transition-colors"
+        className="gap-2 font-display"
       >
         {importing ? <Loader2 size={16} className="animate-spin" /> : <Upload size={16} />}
         {t('handHistory.importer.import')}
-      </button>
+      </Button>
 
       {/* Result */}
       {result && (

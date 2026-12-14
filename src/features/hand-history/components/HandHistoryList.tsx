@@ -72,21 +72,19 @@ export default function HandHistoryList() {
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <button
-            onClick={() => navigate('/hand-history/import')}
-            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[var(--brass-fill)] text-[var(--brass-fill-ink)] text-sm font-display font-semibold hover:[background:var(--brass-fill-gradient-hover)] transition-colors"
-          >
+          <Button onClick={() => navigate('/hand-history/import')} className="gap-2 font-display">
             <Upload size={16} />
             {t('handHistory.list.import')}
-          </button>
+          </Button>
           {hands.length > 0 && (
-            <button
+            <Button
+              variant="destructive"
               onClick={() => setConfirmClear(true)}
-              className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-display font-semibold text-[var(--clay-text)] hover:bg-[var(--clay)]/10 transition-colors"
+              className="gap-2 px-3 py-2 font-display"
             >
               <Trash2 size={16} />
               {t('handHistory.list.clearAll')}
-            </button>
+            </Button>
           )}
         </div>
       </div>

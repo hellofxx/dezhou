@@ -8,6 +8,7 @@ import { ActionLog } from './ActionLog';
 import { AnnotationPanel } from './AnnotationPanel';
 import { GtoDeviationPanel } from './GtoDeviationPanel';
 import { formatDate } from '../utils/handNotation';
+import { Button } from '@/shared/components/ui/button';
 import {
   Play, Pause, SkipBack, SkipForward,
   ChevronsLeft, ChevronsRight, Zap,
@@ -133,14 +134,15 @@ export function HandReplayer() {
           </button>
 
           {/* Play/Pause */}
-          <button
+          <Button
             onClick={togglePlay}
+            size="icon"
             aria-label={state.isPlaying ? t('handHistory.replay.pause') : t('handHistory.replay.play')}
-            className="min-h-12 min-w-12 flex items-center justify-center rounded-full bg-[var(--brass-fill)] text-[var(--brass-fill-ink)] hover:[background:var(--brass-fill-gradient-hover)] transition-colors shadow-lg"
+            className="h-12 w-12 rounded-full [&_svg]:size-5"
             title={state.isPlaying ? t('handHistory.replay.pause') : t('handHistory.replay.play')}
           >
             {state.isPlaying ? <Pause size={20} /> : <Play size={20} />}
-          </button>
+          </Button>
 
           {/* Next action */}
           <button

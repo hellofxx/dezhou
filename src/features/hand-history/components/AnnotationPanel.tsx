@@ -5,6 +5,8 @@ import type { PlayerAction } from '@/shared/types/action';
 import { ActionType } from '@/shared/types/action';
 import { useHandHistoryStore } from '../store';
 import { MessageSquare, Save, Download } from 'lucide-react';
+import { Button } from '@/shared/components/ui/button';
+import { Textarea } from '@/shared/components/ui/textarea';
 
 interface AnnotationPanelProps {
   hand: HandHistory;
@@ -162,22 +164,23 @@ export function AnnotationPanel({ hand, currentStreet }: AnnotationPanelProps) {
         </div>
       )}
 
-      <textarea
+      <Textarea
         value={note}
         onChange={(e) => setNote(e.target.value)}
         placeholder={t('handHistory.annotation.placeholder', { street: currentStreet })}
-        className="w-full h-24 bg-[var(--walnut-raised)]/40 border border-[var(--walnut-border)] rounded-lg p-2 text-xs text-[var(--ivory)] placeholder:text-[var(--ivory-muted)] resize-none focus:outline-none focus:border-[var(--brass)]/50"
+        className="h-24 rounded-md bg-[var(--walnut-raised)]/40 text-xs resize-none"
       />
 
       <div className="flex items-center gap-2">
-        <button
+        <Button
           onClick={handleSave}
           disabled={!note.trim() && !existingNote}
-          className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-display font-semibold rounded-lg bg-[var(--brass-fill)] text-[var(--brass-fill-ink)] disabled:opacity-40 disabled:cursor-not-allowed hover:[background:var(--brass-fill-gradient-hover)] transition-colors"
+          size="sm"
+          className="h-auto px-3 py-1.5 text-xs gap-1.5 font-display"
         >
           <Save size={12} />
           {t('handHistory.annotation.save')}
-        </button>
+        </Button>
 
         {/* Export dropdown */}
         <div className="relative" ref={menuRef}>
