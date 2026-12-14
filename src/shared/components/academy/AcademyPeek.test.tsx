@@ -61,9 +61,8 @@ describe('AcademyPeek', () => {
       </AcademyPeek>,
     );
     const toggle = screen.getByRole('button', { name: /查看原文/ });
-    // ui/Button quiet 变体的结构类（bg-transparent + ivory-dim），焦点环走 FOCUS_RING 单源
-    expect(toggle.className).toContain('bg-transparent');
-    expect(toggle.className).toContain('text-[var(--ivory-dim)]');
+    // ui/Button quiet 变体走 .btn-quiet 单源，焦点环走 FOCUS_RING 单源
+    expect(toggle.className).toContain('btn-quiet');
     expect(toggle.className).toContain('focus-visible:ring-2');
     expect(toggle.querySelector('svg')).not.toBeNull();
   });

@@ -43,10 +43,9 @@ describe('Button', () => {
     expect(button.classList.contains('btn-brass')).toBe(false);
   });
 
-  it('variant="quiet" 使用透明底与安静字色，不套金属件', () => {
+  it('variant="quiet" 接设计系统 .btn-quiet 单源，不套金属件', () => {
     const button = render(<Button variant="quiet">跳过</Button>);
-    expect(button.classList.contains('bg-transparent')).toBe(true);
-    expect(button.classList.contains('text-[var(--ivory-dim)]')).toBe(true);
+    expect(button.classList.contains('btn-quiet')).toBe(true);
     expect(button.classList.contains('btn-brass')).toBe(false);
     expect(button.classList.contains('btn-metal')).toBe(false);
   });
