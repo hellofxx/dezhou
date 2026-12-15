@@ -121,7 +121,7 @@ export default function AppLayout() {
         aria-label={item.label}
         title={collapsed ? undefined : item.hint}
         className={cn(
-          'flex items-center gap-2.5 px-2.5 h-8 rounded-[var(--radius-sm)] text-[13px] transition-all duration-150 relative',
+          'flex items-center gap-2.5 px-2.5 h-8 rounded-sm text-[13px] transition-all duration-150 relative',
           active
             ? 'nav-item-active text-[var(--brass-bright)] font-medium'
             : 'text-[var(--ivory-dim)] hover:text-[var(--ivory)] hover:bg-[var(--walnut-light)]/40'
@@ -134,7 +134,7 @@ export default function AppLayout() {
         {!collapsed && <span className="truncate">{item.label}</span>}
         {/* 庄码 D（DESIGN.md §5.3）：展开态斜体 Fraunces；折叠态降级为黄铜小圆点避免与图标重叠 */}
         {active && !collapsed && (
-          <span aria-hidden="true" className="absolute right-2 w-[22px] h-[22px] rounded-full bg-gradient-to-br from-[var(--brass-bright)] to-[var(--brass)] flex items-center justify-center text-[10px] font-display font-bold italic text-[var(--primary-foreground)]">
+          <span aria-hidden="true" className="absolute right-2 size-5.5 rounded-full bg-gradient-to-br from-[var(--brass-bright)] to-[var(--brass)] flex items-center justify-center text-[11px] font-display font-bold italic text-[var(--primary-foreground)]">
             D
           </span>
         )}
@@ -176,7 +176,7 @@ export default function AppLayout() {
       {/* 跳过导航直达主内容（键盘用户首个可聚焦元素） */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-[200] focus:rounded-[var(--radius-sm)] focus:bg-[var(--brass)] focus:px-4 focus:py-2 focus:text-[var(--primary-foreground)] focus:font-semibold"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-[200] focus:rounded-sm focus:bg-[var(--brass)] focus:px-4 focus:py-2 focus:text-[var(--primary-foreground)] focus:font-semibold"
       >
         {t('common.a11y.skipToContent')}
       </a>
@@ -201,7 +201,7 @@ export default function AppLayout() {
           <button
             onClick={() => setCollapsed(!collapsed)}
             className={cn(
-              'flex items-center justify-center h-9 w-9 rounded-[var(--radius-sm)] hover:bg-[var(--walnut-light)] text-[var(--ivory-dim)] hover:text-[var(--brass-bright)] transition-colors',
+              'flex items-center justify-center h-9 w-9 rounded-sm hover:bg-[var(--walnut-light)] text-[var(--ivory-dim)] hover:text-[var(--brass-bright)] transition-colors',
               collapsed && 'mx-auto'
             )}
             aria-label={collapsed ? t('nav.expandSidebar') : t('nav.collapseSidebar')}
@@ -230,10 +230,10 @@ export default function AppLayout() {
         {/* Top bar — 胡桃梁：与侧边栏构成包住绿呢画布的 L 形木框（DESIGN.md §5.7） */}
         <header className="flex items-center room-shell-topbar h-12 md:h-[var(--topbar-h)] px-4 md:px-6 border-b border-[var(--walnut-border)] shrink-0 relative brass-rail">
           <div className="flex items-center gap-3 flex-1 min-w-0">
-            <span className="hidden sm:inline font-numeric text-[9px] uppercase tracking-[0.28em] text-[var(--brass-text)]">{section.index}</span>
+            <span className="hidden sm:inline font-numeric text-3xs uppercase tracking-[0.28em] text-[var(--brass-text)]">{section.index}</span>
             <span aria-hidden="true" className="hidden sm:block h-px w-6 bg-[var(--brass-deep)]/60" />
             {location.pathname !== '/' && section.label !== '' && (
-              <span className="hidden sm:inline font-numeric text-[9px] uppercase tracking-[0.28em] text-[var(--brass-text)]">
+              <span className="hidden sm:inline font-numeric text-3xs uppercase tracking-[0.28em] text-[var(--brass-text)]">
                 {section.label}
               </span>
             )}
@@ -252,7 +252,7 @@ export default function AppLayout() {
             onClick={toggleLanguage}
             disabled={switching}
             aria-label={t('nav.toggleLanguage')}
-            className="md:hidden flex items-center justify-center gap-1 px-2 py-1 min-h-[44px] min-w-[44px] rounded-[var(--radius-sm)] text-xs text-[var(--ivory-dim)] hover:text-[var(--brass-bright)] transition-colors disabled:opacity-50"
+            className="md:hidden flex items-center justify-center gap-1 px-2 py-1 min-h-11 min-w-11 rounded-sm text-xs text-[var(--ivory-dim)] hover:text-[var(--brass-bright)] transition-colors disabled:opacity-50"
           >
             <Globe size={14} className={cn('transition-transform', switching && 'animate-spin')} />
             <span className="font-numeric">{i18n.language === 'zh' ? 'EN' : '中'}</span>

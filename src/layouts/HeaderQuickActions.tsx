@@ -14,7 +14,7 @@ import { cn } from '@/shared/utils/cn';
 
 /** 图标入口共用样式：44px 命中区，颜色随 token（不写 display，避免与可见性类冲突） */
 const ACTION_CLASS =
-  'items-center justify-center min-h-[44px] min-w-[44px] rounded-[var(--radius-sm)] text-[var(--ivory-dim)] hover:text-[var(--brass-bright)] transition-colors';
+  'items-center justify-center min-h-11 min-w-11 rounded-sm text-[var(--ivory-dim)] hover:text-[var(--brass-bright)] transition-colors';
 
 type Visibility = 'always' | 'mobile';
 

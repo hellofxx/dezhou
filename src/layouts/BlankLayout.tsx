@@ -63,13 +63,13 @@ export default function BlankLayout() {
         label={t('common.ui.back')}
         variant="pill"
         size="md"
-        className="absolute top-4 left-4 z-10 gap-2 px-3 py-2 rounded-[var(--radius)] bg-[var(--surface-overlay)] hover:bg-[var(--surface-raised)] [&>svg]:text-[var(--brass-text)]"
+        className="absolute top-4 left-4 z-10 gap-2 px-3 py-2 rounded-md bg-[var(--surface-overlay)] hover:bg-[var(--surface-raised)] [&>svg]:text-[var(--brass-text)]"
       />
 
       {/* Keyboard hint button - top right */}
       <button
         onClick={() => setShortcutsOpen(true)}
-        className="absolute top-4 right-4 z-10 flex items-center justify-center gap-1.5 min-h-11 min-w-11 px-2.5 py-2 rounded-[var(--radius)] text-xs text-[var(--ivory-dim)] hover:text-[var(--ivory)] bg-[var(--surface-overlay)] hover:bg-[var(--surface-raised)] transition-colors"
+        className="absolute top-4 right-4 z-10 flex items-center justify-center gap-1.5 min-h-11 min-w-11 px-2.5 py-2 rounded-md text-xs text-[var(--ivory-dim)] hover:text-[var(--ivory)] bg-[var(--surface-overlay)] hover:bg-[var(--surface-raised)] transition-colors"
         title={t('common.shortcutsTitle')}
         aria-label={t('common.shortcutsTitle')}
       >
@@ -109,7 +109,7 @@ export default function BlankLayout() {
             {SHORTCUTS.map((s) => (
               <div key={s.key} className="flex items-center justify-between py-1.5">
                 <span className="text-sm text-[var(--ivory-muted)]">{t(s.action)}</span>
-                <kbd className="px-2 py-0.5 rounded-[var(--radius-sm)] bg-[var(--walnut-light)]/60 border border-[var(--walnut-border)] text-xs font-numeric text-[var(--ivory)]">
+                <kbd className="px-2 py-0.5 rounded-sm bg-[var(--walnut-light)]/60 border border-[var(--walnut-border)] text-xs font-numeric text-[var(--ivory)]">
                   {s.key}
                 </kbd>
               </div>

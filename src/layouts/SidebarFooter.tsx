@@ -36,7 +36,7 @@ export default function SidebarFooter({
             <button
               onClick={onToggleLanguage}
               disabled={switching}
-              className="flex items-center gap-1 min-h-11 min-w-11 px-3 py-1 rounded-[var(--radius-sm)] text-xs text-[var(--ivory-dim)] hover:text-[var(--brass-bright)] hover:bg-[var(--walnut-light)] transition-colors disabled:opacity-50"
+              className="flex items-center gap-1 min-h-11 min-w-11 px-3 py-1 rounded-sm text-xs text-[var(--ivory-dim)] hover:text-[var(--brass-bright)] hover:bg-[var(--walnut-light)] transition-colors disabled:opacity-50"
               aria-label={t('nav.toggleLanguage')}
             >
               <Globe size={14} className={cn('transition-transform', switching && 'animate-spin')} />
@@ -58,7 +58,7 @@ export default function SidebarFooter({
           <button
             onClick={onToggleLanguage}
             disabled={switching}
-            className="flex items-center justify-center w-full min-h-11 min-w-11 py-1 text-[10px] text-[var(--ivory-dim)] hover:text-[var(--brass-bright)] transition-colors disabled:opacity-50"
+            className="flex items-center justify-center w-full min-h-11 min-w-11 py-1 text-[11px] text-[var(--ivory-dim)] hover:text-[var(--brass-bright)] transition-colors disabled:opacity-50"
             aria-label={t('nav.toggleLanguage')}
           >
             <Globe size={14} className={cn('transition-transform', switching && 'animate-spin')} />

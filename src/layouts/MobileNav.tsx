@@ -14,7 +14,7 @@ import { isCourseSectionPath } from './navSections';
 
 /** 底栏项共用样式：图标 + 截断文字，44px 命中区；标签 11px（功能性微文字下限，DESIGN.md §3.3） */
 const ITEM_CLASS =
-  'flex flex-col items-center justify-center gap-0.5 px-2 py-1 min-h-[44px] min-w-[44px] text-[11px] transition-colors';
+  'flex flex-col items-center justify-center gap-0.5 px-2 py-1 min-h-11 min-w-11 text-[11px] transition-colors';
 
 interface MobileNavEntry {
   label: string;
@@ -38,7 +38,7 @@ export default function MobileNav() {
 
   return (
     <nav
-      className="md:hidden fixed bottom-0 left-0 right-0 z-50 walnut-panel border-t border-[var(--walnut-border)] safe-area-bottom pb-[env(safe-area-inset-bottom,0px)]"
+      className="md:hidden fixed bottom-0 left-0 right-0 z-50 walnut-surface border-t border-[var(--walnut-border)] safe-area-bottom pb-[env(safe-area-inset-bottom,0px)]"
       aria-label={t('nav.mobileNavAria')}
     >
       <ul className="flex items-center justify-around h-14">
