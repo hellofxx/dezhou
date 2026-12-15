@@ -356,7 +356,7 @@
   display: flex; align-items: center; justify-content: center;
   width: 32px; height: 32px;
   border-radius: 50%;
-  background: var(--walnut);
+  background: var(--quick-path-num-bg);
   border: 1.5px solid var(--brass-dark);
   color: var(--brass-bright);
   font-family: var(--font-display);
@@ -417,8 +417,8 @@
   display: flex; flex-direction: column; gap: 8px;
   padding: 14px 16px;
   border-radius: 10px;
-  background: linear-gradient(135deg, rgba(38,28,16,0.75) 0%, rgba(28,20,12,0.85) 100%);
-  border: 1px solid color-mix(in srgb, var(--brass) 12%, transparent);
+  background: var(--concept-card-bg);
+  border: 1px solid var(--concept-card-border);
   transition: border-color var(--poker-duration-fast) var(--poker-ease-standard),
               transform var(--poker-duration-fast) var(--poker-ease-standard),
               box-shadow var(--poker-duration-fast) var(--poker-ease-standard);
@@ -455,7 +455,7 @@
 }
 .concept-card-body {
   font-size: 12px; line-height: 1.6;
-  color: var(--ivory-muted);
+  color: var(--concept-card-body-color);
   margin: 0;
 }
 
@@ -465,15 +465,15 @@
   gap: 8px;
 }
 .faq-item {
-  border-left: 2px solid var(--walnut-border);
+  border-left: 2px solid var(--faq-item-border);
   border-radius: 0 8px 8px 0;
-  background: linear-gradient(180deg, rgba(38,28,16,0.7) 0%, rgba(28,20,12,0.85) 100%);
+  background: var(--faq-item-bg);
   overflow: hidden;
   transition: border-left-color var(--poker-duration-fast) var(--poker-ease-standard),
               background var(--poker-duration-fast) var(--poker-ease-standard);
 }
-.faq-item:hover { border-left-color: var(--brass-dark); }
-.faq-item.open { border-left-color: var(--brass); background: linear-gradient(180deg, rgba(38,28,16,0.85) 0%, rgba(28,20,12,0.95) 100%); }
+.faq-item:hover { border-left-color: var(--faq-item-hover-border); }
+.faq-item.open { border-left-color: var(--faq-item-open-border); background: var(--faq-item-open-bg); }
 .faq-item-button {
   display: flex; align-items: center; gap: 12px;
   width: 100%;
@@ -518,7 +518,7 @@
 .faq-item-panel {
   padding: 0 14px 14px 50px;
   font-size: 12px;
-  color: var(--ivory-muted);
+  color: var(--faq-item-panel-color);
   line-height: 1.7;
 }
 
@@ -551,24 +551,6 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-
-/* ---- Help Light Theme ---- */
-html[data-theme="light"] .puzzle-card {
-  border-color: color-mix(in srgb, var(--brass) 18%, transparent);
-}
-html[data-theme="light"] .concept-card {
-  background: linear-gradient(135deg, rgba(240,233,214,0.7) 0%, rgba(228,218,194,0.85) 100%);
-  border-color: color-mix(in srgb, var(--brass) 18%, transparent);
-}
-html[data-theme="light"] .concept-card-body { color: rgba(40,32,18,0.72); }
-html[data-theme="light"] .faq-item {
-  background: linear-gradient(180deg, rgba(240,233,214,0.7) 0%, rgba(228,218,194,0.85) 100%);
-  border-left-color: color-mix(in srgb, var(--brass) 18%, transparent);
-}
-html[data-theme="light"] .faq-item:hover { border-left-color: color-mix(in srgb, var(--brass) 40%, transparent); }
-html[data-theme="light"] .faq-item.open { border-left-color: var(--brass-deep); }
-html[data-theme="light"] .faq-item-panel { color: rgba(40,32,18,0.7); }
-html[data-theme="light"] .quick-path-node-num { background: var(--stable-ivory); }
 
 /* ---- Help Responsive ---- */
 @media (max-width: 767px) {

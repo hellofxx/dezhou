@@ -12,8 +12,8 @@
 .path-banner-title { font-family: var(--font-display); font-size: 18px; font-weight: 600; font-variation-settings: 'opsz' 144; }
 .path-banner-sub { font-size: 12px; opacity: 0.75; margin-top: 3px; }
 .path-pills { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
-.path-pill { padding: 5px 12px; border-radius: 4px; font-size: 11px; font-weight: 600; background: rgba(26,19,8,0.08); color: #3a2810; border: 1px solid rgba(26,19,8,0.12); cursor: pointer; transition: all 0.15s; } /* token: #3a2810 ≈ --walnut dark variant */
-.path-pill:hover { background: rgba(26,19,8,0.15); }
+.path-pill { padding: 5px 12px; border-radius: 4px; font-size: 11px; font-weight: 600; background: color-mix(in srgb, var(--brass-fill-ink) 8%, transparent); color: var(--brass-fill-ink); border: 1px solid color-mix(in srgb, var(--brass-fill-ink) 12%, transparent); cursor: pointer; transition: all 0.15s; }
+.path-pill:hover { background: color-mix(in srgb, var(--brass-fill-ink) 15%, transparent); }
 .path-pill.active { background: var(--stable-ink); color: var(--brass-fill); border-color: var(--stable-ink); }
 
 /* ---- Course Card ---- */
@@ -67,7 +67,7 @@
 /* ---- Puzzle Card ---- */
 .puzzle-card {
   background: var(--hero-surface-gradient);
-  border: 1px solid var(--walnut-raised); border-radius: 10px; padding: 18px; /* token: #2d2214 ≈ --walnut-raised */
+  border: 1px solid var(--puzzle-card-border); border-radius: 10px; padding: 18px;
   transition: all 0.2s; cursor: pointer; position: relative; overflow: hidden;
 }
 .puzzle-card:hover { transform: translateY(-2px); border-color: var(--walnut-border); box-shadow: 0 8px 20px rgba(0,0,0,0.4); }
@@ -104,6 +104,12 @@
 .theme-diff-pill.beginner { color: var(--sage-text); border-color: color-mix(in srgb, var(--sage) 35%, transparent); background: color-mix(in srgb, var(--sage) 10%, transparent); }
 .theme-diff-pill.intermediate { color: var(--brass-bright); border-color: color-mix(in srgb, var(--brass-bright) 35%, transparent); background: color-mix(in srgb, var(--brass-bright) 10%, transparent); }
 .theme-diff-pill.advanced { color: var(--clay-text); border-color: color-mix(in srgb, var(--clay) 40%, transparent); background: color-mix(in srgb, var(--clay) 12%, transparent); }
+
+/* Soft marble sheen on the puzzle hero (tokenized; adapts to light theme) */
+.puzzle-sheen {
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--ivory) 3%, transparent) 0%, transparent 70%);
+  pointer-events: none;
+}
 
 /* =========================================================
    Puzzle Hero（2026-08-10）— 签名元素「翻开的谜题牌」
@@ -218,7 +224,7 @@
 .puzzle-face-suit { font-size: 17px; color: var(--stable-ink); font-weight: 600; }
 .puzzle-face-date {
   font-family: var(--font-mono); font-size: 11px;
-  color: #6e6553; letter-spacing: 0.06em;
+  color: var(--plaque-ink-muted); letter-spacing: 0.06em;
   font-variant-numeric: tabular-nums;
 }
 .puzzle-face-center {
@@ -240,7 +246,7 @@
 }
 .puzzle-face-label {
   font-size: 8px; font-weight: 700; text-transform: uppercase;
-  letter-spacing: 0.28em; color: #6e6553;
+  letter-spacing: 0.28em; color: var(--plaque-ink-muted);
   white-space: nowrap;
 }
 

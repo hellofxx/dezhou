@@ -388,11 +388,11 @@
   align-items: center;
   gap: 2px;
   border-radius: 8px;
-  border: 1px solid #b9a06a;
-  background-color: #efe5cd;
-  background-image: var(--paper-noise), linear-gradient(180deg, #f8f2e2, #e9dfc6);
+  border: 1px solid color-mix(in srgb, var(--brass) 55%, transparent);
+  background-color: var(--paper);
+  background-image: var(--paper-noise), linear-gradient(180deg, var(--stable-ivory), var(--grad-plaque));
   background-size: 160px 160px, auto;
-  color: #2a2113;
+  color: var(--stable-ink);
   box-shadow:
     0 10px 22px rgba(10, 8, 4, 0.45),
     inset 0 1px 0 rgba(255, 248, 230, 0.9),
@@ -412,7 +412,7 @@
   font-size: 9px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #6e6350;
+  color: var(--plaque-ink-muted);
 }
 
 .arena-plaque-sub {
@@ -421,7 +421,7 @@
   gap: 4px;
   font-size: 10px;
   font-weight: 600;
-  color: #4f452f;
+  color: var(--paper-ink-dim);
 }
 
 .arena-eyebrow {

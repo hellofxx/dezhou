@@ -163,6 +163,8 @@
   /* Stable anchors — theme-independent values for surfaces & text that must
      never flip with the light theme (text on brass fills / ivory plaque). */
   --stable-ink: #2a2113;      /* deep brown ink on brass & ivory surfaces */
+  --plaque-ink-muted: #6e6553; /* ivory plaque / paper face label ink (physical, theme-invariant) */
+  --frost-chip-ink: #2c4f5e;   /* frost freeze-chip ink (physical, theme-invariant) */
   --stable-ivory: #f8f2e2;    /* ivory plaque surface (dark text on top) */
 
   /* === Room shell layer — 牌室木纹壳层与密度（sidebar / topbar / rail） === */
@@ -188,6 +190,25 @@
     var(--walnut-raised) 82%,
     color-mix(in srgb, var(--walnut) 72%, var(--stable-ink)) 100%
   );
+
+  /* === Component surfaces (theme-adaptive; light overrides in light-theme.css) === */
+  --puzzle-card-border: var(--walnut-raised);
+  --concept-card-bg: linear-gradient(135deg, rgba(38,28,16,0.75) 0%, rgba(28,20,12,0.85) 100%);
+  --concept-card-border: color-mix(in srgb, var(--brass) 12%, transparent);
+  --concept-card-body-color: var(--ivory-muted);
+  --faq-item-bg: linear-gradient(180deg, rgba(38,28,16,0.7) 0%, rgba(28,20,12,0.85) 100%);
+  --faq-item-border: var(--walnut-border);
+  --faq-item-hover-border: var(--brass-dark);
+  --faq-item-open-border: var(--brass);
+  --faq-item-open-bg: linear-gradient(180deg, rgba(38,28,16,0.85) 0%, rgba(28,20,12,0.95) 100%);
+  --faq-item-panel-color: var(--ivory-muted);
+  --quick-path-num-bg: var(--walnut);
+  --module-card-bg: linear-gradient(135deg, rgba(38,28,16,0.8) 0%, rgba(28,20,12,0.9) 100%);
+  --module-card-border: color-mix(in srgb, var(--brass) 12%, transparent);
+  --rec-item-bg: rgba(30,22,12,0.5);
+  --streak-rail-bg: linear-gradient(90deg, color-mix(in srgb, var(--brass) 6%, transparent) 0%, rgba(38,28,16,0.5) 40%, rgba(38,28,16,0.5) 60%, rgba(127,184,131,0.05) 100%);
+  --first-visit-banner-bg: linear-gradient(120deg, color-mix(in srgb, var(--brass) 12%, transparent) 0%, color-mix(in srgb, var(--walnut) 42%, transparent) 55%, color-mix(in srgb, var(--felt-deep) 25%, transparent) 100%);
+  --rp-metric-bg: rgba(0,0,0,0.18);
 
   /* === Semantic room layer — 组件只读这一层；light 主题只改 primitive === */
   --room-page: var(--felt-deep);
@@ -243,6 +264,7 @@
   --shadow-brass-glow-dot: 0 0 6px color-mix(in srgb, var(--brass) 60%, transparent);
   --shadow-brass-btn: 0 3px 10px color-mix(in srgb, var(--brass) 25%, transparent), inset 0 1px 0 rgba(255, 240, 200, 0.55);
   --shadow-clay-glow-sm: 0 0 8px rgba(168, 56, 56, 0.5);
+  --shadow-success-glow-sm: 0 0 12px rgba(127, 184, 131, 0.4);
   --shadow-sage-glow-sm: 0 0 8px rgba(107, 142, 122, 0.5);
 
   /* === Scene & fill tokens — dark 值 = 既有实现；light 只换这一层 === */

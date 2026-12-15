@@ -1,3 +1,16 @@
+.content-copy {
+  font-size: 0.875rem;
+  line-height: 1.625;
+  color: var(--ivory-dim);
+  white-space: pre-line;
+}
+
+.bootstrap-error {
+  padding: 2rem;
+  text-align: center;
+  color: var(--danger);
+}
+
 body {
   background-color: var(--background);
   color: var(--text-primary);
@@ -98,9 +111,9 @@ body::after {
     radial-gradient(ellipse 100% 60% at 50% 100%, rgba(0, 0, 0, 0.28) 0%, transparent 60%);
 }
 
-/* Walnut panel — the sidebar/rail surface, with a faint vertical
-   grain via layered gradients. Restrained, not decorative. */
-.walnut-panel {
+/* Walnut surface — room shell / mobile nav texture layer.
+   Page panels use the canonical .panel component class instead. */
+.walnut-surface {
   background-color: var(--walnut);
   background-image:
     linear-gradient(180deg, rgba(255, 220, 170, 0.025) 0%, transparent 100%),

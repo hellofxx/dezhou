@@ -132,15 +132,4 @@ html[data-theme="light"] .felt-ambient {
     radial-gradient(ellipse 100% 60% at 50% 100%, rgba(120,95,45,0.07) 0%, transparent 60%);
 }
 
-/* The green poker tables (.felt-arena / .mini-felt / .scenario-card) keep
-   their dark felt — a green table in a bright room is realistic. */
-html[data-theme="light"] .module-card {
-  background: linear-gradient(135deg, var(--felt) 0%, var(--felt-raised) 100%);
-  border-color: color-mix(in srgb, var(--brass) 18%, transparent);
-}
-html[data-theme="light"] .rec-item {
-  background: rgba(240,233,214,0.7);
-}
-html[data-theme="light"] .streak-rail {
-  background: linear-gradient(90deg, color-mix(in srgb, var(--brass) 8%, transparent) 0%, rgba(238,231,212,0.6) 40%, rgba(238,231,212,0.6) 60%, rgba(47,107,58,0.07) 100%);
-}
+/* Physical objects (.felt-arena / .mini-felt / .scenario-card / card backs) keep their dark felt. */

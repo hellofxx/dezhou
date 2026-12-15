@@ -49,7 +49,7 @@
 .rp-plaque-label {
   display: block;
   font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em;
-  color: #6e6553; margin-top: 3px; font-weight: 600;
+  color: var(--plaque-ink-muted); margin-top: 3px; font-weight: 600;
 }
 .rp-metrics { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; min-width: 0; }
 .rp-metric {
@@ -57,7 +57,7 @@
   padding: 6px;
   border-radius: var(--poker-radius-md);
   border: 1px solid var(--walnut-border);
-  background: rgba(0,0,0,0.18);
+  background: var(--rp-metric-bg);
   min-width: 0;
 }
 .rp-metric-icon {
@@ -156,10 +156,7 @@
 /* 深色默认：brass 引导光 + walnut→felt 递进；light 主题单独浅色适配 */
 .first-visit-banner {
   border-left: 3px solid var(--brass);
-  background: linear-gradient(120deg,
-    color-mix(in srgb, var(--brass) 12%, transparent) 0%,
-    color-mix(in srgb, var(--walnut) 42%, transparent) 55%,
-    color-mix(in srgb, var(--felt-deep) 25%, transparent) 100%);
+  background: var(--first-visit-banner-bg);
 }
 .first-visit-banner-icon {
   background: radial-gradient(circle at 30% 30%,
@@ -167,14 +164,4 @@
     color-mix(in srgb, var(--brass) 12%, transparent));
   border: 1px solid color-mix(in srgb, var(--brass) 40%, transparent);
 }
-html[data-theme="light"] .first-visit-banner {
-  background: linear-gradient(120deg,
-    color-mix(in srgb, var(--brass) 12%, transparent) 0%,
-    color-mix(in srgb, var(--walnut-border) 40%, transparent) 55%,
-    color-mix(in srgb, var(--felt-light) 20%, transparent) 100%);
-}
 
-/* Light theme — 战绩牌匾指标块浅色化（parchment 房间） */
-html[data-theme="light"] .rp-metric {
-  background: rgba(240,233,214,0.7);
-}

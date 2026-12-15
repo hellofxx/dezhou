@@ -355,7 +355,7 @@
 .plaque-sm .casino-plaque-value { font-size: 18px; }
 .casino-plaque-label {
   font-size: 8px; text-transform: uppercase; letter-spacing: 0.18em;
-  color: #6e6553; margin-top: 3px; font-weight: 600; /* token: ≈ --ivory-muted darker variant */
+  color: var(--plaque-ink-muted); margin-top: 3px; font-weight: 600;
 }
 .casino-plaque-sub {
   font-family: var(--font-mono); font-size: 9px; color: var(--ivory-muted); margin-top: 2px;
@@ -365,7 +365,7 @@
 .streak-rail {
   display: flex; align-items: center; gap: 18px;
   padding: 12px 18px; border-radius: 10px;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--brass) 6%, transparent) 0%, rgba(38,28,16,0.5) 40%, rgba(38,28,16,0.5) 60%, rgba(127,184,131,0.05) 100%);
+  background: var(--streak-rail-bg);
   border: 1px solid color-mix(in srgb, var(--brass) 12%, transparent);
 }
 .streak-rail-item { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
@@ -395,7 +395,7 @@
   width: 28px; height: 28px; border-radius: 50%;
   background: radial-gradient(circle at 35% 35%, var(--grad-frost-light), var(--poker-frost) 55%, var(--poker-frost-deep) 100%); /* UI-10 token 化 */
   display: inline-flex; align-items: center; justify-content: center;
-  color: #2c4f5e; font-weight: 700; /* token: frost deep text */
+  color: var(--frost-chip-ink); font-weight: 700;
   box-shadow: 0 0 8px rgba(168,196,207,0.35), inset 0 1px 1px rgba(255,255,255,0.4);
   position: relative;
 }
@@ -481,7 +481,7 @@
 .rec-item {
   display: flex; align-items: center; gap: 10px;
   padding: 10px 10px 10px 12px; border-radius: 8px;
-  background: rgba(30,22,12,0.5); border: 1px solid color-mix(in srgb, var(--brass) 8%, transparent);
+  background: var(--rec-item-bg); border: 1px solid color-mix(in srgb, var(--brass) 8%, transparent);
   border-left: 3px solid var(--rec-accent, var(--brass));
   transition: all 0.2s ease;
 }
@@ -494,8 +494,8 @@
 .module-card {
   display: flex; align-items: center; gap: 12px;
   padding: 14px 16px; border-radius: 10px;
-  background: linear-gradient(135deg, rgba(38,28,16,0.8) 0%, rgba(28,20,12,0.9) 100%);
-  border: 1px solid color-mix(in srgb, var(--brass) 12%, transparent);
+  background: var(--module-card-bg);
+  border: 1px solid var(--module-card-border);
   text-align: left; cursor: pointer; text-decoration: none;
   transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
   position: relative; overflow: hidden;
@@ -671,8 +671,8 @@
 /* 象牙铭牌是纸面物件，内部文字回到深墨 */
 .felt-arena-stats .casino-plaque {
   --ivory: var(--stable-ink);
-  --ivory-dim: #4f452f;
-  --ivory-muted: #6e6553;
+  --ivory-dim: var(--paper-ink-dim);
+  --ivory-muted: var(--plaque-ink-muted);
   --brass: var(--brass-deep);
   --brass-bright: var(--brass-deep);
 }
