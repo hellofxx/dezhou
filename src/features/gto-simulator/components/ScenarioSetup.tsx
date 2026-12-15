@@ -66,9 +66,9 @@ export function ScenarioSetup({ onStart }: ScenarioSetupProps) {
                 onClick={() => setExploitMode(false)}
                 aria-pressed={!exploitMode}
                 className={cn(
-                  'flex-1 px-4 py-2 rounded-lg text-sm font-display font-medium transition-all border',
+                  'flex-1 px-4 py-2 rounded-lg text-sm font-display font-medium transition-all border max-md:min-h-11',
                   !exploitMode
-                    ? 'bg-[var(--brass-fill)] text-[var(--brass-fill-ink)]'
+                    ? 'border-[var(--brass)]/50 bg-[var(--brass)]/15 text-[var(--brass-bright)]'
                     : 'bg-[var(--walnut-raised)]/40 border-transparent text-[var(--ivory-dim)] hover:bg-[var(--walnut-raised)]'
                 )}
               >
@@ -78,7 +78,7 @@ export function ScenarioSetup({ onStart }: ScenarioSetupProps) {
                 onClick={() => setExploitMode(true)}
                 aria-pressed={exploitMode}
                 className={cn(
-                  'flex-1 px-4 py-2 rounded-lg text-sm font-display font-medium transition-all border',
+                  'flex-1 px-4 py-2 rounded-lg text-sm font-display font-medium transition-all border max-md:min-h-11',
                   exploitMode
                     ? 'bg-[var(--sage)]/20 border-[var(--sage)] text-[var(--sage-text)]'
                     : 'bg-[var(--walnut-raised)]/40 border-transparent text-[var(--ivory-dim)] hover:bg-[var(--walnut-raised)]'
@@ -107,7 +107,7 @@ export function ScenarioSetup({ onStart }: ScenarioSetupProps) {
                       onClick={() => setSelectedOpponent(id)}
                       aria-pressed={selectedOpponent === id}
                       className={cn(
-                        'px-3 py-2 rounded-lg text-sm font-display font-medium transition-all border text-center',
+                        'px-3 py-2 rounded-lg text-sm font-display font-medium transition-all border text-center max-md:min-h-11 max-md:min-w-11',
                         selectedOpponent === id
                           ? 'border-[var(--brass)] bg-[var(--brass)]/15 text-[var(--brass-bright)]'
                           : 'border-[var(--walnut-border)]/40 bg-[var(--walnut-raised)]/40 text-[var(--ivory-dim)] hover:bg-[var(--walnut-raised)]'
@@ -153,11 +153,11 @@ export function ScenarioSetup({ onStart }: ScenarioSetupProps) {
                   onClick={() => handleVariantChange(v.value)}
                   aria-pressed={config.gameVariant === v.value}
                   className={cn(
-                    'flex-1 px-4 py-2 rounded-lg text-sm font-display font-medium transition-all border',
+                    'flex-1 px-4 py-2 rounded-lg text-sm font-display font-medium transition-all border max-md:min-h-11',
                     config.gameVariant === v.value
                       ? v.value === 'short-deck'
                         ? 'bg-[var(--sage)]/20 border-[var(--sage)] text-[var(--sage-text)]'
-                        : 'bg-[var(--brass-fill)] text-[var(--brass-fill-ink)]'
+                        : 'border-[var(--brass)]/50 bg-[var(--brass)]/15 text-[var(--brass-bright)]'
                       : 'bg-[var(--walnut-raised)]/40 border-transparent text-[var(--ivory-dim)] hover:bg-[var(--walnut-raised)]'
                   )}
                 >
@@ -181,10 +181,10 @@ export function ScenarioSetup({ onStart }: ScenarioSetupProps) {
                   onClick={() => setConfig({ gameType: gt.value })}
                   aria-pressed={config.gameType === gt.value}
                   className={cn(
-                    'px-4 py-2 rounded-lg text-sm font-display font-medium transition-all',
+                    'border px-4 py-2 rounded-lg text-sm font-display font-medium transition-all max-md:min-h-11',
                     config.gameType === gt.value
-                      ? 'bg-[var(--brass-fill)] text-[var(--brass-fill-ink)]'
-                      : 'bg-[var(--walnut-raised)]/40 text-[var(--ivory-dim)] hover:bg-[var(--walnut-raised)]'
+                      ? 'border-[var(--brass)]/50 bg-[var(--brass)]/15 text-[var(--brass-bright)]'
+                      : 'border-transparent bg-[var(--walnut-raised)]/40 text-[var(--ivory-dim)] hover:bg-[var(--walnut-raised)]'
                   )}
                 >
                   {t(gt.label)}
@@ -227,7 +227,7 @@ export function ScenarioSetup({ onStart }: ScenarioSetupProps) {
                   onClick={() => setConfig({ position: pos })}
                   aria-pressed={config.position === pos}
                   className={cn(
-                    'px-3 py-1.5 rounded-lg text-sm font-display font-bold transition-all',
+                    'px-3 py-1.5 rounded-lg text-sm font-display font-bold transition-all max-md:min-h-11 max-md:min-w-11',
                     config.position === pos
                       ? 'bg-[var(--position-selected-bg)] text-[var(--position-selected-ink)]'
                       : 'bg-[var(--walnut-raised)]/40 text-[var(--ivory-dim)] hover:bg-[var(--walnut-raised)]'
@@ -253,10 +253,10 @@ export function ScenarioSetup({ onStart }: ScenarioSetupProps) {
                   }}
                   aria-pressed={config.playerCount === count}
                   className={cn(
-                    'px-4 py-2 rounded-lg text-sm font-display font-medium transition-all',
+                    'border px-4 py-2 rounded-lg text-sm font-display font-medium transition-all max-md:min-h-11',
                     config.playerCount === count
-                      ? 'bg-[var(--brass-fill)] text-[var(--brass-fill-ink)]'
-                      : 'bg-[var(--walnut-raised)]/40 text-[var(--ivory-dim)] hover:bg-[var(--walnut-raised)]'
+                      ? 'border-[var(--brass)]/50 bg-[var(--brass)]/15 text-[var(--brass-bright)]'
+                      : 'border-transparent bg-[var(--walnut-raised)]/40 text-[var(--ivory-dim)] hover:bg-[var(--walnut-raised)]'
                   )}
                 >
                   {count}-max
@@ -275,7 +275,7 @@ export function ScenarioSetup({ onStart }: ScenarioSetupProps) {
                   onClick={() => setConfig({ difficulty: d.value })}
                   aria-pressed={config.difficulty === d.value}
                   className={cn(
-                    'flex-1 px-3 py-2 rounded-lg text-sm transition-all text-center border',
+                    'flex-1 px-3 py-2 rounded-lg text-sm transition-all text-center border max-md:min-h-11',
                     config.difficulty === d.value
                       ? 'bg-[var(--brass)]/15 border-[var(--brass)]/50 text-[var(--brass-bright)] font-display font-bold'
                       : 'bg-[var(--walnut-raised)]/40 border-[var(--walnut-border)]/40 text-[var(--ivory-dim)] hover:bg-[var(--walnut-raised)]'
@@ -298,10 +298,10 @@ export function ScenarioSetup({ onStart }: ScenarioSetupProps) {
                   onClick={() => setConfig({ scenarioCount: count })}
                   aria-pressed={config.scenarioCount === count}
                   className={cn(
-                    'px-4 py-2 rounded-lg text-sm font-display font-medium font-numeric transition-all',
+                    'border px-4 py-2 rounded-lg text-sm font-display font-medium font-numeric transition-all max-md:min-h-11 max-md:min-w-11',
                     config.scenarioCount === count
-                      ? 'bg-[var(--brass-fill)] text-[var(--brass-fill-ink)]'
-                      : 'bg-[var(--walnut-raised)]/40 text-[var(--ivory-dim)] hover:bg-[var(--walnut-raised)]'
+                      ? 'border-[var(--brass)]/50 bg-[var(--brass)]/15 text-[var(--brass-bright)]'
+                      : 'border-transparent bg-[var(--walnut-raised)]/40 text-[var(--ivory-dim)] hover:bg-[var(--walnut-raised)]'
                   )}
                 >
                   {count}

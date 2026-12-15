@@ -40,14 +40,14 @@ export default function GTOSimulatorHome() {
         <Button variant="bare"
           onClick={() => setTab('setup')}
           aria-pressed={tab === 'setup'}
-          className={`pill flex-1 ${tab === 'setup' ? 'active' : ''}`}
+          className={`pill flex-1 ${tab === 'setup' ? 'active-soft' : ''}`}
         >
           {t('gto.home.tabSetup')}
         </Button>
         <Button variant="bare"
           onClick={() => setTab('spot')}
           aria-pressed={tab === 'spot'}
-          className={`pill flex-1 ${tab === 'spot' ? 'active' : ''}`}
+          className={`pill flex-1 ${tab === 'spot' ? 'active-soft' : ''}`}
         >
           {t('gto.home.tabSpot')}
         </Button>
