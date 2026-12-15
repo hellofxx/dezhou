@@ -135,8 +135,7 @@ export default function AppLayout() {
         {!collapsed && <span className="truncate">{item.label}</span>}
         {/* 庄码 D（DESIGN.md §5.3）：展开态斜体 Fraunces；折叠态降级为黄铜小圆点避免与图标重叠 */}
         {active && !collapsed && (
-          <span aria-hidden="true" className="absolute right-2 size-5.5 rounded-full bg-gradient-to-br from-[var(--brass-bright)] to-[var(--brass)] flex items-center justify-center text-[11px] font-display font-bold italic text-[var(--primary-foreground)] after:content-['D']">
-          </span>
+          <span aria-hidden="true" className="absolute right-2 size-5.5 rounded-full bg-gradient-to-br from-[var(--brass-bright)] to-[var(--brass)] flex items-center justify-center text-[11px] font-display font-bold italic text-[var(--primary-foreground)] after:content-['D']" />
         )}
         {active && collapsed && (
           <span aria-hidden="true" className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-[3px] h-[3px] rounded-full bg-[var(--brass)]" />
@@ -199,9 +198,7 @@ export default function AppLayout() {
               </span>
             )}
           </div>
-          <Button
-            variant="bare"
-            type="button"
+          <Button variant="bare" type="button"
             onClick={() => setCollapsed(!collapsed)}
             className={cn(
               'flex items-center justify-center h-9 w-9 rounded-sm hover:bg-[var(--walnut-light)] text-[var(--ivory-dim)] hover:text-[var(--brass-bright)] transition-colors',
@@ -251,9 +248,7 @@ export default function AppLayout() {
             </div>
           )}
           {/* Mobile language toggle */}
-          <Button
-            variant="bare"
-            type="button"
+          <Button variant="bare" type="button"
             onClick={toggleLanguage}
             disabled={switching}
             aria-label={`${t('nav.toggleLanguage')} ${i18n.language === 'zh' ? 'EN' : '中'}`}

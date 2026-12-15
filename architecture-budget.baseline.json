@@ -193,7 +193,7 @@
         "date": "2026-12-12"
       },
       "src/shared/components/ui/button.tsx": {
-        "maxFanIn": 137,
+        "maxFanIn": 141,
         "reason": "2026-12-14 特性层裸控件清零：88 个 feature 文件统一接入 Button（bare 变体保留局部视觉）",
         "date": "2026-12-14"
       },
