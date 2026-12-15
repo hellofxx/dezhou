@@ -26,12 +26,12 @@
     border-radius: 50% / 40% !important;
     gap: 2px !important;
     box-shadow:
-      inset 0 0 40px rgba(0,0,0,0.55),
+      inset 0 0 40px rgba(10,8,4,0.55),
       inset 0 0 0 5px var(--grad-walnut-dark-2),
       inset 0 0 0 6px var(--walnut-border),
       inset 0 0 0 7px color-mix(in srgb, var(--brass) 8%, transparent),
-      0 6px 18px rgba(0,0,0,0.5),
-      0 12px 26px rgba(0,0,0,0.35);
+      0 6px 18px rgba(10,8,4,0.5),
+      0 12px 26px rgba(10,8,4,0.35);
   }
   .felt-arena::before { inset: 0 !important; }
   .felt-arena::after { inset: 5px !important; border-radius: 50% / 40%; }
@@ -45,8 +45,8 @@
   .felt-arena-stats > * { min-height: 56px; }
   .felt-arena-stats .plaque-sm { min-width: 62px; padding: 5px 6px; }
   .felt-arena-stats .plaque-sm .casino-plaque-value { font-size: 15px; }
-  .felt-arena-stats .plaque-sm .casino-plaque-label { font-size: 6.5px; letter-spacing: 0.1em; }
-  .felt-arena-stats .plaque-sm .casino-plaque-sub { font-size: 7.5px; }
+  .felt-arena-stats .plaque-sm .casino-plaque-label { font-size: 11px; letter-spacing: 0.1em; }
+  .felt-arena-stats .plaque-sm .casino-plaque-sub { font-size: 11px; }
   .felt-arena-stats .daily-progress-chip { min-width: 70px; padding: 5px 8px; align-items: center; }
   .felt-arena-stats .daily-progress-chip > div { text-align: center; }
   .felt-arena-stats .progress-track { width: 44px !important; }
@@ -54,7 +54,7 @@
   /* Motto */
   .motto-engraved { gap: 5px; margin-top: 2px; }
   .motto-line { flex-basis: 16px; max-width: 22px; }
-  .motto-text { font-size: 8px; letter-spacing: 0.08em; }
+  .motto-text { font-size: 11px; letter-spacing: 0.08em; }
 
   /* Hero compression: hide the ornamental suit row on phones */
   .felt-suit-row { display: none !important; }
@@ -65,7 +65,7 @@
   }
 
   /* Section eyebrow */
-  .section-eyebrow { font-size: 8px; letter-spacing: 0.16em; margin-bottom: 4px; }
+  .section-eyebrow { font-size: 10px; letter-spacing: 0.16em; margin-bottom: 4px; }
 
   /* Streak rail: compact */
   .streak-rail {
@@ -89,8 +89,8 @@
     border-radius: 4px;
     min-width: 0;
   }
-  .streak-rail-dots .streak-dot span { font-size: 8px !important; }
-  .streak-rail-dots .streak-dot em { font-size: 6px !important; }
+  .streak-rail-dots .streak-dot span { font-size: 11px !important; }
+  .streak-rail-dots .streak-dot em { font-size: 11px !important; }
   .streak-rail-divider { height: 18px; margin: 0 2px; }
   .freeze-chip { width: 22px !important; height: 22px !important; }
 
@@ -138,15 +138,15 @@
   .feedback-grade { padding: 8px 10px; gap: 6px; font-size: 11px; }
   .feedback-grade .grade-emoji { font-size: 13px; }
   .feedback-grade .grade-label { font-size: 11px; }
-  .feedback-grade .grade-ev { font-size: 10px; }
-  .feedback-grade .grade-desc { font-size: 10px; }
+  .feedback-grade .grade-ev { font-size: 11px; }
+  .feedback-grade .grade-desc { font-size: 11px; }
 
   /* Pills */
-  .pill { padding: 5px 10px; font-size: 10px; min-height: 30px; }
+  .pill { padding: 5px 10px; font-size: 11px; min-height: 44px; }
 
   /* Equity bar */
   .equity-bar { height: 26px; }
-  .equity-segment { font-size: 10px; }
+  .equity-segment { font-size: 11px; }
 
   /* Rec items */
   .rec-item { padding: 8px 10px; gap: 6px; border-radius: 6px; }
@@ -164,41 +164,41 @@
   .path-banner-title { font-size: 15px; }
   .path-banner-sub { font-size: 11px; margin-top: 1px; }
   .path-pills { flex-wrap: wrap; gap: 4px; margin-top: 4px; }
-  .path-pill { padding: 4px 9px; font-size: 10px; min-height: 28px; display: inline-flex; align-items: center; }
+  .path-pill { padding: 4px 9px; font-size: 11px; min-height: 44px; display: inline-flex; align-items: center; }
 
   /* Theme cards */
   .theme-card { padding: 12px; }
   .theme-name { font-size: 12px; }
-  .theme-meta { font-size: 9px; }
+  .theme-meta { font-size: 11px; }
 
   /* Puzzle cards */
   .puzzle-card { padding: 14px; }
   .puzzle-card .puzzle-name { font-size: 14px; }
   .puzzle-card .puzzle-desc { font-size: 11px; }
-  .puzzle-card .puzzle-meta { font-size: 10px; gap: 8px; flex-wrap: wrap; }
+  .puzzle-card .puzzle-meta { font-size: 11px; gap: 8px; flex-wrap: wrap; }
 
   /* Course cards */
   .course-card { padding: 12px 14px; }
   .course-title { font-size: 13px; }
-  .course-level { font-size: 8px; }
-  .course-lessons { font-size: 10px; }
+  .course-level { font-size: 11px; }
+  .course-lessons { font-size: 11px; }
 
   /* Mentor cards */
   .mentor-card { padding: 14px 10px; width: auto; min-height: auto; }
   .mentor-avatar { width: 44px !important; height: 44px !important; }
   .mentor-name { font-size: 12px; }
-  .mentor-tone { font-size: 8px; }
+  .mentor-tone { font-size: 11px; }
 
   /* Concept nodes */
-  .concept-node { width: 52px; height: 52px; font-size: 9px; }
+  .concept-node { width: 52px; height: 52px; font-size: 11px; }
   .concept-node .node-icon { font-size: 15px; margin-bottom: 1px; }
 
   /* Opponent card */
   .opponent-card { padding: 12px; }
   .opponent-avatar { width: 36px !important; height: 36px !important; font-size: 12px !important; }
   .opponent-type { font-size: 13px; }
-  .opponent-sub { font-size: 9px; }
-  .opponent-tip { font-size: 10px; }
+  .opponent-sub { font-size: 11px; }
+  .opponent-tip { font-size: 11px; }
 
   /* Mini felt */
   .mini-felt { min-height: 190px; }
@@ -231,7 +231,7 @@
   .felt-arena::before { inset: 0; }
   .felt-arena::after { inset: 5px; border-radius: 50% / 40%; }
   .motto-engraved { gap: 4px; margin-top: 1px; }
-  .motto-text { font-size: 7px; letter-spacing: 0.06em; }
+  .motto-text { font-size: 11px; letter-spacing: 0.06em; }
   .motto-line { flex-basis: 12px; max-width: 16px; }
 
   /* Module cards: tighter */
@@ -241,24 +241,24 @@
   /* Quick drill */
   .quick-drill-card { padding: 10px 12px; }
   .quick-drill-title { font-size: 12px; }
-  .quick-drill-sub { font-size: 10px; }
-  .quick-drill-mode { padding: 5px 8px; font-size: 10px; }
+  .quick-drill-sub { font-size: 11px; }
+  .quick-drill-mode { padding: 5px 8px; font-size: 11px; }
 
   /* Action buttons: tighter */
-  .action-mini { padding: 10px 6px; font-size: 10px; min-height: 42px; }
+  .action-mini { padding: 10px 6px; font-size: 11px; min-height: 44px; }
 
   /* Streak rail dots smaller */
   .streak-rail { padding: 6px 8px; gap: 4px; }
   .streak-rail-item { gap: 3px; }
   .streak-rail-dots { gap: 1px; }
   .streak-rail-dots .streak-dot { padding: 2px 1px 1px; }
-  .streak-rail-dots .streak-dot span { font-size: 7px !important; }
-  .streak-rail-dots .streak-dot em { font-size: 5px !important; }
+  .streak-rail-dots .streak-dot span { font-size: 11px !important; }
+  .streak-rail-dots .streak-dot em { font-size: 11px !important; }
   .streak-rail-divider { height: 14px; margin: 0 1px; }
   .freeze-chip { width: 18px !important; height: 18px !important; }
 
   /* Pills wrap */
-  .pill { padding: 4px 8px; font-size: 10px; }
+  .pill { padding: 4px 8px; font-size: 11px; }
 
   /* Scenario card */
   .scenario-card { padding: 10px 12px; }

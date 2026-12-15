@@ -169,7 +169,7 @@ export default function ModuleGrid() {
               aria-label={t('dashboard.focusMode.pin')}
               aria-pressed={isFocused}
               onClick={() => setFocusModule(isFocused ? null : m.id)}
-              className={`absolute top-2 right-2 z-10 rounded p-1 transition-colors ${
+              className={`absolute top-2 right-2 z-10 rounded p-1 transition-colors after:absolute after:content-[''] after:-inset-[11px] ${
                 isFocused ? 'text-[var(--brass-text)]' : 'text-[var(--ivory-muted)] hover:text-[var(--ivory)]'
               }`}
             >

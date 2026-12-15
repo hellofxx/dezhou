@@ -74,7 +74,7 @@ export function PotSizeInput({
               key={btn.label}
               onClick={() => onChange(clamp(btn.value))}
               className={cn(
-                'px-2.5 py-1 rounded text-xs font-medium transition-colors font-numeric',
+                'inline-flex items-center justify-center px-2.5 py-1 rounded text-xs font-medium transition-colors font-numeric max-md:min-h-11 max-md:min-w-11',
                 value === clamp(btn.value)
                   ? 'bg-[var(--brass-fill)] text-[var(--brass-fill-ink)]'
                   : 'bg-[var(--walnut-raised)]/60 text-[var(--ivory-dim)] hover:bg-[var(--brass)]/15 hover:text-[var(--brass-bright)]'

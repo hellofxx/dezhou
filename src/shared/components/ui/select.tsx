@@ -154,7 +154,7 @@ const NativeSelect = React.forwardRef<
   <select
     ref={ref}
     className={cn(
-      "h-10 rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground disabled:cursor-not-allowed disabled:opacity-50",
+      "h-10 max-md:min-h-11 rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground disabled:cursor-not-allowed disabled:opacity-50",
       FOCUS_RING,
       className
     )}

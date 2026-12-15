@@ -87,14 +87,14 @@ export default function DailyTrainingPlan({ recommendations, onDismiss }: DailyT
                         </span>
                         <Button variant="bare"
                           onClick={() => navigate(rec.route)}
-                          className="inline-flex items-center gap-1 text-xs font-medium text-[var(--brass-bright)] hover:text-[var(--brass-text)] transition-colors"
+                          className="inline-flex items-center justify-center gap-1 max-md:min-h-11 max-md:min-w-11 text-xs font-medium text-[var(--brass-bright)] hover:text-[var(--brass-text)] transition-colors"
                         >
                           {t('dashboard.dataPlan.start')}
                           <ArrowRight className="w-3 h-3" />
                         </Button>
                         <Button variant="bare"
                           onClick={() => onDismiss(rec.id)}
-                          className="text-[11px] text-[var(--ivory-muted)] hover:text-[var(--ivory-dim)] transition-colors"
+                          className="inline-flex items-center justify-center max-md:min-h-11 max-md:min-w-11 text-[11px] text-[var(--ivory-muted)] hover:text-[var(--ivory-dim)] transition-colors"
                         >
                           {t('dashboard.dataPlan.skip')}
                         </Button>

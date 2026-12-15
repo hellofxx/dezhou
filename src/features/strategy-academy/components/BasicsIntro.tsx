@@ -147,7 +147,7 @@ export default function BasicsIntro() {
               key={s.id}
               onClick={() => { setCurrentStep(i); updateBasicsStep(i); }}
               className={cn(
-                'flex items-center gap-1 px-2 py-1 rounded text-[11px] transition-colors',
+                'flex items-center justify-center gap-1 px-2 py-1 rounded text-[11px] transition-colors max-md:min-h-11 max-md:min-w-11',
                 i === currentStep
                   ? 'bg-[var(--brass-bright)]/15 text-[var(--brass-bright)]'
                   : i < currentStep

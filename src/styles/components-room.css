@@ -126,7 +126,7 @@
 }
 
 .stage-sub {
-  font-size: 10px;
+  font-size: 11px;
   color: var(--room-ink-muted);
   margin-top: 2px;
   line-height: 1.4;
@@ -134,7 +134,7 @@
 
 .stage-meta {
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 11px;
   color: var(--room-accent-text);
   margin-top: 6px;
 }
@@ -409,7 +409,7 @@
 }
 
 .arena-plaque-label {
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--plaque-ink-muted);
@@ -419,7 +419,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   color: var(--paper-ink-dim);
 }
@@ -453,7 +453,7 @@
   left: 50%;
   transform: translateX(-50%);
   z-index: 10;
-  font-size: 10px;
+  font-size: 11px;
   color: var(--ivory-muted);
   white-space: nowrap;
 }
@@ -479,7 +479,7 @@
 }
 
 .quick-drill-pills span {
-  font-size: 10px;
+  font-size: 11px;
   padding: 2px 8px;
   border-radius: 999px;
   border: 1px solid rgba(26, 19, 8, 0.22);
@@ -512,7 +512,7 @@ html[data-theme="dark"] .home-room .journey-panel {
 }
 
 .streak-dot span {
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 600;
   color: var(--ivory-muted);
 }

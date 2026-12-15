@@ -52,12 +52,12 @@ export function EVVisualizer({ potSize, betAmount, winRate }: EVVisualizerProps)
           <LineChart data={curveData} margin={{ top: 5, right: 20, left: 0, bottom: 0 }}>
             <XAxis 
               dataKey="winRate" 
-              tick={{ fill: 'var(--ivory-muted)', fontSize: 10 }}
+              tick={{ fill: 'var(--ivory-muted)', fontSize: 11 }}
               axisLine={{ stroke: 'var(--walnut-border)' }}
             />
             <YAxis 
               tickFormatter={(v) => `${v.toFixed(1)}BB`}
-              tick={{ fill: 'var(--ivory-muted)', fontSize: 10 }}
+              tick={{ fill: 'var(--ivory-muted)', fontSize: 11 }}
               axisLine={{ stroke: 'var(--walnut-border)' }}
             />
             <ReferenceLine y={0} stroke="var(--ivory-dim)" strokeWidth={1} />
@@ -65,7 +65,7 @@ export function EVVisualizer({ potSize, betAmount, winRate }: EVVisualizerProps)
               x={breakevenRate} 
               stroke="var(--brass-bright)" 
               strokeWidth={2}
-              label={{ value: 'BE', fill: 'var(--brass-bright)', fontSize: 9, position: 'top' }}
+              label={{ value: 'BE', fill: 'var(--brass-bright)', fontSize: 11, position: 'top' }}
             />
             <Line 
               type="monotone" 

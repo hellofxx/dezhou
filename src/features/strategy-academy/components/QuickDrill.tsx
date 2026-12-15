@@ -486,7 +486,7 @@ export default function QuickDrill() {
           </Button>
           <Link
             to={isQuickMode ? '/quick?quick=false' : '/quick'}
-            className="block text-center text-xs text-[var(--ivory-muted)] underline-offset-4 hover:text-[var(--brass-bright)] hover:underline"
+            className="flex w-full min-h-11 items-center justify-center text-center text-xs text-[var(--ivory-muted)] underline-offset-4 hover:text-[var(--brass-bright)] hover:underline"
           >
             {isQuickMode
               ? t('quickDrill.fullPractice', { defaultValue: '完整练习（8 题）' })

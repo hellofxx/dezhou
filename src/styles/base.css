@@ -108,7 +108,7 @@ body::after {
 .felt-ambient {
   background-image:
     radial-gradient(ellipse 80% 50% at 50% 0%, color-mix(in srgb, var(--brass) 4.5%, transparent) 0%, transparent 70%),
-    radial-gradient(ellipse 100% 60% at 50% 100%, rgba(0, 0, 0, 0.28) 0%, transparent 60%);
+    radial-gradient(ellipse 100% 60% at 50% 100%, rgba(10, 8, 4, 0.28) 0%, transparent 60%);
 }
 
 /* Walnut surface — room shell / mobile nav texture layer.
@@ -121,8 +121,8 @@ body::after {
       90deg,
       transparent 0px,
       transparent 3px,
-      rgba(0, 0, 0, 0.04) 3px,
-      rgba(0, 0, 0, 0.04) 4px
+      rgba(10, 8, 4, 0.04) 3px,
+      rgba(10, 8, 4, 0.04) 4px
     );
 }
 

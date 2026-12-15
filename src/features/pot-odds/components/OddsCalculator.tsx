@@ -58,7 +58,7 @@ export function OddsCalculator() {
                   key={v.value}
                   onClick={() => setGameVariant(v.value)}
                   aria-pressed={gameVariant === v.value}
-                  className={`flex-1 py-2 rounded-md text-sm font-medium transition-colors border ${
+                  className={`flex-1 py-2 rounded-md text-sm font-medium transition-colors border max-md:min-h-11 ${
                     gameVariant === v.value
                       ? v.value === 'short-deck'
                         ? 'bg-[var(--sage)]/20 border-[var(--sage)] text-[var(--sage-text)]'
@@ -131,7 +131,7 @@ export function OddsCalculator() {
                   key={s}
                   onClick={() => setStreet(s)}
                   aria-pressed={street === s}
-                  className={`flex-1 py-2 rounded-md text-sm font-medium transition-colors ${
+                  className={`flex-1 py-2 rounded-md text-sm font-medium transition-colors max-md:min-h-11 ${
                     street === s
                       ? 'bg-[var(--brass-fill)] text-[var(--brass-fill-ink)]'
                       : 'bg-[var(--walnut-raised)]/60 text-[var(--ivory-dim)] hover:bg-[var(--brass)]/15'
@@ -150,7 +150,7 @@ export function OddsCalculator() {
           <div className="border-t border-[var(--walnut-border)] pt-3">
             <Button variant="bare"
               onClick={() => setShowImplied(!showImplied)}
-              className="flex items-center gap-1 text-sm text-[var(--ivory-dim)] hover:text-[var(--ivory-muted)] transition-colors"
+              className="flex items-center gap-1 max-md:min-h-11 text-sm text-[var(--ivory-dim)] hover:text-[var(--ivory-muted)] transition-colors"
             >
               {showImplied ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
               {t('potOdds.calculator.impliedOdds')}

@@ -123,12 +123,14 @@ export function RangeGrid({
     onSelect: onCellClick,
   });
 
+  const gridMinWidth = `${24 + gridSize * 46}px`;
+
   return (
     <div className={cn('w-full', className)}>
-      {/* R-R2: 窄容器下允许横向滚动，min-w 保证 13 列最小可读宽度 */}
+      {/* R-R2: 窄容器下允许横向滚动；单元格最小 44px（DESIGN.md 触摸目标） */}
       <div className="overflow-x-auto">
       {/* 列标题 */}
-      <div className="grid gap-0.5 min-w-[520px]" style={{ gridTemplateColumns: `24px repeat(${gridSize}, 1fr)` }}>
+      <div className="grid gap-0.5" style={{ gridTemplateColumns: `24px repeat(${gridSize}, 1fr)`, minWidth: gridMinWidth }}>
         <div /> {/* 左上角空白 */}
         {ranks.map((rank) => (
           <div
@@ -141,7 +143,7 @@ export function RangeGrid({
       </div>
 
       {/* 网格主体 */}
-      <div className="grid gap-0.5 min-w-[520px]" style={{ gridTemplateColumns: `24px repeat(${gridSize}, 1fr)` }}>
+      <div className="grid gap-0.5" style={{ gridTemplateColumns: `24px repeat(${gridSize}, 1fr)`, minWidth: gridMinWidth }}>
         {Array.from({ length: gridSize }, (_, rowIdx) => (
           <React.Fragment key={`row-${rowIdx}`}>
             {/* 行标题 */}

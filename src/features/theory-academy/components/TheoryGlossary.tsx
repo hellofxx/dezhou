@@ -177,7 +177,7 @@ export function TheoryGlossary({
                           key={chapter.id}
                           to={`/theory/chapter/${chapter.id}`}
                           state={theoryMapFrom()}
-                          className={`inline-flex items-center gap-1 text-[11px] text-[var(--brass-bright)] hover:underline rounded ${FOCUS_RING}`}
+                          className={`inline-flex items-center gap-1 text-[11px] text-[var(--brass-bright)] hover:underline rounded max-md:min-h-11 ${FOCUS_RING}`}
                         >
                           <BookOpen className="w-2.5 h-2.5" aria-hidden="true" />
                           {resolveChapterTitle(t, chapter)}

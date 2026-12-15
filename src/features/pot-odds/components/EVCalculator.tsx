@@ -150,7 +150,7 @@ export function EVCalculator() {
                 x={Math.round(breakevenRate)}
                 stroke="var(--warning)"
                 strokeDasharray="5 5"
-                label={{ value: t('potOdds.ev.breakevenLine'), fill: 'var(--warning)', fontSize: 10, position: 'top' }}
+                label={{ value: t('potOdds.ev.breakevenLine'), fill: 'var(--warning)', fontSize: 11, position: 'top' }}
               />
               <Line
                 type="monotone"

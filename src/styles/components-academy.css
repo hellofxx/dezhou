@@ -3,12 +3,12 @@
   background: var(--brass-fill-gradient);
   border: 1px solid var(--brass-fill-border); border-radius: 8px;
   padding: 18px 24px; color: var(--brass-fill-ink);
-  box-shadow: 0 4px 18px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,240,200,0.45), inset 0 -1px 0 rgba(0,0,0,0.12);
+  box-shadow: 0 4px 18px rgba(10,8,4,0.3), inset 0 1px 0 rgba(255,240,200,0.45), inset 0 -1px 0 rgba(10,8,4,0.12);
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   margin-bottom: 20px; position: relative; overflow: hidden;
 }
 .path-banner::before { content: ''; position: absolute; top: 4px; left: 14px; right: 14px; height: 1px; background: rgba(255,255,255,0.22); }
-.path-banner::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(90deg, transparent 0, transparent 3px, rgba(0,0,0,0.01) 3px, rgba(0,0,0,0.01) 4px); }
+.path-banner::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(90deg, transparent 0, transparent 3px, rgba(10,8,4,0.01) 3px, rgba(10,8,4,0.01) 4px); }
 .path-banner-title { font-family: var(--font-display); font-size: 18px; font-weight: 600; font-variation-settings: 'opsz' 144; }
 .path-banner-sub { font-size: 12px; opacity: 0.75; margin-top: 3px; }
 .path-pills { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
@@ -30,7 +30,7 @@
    会让消费方的 text-xs / rounded-full / px-3 py-1 等工具类全部失效（见 CourseHeader / TheoryChapterHeader）。 */
 @layer components {
   .course-level {
-    display: inline-block; font-size: 9px; font-weight: 700; text-transform: uppercase;
+    display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase;
     letter-spacing: 0.1em; padding: 2px 7px; border-radius: 3px;
     background: color-mix(in srgb, var(--brass) 10%, transparent); color: var(--brass);
     align-self: flex-start;
@@ -57,7 +57,7 @@
 .theme-card:hover { border-color: var(--brass-deep); transform: translateY(-1px); }
 .theme-card:hover::before { opacity: 1; background: linear-gradient(90deg, transparent, var(--brass), transparent); }
 .theme-name { font-family: var(--font-display); font-size: 13px; font-weight: 600; color: var(--ivory); margin-bottom: 4px; font-variation-settings: 'opsz' 144; }
-.theme-meta { display: flex; align-items: center; justify-content: space-between; font-size: 10px; color: var(--ivory-muted); font-family: var(--font-mono); }
+.theme-meta { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--ivory-muted); font-family: var(--font-mono); }
 .theme-dots { display: inline-flex; gap: 2px; }
 .theme-dots .dot { width: 6px; height: 6px; border-radius: 50%; }
 .theme-dots .dot.filled { background: var(--brass); }
@@ -70,7 +70,7 @@
   border: 1px solid var(--puzzle-card-border); border-radius: 10px; padding: 18px;
   transition: all 0.2s; cursor: pointer; position: relative; overflow: hidden;
 }
-.puzzle-card:hover { transform: translateY(-2px); border-color: var(--walnut-border); box-shadow: 0 8px 20px rgba(0,0,0,0.4); }
+.puzzle-card:hover { transform: translateY(-2px); border-color: var(--walnut-border); box-shadow: 0 8px 20px rgba(10,8,4,0.4); }
 .puzzle-card .puzzle-mode-icon {
   display: flex; align-items: center; justify-content: center;
   width: 38px; height: 38px; border-radius: 9px; margin-bottom: 12px;
@@ -86,15 +86,15 @@
 .puzzle-card.daily::before {
   content: attr(data-badge); position: absolute; top: 12px; right: -22px;
   background: linear-gradient(135deg, var(--brass-bright), var(--brass)); color: var(--walnut);
-  font-size: 10px; font-weight: 700; padding: 3px 28px;
+  font-size: 11px; font-weight: 700; padding: 3px 28px;
   transform: rotate(40deg); letter-spacing: 0.1em;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  box-shadow: 0 2px 6px rgba(10,8,4,0.3);
 }
 
 /* ---- Theme Card：难度徽章 ---- */
 .theme-diff-pill {
   display: inline-flex; align-items: center;
-  font-size: 9px; font-weight: 600; letter-spacing: 0.06em;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.06em;
   padding: 1px 7px; border-radius: 999px;
   color: var(--ivory-dim);
   background: var(--walnut-raised);
@@ -141,7 +141,7 @@
 }
 .puzzle-hero-copy { min-width: 0; }
 .puzzle-hero-eyebrow {
-  font-size: 9px; font-weight: 600; text-transform: uppercase;
+  font-size: 10px; font-weight: 600; text-transform: uppercase;
   letter-spacing: 0.22em; color: var(--brass-text); margin-bottom: 10px;
 }
 .puzzle-hero-title {
@@ -166,7 +166,7 @@
   border: 1px solid var(--brass-dark);
   box-shadow: 0 3px 10px color-mix(in srgb, var(--brass) 25%, transparent), inset 0 1px 0 rgba(255,240,200,0.55);
   transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
-  text-decoration: none; min-height: 38px;
+  text-decoration: none; min-height: 44px;
 }
 .puzzle-hero-cta:hover {
   filter: brightness(1.08); transform: translateY(-1px);
@@ -201,7 +201,7 @@
   border: 1px solid color-mix(in srgb, var(--brass) 60%, transparent);
   border-radius: var(--poker-radius-md);
   box-shadow:
-    0 14px 34px rgba(0,0,0,0.5),
+    0 14px 34px rgba(10,8,4,0.5),
     inset 0 0 0 3px rgba(255,255,255,0.42),
     inset 0 0 0 4px color-mix(in srgb, var(--brass) 30%, transparent);
   color: var(--stable-ink);
@@ -245,7 +245,7 @@
   line-height: 1; font-variation-settings: 'opsz' 144;
 }
 .puzzle-face-label {
-  font-size: 8px; font-weight: 700; text-transform: uppercase;
+  font-size: 10px; font-weight: 700; text-transform: uppercase;
   letter-spacing: 0.28em; color: var(--plaque-ink-muted);
   white-space: nowrap;
 }
@@ -261,8 +261,8 @@
   .puzzle-face { width: 96px; padding: 8px; }
   .puzzle-face-mark { width: 36px; height: 36px; }
   .puzzle-face-q { font-size: 20px; }
-  .puzzle-face-label { font-size: 6px; letter-spacing: 0.16em; }
-  .puzzle-face-date { font-size: 9px; }
+  .puzzle-face-label { font-size: 10px; letter-spacing: 0.16em; }
+  .puzzle-face-date { font-size: 11px; }
   .puzzle-face-suit { font-size: 13px; }
 }
 
@@ -345,7 +345,7 @@
   opacity: 0.45;
 }
 .puzzle-question-eyebrow {
-  font-size: 9px; font-weight: 600; text-transform: uppercase;
+  font-size: 10px; font-weight: 600; text-transform: uppercase;
   letter-spacing: 0.22em; color: var(--brass-text);
   margin: 0;
 }
@@ -359,7 +359,7 @@
   margin: 2px 0;
 }
 .puzzle-action-eyebrow {
-  font-size: 9px; font-weight: 600; text-transform: uppercase;
+  font-size: 10px; font-weight: 600; text-transform: uppercase;
   letter-spacing: 0.24em; color: var(--brass-bright);
   margin: 0;
   display: inline-flex; align-items: center; gap: 6px;

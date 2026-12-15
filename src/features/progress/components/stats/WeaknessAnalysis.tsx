@@ -113,7 +113,7 @@ export default function WeaknessAnalysis() {
                 <PolarRadiusAxis
                   angle={90}
                   domain={[0, 3000]}
-                  tick={{ fill: 'var(--ivory-dim)', fontSize: 10 }}
+                  tick={{ fill: 'var(--ivory-dim)', fontSize: 11 }}
                   axisLine={false}
                   tickCount={4}
                 />

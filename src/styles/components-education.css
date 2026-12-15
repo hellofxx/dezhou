@@ -30,7 +30,7 @@
 
 /* ---- §13.3.3 课程标题编号 eyebrow ---- */
 .section-number {
-  font-size: 9px;
+  font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 0.2em;
   color: var(--poker-brass-muted);
@@ -70,7 +70,7 @@
 
 /* ---- §13.5.2 最近训练标记 ---- */
 .last-training-badge {
-  font-size: 9px;
+  font-size: 11px;
   color: var(--poker-ivory-muted);
   position: absolute;
   right: 8px;

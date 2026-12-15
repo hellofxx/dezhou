@@ -55,10 +55,10 @@
   /* Typography stacks — Tailwind v4 turns --font-* into font-* utilities.
      The .font-display class is hand-defined below with optical sizing and
      variation settings, so we don't expose it here to avoid a clash. */
-  /* Decorative eyebrow scale only — functional micro text stays >= 11px (text-[11px] / text-xs) */
-  --text-2xs: 10px;
+  /* Eyebrow utilities: 9–10px reserved for decorative eyebrows; functional micro text stays >= 11px */
+  --text-2xs: 11px;
   --text-2xs--line-height: 1.2;
-  --text-3xs: 9px;
+  --text-3xs: 10px;
   --text-3xs--line-height: 1.2;
 
   --font-sans: 'Inter Tight', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;

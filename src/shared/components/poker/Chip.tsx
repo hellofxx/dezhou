@@ -32,7 +32,7 @@ const COLOR_MAP = {
 
 const SIZE_MAP = {
   sm: { diameter: 24, fontSize: 0, strokeWidth: 2 },
-  md: { diameter: 36, fontSize: 10, strokeWidth: 2.5 },
+  md: { diameter: 36, fontSize: 11, strokeWidth: 2.5 },
   lg: { diameter: 48, fontSize: 14, strokeWidth: 3 },
 } as const;
 
