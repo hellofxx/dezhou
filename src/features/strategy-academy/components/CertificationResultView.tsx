@@ -46,7 +46,7 @@ export function CertificationResultView({
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="walnut-panel rounded-lg border border-[var(--walnut-border)] p-8 text-center"
+        className="panel p-8 text-center"
       >
         {passed ? (
           <Trophy size={52} className="mx-auto mb-4 text-[var(--brass-bright)]" aria-hidden="true" />
@@ -105,7 +105,7 @@ export function CertificationResultView({
             <ul className="space-y-1.5">
               {anchors.map((anchor) => (
                 <li key={anchor}>
-                  <button
+                  <Button variant="bare"
                     type="button"
                     onClick={() => onOpenAnchor(anchor)}
                     className="inline-flex items-center gap-1.5 text-xs text-[var(--brass-bright)] hover:underline"
@@ -115,7 +115,7 @@ export function CertificationResultView({
                       id: anchor,
                       defaultValue: '理论章节 {{id}}',
                     })}
-                  </button>
+                  </Button>
                 </li>
               ))}
             </ul>
@@ -123,12 +123,12 @@ export function CertificationResultView({
         )}
 
         <div className="flex items-center justify-center gap-3">
-          <button
+          <Button variant="bare"
             onClick={onBack}
             className="px-5 py-2.5 rounded-lg bg-[var(--walnut-raised)] text-[var(--ivory)] text-sm hover:bg-[var(--walnut-raised)]/80"
           >
             {t('academy.levelCertification.backToAcademy')}
-          </button>
+          </Button>
           {canRetry && (
             <Button variant="default" onClick={onRetry}>
               <RotateCcw className="w-4 h-4" />

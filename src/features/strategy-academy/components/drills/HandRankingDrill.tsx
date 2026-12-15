@@ -16,6 +16,7 @@ import { DrillProgressHeader } from './DrillProgressHeader';
 import { DrillFeedbackPanel } from './DrillFeedbackPanel';
 import { useDrillFlow } from './useDrillFlow';
 import type { DrillProps, DrillResult } from './types';
+import { Button } from '@/shared/components/ui/button';
 
 const TOTAL = HAND_RANKING_QUESTIONS.length;
 
@@ -153,12 +154,12 @@ export default function HandRankingDrill({ onComplete, onExit }: DrillProps) {
           const showCorrect = isAnswered && i === current.correctIndex;
           const showWrong = isAnswered && isSelected && i !== current.correctIndex;
           return (
-            <button
+            <Button variant="bare"
               key={i}
               onClick={() => handleSelect(i)}
               disabled={isAnswered}
               className={cn(
-                'relative min-w-[100px] rounded-lg border px-4 py-3 text-sm font-bold transition-all',
+                'relative min-w-25 rounded-lg border px-4 py-3 text-sm font-bold transition-all',
                 'bg-[var(--walnut-raised)] border-[var(--walnut-border)] text-[var(--ivory)]',
                 'hover:bg-[var(--walnut-raised)]/80',
                 !isAnswered && 'hover:scale-[1.02]',
@@ -168,7 +169,7 @@ export default function HandRankingDrill({ onComplete, onExit }: DrillProps) {
               )}
             >
               {optionText}
-            </button>
+            </Button>
           );
         })}
       </div>

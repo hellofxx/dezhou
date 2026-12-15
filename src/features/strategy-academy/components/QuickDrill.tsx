@@ -296,7 +296,7 @@ export default function QuickDrill() {
           size="md"
           className="mb-4"
         />
-        <div className="walnut-panel rounded-lg border border-[var(--walnut-border)] p-6">
+        <div className="panel p-6">
           <PracticeDrillComponent
             drill={session.drill}
             lessonId="quick-drill"
@@ -338,7 +338,7 @@ export default function QuickDrill() {
         <motion.section
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
-          className="walnut-panel rounded-lg border border-[var(--walnut-border)] relative brass-rail overflow-hidden"
+          className="panel p-0 relative brass-rail overflow-hidden"
         >
           <div className="p-5 md:p-6">
             <BackLink
@@ -400,7 +400,7 @@ export default function QuickDrill() {
               </p>
               <div className="flex flex-wrap gap-2">
                 {(['beginner', 'intermediate', 'advanced'] as const).map((d) => (
-                  <button
+                  <Button variant="bare"
                     key={d}
                     onClick={() => setDifficulty(d)}
                     className={`min-h-11 px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
@@ -410,7 +410,7 @@ export default function QuickDrill() {
                     }`}
                   >
                     {t(`quickDrill.difficulty.${d}`, { defaultValue: DIFFICULTY_LABEL_DEFAULTS[d] })}
-                  </button>
+                  </Button>
                 ))}
               </div>
             </div>

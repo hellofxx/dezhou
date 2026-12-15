@@ -60,7 +60,7 @@ export function DiagramBlock({ section, contentKey }: SectionBlockProps) {
               </table>
             </div>
           ) : (
-            <p className="text-sm text-[var(--ivory-dim)] leading-relaxed whitespace-pre-line">
+            <p className="content-copy">
               {content}
             </p>
           )}
@@ -83,7 +83,7 @@ export function HandExampleBlock({ section, contentKey }: SectionBlockProps) {
   return (
     <div className="rounded-lg bg-[var(--felt-deep)] border border-[var(--walnut-border)] p-4 flex items-start gap-3">
       <Hand className="w-5 h-5 text-[var(--brass-bright)] shrink-0 mt-0.5" />
-      <p className="text-sm text-[var(--ivory-dim)] leading-relaxed whitespace-pre-line">{text}</p>
+      <p className="content-copy">{text}</p>
     </div>
   );
 }

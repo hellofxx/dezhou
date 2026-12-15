@@ -8,6 +8,7 @@ import { hubFrom } from '@/shared/utils/courseBack';
 import { getLessonMeta } from '../../data/lessonMeta';
 import StageRing from './StageRing';
 import type { HubStage } from '../../utils/hubStages';
+import { Button } from '@/shared/components/ui/button';
 
 interface CourseStageCardProps {
   stage: HubStage;
@@ -112,7 +113,7 @@ function Lane({
                   <span className="inline-flex min-w-0 max-w-full items-center gap-1.5">
                     <span className="truncate">{labels[id] ?? id}</span>
                     {drillIds?.has(id) ? (
-                      <span className="rounded-sm border border-[var(--brass)]/40 px-1 text-[9px] uppercase tracking-wider text-[var(--brass-text)]">
+                      <span className="rounded-sm border border-[var(--brass)]/40 px-1 text-[11px] uppercase tracking-wider text-[var(--brass-text)]">
                         {t('academy.courseHub.lanes.drillBadge')}
                       </span>
                     ) : null}
@@ -127,7 +128,7 @@ function Lane({
             })}
           </div>
           {ordered.length > 2 ? (
-            <button
+            <Button variant="bare"
               type="button"
               onClick={() => setExpanded((value) => !value)}
               aria-expanded={expanded}
@@ -138,7 +139,7 @@ function Lane({
             >
               {expanded ? t('academy.courseHub.lanes.collapse') : t('academy.courseHub.lanes.viewAll')}
               <ChevronDown className={cn('w-3.5 h-3.5 transition-transform', expanded && 'rotate-180')} aria-hidden="true" />
-            </button>
+            </Button>
           ) : null}
         </>
       )}
@@ -182,16 +183,16 @@ export default function CourseStageCard({
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
-          <p className="m-0 font-numeric text-[9px] uppercase tracking-[0.2em] text-[var(--brass-text)]">
+          <p className="m-0 font-numeric text-3xs uppercase tracking-[0.2em] text-[var(--brass-text)]">
             {String(stage.index).padStart(2, '0')}
           </p>
-          <h3 id={`hub-stage-${stage.index}-title`} className="mt-1 font-display text-[17px] text-[var(--ivory)]">
+          <h3 id={`hub-stage-${stage.index}-title`} className="mt-1 font-display text-base text-[var(--ivory)]">
             {t(stage.titleKey)}
           </h3>
           <p className="mt-0.5 text-xs text-[var(--ivory-muted)]">{t(stage.subtitleKey)}</p>
         </div>
         <div className="flex items-center gap-3">
-          <span className="text-[10px] uppercase tracking-wider text-[var(--ivory-muted)]">
+          <span className="text-[11px] uppercase tracking-wider text-[var(--ivory-muted)]">
             {stage.complete
               ? t('academy.courseHub.status.done')
               : stage.current

@@ -154,7 +154,7 @@ function CountdownRing({ timeRemaining, timeLimit, isPressure }: { timeRemaining
   return (
     <div className={cn('relative inline-flex items-center justify-center', isCritical && 'animate-pulse')}>
       <svg width={size} height={size} className="-rotate-90">
-        <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth={strokeWidth} />
+        <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="var(--progress-track)" strokeWidth={strokeWidth} />
         <motion.circle
           cx={size / 2}
           cy={size / 2}
@@ -691,7 +691,7 @@ export function PracticeDrillComponent({ drill, lessonId, mode = 'normal', onCom
           >
             <div className="flex items-center gap-2 flex-wrap rounded-lg bg-[var(--danger)]/10 border border-[var(--danger)]/30 px-4 py-3 text-sm text-[var(--ivory)]">
               <span>{t('academy.practice.reviewBanner')}</span>
-              <button
+              <Button variant="bare"
                 onClick={() => {
                   const topics = reviewTopics;
                   setReviewTopics(null);
@@ -700,7 +700,7 @@ export function PracticeDrillComponent({ drill, lessonId, mode = 'normal', onCom
                 className="text-xs font-semibold text-[var(--brass-bright)] underline underline-offset-2 hover:opacity-80 transition-opacity"
               >
                 {t('academy.practice.reviewAction')}
-              </button>
+              </Button>
             </div>
           </motion.div>
         )}
@@ -757,7 +757,7 @@ export function PracticeDrillComponent({ drill, lessonId, mode = 'normal', onCom
                   {scenario.previousActions.map((act, i) => (
                     <span key={i} className="inline-flex items-center gap-1 rounded-full bg-[var(--room-inset)] px-2 py-0.5 text-[11px] text-[var(--ivory-dim)]">
                       <span className="font-bold text-[var(--ivory)]">{act.player}</span>
-                      <span className="font-mono">{act.action}</span>
+                      <span className="font-numeric">{act.action}</span>
                     </span>
                   ))}
                 </div>
@@ -780,11 +780,11 @@ export function PracticeDrillComponent({ drill, lessonId, mode = 'normal', onCom
               <div className="flex items-center gap-4 text-[11px] text-[var(--ivory-muted)]">
                 <span className="inline-flex items-center gap-1.5">
                   <Chip amount={scenario.potSize} color="green" size="sm" />
-                  {t('academy.drill.potLabel')} <b className="text-[var(--brass-text)] font-mono">{formatBB(scenario.potSize)}</b>
+                  {t('academy.drill.potLabel')} <b className="text-[var(--brass-text)] font-numeric">{formatBB(scenario.potSize)}</b>
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <Chip amount={scenario.effectiveStack} color="blue" size="sm" />
-                  {t('academy.drill.stackLabel')} <b className="text-[var(--ivory)] font-mono">{formatBB(scenario.effectiveStack)}</b>
+                  {t('academy.drill.stackLabel')} <b className="text-[var(--ivory)] font-numeric">{formatBB(scenario.effectiveStack)}</b>
                 </span>
               </div>
 
@@ -794,7 +794,7 @@ export function PracticeDrillComponent({ drill, lessonId, mode = 'normal', onCom
                   <OpponentGlyph iconId={scenario.opponent.iconId} size={16} />
                   <span
                     className="text-xs font-bold px-1.5 py-0.5 rounded"
-                    style={{ backgroundColor: scenario.opponent.color + '30', color: scenario.opponent.color }}
+                    style={{ backgroundColor: `color-mix(in srgb, ${scenario.opponent.color} 19%, transparent)`, color: scenario.opponent.color }}
                   >
                     {scenario.opponent.shortName}
                   </span>
@@ -807,7 +807,7 @@ export function PracticeDrillComponent({ drill, lessonId, mode = 'normal', onCom
               {/* Game Context Tags */}
               {scenario.gameContext && (
                 <div className="flex flex-wrap items-center justify-center gap-1.5">
-                  <span className="px-1.5 py-0.5 rounded text-[10px] bg-[var(--poker-indigo)]/25 text-[var(--poker-indigo-bright)]">
+                  <span className="px-1.5 py-0.5 rounded text-[11px] bg-[var(--poker-indigo)]/25 text-[var(--poker-indigo-bright)]">
                     {scenario.gameContext.gameType === 'cash'
                       ? t('academy.gameContext.cash')
                       : scenario.gameContext.gameType === 'mtt'
@@ -815,13 +815,13 @@ export function PracticeDrillComponent({ drill, lessonId, mode = 'normal', onCom
                         : t('academy.gameContext.sng')}
                   </span>
                   {scenario.gameContext.icmPressure && scenario.gameContext.icmPressure !== 'low' && (
-                    <span className="px-1.5 py-0.5 rounded text-[10px] bg-[var(--poker-danger)]/20 text-[var(--danger-text)]">
+                    <span className="px-1.5 py-0.5 rounded text-[11px] bg-[var(--poker-danger)]/20 text-[var(--danger-text)]">
                       {t('academy.gameContext.icmPressure')}
                       {scenario.gameContext.icmPressure === 'high' ? t('academy.gameContext.icmHigh') : t('academy.gameContext.icmMedium')}
                     </span>
                   )}
                   {scenario.gameContext.tableDescription && (
-                    <span className="text-[10px] text-[var(--ivory-muted)]">
+                    <span className="text-[11px] text-[var(--ivory-muted)]">
                       "{scenario.gameContext.tableDescription}"
                     </span>
                   )}
@@ -847,9 +847,9 @@ export function PracticeDrillComponent({ drill, lessonId, mode = 'normal', onCom
               onClick={() => handleSelect(option)}
               disabled={isAnswered}
               className={cn(
-                'relative flex-1 min-w-[120px] rounded-lg border transition-all text-center',
+                'relative flex-1 min-w-30 rounded-lg border transition-all text-center',
                 baseStyle,
-                showCorrect && 'ring-2 ring-[var(--success)] shadow-[0_0_12px_rgba(127,184,131,0.4)]',
+                showCorrect && 'ring-2 ring-[var(--success)] shadow-[var(--shadow-success-glow-sm)]',
                 showWrong && 'ring-2 ring-[var(--danger)] opacity-70',
                 isAnswered && !showCorrect && !showWrong && 'opacity-40',
               )}
@@ -866,11 +866,11 @@ export function PracticeDrillComponent({ drill, lessonId, mode = 'normal', onCom
             >
               <span className="inline-flex items-center justify-center gap-1.5">
                 <span>{option.action}</span>
-                {option.amount && <span className="font-mono text-xs opacity-80">{option.amount}</span>}
+                {option.amount && <span className="font-numeric text-xs opacity-80">{option.amount}</span>}
               </span>
               {/* 快捷键标记 */}
               {!isAnswered && (
-                <span className="ml-2 inline-flex items-center justify-center w-4.5 h-4.5 rounded-full bg-[var(--room-inset)] text-[10px] font-mono opacity-50">{i + 1}</span>
+                <span className="ml-2 inline-flex items-center justify-center w-4.5 h-4.5 rounded-full bg-[var(--room-inset)] text-[11px] font-numeric opacity-50">{i + 1}</span>
               )}
             </motion.button>
           );
@@ -946,7 +946,7 @@ export function PracticeDrillComponent({ drill, lessonId, mode = 'normal', onCom
                 {selectedOption.evImpact && (
                   <span
                     className={cn(
-                      'ml-auto text-xs font-mono',
+                      'ml-auto text-xs font-numeric',
                       evImpactToneClass(selectedOption.evImpact)
                     )}
                   >

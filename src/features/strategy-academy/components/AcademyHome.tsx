@@ -171,11 +171,11 @@ function ZeroStateCard() {
       className="panel brass-rail academy-hero"
       aria-label={t('academy.zeroState.title')}
     >
-      <p className="mb-2 font-numeric text-[9px] uppercase tracking-[0.2em] text-[var(--brass-text)]">
+      <p className="mb-2 font-numeric text-3xs uppercase tracking-[0.2em] text-[var(--brass-text)]">
         {t('academy.zeroState.eyebrow')}
       </p>
 
-      <p className="font-display text-[17px] text-[var(--ivory)] leading-snug">
+      <p className="font-display text-base text-[var(--ivory)] leading-snug">
         {t('academy.zeroState.title')}
       </p>
 
@@ -281,7 +281,7 @@ function ToolsGrid({ basicsCompleted }: { basicsCompleted: boolean }) {
         </summary>
         <div className="grid grid-cols-2 gap-2.5">
           {tools.map((tool) => (
-            <button
+            <Button variant="bare"
               key={tool.title}
               type="button"
               onClick={() => navigate(tool.to)}
@@ -300,7 +300,7 @@ function ToolsGrid({ basicsCompleted }: { basicsCompleted: boolean }) {
                 </span>
               </span>
               <ChevronRight className="w-3 h-3 text-[var(--ivory-muted)] shrink-0 ml-auto" />
-            </button>
+            </Button>
           ))}
         </div>
       </details>

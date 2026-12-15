@@ -46,7 +46,7 @@ export function CheckpointResultView({
       <motion.div
         initial={{ opacity: 0, scale: 0.97 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="walnut-panel rounded-lg border border-[var(--walnut-border)] p-8"
+        className="panel p-8"
       >
         <div className="flex items-center gap-2 mb-4">
           <ClipboardCheck className="w-5 h-5 text-[var(--brass-bright)]" aria-hidden="true" />
@@ -120,13 +120,13 @@ export function CheckpointResultView({
             <RotateCcw className="w-4 h-4" aria-hidden="true" />
             {checkpointText(t, 'retry', '再检查一次')}
           </Button>
-          <button
+          <Button variant="bare"
             onClick={onBack}
             className={`inline-flex min-h-11 items-center gap-2 px-4 py-2 rounded-lg border border-[var(--walnut-border)] text-sm text-[var(--ivory-dim)] hover:text-[var(--ivory)] hover:border-[var(--brass)]/50 transition-colors ${FOCUS_RING}`}
           >
             {checkpointText(t, 'backToAcademy', '返回实战地图')}
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </button>
+          </Button>
         </div>
       </motion.div>
     </div>

@@ -12,6 +12,7 @@ import { useRovingGridNav } from '@/shared/hooks/useRovingGridNav';
 import type { RovingGridItemProps } from '@/shared/hooks/useRovingGridNav';
 import { ProgressRing } from '@/shared/components/data-display/ProgressRing';
 import { resolveLevelTitle, resolveLessonTitle, lessonTitleKey, levelTitleKey } from '../utils/titleKeys';
+import { Button } from '@/shared/components/ui/button';
 interface GraphNode {
   id: string;
   label: string;
@@ -148,8 +149,7 @@ const GraphNodeItem = React.memo(function GraphNodeItem({
 
   switch (status) {
     case 'completed':
-      // §12.1 SVG 例外：success 绿 15% 完成态节点底（--success 方向）
-      fill = 'rgba(127, 184, 131, 0.15)';
+      fill = 'var(--poker-success-bg)';
       stroke = 'var(--success)';
       textColor = 'var(--poker-success)';
       dashArray = undefined;
@@ -161,8 +161,7 @@ const GraphNodeItem = React.memo(function GraphNodeItem({
       dashArray = undefined;
       break;
     case 'locked':
-      // §12.1 SVG 例外：深墨/黑罩 rgba(0,0,0,0.2)（--felt-deep 方向）
-      fill = 'rgba(0,0,0,0.2)';
+      fill = 'var(--room-inset)';
       stroke = 'var(--ivory-dim)';
       textColor = 'var(--ivory-dim)';
       dashArray = '4 3';
@@ -246,7 +245,7 @@ const GraphNodeItem = React.memo(function GraphNodeItem({
       {status === 'completed' && (
         <g transform={`translate(${node.x + LAYOUT.nodeWidth - 18}, ${node.y + 4})`}>
           <circle cx={7} cy={7} r={7} fill="var(--success)" opacity={0.9} />
-          <path d="M4 7 L6.5 9.5 L10 4.5" stroke="white" strokeWidth={1.5} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M4 7 L6.5 9.5 L10 4.5" stroke="var(--stable-ivory)" strokeWidth={1.5} fill="none" strokeLinecap="round" strokeLinejoin="round" />
         </g>
       )}
 
@@ -266,16 +265,13 @@ const GraphNodeItem = React.memo(function GraphNodeItem({
             width={LAYOUT.nodeWidth + 20}
             height={32}
             rx={6}
-            // §12.1 SVG 例外：深墨标签底 rgba(0,0,0,0.92)（--felt-deep 方向）
-            fill="rgba(0,0,0,0.92)"
-            // §12.1 SVG 例外：ivory 白 20% 描边（--ivory 方向）
-            stroke="rgba(255,255,255,0.2)"
+            fill="var(--felt)"
+            stroke="var(--room-line)"
           />
-          <text x={node.x + LAYOUT.nodeWidth / 2} y={node.y - 27} textAnchor="middle" fill="white" fontSize={10} fontWeight={500}>
+          <text x={node.x + LAYOUT.nodeWidth / 2} y={node.y - 27} textAnchor="middle" fill="var(--room-ink)" fontSize={12} fontWeight={500}>
             {t(lessonTitleKey(node.id), { defaultValue: node.fullTitle })}
           </text>
-          {/* §12.1 SVG 例外：ivory 白 60%（--ivory 方向） */}
-          <text x={node.x + LAYOUT.nodeWidth / 2} y={node.y - 14} textAnchor="middle" fill="rgba(255,255,255,0.6)" fontSize={9}>
+          <text x={node.x + LAYOUT.nodeWidth / 2} y={node.y - 14} textAnchor="middle" fill="var(--room-ink-muted)" fontSize={11}>
             {levelInfo
               ? `L${levelInfo.level} · ${t(levelTitleKey(`l${levelInfo.level}`), { defaultValue: levelInfo.title })}`
               : ''} ·{' '}
@@ -475,7 +471,7 @@ export function ConceptGraph({ onNodeClick }: ConceptGraphProps) {
                     ? isLocalLessonUnlocked(lesson.id)
                     : unlocked;
                   return (
-                    <button
+                    <Button variant="bare"
                       key={lesson.id}
                       onClick={() => onNodeClick(lesson.id)}
                       className={`w-full text-left px-3 py-2 rounded-md text-xs transition-colors ${isCompleted
@@ -487,7 +483,7 @@ export function ConceptGraph({ onNodeClick }: ConceptGraphProps) {
                     >
                       <span className="mr-1.5">{isCompleted ? '✓' : '○'}</span>
                       {resolveLessonTitle(t, lesson)}
-                    </button>
+                    </Button>
                   );
                 })}
               </div>
@@ -503,12 +499,12 @@ export function ConceptGraph({ onNodeClick }: ConceptGraphProps) {
     <div className="relative w-full">
       {/* 控制按钮 */}
       <div className="absolute top-2 right-2 z-10 flex gap-1.5">
-        <button
+        <Button variant="bare"
           onClick={resetView}
           className="px-2 py-1 text-[11px] rounded bg-[var(--walnut-raised)] border border-[var(--walnut-border)] text-[var(--ivory-muted)] hover:text-[var(--brass-bright)] hover:border-[var(--brass)] transition-colors"
         >
           {t('academy.conceptGraph.fitScreen')}
-        </button>
+        </Button>
       </div>
 
       <div className="overflow-hidden rounded-lg border border-[var(--walnut-border)] bg-[var(--felt)]/30">
@@ -547,7 +543,7 @@ export function ConceptGraph({ onNodeClick }: ConceptGraphProps) {
                   width={svgDimensions.width}
                   height={LAYOUT.nodeHeight + 16}
                   // §12.1 SVG 例外：ivory 白 2% 斑马行底（--ivory 方向）
-                  fill={levelIdx % 2 === 0 ? 'rgba(255,255,255,0.02)' : 'transparent'}
+                  fill={levelIdx % 2 === 0 ? 'var(--poker-felt-glow)' : 'transparent'}
                   rx={4}
                 />
                 {/* Level 标签 */}

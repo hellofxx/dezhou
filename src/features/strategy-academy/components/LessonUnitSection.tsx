@@ -6,6 +6,7 @@ import type { Lesson, LessonUnit } from '../types';
 import { ContentBlock } from './content';
 import { HandExampleComponent } from './HandExample';
 import { lessonContentKey, resolveUnitTitleKeyed } from '../utils/contentKeys';
+import { Button } from '@/shared/components/ui/button';
 
 interface LessonUnitSectionProps {
   unit: LessonUnit;
@@ -49,7 +50,7 @@ export function LessonUnitSection({
     return (
       <section id={unit.id} className="scroll-mt-24">
         <h3 className="font-display text-[20px] text-[var(--ivory)] tracking-wide">
-          <button
+          <Button variant="bare"
             type="button"
             onClick={() => onExpand(unit.id)}
             aria-expanded={false}
@@ -66,7 +67,7 @@ export function LessonUnitSection({
               {t('academy.lessonUnit.expandSection')}
             </span>
             <ChevronDown className="h-4 w-4 shrink-0 text-[var(--ivory-muted)]" aria-hidden="true" />
-          </button>
+          </Button>
         </h3>
       </section>
     );

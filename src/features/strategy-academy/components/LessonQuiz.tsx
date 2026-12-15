@@ -147,13 +147,13 @@ export function LessonQuiz({
         </p>
         <p className="font-numeric text-3xl text-[var(--brass-bright)] mb-6">{t('academy.quiz.score', { score })}</p>
         {score < 70 && (
-          <button
+          <Button variant="bare"
             onClick={handleRetry}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[var(--walnut-raised)] text-[var(--ivory)] hover:bg-[var(--walnut-raised)]/80 transition-colors text-sm"
           >
             <RotateCcw className="w-4 h-4" />
             {t('academy.quiz.retry')}
-          </button>
+          </Button>
         )}
       </motion.div>
     );
@@ -189,7 +189,7 @@ export function LessonQuiz({
           <p className="text-xs text-[var(--ivory-muted)] mb-2 font-numeric">
             {t('academy.quiz.progress', { current: currentIndex + 1, total: orderedQuestions.length })}
           </p>
-          <h3 className="font-display text-[17px] text-[var(--ivory)] mb-5 leading-snug">
+          <h3 className="font-display text-base text-[var(--ivory)] mb-5 leading-snug">
             {question.question}
           </h3>
 

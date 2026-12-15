@@ -13,6 +13,7 @@ import { DrillFeedbackPanel } from './DrillFeedbackPanel';
 import { useDrillFlow } from './useDrillFlow';
 import type { DrillProps, DrillResult } from './types';
 import type { Lesson } from '../../types';
+import { Button } from '@/shared/components/ui/button';
 
 interface ChoiceDrillRendererProps extends DrillProps {
   lesson: Lesson;
@@ -160,7 +161,7 @@ export default function ChoiceDrillRenderer({ onComplete, onExit, lesson }: Choi
           const showCorrect = isAnswered && opt.isCorrect;
           const showWrong = isAnswered && isSelected && !opt.isCorrect;
           return (
-            <button
+            <Button variant="bare"
               key={i}
               onClick={() => handleSelect(i)}
               disabled={isAnswered}
@@ -176,7 +177,7 @@ export default function ChoiceDrillRenderer({ onComplete, onExit, lesson }: Choi
             >
               <span className="mr-2 text-xs opacity-50 font-mono">{String.fromCharCode(65 + i)}.</span>
               {opt.text}
-            </button>
+            </Button>
           );
         })}
       </div>

@@ -38,7 +38,7 @@ export function CheckpointQuizView({
 
   return (
     <div className="py-6">
-      <div className="walnut-panel rounded-lg border border-[var(--walnut-border)] p-6">
+      <div className="panel p-6">
         <div className="flex items-center justify-between gap-3 mb-4">
           <h2 className="font-display text-base text-[var(--ivory)]">
             {checkpointText(t, 'title', 'Level {{level}} 检查点', { level })}
@@ -67,7 +67,7 @@ export function CheckpointQuizView({
           ))}
         </div>
 
-        <h3 className="font-display text-[17px] text-[var(--ivory)] mb-5 leading-snug">
+        <h3 className="font-display text-base text-[var(--ivory)] mb-5 leading-snug">
           {item.question}
         </h3>
 

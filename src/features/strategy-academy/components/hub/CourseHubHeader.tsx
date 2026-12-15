@@ -36,7 +36,7 @@ export default function CourseHubHeader({
       />
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="min-w-0">
-          <p className="m-0 font-numeric text-[9px] uppercase tracking-[0.2em] text-[var(--brass-text)]">
+          <p className="m-0 font-numeric text-3xs uppercase tracking-[0.2em] text-[var(--brass-text)]">
             {t('academy.courseHub.eyebrow')}
           </p>
           <h2 id="course-hub-title" className="mt-2 font-display text-[22px] tracking-wide text-[var(--ivory)]">

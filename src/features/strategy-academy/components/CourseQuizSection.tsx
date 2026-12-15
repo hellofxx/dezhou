@@ -22,8 +22,8 @@ export function CourseQuizSection({
 }: CourseQuizSectionProps) {
   const { t } = useTranslation();
   return (
-    <div className="walnut-panel rounded-lg border border-[var(--walnut-border)] p-6">
-      <h2 className="font-display text-[17px] text-[var(--ivory)] mb-5">
+    <div className="panel p-6">
+      <h2 className="font-display text-base text-[var(--ivory)] mb-5">
         {t('academy.courseView.quizTitle', { defaultValue: '课后测验' })}
       </h2>
       {/* quiz 原文 peek：作答时可对照本课正文（折叠壳在 LessonQuiz 之上，不侵入选项区） */}

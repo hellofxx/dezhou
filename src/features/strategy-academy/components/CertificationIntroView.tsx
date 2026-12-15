@@ -53,7 +53,7 @@ export function CertificationIntroView({
         <motion.section
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
-          className="walnut-panel rounded-lg border border-[var(--walnut-border)] p-5 md:p-6"
+          className="panel p-5 md:p-6"
         >
           <BackLink
             onClick={onBack}

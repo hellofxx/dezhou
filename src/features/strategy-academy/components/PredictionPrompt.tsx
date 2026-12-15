@@ -9,6 +9,7 @@ import {
 } from '@/shared/types/decisionFeedback';
 import { cn } from '@/shared/utils/cn';
 import { GradeIcon } from '@/shared/components/feedback/GradeIcon';
+import { Button } from '@/shared/components/ui/button';
 
 export interface ActionChoice {
   label: string;
@@ -129,14 +130,14 @@ export function PredictionPrompt({ example, answered, onAnswered }: PredictionPr
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
           {choices.map((choice) => (
-            <button
+            <Button variant="bare"
               key={choice.label}
               type="button"
               onClick={() => handleSelect(choice)}
               className={cn(BUTTON_BASE, BUTTON_IDLE)}
             >
               {localizeActionLabel(choice.label, (k) => t(k))}
-            </button>
+            </Button>
           ))}
         </div>
       </div>
@@ -156,7 +157,7 @@ export function PredictionPrompt({ example, answered, onAnswered }: PredictionPr
         {choices.map((choice) => {
           const isSelectedWrong = selected?.label === choice.label && !choice.isCorrect;
           return (
-            <button
+            <Button variant="bare"
               key={choice.label}
               type="button"
               disabled
@@ -169,7 +170,7 @@ export function PredictionPrompt({ example, answered, onAnswered }: PredictionPr
               )}
             >
               {localizeActionLabel(choice.label, (k) => t(k))}
-            </button>
+            </Button>
           );
         })}
       </div>
@@ -193,14 +194,14 @@ export function PredictionPrompt({ example, answered, onAnswered }: PredictionPr
             <CheckCircle2 className="w-4 h-4" />
             {t('academy.checkpoint.revealCorrect')}
           </span>
-          <button
+          <Button variant="bare"
             type="button"
             onClick={handleRetry}
             className="ml-auto inline-flex items-center gap-1.5 text-xs text-[var(--ivory-muted)] hover:text-[var(--brass-bright)] transition-colors"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             {t('academy.checkpoint.retry')}
-          </button>
+          </Button>
         </div>
         <p className="text-sm font-bold text-[var(--ivory)] mb-2">
           {formatActionLabel(example.correctDecision.action, example.correctDecision.amount)}
@@ -211,7 +212,7 @@ export function PredictionPrompt({ example, answered, onAnswered }: PredictionPr
               key={i}
               className="flex items-start gap-2 text-xs text-[var(--ivory-dim)] leading-relaxed"
             >
-              <span className="shrink-0 w-4 h-4 rounded-full bg-[var(--success)]/20 text-[var(--success)] flex items-center justify-center text-[10px] font-bold mt-0.5">
+              <span className="shrink-0 w-4 h-4 rounded-full bg-[var(--success)]/20 text-[var(--success)] flex items-center justify-center text-[11px] font-bold mt-0.5">
                 {i + 1}
               </span>
               {step}

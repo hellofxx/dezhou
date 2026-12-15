@@ -51,7 +51,7 @@ export function ContentBlock({ section, contentKey, headingLevel = 3 }: ContentB
       return (
         <div className="rounded-lg border border-[var(--warning)]/30 bg-[var(--warning)]/10 p-4 flex items-start gap-3">
           <AlertTriangle className="w-5 h-5 text-[var(--warning)] shrink-0 mt-0.5" />
-          <p className="text-sm text-[var(--ivory-dim)] leading-relaxed whitespace-pre-line">
+          <p className="content-copy">
             {resolvedContent}
           </p>
         </div>
@@ -121,7 +121,7 @@ export function ContentBlock({ section, contentKey, headingLevel = 3 }: ContentB
 
     default:
       return (
-        <p className="text-sm text-[var(--ivory-dim)] leading-relaxed whitespace-pre-line max-w-3xl">
+        <p className="content-copy max-w-3xl">
           {resolvedContent}
         </p>
       );

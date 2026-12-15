@@ -13,7 +13,7 @@ export const LOCAL_TRACK: LearningTrack = {
   icon: '🇨🇳',
   targetAudience: '活跃在国内低级别局的玩家',
   estimatedDuration: '8-10小时',
-  color: '#965a3e',
+  color: 'var(--poker-terra-bright)',
   prerequisiteLevelIds: ['l1', 'l2', 'l3'],
   relatedTrackIds: ['track-cash-game'],
   lessonIds: [

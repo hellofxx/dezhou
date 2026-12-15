@@ -11,6 +11,7 @@ import { useAcademyStore } from '../store';
 import { getTotalLessonCount } from '../utils/academyMeta';
 import { CONCEPT_NODES } from '../data/conceptNodes';
 import { resolveConceptName, resolveConceptDescription } from '../utils/titleKeys';
+import { Button } from '@/shared/components/ui/button';
 
 export default function ConceptGraphView() {
   const { t } = useTranslation();
@@ -33,7 +34,7 @@ export default function ConceptGraphView() {
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={transitionSlow}
-          className="walnut-panel rounded-lg border border-[var(--walnut-border)] relative brass-rail overflow-hidden"
+          className="panel p-0 relative brass-rail overflow-hidden"
         >
           <div className="p-5 md:p-6">
             <BackLink
@@ -91,7 +92,7 @@ export default function ConceptGraphView() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ ...transitionStandard, delay: 0.2 }}
-          className="walnut-panel rounded-lg border border-[var(--walnut-border)] p-4 md:p-6"
+          className="panel p-4 md:p-6"
         >
           <ConceptGraph onNodeClick={handleNodeClick} />
         </motion.section>
@@ -111,7 +112,7 @@ export default function ConceptGraphView() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ ...transitionStandard, delay: 0.35 }}
-          className="walnut-panel rounded-lg border border-[var(--walnut-border)] p-4 md:p-6"
+          className="panel p-4 md:p-6"
         >
           <div className="flex items-center gap-2 mb-4">
             <Link2 className="w-4 h-4 text-[var(--brass-bright)]" />
@@ -132,7 +133,7 @@ export default function ConceptGraphView() {
               const relatedLessonExists = concept.relatedLessons[0];
 
               return (
-                <button
+                <Button variant="bare"
                   key={concept.id}
                   onClick={() => {
                     if (relatedLessonExists) {
@@ -146,13 +147,13 @@ export default function ConceptGraphView() {
                   {concept.relatedModules.length > 0 && (
                     <div className="flex gap-1 mt-1.5 flex-wrap">
                       {concept.relatedModules.map((mod) => (
-                        <span key={mod} className="text-[9px] px-1.5 py-0.5 rounded bg-[var(--room-inset)]">
+                        <span key={mod} className="text-[11px] px-1.5 py-0.5 rounded bg-[var(--room-inset)]">
                           {mod === 'pot-odds' ? t('academy.conceptGraph.moduleOdds') : mod === 'range-trainer' ? t('academy.conceptGraph.moduleRange') : mod === 'gto-simulator' ? t('academy.conceptGraph.moduleGto') : t('academy.conceptGraph.moduleReview')}
                         </span>
                       ))}
                     </div>
                   )}
-                </button>
+                </Button>
               );
             })}
           </div>

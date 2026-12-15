@@ -3,6 +3,7 @@ import { cn } from '@/shared/utils/cn';
 import { ALL_VARIANTS, DEFAULT_VARIANT } from '@/shared/types/elo';
 import { VariantGlyph } from '@/shared/components/poker/VariantGlyph';
 import type { PokerVariant } from '@/shared/types/elo';
+import { Button } from '@/shared/components/ui/button';
 
 interface VariantToggleItemProps {
   variant: PokerVariant;
@@ -14,7 +15,7 @@ const VariantToggleItem: React.FC<VariantToggleItemProps> = ({ variant, selected
   const { t } = useTranslation();
 
   return (
-    <button
+    <Button variant="bare"
       type="button"
       className={cn('variant-seg-btn', selected && 'active')}
       onClick={onClick}
@@ -22,7 +23,7 @@ const VariantToggleItem: React.FC<VariantToggleItemProps> = ({ variant, selected
     >
       <VariantGlyph variant={variant} size={16} />
       {t(`variant.name.${variant}`)}
-    </button>
+    </Button>
   );
 };
 

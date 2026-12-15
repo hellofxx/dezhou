@@ -61,7 +61,7 @@ export function HandExampleComponent({
     >
       {/* Title 行：序号徽章 + 标题 + 黄铜发线 */}
       <div className="flex items-center gap-3">
-        <span className="shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded bg-[var(--brass)]/15 text-[var(--brass-bright)] border border-[var(--brass)]/30 font-numeric">
+        <span className="shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded bg-[var(--brass)]/15 text-[var(--brass-bright)] border border-[var(--brass)]/30 font-numeric">
           {t('academy.content.exampleLabel', { n: index + 1 })}
         </span>
         <h3 className="font-display text-[16px] text-[var(--ivory)] tracking-wide">
@@ -75,7 +75,7 @@ export function HandExampleComponent({
         <div className="flex items-center gap-3 bg-[var(--surface)] rounded-lg p-3 border border-[var(--walnut-border)]">
           <div
             className="w-10 h-10 rounded-full flex items-center justify-center text-lg shrink-0"
-            style={{ backgroundColor: resolvedOpponent.color + '20', border: `2px solid ${resolvedOpponent.color}` }}
+            style={{ backgroundColor: `color-mix(in srgb, ${resolvedOpponent.color} 13%, transparent)`, border: `2px solid ${resolvedOpponent.color}` }}
           >
             <OpponentGlyph iconId={resolvedOpponent.iconId} size={18} />
           </div>
@@ -124,13 +124,13 @@ export function HandExampleComponent({
         <div className="relative z-10 flex flex-col items-center gap-4">
           {/* Pot size indicator */}
           <div className="bg-[var(--room-inset)] px-4 py-1.5 rounded-full">
-            <span className="text-[var(--brass-text)] font-mono text-xs md:text-sm font-bold">Pot: {formatBB(resolvedExample.potSize)}</span>
+            <span className="text-[var(--brass-text)] font-numeric text-xs md:text-sm font-bold">Pot: {formatBB(resolvedExample.potSize)}</span>
           </div>
 
           {/* Board cards */}
           {boardCards.length > 0 && (
             <div className="flex flex-col items-center gap-2">
-              <span className="text-[10px] uppercase tracking-widest text-[var(--ivory-muted)]">{t('academy.content.handExample.community')}</span>
+              <span className="text-[11px] uppercase tracking-widest text-[var(--ivory-muted)]">{t('academy.content.handExample.community')}</span>
               <div className="flex gap-2">
                 {boardCards.map((card, i) => (
                   <PokerCard key={i} card={card} size="sm" animationDelay={0.2 + i * 0.1} />
@@ -148,7 +148,7 @@ export function HandExampleComponent({
                   className="inline-flex items-center gap-1.5 rounded-full bg-[var(--room-inset)] px-2.5 py-1 text-[11px] md:text-xs text-[var(--ivory-dim)]"
                 >
                   <PositionBadge position={act.player as Position} className="!text-[11px] !px-1.5 !py-0" />
-                  <span className="font-mono">{act.action}</span>
+                  <span className="font-numeric">{act.action}</span>
                 </span>
               ))}
             </div>
@@ -179,7 +179,7 @@ export function HandExampleComponent({
           </div>
 
           {/* Street indicator */}
-          <span className="text-[10px] uppercase tracking-widest text-[var(--ivory-muted)] mt-1">
+          <span className="text-[11px] uppercase tracking-widest text-[var(--ivory-muted)] mt-1">
             {resolvedExample.street === 'preflop'
               ? t('academy.content.handExample.streetPreflop')
               : resolvedExample.street === 'flop'
@@ -210,13 +210,13 @@ export function HandExampleComponent({
           <p className="text-sm font-bold text-[var(--ivory)] mb-2">
             {resolvedExample.correctDecision.action}
             {resolvedExample.correctDecision.amount && (
-              <span className="ml-1.5 text-[var(--success)] font-mono">{resolvedExample.correctDecision.amount}</span>
+              <span className="ml-1.5 text-[var(--success)] font-numeric">{resolvedExample.correctDecision.amount}</span>
             )}
           </p>
           <ol className="space-y-1.5">
             {resolvedExample.correctDecision.reasoning.map((step, i) => (
               <li key={i} className="flex items-start gap-2 text-xs text-[var(--ivory-dim)] leading-relaxed">
-                <span className="shrink-0 w-4 h-4 rounded-full bg-[var(--success)]/20 text-[var(--success)] flex items-center justify-center text-[10px] font-bold mt-0.5">
+                <span className="shrink-0 w-4 h-4 rounded-full bg-[var(--success)]/20 text-[var(--success)] flex items-center justify-center text-[11px] font-bold mt-0.5">
                   {i + 1}
                 </span>
                 {step}
@@ -237,7 +237,7 @@ export function HandExampleComponent({
           <p className="text-xs text-[var(--ivory-dim)] leading-relaxed mb-2">
             {resolvedExample.commonMistake.reasoning}
           </p>
-          <span className="inline-block rounded bg-[var(--danger)]/15 px-2 py-0.5 text-xs font-mono text-[var(--danger-text)]">
+          <span className="inline-block rounded bg-[var(--danger)]/15 px-2 py-0.5 text-xs font-numeric text-[var(--danger-text)]">
             EV: {resolvedExample.commonMistake.evLoss}
           </span>
         </div>

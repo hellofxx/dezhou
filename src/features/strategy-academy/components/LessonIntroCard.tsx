@@ -60,7 +60,7 @@ export function LessonIntroCard({
         {units.map((unit, i) => (
           <span
             key={unit.id}
-            className="inline-flex items-center justify-center w-6 h-6 rounded-full text-[10px] font-semibold bg-[var(--walnut-border)] text-[var(--ivory-muted)]"
+            className="inline-flex items-center justify-center w-6 h-6 rounded-full text-[11px] font-semibold bg-[var(--walnut-border)] text-[var(--ivory-muted)]"
           >
             {i + 1}
           </span>

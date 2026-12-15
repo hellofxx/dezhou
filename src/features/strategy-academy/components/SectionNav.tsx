@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import type { LessonUnit } from '../types';
 import { resolveUnitTitle } from '../utils/lessonUnits';
 import { unitTitleKey } from '../utils/contentKeys';
+import { Button } from '@/shared/components/ui/button';
 
 interface SectionNavProps {
   units: LessonUnit[];
@@ -40,7 +41,7 @@ export function SectionNav({ units, activeId, completedIds, onNavigate, lessonId
 
             return (
               <li key={unit.id} className="shrink-0">
-                <button
+                <Button variant="bare"
                   onClick={() => onNavigate(unit.id)}
                   className={className}
                   aria-current={isActive ? 'true' : undefined}
@@ -49,7 +50,7 @@ export function SectionNav({ units, activeId, completedIds, onNavigate, lessonId
                   {isCompleted && <span className="mr-1">✓</span>}
                   <span className="sm:hidden">{i + 1}. {displayTitle.length > 8 ? displayTitle.slice(0, 8) + '…' : displayTitle}</span>
                   <span className="hidden sm:inline">{i + 1}. {displayTitle}</span>
-                </button>
+                </Button>
               </li>
             );
           })}

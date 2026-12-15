@@ -20,6 +20,7 @@ import { DrillProgressHeader } from './DrillProgressHeader';
 import { DrillFeedbackPanel } from './DrillFeedbackPanel';
 import { useDrillFlow } from './useDrillFlow';
 import type { DrillProps, DrillResult } from './types';
+import { Button } from '@/shared/components/ui/button';
 
 const TOTAL = OPPONENT_DRILL_QUESTIONS.length;
 
@@ -128,7 +129,7 @@ export default function OpponentDrill({ onComplete, onExit }: DrillProps) {
             const revealCorrect = isAnswered && profileId === current.correctType;
             const revealWrong = isAnswered && isSelected && profileId !== current.correctType;
             return (
-              <button
+              <Button variant="bare"
                 key={profileId}
                 onClick={() => handleSelectType(profileId)}
                 disabled={selectedType !== null}
@@ -144,7 +145,7 @@ export default function OpponentDrill({ onComplete, onExit }: DrillProps) {
               >
                 <OpponentGlyph iconId={profile.iconId} size={14} className="mr-1.5" />
                 {t(`gto.setup.opponentProfile.${profile.id}.name`, { defaultValue: profile.name })}
-              </button>
+              </Button>
             );
           })}
         </div>
@@ -160,7 +161,7 @@ export default function OpponentDrill({ onComplete, onExit }: DrillProps) {
               const revealCorrect = isAnswered && index === current.correctStrategyIndex;
               const revealWrong = isAnswered && isSelected && index !== current.correctStrategyIndex;
               return (
-                <button
+                <Button variant="bare"
                   key={option}
                   onClick={() => handleSelectStrategy(index)}
                   disabled={isAnswered}
@@ -174,7 +175,7 @@ export default function OpponentDrill({ onComplete, onExit }: DrillProps) {
                   )}
                 >
                   {option}
-                </button>
+                </Button>
               );
             })}
           </div>

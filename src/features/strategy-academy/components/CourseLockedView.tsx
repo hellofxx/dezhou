@@ -174,7 +174,7 @@ export function CourseLockedView({
               })}
             </p>
             {missingPrereqLessonIds.map((id) => (
-              <button
+              <Button variant="bare"
                 key={id}
                 onClick={() => navigate(`/lesson/${id}`, { state: location.state })}
                 className="flex items-center gap-2 rounded-lg bg-[var(--walnut-raised)] border border-[var(--walnut-border)] px-4 py-2.5 text-left w-full hover:border-[var(--brass-bright)]/50 transition-colors group"
@@ -183,7 +183,7 @@ export function CourseLockedView({
                   {id}
                 </span>
                 <ArrowRight className="w-3.5 h-3.5 text-[var(--ivory-muted)] group-hover:text-[var(--brass-bright)] transition-colors ml-auto shrink-0" />
-              </button>
+              </Button>
             ))}
           </div>
         )}

@@ -179,9 +179,9 @@ export default function LevelCheckpointPage() {
         <p className="text-[var(--ivory-muted)]">
           {checkpointText(t, 'levelNotFound', '级别未找到')}
         </p>
-        <button onClick={backToAcademy} className="text-sm text-[var(--brass-bright)] hover:underline">
+        <Button variant="bare" onClick={backToAcademy} className="text-sm text-[var(--brass-bright)] hover:underline">
           {checkpointText(t, 'backToAcademy', '返回实战地图')}
-        </button>
+        </Button>
       </div>
     );
   }
@@ -203,9 +203,9 @@ export default function LevelCheckpointPage() {
             { completed: completion.completed, total: completion.total },
           )}
         </p>
-        <button onClick={backToAcademy} className="text-sm text-[var(--brass-bright)] hover:underline">
+        <Button variant="bare" onClick={backToAcademy} className="text-sm text-[var(--brass-bright)] hover:underline">
           {checkpointText(t, 'backToAcademy', '返回实战地图')}
-        </button>
+        </Button>
       </div>
     );
   }
@@ -256,7 +256,7 @@ export default function LevelCheckpointPage() {
 
   return (
     <div className="py-6">
-      <div className="walnut-panel rounded-lg border border-[var(--walnut-border)] p-6 space-y-4">
+      <div className="panel p-6 space-y-4">
         <div className="flex items-center gap-2">
           <ClipboardCheck className="w-5 h-5 text-[var(--brass-bright)]" aria-hidden="true" />
           <h2 className="font-display text-lg text-[var(--ivory)]">
@@ -299,12 +299,12 @@ export default function LevelCheckpointPage() {
             <Button variant="default" onClick={startRound} className="min-h-11">
               {checkpointText(t, 'entry', '开始检查点')}
             </Button>
-            <button
+            <Button variant="bare"
               onClick={backToAcademy}
               className={`inline-flex min-h-11 items-center gap-2 px-4 py-2 rounded-lg border border-[var(--walnut-border)] text-sm text-[var(--ivory-dim)] hover:text-[var(--ivory)] hover:border-[var(--brass)]/50 transition-colors ${FOCUS_RING}`}
             >
               {checkpointText(t, 'backToAcademy', '返回实战地图')}
-            </button>
+            </Button>
           </div>
         )}
       </div>

@@ -56,7 +56,7 @@ export function TheoryReferenceBlock({ section, contentKey }: TheoryReferenceBlo
               <p className="text-xs font-semibold text-[var(--info)]">{t('academy.content.theoryReference')}</p>
             )}
           </div>
-          <p className="text-sm text-[var(--ivory-dim)] leading-relaxed whitespace-pre-line">
+          <p className="content-copy">
             {content}
           </p>
         </div>

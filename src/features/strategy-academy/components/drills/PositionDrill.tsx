@@ -12,6 +12,7 @@ import { DrillProgressHeader } from './DrillProgressHeader';
 import { DrillFeedbackPanel } from './DrillFeedbackPanel';
 import { useDrillFlow } from './useDrillFlow';
 import type { DrillProps, DrillResult } from './types';
+import { Button } from '@/shared/components/ui/button';
 
 const TOTAL = POSITION_QUESTIONS.length;
 
@@ -101,7 +102,7 @@ export default function PositionDrill({ onComplete, onExit }: DrillProps) {
           style={{
             background:
               'radial-gradient(ellipse at center, var(--felt-light) 0%, var(--felt) 70%)',
-            boxShadow: 'inset 0 0 30px rgba(0,0,0,0.4)',
+            boxShadow: 'inset 0 0 30px var(--room-inset)',
           }}
         />
         {/* 6 个座位 */}
@@ -109,7 +110,7 @@ export default function PositionDrill({ onComplete, onExit }: DrillProps) {
           const isCorrect = isAnswered && seat.id === current.target;
           const isWrongSelected = isAnswered && selectedSeat === seat.id && seat.id !== current.target;
           return (
-            <button
+            <Button variant="bare"
               key={seat.id}
               onClick={() => handleSeatClick(seat.id)}
               disabled={isAnswered}
@@ -126,7 +127,7 @@ export default function PositionDrill({ onComplete, onExit }: DrillProps) {
               aria-label={seat.id}
             >
               <span className="font-display">{seat.id}</span>
-            </button>
+            </Button>
           );
         })}
       </div>

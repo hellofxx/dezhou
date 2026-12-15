@@ -25,7 +25,7 @@ export const LEARNING_TRACKS: LearningTrack[] = [
       'l1-leaks',                // 常见错误
       'l2-raise-sizing',         // 进阶：加注尺度
     ],
-    color: '#7fb883',
+    color: 'var(--poker-success)',
     relatedTrackIds: ['track-cash-game', 'track-gto', 'track-theory-bridge'],
   },
   {
@@ -59,7 +59,7 @@ export const LEARNING_TRACKS: LearningTrack[] = [
       'l7-rake',
       'l7-table-selection',
     ],
-    color: '#c9a25e',
+    color: 'var(--brass-text)',
     relatedTrackIds: ['track-gto', 'track-local-cn'],
   },
   {
@@ -84,7 +84,7 @@ export const LEARNING_TRACKS: LearningTrack[] = [
       'l6-bounty',
       'l5-online-vs-live',
     ],
-    color: '#4a5a7a',
+    color: 'var(--poker-indigo-bright)',
     relatedTrackIds: ['track-cash-game'],
   },
   {
@@ -109,7 +109,7 @@ export const LEARNING_TRACKS: LearningTrack[] = [
       'l8-population-analysis',
       'l8-exploitative-adjustments',
     ],
-    color: '#a8c4cf',
+    color: 'var(--poker-frost)',
     relatedTrackIds: ['track-cash-game', 'track-tournament', 'track-theory-bridge'],
   },
   {
@@ -120,7 +120,7 @@ export const LEARNING_TRACKS: LearningTrack[] = [
     targetAudience: '有经验但遇到瓶颈的玩家',
     estimatedDuration: '动态调整',
     lessonIds: [], // 动态根据能力评估填充
-    color: '#c25a4c',
+    color: 'var(--danger-text)',
     relatedTrackIds: ['track-beginner'],
   },
   // 理论学院（2026-07）：通用「理论→实践」入口轨道。
@@ -149,7 +149,7 @@ export const LEARNING_TRACKS: LearningTrack[] = [
       'l5-tilt',              // T8 心理学 → 情绪管理
       'l6-icm',               // T9 经典综合 → ICM 基础
     ],
-    color: '#8ba59b',
+    color: 'var(--poker-info)',
     relatedTrackIds: ['track-gto', 'track-beginner'],
   },
   // P2-1.9: 本土低级别盈利路径

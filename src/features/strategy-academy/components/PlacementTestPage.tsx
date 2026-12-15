@@ -149,7 +149,7 @@ export default function PlacementTestPage() {
     return (
       <div className="py-6 space-y-4">
         {backButton}
-        <div className="walnut-panel rounded-lg border border-[var(--walnut-border)] p-6 space-y-4">
+        <div className="panel p-6 space-y-4">
           <div className="flex items-center justify-between text-xs text-[var(--ivory-muted)]">
             <span>
               {t('academy.placement.page.progress', {
@@ -187,7 +187,7 @@ export default function PlacementTestPage() {
                     : 'border-[var(--walnut-border)] bg-[var(--walnut-raised)] opacity-70';
               return (
                 <li key={option}>
-                  <button
+                  <Button variant="bare"
                     type="button"
                     onClick={() => handleSelect(optionIndex)}
                     aria-pressed={isPicked}
@@ -196,7 +196,7 @@ export default function PlacementTestPage() {
                     <span>{option}</span>
                     {revealed && isAnswer ? <Check className="w-4 h-4 shrink-0 text-[var(--success)]" /> : null}
                     {revealed && !isAnswer && isPicked ? <X className="w-4 h-4 shrink-0 text-[var(--danger-text)]" /> : null}
-                  </button>
+                  </Button>
                 </li>
               );
             })}
@@ -244,7 +244,7 @@ export default function PlacementTestPage() {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={transitionSlow}
-        className="walnut-panel rounded-lg border border-[var(--walnut-border)] p-6 space-y-5"
+        className="panel p-6 space-y-5"
       >
         <div className="flex items-center gap-3">
           <div className="w-12 h-12 rounded-lg bg-[var(--brass)]/10 flex items-center justify-center shrink-0">

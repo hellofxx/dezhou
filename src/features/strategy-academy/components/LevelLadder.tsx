@@ -19,6 +19,7 @@ import {
   resolveLevelUnlock,
   resolveLessonTitle,
 } from '../utils/titleKeys';
+import { Button } from '@/shared/components/ui/button';
 
 interface LevelLadderProps {
   levels: LevelSummary[];
@@ -155,7 +156,7 @@ export function LevelLadder({ levels, completedLessons, isUnlocked, startLevelId
 
               {/* 行主体 */}
               <div className="flex-1 min-w-0 pb-1">
-                <button
+                <Button variant="bare"
                   type="button"
                   onClick={() => handleHeadClick(level, expanded)}
                   disabled={!unlocked}
@@ -178,12 +179,12 @@ export function LevelLadder({ levels, completedLessons, isUnlocked, startLevelId
                           {t('academy.path.levelLabel', { n: level.level })}
                         </span>
                         {isStart && (
-                          <span className="inline-flex items-center text-[10px] font-semibold text-[var(--brass-bright)]">
+                          <span className="inline-flex items-center text-[11px] font-semibold text-[var(--brass-bright)]">
                             {t('academy.zeroState.startBadge')}
                           </span>
                         )}
                         {allCompleted && (
-                          <span className="inline-flex items-center gap-1 text-[10px] text-[var(--poker-success)]">
+                          <span className="inline-flex items-center gap-1 text-[11px] text-[var(--poker-success)]">
                             <CheckCircle2 className="w-3 h-3" />
                             {t('academy.path.allComplete')}
                           </span>
@@ -207,10 +208,10 @@ export function LevelLadder({ levels, completedLessons, isUnlocked, startLevelId
 
                       {unlocked && !allCompleted && (
                         <div className="mt-2.5 flex items-center gap-3">
-                          <span className="text-[10px] text-[var(--ivory-dim)] font-numeric shrink-0">
+                          <span className="text-[11px] text-[var(--ivory-dim)] font-numeric shrink-0">
                             {t('academy.path.lessonDone', { done: completedInEntry, total: totalInEntry })}
                           </span>
-                          <ProgressBar value={progress} size="sm" className="max-w-[160px]" />
+                          <ProgressBar value={progress} size="sm" className="max-w-40" />
                         </div>
                       )}
                     </div>
@@ -224,7 +225,7 @@ export function LevelLadder({ levels, completedLessons, isUnlocked, startLevelId
                       />
                     )}
                   </div>
-                </button>
+                </Button>
 
                 {/* 展开的课程 chips */}
                 {unlocked && expanded && (
@@ -240,7 +241,7 @@ export function LevelLadder({ levels, completedLessons, isUnlocked, startLevelId
                             : t('academy.path.lessonStates.locked');
                         return (
                           <li key={lesson.id}>
-                            <button
+                            <Button variant="bare"
                               type="button"
                               onClick={() => navigate(`/lesson/${lesson.id}`, { state: academyMapFrom() })}
                               onPointerEnter={() => prefetchLesson(lesson.id)}
@@ -260,29 +261,29 @@ export function LevelLadder({ levels, completedLessons, isUnlocked, startLevelId
                               <span className="flex-1 min-w-0">
                                 <span className="block truncate">{resolveLessonTitle(t, lesson)}</span>
                               </span>
-                              <span className="flex items-center gap-1 text-[9px] font-numeric opacity-70 shrink-0">
+                              <span className="flex items-center gap-1 text-[11px] font-numeric opacity-70 shrink-0">
                                 <Clock className="w-2.5 h-2.5" />
                                 {lesson.duration.replace(/ ?(min|分钟)$/, '')}
                               </span>
-                            </button>
+                            </Button>
                           </li>
                         );
                       })}
                     </ul>
 
                     {allCompleted && certState.status === 'available' && (
-                      <button
+                      <Button variant="bare"
                         type="button"
                         onClick={() => navigate(`/academy/certification/${level.level}`)}
                         className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--brass-bright)] hover:underline"
                       >
                         <Award className="w-3.5 h-3.5" />
                         {t('academy.path.certification')}
-                      </button>
+                      </Button>
                     )}
 
                     {allCompleted && certState.status === 'expired' && (
-                      <button
+                      <Button variant="bare"
                         type="button"
                         onClick={() => navigate(`/academy/certification/${level.level}`)}
                         className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--warning)] hover:underline"
@@ -292,7 +293,7 @@ export function LevelLadder({ levels, completedLessons, isUnlocked, startLevelId
                           level: level.level,
                           defaultValue: '认证已过期 · 续期 Level {{level}}',
                         })}
-                      </button>
+                      </Button>
                     )}
 
                     {allCompleted && certState.status === 'cooldown' && (

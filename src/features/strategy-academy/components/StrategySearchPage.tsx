@@ -25,6 +25,7 @@ import {
   loadLessonSearchIndex,
   searchLessonIndex,
 } from '../utils/searchIndex';
+import { Button } from '@/shared/components/ui/button';
 
 type FullTextStatus = 'idle' | 'loading' | 'error';
 
@@ -134,7 +135,7 @@ export default function StrategySearchPage() {
   return (
     <div className="h-full overflow-auto">
       <div className="py-6 space-y-5">
-        <section className="walnut-panel rounded-lg border border-[var(--walnut-border)] p-5 md:p-6">
+        <section className="panel p-5 md:p-6">
           <BackLink
             onClick={() => navigate('/academy')}
             label={t('academy.search.backToAcademy')}
@@ -175,7 +176,7 @@ export default function StrategySearchPage() {
                   {t('academy.search.loadFailed')}
                 </p>
               ) : null}
-              <button
+              <Button variant="bare"
                 type="button"
                 data-testid="academy-search-retry"
                 onClick={() => setRetryToken((token) => token + 1)}
@@ -183,7 +184,7 @@ export default function StrategySearchPage() {
               >
                 <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                 {t('academy.search.retryFullText')}
-              </button>
+              </Button>
             </div>
           ) : null}
         </div>

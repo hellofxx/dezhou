@@ -47,7 +47,7 @@ export default function StrategyBibliographyPage() {
           variant="pill"
         />
 
-        <section className="walnut-panel rounded-lg border border-[var(--walnut-border)] relative brass-rail overflow-hidden">
+        <section className="panel p-0 relative brass-rail overflow-hidden">
           <div className="p-5 md:p-6 space-y-2">
             <h2 className="font-display text-2xl text-[var(--ivory)]">
               {t('academy.bibliography.title')}

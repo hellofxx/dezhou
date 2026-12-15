@@ -55,7 +55,7 @@ export default function CourseDoneView({
   const anchors = theoryAnchors ?? [];
   return (
     <>
-      <div className="walnut-panel rounded-lg border border-[var(--walnut-border)] p-8 text-center">
+      <div className="panel p-8 text-center">
         <CheckCircle2 className="w-14 h-14 text-[var(--success)] mx-auto mb-4" />
         <h2 className="font-display text-2xl text-[var(--ivory)] mb-2">
           {isDrill
@@ -90,29 +90,29 @@ export default function CourseDoneView({
           </>
         )}
         <div className="flex items-center justify-center gap-3 flex-wrap">
-          <button
+          <Button variant="bare"
             onClick={onBack}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[var(--walnut-raised)] text-[var(--ivory)] hover:bg-[var(--walnut-raised)]/80 transition-colors text-sm"
           >
             <Home className="w-4 h-4" />
             {backLabel}
-          </button>
+          </Button>
           {hasPractice && (
-            <button
+            <Button variant="bare"
               onClick={() => onRestart('practice')}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-[var(--brass-bright)]/50 text-[var(--brass-bright)] hover:bg-[var(--brass-bright)]/10 transition-colors text-sm"
             >
               <Zap className="w-4 h-4" />
               {t('academy.courseView.restartPractice', { defaultValue: '重新实战' })}
-            </button>
+            </Button>
           )}
-          <button
+          <Button variant="bare"
             onClick={() => onRestart('units')}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[var(--walnut-raised)] text-[var(--ivory-muted)] hover:text-[var(--ivory)] hover:bg-[var(--walnut-raised)]/80 transition-colors text-sm"
           >
             <RotateCcw className="w-4 h-4" />
             {t('academy.courseView.restartLesson', { defaultValue: '重学本课' })}
-          </button>
+          </Button>
           {nextLesson && (
             <Button variant="default" onClick={onNext} className="max-w-full">
               <span className="truncate min-w-0 max-w-[10rem] sm:max-w-[14rem]">
@@ -146,10 +146,10 @@ export default function CourseDoneView({
               ).length;
               const totalIn = track.lessonIds.length;
               return (
-                <button
+                <Button variant="bare"
                   key={track!.id}
                   onClick={() => onNavigateToTrack(track!.id)}
-                  className="walnut-panel rounded-lg border border-[var(--walnut-border)] p-4 text-left hover:border-[var(--brass-bright)]/50 transition-colors group"
+                  className="panel p-4 text-left hover:border-[var(--brass-bright)]/50 transition-colors group"
                 >
                   <div className="flex items-start gap-3">
                     <span className="text-2xl shrink-0">{track!.icon}</span>
@@ -168,7 +168,7 @@ export default function CourseDoneView({
                             duration: resolveTrackDuration(t, track!),
                           })}
                         </span>
-                        <span className="text-[10px] text-[var(--ivory-dim)] bg-[var(--walnut-raised)] px-1.5 py-0.5 rounded">
+                        <span className="text-[11px] text-[var(--ivory-dim)] bg-[var(--walnut-raised)] px-1.5 py-0.5 rounded">
                           {t('academy.courseView.trackProgress', {
                             defaultValue: '{{completed}}/{{total}} 课时',
                             completed: completedIn,
@@ -179,7 +179,7 @@ export default function CourseDoneView({
                     </div>
                     <ArrowRight className="w-4 h-4 text-[var(--ivory-muted)] group-hover:text-[var(--brass-bright)] transition-colors shrink-0 mt-1" />
                   </div>
-                </button>
+                </Button>
               );
             })}
           </div>

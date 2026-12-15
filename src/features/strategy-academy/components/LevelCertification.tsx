@@ -91,12 +91,12 @@ export default function LevelCertification() {
     return (
       <div className="flex flex-col items-center justify-center h-full gap-4">
         <p className="text-[var(--ivory-muted)]">{t('academy.levelCertification.levelNotFound')}</p>
-        <button
+        <Button variant="bare"
           onClick={() => navigate('/academy')}
           className="text-sm text-[var(--brass-bright)] hover:underline"
         >
           {t(BACK_TO_ACADEMY)}
-        </button>
+        </Button>
       </div>
     );
   }
@@ -121,12 +121,12 @@ export default function LevelCertification() {
                 defaultValue: '需完成本级别全部课程才能参加认证（当前进度：{{completed}}/{{total}}）',
               })}
         </p>
-        <button
+        <Button variant="bare"
           onClick={() => navigate('/academy')}
           className="text-sm text-[var(--brass-bright)] hover:underline"
         >
           {t(BACK_TO_ACADEMY)}
-        </button>
+        </Button>
       </div>
     );
   }
@@ -224,7 +224,7 @@ export default function LevelCertification() {
 
   return (
     <div className="py-6">
-      <div className="walnut-panel rounded-lg border border-[var(--walnut-border)] p-6">
+      <div className="panel p-6">
         <div className="flex items-center gap-1.5 mb-6">
           {allQuestions.map((item, index) => (
             <div
@@ -244,7 +244,7 @@ export default function LevelCertification() {
         <p className="text-xs text-[var(--ivory-muted)] mb-2 font-numeric">
           {t('academy.quiz.progress', { current: currentIndex + 1, total: allQuestions.length })}
         </p>
-        <h3 className="font-display text-[17px] text-[var(--ivory)] mb-5 leading-snug">
+        <h3 className="font-display text-base text-[var(--ivory)] mb-5 leading-snug">
           {question.question}
         </h3>
 

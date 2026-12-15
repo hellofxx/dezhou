@@ -5,6 +5,7 @@ import { BookmarkPlus } from 'lucide-react';
 import { FOCUS_RING } from '@/shared/components/ui/focusRing';
 import { useAcademyStore } from '../store';
 import { StrategyBookmarksPanel } from './StrategyBookmarksPanel';
+import { Button } from '@/shared/components/ui/button';
 
 /**
  * 收藏课时页（/academy/bookmarks）。
@@ -22,7 +23,7 @@ export default function StrategyBookmarksPage() {
   return (
     <div className="h-full overflow-auto">
       <div className="py-6 space-y-5">
-        <section className="walnut-panel rounded-lg border border-[var(--walnut-border)] p-5 md:p-6">
+        <section className="panel p-5 md:p-6">
           <BackLink
             onClick={() => navigate('/academy')}
             label={t('academy.courseView.backToAcademy', { defaultValue: '返回实战地图' })}
@@ -41,14 +42,14 @@ export default function StrategyBookmarksPage() {
         <div className="space-y-3 rounded-lg border border-[var(--walnut-border)] bg-[var(--felt)] p-5">
           <StrategyBookmarksPanel variant="panel" />
           {count === 0 ? (
-            <button
+            <Button variant="bare"
               type="button"
               onClick={() => navigate('/academy')}
               className={`inline-flex min-h-11 items-center gap-1.5 rounded-md border border-[var(--walnut-border)] px-3 text-xs text-[var(--brass-bright)] transition-colors hover:bg-[var(--walnut-raised)]/60 ${FOCUS_RING}`}
             >
               <BookmarkPlus className="w-3.5 h-3.5" aria-hidden="true" />
               {t('academy.bookmarks.browseLessons', { defaultValue: '去挑几课' })}
-            </button>
+            </Button>
           ) : null}
         </div>
       </div>

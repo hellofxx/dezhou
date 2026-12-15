@@ -3,6 +3,7 @@ import { Bookmark, BookmarkCheck } from 'lucide-react';
 import { cn } from '@/shared/utils/cn';
 import { FOCUS_RING } from '@/shared/components/ui/focusRing';
 import { useAcademyStore } from '../store';
+import { Button } from '@/shared/components/ui/button';
 
 interface LessonBookmarkButtonProps {
   lessonId: string;
@@ -24,7 +25,7 @@ export function LessonBookmarkButton({ lessonId, className }: LessonBookmarkButt
     : t('academy.bookmarks.add', { defaultValue: '收藏本课' });
 
   return (
-    <button
+    <Button variant="bare"
       type="button"
       onClick={() => toggleLessonBookmark(lessonId)}
       aria-pressed={bookmarked}
@@ -44,6 +45,6 @@ export function LessonBookmarkButton({ lessonId, className }: LessonBookmarkButt
       ) : (
         <Bookmark className="w-4 h-4" aria-hidden="true" />
       )}
-    </button>
+    </Button>
   );
 }

@@ -277,7 +277,7 @@ export default function CourseView() {
         transition={transitionStandard}
       >
         {phase === 'reading' && isDrill && (
-          <div className="walnut-panel rounded-lg border border-[var(--walnut-border)] p-6">
+          <div className="panel p-6">
             <DrillLessonRouter
               lesson={lesson}
               onComplete={handleDrillComplete}
@@ -291,7 +291,7 @@ export default function CourseView() {
             <div className="xl:hidden max-w-3xl mx-auto mb-4">
               <CourseConceptRail lessonId={lesson.id} onNavigate={(route) => navigate(route, { state: location.state })} />
             </div>
-            <div className="walnut-panel rounded-lg border border-[var(--walnut-border)] p-6 max-w-3xl mx-auto">
+            <div className="panel p-6 max-w-3xl mx-auto">
               <LessonContent
                 lesson={lesson}
                 onComplete={handleStartQuiz}

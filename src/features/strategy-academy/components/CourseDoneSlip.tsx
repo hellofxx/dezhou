@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { ArrowRight, Home, RotateCcw, Target } from 'lucide-react';
 import { ResultSlip } from '@/shared/components/feedback/ResultSlip';
 import type { DrillResult } from './drills/types';
+import { Button } from '@/shared/components/ui/button';
 
 interface CourseDoneSlipProps {
   open: boolean;
@@ -56,14 +57,14 @@ export default function CourseDoneSlip({
       metrics={metrics}
       detail={
         <div className="flex justify-center">
-          <button
+          <Button variant="bare"
             type="button"
             onClick={onRestart}
             className="inline-flex min-h-11 items-center gap-2 rounded-md border border-[var(--brass)]/40 px-4 text-sm font-semibold text-[var(--brass-text)] transition-colors hover:bg-[var(--brass-glow)]"
           >
             <RotateCcw className="w-4 h-4" aria-hidden="true" />
             {t('academy.courseView.restartLesson', { defaultValue: '重学本课' })}
-          </button>
+          </Button>
         </div>
       }
       actions={

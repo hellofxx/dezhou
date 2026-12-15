@@ -43,7 +43,7 @@ export default function PlacementResultView({
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={transitionSlow}
-      className="walnut-panel rounded-lg border border-[var(--walnut-border)] p-6 space-y-5"
+      className="panel p-6 space-y-5"
     >
       <div className="flex items-center gap-3">
         <div className="w-11 h-11 rounded-lg bg-[var(--brass)]/10 flex items-center justify-center shrink-0">

@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import MdfComparisonTable from './MdfComparisonTable';
+import { Button } from '@/shared/components/ui/button';
+import { Slider } from '@/shared/components/ui/slider';
 
 interface StepProps {
   title: string;
@@ -70,10 +72,9 @@ function InteractiveSlider({ label, value, onChange, min, max, step }: Interacti
     <div className="space-y-2 mt-4">
       <div className="flex items-center justify-between">
         <label className="text-xs text-[var(--ivory-muted)]">{label}</label>
-        <span className="font-mono text-sm text-[var(--brass-text)]">{value}</span>
+        <span className="font-numeric text-sm text-[var(--brass-text)]">{value}</span>
       </div>
-      <input
-        type="range"
+      <Slider
         min={min}
         max={max}
         step={step}
@@ -106,7 +107,7 @@ export function MDFDerivation({ pot, bet }: MDFDerivationProps) {
       {/* Tab Navigation */}
       <div className="border-b border-[var(--walnut-border)] mb-6">
         <div className="flex space-x-4">
-          <button
+          <Button variant="bare"
             className={`px-4 py-2 text-sm font-medium rounded-t transition-colors ${
               activeTab === 'derivation'
                 ? 'text-[var(--ivory)] bg-[var(--brass-dark)]/50'
@@ -115,8 +116,8 @@ export function MDFDerivation({ pot, bet }: MDFDerivationProps) {
             onClick={() => setActiveTab('derivation')}
           >
             {t('academy.mdf.tabDerivation')}
-          </button>
-          <button
+          </Button>
+          <Button variant="bare"
             className={`px-4 py-2 text-sm font-medium rounded-t transition-colors ${
               activeTab === 'comparison'
                 ? 'text-[var(--ivory)] bg-[var(--brass-dark)]/50'
@@ -125,7 +126,7 @@ export function MDFDerivation({ pot, bet }: MDFDerivationProps) {
             onClick={() => setActiveTab('comparison')}
           >
             {t('academy.mdf.tabComparison')}
-          </button>
+          </Button>
         </div>
       </div>
 

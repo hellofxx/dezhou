@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { TriangleAlert } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { MDF_COMPARISON_DATA, CalculationResult, calculateComparisonValues } from '../data/mdfComparison';
+import { Button } from '@/shared/components/ui/button';
+import { Slider } from '@/shared/components/ui/slider';
 
 interface MdfComparisonTableProps {
   initialPot?: number;
@@ -30,9 +32,9 @@ const MdfComparisonTable: React.FC<MdfComparisonTableProps> = ({
       {/* Tab Navigation */}
       <div className="border-b border-[var(--walnut-border)] mb-4">
         <div className="flex space-x-4">
-          <button className="px-4 py-2 text-sm font-medium text-[var(--ivory)] bg-[var(--brass-dark)]/50 rounded-t">
+          <Button variant="bare" className="px-4 py-2 text-sm font-medium text-[var(--ivory)] bg-[var(--brass-dark)]/50 rounded-t">
             {t('academy.mdf.tabComparison')}
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -93,8 +95,7 @@ const MdfComparisonTable: React.FC<MdfComparisonTableProps> = ({
           <label className="block text-sm text-[var(--ivory-muted)] mb-2">
             {t('academy.mdf.sliderPotLabel', { value: displayPot })}
           </label>
-          <input
-            type="range"
+          <Slider
             min="5"
             max="200"
             step="1"
@@ -108,8 +109,7 @@ const MdfComparisonTable: React.FC<MdfComparisonTableProps> = ({
           <label className="block text-sm text-[var(--ivory-muted)] mb-2">
             {t('academy.mdf.sliderBetLabel', { value: displayBet })}
           </label>
-          <input
-            type="range"
+          <Slider
             min="1"
             max="300"
             step="1"

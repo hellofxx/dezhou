@@ -60,7 +60,7 @@ export default function LearningTracksView() {
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={transitionSlow}
-          className="walnut-panel rounded-lg border border-[var(--walnut-border)] relative brass-rail overflow-hidden"
+          className="panel p-0 relative brass-rail overflow-hidden"
         >
           <div className="p-5 md:p-6">
             <BackLink
@@ -143,7 +143,7 @@ export default function LearningTracksView() {
                   {/* Icon */}
                   <div
                     className="w-12 h-12 rounded-lg flex items-center justify-center text-2xl shrink-0"
-                    style={{ backgroundColor: track.color + '15' }}
+                    style={{ backgroundColor: `color-mix(in srgb, ${track.color} 8%, transparent)` }}
                   >
                     {track.icon}
                   </div>
@@ -153,12 +153,12 @@ export default function LearningTracksView() {
                     <div className="flex items-center gap-2 mb-1">
                       <h3 className="font-display text-[16px] text-[var(--ivory)]">{resolveTrackName(t, track)}</h3>
                       {track.id === 'track-local-cn' && (
-                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-[var(--poker-indigo)]/25 text-[var(--poker-indigo-bright)]">
+                        <span className="text-[11px] px-1.5 py-0.5 rounded bg-[var(--poker-indigo)]/25 text-[var(--poker-indigo-bright)]">
                           {t('academy.tracks.mergedIntoLevel7')}
                         </span>
                       )}
                       {isActive && (
-                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-[var(--brass-bright)]/20 text-[var(--brass-bright)]">
+                        <span className="text-[11px] px-1.5 py-0.5 rounded bg-[var(--brass-bright)]/20 text-[var(--brass-bright)]">
                           {t('academy.tracks.currentTrack')}
                         </span>
                       )}
@@ -173,7 +173,7 @@ export default function LearningTracksView() {
                       <div className="flex items-center gap-1.5 mb-3 text-xs text-[var(--brass-bright)]/90 bg-[var(--poker-warning-bg)] rounded px-2.5 py-1.5">
                         <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                         <span>{prereqHint}</span>
-                        <button
+                        <Button variant="bare"
                           onClick={() =>
                             firstMissingLessonId
                               ? navigate(`/lesson/${firstMissingLessonId}`, { state: academyMapFrom() })
@@ -182,7 +182,7 @@ export default function LearningTracksView() {
                           className="ml-auto text-[var(--brass-bright)] underline underline-offset-2 whitespace-nowrap"
                         >
                           {t('academy.tracks.goLearn')}
-                        </button>
+                        </Button>
                       </div>
                     )}
 
@@ -220,7 +220,7 @@ export default function LearningTracksView() {
                           <ul className="space-y-1.5">
                             {leakFixLessons.map((lesson) => (
                               <li key={lesson.id}>
-                                <button
+                                <Button variant="bare"
                                   type="button"
                                   onClick={() => navigate(`/lesson/${lesson.id}`, { state: academyMapFrom() })}
                                   className="flex w-full items-center justify-between gap-2 rounded-md border border-[var(--walnut-border)] bg-[var(--felt)] px-3 py-2 text-left text-xs text-[var(--ivory-dim)] hover:border-[var(--brass)]/50 hover:bg-[var(--felt-raised)]/40"
@@ -229,7 +229,7 @@ export default function LearningTracksView() {
                                     {resolveLessonTitle(t, lesson)}
                                   </span>
                                   <ArrowRight className="w-3 h-3 shrink-0" />
-                                </button>
+                                </Button>
                               </li>
                             ))}
                           </ul>
@@ -254,7 +254,7 @@ export default function LearningTracksView() {
                         {isActive ? t('academy.tracks.deselectTrack') : t('academy.tracks.selectTrack')}
                       </Button>
                       {trackNextLesson && (
-                        <button
+                        <Button variant="bare"
                           onClick={() => navigate(`/lesson/${trackNextLesson}`, { state: academyMapFrom() })}
                           disabled={!prereqMet}
                           className={`inline-flex items-center gap-1 text-xs px-3 py-1.5 rounded-md transition-colors ${
@@ -267,7 +267,7 @@ export default function LearningTracksView() {
                             ? t('academy.tracks.startRecommendation')
                             : t('academy.tracks.continueLearning')}
                           <ArrowRight className="w-3 h-3" />
-                        </button>
+                        </Button>
                       )}
                     </div>
                   </div>

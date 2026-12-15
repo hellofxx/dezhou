@@ -27,6 +27,7 @@ import { BASICS_STEPS, GLOSSARY_TERMS } from '../data/basicsContent';
 import { resolveBasicsStepTitle } from '../utils/titleKeys';
 import { basicsContentKey, resolveTerm } from '../utils/contentKeys';
 import type { BasicsStepIcon, LessonSection, Term } from '../types';
+import { Input } from '@/shared/components/ui/input';
 
 const CATEGORY_TABS = [
   { key: 'basic', labelKey: 'academy.basicsIntro.categoryBasic' },
@@ -117,7 +118,7 @@ export default function BasicsIntro() {
           animate={{ opacity: 1, y: 0 }}
           className="mb-6"
         >
-          <p className="text-[10px] uppercase tracking-[0.22em] text-[var(--brass-text)] font-medium mb-1">
+          <p className="text-2xs uppercase tracking-[0.22em] text-[var(--brass-text)] font-medium mb-1">
             Poker Basics
           </p>
           <h2 className="font-display text-[22px] md:text-[24px] text-[var(--ivory)] mb-3">
@@ -142,7 +143,7 @@ export default function BasicsIntro() {
         {/* Step indicator dots */}
         <div className="flex items-center gap-1.5 mb-6">
           {BASICS_STEPS.map((s, i) => (
-            <button
+            <Button variant="bare"
               key={s.id}
               onClick={() => { setCurrentStep(i); updateBasicsStep(i); }}
               className={cn(
@@ -156,7 +157,7 @@ export default function BasicsIntro() {
             >
               <StepIcon name={s.icon} className="w-3.5 h-3.5 shrink-0" />
               <span className="hidden md:inline">{resolveBasicsStepTitle(t, s)}</span>
-            </button>
+            </Button>
           ))}
         </div>
 
@@ -170,7 +171,7 @@ export default function BasicsIntro() {
             transition={transitionStandard}
             className="flex-1"
           >
-            <div className="walnut-panel rounded-lg border border-[var(--walnut-border)] p-5 md:p-6">
+            <div className="panel p-5 md:p-6">
               <div className="flex items-center gap-2 mb-4">
                 <StepIcon name={step.icon} className="w-5 h-5 shrink-0 text-[var(--brass-bright)]" />
                 <h2 className="font-display text-lg text-[var(--ivory)]">{resolveBasicsStepTitle(t, step)}</h2>
@@ -262,7 +263,7 @@ function SectionRenderer({ section, contentKey }: { section: LessonSection; cont
       );
     case 'text':
       return (
-        <p className="text-sm text-[var(--ivory-dim)] leading-relaxed whitespace-pre-line">
+        <p className="content-copy">
           {content}
         </p>
       );
@@ -327,7 +328,7 @@ function GlossaryGrid() {
       {/* Search */}
       <div className="relative mb-4">
         <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--ivory-muted)]" />
-        <input
+        <Input
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
@@ -339,7 +340,7 @@ function GlossaryGrid() {
       {/* Category tabs */}
       <div className="flex gap-1 mb-4">
         {CATEGORY_TABS.map((tab) => (
-          <button
+          <Button variant="bare"
             key={tab.key}
             onClick={() => { setActiveTab(tab.key); setSearch(''); }}
             className={cn(
@@ -350,7 +351,7 @@ function GlossaryGrid() {
             )}
           >
             {t(tab.labelKey)}
-          </button>
+          </Button>
         ))}
       </div>
 
