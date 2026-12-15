@@ -340,12 +340,12 @@ export function TrainingSession({
       {shouldDownshiftDifficulty() && (
         <div className="px-6 py-2 bg-[var(--clay)]/15 border-b border-[var(--clay)]/30 text-xs text-[var(--clay-text)] flex flex-wrap items-center gap-2">
           <span className="min-w-0">{t('rangeTrainer.session.downshiftHint')}</span>
-          <button
+          <Button variant="bare"
             onClick={onExit}
             className="shrink-0 underline hover:opacity-75 transition-opacity"
           >
             {t('rangeTrainer.session.switchTraining')}
-          </button>
+          </Button>
         </div>
       )}
 

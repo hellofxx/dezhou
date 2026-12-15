@@ -74,7 +74,7 @@ export function QuizTimer({ timeRemaining, timeLimit, isPaused }: QuizTimerProps
           {timeStr}
         </span>
         {isPaused && (
-          <span className="text-[10px] text-[var(--ivory-dim)]">{t('rangeTrainer.timer.paused')}</span>
+          <span className="text-[11px] text-[var(--ivory-dim)]">{t('rangeTrainer.timer.paused')}</span>
         )}
       </div>
     </div>

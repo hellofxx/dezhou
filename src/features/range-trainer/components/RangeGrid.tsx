@@ -128,12 +128,12 @@ export function RangeGrid({
       {/* R-R2: 窄容器下允许横向滚动，min-w 保证 13 列最小可读宽度 */}
       <div className="overflow-x-auto">
       {/* 列标题 */}
-      <div className="grid gap-[2px] min-w-[520px]" style={{ gridTemplateColumns: `24px repeat(${gridSize}, 1fr)` }}>
+      <div className="grid gap-0.5 min-w-[520px]" style={{ gridTemplateColumns: `24px repeat(${gridSize}, 1fr)` }}>
         <div /> {/* 左上角空白 */}
         {ranks.map((rank) => (
           <div
             key={`col-${rank}`}
-            className="text-[10px] text-[var(--brass-text)] text-center font-semibold pb-1 font-numeric"
+            className="text-[11px] text-[var(--brass-text)] text-center font-semibold pb-1 font-numeric"
           >
             {rank}
           </div>
@@ -141,11 +141,11 @@ export function RangeGrid({
       </div>
 
       {/* 网格主体 */}
-      <div className="grid gap-[2px] min-w-[520px]" style={{ gridTemplateColumns: `24px repeat(${gridSize}, 1fr)` }}>
+      <div className="grid gap-0.5 min-w-[520px]" style={{ gridTemplateColumns: `24px repeat(${gridSize}, 1fr)` }}>
         {Array.from({ length: gridSize }, (_, rowIdx) => (
           <React.Fragment key={`row-${rowIdx}`}>
             {/* 行标题 */}
-            <div className="flex items-center justify-center text-[10px] text-[var(--brass-text)] font-semibold font-numeric">
+            <div className="flex items-center justify-center text-[11px] text-[var(--brass-text)] font-semibold font-numeric">
               {ranks[rowIdx]}
             </div>
             {/* 各列单元格 */}

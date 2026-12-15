@@ -132,13 +132,13 @@ export default function RangeTrainerHome() {
               <label className="text-xs font-medium text-[var(--ivory-dim)] mb-1.5 block">{t('rangeTrainer.variant.label')}</label>
               <div className="flex gap-2">
                 {VARIANT_OPTIONS.map((v) => (
-                  <button
+                  <Button variant="bare"
                     key={v.value}
                     onClick={() => handleVariantChange(v.value)}
                     className={`pill flex-1 ${gameVariant === v.value ? 'active' : ''}`}
                   >
                     {t(v.labelKey)}
-                  </button>
+                  </Button>
                 ))}
               </div>
             </div>
@@ -148,13 +148,13 @@ export default function RangeTrainerHome() {
                 <label className="text-xs font-medium text-[var(--ivory-dim)] mb-1.5 block">{t('rangeTrainer.variant.playerCount')}</label>
                 <div className="flex gap-2">
                   {playerCountOptions.map((count) => (
-                    <button
+                    <Button variant="bare"
                       key={count}
                       onClick={() => setPlayerCount(count)}
                       className={`pill flex-1 ${playerCount === count ? 'active' : ''}`}
                     >
                       {t('rangeTrainer.variant.max', { count })}
-                    </button>
+                    </Button>
                   ))}
                 </div>
               </div>
