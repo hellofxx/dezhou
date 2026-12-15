@@ -44,7 +44,7 @@ async function bootstrapAndRender() {
     console.error('[bootstrap] Failed or timed out, rendering anyway:', err);
     createRoot(document.getElementById('root')!).render(
       <StrictMode>
-        <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--danger)' }}>
+        <div className="bootstrap-error">
           <h1>平台初始化异常</h1>
           <p>进度数据可能不完整，刷新页面重试。</p>
         </div>
