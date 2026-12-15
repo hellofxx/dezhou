@@ -10,6 +10,7 @@ import { HEADS_UP_LEVEL_SUMMARIES, STANDARD_LEVEL_SUMMARIES } from './lessons/ma
 import {
   DEFAULT_LAST_REVIEWED,
   HEADS_UP_LAST_REVIEWED,
+  LAST_REVIEWED_BY_LESSON,
   LESSON_CONTENT_META,
   getLessonContentMeta,
 } from './contentOps';
@@ -74,8 +75,10 @@ describe('contentOps：日期', () => {
       expect(isRealDate(meta.lastReviewed), `${lessonId} 日期非法：${meta.lastReviewed}`).toBe(
         true,
       );
-      const expected = headsUpIds.has(lessonId) ? HEADS_UP_LAST_REVIEWED : DEFAULT_LAST_REVIEWED;
-      expect(meta.lastReviewed, `${lessonId} 未取内容轨基准日期`).toBe(expected);
+      const expected =
+        LAST_REVIEWED_BY_LESSON[lessonId] ??
+        (headsUpIds.has(lessonId) ? HEADS_UP_LAST_REVIEWED : DEFAULT_LAST_REVIEWED);
+      expect(meta.lastReviewed, `${lessonId} 未取内容轨基准日期或单课覆盖`).toBe(expected);
     }
     expect(isRealDate(DEFAULT_LAST_REVIEWED)).toBe(true);
     expect(isRealDate(HEADS_UP_LAST_REVIEWED)).toBe(true);

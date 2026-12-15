@@ -27,7 +27,16 @@
       "Case E1: River Value Bet with Second Best Hand",
       "Hero K♣Q♣ in CO vs TAG on river A♦, Pot 25BB\n\nKeyDecision: Value bet instead of check back\n\nReasoning:\n- TAG's river range is mostly weak Ax after calling two streets\n- Your K♣Q♣ is second best but extracts value from weaker Ax\n- EV(bet) ≈ +5BB higher than EV(check-back)\n\nKeyLesson: 第二好牌也要下注获取价值（Kx 在 TAG 范围中很弱）。不要保守地只过牌收底池。\nSource: Upswing Poker Blog #234",
       "Case E2: Semi-bluff on Combined Draw",
-      "Hero T♥J♥ on flop 9♥8♣2♥ vs LAG, Pot 10BB\n\nKeyDecision: C-bet 6BB as semi-bluff\n\nReasoning:\n- Combined draws (~15 outs): flush + OESD\n- Fold equity: LAG folds ~45% to C-bets\n- Showdown equity if called: ~54% by river\n- EV(bet) ≈ +7.7BB vs EV(check) ≈ 5.4BB\n\nKeyLesson: 组合听牌的价值在于 fold equity + showdown equity 双重来源。不要因为牌没成就不敢下注。\nSource: RIO Video Clip #156"
+      "Hero T♥J♥ on flop 9♥8♣2♥ vs LAG, Pot 10BB\n\nKeyDecision: C-bet 6BB as semi-bluff\n\nReasoning:\n- Combined draws (~15 outs): flush + OESD\n- Fold equity: LAG folds ~45% to C-bets\n- Showdown equity if called: ~54% by river\n- EV(bet) ≈ +7.7BB vs EV(check) ≈ 5.4BB\n\nKeyLesson: 组合听牌的价值在于 fold equity + showdown equity 双重来源。不要因为牌没成就不敢下注。\nSource: RIO Video Clip #156",
+      "EV 对比的标准流程：先算基准，再谈偏差",
+      "面对同一决策点，把 EV(bet) 与 EV(check) 放进同一把尺子：先估计对手当前范围与各条支线的概率（对手弃牌率、被跟注后的胜率），再比较两个动作的期望值之差。真正要回答的不是“这手牌赢没赢”，而是“在长期重复一万次时，哪个动作平均多赢多少筹码”。",
+      "简化 EV 公式（底池 P，对手下注 1 单位，对手弃牌率 f，被跟注后我方胜率 e）：\nEV(bet) = f × P + (1 − f) × [e × (P + 2) − 1]\nEV(check) = e × P\nEV 差 = EV(bet) − EV(check)\n结论：当 EV 差为正且量级可观时，下注优于过牌；反之应过牌控制底池。",
+      "Case E3（薄价值下注的临界点）：河牌单挑，底池 20BB，你持 K♣Q♣，公共牌 A♦ Q♥ 7♠ 3♦ 2♣。对手是偏紧的 TAG，连续跟注两条街后河牌范围里多数是弱 Ax 与少量 Qx、小对子。\n\n估算：\n- 若过牌（check back）：摊牌胜率约 55%，EV(check) ≈ 0.55 × 20 = 11BB\n- 若下注 1/3 池（约 7BB）：对手用弱 A 跟注（约 60% 频率）、弃牌约 40%，被跟注后你仍赢约 35%\n- EV(bet) ≈ 0.4 × 20 + 0.6 × [0.35 × (20 + 14) − 7] ≈ 8 + 0.6 × (11.9 − 7) ≈ 10.9BB\n\n若把下注收小到 5BB，弃牌率升到约 50%，EV(bet) ≈ 10 + 0.5 × (0.35 × 30 − 5) ≈ 10.25BB——量级变化提示：薄价值下注的核心是“对手多少更差的牌会跟注”，而不是下注本身。",
+      "薄价值下注的前提：对手范围里有足够多的更差成牌会跟注，且被加注时你可以轻松弃牌。",
+      "反直觉点：赢下底池并不等于这个决策正确。河牌 check back 收下底池的一手，可能比下注被跟注长期少赢 2-3BB；反过来，下注被对手用更强牌跟注也不代表下注错了——结果导向会让你系统性高估“保守过牌”的价值。",
+      "复盘时用两列记录：EV(check) 与 EV(bet)，把“我当时怎么想”和“范围怎么算”分开写；连续 20 手后回看，最容易犯的错会集中在漏掉薄价值或过度诈唬。",
+      "EV 思维的第一原则：比较两个动作的期望值之差，而不是比较这一个结果的输赢。",
+      "常见误区清单：① 只看自己手牌强度，不看对手范围结构；② 忽略弃牌率，把所有被跟注的情况都当作输；③ 用单次结果推翻计算；④ 把“对手可能诈唬”当默认，而不是按频率定量。把以上四点写成检查表，每次复盘逐项打勾，能把 EV 分析从“事后解释”变成“事前决策”。"
     ],
     "l4-opponent-reading": [
       "为什么对手阅读如此重要？",
@@ -128,7 +137,15 @@
       "Case M1: Over defending against Maniac",
       "BB vs Maniac on Q-4-2 dry board, Pot 6BB\n\nScenario:\n- Maniac raises 2.5BB from BTN\n- BB calls with A-T\n- Flop: Q-4-2, Maniac C-bets 3BB (50% pot)\n\nKey Decision: Call using wider than standard range\n\nAnalysis:\n- Maniac bluff frequency: ~65% (AF 7.0+)\n- Alpha for 50% pot bet = 0.5/(1+0.5) = 33%\n- Maniac fold rate to C-bets: only ~25%\n- Your A-T beats his entire bluff range\n\nWhy call wider than MDF?\n- MDF suggests calling 67%, but your read says he bluffs too much\n- With 65% bluff frequency >> 33% Alpha threshold, value betting becomes dominant\n- EV(call with A-T) approx +4.8BB (beats 65% of his range)\n- Expected outcome: Exploit Maniac over-playing tendencies\n\nKeyLesson: 面对高 bluff 频率对手（Maniac）时，可以安全地用更宽范围继续防守。你的顶对能击败他的整个诈唬范围。\nSource: Derived from LAG statistics analysis",
       "Case M2: Folding below MDF against Nit",
-      "BTN vs Nit on J C 7 D 3 S 2 D K H board, Pot 25BB\n\nScenario:\n- Nit opens UTG 2.5BB\n- BTN calls\n- Flop: J-7-3, Nit leads 8BB, BTN calls\n- Turn: 2, Nit bets 15BB\n- River: K, Nit shoves all-in 40BB into 50BB pot\n- BTN holds QQ, facing river shove\n\nKey Decision: Fold despite MDF suggesting continue\n\nAnalysis:\n- MDF for all-in: 50/(50+40) = 56% defense required\n- But NITS river range analysis:\n  - Value hands only: AA, KK, JJ, KJ (almost no bluffs)\n  - His AF < 1.0 means extremely rare bluffing\n  - QQ loses to most of his value range (AA/KK/JJ/KJ)\n\nWhy fold below MDF?\n- Against Nit, actual value:bluff ratio >> theoretical GTO\n- MDF assumes balanced ranges, but Nit is heavily value-heavy\n- EV(fold) = 0 vs EV(call) ≈ -35BB (loses to AA/KK/JJ/KJ)\n- Information about opponent overrides pure MDF calculation\n\nKeyLesson: 面对超紧玩家（Nit）的河牌大注时，即使 MDF 建议跟注也应该弃牌。Nit 几乎从不 bluff，你的第二对在他范围中完全落后。\nSource: NIT exploitation framework"
+      "BTN vs Nit on J C 7 D 3 S 2 D K H board, Pot 25BB\n\nScenario:\n- Nit opens UTG 2.5BB\n- BTN calls\n- Flop: J-7-3, Nit leads 8BB, BTN calls\n- Turn: 2, Nit bets 15BB\n- River: K, Nit shoves all-in 40BB into 50BB pot\n- BTN holds QQ, facing river shove\n\nKey Decision: Fold despite MDF suggesting continue\n\nAnalysis:\n- MDF for all-in: 50/(50+40) = 56% defense required\n- But NITS river range analysis:\n  - Value hands only: AA, KK, JJ, KJ (almost no bluffs)\n  - His AF < 1.0 means extremely rare bluffing\n  - QQ loses to most of his value range (AA/KK/JJ/KJ)\n\nWhy fold below MDF?\n- Against Nit, actual value:bluff ratio >> theoretical GTO\n- MDF assumes balanced ranges, but Nit is heavily value-heavy\n- EV(fold) = 0 vs EV(call) ≈ -35BB (loses to AA/KK/JJ/KJ)\n- Information about opponent overrides pure MDF calculation\n\nKeyLesson: 面对超紧玩家（Nit）的河牌大注时，即使 MDF 建议跟注也应该弃牌。Nit 几乎从不 bluff，你的第二对在他范围中完全落后。\nSource: NIT exploitation framework",
+      "先算基准，再读对手：MDF 与 Alpha 的对照",
+      "MDF = 底池 ÷ (底池 + 下注)\nAlpha = 下注 ÷ (底池 + 下注)\n示例：底池 25BB，对手下注 20BB\nMDF = 25 ÷ (25 + 20) ≈ 55.6%\nAlpha = 20 ÷ 45 ≈ 44.4%\n两者互补（MDF + Alpha = 100%）：对手的诈唬频率若超过 Alpha，你加宽防守有利；若低于 Alpha，收紧防守有利。",
+      "MDF 的含义不是“你必须跟注这么多手”，而是“面对一个范围平衡的对手，如果你防守少于 MDF，他会用任意两张牌下注就自动盈利”。一旦你能读出对手的实际诈唬频率与价值组合比例，就不应该机械照搬 MDF——偏离方向取决于对手犯的是哪种错，偏离幅度取决于对手错误的稳定性和样本量。",
+      "Case M3（转牌 2/3 池下注的算例）：底池 30BB，对手转牌下注 20BB（约 2/3 池）。\n\n基准计算：\n- MDF = 30 ÷ (30 + 20) = 60%\n- Alpha = 20 ÷ 50 = 40%\n\n读对手：\n- 若对手是 Nit（AF < 1.0）：实际诈唬频率可能只有 10-15%，远低于 Alpha 40% → 弃牌低于 MDF 也正确，只保留能击败其价值范围的强牌\n- 若对手是 Maniac（AF > 5）：实际诈唬频率可能超过 50%，高于 Alpha 40% → 可以用更宽的范围跟注，中对的摊牌价值被低估\n- 若对手未知：以 MDF 60% 作为防守起点，先保证自己不被任意两张牌自动剥削，再根据观察微调",
+      "MDF 与 Alpha 是一体两面：下注者能否用任意两张牌获利，取决于你的防守频率是否低于 MDF；你该防守多少，取决于对手实际诈唬频率是否超过 Alpha。",
+      "反直觉点：面对一个几乎不诈唬的 Nit 河牌全下，按 MDF 以 56% 以上频率跟注反而是在长期送钱；MDF 的平衡假设不成立时，“低于 MDF 弃牌”才是更优剥削。反过来，面对 Maniac 用“精确防守”的思路只会不断弃掉本该跟注的牌。",
+      "读牌数据要带样本量：AF 或 WTSD 在 50 手以内几乎只是噪音。先记录对手的摊牌范围与下注频率，样本到 200 手以上再据此偏离 MDF，并把偏离理由写进复盘笔记。",
+      "MDF 是“不知道对手时”的防守基准；一旦有稳定读牌，就用实际诈唬频率与 Alpha 比较来决定加宽还是收紧。"
     ],
     "l4-overbet": [
       "什么是 Overbet？",

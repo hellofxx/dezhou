@@ -42,6 +42,12 @@ const LAST_REVIEWED_BY_GROUP: Readonly<Record<string, string>> = {
   'heads-up': HEADS_UP_LAST_REVIEWED,
 };
 
+/** 单课时校对日期覆盖（局部返修且不刷新整条内容轨时使用） */
+export const LAST_REVIEWED_BY_LESSON: Readonly<Record<string, string>> = {
+  'l4-ev-real-cases': '2026-12-15',
+  'l4-mdf-real-cases': '2026-12-15',
+};
+
 /** 各内容轨课时 id（标准变体全集 92 门，含 Drill 与本土课） */
 const LESSON_IDS_BY_GROUP: Readonly<Record<string, readonly string[]>> = {
   l1: [
@@ -186,8 +192,9 @@ const LESSON_SOURCES: Readonly<Record<string, readonly string[]>> = {
 function buildLessonContentMeta(): Record<string, LessonContentMeta> {
   const meta: Record<string, LessonContentMeta> = {};
   for (const [group, lessonIds] of Object.entries(LESSON_IDS_BY_GROUP)) {
-    const lastReviewed = LAST_REVIEWED_BY_GROUP[group] ?? DEFAULT_LAST_REVIEWED;
+    const groupReviewed = LAST_REVIEWED_BY_GROUP[group] ?? DEFAULT_LAST_REVIEWED;
     for (const lessonId of lessonIds) {
+      const lastReviewed = LAST_REVIEWED_BY_LESSON[lessonId] ?? groupReviewed;
       const sources = LESSON_SOURCES[lessonId];
       meta[lessonId] = sources ? { lastReviewed, sources } : { lastReviewed };
     }
