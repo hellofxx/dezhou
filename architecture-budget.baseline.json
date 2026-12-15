@@ -183,9 +183,9 @@
         "date": "2026-12-12"
       },
       "src/shared/utils/cn.ts": {
-        "maxFanIn": 114,
-        "reason": "2026-12-11 棘轮加锁时的既有值（历史复用增长，未逐次登记）",
-        "date": "2026-12-12"
+        "maxFanIn": 115,
+        "reason": "2026-12-14 Slider 基础件新增 cn 复用",
+        "date": "2026-12-14"
       },
       "src/shared/utils/motion.ts": {
         "maxFanIn": 67,
@@ -193,8 +193,8 @@
         "date": "2026-12-12"
       },
       "src/shared/components/ui/button.tsx": {
-        "maxFanIn": 86,
-        "reason": "2026-12-14 主 CTA 金属族收口：特性层新增 Button 复用（GTO / 手牌复盘 / 学院 / 进度 / 理论）",
+        "maxFanIn": 137,
+        "reason": "2026-12-14 特性层裸控件清零：88 个 feature 文件统一接入 Button（bare 变体保留局部视觉）",
         "date": "2026-12-14"
       },
       "src/features/progress/api.ts": {

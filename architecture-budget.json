@@ -100,7 +100,7 @@
     },
     "src/shared/utils/cn.ts": {
       "maxLines": 20,
-      "maxFanIn": 114
+      "maxFanIn": 115
     },
     "src/shared/utils/motion.ts": {
       "maxLines": 200,
@@ -108,7 +108,7 @@
     },
     "src/shared/components/ui/button.tsx": {
       "maxLines": 100,
-      "maxFanIn": 86,
+      "maxFanIn": 137,
       "maxFanOut": 3
     },
     "src/features/progress/api.ts": {
