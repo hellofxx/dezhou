@@ -29,6 +29,8 @@ export interface AcademyMasteryWeakest {
   route: string;
   /** CTA 可见文案 */
   ctaLabel: string;
+  /** 最弱项成绩明细（首次 / 最近 / 最佳；只读展示） */
+  detail?: string;
   onNavigate: (route: string) => void;
 }
 
@@ -142,6 +144,12 @@ export function AcademyMasteryCard({
             <span className="min-w-0 truncate">{weakest.ctaLabel}</span>
             <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           </Button>
+        ) : null}
+
+        {weakest?.detail ? (
+          <p className="m-0 font-numeric text-[11px] leading-relaxed text-[var(--ivory-muted)]">
+            {weakest.detail}
+          </p>
         ) : null}
 
         {footer ? (

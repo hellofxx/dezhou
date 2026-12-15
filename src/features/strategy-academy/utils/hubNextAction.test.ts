@@ -157,4 +157,26 @@ describe('buildHubNextAction', () => {
     });
     expect(action.route).toBe('/theory/chapter/t1-a');
   });
+
+  it('弱概念之后、下一实战之前：段内弱课时进入下一步', () => {
+    const stages = [stage({ lessonIds: ['l1-a', 'l1-b'] })];
+    const weakLesson = buildHubNextAction({
+      ...BASE,
+      stages,
+      lessonScores: { 'l1-a': 30, 'l1-b': 50 },
+    });
+    expect(weakLesson.kind).toBe('practice');
+    expect(weakLesson.route).toBe('/lesson/l1-a');
+    expect(weakLesson.reasonKey).toBe('academy.courseHub.reason.weakLesson');
+    expect(weakLesson.stageIndex).toBe(1);
+
+    // 弱概念优先于弱课时
+    const weakConcept = buildHubNextAction({
+      ...BASE,
+      stages: [stage({ lessonIds: ['l1-a', 'l1-b'], theoryChapterIds: ['t1-a'] })],
+      lessonScores: { 'l1-a': 30 },
+      conceptScores: { 't1-a': 40 },
+    });
+    expect(weakConcept.route).toBe('/theory/chapter/t1-a');
+  });
 });

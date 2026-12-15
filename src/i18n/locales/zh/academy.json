@@ -173,7 +173,8 @@
     "mastery": {
       "theoryTitle": "概念掌握",
       "practiceTitle": "实战掌握",
-      "subtitle": "按首次成绩统计，重考不改变掌握度"
+      "subtitle": "按首次成绩统计，重考不改变掌握度",
+      "scoreDetail": "首次 {{first}} · 最近 {{latest}} · 最佳 {{best}}"
     },
     "status": {
       "locked": "锁定",
@@ -202,6 +203,7 @@
       "weakConcept": "{{stage}} 的「{{chapter}}」掌握偏弱，建议先补概念",
       "nextConcept": "{{stage}} 的实战已完成，继续读「{{chapter}}」",
       "nextPractice": "{{stage}} 的下一步是实战课",
+      "weakLesson": "{{stage}} 的「{{lesson}}」掌握偏弱，建议先复习",
       "allDone": "全部阶段已完成，去学习轨道或查看成长",
       "blocked": "暂无可用的课程数据"
     }

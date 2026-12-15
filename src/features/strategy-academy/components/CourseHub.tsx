@@ -151,6 +151,17 @@ export default function CourseHub() {
     [accessibleChapterIds, hubStages],
   );
 
+  const strategyScores = useMemo(() => {
+    const ids = [...new Set(hubStages.flatMap((stage) => stage.lessonIds))].filter(
+      (id) => findLessonSummaryById(id)?.type !== 'drill',
+    );
+    const scores: Record<string, number | undefined> = {};
+    for (const id of ids) {
+      scores[id] = lessonAttempts[id]?.firstScore ?? academyProgress.quizScores[id];
+    }
+    return { ids, scores };
+  }, [hubStages, lessonAttempts, academyProgress]);
+
   const nextAction = useMemo(
     () =>
       buildHubNextAction({
@@ -162,6 +173,7 @@ export default function CourseHub() {
         theoryReady: theoryKnown,
         basicsCompleted,
         accessibleChapterIds: accessibleForNext,
+        lessonScores: strategyScores.scores,
       }),
     [
       hubStages,
@@ -172,6 +184,7 @@ export default function CourseHub() {
       theoryKnown,
       basicsCompleted,
       accessibleForNext,
+      strategyScores,
     ],
   );
 
@@ -206,21 +219,23 @@ export default function CourseHub() {
   );
 
   const strategyMastery = useMemo<MasteryBlock>(() => {
-    const ids = [...new Set(hubStages.flatMap((stage) => stage.lessonIds))].filter(
-      (id) => findLessonSummaryById(id)?.type !== 'drill',
-    );
-    const scores: Record<string, number | undefined> = {};
-    for (const id of ids) {
-      scores[id] = lessonAttempts[id]?.firstScore ?? academyProgress.quizScores[id];
-    }
+    const { ids, scores } = strategyScores;
     const summary = summarizeMastery(ids.map((id) => ({ id })), scores);
     const weakestId = summary.weakestId;
+    const weakestScores = weakestId
+      ? {
+          first: scores[weakestId],
+          latest: lessonAttempts[weakestId]?.lastScore,
+          best: academyProgress.quizScores[weakestId],
+        }
+      : undefined;
     return {
       summary,
       weakestId,
       weakestTitle: weakestId ? findLessonSummaryById(weakestId)?.title : undefined,
+      weakestScores,
     };
-  }, [hubStages, lessonAttempts, academyProgress]);
+  }, [strategyScores, lessonAttempts, academyProgress]);
 
   const theoryMastery = useMemo<MasteryBlock | undefined>(() => {
     if (!theoryKnown) return undefined;
@@ -228,14 +243,22 @@ export default function CourseHub() {
     if (ids.length === 0) return undefined;
     const summary = summarizeMastery(ids.map((id) => ({ id })), conceptScores);
     const weakestId = summary.weakestId;
+    const weakestScores = weakestId
+      ? {
+          first: conceptScores[weakestId],
+          latest: theorySnapshot?.chapterAttempts[weakestId]?.lastScore,
+          best: theorySnapshot?.quizScores[weakestId],
+        }
+      : undefined;
     return {
       summary,
       weakestId,
       weakestTitle: weakestId
         ? t(`theory.chapterTitle.${weakestId}`, { defaultValue: weakestId })
         : undefined,
+      weakestScores,
     };
-  }, [hubStages, conceptScores, theoryKnown, t]);
+  }, [hubStages, conceptScores, theoryKnown, theorySnapshot, t]);
 
   // 覆盖报告：理论章节（关联 / 补充）与实战课时（带理论锚点）的双向映射概览
   const coverage = useMemo(() => {

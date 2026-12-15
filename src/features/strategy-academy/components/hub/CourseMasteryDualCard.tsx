@@ -7,6 +7,8 @@ export interface MasteryBlock {
   summary: MasterySummary;
   weakestId?: string;
   weakestTitle?: string;
+  /** 最弱项成绩明细（首次 / 最近 / 最佳；仅展示，不改判定） */
+  weakestScores?: { first?: number; latest?: number; best?: number };
 }
 
 interface CourseMasteryDualCardProps {
@@ -25,6 +27,14 @@ export default function CourseMasteryDualCard({ strategy, theory }: CourseMaster
     untested: t('academy.mastery.untested'),
     total: t('academy.mastery.total'),
   };
+  const scoreDetail = (scores?: { first?: number; latest?: number; best?: number }): string | undefined => {
+    if (!scores || typeof scores.first !== 'number') return undefined;
+    return t('academy.mastery.scoreDetail', {
+      first: scores.first,
+      latest: scores.latest ?? '—',
+      best: scores.best ?? '—',
+    });
+  };
 
   return (
     <div className="grid gap-3 lg:grid-cols-2">
@@ -39,6 +49,7 @@ export default function CourseMasteryDualCard({ strategy, theory }: CourseMaster
                 label: strategy.weakestTitle ?? strategy.weakestId,
                 route: `/lesson/${strategy.weakestId}`,
                 ctaLabel: t('academy.mastery.weakestCta'),
+                detail: scoreDetail(strategy.weakestScores),
                 onNavigate: navigate,
               }
             : undefined
@@ -56,6 +67,7 @@ export default function CourseMasteryDualCard({ strategy, theory }: CourseMaster
                   label: theory.weakestTitle ?? theory.weakestId,
                   route: `/theory/chapter/${theory.weakestId}`,
                   ctaLabel: t('academy.mastery.weakestCta'),
+                  detail: scoreDetail(theory.weakestScores),
                   onNavigate: navigate,
                 }
               : undefined

@@ -173,7 +173,8 @@
     "mastery": {
       "theoryTitle": "Concept mastery",
       "practiceTitle": "Practice mastery",
-      "subtitle": "Based on first attempts; retakes do not change mastery"
+      "subtitle": "Based on first attempts; retakes do not change mastery",
+      "scoreDetail": "First {{first}} · Latest {{latest}} · Best {{best}}"
     },
     "status": {
       "locked": "Locked",
@@ -202,6 +203,7 @@
       "weakConcept": "{{chapter}} in {{stage}} is weak — revisit the concept",
       "nextConcept": "{{stage}} practice is done — continue with {{chapter}}",
       "nextPractice": "{{stage}} is ready for its next practice lesson",
+      "weakLesson": "{{lesson}} in {{stage}} is weak — review it first",
       "allDone": "All stages are complete — review tracks or progress",
       "blocked": "No course data is available yet"
     }

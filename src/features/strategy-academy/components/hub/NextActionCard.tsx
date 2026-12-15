@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { Button } from '@/shared/components/ui/button';
 import { hubFrom } from '@/shared/utils/courseBack';
+import { findLessonSummaryById } from '../../utils/academyMeta';
 import type { HubNextAction } from '../../utils/hubNextAction';
 
 interface NextActionCardProps {
@@ -19,6 +20,11 @@ export default function NextActionCard({ action, secondaryRoute }: NextActionCar
     stage: action.stageTitleKey ? t(action.stageTitleKey) : '',
     chapter: action.chapterId
       ? t(`theory.chapterTitle.${action.chapterId}`, { defaultValue: action.chapterId })
+      : '',
+    lesson: action.targetId
+      ? t(`academy.lessonTitle.${action.targetId}`, {
+          defaultValue: findLessonSummaryById(action.targetId)?.title ?? action.targetId,
+        })
       : '',
   });
   // 返回来源随下一步所属阶段锚定（无 stageIndex 时只标记 hub 来源）

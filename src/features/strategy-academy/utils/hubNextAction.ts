@@ -26,7 +26,11 @@ export interface BuildHubNextActionInput {
   basicsCompleted: boolean;
   /** 理论门禁可访问章集合：下一步只指向可进入章 */
   accessibleChapterIds: ReadonlySet<string>;
+  /** 策略课时首次成绩（掌握度口径）：用于弱课时下一步 */
+  lessonScores?: Readonly<Record<string, number | undefined>>;
 }
+
+const WEAK_SCORE_PASSING = 60;
 
 /**
  * 课程枢纽唯一“下一步”：
@@ -42,6 +46,7 @@ export function buildHubNextAction({
   theoryReady,
   basicsCompleted,
   accessibleChapterIds,
+  lessonScores = {},
 }: BuildHubNextActionInput): HubNextAction {
   const accessibleChapters = (ids: readonly string[]): string[] =>
     ids.filter((id) => accessibleChapterIds.has(id));
@@ -135,6 +140,28 @@ export function buildHubNextAction({
   }
 
   const completedLessonSet = new Set(completedLessons);
+  // 段内弱课时（首次成绩 < 60 的最低分）：在弱概念之后、下一实战之前
+  let weakLessonId: string | undefined;
+  let weakLessonScore = Number.POSITIVE_INFINITY;
+  for (const lessonId of current.lessonIds) {
+    const score = lessonScores[lessonId];
+    if (typeof score !== 'number' || score >= WEAK_SCORE_PASSING) continue;
+    if (score < weakLessonScore) {
+      weakLessonId = lessonId;
+      weakLessonScore = score;
+    }
+  }
+  if (weakLessonId) {
+    return {
+      kind: 'practice',
+      id: `hub-weak-lesson-${weakLessonId}`,
+      route: `/lesson/${weakLessonId}`,
+      reasonKey: 'academy.courseHub.reason.weakLesson',
+      stageTitleKey: current.titleKey,
+      targetId: weakLessonId,
+      stageIndex: current.index,
+    };
+  }
   const nextLesson =
     current.nextLessonId ?? current.lessonIds.find((id) => !completedLessonSet.has(id));
   if (nextLesson) {
