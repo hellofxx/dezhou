@@ -27,6 +27,8 @@ dist-ssr
 .windsurf/
 .cline/
 .zed/
+.qgraphflow-tmp/
+.impeccable/
 
 # 开发过程归档（审查/审计/截图/日志等临时产物，本地保留不入库）
 .archive/
@@ -54,6 +56,7 @@ dist-ssr
 coverage/
 coverage-unit/
 coverage-component/
+coverage-tmp/
 
 # Playwright / E2E 产物（可重建，不入库）
 playwright-report/
