@@ -129,7 +129,7 @@ export default function AchievementWall({
               className="grid grid-cols-1 sm:grid-cols-2 gap-3"
             >
               {currentAchievements.map((achievement) => (
-                <AchievementCard
+                <AchievementWallCard
                   key={achievement.id}
                   achievement={achievement}
                   unlocked={unlockedAchievements.includes(achievement.id)}
@@ -144,13 +144,13 @@ export default function AchievementWall({
   );
 }
 
-interface AchievementCardProps {
+interface AchievementWallCardProps {
   achievement: Achievement;
   unlocked: boolean;
   unlockDate?: number;
 }
 
-function AchievementCard({ achievement, unlocked, unlockDate }: AchievementCardProps) {
+function AchievementWallCard({ achievement, unlocked, unlockDate }: AchievementWallCardProps) {
   const { t } = useTranslation();
   const tierColor = TIER_COLORS[achievement.tier];
 

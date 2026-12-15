@@ -227,7 +227,7 @@ export default function AchievementBadges({ records }: AchievementBadgesProps) {
           >
             {achievements.map((ach) => (
               <motion.div key={ach.id} variants={SCALE_IN}>
-                <AchievementCard achievement={ach} />
+                <AchievementBadgeCard achievement={ach} />
               </motion.div>
             ))}
           </motion.div>
@@ -237,7 +237,7 @@ export default function AchievementBadges({ records }: AchievementBadgesProps) {
   );
 }
 
-function AchievementCard({ achievement }: { achievement: Achievement }) {
+function AchievementBadgeCard({ achievement }: { achievement: Achievement }) {
   const { t } = useTranslation();
   const unlocked = achievement.unlockedAt !== null;
   const progressPct = Math.min(100, Math.max(0, achievement.progress));

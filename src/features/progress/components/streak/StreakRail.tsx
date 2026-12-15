@@ -100,7 +100,7 @@ export default function StreakRail() {
   const hasAccuracyData = sevenDayAccuracy.some((v) => v > 0);
 
   return (
-    <div className="streak-rail -mt-3.5" style={{ marginBottom: '12px' }}>
+    <div className="streak-rail -mt-3.5 mb-3">
       {/* Left: streak count */}
       <div className="streak-rail-item">
         <Flame className="h-3.5 w-3.5 text-[var(--brass-bright)]" />
