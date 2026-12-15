@@ -103,6 +103,7 @@ export default function HandHistoryList() {
       <div className="flex items-center gap-2 mb-6">
         <Button variant="bare"
           onClick={() => setActiveTab('list')}
+          aria-pressed={activeTab === 'list'}
           className={`pill ${activeTab === 'list' ? 'active' : ''}`}
         >
           <List size={13} className="inline mr-1" />
@@ -110,6 +111,7 @@ export default function HandHistoryList() {
         </Button>
         <Button variant="bare"
           onClick={() => setActiveTab('stats')}
+          aria-pressed={activeTab === 'stats'}
           className={`pill ${activeTab === 'stats' ? 'active' : ''}`}
         >
           <BarChart3 size={13} className="inline mr-1" />

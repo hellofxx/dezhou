@@ -246,9 +246,9 @@ export function LevelLadder({ levels, completedLessons, isUnlocked, startLevelId
                               onClick={() => navigate(`/lesson/${lesson.id}`, { state: academyMapFrom() })}
                               onPointerEnter={() => prefetchLesson(lesson.id)}
                               onFocus={() => prefetchLesson(lesson.id)}
-                              aria-label={`${stateLabel} · ${resolveLessonTitle(t, lesson)}`}
                               className={cn('lesson-chip', done && 'done', isNext && 'current')}
                             >
+                              <span className="sr-only">{stateLabel} · </span>
                               <span className="lesson-chip-icon" aria-hidden="true">
                                 {done ? (
                                   <CheckCircle2 className="w-3 h-3" />

@@ -44,12 +44,14 @@ export default function PotOddsPage() {
       <div className="flex gap-2">
         <Button variant="bare"
           onClick={() => setActiveTab('odds')}
+          aria-pressed={activeTab === 'odds'}
           className={`pill ${activeTab === 'odds' ? 'active' : ''}`}
         >
           {t('potOdds.page.tabOdds')}
         </Button>
         <Button variant="bare"
           onClick={() => setActiveTab('ev')}
+          aria-pressed={activeTab === 'ev'}
           className={`pill ${activeTab === 'ev' ? 'active' : ''}`}
         >
           {t('potOdds.page.tabEv')}

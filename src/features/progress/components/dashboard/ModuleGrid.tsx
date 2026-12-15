@@ -130,62 +130,52 @@ export default function ModuleGrid() {
         const lastLabel = lastTs !== undefined ? formatLastTraining(lastTs, t) : null;
         const trainedToday = lastTs !== undefined && Date.now() - lastTs < 24 * 60 * 60 * 1000;
         return (
-          <Button variant="bare"
-            key={m.id}
-            type="button"
-            onClick={() => navigate(m.route)}
-            className="module-card relative"
-            style={
-              isFocused
-                ? { borderColor: 'var(--brass)', borderWidth: '1.5px' }
-                : dimmed
-                  ? { opacity: 0.4 }
-                  : undefined
-            }
-          >
-            {/* §13.5.1 微纹理图标方块 */}
-            <div className={`module-icon ${m.textureClass}`}>
-              <Icon className="w-5 h-5" style={{ color: m.iconColor }} />
-            </div>
-            <div className="flex-1 min-w-0 text-left">
-              <div className="text-[13px] font-semibold text-[var(--ivory)]">{t(m.labelKey)}</div>
-              <div className="text-[11px] text-[var(--ivory-muted)] mt-0.5 leading-snug">
-                {t(m.descKey)}
+          <div key={m.id} className="relative">
+            <Button variant="bare"
+              type="button"
+              onClick={() => navigate(m.route)}
+              className="module-card relative w-full h-full"
+              style={
+                isFocused
+                  ? { borderColor: 'var(--brass)', borderWidth: '1.5px' }
+                  : dimmed
+                    ? { opacity: 0.4 }
+                    : undefined
+              }
+            >
+              {/* §13.5.1 微纹理图标方块 */}
+              <div className={`module-icon ${m.textureClass}`}>
+                <Icon className="w-5 h-5" style={{ color: m.iconColor }} />
               </div>
-            </div>
-            <ArrowRight className="w-3.5 h-3.5 text-[var(--ivory-muted)]" />
+              <div className="flex-1 min-w-0 text-left">
+                <div className="text-[13px] font-semibold text-[var(--ivory)]">{t(m.labelKey)}</div>
+                <div className="text-[11px] text-[var(--ivory-muted)] mt-0.5 leading-snug">
+                  {t(m.descKey)}
+                </div>
+              </div>
+              <ArrowRight className="w-3.5 h-3.5 text-[var(--ivory-muted)]" />
 
-            {/* §13.5.2 最近训练标记（右下角；从未训练不显示） */}
-            {lastLabel !== null && (
-              <span className={`last-training-badge ${trainedToday ? 'today' : ''}`}>
-                {lastLabel}
-              </span>
-            )}
+              {/* §13.5.2 最近训练标记（右下角；从未训练不显示） */}
+              {lastLabel !== null && (
+                <span className={`last-training-badge ${trainedToday ? 'today' : ''}`}>
+                  {lastLabel}
+                </span>
+              )}
+            </Button>
 
-            {/* §13.6.2 聚焦按钮（右上角；span role=button 避免 button 嵌套） */}
-            <span
-              role="button"
-              tabIndex={0}
+            {/* §13.6.2 聚焦按钮（右上角；与卡片主按钮并列，避免 button 嵌套） */}
+            <Button variant="bare"
+              type="button"
               aria-label={t('dashboard.focusMode.pin')}
               aria-pressed={isFocused}
-              onClick={(e) => {
-                e.stopPropagation();
-                setFocusModule(isFocused ? null : m.id);
-              }}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  setFocusModule(isFocused ? null : m.id);
-                }
-              }}
-              className={`absolute top-2 right-2 z-10 cursor-pointer rounded p-1 transition-colors ${
+              onClick={() => setFocusModule(isFocused ? null : m.id)}
+              className={`absolute top-2 right-2 z-10 rounded p-1 transition-colors ${
                 isFocused ? 'text-[var(--brass-text)]' : 'text-[var(--ivory-muted)] hover:text-[var(--ivory)]'
               }`}
             >
-              <Pin className="w-3.5 h-3.5" />
-            </span>
-          </Button>
+              <Pin className="w-3.5 h-3.5" aria-hidden="true" />
+            </Button>
+          </div>
         );
       })}
     </div>

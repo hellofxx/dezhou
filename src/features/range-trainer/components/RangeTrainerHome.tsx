@@ -135,6 +135,7 @@ export default function RangeTrainerHome() {
                   <Button variant="bare"
                     key={v.value}
                     onClick={() => handleVariantChange(v.value)}
+                    aria-pressed={gameVariant === v.value}
                     className={`pill flex-1 ${gameVariant === v.value ? 'active' : ''}`}
                   >
                     {t(v.labelKey)}
@@ -151,6 +152,7 @@ export default function RangeTrainerHome() {
                     <Button variant="bare"
                       key={count}
                       onClick={() => setPlayerCount(count)}
+                      aria-pressed={playerCount === count}
                       className={`pill flex-1 ${playerCount === count ? 'active' : ''}`}
                     >
                       {t('rangeTrainer.variant.max', { count })}

@@ -246,32 +246,38 @@ for (const label of ['手牌范围训练', '赔率计算器', 'GTO 模拟器', '
 
     const cards = Array.from(container.querySelectorAll('.module-card'));
     const firstCard = cards[0]!;
-    const pin = firstCard.querySelector('[role="button"][aria-label="聚焦此模块"]');
+    // 主卡片按钮内不得嵌套任何可交互控件（避免 nested-interactive）
+    expect(firstCard.querySelector('button, [role="button"]')).toBeNull();
+    const pins = Array.from(
+      container.querySelectorAll<HTMLButtonElement>('button[aria-label="聚焦此模块"]'),
+    );
+    const pin = pins[0]!;
     expect(pin).toBeTruthy();
+    expect(pin.closest('.module-card')).toBeNull();
 
     act(() => {
-      pin!.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      pin.dispatchEvent(new MouseEvent('click', { bubbles: true }));
     });
 
     expect(useProgressStore.getState().focusModule).toBe('range-trainer');
-    expect(pin!.getAttribute('aria-pressed')).toBe('true');
+    expect(pin.getAttribute('aria-pressed')).toBe('true');
     // 焦点模式下其他模块卡片降透明度
     expect((cards[1] as HTMLElement).style.opacity).toBe('0.4');
-    // 聚焦按钮 stopPropagation：未发生路由跳转
+    // 聚焦按钮与主卡片并列为兄弟节点：未发生路由跳转
     expect(container.querySelector('[data-probe]')?.textContent).toBe('/dashboard');
   });
 
-  it('聚焦按钮支持键盘 Enter 切换，再按一次取消聚焦', () => {
+  it('聚焦按钮为原生 button，点击再次取消聚焦', () => {
     renderGrid();
 
-    const pin = container.querySelector('[role="button"][aria-label="聚焦此模块"]')!;
+    const pin = container.querySelector<HTMLButtonElement>('button[aria-label="聚焦此模块"]')!;
     act(() => {
-      pin.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+      pin.dispatchEvent(new MouseEvent('click', { bubbles: true }));
     });
     expect(useProgressStore.getState().focusModule).toBe('range-trainer');
 
     act(() => {
-      pin.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+      pin.dispatchEvent(new MouseEvent('click', { bubbles: true }));
     });
     expect(useProgressStore.getState().focusModule).toBeNull();
   });

@@ -37,7 +37,7 @@ export default function SidebarFooter({
               onClick={onToggleLanguage}
               disabled={switching}
               className="flex items-center gap-1 min-h-11 min-w-11 px-3 py-1 rounded-sm text-xs text-[var(--ivory-dim)] hover:text-[var(--brass-bright)] hover:bg-[var(--walnut-light)] transition-colors disabled:opacity-50"
-              aria-label={t('nav.toggleLanguage')}
+              aria-label={`${t('nav.toggleLanguage')} ${i18n.language === 'zh' ? 'EN' : '中'}`}
             >
               <Globe size={14} className={cn('transition-transform', switching && 'animate-spin')} />
               <span className="font-numeric">{i18n.language === 'zh' ? 'EN' : '中'}</span>

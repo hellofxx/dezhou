@@ -64,6 +64,7 @@ export function ScenarioSetup({ onStart }: ScenarioSetupProps) {
             <div className="flex gap-2">
               <Button variant="bare"
                 onClick={() => setExploitMode(false)}
+                aria-pressed={!exploitMode}
                 className={cn(
                   'flex-1 px-4 py-2 rounded-lg text-sm font-display font-medium transition-all border',
                   !exploitMode
@@ -75,6 +76,7 @@ export function ScenarioSetup({ onStart }: ScenarioSetupProps) {
               </Button>
               <Button variant="bare"
                 onClick={() => setExploitMode(true)}
+                aria-pressed={exploitMode}
                 className={cn(
                   'flex-1 px-4 py-2 rounded-lg text-sm font-display font-medium transition-all border',
                   exploitMode
@@ -103,6 +105,7 @@ export function ScenarioSetup({ onStart }: ScenarioSetupProps) {
                     <Button variant="bare"
                       key={id}
                       onClick={() => setSelectedOpponent(id)}
+                      aria-pressed={selectedOpponent === id}
                       className={cn(
                         'px-3 py-2 rounded-lg text-sm font-display font-medium transition-all border text-center',
                         selectedOpponent === id
@@ -148,6 +151,7 @@ export function ScenarioSetup({ onStart }: ScenarioSetupProps) {
                 <Button variant="bare"
                   key={v.value}
                   onClick={() => handleVariantChange(v.value)}
+                  aria-pressed={config.gameVariant === v.value}
                   className={cn(
                     'flex-1 px-4 py-2 rounded-lg text-sm font-display font-medium transition-all border',
                     config.gameVariant === v.value
@@ -175,6 +179,7 @@ export function ScenarioSetup({ onStart }: ScenarioSetupProps) {
                 <Button variant="bare"
                   key={gt.value}
                   onClick={() => setConfig({ gameType: gt.value })}
+                  aria-pressed={config.gameType === gt.value}
                   className={cn(
                     'px-4 py-2 rounded-lg text-sm font-display font-medium transition-all',
                     config.gameType === gt.value
@@ -220,6 +225,7 @@ export function ScenarioSetup({ onStart }: ScenarioSetupProps) {
                 <Button variant="bare"
                   key={pos}
                   onClick={() => setConfig({ position: pos })}
+                  aria-pressed={config.position === pos}
                   className={cn(
                     'px-3 py-1.5 rounded-lg text-sm font-display font-bold transition-all',
                     config.position === pos
@@ -245,6 +251,7 @@ export function ScenarioSetup({ onStart }: ScenarioSetupProps) {
                     const newPos = newPositions.includes(config.position) ? config.position : newPositions[0]!;
                     setConfig({ playerCount: count, position: newPos });
                   }}
+                  aria-pressed={config.playerCount === count}
                   className={cn(
                     'px-4 py-2 rounded-lg text-sm font-display font-medium transition-all',
                     config.playerCount === count
@@ -266,6 +273,7 @@ export function ScenarioSetup({ onStart }: ScenarioSetupProps) {
                 <Button variant="bare"
                   key={d.value}
                   onClick={() => setConfig({ difficulty: d.value })}
+                  aria-pressed={config.difficulty === d.value}
                   className={cn(
                     'flex-1 px-3 py-2 rounded-lg text-sm transition-all text-center border',
                     config.difficulty === d.value
@@ -288,6 +296,7 @@ export function ScenarioSetup({ onStart }: ScenarioSetupProps) {
                 <Button variant="bare"
                   key={count}
                   onClick={() => setConfig({ scenarioCount: count })}
+                  aria-pressed={config.scenarioCount === count}
                   className={cn(
                     'px-4 py-2 rounded-lg text-sm font-display font-medium font-numeric transition-all',
                     config.scenarioCount === count

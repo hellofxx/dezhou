@@ -24,7 +24,6 @@ export default function QuickStartPath({ steps = QUICK_START_STEPS }: QuickStart
             <Link
               to={step.to}
               className="quick-path-node"
-              aria-label={t(`help.${step.key}`)}
             >
               <span className="quick-path-node-num">{sourceIndex >= 0 ? sourceIndex + 1 : idx + 1}</span>
               <span className="quick-path-node-label">{t(`help.${step.key}`)}</span>

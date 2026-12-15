@@ -136,8 +136,8 @@ describe('LevelLadder：展开与跳转', () => {
 
   it('课时 chip 点击跳转对应课程，并标注已完成/下一课状态', () => {
     renderLadder(levels, ['l1-a'], unlockedFirstTwo);
-    const doneChip = screen.getByRole('button', { name: /已完成 · l1-a 名称/ });
-    const nextChip = screen.getByRole('button', { name: /下一课 · l1-b 名称/ });
+    const doneChip = screen.getByRole('button', { name: /已完成 ·\s*l1-a 名称/ });
+    const nextChip = screen.getByRole('button', { name: /下一课 ·\s*l1-b 名称/ });
     fireEvent.click(doneChip);
     expect(screen.getByTestId('location').textContent).toBe('/lesson/l1-a');
     fireEvent.click(nextChip);

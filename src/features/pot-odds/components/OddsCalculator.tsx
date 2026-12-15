@@ -57,6 +57,7 @@ export function OddsCalculator() {
                 <Button variant="bare"
                   key={v.value}
                   onClick={() => setGameVariant(v.value)}
+                  aria-pressed={gameVariant === v.value}
                   className={`flex-1 py-2 rounded-md text-sm font-medium transition-colors border ${
                     gameVariant === v.value
                       ? v.value === 'short-deck'
@@ -129,6 +130,7 @@ export function OddsCalculator() {
                 <Button variant="bare"
                   key={s}
                   onClick={() => setStreet(s)}
+                  aria-pressed={street === s}
                   className={`flex-1 py-2 rounded-md text-sm font-medium transition-colors ${
                     street === s
                       ? 'bg-[var(--brass-fill)] text-[var(--brass-fill-ink)]'

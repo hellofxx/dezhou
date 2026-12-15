@@ -65,7 +65,7 @@ describe('FeltArena 牌桌 Hero', () => {
   it('展示路径标语、铭文与 ELO 铭牌，点击铭牌跳 /progress', () => {
     seedStore({ elo: { overall: 1400, gamesPlayed: 12 }, currentStreak: 3 });
 
-    const { container, getByLabelText } = renderArena();
+    const { container, getByRole } = renderArena();
     const text = container.textContent ?? '';
 
     expect(text).toContain('从入门到精通，一条清晰的牌桌之路');
@@ -73,7 +73,7 @@ describe('FeltArena 牌桌 Hero', () => {
     expect(text).toContain('1400');
     expect(text).toContain('连续训练');
 
-    fireEvent.click(getByLabelText(/1400 ELO/));
+    fireEvent.click(getByRole('button', { name: /1400/ }));
     expect(container.querySelector('[data-probe]')?.textContent).toBe('/progress');
   });
 

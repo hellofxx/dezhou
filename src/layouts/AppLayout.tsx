@@ -134,8 +134,7 @@ export default function AppLayout() {
         {!collapsed && <span className="truncate">{item.label}</span>}
         {/* 庄码 D（DESIGN.md §5.3）：展开态斜体 Fraunces；折叠态降级为黄铜小圆点避免与图标重叠 */}
         {active && !collapsed && (
-          <span aria-hidden="true" className="absolute right-2 size-5.5 rounded-full bg-gradient-to-br from-[var(--brass-bright)] to-[var(--brass)] flex items-center justify-center text-[11px] font-display font-bold italic text-[var(--primary-foreground)]">
-            D
+          <span aria-hidden="true" className="absolute right-2 size-5.5 rounded-full bg-gradient-to-br from-[var(--brass-bright)] to-[var(--brass)] flex items-center justify-center text-[11px] font-display font-bold italic text-[var(--primary-foreground)] after:content-['D']">
           </span>
         )}
         {active && collapsed && (
@@ -251,7 +250,7 @@ export default function AppLayout() {
           <button
             onClick={toggleLanguage}
             disabled={switching}
-            aria-label={t('nav.toggleLanguage')}
+            aria-label={`${t('nav.toggleLanguage')} ${i18n.language === 'zh' ? 'EN' : '中'}`}
             className="md:hidden flex items-center justify-center gap-1 px-2 py-1 min-h-11 min-w-11 rounded-sm text-xs text-[var(--ivory-dim)] hover:text-[var(--brass-bright)] transition-colors disabled:opacity-50"
           >
             <Globe size={14} className={cn('transition-transform', switching && 'animate-spin')} />

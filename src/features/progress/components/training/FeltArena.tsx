@@ -51,7 +51,6 @@ export default function FeltArena() {
         type="button"
         onClick={() => navigate('/progress')}
         className="arena-side-plaque left"
-        aria-label={`${rankName} ${elo.overall} ELO`}
       >
         <span className="arena-plaque-num font-display font-numeric">{elo.overall}</span>
         <span className="arena-plaque-label">{t('dashboard.feltArena.eloLabel')}</span>

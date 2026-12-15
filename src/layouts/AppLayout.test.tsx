@@ -112,7 +112,7 @@ describe('AppLayout', () => {
   it('语言切换按钮切换 i18n 并写入 progress store（跨刷新恢复的事实源）', { timeout: 30000 }, async () => {
     renderLayout();
 
-    fireEvent.click(screen.getAllByRole('button', { name: '切换语言' })[0]!);
+    fireEvent.click(screen.getAllByRole('button', { name: /切换语言/ })[0]!);
 
     // 切换会先预加载目标语言资源再 changeLanguage；覆盖率插桩 + 全量并行下可能超过 10s
     expect(

@@ -75,7 +75,8 @@ export function RangeSelector({
                 size="sm"
                 disabled={disabled}
                 title={reason ?? pos}
-                aria-label={reason ?? pos}
+                aria-label={reason ? `${pos} · ${reason}` : pos}
+                aria-pressed={selectedPosition === pos}
                 className={cn(
                   'text-xs px-4 min-h-11',
                   selectedPosition === pos && 'font-semibold',
@@ -100,6 +101,7 @@ export function RangeSelector({
               key={at.value}
               variant={selectedActionType === at.value ? 'default' : 'outline'}
               size="sm"
+              aria-pressed={selectedActionType === at.value}
               className={cn('text-xs px-3 py-1.5 h-auto', selectedActionType === at.value && 'font-semibold')}
               onClick={() => onActionTypeChange(at.value)}
             >

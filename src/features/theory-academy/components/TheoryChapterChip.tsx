@@ -48,9 +48,9 @@ export function TheoryChapterChip({
       <Button variant="bare"
         type="button"
         onClick={onOpen}
-        aria-label={`${stateLabel} · ${title}`}
         className={cn('lesson-chip flex-1 min-w-0', completed && 'done', isNext && 'current')}
       >
+        <span className="sr-only">{stateLabel} · </span>
         <span className="lesson-chip-icon" aria-hidden="true">
           {completed ? (
             <CheckCircle2 className="w-3 h-3" />

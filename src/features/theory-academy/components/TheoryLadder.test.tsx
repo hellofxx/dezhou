@@ -163,7 +163,7 @@ describe('TheoryLadder 锁定与解锁', () => {
     expect(lockedHead!.textContent).not.toContain(lv2.description);
     // 只有已解锁且活跃的 tl1 展开
     expect(unlockedHead!.disabled).toBe(false);
-    expect(chips(container).map((chip) => chip.getAttribute('aria-label'))).toEqual(
+    expect(chips(container).map((chip) => chip.textContent ?? '')).toEqual(
       expect.arrayContaining([expect.stringContaining('lad-c1 标题')]),
     );
     expect(chips(container)).toHaveLength(4);
@@ -189,11 +189,15 @@ describe('TheoryLadder 锁定与解锁', () => {
       string
     >;
 
-    const labels = chips(container).map((chip) => chip.getAttribute('aria-label') ?? '');
-    expect(labels[0]).toBe(`${states['done']} · lad-c1 标题`);
-    expect(labels[1]).toBe(`${states['current']} · lad-c2 标题`);
-    expect(labels[2]).toBe(`${states['locked']} · lad-c3 标题`);
-    expect(labels[3]).toBe(`${states['optional']} · lad-s1 标题`);
+    const labels = chips(container).map((chip) => chip.textContent ?? '');
+    for (const [index, stateKey, title] of [
+      [0, 'done', 'lad-c1 标题'],
+      [1, 'current', 'lad-c2 标题'],
+      [2, 'locked', 'lad-c3 标题'],
+      [3, 'optional', 'lad-s1 标题'],
+    ] as const) {
+      expect(labels[index]).toContain(`${states[stateKey]} · ${title}`);
+    }
     // 增补章未读时带「可选」徽章，时长去掉单位后缀
     expect(chips(container)[3]!.textContent).toContain(states['optional']);
     expect(chips(container)[0]!.textContent).toContain('12');
@@ -252,7 +256,7 @@ describe('TheoryLadder 头部点击落点', () => {
     fireEvent.click(heads(container)[1]!);
     // 展开 lv2 会收起 lv1（单展开），不产生跳转
     expect(chips(container)).toHaveLength(1);
-    expect(chips(container)[0]!.getAttribute('aria-label')).toContain('lad-c4 标题');
+    expect(chips(container)[0]!.textContent).toContain('lad-c4 标题');
     expect(location()).toBe('/theory');
   });
 });
