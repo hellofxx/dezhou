@@ -1,6 +1,6 @@
 # 德州扑克训练平台 — 技术设计文档 (TDD)
 
-> 状态：Current · 最后复核：2026-12-12
+> 状态：Current · 最后复核：2026-12-14
 
 ## 1. 文档信息
 
@@ -2301,7 +2301,7 @@ Tailwind v4 还将 `--font-sans` / `--font-mono` 转为 `font-sans` / `font-mono
 | 错误/亏损 | text-danger 或 var(--danger) |
 | 警告 | text-warning 或 var(--warning) |
 | 信息 | text-info 或 var(--info) |
-| 侧边栏背景 | .walnut-panel 或 var(--walnut) |
+| 侧边栏背景 | .walnut-surface 或 var(--walnut) |
 | 浅色主题 | `data-theme="light"` 翻转原语；组件读 semantic token，禁止新增逐组件补丁 |
 
 设计约束：
@@ -2313,7 +2313,7 @@ Tailwind v4 还将 `--font-sans` / `--font-mono` 转为 `font-sans` / `font-mono
 
 - shadcn/ui 组件通过 @theme inline 自动继承牌室主题
 - 扑克牌组件（Card.tsx）使用纸质纹理渐变 + 金色高亮发光
-- 侧边栏使用 `.walnut-panel` 类实现木纹质感
+- 侧边栏使用 `.walnut-surface` 类实现木纹质感
 - `.brass-rail` 类提供面板顶部金色发丝线
 - `.felt-ambient` 类提供微妙的呢面环境光
 - 浅色主题：页面/面板/导航由 `--room-*` 与 `--hero-surface-gradient` 自动翻转；绿呢牌桌与牌背保持深色；light 组件补丁只保留 16 条白名单，新增补丁须先登记 DESIGN.md §2.8 与 `lightThemeSurfaceGuard`
