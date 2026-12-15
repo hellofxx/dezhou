@@ -126,6 +126,7 @@
   },
   "courseHub": {
     "eyebrow": "My Course · Two Lanes",
+    "variantNote": "Condensed route: separate quiz bank, no drills or certification; Standard offers the full curriculum and certification",
     "pathTitle": "Stage Path",
     "stagesUnavailable": "Course stages unavailable",
     "stagesUnavailableHint": "The course data failed to load. Try again later, or pick another module from the sidebar.",

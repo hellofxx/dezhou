@@ -339,6 +339,7 @@ export default function CourseHub() {
           currentStage={currentStage}
           theoryKnown={theoryKnown}
           basicsCompleted={basicsCompleted}
+          activeVariant={activeVariant}
           variantSlot={<VariantToggle active={activeVariant} onSelect={handleVariantSelect} />}
         />
         <NextActionCard action={nextAction} secondaryRoute={conceptPracticeRoute} />

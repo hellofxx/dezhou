@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import type { ReactNode } from 'react';
 import { BookOpen, Target } from 'lucide-react';
 import { ProgressRing } from '@/shared/components/data-display/ProgressRing';
+import type { PokerVariant } from '@/shared/types/elo';
 import type { HubProgressSummary, HubStage } from '../../utils/hubStages';
 
 interface CourseHubHeaderProps {
@@ -9,6 +10,7 @@ interface CourseHubHeaderProps {
   currentStage: HubStage | undefined;
   theoryKnown: boolean;
   basicsCompleted: boolean;
+  activeVariant?: PokerVariant;
   /** 变体 canonical 切换控件（主线唯一入口，随定位条同屏呈现） */
   variantSlot?: ReactNode;
 }
@@ -18,6 +20,7 @@ export default function CourseHubHeader({
   currentStage,
   theoryKnown,
   basicsCompleted,
+  activeVariant = 'standard',
   variantSlot,
 }: CourseHubHeaderProps) {
   const { t } = useTranslation();
@@ -50,6 +53,11 @@ export default function CourseHubHeader({
                 })
               : t('academy.courseHub.basicsFirstSub')}
           </p>
+          {activeVariant !== 'standard' ? (
+            <p className="mt-1 text-xs leading-relaxed text-[var(--ivory-muted)]">
+              {t('academy.courseHub.variantNote')}
+            </p>
+          ) : null}
           <div className="mt-3 flex flex-wrap gap-2 text-xs">
             <span className="inline-flex items-center gap-1.5 rounded-sm border border-[var(--walnut-border)] bg-[var(--walnut-raised)]/50 px-2.5 py-1 text-[var(--ivory-dim)]">
               <BookOpen className="w-3.5 h-3.5 text-[var(--brass-text)]" aria-hidden="true" />
