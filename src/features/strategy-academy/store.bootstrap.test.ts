@@ -69,39 +69,54 @@ describe('strategy-academy store.bootstrap', () => {
     expect(source.isLevelLessonsCompleted(99)).toBe(false);
   });
 
-  it('课程数据源：findNextLesson 按标准序列返回首个未完成课程', async () => {
+  it('课程数据源：findNextLesson 门禁感知：需基础入门，按标准序列返回首个未完成课程', async () => {
     const mod = await bootstrap();
     const dataSource = mod.getAcademyDataSource();
     expect(dataSource).toBeDefined();
 
+    expect(dataSource!.findNextLesson([])).toBeNull();
+    expect(dataSource!.findNextLesson([], { basicsCompleted: false })).toBeNull();
+
     const allSummaries = mod.getAllLessonSummaries();
-    const first = dataSource!.findNextLesson([]);
+    const first = dataSource!.findNextLesson([], { basicsCompleted: true });
     expect(first).toEqual({
       id: allSummaries[0]!.id,
       title: allSummaries[0]!.title,
       level: allSummaries[0]!.level,
     });
 
-    const second = dataSource!.findNextLesson([allSummaries[0]!.id]);
+    const second = dataSource!.findNextLesson([allSummaries[0]!.id], { basicsCompleted: true });
     expect(second?.id).toBe(allSummaries[1]!.id);
 
-    expect(dataSource!.findNextLesson(allSummaries.map((l) => l.id))).toBeNull();
+    expect(
+      dataSource!.findNextLesson(allSummaries.map((l) => l.id), { basicsCompleted: true }),
+    ).toBeNull();
+  });
+
+  it('课程数据源：findNextLesson 跳过定位测评免修条目', async () => {
+    const mod = await bootstrap();
+    const dataSource = mod.getAcademyDataSource()!;
+    const creditLevels = ['l1', 'l2', 'l3', 'l4a'];
+    const next = dataSource.findNextLesson([], { basicsCompleted: true, creditLevels });
+    const l4b = mod.getLevelSummariesByVariant('standard').find((entry) => entry.id === 'l4b')!;
+    expect(next?.id).toBe(l4b.lessons[0]!.id);
   });
 
   it('课程数据源：findNextLesson 跟随 activeVariant', async () => {
     const mod = await bootstrap();
     const dataSource = mod.getAcademyDataSource()!;
+    const gate = { basicsCompleted: true };
 
     mod.useAcademyStore.getState().switchVariant('heads-up');
     const headsUpLevels = mod.getLevelSummariesByVariant('heads-up');
     const expected = headsUpLevels[0]?.lessons[0];
 
     expect(expected).toBeDefined();
-    expect(dataSource.findNextLesson([])?.id).toBe(expected!.id);
+    expect(dataSource.findNextLesson([], gate)?.id).toBe(expected!.id);
 
     mod.useAcademyStore.getState().switchVariant('standard');
     const standardFirst = mod.getLevelSummariesByVariant('standard')[0]?.lessons[0];
-    expect(dataSource.findNextLesson([])?.id).toBe(standardFirst!.id);
+    expect(dataSource.findNextLesson([], gate)?.id).toBe(standardFirst!.id);
   });
 
   it('课程数据源：getLessonMeta 命中标准课程，未知 id 返回 undefined', async () => {
@@ -112,11 +127,21 @@ describe('strategy-academy store.bootstrap', () => {
     expect(dataSource.getLessonMeta('not-a-real-lesson')).toBeUndefined();
   });
 
-  it('课程数据源：lessonAttempts 快照按源引用缓存，课程进度为 store 稳定字段引用', async () => {
+  it('课程数据源：progress 快照稳定引用并暴露免修/基础入门门禁', async () => {
     const mod = await bootstrap();
     const dataSource = mod.getAcademyDataSource()!;
     const progress = mod.useAcademyStore.getState().progress;
-    expect(dataSource.getAcademyProgressSnapshot()).toBe(progress);
+    const progressSnapshot = dataSource.getAcademyProgressSnapshot();
+    expect(progressSnapshot.completedLessons).toBe(progress.completedLessons);
+    expect(progressSnapshot.creditLevels).toEqual([]);
+    expect(progressSnapshot.basicsCompleted).toBe(false);
+    // 未变更时重复读取返回同一引用（useSyncExternalStore 契约）
+    expect(dataSource.getAcademyProgressSnapshot()).toBe(progressSnapshot);
+
+    mod.useAcademyStore.getState().completeBasics();
+    const afterBasics = dataSource.getAcademyProgressSnapshot();
+    expect(afterBasics).not.toBe(progressSnapshot);
+    expect(afterBasics.basicsCompleted).toBe(true);
 
     // 空 attempts → 返回稳定空快照（同引用）
     expect(dataSource.getLessonAttemptsSnapshot()).toBe(dataSource.getLessonAttemptsSnapshot());
@@ -126,10 +151,10 @@ describe('strategy-academy store.bootstrap', () => {
       correct: 4,
       total: 5,
     });
-    const snapshot = dataSource.getLessonAttemptsSnapshot();
-    expect(snapshot['l1-basics']).toEqual({ firstScore: 80, lastScore: 80, attempts: 1 });
+    const attemptsSnapshot = dataSource.getLessonAttemptsSnapshot();
+    expect(attemptsSnapshot['l1-basics']).toEqual({ firstScore: 80, lastScore: 80, attempts: 1 });
     // 未变更时重复读取返回同一引用（useSyncExternalStore 契约）
-    expect(dataSource.getLessonAttemptsSnapshot()).toBe(snapshot);
+    expect(dataSource.getLessonAttemptsSnapshot()).toBe(attemptsSnapshot);
 
     mod.useAcademyStore.getState().recordLessonAttempt('l1-basics', {
       score: 60,

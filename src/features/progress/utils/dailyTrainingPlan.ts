@@ -117,8 +117,11 @@ function calculateModuleAccuracy(records: TrainingRecord[]): Map<string, number>
 /**
  * 找到下一个未完成的课程（经学院数据源查询，依赖倒置）
  */
-function findNextLesson(completedLessons: readonly string[]): AcademyLessonMeta | null {
-  return getAcademyDataSource()?.findNextLesson(completedLessons) ?? null;
+function findNextLesson(
+  completedLessons: readonly string[],
+  options?: { creditLevels?: readonly string[]; basicsCompleted?: boolean },
+): AcademyLessonMeta | null {
+  return getAcademyDataSource()?.findNextLesson(completedLessons, options) ?? null;
 }
 
 /**
@@ -162,7 +165,8 @@ export function generateCrossModuleDailyPlan(
   completedLessons: readonly string[],
   trainingRecords: TrainingRecord[],
   reviewItems: ReviewItem[],
-  streak: number
+  streak: number,
+  academyGate?: { creditLevels?: readonly string[]; basicsCompleted?: boolean },
 ): DailyRecommendation[] {
   const recommendations: DailyRecommendation[] = [];
   const usedTypes = new Set<string>();
@@ -211,8 +215,11 @@ export function generateCrossModuleDailyPlan(
     usedTypes.add('theory-review');
   }
 
-  // 2. 学院进度 — 推荐下一课
-  const nextLesson = findNextLesson(completedLessons);
+  // 2. 学院进度 — 推荐下一课（门禁感知：跳过免修/未解锁条目；基础入门未完成不出卡）
+  const nextLesson = findNextLesson(completedLessons, {
+    creditLevels: academyGate?.creditLevels ?? [],
+    basicsCompleted: academyGate?.basicsCompleted ?? true,
+  });
   if (nextLesson) {
     recommendations.push({
       id: `lesson-${nextLesson.id}`,

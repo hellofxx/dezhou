@@ -8,17 +8,22 @@ import { registerAchievementSource } from '@/shared/stores/achievementRegistry';
 import { registerAcademyDataSource } from '@/shared/stores/academyDataSourceRegistry';
 import type { PokerVariant } from '@/shared/types/elo';
 import type {
+  AcademyLessonMeta,
   AcademyLearningStagesSnapshot,
   AcademyLessonAttemptSnapshot,
+  AcademyNextLessonOptions,
+  AcademyProgressSnapshot,
 } from '@/shared/types/academyDataSource';
 import type { LessonAttemptRecord } from './types';
 import { useAcademyStore } from './store';
 import { progressCommands } from '@/features/progress/api';
+import { isDebugUnlockActive } from '@/shared/stores/debugMode';
 import {
   findLessonSummaryById,
   getLevelSummariesByVariant,
 } from './utils/academyMeta';
 import { buildLearningStages } from './utils/learningStages';
+import { findNextAccessibleLesson } from './utils/nextStep';
 
 // 成就检查数据源：progress store 的 checkCondition 经注册表查询（T7/B4 idempotency）
 registerAchievementSource({
@@ -66,23 +71,56 @@ function getLearningStagesSnapshot(): AcademyLearningStagesSnapshot {
   return cachedStagesSnapshot;
 }
 
+// 进度快照：同时暴露 completedLessons / 免修 creditLevels / basicsCompleted，
+// 按源引用缓存，保证 useSyncExternalStore 快照稳定（placement / basics 变化也触发重算）。
+const EMPTY_CREDIT_LEVELS: readonly string[] = [];
+let cachedProgressSource: unknown;
+let cachedCreditSource: readonly string[] | undefined;
+let cachedBasicsSource: boolean | undefined;
+let cachedProgressSnapshot: AcademyProgressSnapshot = {
+  completedLessons: [],
+  creditLevels: EMPTY_CREDIT_LEVELS,
+  basicsCompleted: false,
+};
+
+function getAcademyProgressSnapshot(): AcademyProgressSnapshot {
+  const state = useAcademyStore.getState();
+  const creditLevels = state.placement?.creditLevels ?? EMPTY_CREDIT_LEVELS;
+  const basicsCompleted = state.basicsProgress.completed;
+  if (
+    state.progress !== cachedProgressSource ||
+    creditLevels !== cachedCreditSource ||
+    basicsCompleted !== cachedBasicsSource
+  ) {
+    cachedProgressSource = state.progress;
+    cachedCreditSource = creditLevels;
+    cachedBasicsSource = basicsCompleted;
+    cachedProgressSnapshot = {
+      completedLessons: state.progress.completedLessons,
+      creditLevels,
+      basicsCompleted,
+    };
+  }
+  return cachedProgressSnapshot;
+}
+
 registerAcademyDataSource({
-  findNextLesson: (completedLessons) => {
-    const variant = useAcademyStore.getState().activeVariant;
-    for (const level of getLevelSummariesByVariant(variant)) {
-      for (const lesson of level.lessons) {
-        if (!completedLessons.includes(lesson.id)) {
-          return { id: lesson.id, title: lesson.title, level: level.level };
-        }
-      }
-    }
-    return null;
+  findNextLesson: (completedLessons, options?: AcademyNextLessonOptions): AcademyLessonMeta | null => {
+    const state = useAcademyStore.getState();
+    const next = findNextAccessibleLesson({
+      variant: state.activeVariant,
+      completedLessons,
+      creditLevels: options?.creditLevels ?? state.placement?.creditLevels ?? EMPTY_CREDIT_LEVELS,
+      basicsCompleted: options?.basicsCompleted ?? state.basicsProgress.completed,
+      debugUnlocked: isDebugUnlockActive(),
+    });
+    return next ? { id: next.id, title: next.title, level: next.level } : null;
   },
   getLessonMeta: (lessonId) => {
     const lesson = findLessonSummaryById(lessonId);
     return lesson ? { id: lesson.id, title: lesson.title, level: lesson.level } : undefined;
   },
-  getAcademyProgressSnapshot: () => useAcademyStore.getState().progress,
+  getAcademyProgressSnapshot,
   getLessonAttemptsSnapshot,
   getLearningStagesSnapshot,
   getActiveVariant: () => useAcademyStore.getState().activeVariant,

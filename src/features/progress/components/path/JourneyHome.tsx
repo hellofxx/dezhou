@@ -69,6 +69,10 @@ export default function JourneyHome() {
       records,
       reviewItems,
       summary.currentStreak,
+      {
+        creditLevels: academyProgress.creditLevels,
+        basicsCompleted: academyProgress.basicsCompleted,
+      },
     );
     return allRecommendations.filter((r) => !dismissedRecommendations.includes(r.id));
   }, [

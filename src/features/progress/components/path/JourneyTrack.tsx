@@ -22,7 +22,11 @@ import { Button } from '@/shared/components/ui/button';
 import { ProgressRing } from '@/shared/components/data-display/ProgressRing';
 import { getAcademyDataSource } from '@/shared/stores/academyDataSourceRegistry';
 import { useAcademyLearningStages, useAcademyProgressSnapshot } from '../../hooks/useAcademyDataSource';
-import { computeStageStates, findNextLesson, type JourneyStageState } from '@/shared/utils/academyJourneyProgress';
+import {
+  computeStageStates,
+  findNextLesson as findNextLessonFromStages,
+  type JourneyStageState,
+} from '@/shared/utils/academyJourneyProgress';
 import { groupLearningStages, journeyGroupIndex } from '@/shared/utils/academyJourneyGroups';
 
 /**
@@ -40,17 +44,23 @@ const STAGE_GLYPHS = [Sprout, TrendingUp, Target, Brain, Trophy, Medal, Coins, C
 export default function JourneyTrack() {
   const { t } = useTranslation();
   const { stages } = useAcademyLearningStages();
-  const { completedLessons } = useAcademyProgressSnapshot();
+  const { completedLessons, creditLevels, basicsCompleted } = useAcademyProgressSnapshot();
 
   const groupedStages = useMemo(() => groupLearningStages(stages), [stages]);
   const states = useMemo(
     () => computeStageStates(groupedStages, completedLessons),
     [groupedStages, completedLessons],
   );
-  const next = useMemo(
-    () => findNextLesson(groupedStages, completedLessons),
-    [groupedStages, completedLessons],
-  );
+  const nextLesson = useMemo(() => {
+    const source = getAcademyDataSource();
+    if (source) {
+      return source.findNextLesson(completedLessons, { creditLevels, basicsCompleted }) ?? null;
+    }
+    const fallback = findNextLessonFromStages(groupedStages, completedLessons);
+    return fallback
+      ? { id: fallback.lessonId, title: '', level: fallback.stage.level }
+      : null;
+  }, [groupedStages, completedLessons, creditLevels, basicsCompleted]);
   const completedSet = useMemo(() => new Set(completedLessons), [completedLessons]);
 
   // 数据源尚未注册（late registration）时不占首屏空间，注册后由 hook 自愈重渲染
@@ -91,27 +101,42 @@ export default function JourneyTrack() {
             subtitle={groupSub(state.stage.level)}
             glyphIndex={journeyGroupIndex(state.stage.level)}
             completed={completedSet}
-            nextLessonId={next?.lessonId ?? null}
+            nextLessonId={nextLesson?.id ?? null}
             lessonLabel={lessonLabel}
           />
         ))}
       </div>
 
-      {next !== null && (
+      {nextLesson !== null && (
         <div className="next-lesson">
           <span className="nl-icon" aria-hidden="true">
             <PlayCircle className="w-4 h-4" />
           </span>
           <div className="flex-1 min-w-0">
             <div className="nl-title">
-              {t('dashboard.path.nextTitle', { stage: groupTitle(next.stage.level) })}
+              {t('dashboard.path.nextTitle', { stage: groupTitle(nextLesson.level) })}
             </div>
             <div className="nl-sub">{t('dashboard.path.nextSub')}</div>
           </div>
           <Button asChild size="sm" className="nl-continue">
-            <Link to={`/lesson/${next.lessonId}`}>
+            <Link to={`/lesson/${nextLesson.id}`}>
               {t('dashboard.path.continue')}
             </Link>
+          </Button>
+        </div>
+      )}
+
+      {nextLesson === null && basicsCompleted === false && (
+        <div className="next-lesson">
+          <span className="nl-icon" aria-hidden="true">
+            <PlayCircle className="w-4 h-4" />
+          </span>
+          <div className="flex-1 min-w-0">
+            <div className="nl-title">{t('dashboard.path.startBasics')}</div>
+            <div className="nl-sub">{t('dashboard.path.nextSub')}</div>
+          </div>
+          <Button asChild size="sm" className="nl-continue">
+            <Link to="/academy/basics">{t('dashboard.path.continue')}</Link>
           </Button>
         </div>
       )}

@@ -19,7 +19,11 @@ import type {
  * 否则 useSyncExternalStore 会触发无限重渲染；未注册时返回模块级常量兜底。
  */
 
-const EMPTY_PROGRESS: AcademyProgressSnapshot = { completedLessons: [] };
+const EMPTY_PROGRESS: AcademyProgressSnapshot = {
+  completedLessons: [],
+  creditLevels: [],
+  basicsCompleted: false,
+};
 const EMPTY_ATTEMPTS: Record<string, AcademyLessonAttemptSnapshot> = {};
 const EMPTY_STAGES: AcademyLearningStagesSnapshot = { stages: [] };
 

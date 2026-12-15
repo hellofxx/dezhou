@@ -124,6 +124,15 @@ export function getLessonProgressSummary(lessonId: string): {
   };
 }
 
+/** 条目的 Level 是否被定位测评免修（仅 L1–L4 可免修，与门禁口径一致） */
+export function isLevelEntryCredited(
+  entry: LevelSummary,
+  creditLevels: readonly string[],
+): boolean {
+  if (entry.level > 4) return false;
+  return creditLevels.includes(entry.id ?? String(entry.level));
+}
+
 /**
  * Level 条目解锁判定（摘要层单源）：
  * L1 需完成基础入门；声明 prerequisiteLevelIds 时全部前置 Level 完成；
@@ -140,20 +149,18 @@ export function isLevelEntryUnlockedByCompleted(
    */
   levels: readonly LevelSummary[] = STANDARD_LEVEL_SUMMARIES,
 ): boolean {
-  const credit = new Set(creditLevels);
   const entryId = entry.id ?? String(entry.level);
   const levelById = new Map(
     levels.map((level) => [level.id ?? String(level.level), level] as const),
   );
   // 定位免修只放宽 L1-L4B；L5+ 必须实际完成（credit 不作为其前置旁路）
-  const creditEligible = entry.level <= 4;
-  if (creditEligible && credit.has(entryId)) return true;
+  if (isLevelEntryCredited(entry, creditLevels)) return true;
   if (entry.level <= 1) return basicsCompleted;
   const completed = new Set(completedLessons);
   if (entry.prerequisiteLevelIds && entry.prerequisiteLevelIds.length > 0) {
     return entry.prerequisiteLevelIds.every((prerequisiteId) => {
-      if (creditEligible && credit.has(prerequisiteId)) return true;
       const prerequisite = levelById.get(prerequisiteId);
+      if (prerequisite && isLevelEntryCredited(prerequisite, creditLevels)) return true;
       return prerequisite ? prerequisite.lessons.every((lesson) => completed.has(lesson.id)) : false;
     });
   }
@@ -161,9 +168,8 @@ export function isLevelEntryUnlockedByCompleted(
   if (index <= 0) return basicsCompleted;
   const previous = levels[index - 1];
   if (!previous) return false;
-  const previousId = previous.id ?? String(previous.level);
   return (
-    (creditEligible && credit.has(previousId)) ||
+    isLevelEntryCredited(previous, creditLevels) ||
     previous.lessons.every((lesson) => completed.has(lesson.id))
   );
 }

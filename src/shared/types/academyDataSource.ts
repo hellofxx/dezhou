@@ -15,9 +15,21 @@ export interface AcademyLessonMeta {
   level: number;
 }
 
-/** 学院进度快照（响应式订阅的最小形状，仅含 progress 所需字段） */
+/** 课程数据源下一课查询选项（缺省时由实现方读取自身 store 状态） */
+export interface AcademyNextLessonOptions {
+  /** 定位测评免修 Level（只放宽访问，不计完成态） */
+  creditLevels?: readonly string[];
+  /** 基础入门是否完成（未完成时 L1 门禁未满足） */
+  basicsCompleted?: boolean;
+}
+
+/** 学院进度快照（响应式订阅的最小形状；含免修与入门门禁以驱动下一步） */
 export interface AcademyProgressSnapshot {
   completedLessons: readonly string[];
+  /** 定位测评免修 Level（只放宽访问，不计完成态；缺省视为无免修） */
+  creditLevels?: readonly string[];
+  /** 基础入门是否完成（缺省由消费方按已完成处理以兼容旧 mock） */
+  basicsCompleted?: boolean;
 }
 
 /** 课程首次/最近成绩与尝试次数（进步回放只需这三项） */
@@ -51,8 +63,11 @@ export interface AcademyLearningStagesSnapshot {
 }
 
 export interface AcademyDataSource {
-  /** 找下一未完成课程（按 LEVELS 顺序遍历标准课程） */
-  findNextLesson(completedLessons: readonly string[]): AcademyLessonMeta | null;
+  /** 找下一可进入且未完成的课程（跳过已免修 / 未解锁条目，遵守基础入门门禁） */
+  findNextLesson(
+    completedLessons: readonly string[],
+    options?: AcademyNextLessonOptions,
+  ): AcademyLessonMeta | null;
   /** 按 lessonId 查元数据（标准课程优先，回退变体课程） */
   getLessonMeta(lessonId: string): AcademyLessonMeta | undefined;
   /**
