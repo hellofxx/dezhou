@@ -106,10 +106,8 @@ describe('TheorySearch', () => {
     type('组合');
     const rows = await screen.findAllByRole('button', { name: new RegExp(i18n.t('theory.search.open')) });
     expect(rows.length).toBeGreaterThan(0);
-    // 可访问名保留「打开 · 标题」格式（共享壳的 resultAriaLabel）
-    expect(rows[0]!.getAttribute('aria-label')).toMatch(
-      new RegExp(`^${i18n.t('theory.search.open')} · `),
-    );
+    // 可访问名前缀保留「打开 · 」格式（共享壳的 resultAriaLabel 读屏前缀）
+    expect(rows[0]!.textContent).toMatch(new RegExp(`^${i18n.t('theory.search.open')} · `));
     fireEvent.click(rows[0]!);
     expect(pathOf()).toContain('/theory/chapter/');
     expect(loadFullText).not.toHaveBeenCalled();
@@ -164,9 +162,7 @@ describe('TheorySearch', () => {
     expect(screen.queryByText(i18n.t('theory.search.noResults'))).toBeNull();
 
     type(i18n.t('theory.glossary.title'));
-    const glossaryRow = await screen.findByRole('button', {
-      name: new RegExp(`^${i18n.t('theory.search.open')} · ${i18n.t('theory.glossary.title')}`),
-    });
+    const glossaryRow = await screen.findByRole('button', { name: /术语表/ });
     fireEvent.click(glossaryRow);
     expect(pathOf()).toBe('/theory/glossary');
 

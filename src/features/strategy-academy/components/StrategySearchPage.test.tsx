@@ -105,10 +105,10 @@ describe('StrategySearchPage：结果', () => {
 
     typeQuery('位置的力量');
 
-    const titleHits = await screen.findAllByRole('button', { name: '位置的力量' });
+    const titleHits = await screen.findAllByRole('button', { name: /位置的力量/ });
     await waitFor(() => expect(loadMock).toHaveBeenCalledTimes(1));
     expect(titleHits).toHaveLength(1);
-    expect(screen.getAllByRole('button', { name: '位置的力量' })).toHaveLength(1);
+    expect(screen.getAllByRole('button', { name: /位置的力量/ })).toHaveLength(1);
   });
 
   it('正文命中异步补充分区，摘要围绕命中词', async () => {
@@ -117,7 +117,7 @@ describe('StrategySearchPage：结果', () => {
 
     typeQuery('BluffCatchToken');
 
-    const hit = await screen.findByRole('button', { name: '德州扑克规则与牌型' });
+    const hit = await screen.findByRole('button', { name: /德州扑克规则与牌型/ });
     expect(hit.textContent).toContain('BluffCatchToken');
   });
 
@@ -129,7 +129,7 @@ describe('StrategySearchPage：结果', () => {
 
     typeQuery('QuizTokenMarker');
 
-    const hit = await screen.findByRole('button', { name: '德州扑克规则与牌型' });
+    const hit = await screen.findByRole('button', { name: /德州扑克规则与牌型/ });
     expect(hit.textContent).toContain('QuizTokenMarker');
   });
 
@@ -138,7 +138,7 @@ describe('StrategySearchPage：结果', () => {
     renderPage();
 
     typeQuery('BluffCatchToken');
-    await screen.findByRole('button', { name: '德州扑克规则与牌型' });
+    await screen.findByRole('button', { name: /德州扑克规则与牌型/ });
 
     typeQuery('RangeCalibrationToken');
     expect(await screen.findByText(/RangeCalibrationToken/)).toBeTruthy();
@@ -154,7 +154,7 @@ describe('StrategySearchPage：结果', () => {
 
     typeQuery('HeadsUpFullTextToken');
 
-    const hit = await screen.findByRole('button', { name: '按钮位激进度' });
+    const hit = await screen.findByRole('button', { name: /按钮位激进度/ });
     expect(hit.textContent).toContain('HeadsUpFullTextToken');
     expect(loadMock).toHaveBeenCalledWith('heads-up');
   });
@@ -189,7 +189,7 @@ describe('StrategySearchPage：失败降级与竞态', () => {
 
     await waitFor(() => expect(screen.getByTestId('academy-search-retry')).toBeTruthy());
     expect(loadMock).toHaveBeenCalledTimes(1);
-    expect(screen.getByRole('button', { name: '位置的力量' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /位置的力量/ })).toBeTruthy();
 
     loadMock.mockResolvedValueOnce(fixtureLessons);
     fireEvent.click(screen.getByTestId('academy-search-retry'));

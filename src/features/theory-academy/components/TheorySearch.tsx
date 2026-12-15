@@ -199,7 +199,7 @@ export function TheorySearch({ onNavigate, className }: TheorySearchProps) {
         sections={sections}
         // 全文索引在途时先报「正在载入」，避免目录层无命中就提前下「没有匹配」结论
         emptyTitle={loading ? t('theory.search.fullTextLoading') : t('theory.search.noResults')}
-        resultAriaLabel={(item) => `${t('theory.search.open')} · ${item.title}`}
+        resultAriaLabel={() => t('theory.search.open')}
         onNavigate={(route) => {
           onNavigate?.();
           navigate(route, { state: theoryMapFrom() });

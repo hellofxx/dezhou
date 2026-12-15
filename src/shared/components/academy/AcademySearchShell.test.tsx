@@ -68,7 +68,7 @@ describe('AcademySearchShell', () => {
 
     const headings = screen.getAllByRole('heading', { level: 3 });
     expect(headings.map((heading) => heading.textContent)).toEqual(['课程2', '术语1']);
-    expect(screen.getByRole('button', { name: '翻前开池' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /翻前开池/ })).toBeTruthy();
     expect(screen.getByText('范围与位置')).toBeTruthy();
   });
 
@@ -83,15 +83,15 @@ describe('AcademySearchShell', () => {
   it('点击结果回调该结果的路由', () => {
     const { onNavigate } = mount();
 
-    fireEvent.click(screen.getByRole('button', { name: 'MDF' }));
+    fireEvent.click(screen.getByRole('button', { name: /MDF/ }));
     expect(onNavigate).toHaveBeenCalledWith('/theory/glossary');
   });
 
-  it('resultAriaLabel 覆盖结果行可访问名', () => {
+  it('resultAriaLabel 作为结果行可访问名前缀追加在可见文本前', () => {
     mount({ resultAriaLabel: (item) => `打开 ${item.title}` });
 
-    expect(screen.getByRole('button', { name: '打开 翻前开池' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: '打开 MDF' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /打开 翻前开池/ })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /打开 MDF/ })).toBeTruthy();
   });
 
   it('无副标题的条目只渲染标题', () => {

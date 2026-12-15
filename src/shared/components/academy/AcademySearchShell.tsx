@@ -18,7 +18,7 @@ export interface AcademySearchShellProps {
   emptyHint?: string;
   /** 点击结果后的回调（共享层不持有路由） */
   onNavigate: (route: string) => void;
-  /** 结果行可访问名（缺省用条目 title） */
+  /** 结果行可访问名前缀（如"打开"，读屏追加在可见标题前；缺省无） */
   resultAriaLabel?: (item: AcademySearchItem) => string;
 }
 
@@ -77,9 +77,11 @@ export function AcademySearchShell({
                   type="button"
                   variant="quiet"
                   onClick={() => onNavigate(item.route)}
-                  aria-label={resultAriaLabel?.(item) ?? item.title}
                   className="flex h-auto w-full min-h-11 items-start justify-start gap-2 rounded-md px-1.5 py-1.5 text-left font-normal whitespace-normal [&_svg]:size-3.5 hover:bg-[var(--felt-raised)]/40 transition-colors"
                 >
+                  {resultAriaLabel ? (
+                    <span className="sr-only">{resultAriaLabel(item)} · </span>
+                  ) : null}
                   <BookOpen
                     className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--brass-bright)]"
                     aria-hidden="true"
