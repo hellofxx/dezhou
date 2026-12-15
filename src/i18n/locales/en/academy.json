@@ -506,6 +506,8 @@
   },
   "tracks": {
     "prereqHint": "We recommend completing {{levels}} first",
+    "levelLockedHint": "Complete {{level}} first (e.g. {{lesson}})",
+    "basicsLockedHint": "Complete Basics first",
     "backToAcademy": "Back to practice map",
     "title": "Learning Tracks",
     "subtitle": "Pick a path that fits your goals and systematically sharpen a specific skill set",

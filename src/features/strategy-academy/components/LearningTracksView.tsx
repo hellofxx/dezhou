@@ -9,6 +9,7 @@ import { motion } from 'framer-motion';
 import { transitionSlow, transitionStandard } from '@/shared/utils/motion';
 import { ArrowRight, Users, Clock, CheckCircle2, AlertCircle, Lock } from 'lucide-react';
 import { LEARNING_TRACKS, isTrackPrerequisiteMet } from '../data/learningTracks';
+import { resolveTrackNextLesson } from '../utils/trackMeta';
 import {
   resolveLessonTitle,
   resolveTrackName,
@@ -33,7 +34,7 @@ export default function LearningTracksView() {
   const [searchParams] = useSearchParams();
   const highlightTrackId = searchParams.get('track');
   const trackRefs = useRef<Record<string, HTMLDivElement | null>>({});
-  const { progress, activeTrackId, setActiveTrack } = useAcademyStore();
+  const { progress, activeTrackId, setActiveTrack, placement, basicsProgress } = useAcademyStore();
   // 调试解锁：解除全部轨道前置
   const debugUnlock = useDebugModeStore((s) => s.unlockAll);
   // 弱点修补轨道：按最弱 ELO 维度动态推荐未完成课（只读）
@@ -115,11 +116,37 @@ export default function LearningTracksView() {
                   })
                 : null;
 
-            // 找到轨道中下一个未完成的课程
-            const nextLesson = track.lessonIds.find(
-              (id) => !progress.completedLessons.includes(id)
-            );
-            const trackNextLesson = isLeakFix ? leakFixLessonIds[0] : nextLesson;
+            // 轨道下一课：门禁感知（跳过锁定课时；全部被锁时给出缺失前置与去学习入口）
+            const trackResolution = isLeakFix
+              ? null
+              : resolveTrackNextLesson(track, {
+                  completedLessons: progress.completedLessons,
+                  creditLevels: placement?.creditLevels ?? [],
+                  basicsCompleted: basicsProgress.completed,
+                  debugUnlocked: debugUnlock,
+                });
+            const blockedResolution =
+              trackResolution?.status === 'blocked' ? trackResolution : null;
+            // 未开始且未选中的轨道不常驻重复提示；选中或已有进度后给出缺失前置
+            const showBlockedHint =
+              !!blockedResolution && (isActive || completedInTrack > 0 || !prereqMet);
+            const blockedHint = showBlockedHint && blockedResolution
+              ? blockedResolution.levelId === 'basics'
+                ? t('academy.tracks.basicsLockedHint')
+                : t('academy.tracks.levelLockedHint', {
+                    level: blockedResolution.levelId.replace(/^l/i, 'Level '),
+                    lesson:
+                      findLessonSummaryById(blockedResolution.missingLessonIds[0] ?? '')?.title ?? '',
+                  })
+              : null;
+            const hintText = prereqHint ?? blockedHint;
+            const hintLessonId = firstMissingLessonId ?? blockedResolution?.missingLessonIds[0] ?? null;
+            const nextLesson = isLeakFix
+              ? leakFixLessonIds[0]
+              : trackResolution?.status === 'playable'
+                ? trackResolution.lessonId
+                : undefined;
+            const trackNextLesson = nextLesson;
 
             // P1E-01: 高亮被 ?track= 参数引用的轨道
             const isHighlighted = highlightTrackId === track.id;
@@ -168,15 +195,15 @@ export default function LearningTracksView() {
                     </div>
                     <p className="text-xs text-[var(--ivory-muted)] mb-3">{resolveTrackDescription(t, track)}</p>
 
-                    {/* P1E-03: 前置条件提示（附跳转链接） */}
-                    {prereqHint && (
+                    {/* P1E-03: 前置条件 / 门禁遮挡提示（附跳转链接） */}
+                    {hintText && (
                       <div className="flex items-center gap-1.5 mb-3 text-xs text-[var(--brass-bright)]/90 bg-[var(--poker-warning-bg)] rounded px-2.5 py-1.5">
                         <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-                        <span>{prereqHint}</span>
+                        <span>{hintText}</span>
                         <Button variant="bare"
                           onClick={() =>
-                            firstMissingLessonId
-                              ? navigate(`/lesson/${firstMissingLessonId}`, { state: academyMapFrom() })
+                            hintLessonId
+                              ? navigate(`/lesson/${hintLessonId}`, { state: academyMapFrom() })
                               : navigate('/academy/basics')
                           }
                           className="ml-auto text-[var(--brass-bright)] underline underline-offset-2 whitespace-nowrap"

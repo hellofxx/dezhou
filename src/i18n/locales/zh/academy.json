@@ -506,6 +506,8 @@
   },
   "tracks": {
     "prereqHint": "建议先完成 {{levels}} 的课程",
+    "levelLockedHint": "需先完成 {{level}} 的课程（例如：{{lesson}}）",
+    "basicsLockedHint": "需先完成基础入门",
     "backToAcademy": "返回实战地图",
     "title": "学习轨道",
     "subtitle": "根据你的目标选择合适的学习路径，系统化提升特定方向的技能",

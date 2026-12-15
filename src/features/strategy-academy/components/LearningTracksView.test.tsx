@@ -1,4 +1,4 @@
-import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import LearningTracksView from './LearningTracksView';
@@ -48,6 +48,11 @@ function selectButtons(): HTMLButtonElement[] {
     ['选择此轨道', '取消选择'].includes(button.textContent?.trim() ?? ''),
   );
 }
+
+beforeEach(() => {
+  // 轨道课时位于 L1+，门禁要求先完成基础入门
+  useAcademyStore.getState().completeBasics();
+});
 
 afterEach(() => {
   cleanup();
