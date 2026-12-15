@@ -1,6 +1,6 @@
 # 德州扑克训练平台 — 技术设计文档 (TDD)
 
-> 状态：Current · 最后复核：2026-12-14
+> 状态：Current · 最后复核：2026-12-15
 
 ## 1. 文档信息
 
@@ -2582,7 +2582,7 @@ persist `version` 数值以各 store 代码中的 `persist` 配置为唯一事�
 
 - 单一事实源 `shared/components/layout/BackLink.tsx`：`to`（路由链接）/ `onClick` / `historyBack`（`navigate(-1)`）三选一；`variant` 为 `text` / `pill` / `button`；`size` 为 `sm` / `md`；`iconOnly` 见下。
 - icon-only 必须传 `aria-label`；触摸目标 ≥44px（`min-h-11`）；焦点环统一 `focus-visible:ring-2 ring-[var(--brass)]/60`。
-- 页脚内嵌链接等特殊上下文可保留本地样式，不强行统一；`BlankLayout` 的返回走 `historyBack`。
+- 页脚内嵌链接等特殊上下文可保留本地样式，不强行统一；`BlankLayout` 的固定返回走 `historyBack`，但页面头自带上下文返回的路由（`PAGE_OWNED_BACK_ROUTES`：`/range-trainer/learn`、`/pot-odds/quiz`）不再渲染壳层返回，避免重复导航层。
 - **来源感知（课程区）**：返回目标由进入来源决定，唯一解析器 `shared/utils/courseBack.ts` 的 `resolveCourseBack(state)`。前进侧只产出 state：`hubFrom(stageIndex?)`（主线，带阶段序号时回 `/lesson#hub-stage-N`）/ `theoryMapFrom()`（`/theory`）/ `academyMapFrom()`（`/academy`）；执行页、章节页与 Drill 退出都消费同一解析结果与 `labelKey`（core `nav.backToCourseHub` / `nav.backToTheoryMap` / `nav.backToAcademyMap`）。缺失 / 非法 state 与深链刷新兜底 `/lesson`，模块内禁止另写来源推断或 referrer 猜测。
 - 地图根（`/academy` / `/theory`）只提供「返回课程目录」→ 主线；地图下的工具页返回所属地图。导航「课程」项在 `/lesson`、`/academy`、`/theory` 三个前缀内均点亮（侧栏与移动底栏共用 `isCourseSectionPath`；规则 R1–R10 见 §17）。
 

@@ -272,7 +272,7 @@ components:
 
 # PokerLab · 设计语言文档
 
-> 状态：Current · 最后复核：2026-12-14 · 设计契约版本 v1.16.0
+> 状态：Current · 最后复核：2026-12-15 · 设计契约版本 v1.16.1
 > 品牌主题：**Private Card Room（私人牌室）**
 > 核心隐喻：胡桃木扶手、绒布绿呢、象牙牌面、黄铜点缀 — 复刻高端私人牌局的真实触感
 > 机器可读契约：文首 YAML frontmatter（DESIGN.md schema）是令牌与组件的机器入口；下列标准章节（Overview–Known Gaps）面向工具与代理，工程细则仍以 §1–§13 为唯一详述。
@@ -286,7 +286,7 @@ components:
 **Private Card Room（私人牌室）** 是 PokerLab 的唯一视觉世界：**胡桃木房间**包住**绒布绿呢牌桌**，一次性信息由**象牙纸条**递出，**黄铜**只做镶嵌、发线、主 CTA 与焦点环。打开 App 不是「使用软件」，而是「落座牌桌」；默认深色模拟台灯下的牌室，浅色「白天牌室」只翻转原语，绿呢牌桌、牌背与场景卡仍是深色物理物件。
 
 - **三不原则**：不出现纯黑 `#000`、不出现纯白 `#fff`、除语义色外只使用黄铜一种强调色。
-- **材质契约**：Walnut 胡桃 = 房间（侧栏 / 顶栏 / 木框）；Felt 绿呢 = 画布（页面 / 牌桌 / 训练台面）；Ivory paper 象牙纸 = 纸条（Dialog / Sheet / 结果纸条 / 快捷键浮层）；Brass 黄铜 = 镶嵌（发线 / 主 CTA / 焦点环），不做大面积表面。
+- **材质契约**：Walnut 胡桃 = 房间（侧栏 / 顶栏 / 木框）；Felt 绿呢 = 画布（页面 / 牌桌 / 训练台面）；Ivory paper 象牙纸 = 纸条（Dialog / Sheet / 结果纸条 / 快捷键浮层）；Brass 黄铜 = 镶嵌（发线 / 主 CTA / 焦点环），不做大面积表面；例外仅限令牌表登记的蜜金填充件（`.quick-drill-card` 习惯横幅、`--brass-fill` 选中态与小型 chip），金属渐变不得用于主 CTA 之外的大面积块。
 - **单一强调**：主色 `{colors.primary}`（`#c9a25e` 黄铜）；语义色只用于反馈与状态，低饱和牌室化，绝不当作主 CTA。
 - **跨页签名**：顶栏正下方的桌沿铜钉 `.table-rail` 是所有页面共享印记，不可删除。
 - **实现权威**：色彩令牌 `src/styles/tokens.css` 与 `src/styles/light-theme.css`；组件样式 `src/styles/components-*.css`；React 基础件 `src/shared/components/ui/`；细粒度规则见 §1–§13。
@@ -317,7 +317,7 @@ components:
 - **壳层**：桌面侧栏 168px（折叠 64px）+ 顶栏 56px + 桌沿 12px，构成包住绿呢画布的 L 形木框；移动 `<768px` 隐藏侧栏，底栏 5 项接管，顶栏 48px、桌沿 10px。
 - **内容宽度三档**：L1 操作台 `max-w-[1400px]`；L2 课程主线与地图 `max-w-[1680px]`（内部必须自适应分栏）；L3 阅读 / 作答 `max-w-prose`（65ch）或 `max-w-3xl`。阅读页 `xl` 起为 768px 阅读列 + 264px 学习导轨。
 - **断点**：`xl 1280` / `lg 1024` / `md 768` / `480` 小屏；桌面 ≥1024，平板 768–1023，移动 <768。
-- **触摸目标**：所有可点元素最小命中区域 44×44px（视觉尺寸可小于 44px，用 padding 或伪元素补足）。
+- **触摸目标**：触控场景（`<768px` 或粗指针设备）所有可点元素最小命中区域 44×44px（视觉尺寸可小于 44px，用 padding 或伪元素补足）；桌面主操作与图标按钮 ≥44px，侧栏导航等紧凑列表保留 32px 行高但整行可点。
 
 ## Elevation & Depth
 
@@ -356,7 +356,7 @@ components:
 ## Do's and Don'ts
 
 **Do**
-- 主 CTA 使用金属渐变族 `{components.button-primary}`，每屏只保留一个主 CTA；次要动作用 `{components.button-secondary}` 或 quiet。
+- 主 CTA 使用金属渐变族 `{components.button-primary}`，每屏只保留一个主 CTA；次要动作用 `{components.button-secondary}` 或 quiet。分段/选项选中态优先黄铜描边 + 12–15% 黄铜底或小型蜜金 chip，避免与主 CTA 争夺金属渐变。
 - 一次性信息载体（Dialog / Sheet / 结果 / 提示）用 `{components.dealer-slip}` 象牙纸条；常驻导航与外壳用胡桃木。
 - 用 `{colors.ink}` / `{colors.ink-dim}` / `{colors.ink-muted}` 建立文本层级，用 `{colors.accent-text}` 做黄铜强调文字。
 - 所有数值（筹码、BB、胜率、计时器）使用 JetBrains Mono + tabular-nums；所有交互图标使用 Lucide（1.5px stroke）。
@@ -1030,7 +1030,7 @@ components:
 
 ### 6.3 移动（<768px）
 - 侧边栏隐藏→底部 mobile-nav（fixed bottom，≥44px 触摸目标）
-- **触摸目标（v1.8.0）**：所有可点元素最小命中区域 44×44px（图标按钮、Sheet 手柄周边、答题按钮、底栏项均适用）；视觉尺寸可小于 44px，但须用 padding / 伪元素补足命中区
+- **触摸目标（v1.8.0）**：移动/触控场景（`<768px` 或粗指针）所有可点元素最小命中区域 44×44px（图标按钮、Sheet 手柄周边、答题按钮、底栏项均适用）；视觉尺寸可小于 44px，但须用 padding / 伪元素补足命中区；范围矩阵在窄屏允许容器内横向滚动，以保持单元格 ≥44px
 - Table Rail 保留（视觉锚点不可删），高度可缩至 10px
 - Header 高度 h-16→50px
 - **椭圆牌桌 arena**：border-radius 改为 `50%/28%`，min-height 100px（480px 下 88px），padding `4px 16px 10px`，margin-top -18px 让椭圆骑在 tab 栏下
@@ -1309,16 +1309,16 @@ Hero 是首屏叙事锚点，但不允许把首屏压成一张巨大的装饰画
 ## 11. 实现约定
 
 ### 11.1 CSS 变量集中管理
-Token 集中在 `<style id="theme-vars">` 的 `:root`，组件样式在 `<style id="custom-styles">`。改主题只需改变量。
+Token 集中在 `src/styles/tokens.css`（`:root`）与 `src/styles/light-theme.css`，由 `src/styles/globals.css` 按序引入；组件样式在 `src/styles/components-*.css`。改主题只需改变量。
 
 ### 11.2 Tailwind 集成
-Tailwind v4 通过 `@theme inline` 映射 `--poker-*` 为 `bg-primary`/`text-foreground` 等语义类。新增 token 后更新 `@theme inline`。
+Tailwind v4 通过 `src/styles/globals.css` 的 `@theme inline` 映射 `--poker-*` 为 `bg-primary`/`text-foreground` 等语义类。新增 token 后更新 `@theme inline`。
 
 ### 11.3 字体加载
-Google Fonts 一次加载 3 族（Fraunces 可变、Inter Tight、JetBrains Mono）。中文回退系统宋/黑。
+字体自托管于 `src/fonts/*.woff2`，由 `src/styles/fonts.css` 以 `@font-face` + `font-display: swap` 引入 3 族（Fraunces 可变、Inter Tight、JetBrains Mono）；中文回退系统宋/黑。
 
 ### 11.4 图片与图标
-- 优先 Lucide（`data-lucide` 自动渲染）
+- 优先 Lucide（`lucide-react` 组件按需导入，1.5px stroke）
 - 扑克牌、筹码、铭牌、桌沿全部 CSS 绘制
 - 头像/成就徽章可用图片，圆角 50%，外套黄铜环
 
