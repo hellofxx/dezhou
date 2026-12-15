@@ -61,6 +61,8 @@
     "wonBy": "获胜者：{{name}}",
     "searchPlaceholder": "搜索牌局号、玩家名或平台...",
     "allSites": "全部平台",
+    "siteFilterAria": "按平台筛选牌局",
+    "sortFilterAria": "牌局排序方式",
     "sortByDate": "按日期排序",
     "sortByPot": "按底池排序",
     "sortBySite": "按平台排序",

@@ -194,6 +194,7 @@ export function ScenarioSetup({ onStart }: ScenarioSetupProps) {
               {t('gto.setup.effectiveStack')}: <span className="text-[var(--brass-bright)] font-numeric">{config.effectiveStack} BB</span>
             </label>
             <Slider
+              aria-label={t('gto.setup.effectiveStack')}
               min={20}
               max={200}
               step={10}

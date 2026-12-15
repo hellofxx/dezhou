@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Card, CardContent } from '@/shared/components/ui/card';
-import { ArrowRight, X, ClipboardList, PartyPopper } from 'lucide-react';
+import { ArrowRight, ClipboardList, PartyPopper } from 'lucide-react';
 import { transitionFast } from '@/shared/utils/motion';
 import type { DailyRecommendation } from '../../utils/dailyTrainingPlan';
 import {
@@ -100,14 +100,6 @@ export default function DailyTrainingPlan({ recommendations, onDismiss }: DailyT
                         </Button>
                       </div>
                     </div>
-
-                    {/* 关闭按钮 */}
-                    <Button variant="bare"
-                      onClick={() => onDismiss(rec.id)}
-                      className="shrink-0 p-1 text-[var(--ivory-muted)] hover:text-[var(--ivory)] transition-colors"
-                    >
-                      <X className="w-3.5 h-3.5" />
-                    </Button>
                   </div>
                 </motion.div>
                 );

@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/shared/utils/cn';
 import { Button } from '@/shared/components/ui/button';
@@ -37,6 +38,7 @@ export function RangeSelector({
   positions,
 }: RangeSelectorProps) {
   const { t } = useTranslation();
+  const presetLabelId = useId();
   // P4 修复（4.4-P1-1）：基于 preflop ELO 的位置渐进解锁
   const preflopElo = useProgressState((s) => s.eloByVariant[s.activeVariant].preflop);
   // 调试解锁：解除全部位置门禁
@@ -110,12 +112,12 @@ export function RangeSelector({
       {/* 预设范围快速选择 */}
       {filteredPresets.length > 0 && (
         <div>
-          <h3 className="text-sm font-medium text-[var(--ivory-muted)] mb-2">{t('rangeTrainer.rangeSelect.preset')}</h3>
+          <h3 id={presetLabelId} className="text-sm font-medium text-[var(--ivory-muted)] mb-2">{t('rangeTrainer.rangeSelect.preset')}</h3>
           <Select onValueChange={(val) => {
             const preset = presets.find((p) => p.id === val);
             if (preset) onPresetSelect(preset);
           }}>
-            <SelectTrigger className="w-full bg-[var(--surface)] border-[var(--surface-raised)]">
+            <SelectTrigger aria-labelledby={presetLabelId} className="w-full bg-[var(--surface)] border-[var(--surface-raised)]">
               <SelectValue placeholder={t('rangeTrainer.rangeSelect.presetPlaceholder')} />
             </SelectTrigger>
             <SelectContent>

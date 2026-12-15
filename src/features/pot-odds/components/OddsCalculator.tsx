@@ -44,7 +44,7 @@ export function OddsCalculator() {
       <Card className="bg-[var(--surface)] border-[var(--walnut-border)]">
         <CardHeader className="flex flex-row items-center justify-between pb-2">
           <CardTitle className="text-base">{t('potOdds.calculator.paramsTitle')}</CardTitle>
-          <Button variant="ghost" size="icon" onClick={resetOdds} className="h-11 w-11 text-[var(--ivory-dim)]">
+          <Button variant="ghost" size="icon" onClick={resetOdds} aria-label={t('common.ui.reset')} className="h-11 w-11 text-[var(--ivory-dim)]">
             <RotateCcw className="w-4 h-4" />
           </Button>
         </CardHeader>
@@ -100,10 +100,11 @@ export function OddsCalculator() {
           {/* Outs selector */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <label className="text-sm text-[var(--ivory-muted)]">{t('potOdds.outs')}</label>
+              <label htmlFor="odds-outs-slider" className="text-sm text-[var(--ivory-muted)]">{t('potOdds.outs')}</label>
               <span className="text-lg font-bold font-numeric text-[var(--brass-text)]">{outs}</span>
             </div>
             <Slider
+              id="odds-outs-slider"
               min={0}
               max={20}
               step={0.5}

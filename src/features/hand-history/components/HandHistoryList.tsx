@@ -152,6 +152,7 @@ export default function HandHistoryList() {
               <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--ivory-muted)]" />
               <Input
                 type="text"
+                aria-label={t('handHistory.list.searchPlaceholder')}
                 value={filter.search}
                 onChange={(e) => setFilter({ search: e.target.value })}
                 placeholder={t('handHistory.list.searchPlaceholder')}
@@ -159,6 +160,7 @@ export default function HandHistoryList() {
               />
             </div>
             <NativeSelect
+              aria-label={t('handHistory.list.siteFilterAria')}
               value={filter.site ?? ''}
               onChange={(e) => setFilter({ site: e.target.value || undefined })}
               className="shrink-0 px-3 py-2 rounded-lg bg-[var(--walnut-raised)]/40 border border-[var(--walnut-border)] text-sm text-[var(--ivory)] focus:outline-none"
@@ -170,6 +172,7 @@ export default function HandHistoryList() {
               <option value="manual">Manual</option>
             </NativeSelect>
             <NativeSelect
+              aria-label={t('handHistory.list.sortFilterAria')}
               value={filter.sortBy}
               onChange={(e) => setFilter({ sortBy: e.target.value as 'date' | 'pot' | 'site' })}
               className="shrink-0 px-3 py-2 rounded-lg bg-[var(--walnut-raised)]/40 border border-[var(--walnut-border)] text-sm text-[var(--ivory)] focus:outline-none"

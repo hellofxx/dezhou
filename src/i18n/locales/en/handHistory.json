@@ -61,6 +61,8 @@
     "wonBy": "Won by {{name}}",
     "searchPlaceholder": "Search by hand #, player name, or site...",
     "allSites": "All Sites",
+    "siteFilterAria": "Filter hands by site",
+    "sortFilterAria": "Sort hands by",
     "sortByDate": "Sort by Date",
     "sortByPot": "Sort by Pot",
     "sortBySite": "Sort by Site",

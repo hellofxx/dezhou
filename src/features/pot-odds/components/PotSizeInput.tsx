@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { cn } from '@/shared/utils/cn';
 import { Input } from '@/shared/components/ui/input';
 import { Button } from '@/shared/components/ui/button';
@@ -30,16 +30,19 @@ export function PotSizeInput({
   // P1B-06：本地字符串草稿态——清空/非法输入时 DOM 显示与 state 不再脱节：
   // 输入中显示草稿原文，失焦时丢弃草稿回填 state 值（无效输入不会留下空白 DOM + 旧值计算）
   const [draft, setDraft] = useState<string | null>(null);
+  const labelId = useId();
+  const inputId = useId();
   // P1B-07：统一 clamp，数字输入与快捷按钮均不得绕过 min/max
   const clamp = (v: number) => Math.max(min, Math.min(max, v));
 
   return (
     <div className={cn('space-y-2', className)}>
       <div className="flex items-center justify-between">
-        <label className="text-sm text-[var(--text-secondary)]">{label}</label>
+        <label id={labelId} htmlFor={inputId} className="text-sm text-[var(--text-secondary)]">{label}</label>
         <div className="flex items-center gap-1">
           {prefix && <span className="text-sm text-[var(--text-muted)]">{prefix}</span>}
           <Input
+            id={inputId}
             type="number"
             value={draft ?? value}
             onChange={(e) => {
@@ -56,6 +59,7 @@ export function PotSizeInput({
         </div>
       </div>
       <Slider
+        aria-labelledby={labelId}
         min={min}
         max={max}
         step={step}
