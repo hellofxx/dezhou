@@ -103,7 +103,7 @@ export default function GTOResultPage() {
         >
           <Card className="bg-[var(--felt)] border-[var(--walnut-border)]">
             <CardHeader className="pb-2">
-              <CardTitle className="font-display text-[17px] text-[var(--ivory)] flex items-center gap-2 tracking-wide">
+              <CardTitle className="font-display text-base text-[var(--ivory)] flex items-center gap-2 tracking-wide">
                 <AlertTriangle className="w-4 h-4 text-[var(--brass-bright)]" />
                 {t('gto.result.worstSpots')}
               </CardTitle>

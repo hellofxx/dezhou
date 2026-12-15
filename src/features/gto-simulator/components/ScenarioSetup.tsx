@@ -8,6 +8,7 @@ import { cn } from '@/shared/utils/cn';
 import { OPPONENT_PROFILES, getOpponentProfile } from '@/shared/data/opponentProfiles';
 import { OpponentGlyph } from '@/shared/components/poker/OpponentGlyph';
 import { Button } from '@/shared/components/ui/button';
+import { Slider } from '@/shared/components/ui/slider';
 
 // label/desc 存 i18n key（gto.setup.*），渲染时 t() 解析
 const GAME_TYPES: { value: GameType; label: string }[] = [
@@ -61,7 +62,7 @@ export function ScenarioSetup({ onStart }: ScenarioSetupProps) {
           <div className="space-y-2">
             <label className="text-sm font-display font-semibold text-[var(--ivory-dim)] tracking-wide">{t('gto.setup.modeLabel')}</label>
             <div className="flex gap-2">
-              <button
+              <Button variant="bare"
                 onClick={() => setExploitMode(false)}
                 className={cn(
                   'flex-1 px-4 py-2 rounded-lg text-sm font-display font-medium transition-all border',
@@ -71,8 +72,8 @@ export function ScenarioSetup({ onStart }: ScenarioSetupProps) {
                 )}
               >
                 {t('gto.setup.gtoMode')}
-              </button>
-              <button
+              </Button>
+              <Button variant="bare"
                 onClick={() => setExploitMode(true)}
                 className={cn(
                   'flex-1 px-4 py-2 rounded-lg text-sm font-display font-medium transition-all border',
@@ -82,7 +83,7 @@ export function ScenarioSetup({ onStart }: ScenarioSetupProps) {
                 )}
               >
                 {t('gto.setup.exploitMode')}
-              </button>
+              </Button>
             </div>
             {exploitMode && (
               <p className="text-xs text-[var(--sage-text)] bg-[var(--sage)]/10 rounded-md px-3 py-1.5">
@@ -99,7 +100,7 @@ export function ScenarioSetup({ onStart }: ScenarioSetupProps) {
                 {opponentIds.map((id) => {
                   const profile = OPPONENT_PROFILES[id]!;
                   return (
-                    <button
+                    <Button variant="bare"
                       key={id}
                       onClick={() => setSelectedOpponent(id)}
                       className={cn(
@@ -111,7 +112,7 @@ export function ScenarioSetup({ onStart }: ScenarioSetupProps) {
                     >
                       <OpponentGlyph iconId={profile.iconId} size={14} className="mr-1" />
                       {profile.shortName}
-                    </button>
+                    </Button>
                   );
                 })}
               </div>
@@ -144,7 +145,7 @@ export function ScenarioSetup({ onStart }: ScenarioSetupProps) {
             <label className="text-sm font-display font-semibold text-[var(--ivory-dim)] tracking-wide">{t('gto.setup.variantLabel')}</label>
             <div className="flex gap-2">
               {VARIANT_OPTIONS.map((v) => (
-                <button
+                <Button variant="bare"
                   key={v.value}
                   onClick={() => handleVariantChange(v.value)}
                   className={cn(
@@ -157,7 +158,7 @@ export function ScenarioSetup({ onStart }: ScenarioSetupProps) {
                   )}
                 >
                   {t(v.label)}
-                </button>
+                </Button>
               ))}
             </div>
             {config.gameVariant === 'short-deck' && (
@@ -171,7 +172,7 @@ export function ScenarioSetup({ onStart }: ScenarioSetupProps) {
             <label className="text-sm font-display font-semibold text-[var(--ivory-dim)] tracking-wide">{t('gto.setup.gameTypeLabel')}</label>
             <div className="flex gap-2">
               {GAME_TYPES.map((gt) => (
-                <button
+                <Button variant="bare"
                   key={gt.value}
                   onClick={() => setConfig({ gameType: gt.value })}
                   className={cn(
@@ -182,7 +183,7 @@ export function ScenarioSetup({ onStart }: ScenarioSetupProps) {
                   )}
                 >
                   {t(gt.label)}
-                </button>
+                </Button>
               ))}
             </div>
           </div>
@@ -192,8 +193,7 @@ export function ScenarioSetup({ onStart }: ScenarioSetupProps) {
             <label className="text-sm font-display font-semibold text-[var(--ivory-dim)] tracking-wide">
               {t('gto.setup.effectiveStack')}: <span className="text-[var(--brass-bright)] font-numeric">{config.effectiveStack} BB</span>
             </label>
-            <input
-              type="range"
+            <Slider
               min={20}
               max={200}
               step={10}
@@ -216,7 +216,7 @@ export function ScenarioSetup({ onStart }: ScenarioSetupProps) {
             <label className="text-sm font-display font-semibold text-[var(--ivory-dim)] tracking-wide">{t('gto.setup.positionLabel')}</label>
             <div className="flex flex-wrap gap-2">
               {positions.map((pos) => (
-                <button
+                <Button variant="bare"
                   key={pos}
                   onClick={() => setConfig({ position: pos })}
                   className={cn(
@@ -227,7 +227,7 @@ export function ScenarioSetup({ onStart }: ScenarioSetupProps) {
                   )}
                 >
                   {pos}
-                </button>
+                </Button>
               ))}
             </div>
           </div>
@@ -237,7 +237,7 @@ export function ScenarioSetup({ onStart }: ScenarioSetupProps) {
             <label className="text-sm font-display font-semibold text-[var(--ivory-dim)] tracking-wide">{t('gto.setup.playerCountLabel')}</label>
             <div className="flex flex-wrap gap-2">
               {playerCountOptions.map((count) => (
-                <button
+                <Button variant="bare"
                   key={count}
                   onClick={() => {
                     const newPositions = getPositionsForPlayerCount(count);
@@ -252,7 +252,7 @@ export function ScenarioSetup({ onStart }: ScenarioSetupProps) {
                   )}
                 >
                   {count}-max
-                </button>
+                </Button>
               ))}
             </div>
           </div>
@@ -262,7 +262,7 @@ export function ScenarioSetup({ onStart }: ScenarioSetupProps) {
             <label className="text-sm font-display font-semibold text-[var(--ivory-dim)] tracking-wide">{t('gto.setup.difficultyLabel')}</label>
             <div className="flex gap-2">
               {DIFFICULTIES.map((d) => (
-                <button
+                <Button variant="bare"
                   key={d.value}
                   onClick={() => setConfig({ difficulty: d.value })}
                   className={cn(
@@ -274,7 +274,7 @@ export function ScenarioSetup({ onStart }: ScenarioSetupProps) {
                 >
                   <div className="font-display font-semibold">{t(d.label)}</div>
                   <div className="text-xs opacity-80 mt-0.5">{t(d.desc)}</div>
-                </button>
+                </Button>
               ))}
             </div>
           </div>
@@ -284,7 +284,7 @@ export function ScenarioSetup({ onStart }: ScenarioSetupProps) {
             <label className="text-sm font-display font-semibold text-[var(--ivory-dim)] tracking-wide">{t('gto.setup.scenarioCountLabel')}</label>
             <div className="flex gap-2">
               {SCENARIO_COUNTS.map((count) => (
-                <button
+                <Button variant="bare"
                   key={count}
                   onClick={() => setConfig({ scenarioCount: count })}
                   className={cn(
@@ -295,7 +295,7 @@ export function ScenarioSetup({ onStart }: ScenarioSetupProps) {
                   )}
                 >
                   {count}
-                </button>
+                </Button>
               ))}
             </div>
           </div>

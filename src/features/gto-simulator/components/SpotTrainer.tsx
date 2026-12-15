@@ -5,6 +5,7 @@ import type { HandNotation } from '@/shared/types/poker';
 import { StrategyMatrix } from './StrategyMatrix';
 import { useGTOComparison } from '../hooks/useGTOComparison';
 import { cn } from '@/shared/utils/cn';
+import { Button } from '@/shared/components/ui/button';
 
 interface SpotTrainerProps {
   onClose: () => void;
@@ -27,12 +28,12 @@ export function SpotTrainer({ onClose }: SpotTrainerProps) {
       {/* 头部 */}
       <div className="flex items-center justify-between">
         <h2 className="font-display text-lg font-bold tracking-wide text-[var(--ivory)]">{t('gto.spot.practiceTitle')}</h2>
-        <button
+        <Button variant="bare"
           onClick={onClose}
           className="text-sm text-[var(--ivory-muted)] hover:text-[var(--ivory)] transition-colors"
         >
           {t('gto.spot.back')}
-        </button>
+        </Button>
       </div>
 
       {/* 位置选择 */}
@@ -40,7 +41,7 @@ export function SpotTrainer({ onClose }: SpotTrainerProps) {
         <label className="text-sm font-display font-semibold text-[var(--ivory-dim)] tracking-wide">{t('gto.spot.chooseSpot')}</label>
         <div className="flex gap-2 flex-wrap">
           {positions.map((pos) => (
-            <button
+            <Button variant="bare"
               key={pos}
               onClick={() => { setSelectedPosition(pos); setSelectedHand(null); }}
               className={cn(
@@ -51,7 +52,7 @@ export function SpotTrainer({ onClose }: SpotTrainerProps) {
               )}
             >
               {pos}
-            </button>
+            </Button>
           ))}
         </div>
       </div>

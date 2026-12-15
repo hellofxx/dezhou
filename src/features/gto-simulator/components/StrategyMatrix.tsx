@@ -161,12 +161,12 @@ export function StrategyMatrix({
       <div className="overflow-x-auto">
         <div className="min-w-[600px]">
           {/* 列标题 */}
-          <div className="grid gap-[2px]" style={{ gridTemplateColumns: `20px repeat(13, 1fr)` }}>
+          <div className="grid gap-0.5" style={{ gridTemplateColumns: `20px repeat(13, 1fr)` }}>
             <div />
             {GRID_RANKS.map((rank) => (
               <div
                 key={`col-${rank}`}
-                className="text-[10px] text-[var(--brass-text)] text-center font-semibold pb-0.5 font-numeric"
+                className="text-[11px] text-[var(--brass-text)] text-center font-semibold pb-0.5 font-numeric"
               >
                 {rank}
               </div>
@@ -174,10 +174,10 @@ export function StrategyMatrix({
           </div>
 
           {/* 网格 */}
-          <div className="grid gap-[2px]" style={{ gridTemplateColumns: `20px repeat(13, 1fr)` }}>
+          <div className="grid gap-0.5" style={{ gridTemplateColumns: `20px repeat(13, 1fr)` }}>
             {Array.from({ length: 13 }, (_, rowIdx) => (
               <React.Fragment key={`row-${rowIdx}`}>
-                <div className="flex items-center justify-center text-[10px] text-[var(--brass-text)] font-semibold font-numeric">
+                <div className="flex items-center justify-center text-[11px] text-[var(--brass-text)] font-semibold font-numeric">
                   {GRID_RANKS[rowIdx]}
                 </div>
                 {Array.from({ length: 13 }, (_, colIdx) => {

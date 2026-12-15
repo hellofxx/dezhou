@@ -53,7 +53,7 @@ function MiniCard({ suit, rank }: { suit: string; rank: number }) {
   return (
     <span
       className={cn(
-        'inline-flex items-center justify-center w-5 h-6 rounded text-[10px] font-bold border font-numeric',
+        'inline-flex items-center justify-center w-5 h-6 rounded text-[11px] font-bold border font-numeric',
         isRed
           ? 'text-[var(--suit-heart)] bg-[var(--walnut-raised)] border-[var(--walnut-border)]'
           : 'text-[var(--ivory)] bg-[var(--walnut-raised)] border-[var(--walnut-border)]'
@@ -103,7 +103,7 @@ function MultiStepTree({
               <div className="flex items-center justify-between mb-1">
                 <span
                   className={cn(
-                    'text-[10px] font-display font-bold uppercase tracking-widest',
+                    'text-[11px] font-display font-bold uppercase tracking-widest',
                     isCompleted && 'text-[var(--sage-text)]',
                     isCurrent && 'text-[var(--brass-bright)]',
                     !isCompleted && !isCurrent && 'text-[var(--ivory-muted)]'
@@ -111,7 +111,7 @@ function MultiStepTree({
                 >
                   {t(STREET_LABEL[node.street] ?? node.street)}
                 </span>
-                <span className="text-[10px] font-numeric text-[var(--ivory-muted)]">
+                <span className="text-[11px] font-numeric text-[var(--ivory-muted)]">
                   {node.potSize.toFixed(1)} BB
                 </span>
               </div>
@@ -127,7 +127,7 @@ function MultiStepTree({
               {cards.length > 0 && !isCompleted && !isCurrent && (
                 <div className="flex gap-0.5 mb-1">
                   {cards.map((_, i) => (
-                    <span key={i} className="inline-flex items-center justify-center w-5 h-6 rounded text-[10px] font-bold border font-numeric bg-[var(--walnut-raised)] border-[var(--walnut-border)] text-[var(--ivory-muted)]">
+                    <span key={i} className="inline-flex items-center justify-center w-5 h-6 rounded text-[11px] font-bold border font-numeric bg-[var(--walnut-raised)] border-[var(--walnut-border)] text-[var(--ivory-muted)]">
                       ?
                     </span>
                   ))}
@@ -145,7 +145,7 @@ function MultiStepTree({
                 </div>
               )}
               {isCurrent && (
-                <div className="mt-1 text-[10px] text-[var(--brass-bright)] font-display animate-pulse">
+                <div className="mt-1 text-[11px] text-[var(--brass-bright)] font-display animate-pulse">
                   ● {t('gto.tree.waitingDecision')}
                 </div>
               )}
@@ -208,7 +208,7 @@ function SingleStepHistory({
             style={{ width: `${Math.min((potSize / 30) * 100, 100)}%` }}
           />
         </div>
-        <span className="text-[10px] text-[var(--ivory-muted)] font-numeric">{potSize.toFixed(1)}BB</span>
+        <span className="text-[11px] text-[var(--ivory-muted)] font-numeric">{potSize.toFixed(1)}BB</span>
       </div>
     </div>
   );

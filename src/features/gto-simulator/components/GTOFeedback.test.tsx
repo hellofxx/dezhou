@@ -243,7 +243,7 @@ describe('GTOFeedback 频率条与 Exploit 建议', () => {
       expect(opponentName.getAttribute('style')).toBeNull();
 
       const expectedBackground = document.createElement('span');
-      expectedBackground.style.backgroundColor = `${opponent.color}30`;
+      expectedBackground.style.backgroundColor = `color-mix(in srgb, ${opponent.color} 19%, transparent)`;
       const glyphFrame = opponentName.parentElement?.parentElement?.querySelector('svg')?.parentElement;
       expect(glyphFrame?.style.backgroundColor).toBe(expectedBackground.style.backgroundColor);
     },

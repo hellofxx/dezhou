@@ -186,7 +186,7 @@ export function GTOFeedback({
         <div className="flex items-center gap-2 rounded-lg bg-[var(--room-inset)] px-3 py-2">
           <span
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full"
-            style={{ backgroundColor: `${opponent.color}30` }}
+            style={{ backgroundColor: `color-mix(in srgb, ${opponent.color} 19%, transparent)` }}
           >
             <OpponentGlyph iconId={opponent.iconId} size={18} className="text-[var(--brass)]" />
           </span>

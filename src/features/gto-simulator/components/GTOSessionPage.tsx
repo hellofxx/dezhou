@@ -263,7 +263,7 @@ export default function GTOSessionPage() {
               <BoardCard key={i} card={card} />
             ))}
             {scenario.boardTexture && (
-              <span className="ml-2 text-[10px] text-[var(--ivory-muted)] font-display">
+              <span className="ml-2 text-[11px] text-[var(--ivory-muted)] font-display">
                 {scenario.boardTexture}
               </span>
             )}

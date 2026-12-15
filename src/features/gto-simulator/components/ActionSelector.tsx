@@ -5,6 +5,7 @@ import type { Decision } from '@/shared/types/action';
 import { cn } from '@/shared/utils/cn';
 import { Button } from '@/shared/components/ui/button';
 import { actionTerm, actionLabel } from '../utils/actionTerms';
+import { Slider } from '@/shared/components/ui/slider';
 
 const SHORTCUT_BLOCKED_TARGET = '[role="dialog"], input, textarea, select, [contenteditable]:not([contenteditable="false"])';
 
@@ -137,7 +138,7 @@ export function ActionSelector({
       {/* 主按钮 — Fold=陶土赭 danger 系 · Call=深胡桃实底 · Raise=brass (card-room action semantics) */}
       <div className="grid grid-cols-3 gap-3">
         {/* Fold */}
-        <button
+        <Button variant="bare"
           onClick={() => onDecision({ action: ActionType.Fold })}
           disabled={disabled}
           aria-label={actionTerm(ActionType.Fold)}
@@ -148,12 +149,12 @@ export function ActionSelector({
             'active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed'
           )}
         >
-          <span className="absolute top-1 left-2 text-[10px] text-[var(--ivory-muted)] font-numeric">1</span>
+          <span className="absolute top-1 left-2 text-[11px] text-[var(--ivory-muted)] font-numeric">1</span>
           {actionTerm(ActionType.Fold)}
-        </button>
+        </Button>
 
         {/* Call / Check */}
-        <button
+        <Button variant="bare"
           onClick={commitMiddle}
           disabled={disabled}
           aria-label={callLabel}
@@ -164,12 +165,12 @@ export function ActionSelector({
             'active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed'
           )}
         >
-          <span className="absolute top-1 left-2 text-[10px] text-[var(--ivory-muted)] font-numeric">2</span>
+          <span className="absolute top-1 left-2 text-[11px] text-[var(--ivory-muted)] font-numeric">2</span>
           {callLabel}
-        </button>
+        </Button>
 
         {/* Raise — 最小加注超过有效筹码时无加注空间，原生 disabled + aria-disabled 双语义 */}
-        <button
+        <Button variant="bare"
           onClick={() => setShowRaiseSlider(!showRaiseSlider)}
           aria-expanded={showRaiseSlider}
           aria-controls="gto-raise-panel"
@@ -185,9 +186,9 @@ export function ActionSelector({
             'active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed'
           )}
         >
-          <span className="absolute top-1 left-2 text-[10px] text-[var(--ivory-muted)] font-numeric">3</span>
+          <span className="absolute top-1 left-2 text-[11px] text-[var(--ivory-muted)] font-numeric">3</span>
           {actionTerm(ActionType.Raise)}
-        </button>
+        </Button>
       </div>
 
       {/* Raise 面板 */}
@@ -196,7 +197,7 @@ export function ActionSelector({
           {/* 快捷加注 */}
           <div className="flex gap-2">
             {quickRaises.map((qr) => (
-              <button
+              <Button variant="bare"
                 key={qr.label}
                 onClick={() => setRaiseAmount(clampRaise(qr.value))}
                 className={cn(
@@ -207,15 +208,14 @@ export function ActionSelector({
                 )}
               >
                 {qr.label}
-              </button>
+              </Button>
             ))}
           </div>
 
           {/* 滑块（a11y：aria-valuetext 读屏播报当前加注尺寸，遵循 WCAG 与 DESIGN.md） */}
           <div className="space-y-1">
             <label className="flex min-h-11 items-center">
-              <input
-                type="range"
+              <Slider
                 min={minRaise}
                 max={maxRaise}
                 step={0.5}
@@ -246,7 +246,7 @@ export function ActionSelector({
       )}
 
       {/* All-In — gold gradient, the highest aggression */}
-      <button
+      <Button variant="bare"
         onClick={() => onDecision({ action: ActionType.AllIn, amount: effectiveStack })}
         disabled={disabled}
         aria-label={actionLabel(ActionType.AllIn, effectiveStack)}
@@ -257,9 +257,9 @@ export function ActionSelector({
           'active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed'
         )}
       >
-        <span className="absolute top-1 left-3 text-[10px] text-[var(--ivory-muted)] font-numeric">4</span>
+        <span className="absolute top-1 left-3 text-[11px] text-[var(--ivory-muted)] font-numeric">4</span>
         {actionLabel(ActionType.AllIn, effectiveStack)}
-      </button>
+      </Button>
     </div>
   );
 }

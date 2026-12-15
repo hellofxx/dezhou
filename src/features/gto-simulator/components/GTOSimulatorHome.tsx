@@ -6,6 +6,7 @@ import { ScenarioSetup } from '../components/ScenarioSetup';
 import { SpotTrainer } from '../components/SpotTrainer';
 import { useScenarioEngine } from '../hooks/useScenarioEngine';
 import { useGTOSimulatorStore } from '../store';
+import { Button } from '@/shared/components/ui/button';
 
 type Tab = 'setup' | 'spot';
 
@@ -36,18 +37,18 @@ export default function GTOSimulatorHome() {
 
       {/* 标签页 — setup=brass, spot=sage */}
       <div className="flex gap-2">
-        <button
+        <Button variant="bare"
           onClick={() => setTab('setup')}
           className={`pill flex-1 ${tab === 'setup' ? 'active' : ''}`}
         >
           {t('gto.home.tabSetup')}
-        </button>
-        <button
+        </Button>
+        <Button variant="bare"
           onClick={() => setTab('spot')}
           className={`pill flex-1 ${tab === 'spot' ? 'active' : ''}`}
         >
           {t('gto.home.tabSpot')}
-        </button>
+        </Button>
       </div>
 
       {/* 内容 */}
@@ -79,12 +80,12 @@ export default function GTOSimulatorHome() {
               </div>
             </div>
           </div>
-          <button
+          <Button variant="bare"
             onClick={() => navigate(`/gto-simulator/result/${lastResult.sessionId}`)}
             className="text-xs text-[var(--brass-bright)] hover:underline font-numeric"
           >
             {t('gto.home.viewFullResult')}
-          </button>
+          </Button>
         </div>
       )}
     </div>
