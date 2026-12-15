@@ -29,7 +29,7 @@ export default function WelcomeStep() {
 
       <div className="grid md:grid-cols-2 gap-4 w-full">
         {/* 新手 */}
-        <button
+        <Button variant="bare"
           onClick={handleBeginner}
           className="group flex flex-col items-start p-6 rounded-lg border border-[var(--walnut-border)] bg-[var(--surface)] hover:border-[var(--brass)] hover:bg-[var(--walnut-light)]/40 transition-all text-left"
         >
@@ -45,10 +45,10 @@ export default function WelcomeStep() {
           <span className="text-xs text-[var(--brass-text)] group-hover:translate-x-1 transition-transform">
             {t('onboarding.welcome.beginnerCta')} →
           </span>
-        </button>
+        </Button>
 
         {/* 有基础 */}
-        <button
+        <Button variant="bare"
           onClick={handleExperienced}
           className="group flex flex-col items-start p-6 rounded-lg border border-[var(--walnut-border)] bg-[var(--surface)] hover:border-[var(--brass)] hover:bg-[var(--walnut-light)]/40 transition-all text-left"
         >
@@ -64,7 +64,7 @@ export default function WelcomeStep() {
           <span className="text-xs text-[var(--brass-text)] group-hover:translate-x-1 transition-transform">
             {t('onboarding.welcome.experiencedCta')} →
           </span>
-        </button>
+        </Button>
       </div>
 
       <Button

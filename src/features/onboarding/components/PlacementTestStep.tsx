@@ -101,7 +101,7 @@ export default function PlacementTestStep() {
           const showWrong = answered && isSelected && !option.isCorrect;
 
           return (
-            <button
+            <Button variant="bare"
               key={option.id}
               onClick={() => handleSelect(option.id)}
               disabled={answered}
@@ -116,7 +116,7 @@ export default function PlacementTestStep() {
               <span className="text-sm text-[var(--ivory)]">{t(option.text)}</span>
               {showCorrect && <Check size={18} className="text-[var(--sage-text)] shrink-0" />}
               {showWrong && <X size={18} className="text-[var(--clay-text)] shrink-0" />}
-            </button>
+            </Button>
           );
         })}
       </div>

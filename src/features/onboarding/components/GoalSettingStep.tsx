@@ -44,7 +44,7 @@ export default function GoalSettingStep() {
         {GOAL_OPTIONS.map((opt) => {
           const isSelected = selected === opt.value;
           return (
-            <button
+            <Button variant="bare"
               key={opt.value}
               onClick={() => setSelected(opt.value)}
               className={cn(
@@ -67,7 +67,7 @@ export default function GoalSettingStep() {
               <span className="text-xs text-[var(--ivory-muted)] mt-0.5">
                 {t('onboarding.goal.minutes')}
               </span>
-            </button>
+            </Button>
           );
         })}
       </div>
