@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { FAQ_ITEMS } from '../data/helpContent';
 import type { FaqItem } from '../types';
 import { MOTION_DURATION, MOTION_EASE } from '@/shared/utils/motion';
+import { Button } from '@/shared/components/ui/button';
 
 interface FaqAccordionProps {
   items?: readonly FaqItem[];
@@ -29,7 +30,7 @@ export default function FaqAccordion({ items = FAQ_ITEMS }: FaqAccordionProps) {
         const num = String((sourceIndex >= 0 ? sourceIndex : index) + 1).padStart(2, '0');
         return (
           <div key={item.questionKey} className={`faq-item${isOpen ? ' open' : ''}`}>
-            <button
+            <Button variant="bare"
               id={buttonId}
               type="button"
               aria-expanded={isOpen}
@@ -48,7 +49,7 @@ export default function FaqAccordion({ items = FAQ_ITEMS }: FaqAccordionProps) {
                 className={`faq-item-chevron${isOpen ? ' open' : ''}`}
                 aria-hidden="true"
               />
-            </button>
+            </Button>
             <AnimatePresence initial={false}>
               {isOpen ? (
                 <motion.div

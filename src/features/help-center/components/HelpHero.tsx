@@ -40,7 +40,7 @@ export default function HelpHero({ onRuleClick }: HelpHeroProps) {
     >
       <div className="help-hero-grid">
         <div className="help-hero-copy">
-          <p className="font-numeric text-[9px] uppercase tracking-[0.2em] text-[var(--brass-text)]">
+          <p className="font-numeric text-3xs uppercase tracking-[0.2em] text-[var(--brass-text)]">
             {t('help.hero.eyebrow')}
           </p>
           <h2 className="help-hero-title">{t('help.hero.title')}</h2>

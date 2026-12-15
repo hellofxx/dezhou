@@ -43,7 +43,7 @@ export default function ModuleEntryCard({ article }: Props) {
   return (
     <Link
       to={`/help/article/${article.id}`}
-      className="module-card w-full text-left min-h-[44px]"
+      className="module-card w-full text-left min-h-11"
     >
       <span className="module-icon" data-accent={article.accent} aria-hidden="true">
         <Icon size={20} />

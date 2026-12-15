@@ -103,7 +103,7 @@ function SectionRenderer({ section }: { section: HelpSection }) {
           <ol className="space-y-1.5 pl-1">
             {section.stepKeys.map((stepKey, index) => (
               <li key={stepKey} className="flex items-start gap-2 text-sm text-[var(--ivory-muted)]">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--brass)]/15 text-[10px] font-bold text-[var(--brass-bright)] mt-0.5" aria-hidden="true">
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--brass)]/15 text-[11px] font-bold text-[var(--brass-bright)] mt-0.5" aria-hidden="true">
                   {index + 1}
                 </span>
                 <span className="leading-relaxed">{t(`help.${stepKey}`)}</span>
