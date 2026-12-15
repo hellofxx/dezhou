@@ -140,6 +140,7 @@
       "emptyTheory": "No concept chapters in this stage",
       "emptyPractice": "No practice lessons in this stage",
       "anchorPrefix": "Concept: {{title}}",
+      "lockedConcept": "Complete the prerequisite theory chapters first",
       "viewAll": "View all",
       "collapse": "Collapse"
     },
@@ -177,7 +178,8 @@
     "status": {
       "locked": "Locked",
       "current": "In progress",
-      "done": "Done"
+      "done": "Done",
+      "exempt": "Exempted"
     },
     "catalog": {
       "title": "Course catalog",

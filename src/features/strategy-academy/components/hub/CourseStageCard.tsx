@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { BookOpen, ChevronDown, ChevronRight, ShieldCheck, Target } from 'lucide-react';
+import { BookOpen, ChevronDown, ChevronRight, Lock, ShieldCheck, Target } from 'lucide-react';
 import { FOCUS_RING } from '@/shared/components/ui/focusRing';
 import { cn } from '@/shared/utils/cn';
 import { hubFrom } from '@/shared/utils/courseBack';
@@ -52,6 +52,7 @@ function Lane({
   drillIds,
   stageIndex,
   subtitleFor,
+  lockedIds,
 }: {
   title: string;
   step: string;
@@ -67,6 +68,7 @@ function Lane({
   drillIds?: ReadonlySet<string>;
   stageIndex: number;
   subtitleFor?: (id: string) => string | undefined;
+  lockedIds?: ReadonlySet<string>;
 }) {
   const { t } = useTranslation();
   const [expanded, setExpanded] = useState(false);
@@ -99,6 +101,23 @@ function Lane({
             {visible.map((id) => {
               const done = doneIds.has(id);
               const subtitle = subtitleFor?.(id);
+              if (lockedIds?.has(id)) {
+                return (
+                  <span
+                    key={id}
+                    role="note"
+                    aria-disabled="true"
+                    title={t('academy.courseHub.lanes.lockedConcept')}
+                    className={cn(chipClass(done), 'cursor-not-allowed border-dashed opacity-60')}
+                  >
+                    <span className="inline-flex min-w-0 max-w-full items-center gap-1.5">
+                      <span className="truncate">{labels[id] ?? id}</span>
+                      <Lock className="w-3 h-3 shrink-0" aria-hidden="true" />
+                      <span className="sr-only">{t('academy.courseHub.lanes.lockedConcept')}</span>
+                    </span>
+                  </span>
+                );
+              }
               return (
                 <Link
                   key={id}
@@ -160,6 +179,41 @@ export default function CourseStageCard({
   const { t } = useTranslation();
   const doneLessons = new Set(stage.lessonIds.filter((id) => completedLessonIds.has(id)));
   const doneChapters = new Set(stage.theoryChapterIds.filter((id) => completedChapterIds.has(id)));
+  const lockedChapterIds = new Set(stage.lockedChapterIds);
+  const chapterChip = (id: string) => {
+    const locked = lockedChapterIds.has(id);
+    const content = (
+      <>
+        <span className="truncate">{chapterLabels[id] ?? id}</span>
+        {locked ? (
+          <>
+            <Lock className="h-3 w-3 shrink-0" aria-hidden="true" />
+            <span className="sr-only">{t('academy.courseHub.lanes.lockedConcept')}</span>
+          </>
+        ) : null}
+      </>
+    );
+    return locked ? (
+      <span
+        key={id}
+        role="note"
+        aria-disabled="true"
+        title={t('academy.courseHub.lanes.lockedConcept')}
+        className={cn(chipClass(false), 'cursor-not-allowed border-dashed opacity-60')}
+      >
+        {content}
+      </span>
+    ) : (
+      <Link
+        key={id}
+        to={`/theory/chapter/${id}`}
+        state={hubFrom(stage.index)}
+        className={chipClass(false)}
+      >
+        {content}
+      </Link>
+    );
+  };
   // 课时级配对：实战 chip 展示首个理论锚点章标题（无锚点 / 未标注章降级不显示）
   const anchorTitleFor = useCallback(
     (lessonId: string): string | undefined => {
@@ -193,11 +247,13 @@ export default function CourseStageCard({
         </div>
         <div className="flex items-center gap-3">
           <span className="text-[11px] uppercase tracking-wider text-[var(--ivory-muted)]">
-            {stage.complete
-              ? t('academy.courseHub.status.done')
-              : stage.current
-                ? t('academy.courseHub.status.current')
-                : t('academy.courseHub.status.locked')}
+            {stage.exempt
+              ? t('academy.courseHub.status.exempt')
+              : stage.complete
+                ? t('academy.courseHub.status.done')
+                : stage.current
+                  ? t('academy.courseHub.status.current')
+                  : t('academy.courseHub.status.locked')}
           </span>
           <div
             className="flex items-center gap-2"
@@ -236,6 +292,7 @@ export default function CourseStageCard({
           unavailable={stage.theoryUnavailable}
           known={stage.theoryKnown}
           stageIndex={stage.index}
+          lockedIds={lockedChapterIds}
         />
         <Lane
           title={t('academy.courseHub.lanes.practice')}
@@ -285,16 +342,7 @@ export default function CourseStageCard({
             {t('academy.courseHub.basics.hint')}
           </p>
           <div className="mt-2 flex flex-wrap gap-2">
-            {stage.basicsChapterIds.map((id) => (
-              <Link
-                key={id}
-                to={`/theory/chapter/${id}`}
-                state={hubFrom(stage.index)}
-                className={chipClass(false)}
-              >
-                {chapterLabels[id] ?? id}
-              </Link>
-            ))}
+            {stage.basicsChapterIds.map((id) => chapterChip(id))}
           </div>
         </div>
       ) : null}
@@ -306,16 +354,7 @@ export default function CourseStageCard({
             <span className="font-numeric">({stage.supplementalChapterIds.length})</span>
           </summary>
           <div className="mt-2 flex flex-wrap gap-2">
-            {stage.supplementalChapterIds.map((id) => (
-              <Link
-                key={id}
-                to={`/theory/chapter/${id}`}
-                state={hubFrom(stage.index)}
-                className={chipClass(false)}
-              >
-                {chapterLabels[id] ?? id}
-              </Link>
-            ))}
+            {stage.supplementalChapterIds.map((id) => chapterChip(id))}
           </div>
         </details>
       ) : null}

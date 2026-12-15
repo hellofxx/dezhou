@@ -24,11 +24,14 @@ export interface BuildHubNextActionInput {
   dueReviewCounts: { theory: number; generic: number };
   theoryReady: boolean;
   basicsCompleted: boolean;
+  /** 理论门禁可访问章集合：下一步只指向可进入章 */
+  accessibleChapterIds: ReadonlySet<string>;
 }
 
 /**
  * 课程枢纽唯一“下一步”：
  * 基础入门 > 理论 SRS > 通用 SRS > 段内弱概念 > 段内下一实战 > 段内未读概念 > 全部完成。
+ * 概念候选一律先按理论门禁可访问集合过滤（锁定章不会成为下一步）。
  */
 export function buildHubNextAction({
   stages,
@@ -38,7 +41,10 @@ export function buildHubNextAction({
   dueReviewCounts,
   theoryReady,
   basicsCompleted,
+  accessibleChapterIds,
 }: BuildHubNextActionInput): HubNextAction {
+  const accessibleChapters = (ids: readonly string[]): string[] =>
+    ids.filter((id) => accessibleChapterIds.has(id));
   if (!basicsCompleted) {
     return {
       kind: 'basics',
@@ -83,7 +89,10 @@ export function buildHubNextAction({
     if (theoryReady) {
       for (const stage of stages) {
         if (!stage.unlocked) continue;
-        const nextConcept = selectNextConceptInStage(stage.theoryChapterIds, completedChapters);
+        const nextConcept = selectNextConceptInStage(
+          accessibleChapters(stage.theoryChapterIds),
+          completedChapters,
+        );
         if (nextConcept) {
           return {
             kind: 'concept',
@@ -107,7 +116,10 @@ export function buildHubNextAction({
   }
 
   if (theoryReady) {
-    const weakConcept = selectWeakConceptInStage(current.theoryChapterIds, conceptScores);
+    const weakConcept = selectWeakConceptInStage(
+      accessibleChapters(current.theoryChapterIds),
+      conceptScores,
+    );
     if (weakConcept) {
       return {
         kind: 'concept',
@@ -123,7 +135,8 @@ export function buildHubNextAction({
   }
 
   const completedLessonSet = new Set(completedLessons);
-  const nextLesson = current.lessonIds.find((id) => !completedLessonSet.has(id));
+  const nextLesson =
+    current.nextLessonId ?? current.lessonIds.find((id) => !completedLessonSet.has(id));
   if (nextLesson) {
     return {
       kind: 'practice',
@@ -137,7 +150,10 @@ export function buildHubNextAction({
   }
 
   if (theoryReady) {
-    const nextConcept = selectNextConceptInStage(current.theoryChapterIds, completedChapters);
+    const nextConcept = selectNextConceptInStage(
+      accessibleChapters(current.theoryChapterIds),
+      completedChapters,
+    );
     if (nextConcept) {
       return {
         kind: 'concept',

@@ -21,6 +21,8 @@ const STAGE: HubStage = {
   unlocked: true,
   current: true,
   complete: false,
+  exempt: false,
+  lockedChapterIds: [],
   theoryKnown: true,
   theoryUnavailable: false,
 };

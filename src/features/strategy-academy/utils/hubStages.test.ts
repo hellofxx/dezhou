@@ -112,7 +112,7 @@ describe('buildHubStages', () => {
     expect(stages[0]?.supplementalChapterIds).not.toContain('t1sd-extra');
   });
 
-  it('汇总总进度', () => {
+  it('汇总总进度（概念按去重并集计数）', () => {
     const stages = buildHubStages({
       stages: STAGES,
       completedLessons: ['a', 'b'],
@@ -123,11 +123,68 @@ describe('buildHubStages', () => {
       theoryKnown: true,
     });
 
-    expect(summarizeHubProgress(stages)).toEqual({
+    expect(summarizeHubProgress(stages, new Set(['t1-a']))).toEqual({
       doneLessons: 2,
       totalLessons: 4,
       doneChapters: 1,
       totalChapters: 4,
     });
+  });
+
+  it('跨段重复锚点章在汇总中只计一次', () => {
+    const stages = buildHubStages({
+      stages: [
+        stage('l1', 1, ['a'], ['t1-a', 't2-ev']),
+        stage('l2', 2, ['b'], ['t2-ev', 't3-pos']),
+      ],
+      completedLessons: [],
+      completedChapters: ['t2-ev'],
+      catalog: [],
+      variant: 'standard',
+      basicsCompleted: true,
+      theoryKnown: true,
+    });
+    expect(summarizeHubProgress(stages, new Set(['t2-ev']))).toMatchObject({
+      doneChapters: 1,
+      totalChapters: 3,
+    });
+  });
+
+  it('免修段视为已满足：current 跳到后续段，nextLessonId 跳过免修条目', () => {
+    const stages = buildHubStages({
+      stages: STAGES,
+      completedLessons: [],
+      completedChapters: [],
+      catalog: CATALOG,
+      variant: 'standard',
+      basicsCompleted: true,
+      theoryKnown: true,
+      creditLevels: ['l1', 'l2'],
+    });
+    expect(stages[0]?.exempt).toBe(true);
+    expect(stages[0]?.current).toBe(false);
+    expect(stages[1]?.exempt).toBe(true);
+    expect(stages[1]?.current).toBe(false);
+    expect(stages[2]?.unlocked).toBe(true);
+    expect(stages[2]?.current).toBe(true);
+    expect(stages[2]?.nextLessonId).toBe('c');
+  });
+
+  it('概念泳道按理论目录顺序排序并标记不可访问章', () => {
+    const stages = buildHubStages({
+      stages: [stage('l1', 1, ['a'], ['t2-b', 't1-a'])],
+      completedLessons: [],
+      completedChapters: [],
+      catalog: [
+        { chapterId: 't1-a', levelId: 't1', tier: 'basic' },
+        { chapterId: 't2-b', levelId: 't2', tier: 'basic' },
+      ],
+      variant: 'standard',
+      basicsCompleted: true,
+      theoryKnown: true,
+      accessibleChapterIds: new Set(['t1-a']),
+    });
+    expect(stages[0]?.theoryChapterIds).toEqual(['t1-a', 't2-b']);
+    expect(stages[0]?.lockedChapterIds).toEqual(['t2-b']);
   });
 });

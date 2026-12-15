@@ -140,6 +140,7 @@
       "emptyTheory": "本段暂无概念课",
       "emptyPractice": "本段暂无实战课",
       "anchorPrefix": "前置概念：{{title}}",
+      "lockedConcept": "需先完成前置理论章",
       "viewAll": "查看全部",
       "collapse": "收起"
     },
@@ -177,7 +178,8 @@
     "status": {
       "locked": "锁定",
       "current": "进行中",
-      "done": "已完成"
+      "done": "已完成",
+      "exempt": "已免修"
     },
     "catalog": {
       "title": "课程目录",

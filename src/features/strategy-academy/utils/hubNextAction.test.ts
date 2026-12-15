@@ -20,6 +20,8 @@ function stage(overrides: Partial<HubStage> = {}): HubStage {
     unlocked: true,
     current: true,
     complete: false,
+    exempt: false,
+    lockedChapterIds: [],
     theoryKnown: true,
     theoryUnavailable: false,
     ...overrides,
@@ -33,6 +35,7 @@ const BASE = {
   dueReviewCounts: { theory: 0, generic: 0 },
   theoryReady: true,
   basicsCompleted: true,
+  accessibleChapterIds: new Set(['t1-a', 't2-a']),
 };
 
 describe('buildHubNextAction', () => {
@@ -118,5 +121,40 @@ describe('buildHubNextAction', () => {
       }).stageIndex,
     ).toBeUndefined();
     expect(buildHubNextAction({ ...BASE, stages: [] }).stageIndex).toBeUndefined();
+  });
+
+  it('概念候选过滤不可访问章：全部实战完成时不指向锁定章', () => {
+    const lockedStage = stage({
+      doneLessons: 1,
+      complete: true,
+      current: false,
+      theoryChapterIds: ['t9-locked', 't1-a'],
+    });
+    const action = buildHubNextAction({
+      ...BASE,
+      stages: [lockedStage],
+      completedLessons: ['l1-a'],
+      accessibleChapterIds: new Set(['t1-a']),
+    });
+    expect(action.kind).toBe('concept');
+    expect(action.route).toBe('/theory/chapter/t1-a');
+
+    const noneAccessible = buildHubNextAction({
+      ...BASE,
+      stages: [lockedStage],
+      completedLessons: ['l1-a'],
+      accessibleChapterIds: new Set<string>(),
+    });
+    expect(noneAccessible.kind).toBe('done');
+  });
+
+  it('弱概念只从可访问章中选择', () => {
+    const action = buildHubNextAction({
+      ...BASE,
+      stages: [stage({ theoryChapterIds: ['t9-locked', 't1-a'] })],
+      conceptScores: { 't9-locked': 10, 't1-a': 40 },
+      accessibleChapterIds: new Set(['t1-a']),
+    });
+    expect(action.route).toBe('/theory/chapter/t1-a');
   });
 });

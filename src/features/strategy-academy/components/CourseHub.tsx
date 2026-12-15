@@ -30,6 +30,7 @@ import CourseCoverageCard from './hub/CourseCoverageCard';
 
 /** 阶段数据为空多久后改渲染空态（数据来自内存 store，同步可得，10s 足够排除慢设备误报） */
 const STAGES_UNAVAILABLE_TIMEOUT_MS = 10_000;
+const EMPTY_CREDIT_LEVELS: readonly string[] = [];
 
 /**
  * 课程枢纽（/lesson）：策略实战 + 理论概念双泳道。
@@ -41,6 +42,8 @@ export default function CourseHub() {
   const { stages } = useAcademyLearningStages();
   const { completedLessons } = useAcademyProgressSnapshot();
   const basicsCompleted = useAcademyStore((s) => s.basicsProgress.completed);
+  const placementCreditLevels = useAcademyStore((s) => s.placement?.creditLevels);
+  const creditLevels = placementCreditLevels ?? EMPTY_CREDIT_LEVELS;
   const activeVariant = useAcademyStore((s) => s.activeVariant);
   const switchAcademyVariant = useAcademyStore((s) => s.switchVariant);
   const lessonAttempts = useAcademyStore((s) => s.lessonAttempts);
@@ -74,6 +77,16 @@ export default function CourseHub() {
     [activeVariant, theorySnapshot],
   );
 
+  const accessibleChapterIds = useMemo<ReadonlySet<string> | undefined>(() => {
+    const source = getTheoryDataSource();
+    if (typeof source?.isChapterAccessible !== 'function') return undefined;
+    const accessible = new Set<string>();
+    for (const entry of catalog) {
+      if (source.isChapterAccessible(entry.chapterId)) accessible.add(entry.chapterId);
+    }
+    return accessible;
+  }, [catalog, theorySnapshot]);
+
   const hubStages = useMemo(
     () =>
       buildHubStages({
@@ -84,14 +97,29 @@ export default function CourseHub() {
         variant: activeVariant,
         basicsCompleted,
         theoryKnown,
+        creditLevels,
+        accessibleChapterIds,
       }),
-    [stages, completedLessons, completedChapters, catalog, activeVariant, basicsCompleted, theoryKnown],
+    [
+      stages,
+      completedLessons,
+      completedChapters,
+      catalog,
+      activeVariant,
+      basicsCompleted,
+      theoryKnown,
+      creditLevels,
+      accessibleChapterIds,
+    ],
   );
 
-  const summary = useMemo(() => summarizeHubProgress(hubStages), [hubStages]);
-  const currentStage = hubStages.find((stage) => stage.current) ?? undefined;
   const completedLessonSet = useMemo(() => new Set(completedLessons), [completedLessons]);
   const completedChapterSet = useMemo(() => new Set(completedChapters), [completedChapters]);
+  const summary = useMemo(
+    () => summarizeHubProgress(hubStages, completedChapterSet),
+    [hubStages, completedChapterSet],
+  );
+  const currentStage = hubStages.find((stage) => stage.current) ?? undefined;
 
   const conceptScores = useMemo(
     () =>
@@ -108,6 +136,13 @@ export default function CourseHub() {
     return { theory, generic: todayReviews.length - theory };
   }, [todayReviews]);
 
+  const accessibleForNext = useMemo<ReadonlySet<string>>(
+    () =>
+      accessibleChapterIds ??
+      new Set(hubStages.flatMap((stage) => stage.theoryChapterIds)),
+    [accessibleChapterIds, hubStages],
+  );
+
   const nextAction = useMemo(
     () =>
       buildHubNextAction({
@@ -118,8 +153,18 @@ export default function CourseHub() {
         dueReviewCounts,
         theoryReady: theoryKnown,
         basicsCompleted,
+        accessibleChapterIds: accessibleForNext,
       }),
-    [hubStages, completedLessons, completedChapters, conceptScores, dueReviewCounts, theoryKnown, basicsCompleted],
+    [
+      hubStages,
+      completedLessons,
+      completedChapters,
+      conceptScores,
+      dueReviewCounts,
+      theoryKnown,
+      basicsCompleted,
+      accessibleForNext,
+    ],
   );
 
   const chapterLabels = useMemo(() => {

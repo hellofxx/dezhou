@@ -24,6 +24,8 @@ function makeStage(overrides: Partial<HubStage> = {}): HubStage {
     unlocked: true,
     current: true,
     complete: false,
+    exempt: false,
+    lockedChapterIds: [],
     theoryKnown: true,
     theoryUnavailable: false,
     ...overrides,
@@ -49,6 +51,14 @@ function renderCard(stage: HubStage, showCheckStep = true) {
 }
 
 describe('CourseStageCard 学习闭环呈现', () => {
+  it('锁定的概念章渲染为不可点击提示且不生成链接', () => {
+    const { container } = renderCard(
+      makeStage({ theoryChapterIds: ['t2-locked'], lockedChapterIds: ['t2-locked'] }),
+    );
+    expect(container.querySelector('a[href="/theory/chapter/t2-locked"]')).toBeNull();
+    expect(screen.getByText('需先完成前置理论章')).toBeTruthy();
+  });
+
   it('标准变体显示 01 概念 / 02 实战 / 03 自查，自查链接评估区锚点', () => {
     const { container } = renderCard(makeStage());
 
