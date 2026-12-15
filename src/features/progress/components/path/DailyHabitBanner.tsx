@@ -51,7 +51,7 @@ export default function DailyHabitBanner() {
           type="button"
           size="sm"
           onClick={startQuickDrill}
-          className="ml-1 min-h-[44px] md:min-h-9"
+          className="ml-1 min-h-11 md:min-h-9"
         >
           <Zap className="w-4 h-4" aria-hidden="true" />
           {quickCompleted ? t('dashboard.habit.quickAgain') : t('dashboard.habit.quickStart')}
@@ -60,7 +60,7 @@ export default function DailyHabitBanner() {
           type="button"
           size="sm"
           onClick={startDailyPuzzle}
-          className="ml-1 min-h-[44px] md:min-h-9"
+          className="ml-1 min-h-11 md:min-h-9"
         >
           <Puzzle className="w-4 h-4" aria-hidden="true" />
           {puzzleCompleted ? t('dashboard.habit.puzzleView') : t('dashboard.habit.puzzleStart')}

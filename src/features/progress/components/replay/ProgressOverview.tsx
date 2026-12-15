@@ -20,6 +20,7 @@ import AchievementWall from '../achievement/AchievementWall';
 import MoodTracker from '../settings/MoodTracker';
 import TodayTrainingFocus from '../training/TodayTrainingFocus';
 import ProgressHero from './ProgressHero';
+import { Button } from '@/shared/components/ui/button';
 
 const LazyAccuracyChart = lazy(() => import('../dashboard/AccuracyChart'));
 const LazyWeaknessAnalysis = lazy(() => import('../stats/WeaknessAnalysis'));
@@ -83,7 +84,7 @@ export default function ProgressOverview({
 
   if (!recordsLoaded) {
     return (
-      <div role="status" aria-live="polite" className="min-h-[320px]">
+      <div role="status" aria-live="polite" className="min-h-80">
         <span className="sr-only">{t('progress.loading')}</span>
         <div aria-hidden="true">
           <ComponentSkeleton />
@@ -141,10 +142,10 @@ export default function ProgressOverview({
           </Suspense>
         </div>
         <div className="flex flex-col gap-3">
-          <button
+          <Button variant="bare"
             type="button"
             onClick={() => navigate('/progress/range')}
-            className="flex-1 w-full text-left rounded-[var(--radius)] border border-[var(--walnut-border)] bg-[var(--surface)] p-4 hover:border-[var(--brass)]/30 hover:bg-[var(--walnut-border)]/50 transition-colors cursor-pointer"
+            className="flex-1 w-full text-left rounded-md border border-[var(--walnut-border)] bg-[var(--surface)] p-4 hover:border-[var(--brass)]/30 hover:bg-[var(--walnut-border)]/50 transition-colors cursor-pointer"
           >
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-lg bg-[var(--brass)]/10 flex items-center justify-center shrink-0">
@@ -160,11 +161,11 @@ export default function ProgressOverview({
               </div>
               <ArrowRight className="w-4 h-4 text-[var(--ivory-dim)]" aria-hidden="true" />
             </div>
-          </button>
-          <button
+          </Button>
+          <Button variant="bare"
             type="button"
             onClick={() => navigate('/progress/gto')}
-            className="flex-1 w-full text-left rounded-[var(--radius)] border border-[var(--walnut-border)] bg-[var(--surface)] p-4 hover:border-[var(--brass)]/30 hover:bg-[var(--walnut-border)]/50 transition-colors cursor-pointer"
+            className="flex-1 w-full text-left rounded-md border border-[var(--walnut-border)] bg-[var(--surface)] p-4 hover:border-[var(--brass)]/30 hover:bg-[var(--walnut-border)]/50 transition-colors cursor-pointer"
           >
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-lg bg-[var(--ivory-dim)]/10 flex items-center justify-center shrink-0">
@@ -180,14 +181,14 @@ export default function ProgressOverview({
               </div>
               <ArrowRight className="w-4 h-4 text-[var(--ivory-dim)]" aria-hidden="true" />
             </div>
-          </button>
+          </Button>
         </div>
       </div>
 
       {/* 变体 ELO 概览 + 成就入口（双列） */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
         <VariantEloOverview />
-        <button
+        <Button variant="bare"
           ref={achievementTriggerRef}
           type="button"
           onClick={() => setAchievementWallOpen(true)}
@@ -215,7 +216,7 @@ export default function ProgressOverview({
             </span>
             <ArrowRight className="w-4 h-4 text-[var(--ivory-muted)]" aria-hidden="true" />
           </div>
-        </button>
+        </Button>
       </div>
 
       {/* 今日任务 + 今日情绪（2:1） */}

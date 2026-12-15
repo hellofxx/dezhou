@@ -6,6 +6,7 @@ import { FOCUS_RING } from '@/shared/components/ui/focusRing';
 import { cn } from '@/shared/utils/cn';
 import { SettingsSection } from '../primitives';
 import MentorIcon from '../mentorIcons';
+import { Button } from '@/shared/components/ui/button';
 
 export function CoachSection() {
   const { t } = useTranslation();
@@ -29,14 +30,14 @@ export function CoachSection() {
         {MENTOR_PROFILES.map((profile) => {
           const selected = profile.id === mentorStyle;
           return (
-            <button
+            <Button variant="bare"
               key={profile.id}
               type="button"
               onClick={() => setMentorStyle(profile.id)}
               aria-pressed={selected}
               className={cn(
                 'flex items-start gap-3 rounded-md border p-3 text-left transition-all sm:flex-col sm:items-center sm:text-center',
-                'min-h-[44px]',
+                'min-h-11',
                 selected
                   ? 'border-[var(--brass)] bg-[var(--brass-glow)] ring-1 ring-[var(--brass)]/40'
                   : 'border-[var(--walnut-border)] bg-[var(--background)] hover:border-[var(--brass)]/50',
@@ -65,7 +66,7 @@ export function CoachSection() {
                   {t(`mentor.profiles.${profile.id}.voiceTone`, { defaultValue: profile.voiceTone })}
                 </div>
               </div>
-            </button>
+            </Button>
           );
         })}
       </div>

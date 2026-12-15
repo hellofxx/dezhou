@@ -53,7 +53,7 @@ export default function ProgressReplay() {
     >
       <Card className="bg-[var(--felt)] border-[var(--walnut-border)]">
         <CardHeader className="pb-3">
-          <CardTitle as="h2" className="font-display text-[17px] text-[var(--ivory)] tracking-wide flex items-center gap-2">
+          <CardTitle as="h2" className="font-display text-base text-[var(--ivory)] tracking-wide flex items-center gap-2">
             <TrendingUp className="w-4 h-4 text-[var(--brass-bright)]" />
             {t('dashboard.progressReplay.title')}
           </CardTitle>
@@ -71,7 +71,7 @@ export default function ProgressReplay() {
                     className="flex items-center gap-3"
                   >
                     {/* 排名 */}
-                    <div className="w-5 h-5 rounded-full bg-[var(--brass)]/20 flex items-center justify-center text-[10px] font-numeric text-[var(--brass-bright)] shrink-0">
+                    <div className="w-5 h-5 rounded-full bg-[var(--brass)]/20 flex items-center justify-center text-[11px] font-numeric text-[var(--brass-bright)] shrink-0">
                       {idx + 1}
                     </div>
                     {/* 课程信息 */}
@@ -80,11 +80,11 @@ export default function ProgressReplay() {
                         {entry.lessonTitle}
                       </div>
                       <div className="flex items-center gap-1.5 mt-0.5">
-                        <span className="font-numeric text-[10px] text-[var(--ivory-muted)]">
+                        <span className="font-numeric text-[11px] text-[var(--ivory-muted)]">
                           {entry.first}
                         </span>
-                        <span className="text-[10px] text-[var(--ivory-muted)]">→</span>
-                        <span className="font-numeric text-[10px] text-[var(--ivory)]">
+                        <span className="text-[11px] text-[var(--ivory-muted)]">→</span>
+                        <span className="font-numeric text-[11px] text-[var(--ivory)]">
                           {entry.last}
                         </span>
                       </div>

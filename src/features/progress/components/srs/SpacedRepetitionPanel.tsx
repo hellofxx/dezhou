@@ -58,7 +58,7 @@ export default function SpacedRepetitionPanel({
       <CardContent className="p-4 flex flex-col h-full">
         <div className="flex items-center gap-2 mb-3">
           <RefreshCw className="w-5 h-5 text-[var(--brass-bright)]" />
-          <h2 className="font-display text-[17px] text-[var(--ivory)] tracking-wide">
+          <h2 className="font-display text-base text-[var(--ivory)] tracking-wide">
             {t('dashboard.training.srs')}
           </h2>
           {!allDone && (
@@ -77,7 +77,7 @@ export default function SpacedRepetitionPanel({
         {/* P1-3.4: 进度条 — 显示今日复习完成度 */}
         {totalDueToday > 0 && (
           <div className="mb-3 space-y-1">
-            <div className="flex items-center justify-between text-[10px] text-[var(--ivory-muted)] font-numeric">
+            <div className="flex items-center justify-between text-[11px] text-[var(--ivory-muted)] font-numeric">
               <span>
                 {t('spacedRepetition.progressLabel', {
                   defaultValue: '今日进度',
@@ -107,7 +107,7 @@ export default function SpacedRepetitionPanel({
               defaultValue: '开始复习',
               count: todayItems.length,
             })}
-            <span className="ml-1.5 px-1.5 py-0.5 rounded bg-[var(--primary-foreground)]/20 text-[10px] font-numeric">
+            <span className="ml-1.5 px-1.5 py-0.5 rounded bg-[var(--primary-foreground)]/20 text-[11px] font-numeric">
               {todayItems.length}
             </span>
           </Button>
@@ -154,7 +154,7 @@ export default function SpacedRepetitionPanel({
                         {t(item.label, item.metadata?.params ?? {})}
                       </span>
                       <span
-                        className={`text-[10px] px-1.5 py-0.5 rounded shrink-0 ${
+                        className={`text-[11px] px-1.5 py-0.5 rounded shrink-0 ${
                           CATEGORY_COLORS[item.category] || CATEGORY_COLORS.strategy
                         }`}
                       >
@@ -164,7 +164,7 @@ export default function SpacedRepetitionPanel({
                       </span>
                     </div>
                     {daysSince !== null && (
-                      <span className="text-[10px] text-[var(--ivory-muted)]">
+                      <span className="text-[11px] text-[var(--ivory-muted)]">
                         {t('spacedRepetition.lastReview', {
                           defaultValue: '上次复习 {{days}} 天前',
                           days: daysSince,
@@ -172,13 +172,13 @@ export default function SpacedRepetitionPanel({
                       </span>
                     )}
                   </div>
-                  <button
+                  <Button variant="bare"
                     onClick={() => navigate(getReviewRoute(item))}
                     className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-[var(--brass)]/20 text-[var(--brass-bright)] text-xs font-medium hover:bg-[var(--brass)]/30 transition-colors"
                   >
                     {t('spacedRepetition.review', { defaultValue: '复习' })}
                     <ArrowRight className="w-3 h-3" />
-                  </button>
+                  </Button>
                 </div>
               );
             })}

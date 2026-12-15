@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/shared/components/ui
 import { transitionStandard } from '@/shared/utils/motion';
 import { useProgressStore } from '../../store';
 import { getTodayString } from '@/shared/utils/spacedRepetition';
+import { Button } from '@/shared/components/ui/button';
 
 type Mood = 'good' | 'neutral' | 'bad';
 
@@ -67,7 +68,7 @@ export default function MoodTracker() {
       animate={{ opacity: 1, y: 0 }}
       transition={transitionStandard}
     >
-      <Card className="bg-[var(--surface)] border-[var(--walnut-border)] rounded-[var(--radius-lg)] shadow-[var(--shadow-sm)]">
+      <Card className="bg-[var(--surface)] border-[var(--walnut-border)] rounded-md shadow-[var(--shadow-sm)]">
         <CardHeader className="pb-2">
           <CardTitle as="h2" className="text-sm font-medium text-[var(--ivory-muted)] flex items-center gap-2">
             <Smile className="w-4 h-4" />
@@ -79,7 +80,7 @@ export default function MoodTracker() {
             {moodOptions.map((opt) => {
               const isSelected = selectedMood === opt.value;
               return (
-                <button
+                <Button variant="bare"
                   key={opt.value}
                   type="button"
                   onClick={() => setTodayMood(opt.value)}
@@ -92,7 +93,7 @@ export default function MoodTracker() {
                 >
                   {opt.icon}
                   <span className="text-xs font-medium">{opt.label}</span>
-                </button>
+                </Button>
               );
             })}
           </div>

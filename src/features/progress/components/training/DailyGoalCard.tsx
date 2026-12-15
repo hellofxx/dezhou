@@ -31,7 +31,7 @@ export default function DailyGoalCard({
   return (
     <div
       className={cn(
-        'relative overflow-hidden rounded-[var(--poker-radius-md)] border border-[var(--poker-walnut-border)] bg-[var(--poker-walnut-raised)] px-5 py-4',
+        'relative overflow-hidden rounded-md border border-[var(--poker-walnut-border)] bg-[var(--poker-walnut-raised)] px-5 py-4',
         className
       )}
     >
@@ -42,7 +42,7 @@ export default function DailyGoalCard({
       />
 
       {/* 铭牌 eyebrow 标签 */}
-      <span className="block text-[9px] font-semibold uppercase tracking-[0.2em] text-[var(--poker-ivory-muted)]">
+      <span className="block text-3xs font-semibold uppercase tracking-[0.2em] text-[var(--poker-ivory-muted)]">
         {t('progress.dailyGoal.eyebrow')}
       </span>
 

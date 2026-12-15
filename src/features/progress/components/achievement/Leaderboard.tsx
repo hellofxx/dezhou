@@ -10,6 +10,7 @@ import { Trophy, Medal, Award, Info } from 'lucide-react';
 import { useProgress } from '../../hooks/useProgress';
 import { useProgressStore } from '../../store';
 import { MODULE_PRACTICE_ROUTES } from '../../utils/moduleRoutes';
+import { Button } from '@/shared/components/ui/button';
 
 interface LeaderboardEntry {
   rank: number;
@@ -98,14 +99,14 @@ export default function Leaderboard() {
   };
 
   return !recordsLoaded ? (
-    <div role="status" aria-live="polite" className="min-h-[320px]">
+    <div role="status" aria-live="polite" className="min-h-80">
       <span className="sr-only">{t('progress.loading')}</span>
       <div aria-hidden="true">
         <ComponentSkeleton />
       </div>
     </div>
   ) : summary.totalSessions === 0 ? (
-    <section className="panel min-h-[320px]" aria-label={t('leaderboard.title')}>
+    <section className="panel min-h-80" aria-label={t('leaderboard.title')}>
       <EmptyState
         icon={<Trophy className="w-8 h-8" />}
         title={t('leaderboard.empty.title')}
@@ -139,7 +140,7 @@ export default function Leaderboard() {
           className="flex gap-1 bg-[var(--walnut-raised)]/60 rounded-md p-1 border border-[var(--walnut-border)]"
         >
           {tabs.map((tab) => (
-            <button
+            <Button variant="bare"
               key={tab.key}
               type="button"
               aria-pressed={activeTab === tab.key}
@@ -151,7 +152,7 @@ export default function Leaderboard() {
               }`}
             >
               {tab.label}
-            </button>
+            </Button>
           ))}
         </div>
 
@@ -159,7 +160,7 @@ export default function Leaderboard() {
         {userRanked && (
           <Card className="bg-[var(--surface)] border-[var(--brass)]/35">
             <CardContent className="p-4 flex flex-wrap items-center gap-3">
-              <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--brass-text)]">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--brass-text)]">
                 {t('leaderboard.myRank')}
               </span>
               <span className="font-numeric text-lg font-semibold text-[var(--brass-bright)]">

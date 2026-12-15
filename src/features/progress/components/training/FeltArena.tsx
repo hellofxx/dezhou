@@ -9,6 +9,7 @@ import { getRankForScore } from '@/features/progress/utils/elo';
 import { useProgressStore } from '../../store';
 import { getTodayString } from '../../utils/streakCalc';
 import { RANKS } from '@/shared/types/elo';
+import { Button } from '@/shared/components/ui/button';
 
 /**
  * FeltArena — 椭圆牌桌 Hero（对照已确认基准图 pc-home-r01）。
@@ -46,7 +47,7 @@ export default function FeltArena() {
 
   return (
     <div className="felt-arena-wrap">
-      <button
+      <Button variant="bare"
         type="button"
         onClick={() => navigate('/progress')}
         className="arena-side-plaque left"
@@ -58,7 +59,7 @@ export default function FeltArena() {
           <RankIcon name={currentRank.name} size={12} />
           {rankName}
         </span>
-      </button>
+      </Button>
 
       <div className="arena-side-plaque right">
         <span className="arena-plaque-num font-display font-numeric">{currentStreak}</span>

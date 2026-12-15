@@ -21,6 +21,7 @@ import ProgressOverview from './ProgressOverview';
 import ProgressReplay from './ProgressReplay';
 import RecentTrainingPanel from './RecentTrainingPanel';
 import Leaderboard from '../achievement/Leaderboard';
+import { Button } from '@/shared/components/ui/button';
 
 /**
  * ProgressPage — 进度中心（三分区）。
@@ -150,7 +151,7 @@ export default function ProgressPage() {
           {TABS.map((tab) => {
             const active = tab === activeTab;
             return (
-              <button
+              <Button variant="bare"
                 key={tab}
                 ref={(node) => {
                   if (node) tabRefs.current[tab] = node;
@@ -178,7 +179,7 @@ export default function ProgressPage() {
                 )}
               >
                 {t(TAB_KEYS[tab])}
-              </button>
+              </Button>
             );
           })}
         </div>
@@ -190,7 +191,7 @@ export default function ProgressPage() {
           className="space-y-4"
         >
           {!recordsLoaded ? (
-            <div role="status" aria-live="polite" className="min-h-[320px]">
+            <div role="status" aria-live="polite" className="min-h-80">
               <span className="sr-only">{t('progress.loading')}</span>
               <div aria-hidden="true">
                 <ComponentSkeleton />

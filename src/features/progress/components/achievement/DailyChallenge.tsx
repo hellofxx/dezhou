@@ -121,7 +121,7 @@ export default function DailyChallenge() {
       <CardContent className="p-4 flex flex-col h-full">
         <div className="flex items-center gap-2 mb-3">
           <Trophy className="w-5 h-5 text-[var(--brass-bright)]" />
-          <h2 className="font-display text-[17px] text-[var(--ivory)] tracking-wide">
+          <h2 className="font-display text-base text-[var(--ivory)] tracking-wide">
             {t('dailyChallenge.title')}
           </h2>
           <div className="ml-auto flex items-center gap-1 text-xs text-[var(--brass-bright)]">
@@ -163,7 +163,7 @@ export default function DailyChallenge() {
           )}
 
           {/* 每日谜题入口行：与每日挑战统一为今日任务 */}
-          <button
+          <Button variant="bare"
             onClick={() => navigate('/puzzle/daily')}
             className={`w-full min-h-11 flex items-center gap-2 pt-3 border-t border-[var(--walnut-border)]/60 text-left group mt-auto ${FOCUS_RING}`}
           >
@@ -178,7 +178,7 @@ export default function DailyChallenge() {
               {puzzleDone ? t('dailyChallenge.completed') : t('dailyChallenge.notCompleted')}
             </span>
             <ArrowRight className="w-4 h-4 text-[var(--ivory-muted)] group-hover:text-[var(--brass-bright)] transition-colors" />
-          </button>
+          </Button>
         </div>
       </CardContent>
     </Card>

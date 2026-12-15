@@ -80,7 +80,7 @@ export default function WeaknessAnalysis() {
               <div
                 className="flex items-center gap-1.5 px-2 py-0.5 rounded-full border text-xs font-display"
                 style={{
-                  borderColor: `${currentRank.color}55`,
+                  borderColor: `color-mix(in srgb, ${currentRank.color} 33%, transparent)`,
                   color: currentRank.color,
                 }}
                 title={t(`progress.rank.${currentRank.name}.description`)}

@@ -71,7 +71,7 @@ export default function ModuleStatsPage({ moduleName, displayName }: ModuleStats
   const hasTrendData = trendData.some((d) => d.accuracy !== null);
 
   return !recordsLoaded ? (
-    <div role="status" aria-live="polite" className="min-h-[320px]">
+    <div role="status" aria-live="polite" className="min-h-80">
       <span className="sr-only">{t('progress.loading')}</span>
       <div aria-hidden="true">
         <ComponentSkeleton />
@@ -192,10 +192,10 @@ export default function ModuleStatsPage({ moduleName, displayName }: ModuleStats
                       className="flex items-center justify-between py-1.5 border-b border-[var(--surface-raised)]/50 last:border-0"
                     >
                       <span className="text-xs text-[var(--ivory-dim)]">#{idx + 1}</span>
-                      <span className="text-sm font-mono text-[var(--brass-text)]">
+                      <span className="text-sm font-numeric text-[var(--brass-text)]">
                         {(record.result.accuracy * 100).toFixed(1)}%
                       </span>
-                      <span className="text-xs font-mono text-[var(--ivory-muted)]">
+                      <span className="text-xs font-numeric text-[var(--ivory-muted)]">
                         {(record.result.averageTime / 1000).toFixed(1)}s
                       </span>
                       <span className="text-xs text-[var(--ivory-dim)]">

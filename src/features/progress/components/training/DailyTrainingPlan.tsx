@@ -12,6 +12,7 @@ import {
 } from '../../utils/dailyTrainingPlan';
 import { resolveRecommendationText } from '../../utils/recommendationText';
 import { MODULE_PRACTICE_ROUTES } from '../../utils/moduleRoutes';
+import { Button } from '@/shared/components/ui/button';
 
 interface DailyTrainingPlanProps {
   recommendations: DailyRecommendation[];
@@ -27,7 +28,7 @@ export default function DailyTrainingPlan({ recommendations, onDismiss }: DailyT
       <CardContent className="p-4">
         <div className="flex items-center gap-2 mb-4">
           <ClipboardList className="w-5 h-5 text-[var(--brass-bright)]" />
-          <h2 className="font-display text-[17px] text-[var(--ivory)] tracking-wide">
+          <h2 className="font-display text-base text-[var(--ivory)] tracking-wide">
             {t('dashboard.dataPlan.title')}
           </h2>
           <span className="ml-auto text-xs text-[var(--ivory-muted)]">
@@ -39,12 +40,12 @@ export default function DailyTrainingPlan({ recommendations, onDismiss }: DailyT
           <div className="py-8 text-center">
             <PartyPopper className="w-10 h-10 text-[var(--brass-bright)] mx-auto mb-3" />
             <p className="text-[var(--ivory)] text-sm mb-2">{t('dashboard.dataPlan.allDone')}</p>
-            <button
+            <Button variant="bare"
               onClick={() => navigate(MODULE_PRACTICE_ROUTES['range-trainer'])}
               className="text-xs text-[var(--brass-bright)] hover:underline"
             >
               {t('dashboard.dataPlan.freeTrain')} →
-            </button>
+            </Button>
           </div>
         ) : (
           <div className="space-y-2">
@@ -73,7 +74,7 @@ export default function DailyTrainingPlan({ recommendations, onDismiss }: DailyT
                         <span className="text-sm font-medium text-[var(--ivory)] truncate">
                           {title}
                         </span>
-                        <span className={`text-[10px] px-1.5 py-0.5 rounded ${getReasonColor(rec.reason)}`}>
+                        <span className={`text-[11px] px-1.5 py-0.5 rounded ${getReasonColor(rec.reason)}`}>
                           {t(`dashboard.dataPlan.reason.${rec.reason}`)}
                         </span>
                       </div>
@@ -81,32 +82,32 @@ export default function DailyTrainingPlan({ recommendations, onDismiss }: DailyT
                         {description}
                       </p>
                       <div className="flex items-center gap-3 mt-2">
-                        <span className="text-[10px] text-[var(--ivory-dim)]">
+                        <span className="text-[11px] text-[var(--ivory-dim)]">
                           ⏱ {rec.estimatedTime}
                         </span>
-                        <button
+                        <Button variant="bare"
                           onClick={() => navigate(rec.route)}
                           className="inline-flex items-center gap-1 text-xs font-medium text-[var(--brass-bright)] hover:text-[var(--brass-text)] transition-colors"
                         >
                           {t('dashboard.dataPlan.start')}
                           <ArrowRight className="w-3 h-3" />
-                        </button>
-                        <button
+                        </Button>
+                        <Button variant="bare"
                           onClick={() => onDismiss(rec.id)}
-                          className="text-[10px] text-[var(--ivory-muted)] hover:text-[var(--ivory-dim)] transition-colors"
+                          className="text-[11px] text-[var(--ivory-muted)] hover:text-[var(--ivory-dim)] transition-colors"
                         >
                           {t('dashboard.dataPlan.skip')}
-                        </button>
+                        </Button>
                       </div>
                     </div>
 
                     {/* 关闭按钮 */}
-                    <button
+                    <Button variant="bare"
                       onClick={() => onDismiss(rec.id)}
                       className="shrink-0 p-1 text-[var(--ivory-muted)] hover:text-[var(--ivory)] transition-colors"
                     >
                       <X className="w-3.5 h-3.5" />
-                    </button>
+                    </Button>
                   </div>
                 </motion.div>
                 );

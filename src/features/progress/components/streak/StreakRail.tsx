@@ -103,11 +103,11 @@ export default function StreakRail() {
     <div className="streak-rail -mt-3.5" style={{ marginBottom: '12px' }}>
       {/* Left: streak count */}
       <div className="streak-rail-item">
-        <Flame style={{ width: '14px', height: '14px', color: 'var(--brass-bright)' }} />
+        <Flame className="h-3.5 w-3.5 text-[var(--brass-bright)]" />
         <span className="font-display text-[20px] text-[var(--brass-bright)] font-numeric leading-none">
           {streak.currentStreak}
         </span>
-        <span className="text-[10px] text-[var(--ivory-muted)] hidden sm:inline">
+        <span className="text-[11px] text-[var(--ivory-muted)] hidden sm:inline">
           {t('dashboard.streakRail.consecutiveDays')}
         </span>
       </div>
@@ -135,7 +135,7 @@ export default function StreakRail() {
       {/* Freeze cards */}
       <div className="streak-rail-item">
         <FreezeChip count={streak.streakFreezes} size={16} showCount />
-        <span className="text-[10px] text-[var(--ivory-dim)] hidden sm:inline">
+        <span className="text-[11px] text-[var(--ivory-dim)] hidden sm:inline">
           {t('dashboard.streakRail.freezeCard')}{' '}
           <span className="text-[var(--poker-frost)] font-semibold font-numeric">
             x{streak.streakFreezes}
@@ -148,7 +148,7 @@ export default function StreakRail() {
 
       {/* Today accuracy */}
       <div className="streak-rail-item streak-rail-acc">
-        <span className="text-[10px] uppercase tracking-widest text-[var(--ivory-muted)] hidden sm:inline">
+        <span className="text-[11px] uppercase tracking-widest text-[var(--ivory-muted)] hidden sm:inline">
           {t('dashboard.streakRail.todayAccuracy')}
         </span>
         {todayAccuracy !== null ? (
@@ -156,7 +156,7 @@ export default function StreakRail() {
             {todayAccuracy}%
           </span>
         ) : (
-          <span className="text-[10px] text-[var(--ivory-muted)] font-numeric">--</span>
+          <span className="text-[11px] text-[var(--ivory-muted)] font-numeric">--</span>
         )}
         {/* §13.2.2：7 日正确率趋势微图（无数据不渲染） */}
         {hasAccuracyData && <Sparkline data={sevenDayAccuracy} />}

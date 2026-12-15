@@ -298,7 +298,7 @@ export default function ReviewSession({ open, onOpenChange, initialItems }: Revi
             <div className="space-y-2">
               <div className="flex items-center gap-2">
                 <span
-                  className={`text-[10px] px-1.5 py-0.5 rounded ${
+                  className={`text-[11px] px-1.5 py-0.5 rounded ${
                     CATEGORY_COLORS[currentItem.category] ?? CATEGORY_COLORS.strategy
                   }`}
                 >
@@ -347,7 +347,7 @@ export default function ReviewSession({ open, onOpenChange, initialItems }: Revi
                       }
                     }
                     return (
-                      <button
+                      <Button variant="bare"
                         key={idx}
                         onClick={() => handleSelectOption(idx)}
                         disabled={hasAnswered}
@@ -360,7 +360,7 @@ export default function ReviewSession({ open, onOpenChange, initialItems }: Revi
                         {showFeedback && isSelected && !isCorrectOpt && (
                           <XCircle className="w-4 h-4 text-[var(--danger-text)] shrink-0" />
                         )}
-                      </button>
+                      </Button>
                     );
                   })}
 
@@ -381,7 +381,7 @@ export default function ReviewSession({ open, onOpenChange, initialItems }: Revi
                 >
                   {showAnswer ? (
                     <div className="p-3 rounded-lg bg-[var(--brass)]/10 border border-[var(--brass)]/30">
-                      <div className="text-[10px] uppercase tracking-wider text-[var(--brass-bright)] mb-1">
+                      <div className="text-[11px] uppercase tracking-wider text-[var(--brass-bright)] mb-1">
                         {t('review.answerLabel', { defaultValue: '答案' })}
                       </div>
                       <p className="text-sm text-[var(--ivory)] leading-relaxed">
@@ -391,32 +391,32 @@ export default function ReviewSession({ open, onOpenChange, initialItems }: Revi
                       </p>
                     </div>
                   ) : (
-                    <button
+                    <Button variant="bare"
                       onClick={() => setShowAnswer(true)}
                       className="w-full px-3 py-2.5 rounded-md border border-[var(--walnut-border)] bg-[var(--walnut-raised)]/40 hover:bg-[var(--walnut-raised)]/70 text-sm text-[var(--ivory)] flex items-center justify-center gap-2 transition-all"
                     >
                       <Eye className="w-4 h-4 text-[var(--brass-bright)]" />
                       {t('review.showAnswer', { defaultValue: '显示答案' })}
-                    </button>
+                    </Button>
                   )}
 
                   {/* 自评按钮（仅在显示答案后出现） */}
                   {showAnswer && (
                     <div className="grid grid-cols-2 gap-2">
-                      <button
+                      <Button variant="bare"
                         onClick={() => handleSelfEval(false)}
                         className="px-3 py-2.5 rounded-md border border-[var(--poker-danger)]/40 bg-[var(--poker-danger-bg)] hover:bg-[var(--poker-danger)]/20 text-sm text-[var(--danger-text)] font-medium transition-all"
                       >
                         <XCircle className="w-4 h-4 inline mr-1" />
                         {t('review.forgot', { defaultValue: '不记得' })}
-                      </button>
-                      <button
+                      </Button>
+                      <Button variant="bare"
                         onClick={() => handleSelfEval(true)}
                         className="px-3 py-2.5 rounded-md border border-[var(--poker-success)]/40 bg-[var(--poker-success-bg)] hover:bg-[var(--poker-success)]/20 text-sm text-[var(--poker-success)] font-medium transition-all"
                       >
                         <CheckCircle2 className="w-4 h-4 inline mr-1" />
                         {t('review.remembered', { defaultValue: '记得' })}
-                      </button>
+                      </Button>
                     </div>
                   )}
                 </motion.div>
@@ -435,27 +435,27 @@ export default function ReviewSession({ open, onOpenChange, initialItems }: Revi
                     })}
                   </div>
                   {!showAnswer ? (
-                    <button
+                    <Button variant="bare"
                       onClick={() => setShowAnswer(true)}
                       className="w-full px-3 py-2.5 rounded-md border border-[var(--walnut-border)] bg-[var(--walnut-raised)]/40 hover:bg-[var(--walnut-raised)]/70 text-sm text-[var(--ivory)] flex items-center justify-center gap-2"
                     >
                       <Eye className="w-4 h-4 text-[var(--brass-bright)]" />
                       {t('review.showAnswer', { defaultValue: '显示答案' })}
-                    </button>
+                    </Button>
                   ) : (
                     <div className="grid grid-cols-2 gap-2">
-                      <button
+                      <Button variant="bare"
                         onClick={() => handleSelfEval(false)}
                         className="px-3 py-2.5 rounded-md border border-[var(--poker-danger)]/40 bg-[var(--poker-danger-bg)] hover:bg-[var(--poker-danger)]/20 text-sm text-[var(--danger-text)] font-medium"
                       >
                         {t('review.forgot', { defaultValue: '不记得' })}
-                      </button>
-                      <button
+                      </Button>
+                      <Button variant="bare"
                         onClick={() => handleSelfEval(true)}
                         className="px-3 py-2.5 rounded-md border border-[var(--poker-success)]/40 bg-[var(--poker-success-bg)] hover:bg-[var(--poker-success)]/20 text-sm text-[var(--poker-success)] font-medium"
                       >
                         {t('review.remembered', { defaultValue: '记得' })}
-                      </button>
+                      </Button>
                     </div>
                   )}
                 </motion.div>
@@ -498,7 +498,7 @@ function SummaryStat({
         : 'text-[var(--ivory)]';
   return (
     <div className="flex flex-col items-center gap-1 p-2 rounded-lg bg-[var(--walnut-raised)]/30 border border-[var(--walnut-border)]/40">
-      <div className="text-[10px] uppercase tracking-wider text-[var(--ivory-muted)]">{label}</div>
+      <div className="text-[11px] uppercase tracking-wider text-[var(--ivory-muted)]">{label}</div>
       <div className={`font-numeric text-xl ${valueColor}`}>{value}</div>
     </div>
   );

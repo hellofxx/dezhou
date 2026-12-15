@@ -3,6 +3,7 @@ import { cn } from '@/shared/utils/cn';
 import { GAME_VARIANT_CONFIGS } from '@/shared/constants/poker';
 import type { GameVariant } from '@/shared/types/poker';
 import { VariantGlyph } from '@/shared/components/poker/VariantGlyph';
+import { Button } from '@/shared/components/ui/button';
 
 // PLAT-02 修复：改为受控组件（props 注入 currentVariant/onChange），
 // 解除对 features/progress/store 的直接依赖（shared 不依赖 feature 的分层约束）。
@@ -38,7 +39,7 @@ export function GameVariantSelector({ compact = false, currentVariant, onChange 
         {variants.map((variant) => {
           const isActive = currentVariant === variant;
           return (
-            <button
+            <Button variant="bare"
               key={variant}
               type="button"
               aria-pressed={isActive}
@@ -57,7 +58,7 @@ export function GameVariantSelector({ compact = false, currentVariant, onChange 
               </span>
               {VARIANT_BADGES[variant] && (
                 <span className={cn(
-                  'absolute -top-1 -right-1 rounded-full px-1 text-[8px] font-bold leading-tight',
+                  'absolute -top-1 -right-1 rounded-full px-1 text-[11px] font-bold leading-tight',
                   isActive
                     ? 'bg-[var(--felt-deep)] text-[var(--brass-bright)]'
                     : 'bg-[var(--brass)]/30 text-[var(--brass-bright)]'
@@ -65,7 +66,7 @@ export function GameVariantSelector({ compact = false, currentVariant, onChange 
                   {VARIANT_BADGES[variant]}
                 </span>
               )}
-            </button>
+            </Button>
           );
         })}
       </div>
@@ -80,7 +81,7 @@ export function GameVariantSelector({ compact = false, currentVariant, onChange 
         const i18nKey = i18nKeyFor(variant);
 
         return (
-          <button
+          <Button variant="bare"
             key={variant}
             type="button"
             aria-pressed={isActive}
@@ -102,7 +103,7 @@ export function GameVariantSelector({ compact = false, currentVariant, onChange 
                 {t(`variant.name.${variant}`)}
               </span>
               {VARIANT_BADGES[variant] && (
-                <span className="ml-auto rounded-full bg-[var(--brass)]/20 px-1.5 py-0.5 text-[10px] font-bold text-[var(--brass-bright)]">
+                <span className="ml-auto rounded-full bg-[var(--brass)]/20 px-1.5 py-0.5 text-[11px] font-bold text-[var(--brass-bright)]">
                   {VARIANT_BADGES[variant]}
                 </span>
               )}
@@ -113,10 +114,10 @@ export function GameVariantSelector({ compact = false, currentVariant, onChange 
             <p className="text-xs text-[var(--ivory-muted)] leading-relaxed">
               {t(`variant.desc${i18nKey}`)}
             </p>
-            <p className="text-[10px] text-[var(--ivory-muted)]/60">
+            <p className="text-[11px] text-[var(--ivory-muted)]/60">
               {config.deckSize} {t('variant.deckSize')} · {config.minPlayers}-{config.maxPlayers} {t('variant.players')}
             </p>
-          </button>
+          </Button>
         );
       })}
     </div>

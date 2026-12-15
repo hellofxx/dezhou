@@ -34,7 +34,7 @@ export default function DownswingAlert() {
       animate={{ opacity: 1, y: 0 }}
       transition={transitionStandard}
     >
-      <Card className="border-[var(--warning)]/40 bg-[var(--warning)]/10 rounded-[var(--radius-lg)] shadow-[var(--shadow-sm)]">
+      <Card className="border-[var(--warning)]/40 bg-[var(--warning)]/10 rounded-md shadow-[var(--shadow-sm)]">
         <CardContent className="p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div className="flex items-start gap-3">
               <div className="shrink-0 w-10 h-10 rounded-full bg-[var(--warning)]/20 flex items-center justify-center">

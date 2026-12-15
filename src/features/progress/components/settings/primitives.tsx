@@ -11,6 +11,7 @@ import { ChevronDown } from 'lucide-react';
 import { FOCUS_RING } from '@/shared/components/ui/focusRing';
 import { cn } from '@/shared/utils/cn';
 import { transitionStandard } from '@/shared/utils/motion';
+import { Button } from '@/shared/components/ui/button';
 
 interface SettingsSectionProps {
   id: string;
@@ -44,13 +45,13 @@ export function SettingsSection({
       className="scroll-mt-4 overflow-hidden rounded-lg border border-[var(--walnut-border)] bg-[var(--surface-raised)]"
     >
       <h3 id={headingId} className="m-0">
-        <button
+        <Button variant="bare"
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-controls={open ? regionId : undefined}
           className={cn(
-            'flex min-h-[44px] w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-[var(--walnut-raised)]/40',
+            'flex min-h-11 w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-[var(--walnut-raised)]/40',
             FOCUS_RING,
           )}
         >
@@ -82,7 +83,7 @@ export function SettingsSection({
               open && 'rotate-180',
             )}
           />
-        </button>
+        </Button>
       </h3>
       <AnimatePresence initial={false}>
         {open && (
@@ -143,7 +144,7 @@ interface SwitchToggleProps {
 
 export function SwitchToggle({ checked, onChange, label }: SwitchToggleProps) {
   return (
-    <button
+    <Button variant="bare"
       type="button"
       role="switch"
       aria-checked={checked}
@@ -164,7 +165,7 @@ export function SwitchToggle({ checked, onChange, label }: SwitchToggleProps) {
           checked ? 'translate-x-[22px]' : 'translate-x-0.5',
         )}
       />
-    </button>
+    </Button>
   );
 }
 
@@ -202,14 +203,14 @@ export function SegmentedControl<T extends string>({
       {options.map((option) => {
         const active = option.value === value;
         return (
-          <button
+          <Button variant="bare"
             key={option.value}
             type="button"
             aria-pressed={active}
             aria-label={option.ariaLabel}
             onClick={() => onChange(option.value)}
             className={cn(
-              'inline-flex h-9 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-[5px] px-2 text-xs font-semibold transition-colors max-md:min-h-11 sm:flex-none sm:px-3',
+              'inline-flex h-9 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-sm px-2 text-xs font-semibold transition-colors max-md:min-h-11 sm:flex-none sm:px-3',
               active
                 ? 'bg-[var(--brass)] text-[var(--stable-ink)] shadow-sm'
                 : 'text-[var(--ivory-dim)] hover:bg-[var(--walnut-raised)] hover:text-[var(--ivory)]',
@@ -217,7 +218,7 @@ export function SegmentedControl<T extends string>({
             )}
           >
             {option.label}
-          </button>
+          </Button>
         );
       })}
     </div>

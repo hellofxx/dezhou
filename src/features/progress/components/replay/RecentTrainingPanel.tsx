@@ -82,7 +82,7 @@ export default function RecentTrainingPanel() {
           {TIME_RANGES.map((range) => {
             const active = timeRange === range;
             return (
-              <button
+              <Button variant="bare"
                 key={range}
                 type="button"
                 aria-pressed={active}
@@ -96,7 +96,7 @@ export default function RecentTrainingPanel() {
                 )}
               >
                 {t(TIME_RANGE_KEYS[range])}
-              </button>
+              </Button>
             );
           })}
         </div>
@@ -120,10 +120,10 @@ export default function RecentTrainingPanel() {
                 </span>
               </div>
               <div className="flex items-center gap-2 shrink-0">
-                <span className="text-[10px] text-[var(--ivory-muted)] font-numeric">
+                <span className="text-[11px] text-[var(--ivory-muted)] font-numeric">
                   {formatRelative(record.createdAt, t)}
                 </span>
-                <span className="font-numeric text-xs text-[var(--brass-bright)] min-w-[44px] text-right">
+                <span className="font-numeric text-xs text-[var(--brass-bright)] min-w-11 text-right">
                   {(record.result.accuracy * 100).toFixed(1)}%
                 </span>
               </div>

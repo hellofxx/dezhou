@@ -13,6 +13,7 @@ import { cn } from '@/shared/utils/cn';
 import { useProgressStore } from '../../../store';
 import { useDataManagement } from '../useDataManagement';
 import { SettingsSection } from '../primitives';
+import { Input } from '@/shared/components/ui/input';
 
 export function DataSection() {
   const { t } = useTranslation();
@@ -86,7 +87,7 @@ export function DataSection() {
           {t('settings.clearRecords', { defaultValue: '清除训练记录' })}
         </Button>
       </div>
-      <input
+      <Input
         ref={fileInputRef}
         type="file"
         accept=".json"

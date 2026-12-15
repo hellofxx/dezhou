@@ -16,6 +16,7 @@ import { useProgressStore } from '../../store';
 import type { DailyRecommendation } from '../../utils/dailyTrainingPlan';
 import { resolveRecommendationText } from '../../utils/recommendationText';
 import { MODULE_PRACTICE_ROUTES } from '../../utils/moduleRoutes';
+import { Button } from '@/shared/components/ui/button';
 
 /** 模块入口配置（§5.18 + §13.5.1 纹理变体） */
 interface ModuleEntry {
@@ -129,7 +130,7 @@ export default function ModuleGrid() {
         const lastLabel = lastTs !== undefined ? formatLastTraining(lastTs, t) : null;
         const trainedToday = lastTs !== undefined && Date.now() - lastTs < 24 * 60 * 60 * 1000;
         return (
-          <button
+          <Button variant="bare"
             key={m.id}
             type="button"
             onClick={() => navigate(m.route)}
@@ -148,7 +149,7 @@ export default function ModuleGrid() {
             </div>
             <div className="flex-1 min-w-0 text-left">
               <div className="text-[13px] font-semibold text-[var(--ivory)]">{t(m.labelKey)}</div>
-              <div className="text-[10px] text-[var(--ivory-muted)] mt-0.5 leading-snug">
+              <div className="text-[11px] text-[var(--ivory-muted)] mt-0.5 leading-snug">
                 {t(m.descKey)}
               </div>
             </div>
@@ -184,7 +185,7 @@ export default function ModuleGrid() {
             >
               <Pin className="w-3.5 h-3.5" />
             </span>
-          </button>
+          </Button>
         );
       })}
     </div>
@@ -214,31 +215,27 @@ export function NewbiePathCard({
   const route = recommendation?.route ?? '/academy';
 
   return (
-    <div className="relative overflow-hidden rounded-[var(--poker-radius-md)] border border-[var(--poker-walnut-border)] bg-[var(--poker-walnut-raised)] px-5 py-6">
+    <div className="relative overflow-hidden rounded-md border border-[var(--poker-walnut-border)] bg-[var(--poker-walnut-raised)] px-5 py-6">
       {/* 顶边黄铜发线 */}
       <span
         aria-hidden="true"
         className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,var(--poker-brass),transparent)]"
       />
-      <div className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[var(--poker-ivory-muted)]">
+      <div className="text-3xs font-semibold uppercase tracking-[0.2em] text-[var(--poker-ivory-muted)]">
         {t('dashboard.progressive.newbieTitle')}
       </div>
       <h3 className="mt-2 font-display text-lg text-[var(--poker-ivory)]">{title}</h3>
       {description !== '' && (
         <p className="mt-1 text-xs text-[var(--poker-ivory-dim)]">{description}</p>
       )}
-      <button
+      <Button variant="bare"
         type="button"
         onClick={() => navigate(route)}
-        className="mt-4 inline-flex items-center gap-2 rounded-md px-4 py-2 text-xs font-semibold text-[var(--stable-ink)] transition-all hover:brightness-110"
-        style={{
-          background: 'linear-gradient(180deg, var(--brass-bright), var(--brass))',
-          border: '1px solid var(--brass-dark)',
-        }}
+        className="mt-4 inline-flex items-center gap-2 rounded-md border border-[var(--brass-dark)] bg-gradient-to-b from-[var(--brass-bright)] to-[var(--brass)] px-4 py-2 text-xs font-semibold text-[var(--stable-ink)] transition-all hover:brightness-110"
       >
         {t('dashboard.progressive.newbieCta')}
         <ArrowRight className="w-3.5 h-3.5" />
-      </button>
+      </Button>
     </div>
   );
 }

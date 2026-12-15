@@ -118,7 +118,7 @@ export default function JourneyHome() {
               <Gamepad2 className="w-4 h-4" />
               {t('dashboard.trainingGrounds.title')}
             </div>
-            <span className="text-[10px] text-[var(--ivory-muted)]">
+            <span className="text-[11px] text-[var(--ivory-muted)]">
               {t('dashboard.trainingGrounds.subtitle')}
             </span>
           </div>

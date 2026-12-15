@@ -40,7 +40,7 @@ export default function RankUpCelebration({ rankUp, onClose }: RankUpCelebration
 
   return (
     <Dialog open={open} onOpenChange={(v) => !v && onClose()}>
-      <DialogContent className="max-w-md bg-[var(--felt)] border-[var(--brass-bright)]/40 rounded-[var(--radius-lg)] overflow-hidden">
+      <DialogContent className="max-w-md bg-[var(--felt)] border-[var(--brass-bright)]/40 rounded-md overflow-hidden">
         <AnimatePresence>
           {rankUp && (
             <motion.div
@@ -79,10 +79,7 @@ export default function RankUpCelebration({ rankUp, onClose }: RankUpCelebration
                       scale: 0.3,
                     }}
                     transition={{ duration: MOTION_DURATION.loop, delay: 0.2 + i * 0.05, ease: MOTION_EASE.out }}
-                    className="absolute left-1/2 top-1/2 w-2 h-2 rounded-full"
-                    style={{
-                      background: i % 2 === 0 ? 'var(--brass-bright)' : 'var(--success)',
-                    }}
+                    className={`absolute left-1/2 top-1/2 h-2 w-2 rounded-full ${i % 2 === 0 ? 'bg-[var(--brass-bright)]' : 'bg-[var(--success)]'}`}
                   />
                 ))}
               </div>

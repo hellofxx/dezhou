@@ -18,6 +18,7 @@ import {
   type AchievementTier,
 } from '../../data/achievements';
 import { useProgressStore } from '../../store';
+import { Button } from '@/shared/components/ui/button';
 
 interface AchievementWallProps {
   open: boolean;
@@ -69,7 +70,7 @@ export default function AchievementWall({
           event.preventDefault();
           focusTarget.focus();
         }}
-        className="max-w-2xl max-h-[85vh] bg-[var(--felt)] border-[var(--brass)]/40 rounded-[var(--radius-lg)] overflow-hidden flex flex-col"
+        className="max-w-2xl max-h-[85vh] bg-[var(--felt)] border-[var(--brass)]/40 rounded-md overflow-hidden flex flex-col"
       >
         <DialogHeader className="px-6 pt-6 pb-4 shrink-0">
           <DialogTitle className="text-[var(--ivory)] text-xl flex items-center gap-2">
@@ -95,7 +96,7 @@ export default function AchievementWall({
           className="flex gap-1 px-6 pb-3 shrink-0 border-b border-[var(--walnut-border)]"
         >
           {CATEGORY_TABS.map((tab) => (
-            <button
+            <Button variant="bare"
               key={tab.key}
               onClick={() => setActiveTab(tab.key)}
               aria-pressed={activeTab === tab.key}
@@ -107,7 +108,7 @@ export default function AchievementWall({
             >
               <span className="mr-1.5">{tab.icon}</span>
               {t(`achievements.categories.${tab.key}`)}
-            </button>
+            </Button>
           ))}
         </div>
 
@@ -190,7 +191,7 @@ function AchievementCard({ achievement, unlocked, unlockDate }: AchievementCardP
 
           {/* Reward info */}
           {achievement.reward && (
-            <div className="flex items-center gap-2 mt-2 text-[10px] text-[var(--ivory-muted)]">
+            <div className="flex items-center gap-2 mt-2 text-[11px] text-[var(--ivory-muted)]">
               {achievement.reward.freezeCards && (
                 <span className="flex items-center gap-0.5">
                   <span>🧊</span>
@@ -208,7 +209,7 @@ function AchievementCard({ achievement, unlocked, unlockDate }: AchievementCardP
 
           {/* Unlock date */}
           {unlocked && unlockDate && (
-            <div className="text-[10px] text-[var(--brass-text)]/70 mt-1.5 font-numeric">
+            <div className="text-[11px] text-[var(--brass-text)]/70 mt-1.5 font-numeric">
               {formatDate(unlockDate)}
             </div>
           )}

@@ -59,7 +59,7 @@ export default function ModuleStatsPanel({
           className="scroll-mt-24 bg-[var(--felt)] border-[var(--brass)]/40"
         >
           <CardHeader className="pb-2">
-            <CardTitle as="h2" className="font-display text-[17px] text-[var(--ivory)] tracking-wide">
+            <CardTitle as="h2" className="font-display text-base text-[var(--ivory)] tracking-wide">
               {label(focusModule)} · {t('progress.moduleStats.focusLabel')}
             </CardTitle>
           </CardHeader>
@@ -84,7 +84,7 @@ export default function ModuleStatsPanel({
       {moduleStats.length > 0 ? (
         <motion.div variants={staggerContainer(0.1)} initial="hidden" animate="visible">
           <div className="flex items-center gap-2 mb-2">
-            <h2 className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--brass-text)]">
+            <h2 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--brass-text)]">
               {t('progress.stats.moduleTitle')}
             </h2>
             <span className="flex-1 h-px bg-gradient-to-r from-[var(--brass)]/30 to-transparent" />
@@ -94,7 +94,7 @@ export default function ModuleStatsPanel({
               <motion.div
                 key={ms.module}
                 variants={staggerItem}
-                className="min-w-[200px]"
+                className="min-w-50"
                 style={{ flex: '1 1 220px' }}
               >
                 <Card className="bg-[var(--felt)] border-[var(--walnut-border)] h-full">

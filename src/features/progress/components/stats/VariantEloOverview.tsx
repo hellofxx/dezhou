@@ -5,6 +5,7 @@ import { ALL_VARIANTS } from '@/shared/types/elo';
 import { VariantGlyph } from '@/shared/components/poker/VariantGlyph';
 import { RankIcon } from './RankIcon';
 import { getRankForScore } from '@/features/progress/utils/elo';
+import { Button } from '@/shared/components/ui/button';
 
 /**
  * 多变体 ELO 进度概览（P2 变体支持，Week 4）
@@ -21,7 +22,7 @@ export function VariantEloOverview() {
   return (
     <Card className="bg-[var(--felt)] border-[var(--walnut-border)]">
       <CardHeader className="pb-3">
-        <CardTitle as="h2" className="font-display text-[17px] text-[var(--ivory)] tracking-wide">
+        <CardTitle as="h2" className="font-display text-base text-[var(--ivory)] tracking-wide">
           {t('variant.eloOverview')}
         </CardTitle>
       </CardHeader>
@@ -34,7 +35,7 @@ export function VariantEloOverview() {
             const hasData = elo.gamesPlayed > 0;
 
             return (
-              <button
+              <Button variant="bare"
                 key={variant}
                 type="button"
                 onClick={() => switchActiveVariant(variant)}
@@ -65,7 +66,7 @@ export function VariantEloOverview() {
                     <span>{t('progress.variant.uncalibrated')}</span>
                   )}
                 </div>
-              </button>
+              </Button>
             );
           })}
         </div>

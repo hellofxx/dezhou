@@ -273,11 +273,11 @@ function AchievementCard({ achievement }: { achievement: Achievement }) {
               style={{ width: `${progressPct}%` }}
             />
           </div>
-          <div className="text-[10px] text-[var(--ivory-muted)] font-numeric">{t(reqKey)}</div>
+          <div className="text-[11px] text-[var(--ivory-muted)] font-numeric">{t(reqKey)}</div>
         </div>
       )}
       {unlocked && (
-        <div className="text-[10px] text-[var(--brass-text)]/80 font-numeric">
+        <div className="text-[11px] text-[var(--brass-text)]/80 font-numeric">
           {achievement.unlockedAt ? formatDate(achievement.unlockedAt) : t('achievements.unlocked')}
         </div>
       )}

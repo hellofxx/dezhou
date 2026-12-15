@@ -75,7 +75,7 @@ export default function JourneyTrack() {
           <span className="journey-eyebrow">{t('dashboard.path.eyebrow')}</span>
           <Link
             to="/lesson"
-            className="text-[10px] uppercase tracking-[0.18em] text-[var(--brass-text)] hover:text-[var(--brass-bright)] transition-colors"
+            className="text-[11px] uppercase tracking-[0.18em] text-[var(--brass-text)] hover:text-[var(--brass-bright)] transition-colors"
           >
             {t('dashboard.path.allCourses')}
           </Link>
