@@ -8,6 +8,7 @@ import { useOddsCalculation } from '../hooks/useOddsCalculation';
 import { PotSizeInput } from './PotSizeInput';
 import { OddsDisplay } from './OddsDisplay';
 import type { GameVariant } from '@/shared/types/poker';
+import { Slider } from '@/shared/components/ui/slider';
 
 // label 存 i18n key，渲染时经 t() 解析（potOdds.calculator.*）
 const VARIANT_OPTIONS: { value: GameVariant; label: string }[] = [
@@ -53,7 +54,7 @@ export function OddsCalculator() {
             <label className="text-sm text-[var(--ivory-muted)]">{t('potOdds.calculator.variantLabel')}</label>
             <div className="flex gap-2">
               {VARIANT_OPTIONS.map((v) => (
-                <button
+                <Button variant="bare"
                   key={v.value}
                   onClick={() => setGameVariant(v.value)}
                   className={`flex-1 py-2 rounded-md text-sm font-medium transition-colors border ${
@@ -65,7 +66,7 @@ export function OddsCalculator() {
                   }`}
                 >
                   {t(v.label)}
-                </button>
+                </Button>
               ))}
             </div>
             {gameVariant === 'short-deck' && (
@@ -100,10 +101,9 @@ export function OddsCalculator() {
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <label className="text-sm text-[var(--ivory-muted)]">{t('potOdds.outs')}</label>
-              <span className="text-lg font-bold font-mono text-[var(--brass-text)]">{outs}</span>
+              <span className="text-lg font-bold font-numeric text-[var(--brass-text)]">{outs}</span>
             </div>
-            <input
-              type="range"
+            <Slider
               min={0}
               max={20}
               step={0.5}
@@ -111,7 +111,7 @@ export function OddsCalculator() {
               onChange={(e) => setOuts(parseFloat(e.target.value))}
               className="w-full h-2 rounded-full appearance-none cursor-pointer bg-[var(--walnut-border)] accent-[var(--brass)]"
             />
-            <div className="flex justify-between text-xs text-[var(--ivory-dim)] font-mono">
+            <div className="flex justify-between text-xs text-[var(--ivory-dim)] font-numeric">
               <span>0</span>
               <span>5</span>
               <span>10</span>
@@ -125,7 +125,7 @@ export function OddsCalculator() {
             <label className="text-sm text-[var(--ivory-muted)]">{t('potOdds.calculator.currentStreet')}</label>
             <div className="flex gap-2">
               {(['flop', 'turn'] as const).map((s) => (
-                <button
+                <Button variant="bare"
                   key={s}
                   onClick={() => setStreet(s)}
                   className={`flex-1 py-2 rounded-md text-sm font-medium transition-colors ${
@@ -135,7 +135,7 @@ export function OddsCalculator() {
                   }`}
                 >
                   {s === 'flop' ? t('potOdds.calculator.streetFlop') : t('potOdds.calculator.streetTurn')}
-                </button>
+                </Button>
               ))}
             </div>
             <p className="text-xs text-[var(--ivory-dim)]">
@@ -145,13 +145,13 @@ export function OddsCalculator() {
 
           {/* Implied odds (collapsible) */}
           <div className="border-t border-[var(--walnut-border)] pt-3">
-            <button
+            <Button variant="bare"
               onClick={() => setShowImplied(!showImplied)}
               className="flex items-center gap-1 text-sm text-[var(--ivory-dim)] hover:text-[var(--ivory-muted)] transition-colors"
             >
               {showImplied ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
               {t('potOdds.calculator.impliedOdds')}
-            </button>
+            </Button>
             {showImplied && (
               <div className="mt-3">
                 <PotSizeInput

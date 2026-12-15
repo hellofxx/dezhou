@@ -7,6 +7,7 @@ import { Button } from '@/shared/components/ui/button';
 import { usePotOddsStore } from '../store';
 import { calculateEV } from '@/features/pot-odds/utils/pokerMath';
 import { PotSizeInput } from './PotSizeInput';
+import { Slider } from '@/shared/components/ui/slider';
 
 export function EVCalculator() {
   const { t } = useTranslation();
@@ -52,11 +53,10 @@ export function EVCalculator() {
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <label htmlFor="ev-equity-slider" className="text-sm text-[var(--ivory-muted)]">{t('potOdds.ev.equity')}</label>
-              <span className="text-lg font-bold font-mono text-[var(--brass-text)]">{winRate}%</span>
+              <span className="text-lg font-bold font-numeric text-[var(--brass-text)]">{winRate}%</span>
             </div>
-            <input
+            <Slider
               id="ev-equity-slider"
-              type="range"
               min={0}
               max={100}
               step={1}
@@ -90,7 +90,7 @@ export function EVCalculator() {
           <div className="border-t border-[var(--walnut-border)] pt-4">
             <div className="text-center">
               <p className="text-sm text-[var(--ivory-dim)] mb-2">{t('potOdds.ev.resultLabel')}</p>
-              <p className={`text-4xl font-bold font-mono ${currentEV >= 0 ? 'text-[var(--success)]' : 'text-[var(--danger-text)]'}`}>
+              <p className={`text-4xl font-bold font-numeric ${currentEV >= 0 ? 'text-[var(--success)]' : 'text-[var(--danger-text)]'}`}>
                 {currentEV >= 0 ? '+' : ''}{currentEV.toFixed(2)}
               </p>
               <p className="mt-2 text-xs text-[var(--ivory-dim)]">
@@ -102,7 +102,7 @@ export function EVCalculator() {
           {/* Breakeven info */}
           <div className="bg-[var(--walnut-border)]/50 rounded-lg p-3">
             <p className="text-xs text-[var(--ivory-dim)]">
-              {t('potOdds.ev.breakevenLabel')}<span className="font-mono text-[var(--warning)]">{breakevenRate.toFixed(1)}%</span>
+              {t('potOdds.ev.breakevenLabel')}<span className="font-numeric text-[var(--warning)]">{breakevenRate.toFixed(1)}%</span>
             </p>
             {/* P1B-08：相等分支显示 “=” 与“盈亏平衡”，避免“50% < 50.0% → 盈利”符号与结论矛盾 */}
             <p className="text-xs text-[var(--ivory-dim)] mt-1">
@@ -164,7 +164,7 @@ export function EVCalculator() {
                 y={currentEV}
                 r={6}
                 fill={currentEV >= 0 ? 'var(--success)' : 'var(--danger)'}
-                stroke="white"
+                stroke="var(--ivory)"
                 strokeWidth={2}
               />
             </LineChart>

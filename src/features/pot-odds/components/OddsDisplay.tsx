@@ -22,7 +22,7 @@ function AnimatedNumber({ value, suffix = '%' }: { value: number; suffix?: strin
       initial={{ opacity: 0.5, y: 4 }}
       animate={{ opacity: 1, y: 0 }}
       transition={transitionFast}
-      className="font-mono"
+      className="font-numeric"
     >
       {value.toFixed(1)}{suffix}
     </motion.span>
@@ -55,7 +55,7 @@ export function OddsDisplay({ potOdds, requiredEquity, estimatedEquity, isProfit
         <Card className="bg-[var(--surface)] border-[var(--walnut-border)]">
           <CardContent className="p-4">
             <p className="text-xs text-[var(--ivory-dim)] mb-1">{t('potOdds.oddsDisplay.requiredEquity')}</p>
-            <p className="text-xl font-bold text-[var(--warning)] font-mono">
+            <p className="text-xl font-bold text-[var(--warning)] font-numeric">
               <AnimatedNumber value={requiredEquity} />
             </p>
           </CardContent>
@@ -64,7 +64,7 @@ export function OddsDisplay({ potOdds, requiredEquity, estimatedEquity, isProfit
         <Card className="bg-[var(--surface)] border-[var(--walnut-border)]">
           <CardContent className="p-4">
             <p className="text-xs text-[var(--ivory-dim)] mb-1">{t('potOdds.oddsDisplay.estimatedEquity')}</p>
-            <p className="text-xl font-bold text-[var(--info)] font-mono">
+            <p className="text-xl font-bold text-[var(--info)] font-numeric">
               <AnimatedNumber value={estimatedEquity} />
             </p>
           </CardContent>
@@ -73,7 +73,7 @@ export function OddsDisplay({ potOdds, requiredEquity, estimatedEquity, isProfit
         <Card className="bg-[var(--surface)] border-[var(--walnut-border)]">
           <CardContent className="p-4">
             <p className="text-xs text-[var(--ivory-dim)] mb-1">{t('potOdds.oddsDisplay.evLabel')}</p>
-            <p className={`text-xl font-bold font-mono ${ev >= 0 ? 'text-[var(--success)]' : 'text-[var(--danger-text)]'}`}>
+            <p className={`text-xl font-bold font-numeric ${ev >= 0 ? 'text-[var(--success)]' : 'text-[var(--danger-text)]'}`}>
               {ev >= 0 ? '+' : ''}{ev.toFixed(1)}
             </p>
           </CardContent>
@@ -82,7 +82,7 @@ export function OddsDisplay({ potOdds, requiredEquity, estimatedEquity, isProfit
         <Card className="bg-[var(--surface)] border-[var(--walnut-border)]">
           <CardContent className="p-4">
             <p className="text-xs text-[var(--ivory-dim)] mb-1">{t('potOdds.oddsDisplay.margin')}</p>
-            <p className={`text-xl font-bold font-mono ${marginOfSafety >= 0 ? 'text-[var(--success)]' : 'text-[var(--danger-text)]'}`}>
+            <p className={`text-xl font-bold font-numeric ${marginOfSafety >= 0 ? 'text-[var(--success)]' : 'text-[var(--danger-text)]'}`}>
               {marginOfSafety >= 0 ? '+' : ''}{marginOfSafety.toFixed(1)}%
             </p>
           </CardContent>

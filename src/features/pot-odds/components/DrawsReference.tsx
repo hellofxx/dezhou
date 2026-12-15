@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/components/ui/card';
 import { COMMON_DRAWS } from '../constants';
 import { usePotOddsStore } from '../store';
+import { Button } from '@/shared/components/ui/button';
 
 export function DrawsReference() {
   const { t } = useTranslation();
@@ -17,7 +18,7 @@ export function DrawsReference() {
       <CardContent className="pt-0">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
           {COMMON_DRAWS.map((draw) => (
-            <button
+            <Button variant="bare"
               key={draw.name}
               onClick={() => setOuts(draw.outs)}
               className={`flex items-start gap-3 p-3 rounded-lg text-left transition-all ${
@@ -27,13 +28,13 @@ export function DrawsReference() {
               }`}
             >
               <div className="flex-shrink-0 w-9 h-9 rounded-full bg-[var(--brass)]/10 flex items-center justify-center">
-                <span className="font-mono font-bold text-sm text-[var(--brass-text)]">{draw.outs}</span>
+                <span className="font-numeric font-bold text-sm text-[var(--brass-text)]">{draw.outs}</span>
               </div>
               <div className="min-w-0">
                 <p className="text-sm font-medium text-[var(--ivory)] truncate">{t(draw.name)}</p>
                 <p className="text-xs text-[var(--ivory-dim)] mt-0.5">{t(draw.description)}</p>
               </div>
-            </button>
+            </Button>
           ))}
         </div>
       </CardContent>

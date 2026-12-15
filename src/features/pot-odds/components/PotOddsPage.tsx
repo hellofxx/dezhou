@@ -42,18 +42,18 @@ export default function PotOddsPage() {
 
       {/* Tabs */}
       <div className="flex gap-2">
-        <button
+        <Button variant="bare"
           onClick={() => setActiveTab('odds')}
           className={`pill ${activeTab === 'odds' ? 'active' : ''}`}
         >
           {t('potOdds.page.tabOdds')}
-        </button>
-        <button
+        </Button>
+        <Button variant="bare"
           onClick={() => setActiveTab('ev')}
           className={`pill ${activeTab === 'ev' ? 'active' : ''}`}
         >
           {t('potOdds.page.tabEv')}
-        </button>
+        </Button>
       </div>
 
       {/* Tab 1: Pot Odds — §9.4 工具型布局：计算器全宽在上（内部输入|结果双列），
@@ -77,7 +77,7 @@ export default function PotOddsPage() {
       {/* Tab 2: EV Analysis */}
       {activeTab === 'ev' && (
         <div className="space-y-6">
-          <Suspense fallback={<div className="min-h-[320px]"><ComponentSkeleton /></div>}>
+          <Suspense fallback={<div className="min-h-80"><ComponentSkeleton /></div>}>
             <LazyEVCalculator />
           </Suspense>
         </div>

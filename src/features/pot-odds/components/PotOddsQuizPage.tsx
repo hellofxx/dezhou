@@ -312,7 +312,7 @@ export default function PotOddsQuizPage() {
             transition={transitionStandard}
           >
             <div className="rounded-xl bg-[var(--felt)] border border-[var(--felt-light)] p-6 mb-5 relative overflow-hidden">
-              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.03)_0%,transparent_70%)]" />
+              <div className="puzzle-sheen absolute inset-0" aria-hidden="true" />
               <div className="relative z-10">
                 <div className="flex items-start gap-3 mb-4">
                   <Spade size={24} className="text-[var(--brass-bright)] shrink-0" aria-hidden="true" />

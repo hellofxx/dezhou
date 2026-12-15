@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { cn } from '@/shared/utils/cn';
 import { Input } from '@/shared/components/ui/input';
+import { Button } from '@/shared/components/ui/button';
+import { Slider } from '@/shared/components/ui/slider';
 
 interface PotSizeInputProps {
   label: string;
@@ -46,15 +48,14 @@ export function PotSizeInput({
               if (!isNaN(v)) onChange(clamp(v));
             }}
             onBlur={() => setDraft(null)}
-            className="w-24 h-8 text-right font-mono text-sm bg-[var(--surface)] border-[var(--surface-hover)]"
+            className="w-24 h-8 text-right font-numeric text-sm bg-[var(--surface)] border-[var(--surface-hover)]"
             min={min}
             max={max}
             step={step}
           />
         </div>
       </div>
-      <input
-        type="range"
+      <Slider
         min={min}
         max={max}
         step={step}
@@ -65,7 +66,7 @@ export function PotSizeInput({
       {quickButtons && quickButtons.length > 0 && (
         <div className="flex gap-1.5 flex-wrap">
           {quickButtons.map((btn) => (
-            <button
+            <Button variant="bare"
               key={btn.label}
               onClick={() => onChange(clamp(btn.value))}
               className={cn(
@@ -76,7 +77,7 @@ export function PotSizeInput({
               )}
             >
               {btn.label}
-            </button>
+            </Button>
           ))}
         </div>
       )}
