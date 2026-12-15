@@ -576,6 +576,7 @@ components:
 | `--hero-surface-gradient` | `felt → felt-raised` | Hero/panel 线性底；dark 为 `walnut → felt-deep` |
 | `--question-card-gradient` | `walnut → walnut-raised` | 题目卡专用 |
 | `--room-inset` | `rgba(90, 70, 35, 0.1)` | 通用内嵌压暗块（统计小格 / 胶囊标签）；dark 为 `rgba(20, 14, 6, 0.28)` |
+| `--plaque-ink-muted` / `--frost-chip-ink` | `#6e6553` / `#2c4f5e` | 物理铭牌 / 冻结筹码固定文字色（不随主题翻转） |
 | `--chip-inset` | `var(--walnut-raised)` | 课程阶梯章节 / 课时 chip 基础态表面；dark 为 `rgba(0,0,0,0.16)` 压暗层 |
 | `--level-active-shadow` | `inset 发线 + var(--shadow)` | 当前 Level 行抬升；dark 为 `inset 发线 + 0 6px 22px rgba(0,0,0,0.25)` |
 
@@ -585,6 +586,7 @@ components:
 - 物理物件保持深色：`.felt-arena` / `.mini-felt` / `.scenario-card` / 牌背 / HandReplayer 桌面 / 分享卡。
 - 黄铜发线、glow、alpha 背景统一用 `color-mix(in srgb, var(--brass) …)`；禁止新增黄铜字面 rgba。
 - 阴影使用 `--shadow-*` 或深棕 rgba；禁止新增纯黑冷投影。
+- 组件表面浅色差异统一由语义 token 承担（`--module-card-bg` / `--rec-item-bg` / `--streak-rail-bg` / `--first-visit-banner-bg` / `--rp-metric-bg` / `--concept-card-*` / `--faq-item-*` / `--puzzle-card-border` / `--quick-path-num-bg`）；组件分片禁止新增 `html[data-theme="light"]` 补丁，仅环境光 `body::before/after` 与 `.felt-ambient` 保留白名单。
 - 对比度：light 房间正文/次级/说明/黄铜/语义文本 ≥ 4.5:1；主文字 ≥ 7:1；说明文字在浅木侧栏 ≥ 4.5:1。
 - PWA `manifest.json` 的 `background_color` 保持品牌深绿（启动屏是品牌时刻）；浏览器 chrome 的 `theme-color` 由 `useThemeApplier` 随主题切换。
 
@@ -631,7 +633,7 @@ components:
 | H3 / Section | 13–14px | Inter Tight | 600 | 1.4 | 小节标题、标签 |
 | Body | 12–13px | Inter Tight | 400/500 | 1.5 | 正文 |
 | Caption / 微文字 | 11px 起 | Inter Tight | 400 | 1.4 | 注释、次要信息；**功能性微文字下限 11px**（导航标签、选项字母、图例释义、数值、徽章计数、术语别名等承载功能信息的微文字，详见 §13.3.3） |
-| Eyebrow | 9–10px | Inter Tight | 600 uppercase | 1.2 | tracking 0.18–0.2em，**仅限装饰性分组标签**（aria-hidden 或非信息承载），保留 9px |
+| Eyebrow | 9–10px | Inter Tight | 600 uppercase | 1.2 | 使用 `text-3xs`（9px）/ `text-2xs`（10px）主题令牌，tracking 0.18–0.2em，**仅限装饰性分组标签**（aria-hidden 或非信息承载）；功能性微文字一律 `text-[11px]` / `text-xs` |
 | Numeric Big | 28–36px | Fraunces/JetBrains | 600/700 | 1 | 铭牌数值、关键数据 |
 | Lesson Reading / 课程阅读正文 | 14px | Inter Tight | 400/500 | 1.7 | 课程理论讲解正文（max-w-prose 65ch 阅读列） |
 | Lesson Heading / 课程内容标题 | 20px | Fraunces | 600 | 1.4 | 课程内容 heading 段 |
@@ -752,6 +754,8 @@ components:
 **React 组件实现契约（2026-11，V1 已执行）**：`Button` 的 `default` / `secondary` 继续消费 `.btn-brass` / `.btn-metal`，`quiet` / `link` 为结构变体；shared 组件禁止手写按钮等价样式。金属族已进入 `@layer components`，尺寸由 Button size 管理；平铺主 CTA 已收敛为金属渐变，`ghost` / `outline` / `destructive` 已完成 `.btn-quiet` / 透明胡桃描边 / danger 底字统一。
 
 ### 5.6 面板 `.panel`
+
+> 页面面板统一使用 `.panel`；木纹表面 `.walnut-surface` 仅供牌室壳层 / 移动底栏等常驻导航表面使用，不得再作为页面卡片容器。
 - 胡桃渐变 `#241a10→#1a1308`，边框 `1px solid #4a3825`，圆角 8px，padding 20px
 - 标题 `.panel-title`：Fraunces 15px 600，前带 15px Lucide 图标（brass 70%）
 - 活面板 `.panel-live`：顶部黄铜发线 `::before`（左右各留 10%，带 glow）

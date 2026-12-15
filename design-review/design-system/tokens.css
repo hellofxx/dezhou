@@ -99,6 +99,8 @@
   --suit-spade: #f3ebd9;
   --stable-ink: #2a2113;
   --stable-ivory: #f8f2e2;
+  --plaque-ink-muted: #6e6553;
+  --frost-chip-ink: #2c4f5e;
 
   /* Gradient stops */
   --grad-felt-1: #215d38;
@@ -158,6 +160,7 @@
   --shadow-brass: 0 4px 20px color-mix(in srgb, var(--brass) 15%, transparent);
   --shadow-brass-btn: 0 2px 6px rgba(0, 0, 0, 0.45), 0 6px 18px color-mix(in srgb, var(--brass) 28%, transparent), inset 0 1px 0 rgba(255, 240, 200, 0.55);
   --shadow-paper: 0 18px 40px rgba(20, 14, 6, 0.45), inset 0 1px 0 rgba(255, 250, 235, 0.35);
+  --shadow-success-glow-sm: 0 0 12px rgba(127, 184, 131, 0.4);
 
   /* Typography */
   --font-display: 'Fraunces', 'Source Han Serif SC', 'Songti SC', serif;
