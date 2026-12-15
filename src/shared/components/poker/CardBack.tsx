@@ -26,7 +26,7 @@ export function CardBack({ size = 'md', className }: CardBackProps) {
       width={width}
       height={height}
       viewBox="0 0 80 112"
-      className={cn('block rounded-[var(--radius)]', className)}
+      className={cn('block rounded-md', className)}
     >
       <defs>
         {/* Walnut gradient background — #241a10 = --walnut, #1a1308 = walnut dark stop */}

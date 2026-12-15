@@ -48,7 +48,7 @@ describe('StatPair', () => {
     expect(label.tagName).toBe('DT');
     expect(value.tagName).toBe('DD');
 
-    expect(tokens(label)).toContain('text-[10px]');
+    expect(tokens(label)).toContain('text-[11px]');
     expect(tokens(label)).toContain('text-[var(--ivory-muted)]');
     expect(tokens(value)).toContain('font-numeric');
     expect(tokens(value)).toContain('text-sm');

@@ -256,7 +256,7 @@ export function QuizCard({
         className="ml-auto inline-flex min-h-11 items-center gap-1.5 rounded border border-[var(--brass)]/40 bg-[var(--brass)]/10 px-4 py-2 text-sm font-medium text-[var(--brass-text)] transition-colors hover:bg-[var(--brass)]/20"
       >
         {label}
-        <kbd className="hidden rounded border border-current/30 px-1 font-numeric text-[10px] opacity-70 sm:inline">
+        <kbd className="hidden rounded border border-current/30 px-1 font-numeric text-[11px] opacity-70 sm:inline">
           Space
         </kbd>
       </button>

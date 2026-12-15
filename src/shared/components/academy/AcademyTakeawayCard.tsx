@@ -32,7 +32,7 @@ export function AcademyTakeawayCard({ items, title }: AcademyTakeawayCardProps) 
             key={i}
             className="text-sm text-[var(--ivory-dim)] leading-[1.7] flex items-start gap-2"
           >
-            <span aria-hidden="true" className="mt-[9px] w-1.5 h-1.5 shrink-0 rounded-full bg-[var(--brass)]" />
+            <span aria-hidden="true" className="mt-2 w-1.5 h-1.5 shrink-0 rounded-full bg-[var(--brass)]" />
             <span>{item}</span>
           </li>
         ))}

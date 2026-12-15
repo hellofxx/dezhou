@@ -57,7 +57,7 @@ export function AcademyStudyRail({
   children,
 }: AcademyStudyRailProps) {
   return (
-    <div className="walnut-panel rounded-lg border border-[var(--walnut-border)] p-4">
+    <div className="panel p-4">
       <p className="flex items-center gap-1.5 text-[11px] font-semibold text-[var(--brass-text)]">
         {headerLeading}
         <span className="truncate">{headerTitle}</span>
@@ -91,7 +91,7 @@ export function AcademyStudyRail({
                   {item.done ? (
                     <CheckCircle2 className="mx-auto h-3.5 w-3.5 text-[var(--poker-success)]" />
                   ) : (
-                    <span className="font-numeric text-[10px]">{item.orderLabel}</span>
+                    <span className="font-numeric text-[11px]">{item.orderLabel}</span>
                   )}
                 </span>
                 <span className="min-w-0 flex-1 truncate">{item.title}</span>

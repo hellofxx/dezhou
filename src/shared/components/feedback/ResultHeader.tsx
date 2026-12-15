@@ -2,7 +2,7 @@
  * 结果页标题区（共享）。
  *
  * 只负责「标题 + 副标题 + 可选 ring 槽」，不包裹页面材质 —— 纸张（`.dealer-slip`）、
- * felt、`walnut-panel` 等外壳仍由各结果页自己持有（DESIGN.md §1.5 材质契约）。
+ * felt、`panel` / `walnut-surface` 等外壳仍由各结果页自己持有（DESIGN.md §1.5 材质契约）。
  *
  * 约定：
  * - `headingLevel` 决定文档层级：默认 h2（壳层 h1 是全站唯一一级标题）；

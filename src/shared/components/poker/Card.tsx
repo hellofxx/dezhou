@@ -61,7 +61,7 @@ export function PokerCard({
   return (
     <motion.div
       className={cn(
-        'relative cursor-pointer select-none rounded-[var(--radius)]',
+        'relative cursor-pointer select-none rounded-md',
         highlighted && 'shadow-[var(--shadow-brass)]',
         interactive &&
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brass)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--felt-deep)]',
@@ -71,7 +71,7 @@ export function PokerCard({
         width,
         height,
         perspective: 600,
-        filter: highlighted ? 'drop-shadow(0 0 8px rgba(232,201,126,0.65))' : undefined,
+        filter: highlighted ? 'drop-shadow(0 0 8px color-mix(in srgb, var(--brass-bright) 65%, transparent))' : undefined,
       }}
       onClick={onClick}
       role={interactive ? 'button' : undefined}
@@ -98,7 +98,7 @@ export function PokerCard({
       >
         {/* Front face — ivory card with paper texture */}
         <div
-          className="absolute inset-0 rounded-[var(--radius)] overflow-hidden"
+          className="absolute inset-0 rounded-md overflow-hidden"
           style={{ backfaceVisibility: 'hidden' }}
         >
           <CardSVG
@@ -112,7 +112,7 @@ export function PokerCard({
 
         {/* Back face — classic red diamond pattern with gold border */}
         <div
-          className="absolute inset-0 rounded-[var(--radius)] overflow-hidden"
+          className="absolute inset-0 rounded-md overflow-hidden"
           style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
         >
           <CardBack size={size} />

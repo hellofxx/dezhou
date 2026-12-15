@@ -42,7 +42,7 @@ describe('StatCard 默认档', () => {
 
     expect(tokens(card)).toContain('bg-[var(--surface)]');
     expect(tokens(card)).toContain('border-[var(--walnut-border)]');
-    expect(tokens(card)).toContain('rounded-[var(--radius)]');
+    expect(tokens(card)).toContain('rounded-md');
     expect(tokens(card)).toContain('shadow-[var(--shadow-sm)]');
 
     expect(tokens(content)).toContain('p-3');
@@ -148,7 +148,7 @@ describe('StatCard 变体档', () => {
     expect(tokens(valueEl)).toContain('font-numeric');
 
     const labelEl = screen.getByText('VPIP');
-    expect(tokens(labelEl)).toContain('text-[10px]');
+    expect(tokens(labelEl)).toContain('text-[11px]');
     expect(tokens(labelEl)).toContain('text-[var(--ivory-muted)]');
   });
 

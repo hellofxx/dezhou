@@ -6,7 +6,7 @@ export const OPPONENT_PROFILES: Record<string, OpponentProfile> = {
     name: 'TAG (紧凶)',
     shortName: 'TAG',
     description: '紧而激进的玩家，只打强牌但打得很凶',
-    color: '#4a5a7a',           // 靖蓝（保守偏紧）
+    color: 'var(--poker-indigo-bright)',           // 靖蓝（保守偏紧）
     iconId: 'target',
     stats: {
       vpip: 18,                 // 自愿入池率 18%
@@ -33,7 +33,7 @@ export const OPPONENT_PROFILES: Record<string, OpponentProfile> = {
     name: 'LAG (松凶)',
     shortName: 'LAG',
     description: '松而激进的玩家，打很多牌且经常加注',
-    color: '#c25a4c',           // 陶土红（激进）
+    color: 'var(--danger-text)',           // 陶土红（激进）
     iconId: 'flame',
     stats: {
       vpip: 30,
@@ -60,7 +60,7 @@ export const OPPONENT_PROFILES: Record<string, OpponentProfile> = {
     name: 'Nit (超紧)',
     shortName: 'NIT',
     description: '极其保守的玩家，只打最顶级的牌',
-    color: '#5a6a8a',           // 靖蓝（超保守）
+    color: 'var(--poker-frost)',           // 靖蓝（超保守）
     iconId: 'snowflake',
     stats: {
       vpip: 10,
@@ -87,7 +87,7 @@ export const OPPONENT_PROFILES: Record<string, OpponentProfile> = {
     name: 'Maniac (疯狂)',
     shortName: 'MAN',
     description: '极度激进的玩家，不断加注和bluff',
-    color: '#9a4a3a',           // 深陶土（极度激进）
+    color: 'var(--clay-text)',           // 深陶土（极度激进）
     iconId: 'zap',
     stats: {
       vpip: 45,
@@ -115,7 +115,7 @@ export const OPPONENT_PROFILES: Record<string, OpponentProfile> = {
     name: 'Calling Station (跟注站)',
     shortName: 'CS',
     description: '被动玩家，很少加注但喜欢跟注到底',
-    color: '#c9a25e',           // 黄铜（被动）
+    color: 'var(--brass-text)',           // 黄铜（被动）
     iconId: 'phone',
     stats: {
       vpip: 40,
@@ -142,7 +142,7 @@ export const OPPONENT_PROFILES: Record<string, OpponentProfile> = {
     name: 'Unknown (未知)',
     shortName: '?',
     description: '没有足够数据的对手，使用默认GTO策略',
-    color: '#6e6553',           // 象牙灰
+    color: 'var(--ivory-muted)',           // 象牙灰
     iconId: 'help',
     stats: {
       vpip: 25,

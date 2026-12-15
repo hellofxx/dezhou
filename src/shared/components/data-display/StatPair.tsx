@@ -17,7 +17,7 @@ export function StatPair({ items, className }: StatPairProps) {
     <dl className={className}>
       {items.map((item, index) => (
         <div key={index} className="flex items-baseline gap-2">
-          <dt className="text-[10px] text-[var(--ivory-muted)]">{item.label}</dt>
+          <dt className="text-[11px] text-[var(--ivory-muted)]">{item.label}</dt>
           <dd className="font-numeric text-sm text-[var(--brass-bright)]">{item.value}</dd>
         </div>
       ))}

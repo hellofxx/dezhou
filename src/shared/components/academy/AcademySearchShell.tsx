@@ -64,7 +64,7 @@ export function AcademySearchShell({
 
       {visibleSections.map((section) => (
         <div key={section.id}>
-          <h3 className="mb-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--brass-text)]">
+          <h3 className="mb-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--brass-text)]">
             {section.title}
             <span className="ml-1.5 font-numeric text-[var(--ivory-muted)]">
               {section.items.length}

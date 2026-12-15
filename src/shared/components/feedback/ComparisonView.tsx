@@ -24,7 +24,7 @@ export function ComparisonView({ userAction, gtoAction, recommendedLabel }: Comp
     <div className="flex flex-col sm:flex-row overflow-hidden rounded-md border border-[var(--poker-walnut-border)]">
       {userAction && (
         <div className="flex-1 border-b border-[var(--poker-walnut-border)] bg-[var(--poker-danger-bg)] px-4 py-3 sm:border-b-0 sm:border-r">
-          <div className="text-[10px] uppercase tracking-wide text-[var(--poker-ivory-muted)]">
+          <div className="text-[11px] uppercase tracking-wide text-[var(--poker-ivory-muted)]">
             {t('feedback.decisionAnalysis.yourDecision')}
           </div>
           <div className="mt-1 text-base text-[var(--poker-ivory-dim)]">{userAction}</div>
@@ -32,7 +32,7 @@ export function ComparisonView({ userAction, gtoAction, recommendedLabel }: Comp
       )}
       {gtoAction && (
         <div className="flex-1 bg-[var(--poker-brass-glow)] px-4 py-3">
-          <div className="text-[10px] uppercase tracking-wide text-[var(--poker-ivory-muted)]">
+          <div className="text-[11px] uppercase tracking-wide text-[var(--poker-ivory-muted)]">
             {recommendedLabel ?? t('feedback.decisionAnalysis.gtoOptimal')}
           </div>
           <div className="mt-1 text-base text-[var(--poker-brass)]">{gtoAction}</div>

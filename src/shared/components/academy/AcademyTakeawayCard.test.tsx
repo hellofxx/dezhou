@@ -30,7 +30,7 @@ describe('AcademyTakeawayCard', () => {
       'text-sm text-[var(--ivory-dim)] leading-[1.7] flex items-start gap-2',
     );
     const dot = items[0]?.querySelector('span[aria-hidden="true"]');
-    expect(dot?.className).toBe('mt-[9px] w-1.5 h-1.5 shrink-0 rounded-full bg-[var(--brass)]');
+    expect(dot?.className).toBe('mt-2 w-1.5 h-1.5 shrink-0 rounded-full bg-[var(--brass)]');
     expect(items[0]?.textContent).toBe('EV 只看未来分支');
     expect(container.querySelector('ul')?.className).toBe('space-y-1.5');
   });

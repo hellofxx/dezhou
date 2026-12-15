@@ -35,7 +35,7 @@ const ACCENT_CLASS: Record<NonNullable<StatCardProps['accent']>, string> = {
 
 const SURFACE_CLASS: Record<NonNullable<StatCardProps['surface']>, string> = {
   default:
-    'bg-[var(--surface)] border-[var(--walnut-border)] rounded-[var(--radius)] shadow-[var(--shadow-sm)]',
+    'bg-[var(--surface)] border-[var(--walnut-border)] rounded-md shadow-[var(--shadow-sm)]',
   flat: 'bg-[var(--surface)] border-[var(--surface-raised)]',
   raised:
     'bg-[var(--walnut-raised)]/40 border-[var(--walnut-border)] rounded-xl shadow-none',
@@ -50,11 +50,11 @@ const SIZE_CLASS: Record<
 > = {
   sm: {
     value: 'text-lg font-bold',
-    label: 'text-[10px] text-[var(--ivory-muted)] font-display tracking-wide',
+    label: 'text-[11px] text-[var(--ivory-muted)] font-display tracking-wide',
   },
   md: {
     value: 'text-xl',
-    label: 'text-[10px] uppercase tracking-wider text-[var(--ivory-dim)]',
+    label: 'text-[11px] uppercase tracking-wider text-[var(--ivory-dim)]',
   },
   lg: {
     // 数值保持 text-xl（progress 单模块统计页原样），标签降为 text-xs 并加粗数值
