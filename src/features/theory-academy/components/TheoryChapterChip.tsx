@@ -71,7 +71,7 @@ export function TheoryChapterChip({
             />
           )}
           {optional && !completed && (
-            <span className="px-1.5 py-0.5 rounded-full border border-[var(--brass-deep)]/50 text-[11px] font-semibold text-[var(--brass-bright)]">
+            <span className="px-1.5 py-0.5 rounded-full border border-[var(--brass-deep)]/50 text-[11px] font-semibold text-[var(--brass-text)]">
               {t('theory.ladder.chapterStates.optional')}
             </span>
           )}
@@ -87,7 +87,7 @@ export function TheoryChapterChip({
               {t('theory.ladder.quizScore', { score })}
             </span>
           )}
-          <span className="text-[11px] font-numeric opacity-70 inline-flex items-center gap-1 shrink-0">
+          <span className="text-[11px] font-numeric text-[var(--ivory-muted)] inline-flex items-center gap-1 shrink-0">
             <Clock className="w-2.5 h-2.5" aria-hidden="true" />
             {chapter.duration.replace(/ ?(min|分钟)$/, '')}
           </span>

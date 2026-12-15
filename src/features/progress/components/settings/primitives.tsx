@@ -212,7 +212,7 @@ export function SegmentedControl<T extends string>({
             className={cn(
               'inline-flex h-9 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-sm px-2 text-xs font-semibold transition-colors max-md:min-h-11 sm:flex-none sm:px-3',
               active
-                ? 'bg-[var(--brass)] text-[var(--stable-ink)] shadow-sm'
+                ? 'bg-[var(--brass-fill)] text-[var(--brass-fill-ink)] shadow-sm'
                 : 'text-[var(--ivory-dim)] hover:bg-[var(--walnut-raised)] hover:text-[var(--ivory)]',
               FOCUS_RING,
             )}
