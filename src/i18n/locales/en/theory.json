@@ -359,6 +359,11 @@
     "allDone": "The whole 6-max supplement is read",
     "lockedHint": "Readable once its level is unlocked"
   },
+  "locked": {
+    "title": "\"{{chapter}}\" is locked",
+    "desc": "This chapter belongs to {{level}}. Finish the core chapters of {{previous}} first (completing the chapter quiz is enough — no score threshold).",
+    "chaptersTitle": "Core chapters left in {{previous}}"
+  },
   "mastery": {
     "title": "Mastery",
     "subtitle": "Derived from your first official quiz attempt; practice best is listed separately — a review hint only, never an unlock rule",

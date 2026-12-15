@@ -359,6 +359,11 @@
     "allDone": "6-max 补强已全部读完",
     "lockedHint": "所属级别解锁后可读"
   },
+  "locked": {
+    "title": "「{{chapter}}」尚未解锁",
+    "desc": "该章属于 {{level}}，需先完成 {{previous}} 的核心章节（完成章末小测即可，分数不设门槛）。",
+    "chaptersTitle": "{{previous}} 待完成的核心章节"
+  },
   "mastery": {
     "title": "掌握度",
     "subtitle": "按首次正式小测成绩统计；练习最佳单独列出，只作复习提示，不改变解锁",
