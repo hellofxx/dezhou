@@ -23,6 +23,7 @@ import { TheoryAssessmentCard } from './TheoryAssessmentCard';
 import { TheoryRecommendationCard } from './TheoryRecommendationCard';
 import { TheoryBookmarksPanel } from './TheoryBookmarksPanel';
 import { TheoryStudyTools } from './TheoryStudyTools';
+import { Button } from '@/shared/components/ui/button';
 
 export default function TheoryHome() {
   const { t } = useTranslation();
@@ -275,7 +276,7 @@ function PracticeBridge() {
       <SectionLabel as="h2" className="mb-2.5 px-1">
         {t('theory.bridge.title')}
       </SectionLabel>
-      <button
+      <Button variant="bare"
         type="button"
         onClick={() => navigate('/academy')}
         className="w-full text-left rounded-lg border border-[var(--walnut-border)] bg-gradient-to-b from-[var(--walnut)] to-[var(--felt-deep)] p-3.5 hover:border-[var(--brass)]/50 transition-colors group"
@@ -285,7 +286,7 @@ function PracticeBridge() {
           {t('theory.bridge.cta')}
           <ArrowRight className="w-3.5 h-3.5" />
         </span>
-      </button>
+      </Button>
     </motion.section>
   );
 }

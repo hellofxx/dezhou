@@ -17,6 +17,7 @@ import {
   getTheoryBibliographyEntries,
   getTheoryGlossaryTerms,
 } from './theoryOptionalSources';
+import { Button } from '@/shared/components/ui/button';
 
 type ToolMode = 'search' | 'glossary' | 'bibliography';
 
@@ -50,7 +51,7 @@ export function TheoryStudyTools() {
     <>
       <div role="group" aria-label={t('theory.search.title')} className="flex flex-wrap gap-2">
         {tools.map(({ mode: toolMode, label, Icon }) => (
-          <button
+          <Button variant="bare"
             key={toolMode}
             type="button"
             onClick={() => setMode(toolMode)}
@@ -58,7 +59,7 @@ export function TheoryStudyTools() {
           >
             <Icon className="w-3.5 h-3.5 text-[var(--brass-bright)]" aria-hidden="true" />
             {label}
-          </button>
+          </Button>
         ))}
       </div>
 

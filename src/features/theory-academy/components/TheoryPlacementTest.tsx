@@ -161,19 +161,19 @@ export function TheoryPlacementTest({ onExit, className }: TheoryPlacementTestPr
 
         <p className="text-xs text-[var(--ivory-muted)]">{t('theory.placement.disclaimer')}</p>
         <div className="flex flex-wrap items-center gap-3">
-          <button
+          <Button variant="bare"
             onClick={start}
             className={`inline-flex min-h-11 items-center gap-2 px-4 py-2 rounded-lg border border-[var(--walnut-border)] text-sm text-[var(--ivory-dim)] hover:text-[var(--ivory)] hover:border-[var(--brass)]/50 transition-colors ${FOCUS_RING}`}
           >
             {t('theory.placement.retake')}
-          </button>
+          </Button>
           {onExit && (
-            <button
+            <Button variant="bare"
               onClick={onExit}
               className={`inline-flex min-h-11 items-center gap-2 px-4 py-2 rounded-lg bg-[var(--walnut-raised)] text-sm text-[var(--ivory)] hover:opacity-90 transition-opacity ${FOCUS_RING}`}
             >
               {t('nav.backToTheoryMap')}
-            </button>
+            </Button>
           )}
         </div>
       </div>
@@ -218,7 +218,7 @@ export function TheoryPlacementTest({ onExit, className }: TheoryPlacementTestPr
           ))}
         </div>
 
-        <h3 className="font-display text-[17px] leading-snug text-[var(--ivory)]">
+        <h3 className="font-display text-base leading-snug text-[var(--ivory)]">
           {t(placementQuestionKey(question.id))}
         </h3>
 
@@ -286,12 +286,12 @@ export function TheoryPlacementTest({ onExit, className }: TheoryPlacementTestPr
           <ArrowRight className="w-4 h-4" aria-hidden="true" />
         </Button>
         {onExit && (
-          <button
+          <Button variant="bare"
             onClick={onExit}
             className={`inline-flex min-h-11 items-center gap-2 px-4 py-2 rounded-lg border border-[var(--walnut-border)] text-sm text-[var(--ivory-dim)] hover:text-[var(--ivory)] hover:border-[var(--brass)]/50 transition-colors ${FOCUS_RING}`}
           >
             {t('nav.backToTheoryMap')}
-          </button>
+          </Button>
         )}
       </div>
     </div>

@@ -79,7 +79,7 @@ export function TheoryBibliography({ entries }: TheoryBibliographyProps) {
                     )}
                     {related.length > 0 && (
                       <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
-                        <span className="text-[10px] uppercase tracking-[0.14em] text-[var(--ivory-muted)]">
+                        <span className="text-[11px] uppercase tracking-[0.14em] text-[var(--ivory-muted)]">
                           {t('theory.bibliography.citedIn')}
                         </span>
                         {related.map((chapter) => (

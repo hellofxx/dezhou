@@ -199,7 +199,7 @@ export function TheoryQuiz({ chapter, onComplete, onReview }: TheoryQuizProps) {
             <p className="text-xs text-[var(--ivory-muted)] font-numeric">
               {t('theory.quizProgress', { current: currentIndex + 1, total: orderedQuestions.length })}
             </p>
-            <button
+            <Button variant="bare"
               onClick={() => toggleFlagQuestion(question.id)}
               aria-label={flaggedQuestions.includes(question.id) ? t('theory.flaggedQuestion') : t('theory.flagQuestion')}
               className={cn(
@@ -211,9 +211,9 @@ export function TheoryQuiz({ chapter, onComplete, onReview }: TheoryQuizProps) {
               )}
             >
               <Flag className="w-4 h-4" />
-            </button>
+            </Button>
           </div>
-          <h3 className="font-display text-[17px] text-[var(--ivory)] mb-5 leading-snug">
+          <h3 className="font-display text-base text-[var(--ivory)] mb-5 leading-snug">
             {question.question}
           </h3>
 

@@ -66,7 +66,7 @@ export function TheorySupplementalCard({
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="text-[10px] text-[var(--ivory-dim)] font-numeric shrink-0">
+          <span className="text-[11px] text-[var(--ivory-dim)] font-numeric shrink-0">
             {t('theory.supplemental.progress', { done, total })}
           </span>
           <div className="h-1 flex-1 rounded-full bg-[var(--walnut-raised)] overflow-hidden">

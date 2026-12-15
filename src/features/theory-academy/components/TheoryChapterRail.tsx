@@ -68,7 +68,7 @@ export function TheoryChapterRail({
         isCurrent: chapter.id === currentChapterId,
         badge:
           chapter.supplemental === true ? (
-            <span className="shrink-0 rounded-full border border-[var(--brass-deep)]/50 px-1.5 py-0.5 text-[9px] font-semibold text-[var(--brass-text)]">
+            <span className="shrink-0 rounded-full border border-[var(--brass-deep)]/50 px-1.5 py-0.5 text-[11px] font-semibold text-[var(--brass-text)]">
               {t('theory.ladder.chapterStates.optional')}
             </span>
           ) : undefined,

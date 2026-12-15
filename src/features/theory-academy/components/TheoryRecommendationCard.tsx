@@ -73,7 +73,7 @@ export function TheoryRecommendationCard({
           {t('theory.recommendation.cta')}
           <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
         </Link>
-        <p className="text-[10px] text-[var(--ivory-dim)]">{resolveChapterSubtitle(t, chapter)}</p>
+        <p className="text-[11px] text-[var(--ivory-dim)]">{resolveChapterSubtitle(t, chapter)}</p>
       </div>
     </motion.section>
   );

@@ -20,6 +20,7 @@ import {
   resolveTheoryLevelUnlock,
 } from '../utils/titleKeys';
 import { TheoryChapterChip } from './TheoryChapterChip';
+import { Button } from '@/shared/components/ui/button';
 
 const TIER_LABEL_KEY: Record<TheoryTier, string> = {
   basic: 'theory.tierBasic',
@@ -183,7 +184,7 @@ export function TheoryLadder({
 
               {/* 行主体 */}
               <div className="flex-1 min-w-0 pb-1">
-                <button
+                <Button variant="bare"
                   type="button"
                   onClick={() => handleHeadClick(level, expanded)}
                   disabled={!unlocked}
@@ -204,20 +205,20 @@ export function TheoryLadder({
                       <div className="flex flex-wrap items-center gap-2 mb-0.5">
                         <span
                           className={cn(
-                            'inline-flex items-center px-1.5 py-0.5 rounded-full border text-[9px] font-semibold tracking-wide',
+                            'inline-flex items-center px-1.5 py-0.5 rounded-full border text-[11px] font-semibold tracking-wide',
                             TIER_CLASS[level.tier]
                           )}
                         >
                           {t(TIER_LABEL_KEY[level.tier])}
                         </span>
                         {credited && (
-                          <span className="inline-flex items-center gap-1 rounded-full border border-[var(--poker-info)]/40 bg-[var(--poker-info)]/12 px-1.5 py-0.5 text-[9px] font-semibold text-[var(--poker-info)]">
+                          <span className="inline-flex items-center gap-1 rounded-full border border-[var(--poker-info)]/40 bg-[var(--poker-info)]/12 px-1.5 py-0.5 text-[11px] font-semibold text-[var(--poker-info)]">
                             <Award className="w-2.5 h-2.5" aria-hidden="true" />
                             {t('theory.level.creditedBadge')}
                           </span>
                         )}
                         {allCompleted && (
-                          <span className="inline-flex items-center gap-1 text-[10px] text-[var(--poker-success)]">
+                          <span className="inline-flex items-center gap-1 text-[11px] text-[var(--poker-success)]">
                             <CheckCircle2 className="w-3 h-3" />
                             {t('theory.chapters')} · {t('theory.ladder.chapterDone', { done: completedInLevel, total: totalInLevel })}
                           </span>
@@ -239,10 +240,10 @@ export function TheoryLadder({
 
                       {unlocked && !allCompleted && (
                         <div className="mt-2.5 flex items-center gap-3">
-                          <span className="text-[10px] text-[var(--ivory-dim)] font-numeric shrink-0">
+                          <span className="text-[11px] text-[var(--ivory-dim)] font-numeric shrink-0">
                             {t('theory.ladder.chapterDone', { done: completedInLevel, total: totalInLevel })}
                           </span>
-                          <div className="h-1 flex-1 max-w-[160px] rounded-full bg-[var(--walnut-raised)] overflow-hidden">
+                          <div className="h-1 flex-1 max-w-40 rounded-full bg-[var(--walnut-raised)] overflow-hidden">
                             <div
                               className="h-full rounded-full bg-[var(--brass-bright)] transition-all"
                               style={{ width: `${progress}%` }}
@@ -261,7 +262,7 @@ export function TheoryLadder({
                       />
                     )}
                   </div>
-                </button>
+                </Button>
 
                 {/* 展开的章节 chips */}
                 {unlocked && expanded && (
@@ -289,7 +290,7 @@ export function TheoryLadder({
                     </ul>
 
                     {supplementalChapters.length > 0 && (
-                      <p className="mt-2 text-[10px] text-[var(--ivory-dim)] font-numeric">
+                      <p className="mt-2 text-[11px] text-[var(--ivory-dim)] font-numeric">
                         {t('theory.ladder.supplementalProgress', {
                           done: supplementalDone,
                           total: supplementalChapters.length,
@@ -307,7 +308,7 @@ export function TheoryLadder({
                         <ClipboardCheck className="w-3.5 h-3.5" aria-hidden="true" />
                         {t('theory.level.checkpointEntry')}
                         {checkpoint && (
-                          <span className="font-numeric text-[10px] text-[var(--ivory-muted)]">
+                          <span className="font-numeric text-[11px] text-[var(--ivory-muted)]">
                             {t('theory.checkpoint.bestScore', { score: checkpoint.bestScore })}
                           </span>
                         )}
@@ -315,14 +316,14 @@ export function TheoryLadder({
                     )}
 
                     {allCompleted && practiceTarget && (
-                      <button
+                      <Button variant="bare"
                         type="button"
                         onClick={() => navigate(practiceTarget, { state: theoryMapFrom() })}
                         className="mt-3 ml-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--brass-bright)] hover:underline"
                       >
                         <Swords className="w-3.5 h-3.5" />
                         {t('theory.ladder.applyPractice')}
-                      </button>
+                      </Button>
                     )}
                   </div>
                 )}

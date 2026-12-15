@@ -77,9 +77,9 @@ export function TheoryChapterBody({
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="walnut-panel rounded-lg border border-[var(--walnut-border)] p-6 pb-24 md:pb-6 max-w-3xl mx-auto"
+      className="panel p-6 pb-24 md:pb-6 max-w-3xl mx-auto"
     >
-      {/* 正文容器与 strategy-academy CourseView 完全一致（居中 max-w-3xl walnut-panel） */}
+      {/* 正文容器与 strategy-academy CourseView 完全一致（居中 max-w-3xl panel） */}
       <div className="space-y-6">
         {/* 单挑规则卡：正文之前的规则先行（仅 heads-up 章节，标准 / 短牌由组件自判返回 null） */}
         <TheoryVariantRuleCard chapter={chapter} />
@@ -103,7 +103,7 @@ export function TheoryChapterBody({
           }
           // 折叠头：§号 + 标题 + ChevronDown，点击仅本地展开（不写 store）
           return (
-            <button
+            <Button variant="bare"
               key={group.headingOrdinal}
               type="button"
               onClick={() => expandGroup(group.headingOrdinal)}
@@ -117,7 +117,7 @@ export function TheoryChapterBody({
                 {t(theoryContentKey(chapter.id, head.rawIndex), { defaultValue: head.section.content })}
               </span>
               <ChevronDown className="h-4 w-4 shrink-0 text-[var(--ivory-muted)]" aria-hidden="true" />
-            </button>
+            </Button>
           );
         })}
         {revealedCount < groups.length ? (
@@ -149,20 +149,20 @@ export function TheoryChapterBody({
       {chapterCompleted ? (
         // 已完成章节：免重考复习导航（返回目录/下一章）+ 可选重考（幂等，取历史最高分）
         <div className="pt-4 mt-2 border-t border-[var(--walnut-border)]/50 flex flex-col-reverse gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-          <button
+          <Button variant="bare"
             onClick={onBackToChapters}
             className={`inline-flex min-h-11 items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[var(--walnut-raised)] text-[var(--ivory)] text-sm hover:bg-[var(--walnut-raised)]/80 transition-colors ${FOCUS_RING}`}
           >
             <ArrowLeft className="w-4 h-4" />
             {backLabel ?? t('theory.chapterView.backToChapters')}
-          </button>
+          </Button>
           <div className="flex flex-wrap items-center gap-3">
-            <button
+            <Button variant="bare"
               onClick={onStartQuiz}
               className={`inline-flex min-h-11 items-center justify-center gap-2 px-4 py-2 rounded-lg border border-[var(--walnut-border)] text-[var(--ivory-dim)] text-sm hover:text-[var(--ivory)] hover:border-[var(--brass)]/50 transition-colors ${FOCUS_RING}`}
             >
               {t('theory.chapterView.retryQuiz')}
-            </button>
+            </Button>
             <NextChapterNav
               nextChapter={nextChapter}
               unlocked={nextChapterUnlocked}

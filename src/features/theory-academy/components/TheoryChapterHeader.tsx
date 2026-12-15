@@ -14,6 +14,7 @@ import {
   resolveTheoryLevelTitle,
 } from '../utils/titleKeys';
 import { resolveTheoryObjectives } from '../utils/contentKeys';
+import { Button } from '@/shared/components/ui/button';
 
 interface TheoryChapterHeaderProps {
   chapter: TheoryChapter;
@@ -100,7 +101,7 @@ export function TheoryChapterHeader({
             </span>
             <span
               className={cn(
-                'px-2 py-0.5 rounded text-[10px] font-semibold tracking-wide',
+                'px-2 py-0.5 rounded text-[11px] font-semibold tracking-wide',
                 difficulty < 0.35
                   ? 'bg-[var(--poker-success-bg)] text-[var(--poker-success)]'
                   : difficulty < 0.6
@@ -132,7 +133,7 @@ export function TheoryChapterHeader({
         {(onToggleBookmark || lastReviewed || reportSlot) && (
           <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[var(--ivory-muted)]">
             {onToggleBookmark && (
-              <button
+              <Button variant="bare"
                 type="button"
                 onClick={onToggleBookmark}
                 aria-pressed={bookmarked}
@@ -151,7 +152,7 @@ export function TheoryChapterHeader({
                   <Bookmark className="w-4 h-4" aria-hidden="true" />
                 )}
                 {bookmarked ? t('theory.bookmarks.remove') : t('theory.bookmarks.add')}
-              </button>
+              </Button>
             )}
             {lastReviewed && (
               <span className="font-numeric">

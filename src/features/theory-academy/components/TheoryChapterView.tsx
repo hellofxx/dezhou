@@ -28,6 +28,7 @@ import { ContentIssueReport } from './ContentIssueReport';
 import { getChapterLastReviewed } from './theoryOptionalSources';
 import { resolveTheoryLevelTitle } from '../utils/titleKeys';
 import { buildTheoryReviewItems } from '../utils/theorySrs';
+import { Button } from '@/shared/components/ui/button';
 
 /**
  * 理论章节页：URL 直达门禁（所属 Level 未解锁则重定向回主页）+ 讲解 + 章末小测。
@@ -183,14 +184,14 @@ export default function TheoryChapterView() {
           }
         >
         {/* Breadcrumb */}
-        <button
+        <Button variant="bare"
           onClick={() => navigate(back.to)}
           aria-label={t(back.labelKey)}
           className={`inline-flex min-h-11 items-center gap-1.5 px-2 rounded text-xs text-[var(--ivory-muted)] hover:text-[var(--ivory)] transition-colors ${FOCUS_RING}`}
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           {t(back.labelKey)} · {level.icon} {resolveTheoryLevelTitle(t, level)}
-        </button>
+        </Button>
 
         {isTransitioning || !contentReady ? (
           <div className="panel">

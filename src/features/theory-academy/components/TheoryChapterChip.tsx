@@ -4,6 +4,7 @@ import { cn } from '@/shared/utils/cn';
 import { FOCUS_RING } from '@/shared/components/ui/focusRing';
 import type { TheoryChapterSummary } from '../types';
 import { resolveChapterTitle } from '../utils/titleKeys';
+import { Button } from '@/shared/components/ui/button';
 
 interface TheoryChapterChipProps {
   chapter: TheoryChapterSummary;
@@ -44,7 +45,7 @@ export function TheoryChapterChip({
 
   return (
     <li className="flex items-center gap-1">
-      <button
+      <Button variant="bare"
         type="button"
         onClick={onOpen}
         aria-label={`${stateLabel} · ${title}`}
@@ -70,7 +71,7 @@ export function TheoryChapterChip({
             />
           )}
           {optional && !completed && (
-            <span className="px-1.5 py-0.5 rounded-full border border-[var(--brass-deep)]/50 text-[9px] font-semibold text-[var(--brass-bright)]">
+            <span className="px-1.5 py-0.5 rounded-full border border-[var(--brass-deep)]/50 text-[11px] font-semibold text-[var(--brass-bright)]">
               {t('theory.ladder.chapterStates.optional')}
             </span>
           )}
@@ -86,14 +87,14 @@ export function TheoryChapterChip({
               {t('theory.ladder.quizScore', { score })}
             </span>
           )}
-          <span className="text-[9px] font-numeric opacity-70 inline-flex items-center gap-1 shrink-0">
+          <span className="text-[11px] font-numeric opacity-70 inline-flex items-center gap-1 shrink-0">
             <Clock className="w-2.5 h-2.5" aria-hidden="true" />
             {chapter.duration.replace(/ ?(min|分钟)$/, '')}
           </span>
         </span>
-      </button>
+      </Button>
       {onToggleBookmark && (
-        <button
+        <Button variant="bare"
           type="button"
           onClick={onToggleBookmark}
           aria-pressed={bookmarked}
@@ -111,7 +112,7 @@ export function TheoryChapterChip({
           ) : (
             <Bookmark className="w-3.5 h-3.5" aria-hidden="true" />
           )}
-        </button>
+        </Button>
       )}
     </li>
   );

@@ -154,21 +154,21 @@ export function TheoryCalcDrill({ chapterId }: { chapterId: string }) {
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <button
+                  <Button variant="bare"
                     type="button"
                     onClick={() => handleCheck(index, drill)}
                     className={`inline-flex min-h-11 items-center rounded-lg bg-[var(--brass-bright)] px-4 py-2 text-sm font-semibold text-[var(--felt-deep)] hover:opacity-90 transition-opacity ${FOCUS_RING}`}
                   >
                     {t('theory.drill.submit')}
-                  </button>
-                  <button
+                  </Button>
+                  <Button variant="bare"
                     type="button"
                     onClick={() => handleReroll(index)}
                     className={`inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-[var(--walnut-border)] px-3 py-2 text-sm text-[var(--ivory-dim)] hover:border-[var(--brass)]/50 hover:text-[var(--ivory)] transition-colors ${FOCUS_RING}`}
                   >
                     <RotateCw className="w-3.5 h-3.5" />
                     {t('theory.drill.nextProblem')}
-                  </button>
+                  </Button>
                 </div>
               </div>
 

@@ -290,7 +290,7 @@ export function TheoryCheckpoint({ levelId, onExit, className }: TheoryCheckpoin
             {t('theory.checkpoint.questionOf', { current: currentIndex + 1, total: questions.length })}
           </p>
         </div>
-        <h3 className="font-display text-[17px] leading-snug text-[var(--ivory)]">
+        <h3 className="font-display text-base leading-snug text-[var(--ivory)]">
           {question.question.question}
         </h3>
         <div className="space-y-2.5">

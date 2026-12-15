@@ -88,7 +88,7 @@ export function TheorySectionRenderer({
         section.data,
         <div className="rounded-lg border border-[var(--warning)]/30 bg-[var(--warning)]/10 p-4 flex items-start gap-3">
           <AlertTriangle className="w-5 h-5 text-[var(--warning)] shrink-0 mt-0.5" />
-          <p className="text-sm text-[var(--ivory-dim)] leading-relaxed whitespace-pre-line">{content}</p>
+          <p className="content-copy">{content}</p>
         </div>,
       );
 
@@ -135,7 +135,7 @@ export function TheorySectionRenderer({
     default:
       return withRichBlock(
         section.data,
-        <p className="text-sm text-[var(--ivory-dim)] leading-relaxed whitespace-pre-line max-w-3xl">
+        <p className="content-copy max-w-3xl">
           {content}
         </p>,
       );

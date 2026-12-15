@@ -6,6 +6,7 @@ import { FOCUS_RING } from '@/shared/components/ui/focusRing';
 import type { TheoryChapter, TheoryChapterSummary, TheoryLevelInfo } from '../types';
 import { PracticeBridgeCard } from './PracticeBridgeCard';
 import { NextChapterNav } from './NextChapterNav';
+import { Button } from '@/shared/components/ui/button';
 
 interface TheoryChapterDoneProps {
   result: { score: number; correct: number; total: number } | null;
@@ -78,21 +79,21 @@ export function TheoryChapterDone({
       <div className="panel flex flex-col-reverse gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-2">
           {/* 单一来源感知返回（原「回到课程枢纽」直链与「返回目录」双返回已收敛） */}
-          <button
+          <Button variant="bare"
             onClick={onBackToChapters}
             className={`inline-flex min-h-11 items-center justify-center sm:justify-start gap-2 px-4 py-2 rounded-lg bg-[var(--walnut-raised)] text-[var(--ivory)] text-sm hover:bg-[var(--walnut-raised)]/80 transition-colors ${FOCUS_RING}`}
           >
             <ArrowLeft className="w-4 h-4" />
             {backLabel ?? t('theory.chapterView.backToChapters')}
-          </button>
+          </Button>
         </div>
         <div className="flex flex-wrap items-center gap-3">
-          <button
+          <Button variant="bare"
             onClick={onRetry}
             className={`inline-flex min-h-11 items-center justify-center gap-2 px-4 py-2 rounded-lg border border-[var(--walnut-border)] text-[var(--ivory-dim)] text-sm hover:text-[var(--ivory)] hover:border-[var(--brass)]/50 transition-colors ${FOCUS_RING}`}
           >
             {t('theory.retryQuiz')}
-          </button>
+          </Button>
           <NextChapterNav
             nextChapter={nextChapter}
             unlocked={nextChapterUnlocked}

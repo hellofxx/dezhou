@@ -10,6 +10,8 @@ import { theoryMapFrom } from '@/shared/utils/courseBack';
 import type { TheoryChapterSummary, TheoryGlossaryTerm } from '../types';
 import { findChapterSummaryById, findLevelSummaryByChapterId } from '../utils/theoryMeta';
 import { resolveChapterTitle } from '../utils/titleKeys';
+import { Button } from '@/shared/components/ui/button';
+import { Input } from '@/shared/components/ui/input';
 
 /** 术语类别（与 theory.glossary.categories.* 一一对应） */
 export type GlossaryCategory = 'math' | 'preflop' | 'postflop' | 'psychology' | 'other';
@@ -109,7 +111,7 @@ export function TheoryGlossary({
           className="w-4 h-4 text-[var(--ivory-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
           aria-hidden="true"
         />
-        <input
+        <Input
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
@@ -123,7 +125,7 @@ export function TheoryGlossary({
         {(['all', ...GLOSSARY_CATEGORIES] as const).map((key) => {
           const active = category === key;
           return (
-            <button
+            <Button variant="bare"
               key={key}
               type="button"
               aria-pressed={active}
@@ -139,7 +141,7 @@ export function TheoryGlossary({
               {key === 'all'
                 ? t('theory.glossary.allCategories')
                 : t(`theory.glossary.categories.${key}`)}
-            </button>
+            </Button>
           );
         })}
       </div>
@@ -167,7 +169,7 @@ export function TheoryGlossary({
                   </p>
                   {item.related.length > 0 && (
                     <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
-                      <span className="text-[10px] uppercase tracking-[0.14em] text-[var(--ivory-muted)]">
+                      <span className="text-[11px] uppercase tracking-[0.14em] text-[var(--ivory-muted)]">
                         {t('theory.glossary.relatedChapters')}
                       </span>
                       {item.related.map((chapter) => (

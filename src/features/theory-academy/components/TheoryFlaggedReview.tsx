@@ -21,6 +21,7 @@ import {
   resolveFlaggedQuestionText,
   type FlaggedReviewEntry,
 } from '../utils/flaggedReviewModel';
+import { Button } from '@/shared/components/ui/button';
 
 /**
  * 疑难标记复习清单页（/theory/review）：
@@ -57,14 +58,14 @@ export default function TheoryFlaggedReview() {
   return (
     <div className="h-full overflow-auto">
       <div className="py-6 space-y-5">
-        <button
+        <Button variant="bare"
           onClick={() => navigate('/theory')}
           aria-label={t('theory.flagged.backAria')}
           className={`inline-flex min-h-11 items-center gap-1.5 px-2 rounded text-xs text-[var(--ivory-muted)] hover:text-[var(--ivory)] transition-colors ${FOCUS_RING}`}
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           {t('nav.backToTheoryMap')}
-        </button>
+        </Button>
 
         <motion.div
           initial={{ opacity: 0, y: -8 }}
@@ -145,7 +146,7 @@ function FlaggedRow({
           {t('theory.flagged.gotoChapter')}
           <ArrowRight className="w-3.5 h-3.5" />
         </Link>
-        <button
+        <Button variant="bare"
           onClick={() => onUnflag(entry.questionId)}
           aria-label={t('theory.flagged.unflagAria', { question: questionText })}
           className={cn(
@@ -157,7 +158,7 @@ function FlaggedRow({
         >
           <FlagOff className="w-3.5 h-3.5" />
           {t('theory.flagged.unflag')}
-        </button>
+        </Button>
       </div>
     </article>
   );

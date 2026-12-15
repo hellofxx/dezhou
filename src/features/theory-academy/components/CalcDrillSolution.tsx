@@ -44,7 +44,7 @@ export function CalcDrillSolution({ drill }: { drill: CalcDrill }) {
                 className={
                   step.kind === 'formula'
                     ? 'text-[var(--ivory-dim)]'
-                    : 'font-mono text-[var(--ivory)]'
+                    : 'font-numeric text-[var(--ivory)]'
                 }
               >
                 {step.text}

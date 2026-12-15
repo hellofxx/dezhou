@@ -22,7 +22,7 @@ import type {
  *   （ARIA in HTML 不允许 td 承载可访问名）
  * - 只读：不接交互回调、不写 store；不渲染 h1（页面标题由布局持有）
  * - 宽度：表格与矩阵容器均 overflow-x-auto（窄屏内滚动）；矩阵 table-fixed +
- *   单元格 11px / min-w-[26px]（D3：数据本体可读，375px 下容器微滚、页面不溢出）
+ *   单元格 11px / min-w-6.5（D3：数据本体可读，375px 下容器微滚、页面不溢出）
  */
 
 interface TheoryRichBlockProps {
@@ -97,7 +97,7 @@ function TheoryTableBlock({ data }: { data: TheoryTableBlockData }) {
     <figure className="rounded-lg border border-[var(--walnut-border)] bg-[var(--felt-deep)]/60 p-3">
       <BlockHeading icon={Table2} label={t('theory.block.table')} />
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[280px] border-collapse text-left">
+        <table className="w-full min-w-70 border-collapse text-left">
           {data.captionKey && (
             <caption className="caption-top text-left text-[11px] text-[var(--ivory-muted)] pb-1">
               {t(data.captionKey, { defaultValue: data.captionKey })}
@@ -164,7 +164,7 @@ function TheoryRangeMatrixBlock({ data }: { data: TheoryRangeMatrixBlockData }) 
                     <td
                       key={colRank}
                       className={cn(
-                        'text-center align-middle font-mono text-[11px] min-w-[26px] leading-none py-[3px]',
+                        'text-center align-middle font-mono text-[11px] min-w-6.5 leading-none py-1',
                         weight > 0 ? ACTION_CLASS[action] : 'text-[var(--ivory-dim)]/35',
                       )}
                       style={
@@ -187,7 +187,7 @@ function TheoryRangeMatrixBlock({ data }: { data: TheoryRangeMatrixBlockData }) 
       </div>
       {usedActions.length > 0 && (
         <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span className="text-[10px] uppercase tracking-[0.16em] text-[var(--ivory-muted)]">
+          <span className="text-[11px] uppercase tracking-[0.16em] text-[var(--ivory-muted)]">
             {t('theory.block.legend')}
           </span>
           {usedActions.map((action) => (
@@ -264,12 +264,12 @@ function DecisionTreeNode({
   return (
     <li className="text-sm text-[var(--ivory-dim)]">
       {conditionKey && (
-        <span className="block text-[10px] uppercase tracking-[0.14em] text-[var(--brass-text)] mb-0.5">
+        <span className="block text-[11px] uppercase tracking-[0.14em] text-[var(--brass-text)] mb-0.5">
           {resolveToken(t, conditionKey)}
         </span>
       )}
       <span className="inline-flex items-start gap-1.5">
-        <span aria-hidden="true" className="mt-[7px] w-1.5 h-1.5 rounded-full bg-[var(--brass)] shrink-0" />
+        <span aria-hidden="true" className="mt-2 w-1.5 h-1.5 rounded-full bg-[var(--brass)] shrink-0" />
         <span className="leading-relaxed">{resolveToken(t, node.labelKey)}</span>
       </span>
       {branches.length > 0 && (
