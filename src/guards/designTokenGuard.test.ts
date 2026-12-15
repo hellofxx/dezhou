@@ -62,3 +62,31 @@ describe('设计 token 守卫（防霓虹色板回流）', () => {
     expect(findViolations(ARBITRARY_PURE_HEX)).toEqual([]);
   });
 });
+
+/** 数据 / 常量 / 类型层禁止 hex 颜色字面量（应使用 CSS 令牌字符串）；poker.ts 牌面物理色白名单 */
+const DATA_COLOR_ALLOWLIST = ['../shared/constants/poker.ts'];
+const DATA_COLOR_FILES = Object.entries(SOURCE_FILES).filter(
+  ([path]) =>
+    !/\.test\.(ts|tsx)$/.test(path)
+    && /(^|\/)(data|constants|types)\//.test(path)
+    && !/(^|\/)(lessons|levels)\//.test(path),
+);
+
+describe('数据层色板守卫（禁止 hex 字面量）', () => {
+  it('扫描面有效：覆盖 data / constants / types 源文件', () => {
+    expect(DATA_COLOR_FILES.length).toBeGreaterThan(20);
+    expect(DATA_COLOR_FILES.map(([p]) => p)).toContain('../shared/types/elo.ts');
+  });
+
+  it('数据层不得出现硬编码 hex 色值（牌面物理色白名单除外）', () => {
+    const violations: string[] = [];
+    for (const [path, content] of DATA_COLOR_FILES) {
+      if (DATA_COLOR_ALLOWLIST.includes(path)) continue;
+      content.split('\n').forEach((line, i) => {
+        const matches = line.match(/#[0-9a-fA-F]{6}\b/g);
+        if (matches) violations.push(`${path}:${i + 1} → ${matches.join(', ')}`);
+      });
+    }
+    expect(violations).toEqual([]);
+  });
+});

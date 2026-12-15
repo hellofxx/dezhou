@@ -29,71 +29,7 @@ const SRC_DIR = fileURLToPath(new URL('../', import.meta.url));
 const ROOT = path.resolve(SRC_DIR, '..');
 
 /** 逐文件 sub-11px 出现次数基线（实测 inventory 生成；只降不升，低于实测须同步下调） */
-const BASELINE: Readonly<Record<string, number>> = {
-  'src/features/gto-simulator/components/ActionSelector.tsx': 4,
-  'src/features/gto-simulator/components/DecisionTree.tsx': 6,
-  'src/features/gto-simulator/components/GTOSessionPage.tsx': 1,
-  'src/features/gto-simulator/components/StrategyMatrix.tsx': 2,
-  'src/features/hand-history/components/ActionLog.tsx': 1,
-  'src/features/hand-history/components/GtoDeviationPanel.tsx': 3,
-  'src/features/hand-history/components/HandHistoryList.tsx': 2,
-  'src/features/hand-history/components/HandStatsPanel.tsx': 1,
-  'src/features/hand-history/components/PlayerSeats.tsx': 1,
-  'src/features/hand-history/components/StreetTimeline.tsx': 1,
-  'src/features/help-center/components/HelpArticle.tsx': 1,
-  'src/features/help-center/components/HelpHero.tsx': 1,
-  'src/features/progress/components/achievement/AchievementBadges.tsx': 2,
-  'src/features/progress/components/achievement/AchievementWall.tsx': 2,
-  'src/features/progress/components/achievement/Leaderboard.tsx': 1,
-  'src/features/progress/components/dashboard/ModuleGrid.tsx': 2,
-  'src/features/progress/components/dashboard/ModuleStatsPanel.tsx': 1,
-  'src/features/progress/components/path/JourneyHome.tsx': 1,
-  'src/features/progress/components/path/JourneyTrack.tsx': 1,
-  'src/features/progress/components/replay/ProgressReplay.tsx': 4,
-  'src/features/progress/components/replay/RecentTrainingPanel.tsx': 1,
-  'src/features/progress/components/settings/GameVariantSelector.tsx': 3,
-  'src/features/progress/components/srs/ReviewSession.tsx': 3,
-  'src/features/progress/components/srs/SpacedRepetitionPanel.tsx': 4,
-  'src/features/progress/components/streak/StreakRail.tsx': 4,
-  'src/features/progress/components/training/DailyGoalCard.tsx': 1,
-  'src/features/progress/components/training/DailyTrainingPlan.tsx': 3,
-  'src/features/puzzle-trainer/components/PuzzleCard.tsx': 1,
-  'src/features/puzzle-trainer/components/PuzzleCardChrome.tsx': 1,
-  'src/features/puzzle-trainer/components/PuzzleCardFeedback.tsx': 2,
-  'src/features/puzzle-trainer/components/PuzzleHome.tsx': 3,
-  'src/features/range-trainer/components/QuizTimer.tsx': 1,
-  'src/features/range-trainer/components/RangeGrid.tsx': 2,
-  'src/features/strategy-academy/components/AcademyHome.tsx': 1,
-  'src/features/strategy-academy/components/BasicsIntro.tsx': 1,
-  'src/features/strategy-academy/components/ConceptGraphView.tsx': 1,
-  'src/features/strategy-academy/components/CourseDoneView.tsx': 1,
-  'src/features/strategy-academy/components/HandExample.tsx': 4,
-  'src/features/strategy-academy/components/hub/CourseHubHeader.tsx': 1,
-  'src/features/strategy-academy/components/hub/CourseStageCard.tsx': 3,
-  'src/features/strategy-academy/components/LearningTracksView.tsx': 2,
-  'src/features/strategy-academy/components/LessonIntroCard.tsx': 1,
-  'src/features/strategy-academy/components/LevelLadder.tsx': 4,
-  'src/features/strategy-academy/components/PracticeDrill.tsx': 4,
-  'src/features/strategy-academy/components/PredictionPrompt.tsx': 1,
-  'src/features/theory-academy/components/TheoryBibliography.tsx': 1,
-  'src/features/theory-academy/components/TheoryChapterChip.tsx': 2,
-  'src/features/theory-academy/components/TheoryChapterHeader.tsx': 1,
-  'src/features/theory-academy/components/TheoryChapterRail.tsx': 1,
-  'src/features/theory-academy/components/TheoryGlossary.tsx': 1,
-  'src/features/theory-academy/components/TheoryLadder.tsx': 6,
-  'src/features/theory-academy/components/TheoryRecommendationCard.tsx': 1,
-  'src/features/theory-academy/components/TheoryResume.tsx': 1,
-  'src/features/theory-academy/components/TheoryRichBlock.tsx': 2,
-  'src/features/theory-academy/components/TheorySupplementalCard.tsx': 1,
-  'src/layouts/AppLayout.tsx': 3,
-  'src/layouts/SidebarFooter.tsx': 1,
-  'src/shared/components/academy/AcademySearchShell.tsx': 1,
-  'src/shared/components/academy/AcademyStudyRail.tsx': 1,
-  'src/shared/components/data-display/StatCard.tsx': 2,
-  'src/shared/components/data-display/StatPair.tsx': 1,
-  'src/shared/components/feedback/ComparisonView.tsx': 2,
-  'src/shared/components/quiz/QuizCard.tsx': 1,
-};
+const BASELINE: Readonly<Record<string, number>> = {};
 
 /** `text-[Npx]` / `!text-[Npx]`（含 md: / hover: 等前缀，子串匹配天然覆盖） */
 const FONT_SIZE_RE = /!?text-\[(\d+(?:\.\d+)?)px\]/g;
@@ -134,9 +70,9 @@ describe('功能微文字字号下限棘轮（只降不升）', () => {
     if (count > 0) actual.set(file, count);
   }
 
-  it('扫描面自检：覆盖源码 tsx 文件且基线非空', () => {
+  it('扫描面自检：覆盖源码 tsx 文件且基线已清零', () => {
     expect(files.length).toBeGreaterThan(200);
-    expect(Object.keys(BASELINE).length).toBeGreaterThan(50);
+    expect(Object.keys(BASELINE)).toHaveLength(0);
   });
 
   it('任一文件不得超过基线；未登记的新文件不得出现 sub-11px', () => {

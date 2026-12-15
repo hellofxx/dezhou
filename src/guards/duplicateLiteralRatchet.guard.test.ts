@@ -62,6 +62,18 @@ const GROUPS: readonly LiteralGroup[] = [
     reason: '平铺主 CTA 已收敛到 Button default（V1）；新增即失败',
   },
   {
+    name: 'legacy-walnut-panel',
+    pattern: /walnut-panel/g,
+    baseline: 0,
+    reason: '面板统一走 .panel；木纹表面仅保留 .walnut-surface 单源',
+  },
+  {
+    name: 'repeated-copy-block',
+    pattern: /text-sm text-\[var\(--ivory-dim\)\] leading-relaxed whitespace-pre-line/g,
+    baseline: 0,
+    reason: '课程正文段落统一走 .content-copy 单源',
+  },
+  {
     name: 'stat-box',
     pattern: /rounded-lg bg-\[var\(--walnut-raised\)\] p-4/g,
     baseline: 0,

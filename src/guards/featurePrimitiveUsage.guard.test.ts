@@ -27,96 +27,7 @@ const SRC_DIR = fileURLToPath(new URL('../', import.meta.url));
 const FEATURES_DIR = path.join(SRC_DIR, 'features');
 
 /** 逐文件裸控件出现次数基线（2026-12-11 实测 inventory；只降不升，低于实测须同步下调） */
-const BASELINE: Readonly<Record<string, number>> = {
-  'src/features/gto-simulator/components/ActionSelector.tsx': 6,
-  'src/features/gto-simulator/components/GTOSimulatorHome.tsx': 3,
-  'src/features/gto-simulator/components/ScenarioSetup.tsx': 10,
-  'src/features/gto-simulator/components/SpotTrainer.tsx': 2,
-  'src/features/hand-history/components/ActionLog.tsx': 1,
-  'src/features/hand-history/components/AnnotationPanel.tsx': 3,
-  'src/features/hand-history/components/HandHistoryList.tsx': 6,
-  'src/features/hand-history/components/HandImporter.tsx': 2,
-  'src/features/hand-history/components/HandReplayPage.tsx': 1,
-  'src/features/hand-history/components/HandReplayer.tsx': 5,
-  'src/features/hand-history/components/StreetTimeline.tsx': 1,
-  'src/features/help-center/components/FaqAccordion.tsx': 1,
-  'src/features/onboarding/components/GoalSettingStep.tsx': 1,
-  'src/features/onboarding/components/PlacementTestStep.tsx': 1,
-  'src/features/onboarding/components/WelcomeStep.tsx': 2,
-  'src/features/pot-odds/components/DrawsReference.tsx': 1,
-  'src/features/pot-odds/components/EVCalculator.tsx': 1,
-  'src/features/pot-odds/components/OddsCalculator.tsx': 4,
-  'src/features/pot-odds/components/PotOddsPage.tsx': 2,
-  'src/features/pot-odds/components/PotSizeInput.tsx': 2,
-  'src/features/progress/components/achievement/AchievementWall.tsx': 1,
-  'src/features/progress/components/achievement/DailyChallenge.tsx': 1,
-  'src/features/progress/components/achievement/Leaderboard.tsx': 1,
-  'src/features/progress/components/dashboard/ModuleGrid.tsx': 2,
-  'src/features/progress/components/replay/ProgressOverview.tsx': 3,
-  'src/features/progress/components/replay/ProgressPage.tsx': 1,
-  'src/features/progress/components/replay/RecentTrainingPanel.tsx': 1,
-  'src/features/progress/components/settings/GameVariantSelector.tsx': 2,
-  'src/features/progress/components/settings/MoodTracker.tsx': 1,
-  'src/features/progress/components/settings/primitives.tsx': 3,
-  'src/features/progress/components/settings/sections/CoachSection.tsx': 1,
-  'src/features/progress/components/settings/sections/DataSection.tsx': 1,
-  'src/features/progress/components/srs/ReviewSession.tsx': 7,
-  'src/features/progress/components/srs/SpacedRepetitionPanel.tsx': 1,
-  'src/features/progress/components/stats/VariantEloOverview.tsx': 1,
-  'src/features/progress/components/training/DailyTrainingPlan.tsx': 4,
-  'src/features/progress/components/training/FeltArena.tsx': 1,
-  'src/features/puzzle-trainer/components/ActionBoard.tsx': 1,
-  'src/features/puzzle-trainer/components/PuzzleHome.tsx': 3,
-  'src/features/range-trainer/components/RangeTrainerHome.tsx': 2,
-  'src/features/range-trainer/components/TrainingSession.tsx': 1,
-  'src/features/strategy-academy/components/AcademyHome.tsx': 1,
-  'src/features/strategy-academy/components/BasicsIntro.tsx': 3,
-  'src/features/strategy-academy/components/CertificationResultView.tsx': 2,
-  'src/features/strategy-academy/components/CheckpointResultView.tsx': 1,
-  'src/features/strategy-academy/components/ConceptGraph.tsx': 2,
-  'src/features/strategy-academy/components/ConceptGraphView.tsx': 1,
-  'src/features/strategy-academy/components/CourseDoneSlip.tsx': 1,
-  'src/features/strategy-academy/components/CourseDoneView.tsx': 4,
-  'src/features/strategy-academy/components/CourseLockedView.tsx': 1,
-  'src/features/strategy-academy/components/EVCalculator.tsx': 3,
-  'src/features/strategy-academy/components/LearningTracksView.tsx': 3,
-  'src/features/strategy-academy/components/LessonBookmarkButton.tsx': 1,
-  'src/features/strategy-academy/components/LessonQuiz.tsx': 1,
-  'src/features/strategy-academy/components/LessonUnitSection.tsx': 1,
-  'src/features/strategy-academy/components/LevelCertification.tsx': 2,
-  'src/features/strategy-academy/components/LevelCheckpointPage.tsx': 3,
-  'src/features/strategy-academy/components/LevelLadder.tsx': 4,
-  'src/features/strategy-academy/components/MDFVisualizer.tsx': 3,
-  'src/features/strategy-academy/components/MdfComparisonTable.tsx': 3,
-  'src/features/strategy-academy/components/PlacementTestPage.tsx': 1,
-  'src/features/strategy-academy/components/PracticeDrill.tsx': 1,
-  'src/features/strategy-academy/components/PredictionPrompt.tsx': 3,
-  'src/features/strategy-academy/components/QuickDrill.tsx': 1,
-  'src/features/strategy-academy/components/SectionNav.tsx': 1,
-  'src/features/strategy-academy/components/StrategyBookmarksPage.tsx': 1,
-  'src/features/strategy-academy/components/StrategySearchPage.tsx': 1,
-  'src/features/strategy-academy/components/VariantToggle.tsx': 1,
-  'src/features/strategy-academy/components/drills/ChoiceDrillRenderer.tsx': 1,
-  'src/features/strategy-academy/components/drills/HandRankingDrill.tsx': 1,
-  'src/features/strategy-academy/components/drills/OpponentDrill.tsx': 2,
-  'src/features/strategy-academy/components/drills/OutsDrill.tsx': 1,
-  'src/features/strategy-academy/components/drills/PositionDrill.tsx': 1,
-  'src/features/strategy-academy/components/drills/PotOddsDrill.tsx': 1,
-  'src/features/strategy-academy/components/hub/CourseStageCard.tsx': 1,
-  'src/features/theory-academy/components/TheoryCalcDrill.tsx': 2,
-  'src/features/theory-academy/components/TheoryChapterBody.tsx': 3,
-  'src/features/theory-academy/components/TheoryChapterChip.tsx': 2,
-  'src/features/theory-academy/components/TheoryChapterDone.tsx': 2,
-  'src/features/theory-academy/components/TheoryChapterHeader.tsx': 1,
-  'src/features/theory-academy/components/TheoryChapterView.tsx': 1,
-  'src/features/theory-academy/components/TheoryFlaggedReview.tsx': 2,
-  'src/features/theory-academy/components/TheoryGlossary.tsx': 2,
-  'src/features/theory-academy/components/TheoryHome.tsx': 1,
-  'src/features/theory-academy/components/TheoryLadder.tsx': 2,
-  'src/features/theory-academy/components/TheoryPlacementTest.tsx': 3,
-  'src/features/theory-academy/components/TheoryQuiz.tsx': 1,
-  'src/features/theory-academy/components/TheoryStudyTools.tsx': 1,
-};
+const BASELINE: Readonly<Record<string, number>> = {};
 
 const RAW_CONTROL = /<(button|input|textarea|select)\b/g;
 
@@ -152,11 +63,12 @@ describe('feature 层裸控件棘轮（只降不升）', () => {
     if (count > 0) actual.set(repoRelative(full), count);
   }
 
-  it('扫描面自检：覆盖全部 feature 组件源文件', () => {
+  it('扫描面自检：覆盖全部 feature 组件源文件且裸控件已清零', () => {
     expect(files.length, 'feature 扫描面过小，疑似路径失效').toBeGreaterThanOrEqual(MIN_SCANNED_FILES);
-    const keys = [...actual.keys()];
-    expect(keys).toContain('src/features/strategy-academy/components/SectionNav.tsx');
-    expect(keys).toContain('src/features/theory-academy/components/TheoryChapterBody.tsx');
+    const names = files.map((full) => toPosix(full));
+    expect(names.some((full) => full.endsWith('SectionNav.tsx'))).toBe(true);
+    expect(names.some((full) => full.endsWith('TheoryChapterBody.tsx'))).toBe(true);
+    expect([...actual.keys()], 'feature 层裸控件应全部改用 shared/ui 基础件').toEqual([]);
   });
 
   it('基线卫生：登记条目必须指向真实存在且仍有裸控件的文件', () => {

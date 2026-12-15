@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { readCssSources } from '../test-utils/cssSources';
@@ -18,20 +19,7 @@ const CSS = readCssSources(CSS_ENTRY).css.replace(/\/\*[\s\S]*?\*\//g, '');
 
 /** 允许保留的 light 组件级选择器（不含裸 token 块 html[data-theme="light"] {） */
 const ALLOWED_LIGHT_SELECTORS = [
-  '.concept-card',
-  '.concept-card-body',
-  '.faq-item',
-  '.faq-item.open',
-  '.faq-item:hover',
-  '.faq-item-panel',
   '.felt-ambient',
-  '.first-visit-banner',
-  '.module-card',
-  '.puzzle-card',
-  '.quick-path-node-num',
-  '.rec-item',
-  '.rp-metric',
-  '.streak-rail',
   'body::after',
   'body::before',
 ].sort();
@@ -60,7 +48,7 @@ describe('light 主题组件补丁守卫（白天牌室）', () => {
   it('扫描自检：CSS 与 light 选择器数量有效', () => {
     expect(CSS.length).toBeGreaterThan(5000);
     const selectors = normalizedLightSelectors();
-    expect(selectors.length, 'light 选择器解析失效').toBeGreaterThanOrEqual(15);
+    expect(selectors.length, 'light 选择器解析失效').toBeGreaterThanOrEqual(3);
   });
 
   it('light 组件级选择器与白名单完全一致（新增补丁必须先登记）', () => {
@@ -102,4 +90,21 @@ describe('light 主题组件补丁守卫（白天牌室）', () => {
     expect(gradientDefinitions.length, 'hero 渐变需要 :root 与 light 两侧定义').toBeGreaterThanOrEqual(2);
     expect(questionDefinitions.length, 'question card 渐变需要 :root 与 light 两侧定义').toBeGreaterThanOrEqual(2);
   });
+
+  it('theme-color literals stay in sync with --felt-deep tokens (dark / light)', () => {
+    const rootTokens = readFileSync(new URL('../styles/tokens.css', import.meta.url), 'utf8');
+    const lightTokens = readFileSync(new URL('../styles/light-theme.css', import.meta.url), 'utf8');
+    const rootFelt = /--felt-deep:\s*(#[0-9a-fA-F]{6})/.exec(rootTokens)?.[1];
+    const lightFelt = /--felt-deep:\s*(#[0-9a-fA-F]{6})/.exec(lightTokens)?.[1];
+    expect(rootFelt, 'tokens.css --felt-deep 缺失').toBeTruthy();
+    expect(lightFelt, 'light-theme.css --felt-deep 缺失').toBeTruthy();
+
+    const html = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
+    const applier = readFileSync(new URL('../layouts/useThemeApplier.ts', import.meta.url), 'utf8');
+    expect(html).toContain(`'${lightFelt}'`);
+    expect(html).toContain(`'${rootFelt}'`);
+    expect(applier).toContain(`light: '${lightFelt}'`);
+    expect(applier).toContain(`dark: '${rootFelt}'`);
+  });
+
 });
