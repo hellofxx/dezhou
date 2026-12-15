@@ -11,6 +11,7 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { HelpCircle, Settings } from 'lucide-react';
 import { cn } from '@/shared/utils/cn';
+import { Button } from '@/shared/components/ui/button';
 
 /** 图标入口共用样式：44px 命中区，颜色随 token（不写 display，避免与可见性类冲突） */
 const ACTION_CLASS =
@@ -44,14 +45,16 @@ export default function HeaderQuickActions() {
   return (
     <>
       {actions.map((action) => (
-        <button
+        <Button
           key={action.key}
+          variant="bare"
+          type="button"
           onClick={() => navigate(action.path)}
           aria-label={action.label}
           className={cn(ACTION_CLASS, VISIBILITY_CLASS[action.visibility])}
         >
           {action.icon}
-        </button>
+        </Button>
       ))}
     </>
   );

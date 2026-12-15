@@ -108,6 +108,7 @@ export default function Leaderboard() {
   ) : summary.totalSessions === 0 ? (
     <section className="panel min-h-80" aria-label={t('leaderboard.title')}>
       <EmptyState
+        headingLevel={2}
         icon={<Trophy className="w-8 h-8" />}
         title={t('leaderboard.empty.title')}
         description={t('leaderboard.empty.description')}

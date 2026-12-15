@@ -14,13 +14,16 @@ interface EmptyStateProps {
   };
   /** 紧凑变体（用于仪表盘内嵌的小空状态，少一些 padding） */
   compact?: boolean;
+  /** 标题层级：默认 h3（嵌入已有 h2 分区的空态），整页空态传 2 避免跳级 */
+  headingLevel?: 2 | 3;
 }
 
 /**
  * Unified empty state component for all modules.
  * Displays an icon (emoji or ReactNode), title, description, and optional action button.
  */
-export function EmptyState({ icon, title, description, action, compact = false }: EmptyStateProps) {
+export function EmptyState({ icon, title, description, action, compact = false, headingLevel = 3 }: EmptyStateProps) {
+  const Heading = headingLevel === 2 ? 'h2' : 'h3';
   return (
     <motion.div
       initial={{ opacity: 0, y: 12 }}
@@ -37,13 +40,13 @@ export function EmptyState({ icon, title, description, action, compact = false }
       >
         {icon}
       </div>
-      <h3
+      <Heading
         className={`font-display font-semibold text-[var(--ivory)] mb-1 ${
           compact ? 'text-sm' : 'text-base mb-2'
         }`}
       >
         {title}
-      </h3>
+      </Heading>
       <p className={`text-[var(--ivory-muted)] max-w-xs ${compact ? 'text-xs' : 'text-sm mb-4'}`}>
         {description}
       </p>

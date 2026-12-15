@@ -74,7 +74,11 @@ export default function HandHistoryList() {
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <Button onClick={() => navigate('/hand-history/import')} className="gap-2 font-display">
+          <Button
+            variant={hands.length === 0 ? 'secondary' : 'default'}
+            onClick={() => navigate('/hand-history/import')}
+            className="gap-2 font-display"
+          >
             <Upload size={16} />
             {t('handHistory.list.import')}
           </Button>

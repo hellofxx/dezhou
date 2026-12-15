@@ -108,6 +108,29 @@ describe('BlankLayout a11y (shortcuts overlay)', () => {
 
     expect(document.querySelector('[role="dialog"]')).toBeNull();
   });
+
+  const backControls = () =>
+    Array.from(container.querySelectorAll('button, a')).filter((el) =>
+      (el.getAttribute('aria-label') ?? el.textContent ?? '').includes('返回'),
+    );
+
+  it('默认路由保留壳层返回入口；页面自带返回的路由不重复渲染', async () => {
+    await renderLayout();
+    expect(backControls()).toHaveLength(1);
+
+    await act(async () => {
+      root.render(
+        <MemoryRouter initialEntries={['/range-trainer/learn']}>
+          <Routes>
+            <Route path="/range-trainer/learn" element={<BlankLayout />}>
+              <Route index element={<p>训练内容占位</p>} />
+            </Route>
+          </Routes>
+        </MemoryRouter>,
+      );
+    });
+    expect(backControls()).toHaveLength(0);
+  });
 });
 
 /**

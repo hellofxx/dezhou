@@ -22,6 +22,7 @@ import { useDocumentTitle } from './useDocumentTitle';
 import { isCourseSectionPath, resolveNavSection, resolvePageTitle } from './navSections';
 import TableRail from './TableRail';
 import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from '@/shared/components/ui/tooltip';
+import { Button } from '@/shared/components/ui/button';
 import {
   ChevronLeft,
   Home,
@@ -182,6 +183,7 @@ export default function AppLayout() {
       <ProgressPersistErrorNotice />
       {/* Sidebar — deep walnut card-room rail. Hidden on mobile. */}
       <aside
+        aria-label={t('nav.sidebarAria')}
         className={cn(
           'hidden md:flex flex-col room-shell-sidebar border-r border-[var(--walnut-border)] transition-all duration-300 shrink-0',
           collapsed ? 'w-[var(--sidebar-w-collapsed)]' : 'w-[var(--sidebar-w)]'
@@ -197,7 +199,9 @@ export default function AppLayout() {
               </span>
             )}
           </div>
-          <button
+          <Button
+            variant="bare"
+            type="button"
             onClick={() => setCollapsed(!collapsed)}
             className={cn(
               'flex items-center justify-center h-9 w-9 rounded-sm hover:bg-[var(--walnut-light)] text-[var(--ivory-dim)] hover:text-[var(--brass-bright)] transition-colors',
@@ -205,8 +209,8 @@ export default function AppLayout() {
             )}
             aria-label={collapsed ? t('nav.expandSidebar') : t('nav.collapseSidebar')}
           >
-            <ChevronLeft size={16} className={cn('transition-transform duration-300', collapsed && 'rotate-180')} />
-          </button>
+            <ChevronLeft size={16} className={cn('transition-transform duration-300', collapsed && 'rotate-180')} aria-hidden="true" />
+          </Button>
         </div>
 
         {/* Navigation — 六项主入口，分组关系由顶栏眉标（01–04）承担 */}
@@ -247,15 +251,17 @@ export default function AppLayout() {
             </div>
           )}
           {/* Mobile language toggle */}
-          <button
+          <Button
+            variant="bare"
+            type="button"
             onClick={toggleLanguage}
             disabled={switching}
             aria-label={`${t('nav.toggleLanguage')} ${i18n.language === 'zh' ? 'EN' : '中'}`}
             className="md:hidden flex items-center justify-center gap-1 px-2 py-1 min-h-11 min-w-11 rounded-sm text-xs text-[var(--ivory-dim)] hover:text-[var(--brass-bright)] transition-colors disabled:opacity-50"
           >
-            <Globe size={14} className={cn('transition-transform', switching && 'animate-spin')} />
+            <Globe size={14} className={cn('transition-transform', switching && 'animate-spin')} aria-hidden="true" />
             <span className="font-numeric">{i18n.language === 'zh' ? 'EN' : '中'}</span>
-          </button>
+          </Button>
           {/* 顶栏快捷入口：设置齿轮（全端）+ 帮助 */}
           <HeaderQuickActions />
         </header>

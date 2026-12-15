@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Globe } from 'lucide-react';
 import { cn } from '@/shared/utils/cn';
 import { APP_VERSION, APP_BUILD_TIME, formatBuildTime } from '@/shared/constants/app';
+import { Button } from '@/shared/components/ui/button';
 
 interface SidebarFooterProps {
   collapsed: boolean;
@@ -33,15 +34,17 @@ export default function SidebarFooter({
             <div className="flex-1 min-w-0">
               <div className="text-sm font-medium text-[var(--ivory)] truncate">{t('nav.playerDefault')}</div>
             </div>
-            <button
+            <Button
+              variant="bare"
+              type="button"
               onClick={onToggleLanguage}
               disabled={switching}
               className="flex items-center gap-1 min-h-11 min-w-11 px-3 py-1 rounded-sm text-xs text-[var(--ivory-dim)] hover:text-[var(--brass-bright)] hover:bg-[var(--walnut-light)] transition-colors disabled:opacity-50"
               aria-label={`${t('nav.toggleLanguage')} ${i18n.language === 'zh' ? 'EN' : '中'}`}
             >
-              <Globe size={14} className={cn('transition-transform', switching && 'animate-spin')} />
+              <Globe size={14} className={cn('transition-transform', switching && 'animate-spin')} aria-hidden="true" />
               <span className="font-numeric">{i18n.language === 'zh' ? 'EN' : '中'}</span>
-            </button>
+            </Button>
           </div>
           <div className="mt-1.5 flex flex-wrap items-center gap-x-2 text-[11px] text-[var(--ivory-muted)] font-numeric">
             <span>v{APP_VERSION}</span>
@@ -55,14 +58,16 @@ export default function SidebarFooter({
         </>
       ) : (
         <div className="text-center">
-          <button
+          <Button
+            variant="bare"
+            type="button"
             onClick={onToggleLanguage}
             disabled={switching}
             className="flex items-center justify-center w-full min-h-11 min-w-11 py-1 text-[11px] text-[var(--ivory-dim)] hover:text-[var(--brass-bright)] transition-colors disabled:opacity-50"
             aria-label={t('nav.toggleLanguage')}
           >
-            <Globe size={14} className={cn('transition-transform', switching && 'animate-spin')} />
-          </button>
+            <Globe size={14} className={cn('transition-transform', switching && 'animate-spin')} aria-hidden="true" />
+          </Button>
           <p
             className="text-[11px] text-[var(--ivory-dim)] font-numeric"
             title={updatedAt ? t('nav.updatedAt', { time: updatedAt }) : undefined}

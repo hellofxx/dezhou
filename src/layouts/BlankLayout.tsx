@@ -1,10 +1,11 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 import { BackLink } from '@/shared/components/layout/BackLink';
-import { Keyboard } from 'lucide-react';
+import { Button } from '@/shared/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/shared/components/ui/dialog';
 import { TRAINING_OVERLAY_EVENT } from '@/shared/constants/app';
+import { Keyboard } from 'lucide-react';
 // 全局训练伴生 Dialog：Tilt 提醒与里程碑庆典（覆盖 BlankLayout 下的训练页，
 // 与 AppLayout 同策略，修复"主训练页连错 3 题无 Tilt 弹窗"的覆盖缺口）
 import {
@@ -25,9 +26,15 @@ const SHORTCUTS = [
   { key: '?', action: 'common.shortcuts.toggle' },
 ];
 
+// 这些路由的页面头自带上下文返回（明确跳回各自模块），壳层不再叠加固定返回，
+// 避免同屏出现两个「返回」（DESIGN.md Don't：不新增重复导航层）
+export const PAGE_OWNED_BACK_ROUTES = new Set(['/range-trainer/learn', '/pot-odds/quiz']);
+
 export default function BlankLayout() {
   const { t } = useTranslation();
+  const location = useLocation();
   const [showShortcuts, setShowShortcuts] = useState(false);
+  const hasPageOwnedBack = PAGE_OWNED_BACK_ROUTES.has(location.pathname);
 
   useDocumentTitle(t('common.a11y.trainingPage'));
 
@@ -58,24 +65,28 @@ export default function BlankLayout() {
   return (
     <div className="relative h-screen felt-texture overflow-hidden">
       {/* Back button - top left, semi-transparent with brass icon */}
-      <BackLink
-        historyBack
-        label={t('common.ui.back')}
-        variant="pill"
-        size="md"
-        className="absolute top-4 left-4 z-10 gap-2 px-3 py-2 rounded-md bg-[var(--surface-overlay)] hover:bg-[var(--surface-raised)] [&>svg]:text-[var(--brass-text)]"
-      />
+      {!hasPageOwnedBack && (
+        <BackLink
+          historyBack
+          label={t('common.ui.back')}
+          variant="pill"
+          size="md"
+          className="absolute top-4 left-4 z-10 gap-2 px-3 py-2 rounded-md bg-[var(--surface-overlay)] hover:bg-[var(--surface-raised)] [&>svg]:text-[var(--brass-text)]"
+        />
+      )}
 
       {/* Keyboard hint button - top right */}
-      <button
+      <Button
+        variant="bare"
+        type="button"
         onClick={() => setShortcutsOpen(true)}
         className="absolute top-4 right-4 z-10 flex items-center justify-center gap-1.5 min-h-11 min-w-11 px-2.5 py-2 rounded-md text-xs text-[var(--ivory-dim)] hover:text-[var(--ivory)] bg-[var(--surface-overlay)] hover:bg-[var(--surface-raised)] transition-colors"
         title={t('common.shortcutsTitle')}
         aria-label={t('common.shortcutsTitle')}
       >
-        <Keyboard size={14} className="text-[var(--brass-text)]" />
-        <span className="hidden sm:inline">?</span>
-      </button>
+        <Keyboard size={14} className="text-[var(--brass-text)]" aria-hidden="true" />
+        <span className="hidden sm:inline" aria-hidden="true">?</span>
+      </Button>
 
       {/* Content — 嵌入 OnboardingGate 门禁，覆盖全屏训练路由（P2A-01）；
           训练页名由壳层 h1 承担（视觉隐藏，供读屏器定位） */}

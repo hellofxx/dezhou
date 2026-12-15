@@ -138,7 +138,7 @@ export default function AcademyHome() {
             />
           </motion.div>
 
-          <aside className="space-y-4 lg:sticky lg:top-2">
+          <aside aria-label={t('academy.railAria')} className="space-y-4 lg:sticky lg:top-2">
             <TheoryBridgeCard
               anchors={theoryAnchors}
               onNavigate={(route) => navigate(route, { state: academyMapFrom() })}

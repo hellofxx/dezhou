@@ -9,6 +9,7 @@
  *
  * 本守卫**只止血，不改存量**：冻结 2026-12-11 实测的逐文件计数，阻止新增。
  * 真正的替换工程（逐个改用 ui 基础件）单独规划，届时按修复进度同步下调本基线。
+ * 2026-12-15 起扫描面扩展到 `src/layouts/**`（布局壳完成 ui/Button 迁移，裸控件清零）。
  *
  * 棘轮语义（对齐 fontSizeFloor / duplicateLiteralRatchet）：
  * - 任一文件实际计数 > baseline → 回潮，失败
@@ -25,6 +26,7 @@ import { fileURLToPath } from 'node:url';
 
 const SRC_DIR = fileURLToPath(new URL('../', import.meta.url));
 const FEATURES_DIR = path.join(SRC_DIR, 'features');
+const LAYOUTS_DIR = path.join(SRC_DIR, 'layouts');
 
 /** 逐文件裸控件出现次数基线（2026-12-11 实测 inventory；只降不升，低于实测须同步下调） */
 const BASELINE: Readonly<Record<string, number>> = {};
@@ -54,8 +56,8 @@ function repoRelative(filePath: string): string {
   return toPosix(path.relative(path.resolve(SRC_DIR, '..'), filePath));
 }
 
-describe('feature 层裸控件棘轮（只降不升）', () => {
-  const files = walk(FEATURES_DIR);
+describe('feature / layout 层裸控件棘轮（只降不升）', () => {
+  const files = [...walk(FEATURES_DIR), ...walk(LAYOUTS_DIR)];
   const actual = new Map<string, number>();
   for (const full of files) {
     const content = fs.readFileSync(full, 'utf8');
@@ -68,7 +70,9 @@ describe('feature 层裸控件棘轮（只降不升）', () => {
     const names = files.map((full) => toPosix(full));
     expect(names.some((full) => full.endsWith('SectionNav.tsx'))).toBe(true);
     expect(names.some((full) => full.endsWith('TheoryChapterBody.tsx'))).toBe(true);
-    expect([...actual.keys()], 'feature 层裸控件应全部改用 shared/ui 基础件').toEqual([]);
+    expect(names.some((full) => full.endsWith('layouts/BlankLayout.tsx'))).toBe(true);
+    expect(names.some((full) => full.endsWith('layouts/HeaderQuickActions.tsx'))).toBe(true);
+    expect([...actual.keys()], 'feature/layout 层裸控件应全部改用 shared/ui 基础件').toEqual([]);
   });
 
   it('基线卫生：登记条目必须指向真实存在且仍有裸控件的文件', () => {

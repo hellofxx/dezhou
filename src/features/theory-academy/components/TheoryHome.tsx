@@ -148,7 +148,7 @@ export default function TheoryHome() {
             />
           </motion.div>
 
-          <aside className="space-y-4 lg:sticky lg:top-2">
+          <aside aria-label={t('theory.railAria')} className="space-y-4 lg:sticky lg:top-2">
             {completedCount === 0 && <BasicsPrerequisiteCard />}
             <ReadingStats
               completedCount={completedCount}

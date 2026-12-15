@@ -54,6 +54,7 @@
   "expandSidebar": "Expand sidebar",
   "collapseSidebar": "Collapse sidebar",
   "sidebarNavAria": "Main navigation",
+  "sidebarAria": "Sidebar",
   "mobileNavAria": "Mobile navigation",
   "help": "Help Center"
 }

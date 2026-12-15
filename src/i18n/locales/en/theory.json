@@ -1,5 +1,6 @@
 {
   "title": "Theory Academy",
+  "railAria": "Reading support panel",
   "subtitle": "Study authoritative poker theory systematically and build a complete knowledge framework",
   "chapters": "chapters",
   "tierBasic": "Basic T1-T3",
@@ -739,6 +740,7 @@
   "search": {
     "title": "Search",
     "placeholder": "Search chapters, terms or bibliography",
+    "emptyHint": "Try a chapter title, term or bibliography keyword, e.g. \"pot odds\", \"GTO\" or \"range\"",
     "results": "{{count}} results",
     "noResults": "No matches — try another keyword",
     "fullTextLoading": "Loading the full-text index",

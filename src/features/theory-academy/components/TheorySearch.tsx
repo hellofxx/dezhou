@@ -206,7 +206,7 @@ export function TheorySearch({ onNavigate, className }: TheorySearchProps) {
         }}
       />
       {needle.length === 0 && (
-        <p className="mt-3 text-xs text-[var(--ivory-dim)]">{t('theory.search.placeholder')}</p>
+        <p className="mt-3 text-xs text-[var(--ivory-dim)]">{t('theory.search.emptyHint')}</p>
       )}
     </div>
   );

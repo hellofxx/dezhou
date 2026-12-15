@@ -1,5 +1,6 @@
 {
   "title": "理论学院",
+  "railAria": "阅读辅助面板",
   "subtitle": "系统研习业界权威德扑理论，构建完整知识框架",
   "chapters": "章节",
   "tierBasic": "基础 T1-T3",
@@ -739,6 +740,7 @@
   "search": {
     "title": "搜索",
     "placeholder": "搜章节、术语或书目",
+    "emptyHint": "输入章节标题、术语或书目关键词，例如「底池赔率」「GTO」「范围」",
     "results": "{{count}} 条结果",
     "noResults": "没有匹配内容，换个关键词试试",
     "fullTextLoading": "正在载入全文索引",
