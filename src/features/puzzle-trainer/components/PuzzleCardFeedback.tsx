@@ -81,7 +81,7 @@ export function PuzzleCardFeedback({
             >
               {t(record.isCorrect ? 'puzzle.card.binaryCorrect' : 'puzzle.card.binaryWrong')}
             </span>
-            <span className="text-[10px] text-[var(--ivory-muted)]">
+            <span className="text-[11px] text-[var(--ivory-muted)]">
               {t('puzzle.card.evUncalibratedNote')}
             </span>
           </>
@@ -90,7 +90,7 @@ export function PuzzleCardFeedback({
 
       {/* 完整解析 */}
       <div className="pt-1 border-t border-[var(--walnut-border)]/40">
-        <p className="text-[10px] uppercase tracking-wider text-[var(--brass-dark)] mb-1">
+        <p className="text-[11px] uppercase tracking-wider text-[var(--brass-dark)] mb-1">
           {t('puzzle.card.fullExplanation')}
         </p>
         <p className="text-xs text-[var(--ivory)] leading-relaxed">

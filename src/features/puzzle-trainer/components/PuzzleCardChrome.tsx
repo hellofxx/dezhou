@@ -67,7 +67,7 @@ export function InfoChip({
 }) {
   return (
     <div className="flex items-center gap-1 px-2 py-1 rounded-md bg-[var(--walnut)]/40 border border-[var(--walnut-border)]/40">
-      <span className="text-[10px] uppercase tracking-wider text-[var(--ivory-dim)]">
+      <span className="text-[11px] uppercase tracking-wider text-[var(--ivory-dim)]">
         {label}
       </span>
       <span

@@ -75,7 +75,7 @@ export function PuzzleCard({
       {/* 顶部状态条 */}
       <div className="flex items-center justify-between gap-2 text-xs">
         <div className="flex items-center gap-2 text-[var(--ivory-dim)] min-w-0">
-          <span className="px-2 py-0.5 rounded-full bg-[var(--walnut)]/60 text-[var(--brass-bright)] font-display tracking-wide whitespace-nowrap text-[10px] sm:text-[11px] max-w-[160px] truncate">
+          <span className="px-2 py-0.5 rounded-full bg-[var(--walnut)]/60 text-[var(--brass-bright)] font-display tracking-wide whitespace-nowrap text-[11px] max-w-40 truncate">
             {themeLabel}
           </span>
           {questionProgress && (

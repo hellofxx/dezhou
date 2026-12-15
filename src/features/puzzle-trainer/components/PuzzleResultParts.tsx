@@ -17,7 +17,7 @@ export interface WrongAnswerEntry {
 export function WrongAnswerList({ entries }: { entries: WrongAnswerEntry[] }) {
   const { t } = useTranslation();
   return (
-    <Card className="bg-[var(--surface)] border-[var(--walnut-border)] rounded-[var(--radius-lg)] shadow-[var(--shadow-sm)]">
+    <Card className="bg-[var(--surface)] border-[var(--walnut-border)] rounded-md shadow-[var(--shadow-sm)]">
       <CardContent className="p-4 space-y-3">
         <div className="flex items-center justify-between">
           <h3 className="font-display text-base text-[var(--ivory)]">

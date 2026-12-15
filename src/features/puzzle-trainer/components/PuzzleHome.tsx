@@ -18,6 +18,7 @@ import { usePuzzleStore } from '../store';
 import PuzzleHero from './PuzzleHero';
 import { staggerContainer, staggerItem } from '@/shared/utils/motion';
 import { BackLink } from '@/shared/components/layout/BackLink';
+import { Button } from '@/shared/components/ui/button';
 
 export default function PuzzleHome() {
   const { t } = useTranslation();
@@ -64,7 +65,7 @@ export default function PuzzleHome() {
         >
           {/* Puzzle Rush */}
           <motion.div variants={staggerItem} className="h-full">
-            {/* 卡片内含 3/5 min 子按钮，整体不能包 <a>/<button>（交互嵌套非法）：
+            {/* 卡片内含 3/5 min 子按钮，整体不能嵌套交互控件（链接包按钮非法）：
                 主体 Link 用 after 覆盖整卡点击区，子按钮以 z-10 浮在其上。 */}
             <div className="puzzle-card h-full flex flex-col">
               <Link
@@ -84,14 +85,15 @@ export default function PuzzleHome() {
                 )}
                 <span className="relative z-10">
                   {([3, 5] as const).map((min) => (
-                    <button
+                    <Button
+                      variant="bare"
                       key={min}
                       type="button"
                       className="px-3 min-h-8 inline-flex items-center rounded-full border border-[var(--walnut-border)] text-[var(--brass-bright)] hover:border-[var(--brass-muted)] hover:bg-[var(--surface-raised)] transition-colors"
                       onClick={() => navigate(`/puzzle/rush?duration=${min}`)}
                     >
                       {min} min
-                    </button>
+                    </Button>
                   ))}
                 </span>
               </div>
@@ -142,7 +144,7 @@ export default function PuzzleHome() {
         >
           <div className="flex items-baseline justify-between gap-3">
             <p className="section-eyebrow m-0">{t('puzzle.home.themesTitle')}</p>
-            <span className="text-[10px] text-[var(--ivory-dim)] font-numeric">
+            <span className="text-[11px] text-[var(--ivory-dim)] font-numeric">
               {PUZZLE_THEMES.length} {t('puzzle.home.themesUnit')}
             </span>
           </div>
@@ -155,7 +157,7 @@ export default function PuzzleHome() {
                   <h3 className="font-display text-sm text-[var(--brass-bright)] tracking-wide uppercase">
                     {t(category.nameKey, category.fallbackName)}
                   </h3>
-                  <span className="text-[10px] text-[var(--ivory-dim)] font-numeric">
+                  <span className="text-[11px] text-[var(--ivory-dim)] font-numeric">
                     {categoryThemes.length} {t('puzzle.home.themesUnit')}
                   </span>
                 </div>
@@ -174,14 +176,15 @@ export default function PuzzleHome() {
                     const filledDots = best ? Math.min(5, Math.round(best.bestAccuracy * 5)) : 0;
                     const ThemeIcon = getThemeIcon(theme.id);
                     return (
-                      <button
+                      <Button
+                        variant="bare"
                         key={theme.id}
                         onClick={() => navigate(`/puzzle/theme/${theme.id}`)}
                         className="theme-card text-left"
                       >
                         <div className="flex items-start gap-2 mb-2">
                           <ThemeIcon
-                            className="w-[18px] h-[18px] shrink-0 mt-0.5 text-[var(--brass-bright)]"
+                            className="size-4.5 shrink-0 mt-0.5 text-[var(--brass-bright)]"
                             aria-hidden
                           />
                           <div className="flex-1 min-w-0">
@@ -202,12 +205,12 @@ export default function PuzzleHome() {
                           </span>
                         </div>
                         {best && (
-                          <div className="theme-score mt-1 text-[10px] flex items-center gap-1">
+                          <div className="theme-score mt-1 text-[11px] flex items-center gap-1">
                             <ChevronRight className="w-3 h-3" />
                             {t('puzzle.home.bestAccuracyShort', { percent: Math.round(best.bestAccuracy * 100) })}
                           </div>
                         )}
-                      </button>
+                      </Button>
                     );
                   })}
                 </div>

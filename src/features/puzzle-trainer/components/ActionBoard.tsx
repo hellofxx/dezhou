@@ -30,6 +30,7 @@ import {
 import { cn } from '@/shared/utils/cn';
 import { parseOptionSortKey } from '../utils/optionOrder';
 import type { PuzzleOption } from '../types';
+import { Button } from '@/shared/components/ui/button';
 
 interface ActionBoardProps {
   /** 题目选项（已由 sortOptionsCanonically 排序） */
@@ -117,7 +118,7 @@ export default function ActionBoard({
         const ActionIcon = actionIcon?.Icon;
 
         return (
-          <button
+          <Button variant="bare"
             key={opt.id}
             type="button"
             disabled={isAnswered}
@@ -162,7 +163,7 @@ export default function ActionBoard({
                 <X className="w-3.5 h-3.5" />
               </span>
             )}
-          </button>
+          </Button>
         );
       })}
     </div>
