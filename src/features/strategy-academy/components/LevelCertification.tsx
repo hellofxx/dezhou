@@ -12,7 +12,7 @@ import type { CertificationAttemptResult } from '../types';
 import { useAcademyCourseI18n } from '../hooks/useAcademyCourseI18n';
 import { useAcademyLessonsForLevel } from '../hooks/useAcademyLessons';
 import { deriveAcademyCourseFilesForLevel } from '@/i18n/academyCourse';
-import { getLevelSummariesByNumber } from '../utils/academyMeta';
+import { getLevelSummariesByNumber, isLocalBranchLessonId } from '../utils/academyMeta';
 // 认证题池/抽题：题池 = 该 Level 全部已应用题目，按 cert-level-<n> + 会话种子抽 20 题
 import { buildCertificationExam, getCertificationPoolSize } from '../utils/certificationExam';
 import {
@@ -42,7 +42,11 @@ export default function LevelCertification() {
 
   const levelEntries = useMemo(() => getLevelSummariesByNumber(level), [level]);
   const loadedLessons = useAcademyLessonsForLevel(level);
-  const mergedLessons = loadedLessons ?? [];
+  // L7 认证范围只含核心课：本土独立分支课时（branch: 'local'）不进题池
+  const mergedLessons = useMemo(
+    () => (loadedLessons ?? []).filter((lesson) => !isLocalBranchLessonId(lesson.id)),
+    [loadedLessons],
+  );
   const certification = certifications[level];
 
   const [now, setNow] = useState(() => Date.now());

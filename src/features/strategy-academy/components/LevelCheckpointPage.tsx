@@ -10,7 +10,7 @@ import { deriveAcademyCourseFilesForLevel } from '@/i18n/academyCourse';
 import { useAcademyStore } from '../store';
 import { useAcademyLessonsForLevel } from '../hooks/useAcademyLessons';
 import { useAcademyCourseI18n } from '../hooks/useAcademyCourseI18n';
-import { getLevelSummariesByNumber } from '../utils/academyMeta';
+import { getLevelSummariesByNumber, isLocalBranchLessonId } from '../utils/academyMeta';
 import { getLevelCompletion } from '../utils/certificationStatus';
 import { resolveQuizQuestion } from '../utils/contentKeys';
 import { getLessonEloDifficulty } from '../utils/eloDifficulty';
@@ -67,7 +67,11 @@ export default function LevelCheckpointPage() {
   const recordLearningAnswer = progressCommands.recordLearningAnswer;
 
   const loadedLessons = useAcademyLessonsForLevel(levelEntries.length === 0 ? 0 : level);
-  const mergedLessons = loadedLessons ?? [];
+  // 检查点题池只含本级核心课：本土独立分支课时不进池
+  const mergedLessons = useMemo(
+    () => (loadedLessons ?? []).filter((lesson) => !isLocalBranchLessonId(lesson.id)),
+    [loadedLessons],
+  );
 
   const [phase, setPhase] = useState<'idle' | 'quiz' | 'result'>('idle');
   const [sessionSeed, setSessionSeed] = useState(() => Math.floor(Math.random() * 2 ** 31));

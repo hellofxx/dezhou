@@ -3,6 +3,7 @@ import type {
   AcademyLearningStagesSnapshot,
 } from '@/shared/types/academyDataSource';
 import type { LevelSummary } from '../types';
+import { getCoreLevelLessons } from './academyMeta';
 import { getLessonMeta } from '../data/lessonMeta';
 
 /**
@@ -21,7 +22,7 @@ export function toLearningStage(level: LevelSummary): AcademyLearningStage {
     icon: level.icon,
     unlockRequirement: level.unlockRequirement,
     prerequisiteStageIds: level.prerequisiteLevelIds ?? [],
-    lessonIds: level.lessons.map((lesson) => lesson.id),
+    lessonIds: getCoreLevelLessons(level).map((lesson) => lesson.id),
     theoryChapterIds: [
       ...new Set(
         level.lessons.flatMap((lesson) => getLessonMeta(lesson.id).theoryAnchors),

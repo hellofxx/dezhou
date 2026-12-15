@@ -62,6 +62,24 @@ export function getAllLessonSummaries(): LessonSummary[] {
   return LESSONS_BY_VARIANT.get('standard') ?? [];
 }
 
+/** 核心课时判定：本土独立分支课时不计入 Level 完成度 / 进度 / 认证 / 检查点 */
+export function isCoreLessonSummary(lesson: LessonSummary): boolean {
+  return lesson.branch !== 'local';
+}
+
+export function getCoreLevelLessons(entry: LevelSummary): LessonSummary[] {
+  return entry.lessons.filter(isCoreLessonSummary);
+}
+
+export function getCoreLessonSummaries(variant: PokerVariant): LessonSummary[] {
+  return (LESSONS_BY_VARIANT.get(variant) ?? []).filter(isCoreLessonSummary);
+}
+
+/** 课时 id 是否属于本土独立分支（按 manifest 摘要判定，内容层对象无需自带标记） */
+export function isLocalBranchLessonId(lessonId: string): boolean {
+  return LESSON_BY_ID.get(lessonId)?.branch === 'local';
+}
+
 export function findLevelSummaryById(levelId: string): LevelSummary | undefined {
   return LEVEL_BY_ID.get(levelId);
 }
@@ -91,7 +109,7 @@ export function getTotalLessonCount(): number {
 /** 某 level 数字的认证题池大小（合并 l4a/l4b 的全部课程 quiz） */
 export function getQuizCountForLevel(level: number): number {
   return getLevelSummariesByNumber(level)
-    .flatMap((entry) => entry.lessons)
+    .flatMap((entry) => getCoreLevelLessons(entry))
     .reduce((sum, lesson) => sum + (lesson.quizCount ?? 0), 0);
 }
 
@@ -161,7 +179,9 @@ export function isLevelEntryUnlockedByCompleted(
     return entry.prerequisiteLevelIds.every((prerequisiteId) => {
       const prerequisite = levelById.get(prerequisiteId);
       if (prerequisite && isLevelEntryCredited(prerequisite, creditLevels)) return true;
-      return prerequisite ? prerequisite.lessons.every((lesson) => completed.has(lesson.id)) : false;
+      return prerequisite
+        ? getCoreLevelLessons(prerequisite).every((lesson) => completed.has(lesson.id))
+        : false;
     });
   }
   const index = levels.findIndex((item) => (item.id ?? String(item.level)) === entryId);
@@ -170,6 +190,6 @@ export function isLevelEntryUnlockedByCompleted(
   if (!previous) return false;
   return (
     isLevelEntryCredited(previous, creditLevels) ||
-    previous.lessons.every((lesson) => completed.has(lesson.id))
+    getCoreLevelLessons(previous).every((lesson) => completed.has(lesson.id))
   );
 }

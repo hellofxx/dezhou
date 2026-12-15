@@ -187,6 +187,14 @@
       "theory": "Theory Academy",
       "tracks": "Learning tracks"
     },
+    "localBranch": {
+      "title": "Low-Stakes Native Path",
+      "desc": "Separate branch for domestic low-stakes tables (Limp / Straddle / deep stacks / exploitation & discipline). Not counted toward the four stages or L7 core completion.",
+      "progress": "{{done}}/{{total}} lessons",
+      "cta": "Continue native path",
+      "allDone": "View native path",
+      "locked": "Unlocks after completing L1–L3 core lessons"
+    },
     "reason": {
       "basics": "Complete Basics to unlock the course path",
       "reviewTheory": "{{count}} theory reviews are due — consolidate first",
@@ -511,7 +519,7 @@
     "backToAcademy": "Back to practice map",
     "title": "Learning Tracks",
     "subtitle": "Pick a path that fits your goals and systematically sharpen a specific skill set",
-    "mergedIntoLevel7": "Merged into Level 7 · Native Lessons",
+    "mergedIntoLevel7": "Separate branch · Native path",
     "currentTrack": "Current Track",
     "goLearn": "Go Learn →",
     "lessonsCount": "{{completed}}/{{total}} lessons",

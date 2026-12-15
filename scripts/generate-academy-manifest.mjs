@@ -375,6 +375,14 @@ try {
 
   const levelByLessonId = new Map(courses.LEVELS.flatMap((level) => level.lessons.map((lesson) => [lesson.id, level])));
   const localIds = new Set(localLessonRefs.flatMap((ref) => ref.lessons.map((lesson) => lesson.id)));
+  // 本土课作为独立分支挂在 L7 摘要下（只加 branch 标记，不改内容对象）：
+  // 核心完成度 / 认证 / 检查点只统计非 branch 课时。
+  const standardMarked = standard.map((level) => ({
+    ...level,
+    lessons: level.lessons.map((lesson) =>
+      localIds.has(lesson.id) ? { ...lesson, branch: 'local' } : lesson,
+    ),
+  }));
   const localOrder = new Map(localModule.LOCAL_LESSONS.map((lesson, index) => [lesson.id, index]));
   const standardLevelNumbers = [...new Set(courses.LEVELS.map((level) => level.level))].toSorted((a, b) => a - b);
   const standardLevelEntries = standardLevelNumbers.map((level) => {
@@ -534,7 +542,7 @@ try {
 
   const outputs = [
     ...['standard', 'short-deck', 'heads-up'].map((file) => {
-      const levels = file === 'standard' ? standard : variantLevels(file);
+      const levels = file === 'standard' ? standardMarked : variantLevels(file);
       const exportName = file === 'standard'
         ? 'STANDARD_LEVEL_SUMMARIES'
         : file === 'short-deck'

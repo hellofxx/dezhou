@@ -6,6 +6,7 @@ import { transitionStandard } from '@/shared/utils/motion';
 import { useTranslation } from 'react-i18next'; import { Lock } from 'lucide-react';
 import { useAcademyStore } from '../store';
 import { LEVEL_SUMMARIES as LEVELS } from '../utils/academyMeta';
+import { isLocalLessonUnlocked as isLocalLessonGateUnlocked } from '../utils/localTrackGate';
 import { LOCAL_TRACK } from '../data/localTrack';
 import { useDebugModeStore } from '@/shared/stores/debugMode';
 import { useRovingGridNav } from '@/shared/hooks/useRovingGridNav';
@@ -363,22 +364,10 @@ export function ConceptGraph({ onNodeClick }: ConceptGraphProps) {
   // local-mental-tilt-recognition 无前置依赖可随时访问；调试解锁时放行
   const localLessonIds = useMemo(() => new Set(LOCAL_TRACK.lessonIds), []);
 
-  const isEntryCompleted = useCallback(
-    (levelId: string): boolean => {
-      const entry = LEVELS.find((l) => l.id === levelId);
-      if (!entry || entry.lessons.length === 0) return false;
-      return entry.lessons.every((l) => completedLessons.includes(l.id));
-    },
-    [completedLessons]
-  );
-
   const isLocalLessonUnlocked = useCallback(
-    (lessonId: string): boolean => {
-      if (lessonId === 'local-mental-tilt-recognition') return true;
-      if (debugUnlock) return true;
-      return (LOCAL_TRACK.prerequisiteLevelIds ?? []).every(isEntryCompleted);
-    },
-    [isEntryCompleted, debugUnlock]
+    (lessonId: string): boolean =>
+      isLocalLessonGateUnlocked(lessonId, completedLessons, debugUnlock),
+    [completedLessons, debugUnlock]
   );
 
   const getNodeStatus = useCallback(

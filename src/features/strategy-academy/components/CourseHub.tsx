@@ -27,6 +27,9 @@ import CourseStageCard from './hub/CourseStageCard';
 import CourseHubCatalog from './hub/CourseHubCatalog';
 import CourseMasteryDualCard, { type MasteryBlock } from './hub/CourseMasteryDualCard';
 import CourseCoverageCard from './hub/CourseCoverageCard';
+import CourseLocalBranchCard from './hub/CourseLocalBranchCard';
+import { buildLocalBranchSummary } from '../utils/localTrackGate';
+import { useDebugModeStore } from '@/shared/stores/debugMode';
 
 /** 阶段数据为空多久后改渲染空态（数据来自内存 store，同步可得，10s 足够排除慢设备误报） */
 const STAGES_UNAVAILABLE_TIMEOUT_MS = 10_000;
@@ -52,6 +55,11 @@ export default function CourseHub() {
   const theorySnapshot = useTheoryLearningSnapshot();
   const theoryKnown = theorySnapshot !== undefined;
   const completedChapters = theorySnapshot?.completedChapters ?? [];
+  const debugUnlocked = useDebugModeStore((s) => s.unlockAll);
+  const localBranch = useMemo(
+    () => buildLocalBranchSummary({ completedLessons, debugUnlocked }),
+    [completedLessons, debugUnlocked],
+  );
 
   // 枢纽是变体切换的唯一命令发出方：一次切换同时驱动策略与理论两院。
   const handleVariantSelect = useCallback(
@@ -332,6 +340,8 @@ export default function CourseHub() {
             ))}
           </div>
         </section>
+
+        <CourseLocalBranchCard summary={localBranch} />
 
         <CourseMasteryDualCard strategy={strategyMastery} theory={theoryMastery} />
 

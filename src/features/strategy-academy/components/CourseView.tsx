@@ -15,9 +15,10 @@ import { deriveAcademyCourseFilesForLesson } from '@/i18n/academyCourse';
 import { useAcademyStore } from '../store';
 import { completeCourse } from '../utils/completeCourse';
 import {
-  findLessonSummaryById, findLevelSummaryById, findLevelSummaryByLessonId,
-  getLessonProgressSummary, getNextLessonSummary,
+  findLessonSummaryById, findLevelSummaryByLessonId,
+  getLessonProgressSummary, getNextLessonSummary, isLocalBranchLessonId,
 } from '../utils/academyMeta';
+import { isLocalLessonUnlocked } from '../utils/localTrackGate';
 import { LOCAL_TRACK } from '../data/localTrack';
 import { LEARNING_TRACKS } from '../data/learningTracks';
 import { getLessonMeta } from '../data/lessonMeta';
@@ -81,20 +82,16 @@ export default function CourseView() {
 
   // lesson 所属的 Level 条目（本土课已并入 l7，但门禁下方单独处理）
   const levelEntry = lessonId ? findLevelSummaryByLessonId(lessonId) : undefined;
-  const isLocalLesson = !!lessonId?.startsWith('local-');
-
-  // 本土课门禁：按 LOCAL_TRACK 前置（l1-l3 全部完成）放行，不继承 l7 的 l3+l5 硬门禁
-  const isEntryCompleted = (levelId: string): boolean => {
-    const entry = findLevelSummaryById(levelId);
-    return !!entry && entry.lessons.every((x) => completedLessons.includes(x.id));
-  };
+  const isLocalLesson = lessonId ? isLocalBranchLessonId(lessonId) : false;
   const localPrereqIds = LOCAL_TRACK.prerequisiteLevelIds ?? [];
+
+  // 本土课门禁（单源 localTrackGate）：按 LOCAL_TRACK 前置放行，不继承 l7 的 l3+l5 硬门禁
   const isLessonLevelUnlocked = !lesson
     ? true
     : debugUnlock
       ? true
       : isLocalLesson
-        ? localPrereqIds.every(isEntryCompleted)
+        ? isLocalLessonUnlocked(lessonId ?? '', completedLessons, debugUnlock)
         : levelEntry?.id
           ? isLevelEntryUnlocked(levelEntry.id, lesson.variant ?? 'standard')
           : isLevelUnlocked(lesson.level);

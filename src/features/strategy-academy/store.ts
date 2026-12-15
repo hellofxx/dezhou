@@ -18,6 +18,7 @@ import type {
 } from './types';
 import {
   findLevelSummaryById,
+  getCoreLevelLessons,
   getLevelNumbers,
   getLevelSummaries,
   getLevelSummariesByNumber,
@@ -320,13 +321,13 @@ export const useAcademyStore = create<AcademyStore>()(
 
       getLevelProgress: (level) =>
         computeLessonProgress(
-          getLevelSummariesByNumber(level).flatMap((entry) => entry.lessons),
+          getLevelSummariesByNumber(level).flatMap((entry) => getCoreLevelLessons(entry)),
           get().progress.completedLessons,
         ),
 
       getTotalProgress: () =>
         computeLessonProgress(
-          getLevelSummaries().flatMap((entry) => entry.lessons),
+          getLevelSummaries().flatMap((entry) => getCoreLevelLessons(entry)),
           get().progress.completedLessons,
         ),
 
@@ -384,7 +385,7 @@ export const useAcademyStore = create<AcademyStore>()(
 
       isLevelLessonsCompleted: (level) =>
         areAllLessonsCompleted(
-          getLevelSummariesByNumber(level).flatMap((entry) => entry.lessons),
+          getLevelSummariesByNumber(level).flatMap((entry) => getCoreLevelLessons(entry)),
           get().progress.completedLessons,
         ),
 

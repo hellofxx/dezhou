@@ -187,6 +187,14 @@
       "theory": "理论学院",
       "tracks": "学习轨道"
     },
+    "localBranch": {
+      "title": "本土低级别盈利路径",
+      "desc": "独立分支：针对国内低级别牌桌的 Limp / Straddle / 深筹 / 剥削与自律（不计入四段与 L7 核心完成度）",
+      "progress": "{{done}}/{{total}} 课",
+      "cta": "继续本土路径",
+      "allDone": "查看本土路径",
+      "locked": "完成 L1–L3 核心课后开放"
+    },
     "reason": {
       "basics": "完成基础入门后解锁课程路径",
       "reviewTheory": "今天有 {{count}} 道理论复习到期，先巩固再前进",
@@ -511,7 +519,7 @@
     "backToAcademy": "返回实战地图",
     "title": "学习轨道",
     "subtitle": "根据你的目标选择合适的学习路径，系统化提升特定方向的技能",
-    "mergedIntoLevel7": "已并入 Level 7 · 本土课",
+    "mergedIntoLevel7": "独立分支 · 本土路径",
     "currentTrack": "当前轨道",
     "goLearn": "去学习 →",
     "lessonsCount": "{{completed}}/{{total}} 课时",

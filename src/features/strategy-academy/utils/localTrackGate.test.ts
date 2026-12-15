@@ -1,0 +1,35 @@
+import { describe, expect, it } from 'vitest';
+import { LOCAL_TRACK } from '../data/localTrack';
+import { getCoreLevelLessons, getLevelSummariesByVariant, getQuizCountForLevel } from './academyMeta';
+import { isLocalLessonUnlocked, listLocalBranchLessonIds } from './localTrackGate';
+
+const standardLevels = getLevelSummariesByVariant('standard');
+const lessonsOfLevel = (id: string): string[] =>
+  standardLevels.find((entry) => entry.id === id)!.lessons.map((lesson) => lesson.id);
+
+describe('本土独立分支与 L7 核心口径', () => {
+  it('manifest 中带 branch 标记的课时恰为本土轨道 17 课，且不计入 L7 核心课', () => {
+    const branchIds = listLocalBranchLessonIds('standard');
+    expect(new Set(branchIds)).toEqual(new Set(LOCAL_TRACK.lessonIds));
+    expect(branchIds).toHaveLength(17);
+
+    const l7 = standardLevels.find((entry) => entry.id === 'l7')!;
+    const coreIds = getCoreLevelLessons(l7).map((lesson) => lesson.id);
+    expect(coreIds).not.toContain('local-limp-intro');
+    expect(coreIds).toContain('l7-deepstack');
+    expect(coreIds).toHaveLength(7);
+  });
+
+  it('getQuizCountForLevel(7) 只统计核心课题量', () => {
+    const l7 = standardLevels.find((entry) => entry.id === 'l7')!;
+    const coreQuiz = getCoreLevelLessons(l7).reduce((sum, lesson) => sum + (lesson.quizCount ?? 0), 0);
+    expect(getQuizCountForLevel(7)).toBe(coreQuiz);
+  });
+
+  it('本土课门禁：需 L1–L3 核心完成，情绪识别课常开', () => {
+    expect(isLocalLessonUnlocked('local-limp-intro', [])).toBe(false);
+    expect(isLocalLessonUnlocked('local-mental-tilt-recognition', [])).toBe(true);
+    const completed = [...lessonsOfLevel('l1'), ...lessonsOfLevel('l2'), ...lessonsOfLevel('l3')];
+    expect(isLocalLessonUnlocked('local-limp-intro', completed)).toBe(true);
+  });
+});
