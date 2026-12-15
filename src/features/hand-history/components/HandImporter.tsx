@@ -8,6 +8,8 @@ import { parsePartyPokerHand, parsePartyPokerMultiple } from '../parsers/partypo
 import type { ImportResult, ImportMessage } from '../types';
 import { Upload, FileText, Check, AlertCircle, AlertTriangle, Loader2 } from 'lucide-react';
 import { Button } from '@/shared/components/ui/button';
+import { Input } from '@/shared/components/ui/input';
+import { Textarea } from '@/shared/components/ui/textarea';
 
 export function HandImporter() {
   const { t } = useTranslation();
@@ -148,7 +150,7 @@ export function HandImporter() {
         onDragLeave={() => setDragOver(false)}
         onDrop={handleFileDrop}
       >
-        <input
+        <Input
           ref={fileInputRef}
           type="file"
           accept=".txt"
@@ -165,7 +167,7 @@ export function HandImporter() {
       </label>
 
       {/* Text area */}
-      <textarea
+      <Textarea
         value={text}
         onChange={(e) => { setText(e.target.value); setResult(null); }}
         placeholder={t('handHistory.importer.pastePlaceholder')}

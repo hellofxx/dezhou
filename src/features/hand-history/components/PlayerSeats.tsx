@@ -65,7 +65,7 @@ export function PlayerSeats({
             transition={{ duration: MOTION_DURATION.slow, repeat: isActive ? Infinity : 0 }}
           >
             {/* Position badge */}
-            <PositionBadge position={player.position} active={isActive} className="text-[10px]" />
+            <PositionBadge position={player.position} active={isActive} className="text-[11px]" />
 
             {/* Player name */}
             <span className="text-xs font-display font-medium text-[var(--ivory)] truncate max-w-[80px]">

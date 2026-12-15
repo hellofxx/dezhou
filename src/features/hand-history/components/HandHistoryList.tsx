@@ -16,6 +16,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/shared/components/ui/dialog';
+import { Input } from '@/shared/components/ui/input';
+import { NativeSelect } from '@/shared/components/ui/select';
 
 const LazyHandStatsPanel = lazy(() =>
   import('./HandStatsPanel').then((mod) => ({ default: mod.HandStatsPanel })),
@@ -63,7 +65,7 @@ export default function HandHistoryList() {
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div>
-          <p className="font-numeric text-[9px] uppercase tracking-[0.2em] text-[var(--brass-text)]">
+          <p className="font-numeric text-3xs uppercase tracking-[0.2em] text-[var(--brass-text)]">
             {t('handHistory.list.eyebrow')}
           </p>
           <h2 className="font-display text-[22px] tracking-wide text-[var(--ivory)]">{t('handHistory.list.pageTitle')}</h2>
@@ -99,20 +101,20 @@ export default function HandHistoryList() {
 
       {/* Tabs */}
       <div className="flex items-center gap-2 mb-6">
-        <button
+        <Button variant="bare"
           onClick={() => setActiveTab('list')}
           className={`pill ${activeTab === 'list' ? 'active' : ''}`}
         >
           <List size={13} className="inline mr-1" />
           {t('handHistory.list.tabsHands')}
-        </button>
-        <button
+        </Button>
+        <Button variant="bare"
           onClick={() => setActiveTab('stats')}
           className={`pill ${activeTab === 'stats' ? 'active' : ''}`}
         >
           <BarChart3 size={13} className="inline mr-1" />
           {t('handHistory.list.tabsStats')}
-        </button>
+        </Button>
       </div>
 
       {/* Stats Tab */}
@@ -146,9 +148,9 @@ export default function HandHistoryList() {
         <>
           {/* Filters */}
           <div className="flex flex-wrap items-center gap-3 mb-4">
-            <div className="flex-1 min-w-[200px] relative">
+            <div className="flex-1 min-w-50 relative">
               <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--ivory-muted)]" />
-              <input
+              <Input
                 type="text"
                 value={filter.search}
                 onChange={(e) => setFilter({ search: e.target.value })}
@@ -156,7 +158,7 @@ export default function HandHistoryList() {
                 className="w-full pl-9 pr-3 py-2 rounded-lg bg-[var(--walnut-raised)]/40 border border-[var(--walnut-border)] text-sm text-[var(--ivory)] placeholder:text-[var(--ivory-muted)] focus:outline-none focus:border-[var(--brass)]/50"
               />
             </div>
-            <select
+            <NativeSelect
               value={filter.site ?? ''}
               onChange={(e) => setFilter({ site: e.target.value || undefined })}
               className="shrink-0 px-3 py-2 rounded-lg bg-[var(--walnut-raised)]/40 border border-[var(--walnut-border)] text-sm text-[var(--ivory)] focus:outline-none"
@@ -166,8 +168,8 @@ export default function HandHistoryList() {
               <option value="ggpoker">GGPoker</option>
               <option value="partypoker">PartyPoker</option>
               <option value="manual">Manual</option>
-            </select>
-            <select
+            </NativeSelect>
+            <NativeSelect
               value={filter.sortBy}
               onChange={(e) => setFilter({ sortBy: e.target.value as 'date' | 'pot' | 'site' })}
               className="shrink-0 px-3 py-2 rounded-lg bg-[var(--walnut-raised)]/40 border border-[var(--walnut-border)] text-sm text-[var(--ivory)] focus:outline-none"
@@ -175,7 +177,7 @@ export default function HandHistoryList() {
               <option value="date">{t('handHistory.list.sortByDate')}</option>
               <option value="pot">{t('handHistory.list.sortByPot')}</option>
               <option value="site">{t('handHistory.list.sortBySite')}</option>
-            </select>
+            </NativeSelect>
           </div>
 
           {/* Hand list */}
@@ -226,20 +228,20 @@ export default function HandHistoryList() {
                       <div className="text-right">
                         <div className="text-sm font-bold text-[var(--brass-bright)] font-numeric">${hand.pot.toFixed(2)}</div>
                         {hand.winner && (
-                          <div className="text-[10px] text-[var(--ivory-muted)] truncate max-w-[160px]">
+                          <div className="text-[11px] text-[var(--ivory-muted)] truncate max-w-40">
                             {t('handHistory.list.wonBy', { name: hand.players[hand.winner.playerId]?.name ?? '?' })}
                           </div>
                         )}
                       </div>
                     </div>
                   </Link>
-                  <button
+                  <Button variant="bare"
                     onClick={() => { deleteHand(hand.id); }}
                     aria-label={t('common.ui.delete')}
                     className="relative z-10 ml-3 min-h-11 min-w-11 flex items-center justify-center rounded-lg text-[var(--ivory-muted)]/70 hover:text-[var(--clay-text)] hover:bg-[var(--clay)]/10 transition-all"
                   >
                     <Trash2 size={14} />
-                  </button>
+                  </Button>
                 </div>
               ))}
             </div>

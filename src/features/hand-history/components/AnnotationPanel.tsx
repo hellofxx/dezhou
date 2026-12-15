@@ -184,27 +184,27 @@ export function AnnotationPanel({ hand, currentStreet }: AnnotationPanelProps) {
 
         {/* Export dropdown */}
         <div className="relative" ref={menuRef}>
-          <button
+          <Button variant="bare"
             onClick={() => setShowExportMenu(!showExportMenu)}
             className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-display font-semibold rounded-lg border border-[var(--walnut-border)] text-[var(--ivory-dim)] hover:bg-[var(--walnut-raised)]/60 transition-colors"
           >
             <Download size={12} />
             {t('handHistory.annotation.export')}
-          </button>
+          </Button>
           {showExportMenu && (
             <div className="absolute bottom-full left-0 mb-1 w-36 rounded-lg border border-[var(--walnut-border)] bg-[var(--felt)] shadow-lg overflow-hidden z-10">
-              <button
+              <Button variant="bare"
                 onClick={() => { exportAnnotationsJSON(hand); setShowExportMenu(false); }}
                 className="w-full px-3 py-2 text-left text-xs text-[var(--ivory-dim)] hover:bg-[var(--walnut-raised)]/60 transition-colors"
               >
                 JSON
-              </button>
-              <button
+              </Button>
+              <Button variant="bare"
                 onClick={() => { exportAnnotationsMarkdown(hand); setShowExportMenu(false); }}
                 className="w-full px-3 py-2 text-left text-xs text-[var(--ivory-dim)] hover:bg-[var(--walnut-raised)]/60 transition-colors border-t border-[var(--walnut-border)]/50"
               >
                 Markdown
-              </button>
+              </Button>
             </div>
           )}
         </div>

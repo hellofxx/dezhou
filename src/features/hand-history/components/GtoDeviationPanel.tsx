@@ -37,7 +37,7 @@ function StatBox({ label, value, accent = false }: { label: string; value: strin
       <span className={`text-sm font-bold font-numeric ${accent ? 'text-[var(--brass-bright)]' : 'text-[var(--ivory)]'}`}>
         {value}
       </span>
-      <span className="text-[10px] text-[var(--ivory-muted)] font-display tracking-wide mt-0.5">{label}</span>
+      <span className="text-[11px] text-[var(--ivory-muted)] font-display tracking-wide mt-0.5">{label}</span>
     </div>
   );
 }
@@ -150,7 +150,7 @@ export function GtoDeviationPanel({ hand, heroName }: GtoDeviationPanelProps) {
       {/* Decision list */}
       {result.deviations.length > 0 && (
         <div className="space-y-1.5">
-          <span className="text-[10px] uppercase tracking-wider text-[var(--ivory-muted)] font-display font-semibold">
+          <span className="text-[11px] uppercase tracking-wider text-[var(--ivory-muted)] font-display font-semibold">
             {t('handHistory.deviation.streetComparison')}
           </span>
           {result.deviations.map((d, i) => {
@@ -176,7 +176,7 @@ export function GtoDeviationPanel({ hand, heroName }: GtoDeviationPanelProps) {
                         -{d.evLoss}BB
                       </span>
                     )}
-                    <span className={`text-[10px] ${cfg.color}`}>{t(cfg.labelKey)}</span>
+                    <span className={`text-[11px] ${cfg.color}`}>{t(cfg.labelKey)}</span>
                   </div>
                 ) : (
                   <span className="text-xs text-[var(--ivory-muted)]">{t('handHistory.deviation.unavailable.row')}</span>

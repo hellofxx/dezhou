@@ -91,7 +91,7 @@ export function HandReplayer() {
 
         {/* Table area — bottle-green felt with walnut rail */}
         <div className="flex-1 relative flex items-center justify-center p-4">
-          <div className="relative w-full max-w-[700px] min-h-[320px] h-[min(48vh,400px)] rounded-[50%] bg-gradient-to-b from-[var(--felt)] to-[var(--felt-deep)] border-4 border-[var(--walnut)] shadow-[inset_0_0_60px_rgba(0,0,0,0.3)]">
+          <div className="relative w-full max-w-[700px] min-h-80 h-[min(48vh,400px)] rounded-[50%] bg-gradient-to-b from-[var(--felt)] to-[var(--felt-deep)] border-4 border-[var(--walnut)] shadow-[inset_0_0_60px_var(--room-inset)]">
             {/* Board cards in center */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
               <BoardDisplay
@@ -114,24 +114,24 @@ export function HandReplayer() {
         {/* Control bar */}
         <div className="flex flex-wrap items-center justify-center gap-3 px-6 py-4 border-t border-[var(--walnut-border)] bg-[var(--walnut-raised)]/20">
           {/* Prev street */}
-          <button
+          <Button variant="bare"
             onClick={skipToPrevStreet}
             aria-label={t('handHistory.replay.prevStreet')}
             className="min-h-11 min-w-11 flex items-center justify-center rounded-lg text-[var(--ivory-muted)] hover:text-[var(--ivory)] hover:bg-[var(--walnut-raised)]/60 transition-colors"
             title={t('handHistory.replay.prevStreet')}
           >
             <ChevronsLeft size={18} />
-          </button>
+          </Button>
 
           {/* Prev action */}
-          <button
+          <Button variant="bare"
             onClick={prevAction}
             aria-label={t('handHistory.replay.prevAction')}
             className="min-h-11 min-w-11 flex items-center justify-center rounded-lg text-[var(--ivory-muted)] hover:text-[var(--ivory)] hover:bg-[var(--walnut-raised)]/60 transition-colors"
             title={t('handHistory.replay.prevAction')}
           >
             <SkipBack size={18} />
-          </button>
+          </Button>
 
           {/* Play/Pause */}
           <Button
@@ -145,30 +145,30 @@ export function HandReplayer() {
           </Button>
 
           {/* Next action */}
-          <button
+          <Button variant="bare"
             onClick={nextAction}
             aria-label={t('handHistory.replay.nextAction')}
             className="min-h-11 min-w-11 flex items-center justify-center rounded-lg text-[var(--ivory-muted)] hover:text-[var(--ivory)] hover:bg-[var(--walnut-raised)]/60 transition-colors"
             title={t('handHistory.replay.nextAction')}
           >
             <SkipForward size={18} />
-          </button>
+          </Button>
 
           {/* Next street */}
-          <button
+          <Button variant="bare"
             onClick={skipToNextStreet}
             aria-label={t('handHistory.replay.nextStreet')}
             className="min-h-11 min-w-11 flex items-center justify-center rounded-lg text-[var(--ivory-muted)] hover:text-[var(--ivory)] hover:bg-[var(--walnut-raised)]/60 transition-colors"
             title={t('handHistory.replay.nextStreet')}
           >
             <ChevronsRight size={18} />
-          </button>
+          </Button>
 
           {/* Speed control */}
           <div className="flex items-center gap-1 ml-4 pl-4 border-l border-[var(--walnut-border)]">
             <Zap size={14} className="text-[var(--ivory-muted)]" />
             {SPEEDS.map(speed => (
-              <button
+              <Button variant="bare"
                 key={speed}
                 onClick={() => setPlaybackSpeed(speed)}
                 className={`px-2 py-1 text-xs rounded font-numeric transition-colors ${
@@ -178,7 +178,7 @@ export function HandReplayer() {
                 }`}
               >
                 {speed}x
-              </button>
+              </Button>
             ))}
           </div>
         </div>

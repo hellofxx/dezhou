@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useHandHistoryStore } from '../store';
 import { HandReplayer } from '../components/HandReplayer';
+import { Button } from '@/shared/components/ui/button';
 
 export default function HandReplayPage() {
   const { t } = useTranslation();
@@ -36,12 +37,12 @@ export default function HandReplayPage() {
     return (
       <div className="flex flex-col items-center justify-center h-full gap-4">
         <p className="text-sm text-[var(--ivory-muted)]">{t('handHistory.replayPage.notFound')}</p>
-        <button
+        <Button variant="bare"
           onClick={() => navigate('/hand-history')}
           className="text-sm text-[var(--brass-bright)] hover:underline font-numeric"
         >
           {t('handHistory.replayPage.backToList')}
-        </button>
+        </Button>
       </div>
     );
   }

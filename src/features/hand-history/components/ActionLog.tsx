@@ -5,6 +5,7 @@ import type { PlayerAction } from '@/shared/types/action';
 import { ActionType } from '@/shared/types/action';
 import { formatAction } from '../utils/handNotation';
 import { cn } from '@/shared/utils/cn';
+import { Button } from '@/shared/components/ui/button';
 
 interface ActionLogProps {
   hand: HandHistory;
@@ -51,7 +52,7 @@ function StreetSection({
   const { t } = useTranslation();
   return (
     <div className="mb-3">
-      <div className="text-[10px] uppercase tracking-wider text-[var(--ivory-muted)] mb-1 font-display font-semibold">
+      <div className="text-[11px] uppercase tracking-wider text-[var(--ivory-muted)] mb-1 font-display font-semibold">
         {label}
       </div>
       {actions.length === 0 && (
@@ -60,7 +61,7 @@ function StreetSection({
       {actions.map((action, idx) => {
         const isCurrentAction = isActive && idx === currentIdx - 1;
         return (
-          <button
+          <Button variant="bare"
             key={idx}
             // data-active 供 ActionLog 自动滚动定位（querySelector('[data-active="true"]')），
             // 缺失该属性时自动滚动永远找不到目标元素
@@ -74,7 +75,7 @@ function StreetSection({
             )}
           >
             {formatAction(action, players, priorAmountFor(actions, idx))}
-          </button>
+          </Button>
         );
       })}
     </div>

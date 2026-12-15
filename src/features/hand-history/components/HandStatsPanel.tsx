@@ -172,7 +172,7 @@ export function HandStatsPanel({ stats }: HandStatsPanelProps) {
       )}
 
       {/* Total hands info */}
-      <p className="text-[10px] text-[var(--ivory-muted)] font-numeric text-center">
+      <p className="text-[11px] text-[var(--ivory-muted)] font-numeric text-center">
         {t('handHistory.stats.basedOn', { count: stats.totalHands })}
       </p>
     </div>

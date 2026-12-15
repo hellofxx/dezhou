@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import type { ReplayState, HandHistory } from '../types';
 import { cn } from '@/shared/utils/cn';
+import { Button } from '@/shared/components/ui/button';
 
 interface StreetTimelineProps {
   hand: HandHistory;
@@ -42,7 +43,7 @@ export function StreetTimeline({ hand, currentStreet, onJump }: StreetTimelinePr
 
         return (
           <div key={streetKey} className="flex items-center">
-            <button
+            <Button variant="bare"
               onClick={() => onJump(streetKey)}
               className={cn(
                 'flex flex-col items-center px-3 py-1.5 rounded-lg text-xs font-display font-medium transition-all',
@@ -53,9 +54,9 @@ export function StreetTimeline({ hand, currentStreet, onJump }: StreetTimelinePr
             >
               <span>{t(STREET_LABEL_KEYS[streetKey])}</span>
               {actionCount > 0 && (
-                <span className="text-[10px] opacity-70 font-numeric">{t('handHistory.streets.actions', { count: actionCount })}</span>
+                <span className="text-[11px] opacity-70 font-numeric">{t('handHistory.streets.actions', { count: actionCount })}</span>
               )}
-            </button>
+            </Button>
             {idx < STREETS.length - 1 && (
               <motion.div
                 className="w-6 h-0.5 mx-1 rounded"
