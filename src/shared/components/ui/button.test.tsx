@@ -6,6 +6,7 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { Button } from './button';
+import { FOCUS_RING } from './focusRing';
 
 describe('Button', () => {
   let container: HTMLDivElement;
@@ -70,5 +71,19 @@ describe('Button', () => {
 
     const withLabel = render(<Button aria-label="关闭设置面板" />);
     expect(withLabel.getAttribute('aria-label')).toBe('关闭设置面板');
+  });
+
+  it('variant="bare" 只保留自定义类与焦点环单源，不注入金属皮肤', () => {
+    const button = render(
+      <Button variant="bare" className="custom-tile rounded-md">
+        选项
+      </Button>,
+    );
+    expect(button.classList.contains('custom-tile')).toBe(true);
+    expect(button.classList.contains('btn-brass')).toBe(false);
+    expect(button.classList.contains('btn-metal')).toBe(false);
+    for (const focusClass of FOCUS_RING.split(' ')) {
+      expect(button.classList.contains(focusClass)).toBe(true);
+    }
   });
 });

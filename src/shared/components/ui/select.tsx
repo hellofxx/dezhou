@@ -146,6 +146,23 @@ const SelectSeparator = React.forwardRef<
 ))
 SelectSeparator.displayName = SelectPrimitive.Separator.displayName
 
+/** 原生 select 壳层：用于筛选器等简单场景（保留原生 change 事件与可访问性）。 */
+const NativeSelect = React.forwardRef<
+  HTMLSelectElement,
+  React.ComponentPropsWithoutRef<"select">
+>(({ className, ...props }, ref) => (
+  <select
+    ref={ref}
+    className={cn(
+      "h-10 rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground disabled:cursor-not-allowed disabled:opacity-50",
+      FOCUS_RING,
+      className
+    )}
+    {...props}
+  />
+))
+NativeSelect.displayName = "NativeSelect"
+
 export {
   Select,
   SelectGroup,
@@ -157,4 +174,5 @@ export {
   SelectSeparator,
   SelectScrollUpButton,
   SelectScrollDownButton,
+  NativeSelect,
 }

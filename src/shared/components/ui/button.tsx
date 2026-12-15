@@ -24,6 +24,8 @@ const buttonVariants = cva(
         ghost: "btn-quiet font-semibold",
         quiet: "btn-quiet font-semibold",
         link: "text-[var(--brass-text)] underline-offset-4 hover:underline",
+        // 专用交互逃生舱：保留局部视觉（选项卡 / 分段 / 牌格），只统一焦点环与 ref/asChild 语义
+        bare: "",
       },
       size: {
         // 圆角统一 8px（DESIGN.md §4.1 md）；.btn-* 已入 components 层，size 变体真正覆盖布局属性
@@ -49,13 +51,12 @@ export interface ButtonProps
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant, size, asChild = false, ...props }, ref) => {
     const Comp = asChild ? Slot : "button"
-    return (
-      <Comp
-        className={cn(buttonVariants({ variant, size, className }))}
-        ref={ref}
-        {...props}
-      />
-    )
+    // bare 不注入任何皮肤/布局基础类，仅挂焦点环单源，避免破坏特化交互的局部几何
+    const classes =
+      variant === "bare"
+        ? cn(FOCUS_RING, className)
+        : cn(buttonVariants({ variant, size, className }))
+    return <Comp className={classes} ref={ref} {...props} />
   }
 )
 Button.displayName = "Button"
