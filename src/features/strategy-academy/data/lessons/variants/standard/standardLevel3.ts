@@ -1209,7 +1209,7 @@ export const STANDARD_LEVEL_3_LESSONS: Lesson[] = [
         order: 10,
         title: 'C-Bet 决策训练',
         subtitle: '不同牌面的持续下注判断',
-        duration: '3分钟',
+        duration: '3 min',
         objectives: [
           '判断给定牌面质地（干燥/湿润/同花连牌面）下应 C-Bet 的尺度（1/3 或 2/3 底池）还是 Check',
           '识别超对/顶对在湿润连接面应 Check 控制底池的场景（如 KQ 在三同花面）',
@@ -1342,7 +1342,7 @@ export const STANDARD_LEVEL_3_LESSONS: Lesson[] = [
         order: 11,
         title: '听牌赔率速算 Drill',
         subtitle: '各种听牌的 Outs 和赔率计算',
-        duration: '3分钟',
+        duration: '3 min',
         objectives: [
           '用二四法则计算常见听牌的命中率（同花 9 outs 约 35%、OESD 8 outs 约 32%、Gutshot 4 outs 约 16%）',
           '区分单街与两街口径：Turn 到 River 单街用 ×2（9 outs 约 19%），Flop 到 River 两街用 ×4，并说出组合听牌 15 outs 实际约 54%',

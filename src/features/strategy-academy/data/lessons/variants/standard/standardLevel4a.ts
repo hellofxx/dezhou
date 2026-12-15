@@ -875,7 +875,7 @@ export const STANDARD_LEVEL_4A_LESSONS: Lesson[] = [
         order: 5,
         title: '范围识别 Drill',
         subtitle: '判断手牌属于哪个范围',
-        duration: '3分钟',
+        duration: '3 min',
         objectives: [
           '判断给定手牌属于指定位置范围的哪个部分（核心/边缘/不在范围内）',
           '比较不同位置的 3-bet 与 4-Bet 范围归属（如 KQs 是 CO vs BTN 的边缘 3-bet 候选、AA 是核心 4-Bet）',
@@ -1008,7 +1008,7 @@ export const STANDARD_LEVEL_4A_LESSONS: Lesson[] = [
         order: 6,
         title: 'EV 估算 Drill',
         subtitle: '简单 EV 计算',
-        duration: '3分钟',
+        duration: '3 min',
         objectives: [
           '用 EV = P(胜) × 可赢额 − P(负) × 投入额 计算价值下注与跟注的期望值（如 0.6×15BB − 0.4×5BB = +7BB）',
           '区分下注与跟注的「可赢额」口径：跟注时可赢额含当前底池加对手下注，下注被跟时含底池加自己的下注',

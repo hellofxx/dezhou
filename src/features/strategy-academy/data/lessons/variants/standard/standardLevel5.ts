@@ -622,7 +622,7 @@ export const STANDARD_LEVEL_5_LESSONS: Lesson[] = [
         order: 6,
         title: '情绪识别 Drill',
         subtitle: '识别 Tilt 前兆',
-        duration: '3分钟',
+        duration: '3 min',
         objectives: [
           '识别 tilt 前兆场景（被 bad beat、连续弱牌跟大注、想报仇、连续输钱）并给出休息或停止的正确响应',
           '区分 tilt 应对与危险应对（加大级别追回损失、立即开始下一手都属于危险动作）',
@@ -739,7 +739,7 @@ export const STANDARD_LEVEL_5_LESSONS: Lesson[] = [
         order: 7,
         title: '扑克分析工具入门',
         subtitle: '善用工具加速学习，但不要被工具绑架',
-        duration: '8分钟',
+        duration: '8 min',
         objectives: [
           '区分三类工具的用途（PioSOLVER/GTO+ 求解场景 GTO 策略、Equilab 计算范围胜率、Hand2Note/HRM 追踪分析历史数据）',
           '判断工具使用的正确姿势（先理解原理再用工具验证），并识别同时开多个工具、只看结果不问逻辑等错误用法',
@@ -920,7 +920,7 @@ export const STANDARD_LEVEL_5_LESSONS: Lesson[] = [
         order: 8,
         title: '线上与线下扑克差异',
         subtitle: '适应不同环境，成为全能型牌手',
-        duration: '8分钟',
+        duration: '8 min',
         objectives: [
           '比较线上与线下的节奏差异（每小时约 60-80 手 vs 25-35 手）与各自的盈利逻辑（线上靠速度与数量、线下靠质量与耐心）',
           '判断 HUD 的用途（快速识别对手类型与漏洞）与反 HUD 策略核心（平衡自己的数据不让对手利用）',
@@ -1120,7 +1120,7 @@ export const STANDARD_LEVEL_5_LESSONS: Lesson[] = [
         order: 10,
         title: 'Session 管理 Drill',
         subtitle: '游戏选择、止损与 Session 规划',
-        duration: '3分钟',
+        duration: '3 min',
         objectives: [
           '判断 session 管理场景的正确决策（连续输大底池执行止损、满桌 TAG 主动换桌、疲劳时立即结束或休息）',
           '计算 bankroll 与级别的匹配（$2000 打 NL100 只有 20 个买入 → 应降至 NL50 或更低保持 30-50 个买入）',

@@ -970,7 +970,7 @@ export const STANDARD_LEVEL_4B_LESSONS: Lesson[] = [
         order: 8,
         title: 'GTO 决策 Drill',
         subtitle: 'GTO vs 剥削选择',
-        duration: '3分钟',
+        duration: '3 min',
         objectives: [
           '判断给定对手画像（未知/职业/Nit/Maniac/Calling Station）应以 GTO 基准还是剥削偏离为主',
           '给出对各对手类型的剥削方向（对 fold to C-Bet 80% 任意两张开枪、对 Nit 尊重其加注、对 Maniac 等强牌 Call 到底）',
@@ -1090,7 +1090,7 @@ export const STANDARD_LEVEL_4B_LESSONS: Lesson[] = [
         order: 9,
         title: '频率平衡决策训练',
         subtitle: 'GTO 频率平衡判断',
-        duration: '3分钟',
+        duration: '3 min',
         objectives: [
           '判断给定下注尺度对应的 GTO value:bluff 比例选项（如满池下注诈唬应占约 33%）',
           '判断干燥面高频小注 C-Bet 的合理频率（约 60-70%）区别于 100% 或只 bet 强牌',

@@ -921,7 +921,7 @@ export const STANDARD_LEVEL_2_LESSONS: Lesson[] = [
         order: 8,
         title: '3-bet 决策训练',
         subtitle: '不同位置/场景的 3-bet 判断',
-        duration: '3分钟',
+        duration: '3 min',
         objectives: [
           '判断给定位置与手牌面对 Open 应 3-bet、跟注还是弃牌',
           '计算标准 3-bet 尺度（约 Open 额的 3 倍，如面对 2.5BB Open 给出 7.5-8BB）',
@@ -1054,7 +1054,7 @@ export const STANDARD_LEVEL_2_LESSONS: Lesson[] = [
         order: 9,
         title: '位置 vs 范围 Drill',
         subtitle: '不同位置的 RFI 范围判断',
-        duration: '3分钟',
+        duration: '3 min',
         objectives: [
           '判断给定手牌在指定位置（UTG/MP/CO/BTN/SB）应 Open Raise 还是 Fold',
           '比较各位置开池范围的相对宽度（UTG 最紧、CO 明显放宽、BTN 最宽）',

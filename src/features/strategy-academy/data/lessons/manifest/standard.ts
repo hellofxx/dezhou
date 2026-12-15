@@ -37,8 +37,8 @@ export const STANDARD_LEVEL_SUMMARIES: LevelSummary[] = [
       {"id":"l2-bb-defense","level":2,"order":5,"title":"大盲防守","subtitle":"学会在BB位正确防御，避免被偷盲","duration":"10 min","variant":"standard","hasPractice":true,"quizCount":10},
       {"id":"l2-blind-war","level":2,"order":6,"title":"盲注战争（SB vs BB）","subtitle":"掌握小盲注与大盲注的对抗策略","duration":"10 min","variant":"standard","hasPractice":true,"quizCount":10},
       {"id":"l2-short-stack","level":2,"order":7,"title":"短筹码翻前策略","subtitle":"掌握 20-50BB 筹码深度下的特殊打法","duration":"9 min","variant":"standard","hasPractice":true,"quizCount":10},
-      {"id":"drill-l2-3bet","level":2,"order":8,"title":"3-bet 决策训练","subtitle":"不同位置/场景的 3-bet 判断","duration":"3分钟","type":"drill","variant":"standard","hasPractice":false,"quizCount":0},
-      {"id":"drill-l2-position-range","level":2,"order":9,"title":"位置 vs 范围 Drill","subtitle":"不同位置的 RFI 范围判断","duration":"3分钟","type":"drill","variant":"standard","hasPractice":false,"quizCount":0},
+      {"id":"drill-l2-3bet","level":2,"order":8,"title":"3-bet 决策训练","subtitle":"不同位置/场景的 3-bet 判断","duration":"3 min","type":"drill","variant":"standard","hasPractice":false,"quizCount":0},
+      {"id":"drill-l2-position-range","level":2,"order":9,"title":"位置 vs 范围 Drill","subtitle":"不同位置的 RFI 范围判断","duration":"3 min","type":"drill","variant":"standard","hasPractice":false,"quizCount":0},
     ]
   },
   {
@@ -58,8 +58,8 @@ export const STANDARD_LEVEL_SUMMARIES: LevelSummary[] = [
       {"id":"l3-bluffing","level":3,"order":7,"title":"诈唬的艺术","subtitle":"掌握正确的诈唬时机、频率和尺度","duration":"12 min","variant":"standard","hasPractice":true,"quizCount":10},
       {"id":"l3-texture","level":3,"order":8,"title":"牌面质地分析","subtitle":"学会读懂翻牌面的特征并调整策略","duration":"10 min","variant":"standard","hasPractice":true,"quizCount":10},
       {"id":"l3-check-range","level":3,"order":9,"title":"过牌范围构建","subtitle":"学会在何时过牌以及如何构建平衡的过牌范围","duration":"9 min","variant":"standard","hasPractice":true,"quizCount":10},
-      {"id":"drill-l3-cbet","level":3,"order":10,"title":"C-Bet 决策训练","subtitle":"不同牌面的持续下注判断","duration":"3分钟","type":"drill","variant":"standard","hasPractice":false,"quizCount":0},
-      {"id":"drill-l3-odds","level":3,"order":11,"title":"听牌赔率速算 Drill","subtitle":"各种听牌的 Outs 和赔率计算","duration":"3分钟","type":"drill","variant":"standard","hasPractice":false,"quizCount":0},
+      {"id":"drill-l3-cbet","level":3,"order":10,"title":"C-Bet 决策训练","subtitle":"不同牌面的持续下注判断","duration":"3 min","type":"drill","variant":"standard","hasPractice":false,"quizCount":0},
+      {"id":"drill-l3-odds","level":3,"order":11,"title":"听牌赔率速算 Drill","subtitle":"各种听牌的 Outs 和赔率计算","duration":"3 min","type":"drill","variant":"standard","hasPractice":false,"quizCount":0},
       {"id":"l3-3bet-postflop","level":3,"order":12,"title":"3-bet 底池的翻后策略","subtitle":"SPR 更低、范围更窄、每个决策更关键","duration":"8 min","variant":"standard","hasPractice":true,"quizCount":10},
     ]
   },
@@ -76,8 +76,8 @@ export const STANDARD_LEVEL_SUMMARIES: LevelSummary[] = [
       {"id":"l4-ev-real-cases","level":4,"order":0.5,"title":"EV 思维实战牌例库","subtitle":"来自真实牌局的 EV 分析案例","duration":"12 min","variant":"standard","hasPractice":false,"quizCount":10},
       {"id":"l4-opponent-reading","level":4,"order":3,"title":"对手阅读与剥削策略","subtitle":"学会识别对手类型并制定针对性策略","duration":"15 min","variant":"standard","hasPractice":true,"quizCount":10},
       {"id":"l4-blockers","level":4,"order":4,"title":"Blocker 效应","subtitle":"利用手牌阻断对手范围的关键概念","duration":"10 min","variant":"standard","hasPractice":true,"quizCount":10},
-      {"id":"drill-l4-range-id","level":4,"order":5,"title":"范围识别 Drill","subtitle":"判断手牌属于哪个范围","duration":"3分钟","type":"drill","variant":"standard","hasPractice":false,"quizCount":0},
-      {"id":"drill-l4-ev","level":4,"order":6,"title":"EV 估算 Drill","subtitle":"简单 EV 计算","duration":"3分钟","type":"drill","variant":"standard","hasPractice":false,"quizCount":0},
+      {"id":"drill-l4-range-id","level":4,"order":5,"title":"范围识别 Drill","subtitle":"判断手牌属于哪个范围","duration":"3 min","type":"drill","variant":"standard","hasPractice":false,"quizCount":0},
+      {"id":"drill-l4-ev","level":4,"order":6,"title":"EV 估算 Drill","subtitle":"简单 EV 计算","duration":"3 min","type":"drill","variant":"standard","hasPractice":false,"quizCount":0},
     ]
   },
   {
@@ -96,8 +96,8 @@ export const STANDARD_LEVEL_SUMMARIES: LevelSummary[] = [
       {"id":"l4-overbet","level":4,"order":5,"title":"Overbet 策略","subtitle":"现代 GTO 中最具威力的武器","duration":"10 min","variant":"standard","hasPractice":true,"quizCount":10},
       {"id":"l4-range-construction","level":4,"order":6,"title":"范围建构：极化 vs 合并","subtitle":"理解不同场景下的最优范围形状","duration":"12 min","variant":"standard","hasPractice":true,"quizCount":10},
       {"id":"l4-bluffcatching","level":4,"order":7,"title":"Bluff Catching 与 Hero Call","subtitle":"学会在正确的时机做出勇敢的跟注","duration":"10 min","variant":"standard","hasPractice":true,"quizCount":10},
-      {"id":"drill-l4-gto","level":4,"order":8,"title":"GTO 决策 Drill","subtitle":"GTO vs 剥削选择","duration":"3分钟","type":"drill","variant":"standard","hasPractice":false,"quizCount":0},
-      {"id":"drill-l4b-frequency","level":4,"order":9,"title":"频率平衡决策训练","subtitle":"GTO 频率平衡判断","duration":"3分钟","type":"drill","variant":"standard","hasPractice":false,"quizCount":0},
+      {"id":"drill-l4-gto","level":4,"order":8,"title":"GTO 决策 Drill","subtitle":"GTO vs 剥削选择","duration":"3 min","type":"drill","variant":"standard","hasPractice":false,"quizCount":0},
+      {"id":"drill-l4b-frequency","level":4,"order":9,"title":"频率平衡决策训练","subtitle":"GTO 频率平衡判断","duration":"3 min","type":"drill","variant":"standard","hasPractice":false,"quizCount":0},
     ]
   },
   {
@@ -113,10 +113,10 @@ export const STANDARD_LEVEL_SUMMARIES: LevelSummary[] = [
       {"id":"l5-game-selection","level":5,"order":3,"title":"游戏选择与长期思维","subtitle":"选择正确的战场，用长期视角看待扑克","duration":"6 min","variant":"standard","hasPractice":true,"quizCount":10},
       {"id":"l5-session-review","level":5,"order":4,"title":"Session Review 方法论","subtitle":"学会系统化复盘每次打牌，从实战中学习","duration":"9 min","variant":"standard","hasPractice":true,"quizCount":10},
       {"id":"l5-data-driven","level":5,"order":5,"title":"数据驱动的漏洞修补","subtitle":"用统计数据识别并修复你最大的策略漏洞","duration":"10 min","variant":"standard","hasPractice":true,"quizCount":10},
-      {"id":"drill-l5-tilt","level":5,"order":6,"title":"情绪识别 Drill","subtitle":"识别 Tilt 前兆","duration":"3分钟","type":"drill","variant":"standard","hasPractice":false,"quizCount":0},
-      {"id":"l5-tools","level":5,"order":7,"title":"扑克分析工具入门","subtitle":"善用工具加速学习，但不要被工具绑架","duration":"8分钟","variant":"standard","hasPractice":true,"quizCount":10},
-      {"id":"l5-online-vs-live","level":5,"order":8,"title":"线上与线下扑克差异","subtitle":"适应不同环境，成为全能型牌手","duration":"8分钟","variant":"standard","hasPractice":true,"quizCount":10},
-      {"id":"drill-l5-session","level":5,"order":10,"title":"Session 管理 Drill","subtitle":"游戏选择、止损与 Session 规划","duration":"3分钟","type":"drill","variant":"standard","hasPractice":false,"quizCount":0},
+      {"id":"drill-l5-tilt","level":5,"order":6,"title":"情绪识别 Drill","subtitle":"识别 Tilt 前兆","duration":"3 min","type":"drill","variant":"standard","hasPractice":false,"quizCount":0},
+      {"id":"l5-tools","level":5,"order":7,"title":"扑克分析工具入门","subtitle":"善用工具加速学习，但不要被工具绑架","duration":"8 min","variant":"standard","hasPractice":true,"quizCount":10},
+      {"id":"l5-online-vs-live","level":5,"order":8,"title":"线上与线下扑克差异","subtitle":"适应不同环境，成为全能型牌手","duration":"8 min","variant":"standard","hasPractice":true,"quizCount":10},
+      {"id":"drill-l5-session","level":5,"order":10,"title":"Session 管理 Drill","subtitle":"游戏选择、止损与 Session 规划","duration":"3 min","type":"drill","variant":"standard","hasPractice":false,"quizCount":0},
     ]
   },
   {
@@ -132,8 +132,8 @@ export const STANDARD_LEVEL_SUMMARIES: LevelSummary[] = [
       {"id":"l6-bubble","level":6,"order":3,"title":"泡沫期打法","subtitle":"最关键阶段的生存与获利策略","duration":"10 min","variant":"standard","hasPractice":true,"quizCount":10},
       {"id":"l6-finaltable","level":6,"order":4,"title":"Final Table 与偷盲策略","subtitle":"决赛桌的动态调整和偷盲艺术","duration":"10 min","variant":"standard","hasPractice":true,"quizCount":10},
       {"id":"l6-bounty","level":6,"order":5,"title":"Bounty 锦标赛策略","subtitle":"掌握赏金赛/PKO 的独特策略调整","duration":"9 min","variant":"standard","hasPractice":true,"quizCount":10},
-      {"id":"drill-l6-icm","level":6,"order":7,"title":"ICM 计算 Drill","subtitle":"锦标赛 ICM 决策","duration":"3分钟","type":"drill","variant":"standard","hasPractice":false,"quizCount":0},
-      {"id":"drill-l6-pushfold","level":6,"order":8,"title":"Push/Fold 决策 Drill","subtitle":"短筹码全下/弃牌","duration":"3分钟","type":"drill","variant":"standard","hasPractice":false,"quizCount":0},
+      {"id":"drill-l6-icm","level":6,"order":7,"title":"ICM 计算 Drill","subtitle":"锦标赛 ICM 决策","duration":"3 min","type":"drill","variant":"standard","hasPractice":false,"quizCount":0},
+      {"id":"drill-l6-pushfold","level":6,"order":8,"title":"Push/Fold 决策 Drill","subtitle":"短筹码全下/弃牌","duration":"3 min","type":"drill","variant":"standard","hasPractice":false,"quizCount":0},
     ]
   },
   {
@@ -150,8 +150,8 @@ export const STANDARD_LEVEL_SUMMARIES: LevelSummary[] = [
       {"id":"l7-straddle","level":7,"order":3,"title":"Straddle 游戏调整","subtitle":"应对额外盲注的策略变化","duration":"8 min","variant":"standard","hasPractice":true,"quizCount":8},
       {"id":"l7-rake","level":7,"order":4,"title":"Rake 对策略的影响","subtitle":"理解抽水如何改变最优策略","duration":"8 min","variant":"standard","hasPractice":true,"quizCount":8},
       {"id":"l7-table-selection","level":7,"order":5,"title":"Table Selection","subtitle":"学会选桌——选对桌子比提升技术更重要","duration":"8 min","variant":"standard","hasPractice":true,"quizCount":8},
-      {"id":"drill-l7-deepstack","level":7,"order":6,"title":"深筹码决策 Drill","subtitle":"200BB+ 深度策略","duration":"3分钟","type":"drill","variant":"standard","hasPractice":false,"quizCount":0},
-      {"id":"drill-l7-multiway","level":7,"order":7,"title":"多人底池 Drill","subtitle":"3+ 人底池翻后决策","duration":"3分钟","type":"drill","variant":"standard","hasPractice":false,"quizCount":0},
+      {"id":"drill-l7-deepstack","level":7,"order":6,"title":"深筹码决策 Drill","subtitle":"200BB+ 深度策略","duration":"3 min","type":"drill","variant":"standard","hasPractice":false,"quizCount":0},
+      {"id":"drill-l7-multiway","level":7,"order":7,"title":"多人底池 Drill","subtitle":"3+ 人底池翻后决策","duration":"3 min","type":"drill","variant":"standard","hasPractice":false,"quizCount":0},
       {"id":"local-limp-intro","level":7,"order":6,"title":"Limp 局的特点与挑战","subtitle":"国内低级别最常见的桌型，理解它才能盈利","duration":"8 min","variant":"standard","hasPractice":false,"quizCount":8,"branch":"local"},
       {"id":"local-limp-isolate","level":7,"order":7,"title":"隔离加注（Isolate）策略","subtitle":"用强牌把 Limp 玩家单独拎出来打","duration":"9 min","variant":"standard","hasPractice":false,"quizCount":8,"branch":"local"},
       {"id":"local-limp-multiway","level":7,"order":8,"title":"多人 Limp 底池的翻后应对","subtitle":"4-5 人底池中如何调整 C-Bet 与价值范围","duration":"10 min","variant":"standard","hasPractice":false,"quizCount":8,"branch":"local"},
@@ -183,8 +183,8 @@ export const STANDARD_LEVEL_SUMMARIES: LevelSummary[] = [
       {"id":"l8-pool-tendencies","level":8,"order":1,"title":"Pool Tendencies 分析","subtitle":"识别和利用特定级别玩家池的共同弱点","duration":"10 min","variant":"standard","hasPractice":true,"quizCount":8},
       {"id":"l8-population-analysis","level":8,"order":2,"title":"Population Analysis","subtitle":"用统计数据批量识别玩家类型并制定对策","duration":"11 min","variant":"standard","hasPractice":true,"quizCount":8},
       {"id":"l8-exploitative-adjustments","level":8,"order":3,"title":"Exploitative Adjustments","subtitle":"掌握针对特定对手类型的最大化剥削策略","duration":"12 min","variant":"standard","hasPractice":true,"quizCount":8},
-      {"id":"drill-l8-exploit","level":8,"order":4,"title":"剥削调整 Drill","subtitle":"根据对手倾向调整策略","duration":"3分钟","type":"drill","variant":"standard","hasPractice":false,"quizCount":0},
-      {"id":"drill-l8-pool","level":8,"order":5,"title":"Pool Tendencies 识别 Drill","subtitle":"根据统计数据判断对手群体倾向并选择剥削策略","duration":"3分钟","type":"drill","variant":"standard","hasPractice":false,"quizCount":0},
+      {"id":"drill-l8-exploit","level":8,"order":4,"title":"剥削调整 Drill","subtitle":"根据对手倾向调整策略","duration":"3 min","type":"drill","variant":"standard","hasPractice":false,"quizCount":0},
+      {"id":"drill-l8-pool","level":8,"order":5,"title":"Pool Tendencies 识别 Drill","subtitle":"根据统计数据判断对手群体倾向并选择剥削策略","duration":"3 min","type":"drill","variant":"standard","hasPractice":false,"quizCount":0},
     ]
   },
 ];

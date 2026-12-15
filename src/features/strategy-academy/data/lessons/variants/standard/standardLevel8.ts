@@ -133,7 +133,7 @@ export const STANDARD_LEVEL_8_LESSONS: Lesson[] = [
         order: 4,
         title: '剥削调整 Drill',
         subtitle: '根据对手倾向调整策略',
-        duration: '3分钟',
+        duration: '3 min',
         objectives: [
           '判断给定对手统计（VPIP/PFR/fold to 3-bet/C-Bet 频率）对应的剥削方向（如 fold to 3-bet 75% → 更多 3-bet bluff、C-Bet 90% → 更宽范围跟注/加注）',
           '区分对强对手与弱对手的策略选择（职业选手 GTO 为主小幅剥削、Maniac 等强牌 call 到底、从不 check-raise 的对手每次 check 就下注）',
@@ -250,7 +250,7 @@ export const STANDARD_LEVEL_8_LESSONS: Lesson[] = [
         order: 5,
         title: 'Pool Tendencies 识别 Drill',
         subtitle: '根据统计数据判断对手群体倾向并选择剥削策略',
-        duration: '3分钟',
+        duration: '3 min',
         objectives: [
           '根据群体统计数据判断剥削方向（VPIP 45%/PFR 12% 纯价值、fold to cbet 65% 宽范围 C-Bet、river bet 8% 尊重其下注）',
           '判断群体倾向对防守端的影响（3-bet 频率 8% 偏 value 应紧范围应对、fold to steal 40% 应减少偷盲、open 偏小应放宽 defend）',

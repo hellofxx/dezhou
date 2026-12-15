@@ -1009,7 +1009,7 @@ export const STANDARD_LEVEL_6_LESSONS: Lesson[] = [
         order: 7,
         title: 'ICM 计算 Drill',
         subtitle: '锦标赛 ICM 决策',
-        duration: '3分钟',
+        duration: '3 min',
         objectives: [
           '判断泡沫期/决赛桌/钱圈外不同阶段与筹码深度下的全下/加注/弃牌决策（如泡沫期 BTN 15BB 用 AJs 全下、20BB 用 76s 弃牌）',
           '比较 ICM 压力下边缘手牌的处置差异（短筹码积极全下榨弃牌率 vs 尚有余量时弃掉边缘牌）',
@@ -1141,7 +1141,7 @@ export const STANDARD_LEVEL_6_LESSONS: Lesson[] = [
         order: 8,
         title: 'Push/Fold 决策 Drill',
         subtitle: '短筹码全下/弃牌',
-        duration: '3分钟',
+        duration: '3 min',
         objectives: [
           '判断不同筹码深度（8-20BB）与位置下的 push/fold 决策（如 15BB UTG 的 AQs 全下、18BB UTG 的 87s 弃牌）',
           '区分 push 范围随筹码深度的变化（10BB CO 的 K9s 全下、20BB BTN 的 54s 不全下）',

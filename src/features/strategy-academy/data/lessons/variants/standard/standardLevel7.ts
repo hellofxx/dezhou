@@ -632,7 +632,7 @@ export const STANDARD_LEVEL_7_LESSONS: Lesson[] = [
         order: 6,
         title: '深筹码决策 Drill',
         subtitle: '200BB+ 深度策略',
-        duration: '3分钟',
+        duration: '3 min',
         objectives: [
           '判断 200BB+ 深度下各位置的开池决策（同花连牌与 Ax 同花在 BTN/CO/MP 的标准 open）',
           '比较深筹码隐含赔率对投机牌资格的改变（200BB 时 Q9s 在 UTG 可开、54s 在 BTN 面对 MP open 弃牌）',
@@ -764,7 +764,7 @@ export const STANDARD_LEVEL_7_LESSONS: Lesson[] = [
         order: 7,
         title: '多人底池 Drill',
         subtitle: '3+ 人底池翻后决策',
-        duration: '3分钟',
+        duration: '3 min',
         objectives: [
           '判断多人底池（3-4 人）翻后的下注或 check 决策（顶对中等踢脚 check 控制、暗三条小注 value）',
           '比较单挑与多人底池的价值下注尺度差异（多人底池用 1/3 底池小注、避免满池）',
