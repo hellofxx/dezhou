@@ -4,7 +4,7 @@ import { useProgressState } from '@/features/progress/api';
 /** 与 index.html 预渲染脚本保持同源（settings.theme → data-theme / color-scheme / theme-color） */
 const THEME_COLOR_META: Record<'dark' | 'light', string> = {
   dark: '#0e1a14',
-  light: '#e9e1cd',
+  light: '#ebe5d7',
 };
 
 /**
