@@ -48,9 +48,22 @@ export default function JourneyTrack() {
   const { completedLessons, creditLevels, basicsCompleted } = useAcademyProgressSnapshot();
 
   const groupedStages = useMemo(() => groupLearningStages(stages), [stages]);
+  const creditedLessonIds = useMemo(() => {
+    const credit = new Set(creditLevels ?? []);
+    const set = new Set<string>();
+    for (const entry of stages) {
+      if (!credit.has(entry.id)) continue;
+      for (const lessonId of entry.lessonIds) set.add(lessonId);
+    }
+    return set;
+  }, [stages, creditLevels]);
   const states = useMemo(
-    () => computeStageStates(groupedStages, completedLessons),
-    [groupedStages, completedLessons],
+    () =>
+      computeStageStates(groupedStages, completedLessons, {
+        creditedLessonIds,
+        basicsCompleted,
+      }),
+    [groupedStages, completedLessons, creditedLessonIds, basicsCompleted],
   );
   const nextLesson = useMemo(() => {
     const source = getAcademyDataSource();
@@ -102,6 +115,7 @@ export default function JourneyTrack() {
             subtitle={groupSub(state.stage.level)}
             glyphIndex={journeyGroupIndex(state.stage.level)}
             completed={completedSet}
+            creditedLessonIds={creditedLessonIds}
             nextLessonId={nextLesson?.id ?? null}
             lessonLabel={lessonLabel}
           />
@@ -152,6 +166,7 @@ function StageCard({
   subtitle,
   glyphIndex,
   completed,
+  creditedLessonIds,
   nextLessonId,
   lessonLabel,
 }: {
@@ -160,22 +175,24 @@ function StageCard({
   subtitle: string;
   glyphIndex: number;
   completed: ReadonlySet<string>;
+  creditedLessonIds: ReadonlySet<string>;
   nextLessonId: string | null;
   lessonLabel: (lessonId: string) => string;
 }) {
   const { t } = useTranslation();
-  const { stage, done, total, ratio, unlocked, current } = state;
+  const { stage, done, total, ratio, unlocked, current, exempt } = state;
   const complete = unlocked && total > 0 && done === total;
+  const satisfied = complete || exempt;
   const Glyph = STAGE_GLYPHS[glyphIndex] ?? Sparkles;
 
-  // 对照基准图：每段展示 2 个课时（优先未完成，保留阶段内顺序）
-  const pending = stage.lessonIds.filter((id) => !completed.has(id));
-  const finished = stage.lessonIds.filter((id) => completed.has(id));
+  // 对照基准图：每段展示 2 个课时（优先未完成，保留阶段内顺序）；已免修课时不进待学列表
+  const pending = stage.lessonIds.filter((id) => !completed.has(id) && !creditedLessonIds.has(id));
+  const finished = stage.lessonIds.filter((id) => completed.has(id) && !creditedLessonIds.has(id));
   const chips = [...pending, ...finished].slice(0, 2);
 
   const nodeClass = [
     'stage-node',
-    !unlocked ? 'locked' : complete ? 'done' : current ? 'current' : '',
+    !unlocked ? 'locked' : satisfied ? 'done' : current ? 'current' : '',
   ]
     .filter((name) => name !== '')
     .join(' ');
@@ -185,7 +202,7 @@ function StageCard({
       <ProgressRing
         value={ratio}
         size={48}
-        status={!unlocked ? 'idle' : complete ? 'complete' : 'in-progress'}
+        status={!unlocked ? 'idle' : satisfied ? 'complete' : 'in-progress'}
         ariaLabel={t('dashboard.path.ringAria', { done, total })}
         className="stage-ring"
         center={
@@ -199,7 +216,11 @@ function StageCard({
         <div className="stage-name">{title}</div>
         <div className="stage-sub line-clamp-2">{subtitle}</div>
         <div className="stage-meta">
-          {unlocked ? t('dashboard.path.lessons', { done, total }) : t('dashboard.path.locked')}
+          {unlocked
+            ? exempt
+              ? t('dashboard.path.exempt')
+              : t('dashboard.path.lessons', { done, total })
+            : t('dashboard.path.locked')}
         </div>
 
         <div className="stage-lessons">

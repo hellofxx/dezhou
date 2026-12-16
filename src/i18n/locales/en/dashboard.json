@@ -77,6 +77,7 @@
     "nextSub": "Resume the next unfinished lesson to unlock what follows",
     "continue": "Continue",
     "allCourses": "All courses",
+    "exempt": "Exempted",
     "startBasics": "Next up · Basics",
     "startQuick": "Start drill",
     "ringAria": "{{done}} of {{total}} lessons completed",

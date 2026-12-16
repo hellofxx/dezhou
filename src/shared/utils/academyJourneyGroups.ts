@@ -69,24 +69,42 @@ export interface JourneyStageState {
   ratio: number;
   unlocked: boolean;
   current: boolean;
+  /** 整段课时均被定位免修（视为满足前置；进度仍按真实完成态展示） */
+  exempt: boolean;
 }
 
-/** 阶段是否完成（空阶段不算完成） */
-function isStageComplete(
+export interface StageStateOptions {
+  /** 定位免修覆盖的课时 id 集合（只放宽推进，不写完成态） */
+  creditedLessonIds?: ReadonlySet<string>;
+  /** 基础入门未完成时解锁前提不成立（缺省视为已完成，兼容无该字段的旧快照） */
+  basicsCompleted?: boolean;
+}
+
+/** 阶段是否满足推进条件（全部完成 或 完成 + 免修覆盖；空阶段不算满足） */
+function isStageSatisfied(
   stage: AcademyLearningStage,
   completed: ReadonlySet<string>,
+  credited: ReadonlySet<string>,
 ): boolean {
-  return stage.lessonIds.length > 0 && stage.lessonIds.every((id) => completed.has(id));
+  return (
+    stage.lessonIds.length > 0 &&
+    stage.lessonIds.every((id) => completed.has(id) || credited.has(id))
+  );
 }
 
 /** 阶段状态列表：顺序与入参一致 */
 export function computeStageStates(
   stages: readonly AcademyLearningStage[],
   completed: readonly string[],
+  options: StageStateOptions = {},
 ): JourneyStageState[] {
   const completedSet = new Set(completed);
-  const completeStageIds = new Set(
-    stages.filter((stage) => isStageComplete(stage, completedSet)).map((stage) => stage.id),
+  const credited = options.creditedLessonIds ?? new Set<string>();
+  const basicsAllowed = options.basicsCompleted !== false;
+  const satisfiedStageIds = new Set(
+    stages
+      .filter((stage) => isStageSatisfied(stage, completedSet, credited))
+      .map((stage) => stage.id),
   );
 
   let currentAssigned = false;
@@ -94,8 +112,10 @@ export function computeStageStates(
   return stages.map((stage) => {
     const total = stage.lessonIds.length;
     const done = stage.lessonIds.filter((id) => completedSet.has(id)).length;
-    const unlocked = stage.prerequisiteStageIds.every((id) => completeStageIds.has(id));
-    const current = !currentAssigned && unlocked && !completeStageIds.has(stage.id);
+    const exempt = total > 0 && stage.lessonIds.every((id) => credited.has(id));
+    const unlocked =
+      basicsAllowed && stage.prerequisiteStageIds.every((id) => satisfiedStageIds.has(id));
+    const current = !currentAssigned && unlocked && !satisfiedStageIds.has(stage.id);
     if (current) currentAssigned = true;
 
     return {
@@ -105,6 +125,7 @@ export function computeStageStates(
       ratio: total === 0 ? 0 : done / total,
       unlocked,
       current,
+      exempt,
     };
   });
 }
