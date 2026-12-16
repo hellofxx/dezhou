@@ -25,9 +25,10 @@ import { useAcademyLearningStages, useAcademyProgressSnapshot } from '../../hook
 import {
   computeStageStates,
   findNextLesson as findNextLessonFromStages,
+  groupLearningStages,
+  journeyGroupIndex,
   type JourneyStageState,
-} from '@/shared/utils/academyJourneyProgress';
-import { groupLearningStages, journeyGroupIndex } from '@/shared/utils/academyJourneyGroups';
+} from '@/shared/utils/academyJourneyGroups';
 
 /**
  * JourneyTrack — 学习旅程图（首页签名组件）。

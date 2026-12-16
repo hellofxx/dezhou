@@ -1425,7 +1425,7 @@ interface DailyRecommendation {
 ### 5.8c 课程枢纽与双泳道（2026-11）
 
 - `/lesson` 由 `CourseHub` 渲染：定位条 + 下一步卡 + 四段双泳道 + 目录入口；`/lesson/:id`、`theory:` 前缀和 `/academy/lesson/:id` 旧深链保持兼容。
-- 阶段投影：`AcademyLearningStage.theoryChapterIds` 由 strategy `learningStages.ts` 从 `lessonMeta.theoryAnchors` 生成；四段归并/状态/下一课纯函数位于 `shared/utils/academyJourneyGroups.ts` / `academyJourneyProgress.ts`，由 progress 与 strategy 两个消费者复用。
+- 阶段投影：`AcademyLearningStage.theoryChapterIds` 由 strategy `learningStages.ts` 从 `lessonMeta.theoryAnchors` 生成；四段归并/阶段状态/下一课纯函数统一位于 `shared/utils/academyJourneyGroups.ts`，由 progress 与 strategy 两个消费者复用。
 - 理论只读：`TheoryDataSource.getLearningSnapshot()` 与 `getChapterCatalog(variant)` 由 theory bootstrap 注册；目录条目带 `tier`，未锚定的 `basic` 章进入「基础必读」常驻区，其余进折叠「补充阅读」；未注册时消费方降级为未知，不阻塞实战/下一步。
 - 变体上下文（批次 2）：`TheoryDataSource` 增加可选 `getActiveVariant()` / `switchVariant(variant)`；枢纽顶部为变体 canonical 切换入口，调用切换命令后由两院各自既有 action 落地（标准 / 短牌 / 单挑），地图与执行页只读当前变体。registry 机制不变（仍由 theory bootstrap 注册，progress 只经接口消费）；未实现该可选方法的实现方下，消费方降级为只读展示（地图不提供切换、枢纽保留策略侧既有入口）。不新增 store / registry，不改两院 persist schema / version / migrate。
 - nextAction：基础入门 → 理论 SRS → 通用 SRS → 段内弱概念 → 段内下一实战 → 段内未读概念 → done；当前不提供跳过/ dismiss 后的推荐轮换，也不新增持久字段。
@@ -2570,7 +2570,7 @@ persist `version` 数值以各 store 代码中的 `persist` 配置为唯一事�
 #### 课程枢纽与双泳道
 
 - `/lesson` 是课程枢纽（CourseHub），`/lesson/:id` 仍是课时深链；`theory:` 前缀与 `/academy/lesson/:id` 旧链保持兼容。
-- 阶段契约：`AcademyLearningStage.theoryChapterIds` 由 strategy `learningStages.ts` 从 `lessonMeta.theoryAnchors` 生成（去重保序，短牌为 `[]`）；四段归并与阶段状态在 `shared/utils/academyJourneyGroups.ts` / `academyJourneyProgress.ts`。
+- 阶段契约：`AcademyLearningStage.theoryChapterIds` 由 strategy `learningStages.ts` 从 `lessonMeta.theoryAnchors` 生成（去重保序，短牌为 `[]`）；四段归并与阶段状态/下一课推导在 `shared/utils/academyJourneyGroups.ts`。
 - 理论只读契约：`TheoryDataSource.getLearningSnapshot()`（completedChapters / chapterAttempts / quizScores）与 `getChapterCatalog(variant)`（chapterId / levelId / practiceLessonIds），仍由 theory bootstrap 注册，经 shared registry 消费。
 - 变体上下文契约：`TheoryDataSource` 提供可选 `getActiveVariant()` / `switchVariant(variant)`；课程枢纽（`CourseHub`）是变体 canonical 切换入口，地图与执行页只读当前变体，不得各自持久化第二份选择。切换经两院既有 action 落地，registry 机制与 persist 均不变；实现方未提供该可选方法时，消费方降级为只读展示（模块内不得另写变体切换旁路）。规则见 §17 R5。策略侧 `AcademyDataSource.getActiveVariant()` 提供 canonical 读侧；理论 bootstrap 在自身注册后与学院数据源注册时对齐 canonical 一次（深链 / 刷新直进理论页不经过枢纽），只读 canonical 并复用理论既有 action，不新增 store / persist 字段。
 - nextAction 顺序：基础入门 → 理论 SRS → 通用 SRS → 段内弱概念 → 段内下一实战 → 段内未读概念 → 全部完成；阈值复用 `ACADEMY_MASTERY_THRESHOLDS`。
@@ -2637,9 +2637,10 @@ persist `version` 数值以各 store 代码中的 `persist` 配置为唯一事�
 
 链条：**阶段 → 课时 / 章节 → 概念锚点 → 掌握度 / SRS**。
 
-- **阶段**：策略侧 `learningStages.ts` 按 Level 序列与先修生成阶段快照；阶段的 `theoryChapterIds` 由课时声明的理论锚点投影而成（去重保序，短牌可为空）。归并、状态与「下一课」的纯函数在 `shared/utils/academyJourneyGroups.ts` / `academyJourneyProgress.ts`，progress 与 strategy 共用同一份判定。
+- **阶段**：策略侧 `learningStages.ts` 按 Level 序列与先修生成阶段快照；阶段的 `theoryChapterIds` 由课时声明的理论锚点投影而成（去重保序，短牌可为空）。归并、状态与「下一课」的纯函数统一在 `shared/utils/academyJourneyGroups.ts`，progress 与 strategy 共用同一份判定；枢纽侧门禁感知（免修跳过 / 可访问概念过滤 / 去重汇总）由 strategy 内部纯函数在 `hubStages` / `hubNextAction` 叠加。
 - **课时 / 章节**：课时（含 Drill 型）与理论章节是两种执行载体；课时 id 与理论章节 id 分属不同命名空间，跨院只传 id / 路由字符串。枢纽只做投影：不新增 store / registry，不改 persist。
-- **概念锚点**：课时数据层声明锚点，理论章按锚点归入阶段；没有锚点的章节进入折叠「补充阅读」。短牌缺锚点时显示「概念关联待补充」，不伪造映射。
+- **概念锚点**：课时数据层声明锚点，理论章按锚点归入阶段；没有锚点的章节进入折叠「补充阅读」。短牌缺锚点时显示「概念关联待补充」，不伪造映射。概念候选按理论目录顺序（T 级→章序）重排，阶段汇总 `summarizeHubProgress` 的概念总数取各段去重并集。
+- **门禁感知的下一步（2026-12）**：`AcademyProgressSnapshot` 暴露 `creditLevels` / `basicsCompleted`；`AcademyDataSource.findNextLesson(completedLessons, options?)` 为唯一“下一课”解析（基础入门未完成不出课、跳过已免修与未解锁条目）；`TheoryDataSource.isChapterAccessible?(chapterId)` 提供章的 Level 可访问性，`buildHubNextAction` 必须接收 `accessibleChapterIds` 且概念候选（弱概念 / 下一概念）只从可访问集合中取；概念泳道锁定章渲染为非链接 chip（带锁标记与缺项提示），理论章节页直达未解锁时渲染缺项视图而非静默跳转。本土 17 课在 manifest 摘要层带 `branch: 'local'`，`AcademyLearningStage.lessonIds` 只含核心课，进度 / 认证 / 检查点题池均只统计核心课（题池运行时按 `isLocalBranchLessonId` 过滤）；独立分支卡与轨道解析 `resolveTrackNextLesson` 只返回可进入课时，blocked 必带缺失前置。
 - **掌握度 / SRS**：首次成绩判定 `resolveFirstScore` 与理论复习项判定 `isTheoryReviewItem` 是单一事实源；掌握度派生（`summarizeMastery` / 阈值）位于 `strategy-academy/utils/academyMastery.ts`（枢纽投影两院掌握，单消费回迁），题级复习以 `shared/utils/academySrs.ts` 为准，模块内不得另写第二套阈值或判定。
 
 ---
@@ -2741,7 +2742,7 @@ graph TD
 
 ### 8. 覆盖报告与评估区（批次 3）
 
-- **枢纽覆盖报告（只读）**：`CourseCoverageCard` 汇总理论章节与实战课时的双向映射（已关联实战章 / 补充阅读章 / 有理论锚点的课时），数据来自 `hubStages` 与 `lessonMeta.theoryAnchors`；只展示，不门禁、不写进度。
+- **枢纽覆盖报告（只读）**：`CourseCoverageCard` 汇总理论章节与实战课时的双向映射（已关联实战章 / 补充阅读章 / 有理论锚点的课时），数据来自 `hubStages` 与 `lessonMeta.theoryAnchors`；只展示，不门禁、不写进度。概念总数按各段去重并集统计（不从阶段性重复锚点重复计数）。
 - **地图评估区（只读聚合）**：`/academy` 的「评估」区集中检查点 / 认证 / 定位；`/theory` 的「评估」区集中定位 / 检查点（理论不发证书）。评估行为与门禁不变，仅收敛入口。
 - **去重**：两张地图不再重复主线/首页的续学 Hero 与每日计划；续学归 `/lesson`，每日计划归首页。
 

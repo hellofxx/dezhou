@@ -213,9 +213,7 @@ export interface LessonSummary {
   type?: 'lesson' | 'drill';
   variant?: PokerVariant;
   prerequisites?: string[];
-  /** 独立分支标记：'local' = 本土低级别盈利路径课时（不计入 L7 核心完成度与认证范围） */
-  branch?: 'local';
-  hasPractice?: boolean;
+  branch?: 'local'; hasPractice?: boolean;
   quizCount?: number;
 }
 

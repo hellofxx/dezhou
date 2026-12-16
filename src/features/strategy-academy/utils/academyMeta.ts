@@ -172,13 +172,16 @@ export function isLevelEntryUnlockedByCompleted(
     levels.map((level) => [level.id ?? String(level.level), level] as const),
   );
   // 定位免修只放宽 L1-L4B；L5+ 必须实际完成（credit 不作为其前置旁路）
-  if (isLevelEntryCredited(entry, creditLevels)) return true;
+  const creditEligible = entry.level <= 4;
+  if (creditEligible && isLevelEntryCredited(entry, creditLevels)) return true;
   if (entry.level <= 1) return basicsCompleted;
   const completed = new Set(completedLessons);
   if (entry.prerequisiteLevelIds && entry.prerequisiteLevelIds.length > 0) {
     return entry.prerequisiteLevelIds.every((prerequisiteId) => {
       const prerequisite = levelById.get(prerequisiteId);
-      if (prerequisite && isLevelEntryCredited(prerequisite, creditLevels)) return true;
+      if (creditEligible && prerequisite && isLevelEntryCredited(prerequisite, creditLevels)) {
+        return true;
+      }
       return prerequisite
         ? getCoreLevelLessons(prerequisite).every((lesson) => completed.has(lesson.id))
         : false;
@@ -189,7 +192,7 @@ export function isLevelEntryUnlockedByCompleted(
   const previous = levels[index - 1];
   if (!previous) return false;
   return (
-    isLevelEntryCredited(previous, creditLevels) ||
+    (creditEligible && isLevelEntryCredited(previous, creditLevels)) ||
     getCoreLevelLessons(previous).every((lesson) => completed.has(lesson.id))
   );
 }

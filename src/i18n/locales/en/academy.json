@@ -174,8 +174,7 @@
     "mastery": {
       "theoryTitle": "Concept mastery",
       "practiceTitle": "Practice mastery",
-      "subtitle": "Based on first attempts; retakes do not change mastery",
-      "scoreDetail": "First {{first}} · Latest {{latest}} · Best {{best}}"
+      "subtitle": "Based on first attempts; retakes do not change mastery"
     },
     "status": {
       "locked": "Locked",
@@ -816,7 +815,8 @@
     "needsReview": "Needs review",
     "untested": "Untested",
     "total": "Total lessons",
-    "weakestCta": "Review weakest lesson"
+    "weakestCta": "Review weakest lesson",
+    "scoreDetail": "First {{first}} · Latest {{latest}} · Best {{best}}"
   },
   "search": {
     "title": "Search Strategy Lessons",

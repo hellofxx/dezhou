@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Lock } from 'lucide-react';
-import { Button } from '@/shared/components/ui/button';
 import { ProgressBar } from '@/shared/components/data-display/ProgressBar';
 import { FOCUS_RING } from '@/shared/components/ui/focusRing';
 import { SectionLabel } from '@/shared/components/layout/SectionLabel';
@@ -30,11 +29,12 @@ export default function CourseLocalBranchCard({ summary }: { summary: LocalBranc
             })}
           </span>
           {summary.unlocked && summary.nextLessonId ? (
-            <Button asChild size="sm">
-              <Link to={`/lesson/${summary.nextLessonId}`}>
-                {t('academy.courseHub.localBranch.cta')}
-              </Link>
-            </Button>
+            <Link
+              to={`/lesson/${summary.nextLessonId}`}
+              className={`inline-flex min-h-11 items-center rounded-md border border-[var(--brass)]/50 bg-[var(--brass-glow)] px-3 text-xs font-semibold text-[var(--ivory)] transition-colors hover:border-[var(--brass)] ${FOCUS_RING}`}
+            >
+              {t('academy.courseHub.localBranch.cta')}
+            </Link>
           ) : summary.unlocked ? (
             <Link
               to="/academy/tracks?track=track-local-cn"

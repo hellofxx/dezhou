@@ -174,8 +174,7 @@
     "mastery": {
       "theoryTitle": "概念掌握",
       "practiceTitle": "实战掌握",
-      "subtitle": "按首次成绩统计，重考不改变掌握度",
-      "scoreDetail": "首次 {{first}} · 最近 {{latest}} · 最佳 {{best}}"
+      "subtitle": "按首次成绩统计，重考不改变掌握度"
     },
     "status": {
       "locked": "锁定",
@@ -816,7 +815,8 @@
     "needsReview": "待复习",
     "untested": "未测",
     "total": "总课时",
-    "weakestCta": "复习最弱一课"
+    "weakestCta": "复习最弱一课",
+    "scoreDetail": "首次 {{first}} · 最近 {{latest}} · 最佳 {{best}}"
   },
   "search": {
     "title": "搜索策略课程",

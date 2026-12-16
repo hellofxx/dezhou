@@ -3,7 +3,6 @@ import { useParams, useNavigate, useLocation, Navigate, Link } from 'react-route
 import { ArrowLeft, ClipboardCheck, Compass } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { ComponentSkeleton, PageSkeleton } from '@/shared/components/feedback/LoadingState';
-import { BackLink } from '@/shared/components/layout/BackLink';
 import { AcademyPeek, AcademyReadingPlane } from '@/shared/components/academy';
 import { FOCUS_RING } from '@/shared/components/ui/focusRing';
 import { resolveCourseBack } from '@/shared/utils/courseBack';
@@ -15,11 +14,10 @@ import { useTheoryLevel } from '../hooks/useTheoryLevel';
 import {
   findChapterSummaryById,
   findLevelSummaryByChapterId,
-  getCoreChaptersOfLevel,
-  getLevelSummariesByVariant,
   getNextChapterSummary,
   isLevelFullyCompleted,
 } from '../utils/theoryMeta';
+import TheoryLockedView from './TheoryLockedView';
 import { TheoryChapterHeader } from './TheoryChapterHeader';
 import { TheoryChapterRail } from './TheoryChapterRail';
 import { TheoryChapterBody } from './TheoryChapterBody';
@@ -116,56 +114,15 @@ export default function TheoryChapterView() {
 
   if (!chapterSummary || !levelSummary) return <Navigate to="/theory" replace />;
   // URL 直达门禁（debug 解锁响应式旁路）：摘要层即可判定，无需等完整数据；
-  // 未解锁时给出缺失前置核心章与完成入口（PRD §5.25.2 提示引导通则），不静默弹回。
+  // 未解锁时渲染缺项视图（PRD §5.25.2），不静默弹回。
   if (!debugUnlocked && !isTheoryLevelUnlocked(levelSummary.id)) {
-    const levelSummaries = getLevelSummariesByVariant(activeVariant);
-    const currentIndex = levelSummaries.findIndex((item) => item.id === levelSummary.id);
-    const previousLevel = currentIndex > 0 ? levelSummaries[currentIndex - 1] : undefined;
-    const missingCore = previousLevel
-      ? getCoreChaptersOfLevel(previousLevel).filter(
-          (item) => !completedChapters.includes(item.id),
-        )
-      : [];
-    const chapterLabel = t(`theory.chapterTitle.${chapterSummary.id}`, {
-      defaultValue: chapterSummary.title,
-    });
-    const levelLabel = resolveTheoryLevelTitle(t, levelSummary);
-    const previousLabel = previousLevel ? resolveTheoryLevelTitle(t, previousLevel) : undefined;
     return (
-      <div className="h-full overflow-auto">
-        <div className="mx-auto max-w-2xl space-y-4 py-6">
-          <BackLink to="/theory" label={t('nav.backToTheoryMap')} className="mb-4" />
-          <section className="panel space-y-3 p-5" aria-labelledby="theory-locked-title">
-            <h1 id="theory-locked-title" className="font-display text-xl text-[var(--ivory)]">
-              {t('theory.locked.title', { chapter: chapterLabel })}
-            </h1>
-            <p className="m-0 text-sm leading-relaxed text-[var(--ivory-muted)]">
-              {t('theory.locked.desc', {
-                level: levelLabel,
-                previous: previousLabel ?? '',
-              })}
-            </p>
-            {missingCore.length > 0 ? (
-              <div className="space-y-2">
-                <h2 className="m-0 text-xs font-semibold uppercase tracking-wider text-[var(--brass-text)]">
-                  {t('theory.locked.chaptersTitle', { previous: previousLabel ?? '' })}
-                </h2>
-                <div className="flex flex-wrap gap-2">
-                  {missingCore.map((item) => (
-                    <Link
-                      key={item.id}
-                      to={`/theory/chapter/${item.id}`}
-                      className={`inline-flex min-h-11 items-center rounded-md border border-[var(--brass)]/40 px-3 py-2 text-xs font-medium text-[var(--ivory)] transition-colors hover:border-[var(--brass)] ${FOCUS_RING}`}
-                    >
-                      {t(`theory.chapterTitle.${item.id}`, { defaultValue: item.title })}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            ) : null}
-          </section>
-        </div>
-      </div>
+      <TheoryLockedView
+        chapter={chapterSummary}
+        level={levelSummary}
+        variant={activeVariant}
+        completedChapters={completedChapters}
+      />
     );
   }
   // 完整数据加载中：保持页面骨架，避免把「加载中」误判为章节不存在而弹回目录

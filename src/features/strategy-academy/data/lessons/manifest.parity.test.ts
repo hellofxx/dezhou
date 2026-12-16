@@ -13,6 +13,9 @@ import {
   inferVariantFromLessonId,
 } from '../../utils/academyMeta';
 import type { LevelSummary, Lesson, LessonSummary } from '../../types';
+import { LOCAL_TRACK } from '../localTrack';
+
+const LOCAL_IDS = new Set(LOCAL_TRACK.lessonIds);
 
 /**
  * 摘要 manifest ↔ 完整课程数据一致性守卫。
@@ -31,6 +34,7 @@ function projectLesson(lesson: Lesson): LessonSummary {
     ...(lesson.type ? { type: lesson.type } : {}),
     variant: lesson.variant ?? 'standard',
     ...(lesson.prerequisites ? { prerequisites: lesson.prerequisites } : {}),
+    ...(LOCAL_IDS.has(lesson.id) ? { branch: 'local' as const } : {}),
     hasPractice: Boolean(lesson.practice && lesson.practice.questions.length > 0),
     quizCount: lesson.quiz?.length ?? 0,
   };
@@ -153,6 +157,7 @@ describe('academy manifest 与完整课程数据一致', () => {
     for (let level = 1; level <= 8; level += 1) {
       const expected = LEVELS.filter((entry) => entry.level === level)
         .flatMap((entry) => entry.lessons)
+        .filter((lesson) => !LOCAL_IDS.has(lesson.id))
         .reduce((sum, lesson) => sum + lesson.quiz.length, 0);
       expect(getQuizCountForLevel(level)).toBe(expected);
     }

@@ -112,7 +112,9 @@ describe('strategy-academy store gates', () => {
       Math.round((2 / level1Lessons.length) * 100),
     );
 
-    const total = getLevelSummaries().flatMap((entry) => entry.lessons).length;
+    const total = getLevelSummaries()
+      .flatMap((entry) => entry.lessons)
+      .filter((lesson) => lesson.branch !== 'local').length;
     expect(useAcademyStore.getState().getTotalProgress()).toBe(Math.round((2 / total) * 100));
   });
 

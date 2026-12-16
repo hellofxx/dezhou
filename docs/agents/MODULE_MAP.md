@@ -25,8 +25,8 @@
 | `progress` | `JourneyHome` | `store.ts（persist v18）` | `achievements`, `common`, `dailyChallenge`, `dashboard`, `downswing`, `elo`, `leaderboard`, `mood`, `nav`, `progress`, `rankUp`, `review`, `spacedRepetition`, `theory` | 80 | — | 95 |
 | `puzzle-trainer` | `PuzzleStation` | `store.ts（persist v3）` | `feedback`, `puzzle` | 25 | `progress` | 19 |
 | `range-trainer` | `DrillHub` | `store.ts（无 persist）` | `common`, `feedback`, `rangeTrainer` | 15 | `progress` | 20 |
-| `strategy-academy` | `LessonRoute` | `store.ts（persist v8）` | `academy`, `drills`, `gto`, `potOdds`, `quickDrill`, `rangeTrainer`, `theory`, `variant` | 128 | `progress` | 136 |
-| `theory-academy` | `TheoryHome` | `store.ts（persist v5）` | `academy`, `theory`, `variant` | 85 | `progress` | 74 |
+| `strategy-academy` | `LessonRoute` | `store.ts（persist v8）` | `academy`, `drills`, `gto`, `potOdds`, `quickDrill`, `rangeTrainer`, `theory`, `variant` | 131 | `progress` | 137 |
+| `theory-academy` | `TheoryHome` | `store.ts（persist v5）` | `academy`, `theory`, `variant` | 85 | `progress` | 75 |
 
 ## Lazy 路由表
 
