@@ -7,6 +7,7 @@ import type {
 } from '../api.types';
 import { isPersistableRecord } from '../recordPersistence';
 import { LEARNING_ACTION_SEMANTICS } from './learningSemantics';
+import { runInProgressPersistBatch } from './persistStorage';
 
 type TrainingEventCallback = (record: TrainingRecord) => void;
 let callbacks: TrainingEventCallback[] = [];
@@ -74,17 +75,20 @@ export function recordLearningAnswerTask(
     if (expired) processedAnswers.delete(expired);
   }
 
-  const updatesElo = policy.elo === 'per-answer' || policy.elo === 'first-attempt';
-  if (updatesElo && input.eloDimension !== undefined) {
-    store.updateElo(input.eloDimension, input.isCorrect, input.difficulty);
-  }
-  const recordsEmotion = policy.emotion === 'per-answer' || policy.emotion === 'first-attempt';
-  if (recordsEmotion) store.recordAnswer(input.isCorrect);
+  // 一次作答可能触发 ELO + 情绪 + SRS 三次 set；在同一个同步批次里只 flush 最后一版。
+  runInProgressPersistBatch(() => {
+    const updatesElo = policy.elo === 'per-answer' || policy.elo === 'first-attempt';
+    if (updatesElo && input.eloDimension !== undefined) {
+      store.updateElo(input.eloDimension, input.isCorrect, input.difficulty);
+    }
+    const recordsEmotion = policy.emotion === 'per-answer' || policy.emotion === 'first-attempt';
+    if (recordsEmotion) store.recordAnswer(input.isCorrect);
 
-  const reviewItem = input.reviewItem;
-  if (!reviewItem || policy.srs === false) return;
-  if (policy.srs === 'wrong-answers' && input.isCorrect) return;
-  upsertReviewItem(store, reviewItem, policy.srs !== 'review-only');
+    const reviewItem = input.reviewItem;
+    if (!reviewItem || policy.srs === false) return;
+    if (policy.srs === 'wrong-answers' && input.isCorrect) return;
+    upsertReviewItem(store, reviewItem, policy.srs !== 'review-only');
+  });
 }
 
 interface LearningCompletionStore extends LearningReviewStore {
@@ -104,20 +108,23 @@ export function completeLearningTask(
     return;
   }
 
-  if (policy.srs !== false) {
-    for (const item of input.reviewItems ?? []) {
-      // wrong-answers 的完成载荷由调用方仅传入本次错题；review-only 不补新项。
-      upsertReviewItem(store, item, policy.srs !== 'review-only');
+  // 完成路径也会连续写 reviewItems / 训练日 / 成就；同一同步批次只落最后版。
+  runInProgressPersistBatch(() => {
+    if (policy.srs !== false) {
+      for (const item of input.reviewItems ?? []) {
+        // wrong-answers 的完成载荷由调用方仅传入本次错题；review-only 不补新项。
+        upsertReviewItem(store, item, policy.srs !== 'review-only');
+      }
     }
-  }
 
-  if (policy.record && input.record) {
-    trainingEvents.emit({ ...input.record, learningAction: input.action });
-  }
-  if (policy.trainingDay) {
-    store.recordTrainingDay();
-  }
-  if (!policy.record) {
-    void store.checkAchievements();
-  }
+    if (policy.record && input.record) {
+      trainingEvents.emit({ ...input.record, learningAction: input.action });
+    }
+    if (policy.trainingDay) {
+      store.recordTrainingDay();
+    }
+    if (!policy.record) {
+      void store.checkAchievements();
+    }
+  });
 }

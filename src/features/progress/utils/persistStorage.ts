@@ -161,6 +161,31 @@ function readRawString(name: string): string | null {
 /** createJSONStorage 结果（对象 ↔ 字符串）；桥接逻辑包在它外层。 */
 const jsonStorage = createJSONStorage<unknown>(() => getSafeStorage());
 
+let persistBatchDepth = 0;
+let pendingBatchWrites: Map<string, StorageValue<unknown> | null> | null = null;
+
+/**
+ * 同一次同步业务动作里的多次 state 写入只保留每个 key 的最后一版，
+ * 在动作结束时统一 flush 一次；不延迟到异步队列，调用方返回时 localStorage 已是最新。
+ * 异常也 flush，不丢已经成功的 state 更新。
+ */
+export function runInProgressPersistBatch<T>(run: () => T): T {
+  persistBatchDepth += 1;
+  try {
+    return run();
+  } finally {
+    persistBatchDepth -= 1;
+    if (persistBatchDepth === 0 && pendingBatchWrites) {
+      const writes = pendingBatchWrites;
+      pendingBatchWrites = null;
+      for (const [name, value] of writes) {
+        if (value === null) jsonStorage?.removeItem(name);
+        else jsonStorage?.setItem(name, value);
+      }
+    }
+  }
+}
+
 /**
  * 供 progress store persist 使用的 storage 实例。
  * 类型为 zustand 的 PersistStorage（经 createJSONStorage 包装）。
@@ -175,12 +200,20 @@ export const progressPersistStorage: PersistStorage<unknown> | undefined = jsonS
         return jsonStorage.getItem(name);
       },
       setItem(name: string, value: StorageValue<unknown>) {
-        return jsonStorage.setItem(
-          name,
-          preserveLegacyRecordsInPayload(value) as StorageValue<unknown>,
-        );
+        const next = preserveLegacyRecordsInPayload(value) as StorageValue<unknown>;
+        if (persistBatchDepth > 0) {
+          pendingBatchWrites ??= new Map();
+          pendingBatchWrites.set(name, next);
+          return;
+        }
+        return jsonStorage.setItem(name, next);
       },
       removeItem(name: string) {
+        if (persistBatchDepth > 0) {
+          pendingBatchWrites ??= new Map();
+          pendingBatchWrites.set(name, null);
+          return;
+        }
         return jsonStorage.removeItem(name);
       },
     }

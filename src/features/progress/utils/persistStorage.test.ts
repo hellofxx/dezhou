@@ -46,6 +46,7 @@ const fake = vi.hoisted(() => {
 
 import {
   progressPersistStorage,
+  runInProgressPersistBatch,
   setPersistFailureHandler,
   setPersistSuccessHandler,
   __resetPersistFailureDedup,
@@ -162,5 +163,28 @@ describe('persistStorage', () => {
     expect(handler).toHaveBeenCalledWith(
       expect.objectContaining({ reason: 'unavailable' }),
     );
+  });
+
+  it('同步批次内同一 key 的多次写入只 flush 最后一版', () => {
+    runInProgressPersistBatch(() => {
+      progressPersistStorage?.setItem('batch-key', { state: { n: 1 }, version: 1 });
+      progressPersistStorage?.setItem('batch-key', { state: { n: 2 }, version: 1 });
+      expect(fake.state.writes).toHaveLength(0);
+    });
+
+    expect(fake.state.writes).toHaveLength(1);
+    expect(JSON.parse(fake.state.writes[0] as string)).toEqual({ state: { n: 2 }, version: 1 });
+  });
+
+  it('批次回调异常也 flush 已写状态并原样抛出异常', () => {
+    expect(() => runInProgressPersistBatch(() => {
+      progressPersistStorage?.setItem('batch-error-key', { state: { saved: true }, version: 1 });
+      throw new Error('batch boom');
+    })).toThrow('batch boom');
+
+    expect(fake.state.writes).toHaveLength(1);
+    expect(JSON.parse(fake.state.writes[0] as string)).toEqual({
+      state: { saved: true }, version: 1,
+    });
   });
 });
