@@ -28,10 +28,11 @@ function isTrainingModule(module: string): module is TrainingModuleId {
   return MODULE_ORDER.has(module as TrainingModuleId);
 }
 
-export function getModuleWeakness(
+/** 同一口径的候选快照（已按正确率 / 题量 / 最近时间 / 模块顺序排序）；消费方需要筛选子集时使用。 */
+export function getModuleWeaknessRanking(
   records: readonly TrainingRecord[],
   now: number = Date.now(),
-): ModuleWeaknessSnapshot | null {
+): ModuleWeaknessSnapshot[] {
   const cutoff = now - MODULE_WEAKNESS_WINDOW_DAYS * 24 * 60 * 60 * 1000;
   const byModule = new Map<TrainingModuleId, {
     total: number;
@@ -52,22 +53,26 @@ export function getModuleWeakness(
     byModule.set(record.module, stats);
   }
 
-  const weakest = [...byModule.entries()]
+  return [...byModule.entries()]
     .filter(([, stats]) => stats.total >= MODULE_WEAKNESS_MIN_QUESTIONS)
     .toSorted(([moduleA, statsA], [moduleB, statsB]) =>
       statsA.correct / statsA.total - statsB.correct / statsB.total ||
       statsB.total - statsA.total ||
       statsB.lastPlayedAt - statsA.lastPlayedAt ||
       MODULE_ORDER.get(moduleA)! - MODULE_ORDER.get(moduleB)!
-    )[0];
+    )
+    .map(([module, stats]): ModuleWeaknessSnapshot => ({
+      module,
+      accuracy: stats.correct / stats.total,
+      totalQuestions: stats.total,
+      lastPlayedAt: stats.lastPlayedAt,
+      windowDays: MODULE_WEAKNESS_WINDOW_DAYS,
+    }));
+}
 
-  if (!weakest) return null;
-  const [module, stats] = weakest;
-  return {
-    module,
-    accuracy: stats.correct / stats.total,
-    totalQuestions: stats.total,
-    lastPlayedAt: stats.lastPlayedAt,
-    windowDays: MODULE_WEAKNESS_WINDOW_DAYS,
-  };
+export function getModuleWeakness(
+  records: readonly TrainingRecord[],
+  now: number = Date.now(),
+): ModuleWeaknessSnapshot | null {
+  return getModuleWeaknessRanking(records, now)[0] ?? null;
 }

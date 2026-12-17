@@ -38,6 +38,7 @@ export function getLearningWeakness(
     if (record.createdAt < cutoff) continue;
     for (const detail of record.result.details) {
       if (!detail || typeof detail !== 'object') continue;
+      if (detail.errorKind === 'unanswered') continue;
       const topic = typeof detail.topic === 'string' ? detail.topic.trim() : '';
       if (!topic) continue;
       const relatedLessonId = typeof detail.relatedLessonId === 'string'

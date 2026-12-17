@@ -249,5 +249,21 @@
       "90d": "90D",
       "all": "All"
     }
+  },
+  "learningEffect": {
+    "title": "Learning effect · last 14 days",
+    "scope": "Four training modules · last 14 days vs previous 14 days · min {{minQuestions}} questions",
+    "recentTitle": "Last {{days}} days",
+    "previousTitle": "Previous {{days}} days",
+    "questions": "{{count}} questions",
+    "delta": "{{points}} percentage points vs previous {{days}} days",
+    "noComparison": "Each window needs at least {{minQuestions}} questions to compare",
+    "weakestTitle": "Current focus",
+    "weakestValue": "{{module}} · {{accuracy}}%",
+    "noWeakness": "No weak area has enough samples yet",
+    "coverageTitle": "Topic / error-kind coverage",
+    "coverageValue": "{{tagged}} / {{total}} details",
+    "noCoverage": "No details to count yet",
+    "empty": "Complete a training session to see accuracy change and weak areas here."
   }
 }

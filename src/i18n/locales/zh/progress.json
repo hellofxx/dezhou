@@ -249,5 +249,21 @@
       "90d": "90 天",
       "all": "全部"
     }
+  },
+  "learningEffect": {
+    "title": "近 14 天学习效果",
+    "scope": "四个训练模块 · 最近 14 天对比前 14 天 · 至少 {{minQuestions}} 题",
+    "recentTitle": "最近 {{days}} 天",
+    "previousTitle": "前 {{days}} 天",
+    "questions": "{{count}} 题",
+    "delta": "较前 {{days}} 天 {{points}} 个百分点",
+    "noComparison": "两段各需至少 {{minQuestions}} 题才比较",
+    "weakestTitle": "最需关注",
+    "weakestValue": "{{module}} · {{accuracy}}%",
+    "noWeakness": "暂无样本量达标的弱项",
+    "coverageTitle": "主题 / 错因覆盖",
+    "coverageValue": "{{tagged}} / {{total}} 条明细",
+    "noCoverage": "暂无可统计明细",
+    "empty": "完成一组训练后，这里会显示正确率变化与弱项。"
   }
 }

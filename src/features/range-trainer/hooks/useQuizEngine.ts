@@ -1,8 +1,9 @@
 import { useMemo, useCallback } from 'react';
 import type { RangeAction } from '@/shared/types/poker';
-import type { TrainingResult, QuestionResult } from '@/shared/types/common';
+import type { TrainingResult } from '@/shared/types/common';
 import type { QuizQuestion } from '../types';
 import { getEasyQuestion } from '../utils/questionGenerator';
+import { buildQuizResultDetails } from '../utils/quizResultDetails';
 import { useRangeTrainerStore } from '../store';
 import { useProgressState, progressCommands } from '@/features/progress/api';
 // P1-3.1: SRS 集成
@@ -135,15 +136,19 @@ export function useQuizEngine() {
   const currentAnswer = quizState.answers[quizState.currentIndex] ?? null;
 
   const buildResult = useCallback((): TrainingResult => {
-    const details: QuestionResult[] = quizState.questions.map((q, i) => ({
-      question: q.hand,
-      isCorrect: quizState.isCorrect[i] ?? false,
-      timeTaken: quizState.timePerQuestion[i] ?? 0,
-      userAnswer: quizState.answers[i] ?? 'none',
-      correctAnswer: q.correctAction,
-    }));
+    // 只发布已作答的明细：与 totalQuestions 的已答口径一致，避免未答题被算成错题弱项。
+    const details = buildQuizResultDetails({
+      actionType: quizState.actionType,
+      questions: quizState.questions,
+      answers: quizState.answers,
+      isCorrect: quizState.isCorrect,
+      timePerQuestion: quizState.timePerQuestion,
+      relatedLessonIds: quizState.questions.map((q) =>
+        inferRelatedLessonId(q.position, quizState.actionType),
+      ),
+    });
 
-    const answeredCount = quizState.answers.filter((a) => a !== null).length;
+    const answeredCount = details.length;
     const correctCount = quizState.isCorrect.filter(Boolean).length;
 
     // 最后一题是否答对：取已答的最后一题（rescue 题或原最后一题）

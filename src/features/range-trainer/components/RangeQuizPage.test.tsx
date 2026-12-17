@@ -200,6 +200,7 @@ describe('RangeQuizPage 完成与结算', () => {
   it('答完最后一题进入结算页，发布 trainingEvents 并计入当日连续训练', () => {
     const { container } = renderPage();
     fireEvent.click(findButton(container, '开始训练'));
+    const actionType = rangeStore().quizState.actionType;
     trimToSingleQuestion();
 
     answerCurrentCorrectly(container);
@@ -210,6 +211,8 @@ describe('RangeQuizPage 完成与结算', () => {
     expect(emitted[0]!.mode).toBe('quiz');
     expect(emitted[0]!.result.totalQuestions).toBe(1);
     expect(emitted[0]!.result.correctAnswers).toBe(1);
+    expect(emitted[0]!.result.details[0]).toMatchObject({ topic: actionType, isCorrect: true });
+    expect(emitted[0]!.result.details[0]?.errorKind).toBeUndefined();
     expect(progressStore().streak.currentStreak).toBe(1);
     expect(progressStore().streak.lastTrainingDate).toBe(getTodayString());
   });

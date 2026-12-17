@@ -127,6 +127,18 @@ describe('getLearningWeakness', () => {
     expect(result.lessonIds).toEqual(['l3-draws']);
   });
 
+  it('errorKind=unanswered 的未答明细不计入主题弱项', () => {
+    const unanswered = (topic: string): QuestionResult => ({
+      ...detail(topic, 'l3-bluffing'),
+      errorKind: 'unanswered',
+    });
+    const result = getLearningWeakness([
+      record('a', [unanswered('bluff'), unanswered('bluff'), unanswered('bluff')]),
+    ], NOW);
+
+    expect(result).toEqual({ topics: [], lessonIds: [] });
+  });
+
   it('空记录返回空快照', () => {
     expect(getLearningWeakness([], NOW)).toEqual({ topics: [], lessonIds: [] });
   });

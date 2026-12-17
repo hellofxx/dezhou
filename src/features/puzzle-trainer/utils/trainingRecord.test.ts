@@ -84,6 +84,8 @@ describe('puzzleResultToTrainingRecord', () => {
       topic: 'c-bet',
       relatedLessonId: 'lesson-cbet',
     });
+    expect(record.result.details[1]?.errorKind).toBe('wrong');
+    expect(record.result.details[0]?.errorKind).toBeUndefined();
   });
 
   it('聚合字段口径：totalQuestions / correctAnswers / accuracy / averageTime 同源', () => {

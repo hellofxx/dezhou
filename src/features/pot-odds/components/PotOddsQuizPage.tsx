@@ -202,13 +202,18 @@ export default function PotOddsQuizPage() {
     settledRef.current = true;
     const accuracy = totalQuestions > 0 ? correctCount / totalQuestions : 0;
     const avgTime = times.length > 0 ? times.reduce((a, b) => a + b, 0) / times.length : 0;
-    const details: QuestionResult[] = effectiveQuestions.map((q, i) => ({
-      question: `q${q.id}`,
-      isCorrect: userAnswers[i] === q.options.find((o) => o.isCorrect)?.text,
-      timeTaken: times[i] ?? 0,
-      userAnswer: userAnswers[i] ?? '',
-      correctAnswer: q.options.find((o) => o.isCorrect)?.text ?? '',
-    }));
+    const details: QuestionResult[] = effectiveQuestions.map((q, i) => {
+      const isCorrect = userAnswers[i] === q.options.find((o) => o.isCorrect)?.text;
+      return {
+        question: `q${q.id}`,
+        isCorrect,
+        timeTaken: times[i] ?? 0,
+        userAnswer: userAnswers[i] ?? '',
+        correctAnswer: q.options.find((o) => o.isCorrect)?.text ?? '',
+        topic: q.category,
+        ...(isCorrect ? {} : { errorKind: 'wrong' as const }),
+      };
+    });
     const result: TrainingResult = {
       sessionId: sessionIdRef.current,
       module: 'pot-odds',

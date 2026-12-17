@@ -30,6 +30,8 @@ export interface QuestionResult {
   correctAnswer: string;
   topic?: string;
   relatedLessonId?: string;
+  /** 可观察的失分形态（不是主观错因）；旧记录缺省按普通错题处理。 */
+  errorKind?: 'wrong' | 'timeout' | 'unanswered';
 }
 
 // 游戏类型

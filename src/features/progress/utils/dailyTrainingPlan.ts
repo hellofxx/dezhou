@@ -13,7 +13,7 @@ import type { AcademyLessonMeta } from '@/shared/types/academyDataSource';
 import { buildTheoryChapterRecommendation, buildTheoryReviewRecommendation, findNextTheoryChapter } from './theoryPlanRecommendations';
 import { isTheoryReviewItem } from '@/shared/utils/academySrs';
 import { MODULE_PRACTICE_ROUTES } from './moduleRoutes';
-import type { TrainingModuleId } from './moduleWeakness';
+import { getModuleWeaknessRanking } from './moduleWeakness';
 
 /** 推荐项公共字段 */
 interface BaseRecommendation {
@@ -89,8 +89,6 @@ export type DailyRecommendation =
   | QuizPracticeRecommendation
   | GtoPracticeRecommendation;
 
-type WeakModule = Extract<TrainingModuleId, 'range-trainer' | 'pot-odds'>;
-
 /**
  * 计算各模块正确率
  */
@@ -122,32 +120,6 @@ function findNextLesson(
   options?: { creditLevels?: readonly string[]; basicsCompleted?: boolean },
 ): AcademyLessonMeta | null {
   return getAcademyDataSource()?.findNextLesson(completedLessons, options) ?? null;
-}
-
-/**
- * 获取最薄弱的模块
- */
-function getWeakestModule(accuracyMap: Map<string, number>): WeakModule | null {
-  let weakest: WeakModule | null = null;
-  let lowestAccuracy = 1;
-
-  // 只考虑可训练的模块
-  const trainableModules: readonly WeakModule[] = ['range-trainer', 'pot-odds'];
-
-  for (const module of trainableModules) {
-    const accuracy = accuracyMap.get(module);
-    // 如果没有记录或正确率低
-    if (accuracy === undefined) {
-      return module; // 从未练习过的模块优先
-    }
-    if (accuracy < lowestAccuracy) {
-      lowestAccuracy = accuracy;
-      weakest = module;
-    }
-  }
-
-  // 只有正确率低于 80% 才推荐
-  return lowestAccuracy < 0.8 ? weakest : null;
 }
 
 /**
@@ -249,12 +221,16 @@ export function generateCrossModuleDailyPlan(
     }
   }
 
-  // 4. 薄弱环节 — 推荐正确率最低的模块
+  // 4. 薄弱环节 — 只复用 moduleWeakness 的 30 天 / ≥10 题口径，不另算第三套。
+  // 弱项卡只支持 range / pot-odds；GTO / 谜题即使更弱也不遮蔽它们。
   const accuracyMap = calculateModuleAccuracy(trainingRecords);
-  const weakestModule = getWeakestModule(accuracyMap);
+  const weakest = getModuleWeaknessRanking(trainingRecords).find(
+    (snapshot) => (snapshot.module === 'range-trainer' || snapshot.module === 'pot-odds')
+      && snapshot.accuracy < 0.8,
+  );
 
-  if (weakestModule) {
-    const accuracy = accuracyMap.get(weakestModule);
+  if (weakest) {
+    const weakestModule = weakest.module;
     const type = weakestModule === 'range-trainer' ? 'range-quiz' : 'pot-odds-quiz';
     const title = weakestModule === 'range-trainer'
       ? 'dashboard.dataPlan.titleWeakRange'
@@ -264,10 +240,8 @@ export function generateCrossModuleDailyPlan(
       id: `weak-${weakestModule}`,
       type,
       title,
-      description: accuracy !== undefined
-        ? 'dashboard.dataPlan.descWeakAccuracy'
-        : 'dashboard.dataPlan.descWeakNone',
-      descParams: accuracy !== undefined ? { accuracy: Math.round(accuracy * 100) } : undefined,
+      description: 'dashboard.dataPlan.descWeakAccuracy',
+      descParams: { accuracy: Math.round(weakest.accuracy * 100) },
       route: MODULE_PRACTICE_ROUTES[weakestModule],
       priority: 'medium',
       estimatedTime: '10 min',

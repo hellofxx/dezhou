@@ -20,6 +20,7 @@ import AchievementWall from '../achievement/AchievementWall';
 import MoodTracker from '../settings/MoodTracker';
 import TodayTrainingFocus from '../training/TodayTrainingFocus';
 import ProgressHero from './ProgressHero';
+import LearningEffectReport from './LearningEffectReport';
 import { Button } from '@/shared/components/ui/button';
 
 const LazyAccuracyChart = lazy(() => import('../dashboard/AccuracyChart'));
@@ -98,6 +99,8 @@ export default function ProgressOverview({
       {!focusModule ? (
         <TodayTrainingFocus weakness={weakness} hasRecords={summary.totalSessions > 0} />
       ) : null}
+
+      <LearningEffectReport records={records} />
 
       {/* 签名元素：战绩牌匾 Hero（段位 + 四项核心指标） */}
       <ProgressHero summary={summary} />
