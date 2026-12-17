@@ -94,13 +94,13 @@
     },
     "gto-simulator": {
       "title": "GTO Simulator",
-      "intro": "Practice GTO decisions in pre-computed scenarios",
-      "s0": "The GTO Simulator offers pre-computed preflop, flop, turn and river scenarios. After you act, it compares your choice with the scenario's optimal action and explains the EV loss.",
+      "intro": "Practice GTO decisions with calibrated tables and heuristic reference scenarios",
+      "s0": "The GTO Simulator covers preflop, flop, turn and river entry points. Only standard 6-max / 100BB preflop tables are calibrated and show an optimal action with EV loss; other configurations and all postflop spots are heuristic references that show a reference action and hide numeric EV and five-tier grades.",
       "s1": "How to use",
       "s1-steps": {
         "0": "Configure a session or open single-spot training",
         "1": "Read the position, board and action history, then fold, call or raise",
-        "2": "Review the optimal action, EV loss and explanation",
+        "2": "Review the action feedback: calibrated spots show the optimal action and EV loss; heuristic references show a reference action and explanation",
         "3": "Open the result summary and revisit related lessons"
       },
       "s2": "Common mistake: GTO is a baseline, not the only live answer. Exploitative adjustments can be better against readable tendencies; understand the cost of deviating before adjusting.",
@@ -198,8 +198,8 @@
       "s1-steps": {
         "0": "Adjust default time, question count and daily cap to match your goal",
         "1": "Export a JSON backup on the old device before switching devices",
-        "2": "Import it on the new device; records are validated and duplicates are skipped",
-        "3": "Hand histories migrate with a complete backup; read failures are clearly marked as partial"
+        "2": "Import it on the new device; after validating, the app shows a summary so you can choose full restore (replace the learning archive, records and hands) or merge records and hands only",
+        "3": "Full restore requires a complete backup, all learning stores, loaded records and no invalid records; cancelling, validation failure or unmet preconditions writes nothing"
       },
       "s2": "Clear Training Records removes training history only. ELO, review queue, settings, academy progress and hand histories remain. Clearing browser site data removes local content and cannot be undone.",
       "s3": "Open settings"
@@ -229,7 +229,7 @@
     },
     "srs": {
       "title": "SRS Spaced Repetition",
-      "body": "A simplified SM-2 scheduler advances or shortens review intervals from your answers. Due items appear in the Course Hub and Quick Drill; a mistake does not force immediate repetition, but schedules another review."
+      "body": "A simplified SM-2 scheduler. Question-level reviews enter the queue only when an answer is below correct; a correct first answer creates no review item. A correct due review advances the interval, while a miss rots it back. Due items appear in the Course Hub and Quick Drill."
     },
     "feedback": {
       "title": "Five-Level Feedback",
@@ -241,7 +241,7 @@
     },
     "dataStorage": {
       "title": "Data Storage & Export",
-      "body": "Settings and learning state use localStorage; training records and hand histories use IndexedDB. A complete JSON backup includes records, settings and readable hand data. Clearing browser site data removes local content."
+      "body": "Settings and learning state use localStorage; training records and hand histories use IndexedDB. A complete JSON backup includes the learning archive (ELO, review queue, academy and puzzle progress), preferences, records and hand data. Import validates the file, shows a summary and lets you choose full restore or merge records and hands only. Clearing browser site data removes local content."
     }
   },
   "faq": {
@@ -253,7 +253,7 @@
     },
     "q1": {
       "question": "How do I migrate data to a new device?",
-      "answer": "Export Data in Settings downloads a JSON backup. Import Data on the new device validates and merges records, skips duplicates, and restores supported settings and hand histories. If hands cannot be read, the app clearly marks the backup as partial."
+      "answer": "Export Data in Settings downloads a JSON backup. On the new device, Import Data validates the file and shows a summary: choose full restore (replace the learning archive, records and hands) or merge records and hands only (learning state unchanged, IDs deduplicated). Full restore requires a complete backup, all learning stores, loaded records and no invalid records; cancelling or validation failure writes nothing."
     },
     "q2": {
       "question": "Does it work offline?",
