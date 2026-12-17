@@ -10,7 +10,7 @@ import { getTodayString, type ReviewItem } from '@/shared/utils/spacedRepetition
 import { DEFAULT_ELO } from '@/shared/types/elo';
 import { trainingEvents } from '@/features/progress/utils/completeLearning';
 import i18n from '@/i18n/config';
-import { preloadI18n } from '@/i18n/preload';
+import { loadAcademyCoursesForQuickDrill, preloadI18n } from '@/i18n/preload';
 import type { EloRating } from '@/shared/types/elo';
 import type { TrainingRecord } from '@/shared/types/training';
 
@@ -234,11 +234,14 @@ describe('QuickDrill：复习题 i18n', () => {
     try {
       await i18n.changeLanguage(language);
       await preloadI18n(['quickDrill', 'academy', 'rangeTrainer']);
+      // en 的 contentReady 要等速训课程文案动态加载；全量并行跑时该冷加载可能超过
+      // findByText 默认 1s，故渲染前显式 await 同一加载出口，用例内只留渲染与断言。
+      await loadAcademyCoursesForQuickDrill(language);
       resetStandardElo();
       useProgressStore.setState({ reviewItems: [makeI18nDueReviewItem()] });
       const { container } = renderAt('/quick?mode=range');
 
-      fireEvent.click(await screen.findByText(startLabel));
+      fireEvent.click(await screen.findByText(startLabel, undefined, { timeout: 10_000 }));
       expect(screen.getByText(front)).toBeTruthy();
       expect(optionLabels(container).toSorted()).toEqual([...options].toSorted());
       expect(container.textContent).not.toContain('rangeTrainer.srs.');
@@ -248,7 +251,7 @@ describe('QuickDrill：复习题 i18n', () => {
       resetStandardElo();
       await i18n.changeLanguage('zh');
     }
-  });
+  }, 20_000);
 });
 
 describe('QuickDrill：会话冻结', () => {

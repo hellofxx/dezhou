@@ -12,6 +12,10 @@ export default defineConfig({
     },
   },
   test: {
+    // 并发 verify 下，首个动态 import 会集中加载 store / 组件依赖，5s 默认会偶发误伤；
+    // 20s / 30s 仅用于吸收冷加载，不放宽任何断言，也不启用重试。
+    testTimeout: 20_000,
+    hookTimeout: 30_000,
     projects: [
       {
         extends: true,

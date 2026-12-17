@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createLocalStorageStub } from '@/shared/utils/localStorageStub';
 
 /**
@@ -26,6 +26,16 @@ function makePracticeResult() {
 }
 
 describe('strategy-academy store gates', () => {
+  beforeAll(async () => {
+    // 首次动态 import 会触发整张 store 依赖图的 Vite transform；全量并行跑时可能
+    // 因 CPU 竞争超过用例预算，故先在 hook 内预热模块图（resetModules 不清 transform 缓存）。
+    const storageStub = createLocalStorageStub();
+    vi.stubGlobal('localStorage', storageStub);
+    vi.stubGlobal('window', { localStorage: storageStub });
+    await load();
+    vi.unstubAllGlobals();
+  }, 30_000);
+
   beforeEach(() => {
     vi.resetModules();
     const storageStub = createLocalStorageStub();

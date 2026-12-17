@@ -19,7 +19,8 @@ test('首页习惯任务二选一，完成每日谜题后显示完成态', async
 
   await main.getByRole('button', { name: '开始速训' }).click();
   await expect(page).toHaveURL(/\/dezhou\/quick\?mode=mixed&quick=true$/);
-  await expect(main.getByText('自适应难度')).toBeVisible();
+  // 课程 i18n 分片在并行 worker / 低配机器下可能超过默认 10s；仅放宽此加载等待，不弱化业务断言。
+  await expect(main.getByText('自适应难度')).toBeVisible({ timeout: 20_000 });
 
   await navigateFromSidebar(page, '学习路径');
   await main.getByRole('button', { name: '开始每日谜题' }).click();
