@@ -35,7 +35,15 @@ import { DifficultyStairChart, type DifficultyChange } from './DifficultyStairCh
 import { DrillResultView } from './drills/DrillResultView';
 import { DrillProgressHeader } from './drills/DrillProgressHeader';
 import { ReviewScenarioCard } from './ReviewScenarioCard';
+import { CountdownRing } from './PracticeDrillCountdown';
 import { recordPracticeDrillWrongAnswerToSrs } from '../utils/practiceDrillSrs';
+import {
+  classifyAction,
+  DIFFICULTY_COLORS,
+  DIFFICULTY_ORDER,
+  DIFFICULTY_PILL_BG,
+  DIFFICULTY_PILL_BORDER,
+} from '../utils/practiceDrillDisplay';
 
 export type DrillMode = 'normal' | 'pressure';
 
@@ -59,73 +67,6 @@ const BRASS_GLOW_KEYFRAMES: string[] = [
   '0 0 0px rgba(201,162,94,0)',
 ];
 
-// P2-05: 动作按钮语义分类（题库 action 值多样，精确匹配会让绝大多数选项落入 fallback；按语义关键词归类到 §5.5 平权色阶）
-const ACTION_STYLES: Record<string, string> = {
-  Fold: 'action-mini act-fold !px-4 !py-3 !text-sm !font-bold !rounded-lg',
-  Call: 'action-mini act-call !px-4 !py-3 !text-sm !font-bold !rounded-lg',
-  Raise: 'action-mini act-raise !px-4 !py-3 !text-sm !font-bold !rounded-lg',
-  'All-in': 'action-mini act-allin !px-4 !py-3 !text-sm !font-bold !rounded-lg',
-  Check: 'action-mini !px-4 !py-3 !text-sm !font-bold !rounded-lg border border-[var(--poker-info)]/50 bg-[var(--poker-info-bg)] text-[var(--poker-info)] hover:bg-[var(--poker-info)]/20',
-};
-
-type ActionKind = 'fold' | 'call' | 'raise' | 'allin' | 'check';
-
-function classifyActionKind(action: string): ActionKind {
-  const a = action.toLowerCase();
-  // 英文关键词匹配（与数据层语义对齐）
-  if (a.includes('all-in') || a.includes('allin') || a.startsWith('push')) return 'allin';
-  if (a.startsWith('fold') || a.startsWith('tank then')) return 'fold';
-  if (a.startsWith('call') || a.startsWith('limp')) return 'call';
-  if (a.startsWith('check')) return 'check';
-  // raise 类（覆盖 bet / squeeze / open / min-raise / overbet / donk / 加注 等）
-  if (
-    a.startsWith('raise') || a.startsWith('bet') ||
-    a.startsWith('squeeze') || a.startsWith('open') ||
-    a.startsWith('min-raise') || a.startsWith('overbet') || a.startsWith('donk') ||
-    a.includes('raise')
-  ) return 'raise';
-  // LEGACY: 中文关键词匹配作为数据层迁移前的过渡兼容
-  if (a.includes('全下')) return 'allin';
-  if (a.startsWith('弃牌')) return 'fold';
-  if (a.startsWith('跟注') || a.includes('平跟') || a.startsWith('仅跟注')) return 'call';
-  if (a.startsWith('加注') || a.startsWith('下注') || a.includes('价值下注')) return 'raise';
-  // 默认退回 raise（最保守分类）
-  return 'raise';
-}
-
-const ACTION_KIND_STYLES: Record<ActionKind, string> = {
-  fold: ACTION_STYLES['Fold']!,
-  call: ACTION_STYLES['Call']!,
-  raise: ACTION_STYLES['Raise']!,
-  allin: ACTION_STYLES['All-in']!,
-  check: ACTION_STYLES['Check']!,
-};
-
-function classifyAction(action: string): string {
-  return ACTION_KIND_STYLES[classifyActionKind(action)];
-}
-
-const DIFFICULTY_COLORS: Record<QuestionDifficulty, string> = {
-  beginner: 'text-[var(--success)]',
-  intermediate: 'text-[var(--info)]',
-  advanced: 'text-[var(--warning)]',
-};
-
-const DIFFICULTY_ORDER: QuestionDifficulty[] = ['beginner', 'intermediate', 'advanced'];
-
-// P2-03: 难度 pill 常驻样式（12% 透底 + 1px 对应色 30% 边框；文字色沿用 DIFFICULTY_COLORS）
-const DIFFICULTY_PILL_BG: Record<QuestionDifficulty, string> = {
-  beginner: 'bg-[var(--poker-success-bg)]',
-  intermediate: 'bg-[var(--poker-info-bg)]',
-  advanced: 'bg-[var(--warning)]/10',
-};
-
-const DIFFICULTY_PILL_BORDER: Record<QuestionDifficulty, string> = {
-  beginner: 'border-[var(--poker-success)]/30',
-  intermediate: 'border-[var(--poker-info)]/30',
-  advanced: 'border-[var(--warning)]/30',
-};
-
 // P2-03: 五级反馈 i18n 兜底（纯 key 调用，与 i18n academy.feedback.grade* 语义对齐）
 const GRADE_FALLBACK_LABELS = {
   best: t('academy.feedback.gradeBest'),
@@ -134,50 +75,6 @@ const GRADE_FALLBACK_LABELS = {
   wrong: t('academy.feedback.gradeWrong'),
   blunder: t('academy.feedback.gradeBlunder'),
 };
-
-// ===== 倒计时圆环组件 =====
-function CountdownRing({ timeRemaining, timeLimit, isPressure }: { timeRemaining: number; timeLimit: number; isPressure: boolean }) {
-  const size = isPressure ? 72 : 56;
-  const strokeWidth = isPressure ? 6 : 5;
-  const radius = (size - strokeWidth) / 2;
-  const circumference = 2 * Math.PI * radius;
-  const progress = timeLimit > 0 ? timeRemaining / timeLimit : 1;
-
-  const getColor = () => {
-    if (progress > 0.5) return 'var(--success)';
-    if (progress > 0.2) return 'var(--warning)';
-    return 'var(--danger)';
-  };
-
-  const strokeDashoffset = circumference * (1 - progress);
-  const isCritical = progress <= 0.2 && timeRemaining > 0;
-
-  return (
-    <div className={cn('relative inline-flex items-center justify-center', isCritical && 'animate-pulse')}>
-      <svg width={size} height={size} className="-rotate-90">
-        <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="var(--progress-track)" strokeWidth={strokeWidth} />
-        <motion.circle
-          cx={size / 2}
-          cy={size / 2}
-          r={radius}
-          fill="none"
-          stroke={getColor()}
-          strokeWidth={strokeWidth}
-          strokeLinecap="round"
-          strokeDasharray={circumference}
-          strokeDashoffset={strokeDashoffset}
-          animate={{ strokeDashoffset, stroke: getColor() }}
-          transition={transitionStandard}
-        />
-      </svg>
-      <div className="absolute inset-0 flex items-center justify-center">
-        <span className={cn('font-bold tabular-nums', isPressure ? 'text-xl' : 'text-base')} style={{ color: getColor() }}>
-          {Math.ceil(timeRemaining)}
-        </span>
-      </div>
-    </div>
-  );
-}
 
 // ===== 主组件 =====
 export function PracticeDrillComponent({ drill, lessonId, mode = 'normal', onComplete, adaptive = true, onReviewRequest }: PracticeDrillProps) {
