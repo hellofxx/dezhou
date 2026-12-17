@@ -1,15 +1,74 @@
-import { useState, useCallback, useRef } from 'react';
+import { useState, useCallback, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useHandHistoryStore } from '../store';
 import { detectFormat } from '../parsers/common';
-import { parsePokerStarsHand, parsePokerStarsMultiple } from '../parsers/pokerstars';
-import { parseGGPokerHand, parseGGPokerMultiple } from '../parsers/gg-poker';
-import { parsePartyPokerHand, parsePartyPokerMultiple } from '../parsers/partypoker';
-import type { ImportResult, ImportMessage } from '../types';
+import type { ImportResult } from '../types';
+import { parseHands } from '../utils/parseHands';
+import type { HandImportWorkerRequest, HandImportWorkerResponse } from '../workers/handImportWorker';
 import { Upload, FileText, Check, AlertCircle, AlertTriangle, Loader2 } from 'lucide-react';
 import { Button } from '@/shared/components/ui/button';
 import { Input } from '@/shared/components/ui/input';
 import { Textarea } from '@/shared/components/ui/textarea';
+
+interface HandParseTask {
+  promise: Promise<ImportResult | null>;
+  cancel: () => void;
+}
+
+/**
+ * 在 Worker 中解析手牌文本；返回 null 表示当前环境无法构造 Worker（jsdom / 被禁用），
+ * 调用方应同步降级到 parseHands。Worker 运行失败时本函数内部同样降级为同步解析。
+ */
+function startWorkerParse(id: number, text: string): HandParseTask | null {
+  if (typeof Worker === 'undefined') return null;
+  let worker: Worker;
+  try {
+    worker = new Worker(new URL('../workers/handImportWorker.ts', import.meta.url), { type: 'module' });
+  } catch {
+    return null;
+  }
+
+  let settled = false;
+  let resolveTask: (result: ImportResult | null) => void = () => {};
+  const promise = new Promise<ImportResult | null>((resolve) => { resolveTask = resolve; });
+
+  const settle = (result: ImportResult | null) => {
+    if (settled) return;
+    settled = true;
+    try {
+      worker.terminate();
+    } catch {
+      // ignore terminate errors
+    }
+    resolveTask(result);
+  };
+  // Worker 崩溃 / 消息反序列化失败 / 内部异常：回主线程同步解析，结果与既有解析一致。
+  const fallbackToSync = () => settle(parseHands(text));
+
+  worker.onmessage = (event: MessageEvent<HandImportWorkerResponse>) => {
+    if (settled) return;
+    const data = event.data;
+    if (!data || data.id !== id) return;
+    if ('result' in data) {
+      settle(data.result);
+    } else {
+      fallbackToSync();
+    }
+  };
+  worker.onerror = () => fallbackToSync();
+  worker.onmessageerror = () => fallbackToSync();
+
+  try {
+    worker.postMessage({ id, text } satisfies HandImportWorkerRequest);
+  } catch {
+    fallbackToSync();
+  }
+
+  return {
+    promise,
+    cancel: () => settle(null),
+  };
+}
 
 export function HandImporter() {
   const { t } = useTranslation();
@@ -19,95 +78,70 @@ export function HandImporter() {
   const [importing, setImporting] = useState(false);
   const [dragOver, setDragOver] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const requestIdRef = useRef(0);
+  const importingRef = useRef(false);
+  const cancelTaskRef = useRef<(() => void) | null>(null);
 
-  const parseHands = useCallback((content: string): ImportResult => {
-    const format = detectFormat(content);
-    const errors: ImportMessage[] = [];
-    const warnings: ImportMessage[] = [];
-    let hands: ImportResult['hands'] = [];
+  const cancelActiveImport = useCallback(() => {
+    requestIdRef.current += 1;
+    importingRef.current = false;
+    cancelTaskRef.current?.();
+    cancelTaskRef.current = null;
+    setImporting(false);
+  }, []);
 
-    const skippedWarning = (expected: number): ImportMessage => ({
-      key: 'handHistory.importer.skipped',
-      params: { skipped: expected - hands.length, total: expected },
-    });
-
-    try {
-      if (format === 'pokerstars') {
-        // Check if single or multiple
-        const parts = content.split(/(?=PokerStars Hand #)/);
-        const expectedCount = parts.filter(p => p.trim().startsWith('PokerStars Hand #')).length;
-        if (expectedCount > 1) {
-          hands = parsePokerStarsMultiple(content);
-          if (hands.length < expectedCount) {
-            warnings.push(skippedWarning(expectedCount));
-          }
-        } else {
-          hands = [parsePokerStarsHand(content)];
-        }
-      } else if (format === 'ggpoker') {
-        const parts = content.split(/(?=(?:GGPoker\s+)?Hand\s+#(?:HD-)?)/i);
-        const expectedCount = parts.filter(p => /^(?:GGPoker\s+)?Hand\s+#/i.test(p.trim())).length;
-        if (expectedCount > 1) {
-          hands = parseGGPokerMultiple(content);
-          if (hands.length < expectedCount) {
-            warnings.push(skippedWarning(expectedCount));
-          }
-        } else {
-          hands = [parseGGPokerHand(content)];
-        }
-      } else if (format === 'partypoker') {
-        const parts = content.split(/(?=\*{5}\s*Hand History for Game)/i);
-        const expectedCount = parts.filter(p => /Hand History for Game/i.test(p)).length;
-        if (expectedCount > 1) {
-          hands = parsePartyPokerMultiple(content);
-          if (hands.length < expectedCount) {
-            warnings.push(skippedWarning(expectedCount));
-          }
-        } else {
-          hands = [parsePartyPokerHand(content)];
-        }
-      } else {
-        errors.push({ key: 'handHistory.importer.unrecognized' });
-      }
-    } catch (e) {
-      errors.push(
-        e instanceof Error
-          ? { key: 'handHistory.importer.parseError', params: { message: e.message } }
-          : { key: 'handHistory.importer.unknownError' },
-      );
-    }
-
-    return {
-      success: hands.length > 0 && errors.length === 0,
-      hands,
-      errors,
-      warnings: warnings.length > 0 ? warnings : undefined,
-      format: format !== 'unknown' ? format : undefined,
-    };
+  useEffect(() => () => {
+    requestIdRef.current += 1;
+    importingRef.current = false;
+    cancelTaskRef.current?.();
+    cancelTaskRef.current = null;
   }, []);
 
   const handleImport = async () => {
-    if (!text.trim()) return;
+    if (importingRef.current || !text.trim()) return;
+
+    const requestId = ++requestIdRef.current;
+    importingRef.current = true;
     setImporting(true);
 
-    const res = parseHands(text);
-    setResult(res);
+    try {
+      const task = startWorkerParse(requestId, text);
+      let res: ImportResult | null;
+      if (task) {
+        cancelTaskRef.current = task.cancel;
+        res = await task.promise;
+        if (cancelTaskRef.current === task.cancel) cancelTaskRef.current = null;
+      } else {
+        // Worker 不可用（无 Worker 全局 / 构造抛错）：同步解析降级
+        res = parseHands(text);
+      }
 
-    if (res.hands.length > 0) {
-      await addHands(res.hands);
-      // addHands 内部捕获 IndexedDB 错误只写 store.dbError；
-      // 不读取会误报「导入成功」而实际未持久化
-      const dbError = useHandHistoryStore.getState().dbError;
-      if (dbError) {
-        setResult({
-          ...res,
-          success: false,
-          errors: [...res.errors, { key: `handHistory.dbError.${dbError}` }],
-        });
+      // 文本已变更 / 导入已取消 / 组件已卸载：过期结果不得写回 UI 或 store
+      if (res === null || requestIdRef.current !== requestId) return;
+
+      setResult(res);
+
+      if (res.hands.length > 0) {
+        await addHands(res.hands);
+        // addHands 内部捕获 IndexedDB 错误只写 store.dbError；
+        // 不读取会误报「导入成功」而实际未持久化
+        if (requestIdRef.current !== requestId) return;
+        const dbError = useHandHistoryStore.getState().dbError;
+        if (dbError) {
+          setResult({
+            ...res,
+            success: false,
+            errors: [...res.errors, { key: `handHistory.dbError.${dbError}` }],
+          });
+        }
+      }
+    } finally {
+      if (requestIdRef.current === requestId) {
+        cancelTaskRef.current = null;
+        importingRef.current = false;
+        setImporting(false);
       }
     }
-
-    setImporting(false);
   };
 
   const handleFileDrop = useCallback((e: React.DragEvent) => {
@@ -120,10 +154,11 @@ export function HandImporter() {
     const reader = new FileReader();
     reader.onload = (ev) => {
       const content = ev.target?.result as string;
+      cancelActiveImport();
       setText(content);
     };
     reader.readAsText(file);
-  }, []);
+  }, [cancelActiveImport]);
 
   const handleFileSelect = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -132,10 +167,11 @@ export function HandImporter() {
     const reader = new FileReader();
     reader.onload = (ev) => {
       const content = ev.target?.result as string;
+      cancelActiveImport();
       setText(content);
     };
     reader.readAsText(file);
-  }, []);
+  }, [cancelActiveImport]);
 
   return (
     <div className="space-y-4">
@@ -169,7 +205,7 @@ export function HandImporter() {
       {/* Text area */}
       <Textarea
         value={text}
-        onChange={(e) => { setText(e.target.value); setResult(null); }}
+        onChange={(e) => { setText(e.target.value); setResult(null); cancelActiveImport(); }}
         placeholder={t('handHistory.importer.pastePlaceholder')}
         className="w-full h-48 bg-[var(--walnut-raised)]/40 border border-[var(--walnut-border)] rounded-xl p-4 text-xs font-numeric text-[var(--ivory)] placeholder:text-[var(--ivory-muted)] resize-none focus:outline-none focus:border-[var(--brass)]/50"
       />

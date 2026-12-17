@@ -4,11 +4,15 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import i18n from '@/i18n/config';
 import { useHandHistoryStore } from '../store';
 import { HandImporter } from './HandImporter';
+import type { ImportResult } from '../types';
+import { parseHands } from '../utils/parseHands';
 
 /**
  * 手牌导入器冒烟（jsdom）。
  * 覆盖：初态禁用、格式预览、单手 / 多手导入成功、无法识别、解析异常、
  * 导入后 IndexedDB 报错回传、文本变更清空上次结果、.txt 文件读取。
+ * Worker 路径：成功回传、warnings / dbError 等价处理、运行失败 / 构造失败同步降级、
+ * 重复点击防抖、文本变更取消与过期响应忽略、卸载终止 Worker。
  * 未覆盖（L4）：真实拖拽手势与真实浏览器文件选择器。
  */
 
@@ -92,6 +96,7 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
+  vi.unstubAllGlobals();
   vi.restoreAllMocks();
 });
 
@@ -246,5 +251,223 @@ describe('HandImporter 文件读取', () => {
     await waitFor(() => {
       expect(textarea().value).toContain('PokerStars Hand #111');
     });
+  });
+});
+
+describe('HandImporter Web Worker 路径', () => {
+  interface WorkerRequest {
+    id: number;
+    text: string;
+  }
+
+  class ControlledWorker {
+    static instances: ControlledWorker[] = [];
+    onmessage: ((event: MessageEvent) => void) | null = null;
+    onerror: ((event: Event) => void) | null = null;
+    onmessageerror: ((event: MessageEvent) => void) | null = null;
+    readonly url: string;
+    readonly options: WorkerOptions | undefined;
+    readonly sent: WorkerRequest[] = [];
+    terminated = false;
+
+    constructor(url: URL, options?: WorkerOptions) {
+      this.url = String(url);
+      this.options = options;
+      ControlledWorker.instances.push(this);
+    }
+
+    postMessage(message: WorkerRequest): void {
+      this.sent.push(message);
+    }
+
+    terminate(): void {
+      this.terminated = true;
+    }
+
+    reply(result: ImportResult): void {
+      const message = this.sent[0];
+      if (!message) throw new Error('worker 未收到请求');
+      this.onmessage?.({ data: { id: message.id, result } } as MessageEvent);
+    }
+
+    replyTo(message: WorkerRequest, result: ImportResult): void {
+      this.onmessage?.({ data: { id: message.id, result } } as MessageEvent);
+    }
+  }
+
+  beforeEach(() => {
+    ControlledWorker.instances = [];
+    vi.stubGlobal('Worker', ControlledWorker);
+  });
+
+  it('Worker 可用时异步解析，结果回传后照常写入 store 并展示成功文案', async () => {
+    render(<HandImporter />);
+    fireEvent.change(textarea(), { target: { value: PS_HAND } });
+
+    await act(async () => {
+      fireEvent.click(importButton());
+    });
+
+    expect(ControlledWorker.instances).toHaveLength(1);
+    const worker = ControlledWorker.instances[0]!;
+    expect(worker.url).toContain('handImportWorker');
+    expect(worker.options).toEqual({ type: 'module' });
+    expect(worker.sent).toHaveLength(1);
+    expect(worker.sent[0]!.text).toBe(PS_HAND);
+    expect(addHands).not.toHaveBeenCalled();
+    expect(importButton().disabled).toBe(true);
+
+    await act(async () => {
+      worker.reply(parseHands(PS_HAND));
+    });
+
+    expect(worker.terminated).toBe(true);
+    expect(addHands).toHaveBeenCalledTimes(1);
+    const hands = (addHands.mock.calls[0] as unknown as [Array<{ handNumber: string }>])[0];
+    expect(hands.map(h => h.handNumber)).toEqual(['111']);
+    expect(screen.getByText(i18n.t('handHistory.importer.success', { count: 1, format: 'pokerstars' }))).not.toBeNull();
+    expect(importButton().disabled).toBe(false);
+  });
+
+  it('Worker 回传的跳过 warning 仍按原 i18n key 展示', async () => {
+    render(<HandImporter />);
+    const mixed = `${GG_HAND}\n${GG_BROKEN}`;
+    fireEvent.change(textarea(), { target: { value: mixed } });
+    await act(async () => {
+      fireEvent.click(importButton());
+    });
+    const worker = ControlledWorker.instances[0]!;
+    await act(async () => {
+      worker.reply(parseHands(mixed));
+    });
+
+    expect(addHands).toHaveBeenCalledTimes(1);
+    expect(screen.getByText(i18n.t('handHistory.importer.skipped', { skipped: 1, total: 2 }))).not.toBeNull();
+  });
+
+  it('Worker 回传后仍读取 addHands 的 dbError，改为展示失败提示而非成功', async () => {
+    addHands.mockImplementationOnce(async () => {
+      useHandHistoryStore.setState({ dbError: 'quotaExceeded' });
+    });
+    render(<HandImporter />);
+    fireEvent.change(textarea(), { target: { value: PS_HAND } });
+    await act(async () => {
+      fireEvent.click(importButton());
+    });
+    await act(async () => {
+      ControlledWorker.instances[0]!.reply(parseHands(PS_HAND));
+    });
+
+    expect(screen.getByText(i18n.t('handHistory.dbError.quotaExceeded'))).not.toBeNull();
+    expect(screen.queryByText(i18n.t('handHistory.importer.success', { count: 1, format: 'pokerstars' }))).toBeNull();
+  });
+
+  it('Worker 运行时报错时同步降级解析，导入结果不丢失', async () => {
+    class CrashingWorker {
+      onmessage: ((event: MessageEvent) => void) | null = null;
+      onerror: ((event: Event) => void) | null = null;
+      onmessageerror: ((event: MessageEvent) => void) | null = null;
+      postMessage(): void {
+        queueMicrotask(() => this.onerror?.(new Event('error')));
+      }
+      terminate(): void {}
+    }
+    vi.stubGlobal('Worker', CrashingWorker);
+
+    render(<HandImporter />);
+    await pasteAndImport(PS_HAND);
+
+    expect(addHands).toHaveBeenCalledTimes(1);
+    const hands = (addHands.mock.calls[0] as unknown as [Array<{ handNumber: string }>])[0];
+    expect(hands[0]!.handNumber).toBe('111');
+    expect(screen.getByText(i18n.t('handHistory.importer.success', { count: 1, format: 'pokerstars' }))).not.toBeNull();
+  });
+
+  it('Worker 构造抛错（被禁用）时同步降级解析', async () => {
+    class BlockedWorker {
+      constructor() {
+        throw new Error('Worker is not allowed');
+      }
+    }
+    vi.stubGlobal('Worker', BlockedWorker);
+
+    render(<HandImporter />);
+    await pasteAndImport(PS_HAND);
+
+    expect(addHands).toHaveBeenCalledTimes(1);
+    expect(screen.getByText(i18n.t('handHistory.importer.success', { count: 1, format: 'pokerstars' }))).not.toBeNull();
+  });
+
+  it('导入中重复点击只发起一次 Worker 请求', async () => {
+    render(<HandImporter />);
+    fireEvent.change(textarea(), { target: { value: PS_HAND } });
+    const button = importButton();
+    await act(async () => {
+      fireEvent.click(button);
+      fireEvent.click(button);
+    });
+
+    expect(ControlledWorker.instances).toHaveLength(1);
+    expect(ControlledWorker.instances[0]!.sent).toHaveLength(1);
+
+    await act(async () => {
+      ControlledWorker.instances[0]!.reply(parseHands(PS_HAND));
+    });
+    expect(addHands).toHaveBeenCalledTimes(1);
+  });
+
+  it('导入中修改文本会终止 Worker，过期响应不覆盖新文本且旧导入不写入 store', async () => {
+    render(<HandImporter />);
+    const nextText = PS_HAND.replace('111', '222');
+    fireEvent.change(textarea(), { target: { value: PS_HAND } });
+    await act(async () => {
+      fireEvent.click(importButton());
+    });
+    const first = ControlledWorker.instances[0]!;
+    const firstRequest = first.sent[0]!;
+
+    fireEvent.change(textarea(), { target: { value: nextText } });
+    await waitFor(() => expect(importButton().disabled).toBe(false));
+    expect(first.terminated).toBe(true);
+    expect(addHands).not.toHaveBeenCalled();
+
+    await act(async () => {
+      fireEvent.click(importButton());
+    });
+    expect(ControlledWorker.instances).toHaveLength(2);
+    const second = ControlledWorker.instances[1]!;
+
+    // 旧 Worker 的迟到响应不得写回 UI 或触发 addHands
+    await act(async () => {
+      first.replyTo(firstRequest, parseHands(PS_HAND));
+    });
+    expect(addHands).not.toHaveBeenCalled();
+    expect(document.body.textContent).not.toContain(i18n.t('handHistory.importer.success', { count: 1, format: 'pokerstars' }));
+
+    await act(async () => {
+      second.reply(parseHands(nextText));
+    });
+    expect(addHands).toHaveBeenCalledTimes(1);
+    const hands = (addHands.mock.calls[0] as unknown as [Array<{ handNumber: string }>])[0];
+    expect(hands[0]!.handNumber).toBe('222');
+    expect(screen.getByText(i18n.t('handHistory.importer.success', { count: 1, format: 'pokerstars' }))).not.toBeNull();
+  });
+
+  it('卸载时终止进行中的 Worker，迟到响应不再写入结果', async () => {
+    const view = render(<HandImporter />);
+    fireEvent.change(textarea(), { target: { value: PS_HAND } });
+    await act(async () => {
+      fireEvent.click(importButton());
+    });
+    const worker = ControlledWorker.instances[0]!;
+    expect(worker.sent).toHaveLength(1);
+
+    view.unmount();
+    expect(worker.terminated).toBe(true);
+
+    await act(async () => {
+      worker.reply(parseHands(PS_HAND));
+    });
+    expect(addHands).not.toHaveBeenCalled();
   });
 });
