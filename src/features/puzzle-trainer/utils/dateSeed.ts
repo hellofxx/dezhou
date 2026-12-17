@@ -7,7 +7,7 @@
  * @/shared/utils/seededShuffle（供多模块复用），此处 re-export 以保持
  * 模块内既有 import 路径不变。
  */
-import { seededRandom, shuffleBySeed } from '@/shared/utils/seededShuffle';
+import { shuffleBySeed } from '@/shared/utils/seededShuffle';
 
 export {
   seededRandom,
@@ -45,13 +45,4 @@ export function getDailyKey(date: Date = new Date()): string {
 export function pickBySeed<T>(arr: readonly T[], count: number, seed: number): T[] {
   const shuffled = shuffleBySeed(arr, seed);
   return shuffled.slice(0, Math.min(count, shuffled.length));
-}
-
-/**
- * 基于种子生成 100-999 之间的整数（用于"今日已有 XXX 人完成"模拟）。
- */
-export function getDailyCompletionCount(date: Date = new Date()): number {
-  const seed = getDateSeed(date);
-  const rng = seededRandom(seed + 7919); // 偏移以避免与其他用途耦合
-  return 100 + Math.floor(rng() * 900);
 }

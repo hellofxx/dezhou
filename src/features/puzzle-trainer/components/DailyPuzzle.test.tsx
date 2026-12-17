@@ -2,7 +2,8 @@
  * DailyPuzzle 每日谜题容器测试。
  *
  * 契约：
- *  - 顶部展示日期 key（本地时区）/ 同伴完成数 / 题号进度 / 「今日题目固定」提示；
+ *  - 顶部展示日期 key（本地时区）/ 题号进度 / 「今日题目固定」提示；
+ *  - 不展示虚构的完成人数；
  *  - 每题作答经 progress.recordLearningAnswer 记账；答完 8 题后 markDailyCompleted 落库（幂等键）；
  *  - 完成后提交 store（history 落库）与 completeLearning 单处编排，并切结果页；
  *  - 已完成的 dateKey 显示「今日已做」；连续答错显示降级提示；达每日题量上限显示守卫。
@@ -35,7 +36,7 @@ vi.mock('@/features/progress/api', () => ({
 import DailyPuzzle from './DailyPuzzle';
 import { usePuzzleStore } from '../store';
 import { getDailyPuzzles } from '../data/dailyPuzzles';
-import { getDailyCompletionCount, getDailyKey } from '../utils/dateSeed';
+import { getDailyKey } from '../utils/dateSeed';
 import { getTodayString } from '@/shared/utils/spacedRepetition';
 import { useProgressStore } from '@/features/progress/store';
 import { DEFAULT_EMOTION_STATE } from '@/features/progress/types';
@@ -108,10 +109,11 @@ describe('DailyPuzzle 每日谜题', () => {
     click(next);
   };
 
-  it('顶部展示日期 key、同伴完成数、题号进度与固定题目提示', () => {
+  it('顶部展示日期 key、题号进度与固定题目提示，不展示虚构完成人数', () => {
     render();
     expect(text()).toContain(TODAY_KEY);
-    expect(text()).toContain(String(getDailyCompletionCount(FIXED_NOW)));
+    expect(text()).not.toContain('今日已有');
+    expect(text()).not.toContain('人完成');
     expect(text()).toContain('第 1 / 8 题');
     expect(text()).toContain('今日题目固定，所有人看到的题目相同');
   });

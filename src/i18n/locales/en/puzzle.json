@@ -91,7 +91,6 @@
   "daily": {
     "title": "Daily Puzzle",
     "noQuestions": "No puzzle for today",
-    "completionCount": "{{count}} people finished today",
     "alreadyCompleted": "Done today ✓",
     "alreadyCompletedShort": "Done",
     "fixedHint": "Today's puzzle is fixed — everyone sees the same questions."

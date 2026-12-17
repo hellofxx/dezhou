@@ -5,12 +5,10 @@
  *  - 同一天（本地时区）返回相同种子与相同日期 key，跨午夜即切换；
  *  - 日期 key 补零为 YYYY-MM-DD（每日完成状态持久化键）；
  *  - 种子随机 / 洗牌为纯函数（同种子同结果、不改源数组）；
- *  - 「今日已有 XXX 人完成」模拟值确定且在 100-999 区间；
  *  - 底层随机基础设施单源在 shared/utils/seededShuffle（本文件只 re-export）。
  */
 import { describe, expect, it } from 'vitest';
 import {
-  getDailyCompletionCount,
   getDailyKey,
   getDateSeed,
   hashStringToSeed,
@@ -100,30 +98,6 @@ describe('pickBySeed 种子抽取', () => {
     expect(picked).toHaveLength(3);
     expect([...picked].sort()).toEqual(['a', 'b', 'c']);
     expect(picked).toEqual(shuffleBySeed(['a', 'b', 'c'], 42));
-  });
-});
-
-describe('getDailyCompletionCount 今日完成人数模拟', () => {
-  const date = new Date(2026, 7, 22);
-
-  it('同一天返回同一数值（确定性）', () => {
-    expect(getDailyCompletionCount(date)).toBe(getDailyCompletionCount(new Date(2026, 7, 22, 21, 0)));
-  });
-
-  it('落在 100-999 区间（UI 展示与 i18n 计数假定）', () => {
-    const values = Array.from({ length: 30 }, (_, i) => getDailyCompletionCount(new Date(2026, 0, 1 + i)));
-    for (const value of values) {
-      expect(value).toBeGreaterThanOrEqual(100);
-      expect(value).toBeLessThanOrEqual(999);
-      expect(Number.isInteger(value)).toBe(true);
-    }
-  });
-
-  it('跨日期会变化（不是常量）', () => {
-    const values = new Set(
-      Array.from({ length: 10 }, (_, i) => getDailyCompletionCount(new Date(2026, 0, 1 + i)))
-    );
-    expect(values.size).toBeGreaterThan(1);
   });
 });
 

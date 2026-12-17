@@ -4,26 +4,23 @@
  * - 完成后显示详细解析（已在 PuzzleCard 内实现）
  * - 完成状态持久化（在 store 中记录 dailyCompleted: { [dateKey]: true }）
  * - 当日重复做不改变完成状态（已完成时显示"今日已完成 ✓"但仍可查看题目）
- * - 显示"今日已有 XXX 人完成"（基于 dateSeed 生成 100-999 之间）
  *
  * P2026-08 视觉重设：
  * - 容器宽度 max-w-3xl → max-w-5xl 并加 padding，避免左右空隙
- * - 顶部栏重构为一行 chip 风格（退出 / 题号 / 完成状态 / 同伴数）
+ * - 顶部栏重构为一行 chip 风格（退出 / 题号 / 完成状态）
  * - 进度条 + 实时分数合并为 footer strip（紧凑 + 不干扰答题区）
  */
-import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { BackLink } from '@/shared/components/layout/BackLink';
 import { motion } from 'framer-motion';
-import { CheckCircle2, Hash, Users } from 'lucide-react';
+import { CheckCircle2, Hash } from 'lucide-react';
 import { Progress } from '@/shared/components/ui/progress';
 import { PuzzleCard } from './PuzzleCard';
 import { PuzzleResult } from './PuzzleResult';
 import { usePuzzleEngine } from '../hooks/usePuzzleEngine';
 // 会话接线（选中项 / recordLearningAnswer / 完成提交）下沉至 usePuzzleSession
 import { usePuzzleSession } from '../hooks/usePuzzleSession';
-import { getDailyCompletionCount } from '../utils/dateSeed';
 import { usePuzzleStore } from '../store';
 import { progressCommands } from '@/features/progress/api';
 // P2-5.4: Session 止损守卫（谜题三模式与其他训练模块同口径），经 progress 展示入口具名导入
@@ -32,10 +29,6 @@ import { SessionLimitGuard, useSessionLimitReached } from '@/features/progress/s
 export default function DailyPuzzle() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-
-  // 同伴数按本次题源日期展示；retry 时随引擎一起刷新。
-  const [today, setToday] = useState(() => new Date());
-  const completionCount = useMemo(() => getDailyCompletionCount(today), [today]);
 
   const engine = usePuzzleEngine({ mode: 'daily' });
   const dateKey = engine.state.sourceDateKey;
@@ -55,8 +48,6 @@ export default function DailyPuzzle() {
         markDailyCompleted(engine.state.sourceDateKey);
       }
     },
-    // 重试刷新同伴数日期；engine.reset() 同步重抽并刷新 sourceDateKey。
-    onRetry: () => setToday(new Date()),
   });
 
   const handleNext = () => {
@@ -97,7 +88,7 @@ export default function DailyPuzzle() {
   return (
     <div className="h-full overflow-auto">
       <div className="daily-puzzle-shell space-y-4">
-        {/* 顶部精简栏：退出 / 题号 / 同伴 / 完成态 */}
+        {/* 顶部精简栏：退出 / 题号 / 完成态 */}
         <header className="daily-puzzle-topbar">
           <BackLink
             onClick={() => navigate('/drill/puzzle')}
@@ -111,10 +102,6 @@ export default function DailyPuzzle() {
           </h2>
 
           <div className="daily-puzzle-chips">
-            <span className="daily-chip" aria-label={t('puzzle.daily.completionCount', { count: completionCount })}>
-              <Users className="w-3.5 h-3.5" />
-              <span className="font-numeric">{completionCount}</span>
-            </span>
             {alreadyCompleted && (
               <motion.span
                 initial={{ opacity: 0, scale: 0.9 }}

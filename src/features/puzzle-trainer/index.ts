@@ -31,7 +31,6 @@ export {
   seededRandom,
   pickBySeed,
   shuffleBySeed,
-  getDailyCompletionCount,
 } from './utils/dateSeed';
 
 export type {

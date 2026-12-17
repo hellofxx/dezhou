@@ -91,7 +91,6 @@
   "daily": {
     "title": "每日谜题",
     "noQuestions": "今日暂无题目",
-    "completionCount": "今日已有 {{count}} 人完成",
     "alreadyCompleted": "今日已完成 ✓",
     "alreadyCompletedShort": "今日已做",
     "fixedHint": "今日题目固定，所有人看到的题目相同"
