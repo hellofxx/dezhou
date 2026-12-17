@@ -165,6 +165,8 @@ describe('PotOddsQuizPage 完整会话结算', () => {
     expect(record.result.lastQuestionCorrect).toBe(true);
     expect(record.result.details).toHaveLength(19);
     expect(record.result.details.every((detail) => detail.isCorrect)).toBe(true);
+    expect(record.result.details[0]?.topic).toBeTruthy();
+    expect(record.result.details[0]?.errorKind).toBeUndefined();
     expect(record.id).toBe(record.result.sessionId);
 
     await act(async () => {
@@ -248,7 +250,10 @@ describe('PotOddsQuizPage 完整会话结算', () => {
     expect(record.result.details).toHaveLength(20);
     // 第 19 题（简单末题）答错，第 20 题（补救题 odds:9998）答对
     expect(record.result.details[18]!.isCorrect).toBe(false);
+    expect(record.result.details[18]!.errorKind).toBe('wrong');
+    expect(record.result.details[18]!.topic).toBeTruthy();
     expect(record.result.details[19]!.isCorrect).toBe(true);
+    expect(record.result.details[19]!.errorKind).toBeUndefined();
     // SRS：仅错答的简单末题以固定 id 入队；补救题答对不入队
     const reviewIds = useProgressStore.getState().reviewItems.map((item) => item.id);
     expect(reviewIds).toContain('odds:9999');
