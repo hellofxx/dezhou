@@ -32,11 +32,11 @@ src/shared/
 ├─ data/             # opponentProfiles（对手画像，gto-simulator / strategy-academy 消费）
 ├─ hooks/            # useIsMobile / useRovingGridNav
 ├─ stores/           # debugMode（调试解锁）/ achievementRegistry /
-│                    # academyDataSourceRegistry / theoryDataSourceRegistry /
+│                    # academyDataSourceRegistry / theoryDataSourceRegistry / learningArchiveRegistry /
 │                    # handHistoryDatabase（牌局 IDB 唯一契约）
 ├─ types/            # academy / academyDataSource / achievementDataSource / action / common /
 │                    # decisionFeedback / elo / mentor / opponent / poker / position / quiz /
-│                    # theoryDataSource / training / variantRules
+│                    # learningArchive / theoryDataSource / training / variantRules
 └─ utils/            # 纯函数（见下）
 ```
 
@@ -50,8 +50,8 @@ src/shared/
 - `components/layout/BackLink`：返回入口统一件（`to` / `historyBack` / 文本·胶囊·按钮三变体，icon-only 必填 `aria-label`，触摸目标 ≥44px）
 - `components/layout/SectionLabel`：section / panel 标题统一件（`as` / `icon` / `count` / `id` / `className`，不产 h1）
 - `components/system/ErrorBoundary`：全站错误兜底，脱离布局渲染（`<h1>` 在 `pageHeadingGuard` allowlist 登记）
-- `utils/`：`cn` / `formatters` / `toLocalDateKey` / `handClassifier` / `rangeParser` / `deck` / `seededShuffle`（随机与数值判定底座）/ `optionOrder`（选项排序策略唯一实现）/ `academySrs`（两院题级 SRS + `isTheoryReviewItem`）/ `academyJourneyGroups` / `academyJourneyProgress`（四段旅程与下一课，progress + strategy 共用）/ `academyQuizBank` / `academyQuizDraw` / `academyTakeaway`（要点卡自动装配）/ `academyVariantRules` / `academyVariantRuleI18n`（变体规则 key 翻译表，接 `t` 的纯函数）/ `contentIssueReport`（内容纠错报告文本与 mailto）/ `motion` / `spacedRepetition` / `localStorageStub` / `persistShape`
-- `stores/`：`debugMode`（调试解锁，唯一独立 persist store）、`achievementRegistry` / `academyDataSourceRegistry` / `theoryDataSourceRegistry`（注册表）、`handHistoryDatabase`（牌局 IndexedDB 唯一打开/事务契约，hand-history 与 progress 备份共同消费）
+- `utils/`：`cn` / `formatters` / `toLocalDateKey` / `handClassifier` / `rangeParser` / `deck` / `seededShuffle`（随机与数值判定底座）/ `optionOrder`（选项排序策略唯一实现）/ `academySrs`（两院题级 SRS + `isTheoryReviewItem`）/ `academyJourneyGroups` / `academyJourneyProgress`（四段旅程与下一课，progress + strategy 共用）/ `academyQuizBank` / `academyQuizDraw` / `academyTakeaway`（要点卡自动装配）/ `academyVariantRules` / `academyVariantRuleI18n`（变体规则 key 翻译表，接 `t` 的纯函数）/ `contentIssueReport`（内容纠错报告文本与 mailto）/ `motion` / `spacedRepetition` / `learningArchiveSnapshot`（学习档案快照迁移/白名单校验）/ `localStorageStub` / `persistShape`
+- `stores/`：`debugMode`（调试解锁，唯一独立 persist store）、`achievementRegistry` / `academyDataSourceRegistry` / `theoryDataSourceRegistry` / `learningArchiveRegistry`（注册表）、`handHistoryDatabase`（牌局 IndexedDB 唯一打开/事务契约，hand-history 与 progress 备份共同消费）
 
 > 已迁出本层的常见误解项：`pokerMath` 在 `pot-odds/utils/`；`sanitizeReviewLabel` 在 `progress/utils/`；`academyMastery` 在 `strategy-academy/utils/`（单消费回迁）；`ResultSummary` 在 `gto-simulator/components/`；`TableRail` 在 `src/layouts/`；`moduleLabels` / `useModuleLabel` / `useAcademyDataSource` / `ability` 在 `progress/`。本层不存在 `elo` / `handRanking` / `shareCard` / `soundManager` / `quizOrder` 工具与 `utils/index.ts` barrel。
 

@@ -81,11 +81,11 @@ arch:check → content:check → typecheck → lint → repo:check → docs:chec
 
 ```powershell
 pnpm install --frozen-lockfile
-pnpm exec playwright install --with-deps chromium firefox webkit
+pnpm exec playwright install --with-deps chromium
 pnpm verify:release
 ```
 
-`verify:e2e` 是 `verify:release` 的兼容别名；`pnpm test:e2e:cross` 可单独跑 Firefox/WebKit 关键闭环，并与完整 E2E 一样先校验构建新鲜度。失败即视为不可发布；trace / screenshot 在 `test-results/`，HTML 报告在 `playwright-report/`，禁止用重试或放宽断言放行。
+`verify:e2e` 是 `verify:release` 的兼容别名。失败即视为不可发布；trace / screenshot 在 `test-results/`，HTML 报告在 `playwright-report/`，禁止用重试或放宽断言放行。
 
 - `vite.config.ts` 的 `base` 必须为 `/dezhou/`；路由 `basename` 使用 `import.meta.env.BASE_URL`。
 - 不提交 `dist/`；`404.html` 由 CI 在构建后生成。
@@ -150,7 +150,7 @@ git config core.hooksPath .git-hooks
 - **纯前端架构**：React 19 + TypeScript 7 + Vite 8
 - **状态管理**：Zustand 5（persist + IndexedDB）；学习逐题/完成副作用经 progress 统一命令
 - **内容分层**：两院 manifest + 生成 loader/i18n bundle registry，正文按 Level/变体懒载
-- **测试**：Vitest（unit + component）+ Playwright（Chromium/Firefox/WebKit 关键闭环）
+- **测试**：Vitest（unit + component）+ Playwright（Chromium 桌面 + 移动视口）
 - **国际化**：i18next（中英双语，路由级懒加载）
 - **质量门禁**：ESLint + TypeScript strict + 架构/内容/发布制品检查 + pnpm verify
 

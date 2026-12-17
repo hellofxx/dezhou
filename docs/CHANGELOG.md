@@ -1,6 +1,6 @@
 # 变更日志（CHANGELOG）
 
-> 状态：Historical · 最后复核：2026-11-29
+> 状态：Historical · 最后复核：2026-12-17
 > 本文件归档德州扑克训练平台的版本演进，仅保留当月变更。
 > 跨月记录从 git 历史追溯；本地 `.archive/` 仅作备份，不入库、不作事实源。
 > PRD.md 与 TDD.md 仅保留当前规格，执行历史统一汇集于此。
@@ -8,6 +8,34 @@
 ---
 
 ## [Unreleased]
+
+### 2026-12-17 推荐顺序2 · 学习档案导入安全与 SRS v2
+
+- **v4 导入确认**：解析与全部 store prepare 通过后先展示摘要（版本、四分区数、训练记录 / 牌局数、无效记录、partial）；用户可选「仅合并记录与牌局」（不改学习状态，按 ID 合并）或「完整恢复」，取消 / 失败 / 前置条件不满足零写入。完整恢复要求备份完整、四 store 齐全、`recordsLoaded` 且无无效 / 重复 ID，记录与牌局分别单事务替换，失败尽量回滚，不再一律合并。
+- **原子替换底座**：`recordDatabase.replaceAll` / `replaceAllHands` 新增单事务 clear + put；`replacePersistedRecords` 在有 pending / 在途写入时拒绝，防旧写补偿删除新恢复记录；旧 v1–v3 导入路径保留。
+- **SRS v2**：`getTodayReviewItems` 增加每日 20 项上限（用 `metadata.lastReviewedOn` 当日实际复习计数扣减）、逾期最久 → 难度因子低 → 连续正确少的排序、`repetitions≥5 且 interval≥30` 掌握退出；新增 `markReviewItemReviewedToday` / `isReviewItemGraduated`。存量课时级整课复习项不迁移、不删除，沿用同一调度并自然退出。
+- **补齐 PracticeDrill / QuickDrill 错题入队**：`practiceDrillSrs.ts` 把新题答错（含超时）写成题级 `strategy:<questionId>`；label/front/options 使用 `academy.practice.srsFront` 与 `academy.lessonPractice.*` i18n key，保留原选项索引；QuickDrill 的 `review-*` 复习题不新建、只走既有回写。
+- **英文复习载荷补加载**：`useEnsureReviewSourceI18n` 接受 canonical `/lesson/<id>`（兼容旧 `/academy/lesson/...`）并从 `academy.lessonPractice.*` 选项 key 收集 lessonId；同时 QuickDrill 回写在 `metadata.lastReviewedOn` 记录当日复习。
+- **测试**：导入确认 / 取消 / 合并 / 完整恢复 / 部分备份 / 记录未加载等 28 条设置用例；替换事务、持久化 busy / 失败、队列上限 / 掌握退出 / 排序、PracticeDrill 错答入队与 preload 分类均补回归；`completeCourse` 冷导入首例测试补 20s 超时。
+- **浏览器门禁收敛**：按用户确认移除 Playwright Firefox / WebKit 项目、`e2e/cross-browser.test.ts`、`test:e2e:cross`、CI 的浏览器安装与当前文档中的跨浏览器承诺；仅保留 Chromium 桌面 + 移动视口。新增 `e2e/settings-import.test.ts` 覆盖 v4 导出 → 文件导入 → 摘要 → 完整恢复 → 刷新保留（真实 UI / 文件输入）。
+- **GTO 口径对齐**：PRD §5.3 / §5.23 与帮助中心不再把 heuristic 情景称为预计算 GTO 最优 / 精确 EV；明确仅标准 6-max / 100BB 翻前为 `calibrated`，其他配置与全部翻后为启发式参考，隐藏 EV 数值与五级评级。
+- **冷加载抖动收敛**：Vitest 全局 `testTimeout=20s` / `hookTimeout=30s`（不启用重试、不放宽断言），缓解并发 verify 下首次动态 import 偶发超过 5s；新增的 `e2e/settings-import.test.ts` 已用本地 Chrome 单独跑通。
+- **HandImporter Worker 化**：手牌文本解析从主线程抽到 `utils/parseHands.ts` 纯函数，并由模块 Worker `workers/handImportWorker.ts` 执行；Worker 缺失 / 崩溃 / 消息异常时同步降级。新增 requestId 防过期、重复点击保护、文本修改 / 卸载取消与 terminate；解析结果、warnings 与 dbError 文案不变（30 文件 / 267 用例通过）。
+- **学习效果元数据**：`QuestionResult` 新增可选 `errorKind`（wrong / timeout / unanswered）；谜题补 wrong、范围写 actionType topic + 既有 relatedLessonId 映射并只发布已答明细（timeout 单列）、赔率写 category + wrong。`getLearningWeakness` 跳过 unanswered；新增 `quizResultDetails` 纯函数与测试。
+- **学习效果报告与弱项统一**：`getModuleWeaknessRanking` 抽出同一排序口径；每日训练计划弱项改读它（仅 range / pot-odds，<80%，30 天 / ≥10 题），不再另算全历史弱项或把未练模块自动当弱项。新增 `learningEffectReport.ts` + 概览 `LearningEffectReport` 组件（近 14 天 vs 前 14 天、当前关注、topic / errorKind 覆盖；样本不足显示提示），补齐双语与测试。
+- **训练记录长期归档**：`recordDatabase` 升到 v2，新增 `records-archive`；cleanup 先把超过 1000 条的旧记录带 archivedAt 写入 archive 再删 active（同一事务，失败回滚）。clear/replaceAll 同步清 archive；v4 导出合并 archive + active（id 去重、active 优先、createdAt 升序），archive 读取失败标记部分备份并保留 active；含 v1→v2 升级与冲突回滚测试。
+- **写入合并与清理早退**：`runInProgressPersistBatch` 把一次答题 / 完成中的 ELO、情绪、SRS、训练日多次状态写合并为每 key 最后一版并同步 flush（异常同样 flush）；`recordDatabase.cleanup` 先用 count 早退，未满 1000 条不扫描 / 排序全量记录。新增 persist batching 与一次 flush 集成测试。
+- **结构债拆分**：`PracticeDrill.tsx` 1001→898（Countdown 组件 / 动作难度纯函数外提）、`ConceptGraph.tsx` 648→549（图模型外提）；新增模型/样式测试与 allowlist/budget 精确收紧；拆分引起的 fanIn 复用按 ADR-0007 登记。
+- **验证**：`pnpm verify` 通过（577 个测试文件 / 4433 条用例）；`pnpm verify:release` 通过（`PLAYWRIGHT_LOCAL_CHANNEL=chrome`，Chromium 桌面 + 移动视口 E2E 36/36，约 2.4 分钟；含学习效果报告、弱项统一与结构拆分）。
+
+### 2026-12-17 推荐顺序1 · 学习档案备份 v4 / SRS 错题口径 / 门禁加固
+
+- **完整学习档案备份 v4**：设置页导出新增 `stores`（progress / strategy / theory / puzzle 四个 persist store 的 `schemaVersion + state`），新增 shared `learningArchiveRegistry`、三院 provider 适配器与入口按需 loader；导入先按各 store 的 persist migrate 校验、全部 prepare 通过后统一 apply（不经过 `completeLearning`，不重评 ELO/SRS、不发训练事件），v1–v3 旧备份路径保留。`dataVersion > 4` 拒绝；未来版本 / 形状不匹配零写入；`recordsLoaded:false` / hands 读取失败 / provider 缺失以 `missingSections + partial` 明确标注。恢复覆盖学习状态，训练记录与牌局仍按 ID 合并。
+- **SRS 错题入队单一语义**：`training.srs` 改为 `wrong-answers`，范围 / 赔率 / GTO 答对不再新建或推进题级复习项；`review` 答对仍推进已有项；`completeCourse` 满分或 Drill 不再创建课时级复习项，仅按 `wrongQuestionIds` 写题级 SRS；同步帮助文案、空态与 PRD/TDD。
+- **移除模拟完成人数**：每日谜题删除基于 dateSeed 的『今日已有 100–999 人完成』chip、工具函数、导出、中英文案及相关测试。
+- **门禁稳定性**：QuickDrill en 用例在渲染前 await 现有课程 i18n 加载并使用显式超时；`store.gates` 用例预热首次 store 图，避免负载下首次 transform 超时。
+- **架构台账**：学习档案 v4 带来的 `progress/store.ts` / `progress/types.ts` 复用型 fanIn 增长登记到预算与台账（35 / 22，reason + date 见 `architecture-budget.baseline.json`）。
+- **验证**：`pnpm verify` 通过（565 个测试文件 / 4362 条用例，约 198 秒；arch / content / fingerprint / typecheck / lint / repo / docs / agents:map 全通过）。`verify:release` 通过（本地 Chrome 兜底，E2E 35/35，2.7 分钟）；首轮 E2E 的 daily-habit 在并行负载下加载课程 i18n 超过默认 10 秒，放宽该断言等待至 20 秒后整套通过。
 
 ### 2026-12-09 课程区收口 · 变体对齐、来源返回与展示层清理
 

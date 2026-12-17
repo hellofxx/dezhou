@@ -33,6 +33,7 @@
 - `persistRecord` 永不 reject，失败以 `{ ok: false, reason, retainedInMemory }` 形式返回（`reason` 为 `invalid`、`cancelled` 或 `failed`）并在内存保留；消费方不得把「进了内存」当「已落库」。
 - 失败记录进入运行态 pending 队列；`retryPendingRecords()` 只重写 IndexedDB，不重新 emit 训练事件、不重新评分 / 计数。重复导入内存同 ID 时必须重新确认落库结果，不能直接把 pending 记录报为 `exists`。
 - IndexedDB 最近 1000 条裁剪须同步移除内存镜像；被裁 ID 写入墓碑，记录加载期间须完整保留本批被裁 ID，延迟快照不得回填。`recordsLoaded` 在恢复期间为 false、结束后为 true，且不进入 persist；init generation 防止旧 attempt 覆盖新加载态。
+- 裁剪在同一 readwrite 事务内把超限旧记录带 `archivedAt` 迁入同库 `records-archive` 后再从 `records` 删除（失败 abort 整体回滚）；`clear` / `replaceAll` 同时清 archive；备份导出合并 archive + 当前 records（按 id 去重、active 优先、createdAt 升序），archive 读取失败把 `missingSections` 标为含 `records` 的部分备份。
 - `deleteRecord` / `clearAllRecords` 先 `cancelPendingRecord` / `cancelAllPendingRecords`（在途结果变 `cancelled` 并补偿删除），再删库，防止旧待写任务把已删记录复活。
 
 ## 分源持久化状态
@@ -54,6 +55,8 @@
 - `types.ts`：状态类型定义
 - `utils/completeLearning.ts`：逐题 ELO / SRS / Emotion 与完成编排统一入口，`answerKey` 运行态去重；有效 record 发布 + action 推导训练日 + 最终 SRS/成就，不写入 store，避免中枢行数增长
 - `utils/learningSemantics.ts`：完成 / 首考 / 练习 / 复习的副作用语义单源
+- `utils/learningArchive*.ts`：完整学习档案 v4 的进度快照捕获 / 恢复编排（仅设置页内部使用，不新增 progress 公共入口）
+- 学习档案备份：四 store 的 `schemaVersion + state` 经 shared `learningArchiveRegistry` 采集；全部 prepare 通过并展示摘要后，可选仅合并记录与牌局（不改学习状态）或完整恢复（四 store apply + records/hands 原子替换）；完整恢复不经过 `completeLearning`，要求 recordsLoaded 且无无效记录
 - `utils/`：statsAggregator（统计聚合）/ streakCalc（连续天数）/ spacedRepetition（SRS）/ dailyTrainingMix / dailyTrainingPlan / learningWeakness（训练明细主题弱项派生）/ moduleWeakness（近 30 天四训练模块弱项）/ moduleRoutes（训练路由与深链单源）/ indexedDB（牌局大数据）
 - `components/`：Dashboard / ProgressPage / ModuleStatsPanel / StreakTracker / SessionLimitGuard 等 20+ 组件
 - `data/achievements.ts`：成就定义

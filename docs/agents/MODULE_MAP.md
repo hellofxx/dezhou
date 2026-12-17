@@ -18,14 +18,14 @@
 | 模块 | 入口组件 | store | i18n 模块 | 测试数 | 允许跨模块引用 | 组件数 |
 |---|---|---|---|---|---|---|
 | `gto-simulator` | `GTOSimulatorHome` | `store.ts（无 persist）` | `feedback`, `gto` | 31 | `progress` | 21 |
-| `hand-history` | `HandHistoryList` | `store.ts（无 persist）` | `common`, `handHistory` | 28 | — | 23 |
+| `hand-history` | `HandHistoryList` | `store.ts（无 persist）` | `common`, `handHistory` | 30 | — | 23 |
 | `help-center` | `HelpHome` | — | `help` | 6 | — | 12 |
 | `onboarding` | `OnboardingFlow` | — | `onboarding`, `rangeTrainer` | 9 | `progress` | 12 |
 | `pot-odds` | `OddsStation` | `store.ts（无 persist）` | `potOdds` | 16 | `progress` | 18 |
-| `progress` | `JourneyHome` | `store.ts（persist v18）` | `achievements`, `common`, `dailyChallenge`, `dashboard`, `downswing`, `elo`, `leaderboard`, `mood`, `nav`, `progress`, `rankUp`, `review`, `spacedRepetition`, `theory` | 80 | — | 95 |
+| `progress` | `JourneyHome` | `store.ts（persist v18）` | `achievements`, `common`, `dailyChallenge`, `dashboard`, `downswing`, `elo`, `leaderboard`, `mood`, `nav`, `progress`, `rankUp`, `review`, `spacedRepetition`, `theory` | 85 | — | 97 |
 | `puzzle-trainer` | `PuzzleStation` | `store.ts（persist v3）` | `feedback`, `puzzle` | 25 | `progress` | 19 |
-| `range-trainer` | `DrillHub` | `store.ts（无 persist）` | `common`, `feedback`, `rangeTrainer` | 15 | `progress` | 20 |
-| `strategy-academy` | `LessonRoute` | `store.ts（persist v8）` | `academy`, `drills`, `gto`, `potOdds`, `quickDrill`, `rangeTrainer`, `theory`, `variant` | 131 | `progress` | 137 |
+| `range-trainer` | `DrillHub` | `store.ts（无 persist）` | `common`, `feedback`, `rangeTrainer` | 16 | `progress` | 20 |
+| `strategy-academy` | `LessonRoute` | `store.ts（persist v8）` | `academy`, `drills`, `gto`, `potOdds`, `quickDrill`, `rangeTrainer`, `theory`, `variant` | 135 | `progress` | 139 |
 | `theory-academy` | `TheoryHome` | `store.ts（persist v5）` | `academy`, `theory`, `variant` | 85 | `progress` | 75 |
 
 ## Lazy 路由表

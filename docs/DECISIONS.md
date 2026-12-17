@@ -176,13 +176,13 @@ PokerLab 是单人、长期使用的德州扑克训练工具，部署在 GitHub 
 - 本地、PR CI 与 main 部署统一调用 `verify:release`，失败即中止，不使用重试变绿。
 - Vite 构建期生成与 `index.html` 完全一致的 `404.html`；Service Worker 显式排除 404，导航离线回退唯一固定为缓存的 `index.html`。
 - 新增制品检查与发布守卫，锁定 404 同源、SW 占位符、清单资产存在、无 404/map/sw 混入预缓存。
-- Firefox/WebKit 只验证在线关键学习闭环；Service Worker 离线与升级继续限定 Chromium。
+- 浏览器 E2E 只运行 Chromium 桌面 + 移动视口；Service Worker 离线与升级仍限定 Chromium。
 
 ### Consequences
 
 - 本地构建即可得到可部署 Pages 制品，发布门禁与 CI 同序列。
 - 404 不占用预缓存；在线深链由 Pages 404 shell 承接，离线深链由 index fallback 承接。
-- 跨浏览器证据覆盖关键交互，但 PWA 安装、配额与真机 Safari 仍需设备验收。
+- Chromium 桌面 / 移动视口 E2E 覆盖关键交互，但 PWA 安装、配额与真机兼容仍需设备验收。
 - 回滚继续依赖 SW 当前+上一版策略，不启用 `skipWaiting/clients.claim`。
 
 ### References

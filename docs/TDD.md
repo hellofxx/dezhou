@@ -1,6 +1,6 @@
 # 德州扑克训练平台 — 技术设计文档 (TDD)
 
-> 状态：Current · 最后复核：2026-12-15
+> 状态：Current · 最后复核：2026-12-17
 
 ## 1. 文档信息
 
@@ -8,7 +8,7 @@
 |------|------|
 | 文档版本 | 不单独维护；以文件头最后复核日期与 git 历史为准 |
 | 作者 | 开发团队 |
-| 最后复核 | 2026-11-29 |
+| 最后复核 | 2026-12-17 |
 | 状态 | Current；承接 PRD 职责分离回归（从 PRD 迁入 Streak/ELO/SRS/反馈补救/Drill 题库等技术实现细节） |
 
 > **文档职责**：本文件描述技术实现细节（How）。产品规格见 `PRD.md`，版本演进与执行历史见 `CHANGELOG.md`。
@@ -1014,6 +1014,7 @@ interface DailyRecommendation {
     - 待重试队列：失败记录进入运行态 pending 队列；`retryPendingRecords()` 只重写 IndexedDB，不重新 emit 训练事件、不重新评分 / 计数；`deleteRecord` / `clearAllRecords` 先取消在途与待写任务（`cancelPendingRecord` / `cancelAllPendingRecords`）并补偿删除，避免旧任务把已删记录写回。
     - 分源状态：`persistenceStatus.ts` 以 `localStorage` / `records` / `cleanup` 三源分治（运行态、不进 persist），用「代次」保证迟到的成功不会抹掉更新的失败；`ProgressPersistErrorNotice`（`ui` 入口）在 `AppLayout` 与 `BlankLayout` 各挂一次（两类布局互斥出现，不重复渲染），按源呈现「未保存 / 仅本次可见 / 历史加载失败 / 维护清理失败」，并提供重试、前往设置与「下载当前数据（明示不含尚未加载的历史，属部分备份）」。
     - legacy 桥接保护：`store.bootstrap` 的 `migrateLegacyRecordsToDatabase()` 以 put 幂等迁移 v13 前遗留在 localStorage 的 records（persist `partialize` 已排除 records）；`loadRecordsFromDatabase()` 用 `epoch` 屏障 + `removedIds` 过滤，保证延迟加载不会复活期间被删除 / 清空的记录；localStorage 重试动作由 store 向 `persistenceStatus` 注册回调（`setLocalStorageRetryHandler`），避免反向 import 造成循环依赖。
+    - 写入合并：`persistStorage.runInProgressPersistBatch` 让一次同步业务动作（如 recordLearningAnswer / completeLearning）内同一 key 的多次 persist set 只保留最后一版，动作结束（包括异常）时同步 flush；不把写延迟到异步队列，单次直接 set 仍立即写。records cleanup 每次新增后先 `store.count()`，未超 1000 条直接早退，不读取 / 排序全量记录。超限的旧记录带 `archivedAt` 迁入同库 `records-archive`（DB_VERSION=2）；cleanup 的归档 + 删除在同一事务内，任一失败整体回滚。`clear` / `replaceAll` 同时清空 archive，备份导出合并 archive + active（id 去重、active 优先、createdAt 升序），archive 读取失败标记 records 缺失为部分备份。
 
 13. **今日优先补强与进度中心闭环**（2026-11）：
     - `getModuleWeakness(records, now?)` 是模块弱项唯一事实源：近 30 天、至少 10 题、仅 range / odds / GTO / puzzle 四训练模块，按正确率升序、题量降序、最近训练时间降序、固定模块顺序稳定决胜。
@@ -1230,7 +1231,7 @@ interface DailyRecommendation {
 
 20. **ELO 统一写入**：课时测验首考逐题 `progress.updateElo(lessonMeta.eloDimension, correct, difficulty)` + `recordAnswer`；重考不写 ELO/情绪计数。`PracticeDrill` 每答写 ELO（维度取 `relatedLessonId` → `lessonMeta`，兜底 postflop），并以 `recordPracticeResult` 只维护 `recentPracticeResults`（cap 50）作为自适应难度窗口——v8 起不再维护 `abilityAssessment`。基础 Drill 完成时按正确率写一次；认证不写 ELO（凭证不是学习）；Level Checkpoint 首轮写 ELO、重考不写（见第 27 条）。`dailyPlan` 读 `EloRating`；`store.bootstrap` 改调 progress store 的 `seedEloFromOnboardingAbility(onboarding.initialAbility)`（仅 `gamesPlayed === 0` 时播种），`syncEloFromAcademyAbility` 已随 v8 移除。用户可见能力画像以 `eloByVariant` 为单一事实源。
 
-21. **题级 SRS**：`utils/strategySrs.ts` 薄包装 shared `buildQuestionReviewItems`；id 前缀 `strategy:`（与 theory 的 `theory:`、旧 lessonId 裸键隔离），label/front/back 存 `academy.lessonQuiz.<qid>.question/.explanation`，metadata 带 `/lesson/<lessonId>`。`completeCourse` 在每次尝试都 emit + `recordTrainingDay`，按 `wrongQuestionIds` 写题级 SRS；满分或 Drill 保留课时级复习项。`useEnsureReviewSourceI18n` 从 strategy 题级复习项的 route 反解 lessonId，按需加载 `academy-course` 文件。
+21. **题级 SRS**：`utils/strategySrs.ts` 薄包装 shared `buildQuestionReviewItems`；id 前缀 `strategy:`（与 theory 的 `theory:`、旧 lessonId 裸键隔离），label/front/back 存 `academy.lessonQuiz.<qid>.question/.explanation`，metadata 带 `/lesson/<lessonId>`。`completeCourse` 在每次尝试都 emit + `recordTrainingDay`，**仅按 `wrongQuestionIds` 写题级 SRS**；满分或 Drill 不再新建课时级整课复习项（存量旧项保留，不迁移、不删除，仍按同一 SRS v2 调度并可在达到掌握条件后退出）。`PracticeDrill` / `QuickDrill` 新题答错由 `utils/practiceDrillSrs.ts` 写入题级项（`strategy:<questionId>`、`academy.practice.srsFront/srsLabel` + `academy.lessonPractice.*` 选项 key；复习题 `review-*` 不走新建，只按 QuickDrill 回写路径推进）。`useEnsureReviewSourceI18n` 从 canonical `/lesson/<lessonId>`（兼容旧 `/academy/lesson/...`）与 `academy.lesson(Quiz|Practice).*` key 反解 lessonId，按需加载 `academy-course` 文件。
 
 22. **lessonMeta 与双向桥接**：`data/lessonMeta/` 覆盖 92 门标准课（含 Drill/本土课）与 12 门单挑课（`headsUp.ts`），每课 `eloDimension` + `theoryAnchors`（≥1 理论章 id）。标准与单挑分表导出、运行时合并查询：标准锚点只允许 `t<n>-*`，单挑锚点只允许 `t<n>hu-*`；`lessonMeta.integrity.test.ts` 用 raw glob 分别扫描理论标准/单挑数据断言锚点存在且不跨变体，`theoryReferenceIntegrity.test.ts` 同时校验 inline `theory-reference` 与 lessonMeta 锚点（按课时 id 前缀分流）。策略首页/课程完成页/认证失败页用 `TheoryBridgeCard`（薄包装 shared `AcademyBridgeCard`）链到 `/theory/chapter/<id>`；理论 Checkpoint 完成后提供 `/academy/certification/<mappedLevel>` CTA。跨模块只传路由/ID 字符串。
 
@@ -1446,7 +1447,7 @@ interface DailyRecommendation {
 - 外部逐题学习统一调用 `progressCommands.recordLearningAnswer`，完成统一调用 `progressCommands.completeLearning`；判别联合要求 record-bearing action 必须带有效 `record`，`review` / `onboarding-drill` / `checkpoint-first` 不得带 record。训练日由 `action` 推导，禁止调用方自传布尔开关。禁止直接 `trainingEvents.emit`、`recordTrainingDay`、`updateElo`、`recordAnswer` 或 SRS 写命令。
 - 协调器位于 `features/progress/utils/completeLearning.ts`，不扩充单 store 写路径；`answerKey` 必须包含每次挂载/会话唯一 token，并在有界运行态集合内去重，只拦截 StrictMode/effect 重放，不吞合法重答。
 - 有效 `TrainingRecord` 才发布事件；空会话不发布、不计训练日。新记录携带 `learningAction`，旧记录缺省视为 legacy-unknown，不从 `mode` 猜测。事件仍由 `trainingEvents` 同步广播，progress bootstrap 订阅后 `addRecord` 并 debounce 检查成就。
-- `features/progress/utils/learningSemantics.ts` 是副作用语义单源：普通训练按题更新 ELO/SRS/Emotion，完成时写 record/训练日；课程首考更新 ELO/Emotion，重考只写练习记录、SRS 与训练日；理论 Checkpoint 首轮只写 ELO 与错题 SRS，不写 Emotion/record/训练日；复习逐题只推进已有 SRS，会话打开时冻结队列，完成后计入当日 Streak，但不写 record/ELO/Emotion。
+- `features/progress/utils/learningSemantics.ts` 是副作用语义单源：普通训练按题更新 ELO/Emotion，**仅未达 correct 的题写题级 SRS**（答对不新建、不推进题级复习项），完成时写 record/训练日；课程首考更新 ELO/Emotion，重考只写练习记录、SRS 与训练日；理论 Checkpoint 首轮只写 ELO 与错题 SRS，不写 Emotion/record/训练日；复习逐题只推进已有 SRS（答对升级、答错回退），会话打开时冻结队列，完成后计入当日 Streak，但不写 record/ELO/Emotion。
 - 零作答的 Basics 阅读完成不计训练日；`onboarding-drill` 仅用于 onboarding 的真实微训练。课程首考/重考标签由 `recordLessonAttempt` 返回的 `isFirstAttempt` 推导，不再由调用方重复传布尔值。
 - 策略与理论重考都记录真实学习会话，但首次成绩仍是掌握度与 ELO 的唯一来源；“完成”不等于“通过”。
 - 守卫：`src/guards/learningCompletion.guard.test.ts` 锁定完成入口与复习边界。
@@ -1582,15 +1583,16 @@ UI 组件：`Dashboard` 段位徽章按钮、`WeaknessAnalysis` 五维雷达图�
 **SRS 间隔重复（SM-2 算法 / 每日混合比例）**
 
 算法（`shared/utils/spacedRepetition.ts`，基于 SM-2）：
-- `ReviewItemMetadata`：元数据接口（`front` / `back` / `options` / `source`（`range` | `odds` | `gto` | `strategy` | `theory`）/ `scenario` / `route`（复习项点击跳转的目标路由，可选）/ `params`（`t()` 插值参数），全部可选）
+- `ReviewItemMetadata`：元数据接口（`front` / `back` / `options` / `source`（`range` | `odds` | `gto` | `strategy` | `theory`）/ `scenario` / `route`（复习项点击跳转的目标路由，可选）/ `params`（`t()` 插值参数）/ `lastReviewedOn`（到期复习作答的本地日期，供每日上限），全部可选）
 - `ReviewItem` 接口扩展：新增 `metadata?: ReviewItemMetadata`
-- 核心函数：`processReview` / `getTodayReviewItems` / `getReviewStats` / `getDaysSinceLastReview`
-- 训练模块记录器（答题后注册/更新复习项）：range-trainer `useQuizEngine.recordSrsForAnswer` / pot-odds `useOddsSrsRecorder` / gto-simulator `useGtoSrsRecorder` / theory-academy `TheoryChapterView` 经 `utils/theorySrs.ts`（见 §5.8b 第 10 条）；题目 ID 规范 `range:{position}:{hand}` / `odds:{questionId}` / `gto:{variant}:{players}p:{stack}bb:{spotOrStreetBoardPot}:{hand}` / `theory:{questionId}`；标准 6-max/100BB 翻前保留既有 `gto:{spot}:{hand}` id，避免存量复习项孤儿化，其余 GTO id 必须包含变体、人数、筹码、街道与板面
+- 核心函数：`processReview` / `getTodayReviewItems` / `getReviewStats` / `getDaysSinceLastReview` / `isReviewItemGraduated` / `markReviewItemReviewedToday` / `DAILY_REVIEW_LIMIT`
+- **队列 v2（2026-12）**：`getTodayReviewItems` 过滤掌握退出的项（`isReviewItemGraduated`：repetitions ≥ 5 且 interval ≥ 30 天档），按 `nextReviewDate` 升序 → `easeFactor` 升序 → `repetitions` 升序 → id 兜底排序，并执行每日 `DAILY_REVIEW_LIMIT=20` 上限（按 `metadata.lastReviewedOn === 今天` 的项数扣减）。仅到期复习作答由 `ReviewSession` 或 QuickDrill 回写 `markReviewItemReviewedToday`；普通训练错题不写该字段、不占每日复习额度。旧课时级项保留、不迁移、不删除，沿用同一调度并在达到掌握条件后退出；再次答错会自然回到学习中。
+- 训练模块记录器（**仅在未达 correct 时**注册/推进题级复习项；答对不新建、不推进；`review` 行动的到期复习仍按答对升级 / 答错回退）：range-trainer `useQuizEngine.recordSrsForAnswer` / pot-odds `useOddsSrsRecorder` / gto-simulator `useGtoSrsRecorder` / theory-academy `TheoryChapterView` 经 `utils/theorySrs.ts`（见 §5.8b 第 10 条）；题目 ID 规范 `range:{position}:{hand}` / `odds:{questionId}` / `gto:{variant}:{players}p:{stack}bb:{spotOrStreetBoardPot}:{hand}` / `theory:{questionId}`；标准 6-max/100BB 翻前保留既有 `gto:{spot}:{hand}` id，避免存量复习项孤儿化，其余 GTO id 必须包含变体、人数、筹码、街道与板面
 - **复习项载荷的语言契约**：`label` 与 `metadata.front|back|options[].text` 存的是 **i18n key**（语言中立，随 localStorage 长期存活），渲染层 `t()` 解析；禁止写入任何语言的原文（英文环境会直接回显中文）。产品口径见 PRD §12.4.3
-- **来源包按需补加载**（与上一条配对，只做其一比原状更糟）：复习队列 / 复习会话渲染于 Dashboard 与 progress 路由，而 `i18n/moduleRegistry.ts` 为控制首屏体积刻意不把 theory / rangeTrainer / potOdds / gto 归入这些分组，冷启动直达首页时 `t(key)` 原样回显 key 字面量。故 `features/progress/components/srs/useEnsureReviewSourceI18n.ts` 按当前复习项的 `metadata.source` 收集来源模块并调 `preloadI18n`（幂等，注入后经 `config.ts` 的 `bindI18nStore: 'added'` 自动重渲染，无需本地 loading 态；`strategy` 的 academy 属 CORE_MODULES 故不列出）。缓存语义遵循 §9.1 的「成功才入缓存、失败可重试、并发共享句柄」
+- **来源包按需补加载**（与上一条配对，只做其一比原状更糟）：复习队列 / 复习会话渲染于 Dashboard 与 progress 路由，而 `i18n/moduleRegistry.ts` 为控制首屏体积刻意不把 theory / rangeTrainer / potOdds / gto 归入这些分组，冷启动直达首页时 `t(key)` 原样回显 key 字面量。故 `features/progress/components/srs/useEnsureReviewSourceI18n.ts` 按当前复习项的 `metadata.source` 收集来源模块并调 `preloadI18n`（幂等，注入后经 `config.ts` 的 `bindI18nStore: 'added'` 自动重渲染，无需本地 loading 态；`strategy` 的 academy UI chrome 属 CORE_MODULES 故不列出，但策略题级项仍按 canonical `/lesson/<lessonId>`（兼容旧 `/academy/lesson/...`）与 `academy.lesson(Quiz|Practice).*` key 解析 route 后加载对应 `academy-course` 内容包）。缓存语义遵循 §9.1 的「成功才入缓存、失败可重试、并发共享句柄」
 - **跳转路由解析**：`features/progress/utils/reviewRoute.ts` 的 `getReviewRoute(item)` 为纯函数（自 `SpacedRepetitionPanel` 内联 switch 提取以便单测）：`metadata.route` 以 `/` 开头时优先，其后按 `category` 映射；`theory` 缺 route 时回退 `/theory` 主页（禁止落到 default 拼出 `/academy/lesson/theory:...` 死链），default 落 `/lesson/<id>`，任何分支不得抛错（存量复习项可能没有 `metadata.route`）
 - puzzle-trainer 不注册 SRS（2026-07-31 专批 C 定性，P1D-11）：题库短 id（如 `rfi-001`）仅为模块内部标识（全库唯一由 `data/puzzleBank.ids.test.ts` 守卫），不进入 SRS 键空间，无跨模块碰撞风险；若未来接入 SRS，在**注册处**拼接 `puzzle:{theme}:{questionId}` 作为 key，题库静态数据不改 id、存量 ReviewItem 零迁移。当前仅通过训练明细的 `topic` / `relatedLessonId` 向 progress 提供弱项信号，不写 SRS / ELO
-- QuickDrill 复习题回写闭环（专批 B，P1E-05）：快速训练混入的 `review-*` 复习题答完后，由 `strategy-academy/utils/quickDrillSrs.ts` 纯函数（`computeReviewWriteBacks`）按逐题作答明细（`PracticeResult.answers`，不入 persist）调用 `processReview` 推进 ReviewItem，再逐项 `updateReviewItem` 回写 progress store（quality 映射同下表；非 review-* 忽略，复习项已清理静默跳过）
+- QuickDrill 复习题回写闭环（专批 B，P1E-05）：快速训练混入的 `review-*` 复习题答完后，由 `strategy-academy/utils/quickDrillSrs.ts` 纯函数（`computeReviewWriteBacks`）按逐题作答明细（`PracticeResult.answers`，不入 persist）调用 `processReview` 并标记 `markReviewItemReviewedToday` 推进 ReviewItem，再逐项 `updateReviewItem` 回写 progress store（quality 映射同下表；非 review-* 忽略，复习项已清理静默跳过）
 
 Quality 评分映射：答对 + 用时 < 5 秒 → 5；答对 → 4；答错 → 1（自评"记得" → 5；"不记得" → 1）。
 
@@ -2061,10 +2063,14 @@ persist(
 
 ### 10.2 数据导出/导入机制
 
-- 设置页导出当前内存中的 `records`、白名单 `settings` 与已加载 `hands`；不包含 ELO / SRS / 学院进度。牌局加载失败时省略 `hands` 并标记 `partial: true`，不得写空数组冒充完整。
-- 导入逐条校验训练记录；内存同 ID 通过 `submitRecord` 重新确认落库结果，已保存返回 `exists`，pending / 在途记录继续写入并按真实结果计数；非法记录与落库失败分别统计。设置只接受白名单字段，牌局单独写入 IndexedDB。
+- 备份 v4（`dataVersion: 4`）顶层含 `records`、`settings`、`preferences`、`hands`、`stores`、`partial`、`missingSections`；`stores` 按 `progress` / `strategy-academy` / `theory-academy` / `puzzle-trainer` 四 partition 保存 `{ schemaVersion, state }`。`schemaVersion` 必须取 store `persist.getOptions().version`，`state` 为该 store partialize 后的 JSON 数据面。
+- 学习档案经注册表采集：feature 在自身 `store.bootstrap.ts` 注册 `LearningArchiveProvider`（`capture` / `prepareRestore`），progress 设置页只消费 `learningArchiveRegistry`，不直接 import 其它 feature；应用入口注入 provider loader，避免设置页深链竞态。
+- 导出：progress 快照直接从 `partialize` 取；其余三 store 经 `ensureLearningArchiveProviders` 后取。`records` 仍在 IDB、`hands` 仍在独立 IDB；`recordsLoaded:false` / `hands` 读取失败 / provider 缺失或加载失败分别写入 `missingSections` 并置 `partial: true`，不用空数组冒充完整。
+- 导入 v4：解析 `dataVersion <= 4`，拒绝未来版本与未知 / 畸形 store；先对全部快照执行 `migrate(state, schemaVersion)` 并校验顶层键集合与数据类型（允许 nullable 字段在 null 与对象之间切换），全部 prepare 通过后显示确认弹窗（版本、档案分区数、记录 / 牌局数、无效记录与 partial 标记），用户选择「仅合并记录与牌局」或「完整恢复」或取消；任一校验失败不写入任何 store。
+- 学习档案应用后，progress 的 `recordsLoaded` 与 IDB `records` 保持运行态。仅合并路径：`records` 与 `hands` 按 ID 幂等合并，不改学习状态；旧 v1–v3 备份沿用 records/settings/preferences/hands 合并路径（不显示 v4 档案确认）。完整恢复路径：要求备份完整、四个 store 齐全、`recordsLoaded` 为 true、无无效或重复 ID 的训练记录；先 prepare 全部快照，再以单个 IndexedDB 事务原子替换训练记录、以单个事务原子替换牌局；训练记录待写 / 在途时拒绝，任一写入失败尽量回滚训练记录与牌局，不冒充成功。四个 store 统一 apply 只 `setState`，不经过 `completeLearning`，不重评 ELO/SRS、不发训练事件。若 `stores.progress` 已恢复，顶层 `settings` / `preferences` 仅作为旧端兼容投影，不再二次 patch；语言切换同步 i18n。
+- 仅合并路径逐条校验训练记录；内存同 ID 通过 `submitRecord` 重新确认落库结果，已保存返回 `exists`，pending / 在途记录继续写入并按真实结果计数；非法记录与落库失败分别统计。完整恢复在写入前拒绝无效记录，并用完整校验后的列表替换。设置只接受白名单字段，牌局单独写入 IndexedDB。
 - 清除只删除训练记录，先取消在途/pending 写入再清库；清库失败回滚内存并呈现 `cleanup` 错误，不伪装成功。
-- 手牌历史另支持通过 `HandImporter` 从 PokerStars / GGPoker / PartyPoker 文本导入，并支持手动录入（`site: 'manual'`）。
+- 手牌历史另支持通过 `HandImporter` 从 PokerStars / GGPoker / PartyPoker 文本导入，并支持手动录入（`site: 'manual'`）。导入文本用纯函数 `utils/parseHands.ts` 解析；默认在模块 Worker `workers/handImportWorker.ts` 中执行，Worker 全局缺失 / 构造抛错 / `onerror` / `onmessageerror` / `postMessage` 异常时回退同一函数的同步解析。请求带 `requestId`，文本修改或卸载时取消并 `terminate` Worker，过期响应不得写回 UI / store；导入中重复点击忽略。
 
 ### 10.3 数据版本迁移策略
 
@@ -2099,7 +2105,7 @@ Node 环境测 zustand persist migrate 需 stub `window.localStorage`（`src/sha
 
 E2E 已落地：用例位于仓库根 `e2e/**/*.test.ts`，跑生产构建（`vite preview`，base `/dezhou/`），由 `playwright.config.ts` 收集；PR CI 与 deploy 在发布前执行 `pnpm typecheck:e2e`、E2E lint 与 `pnpm test:e2e`。
 
-当前覆盖学习闭环、首页习惯任务、GTO 会话、课程枢纽→理论章节→来源返回、帮助中心检索、移动端底栏与反馈、持久化失败、离线深层路由、Service Worker 升级、设置页与牌局导入；Firefox / WebKit 只跑 `cross-browser.test.ts` 的关键学习闭环，移动视口只跑 `mobile.test.ts`，其余用例由 Chromium 独占——执行矩阵以 `playwright.config.ts` 的 `selectProjects` 为唯一事实源。赔率训练、牌局回放、英文界面与跨浏览器全量回归仍属扩面缺口。编写约束（真实 UI、零噪声、禁止 `.only` / `.skip` / 重试变绿）与完整执行矩阵见 §18。
+当前覆盖学习闭环、首页习惯任务、GTO 会话、课程枢纽→理论章节→来源返回、帮助中心检索、移动端底栏与反馈、持久化失败、离线深层路由、Service Worker 升级、设置页与牌局导入；移动视口单独跑 `mobile.test.ts`，其余用例由桌面 Chromium 覆盖——执行矩阵以 `playwright.config.ts` 的 `selectProjects` 为唯一事实源。赔率训练、牌局回放与英文界面仍属扩面缺口。编写约束（真实 UI、零噪声、禁止 `.only` / `.skip` / 重试变绿）与完整执行矩阵见 §18。
 
 ## 12. 部署方案
 
@@ -2533,12 +2539,13 @@ persist `version` 数值以各 store 代码中的 `persist` 配置为唯一事�
 
 #### 训练弱项回流
 
-- 训练明细 `QuestionResult` 可选携带 `topic` / `relatedLessonId`；puzzle-trainer 写入主题与关联课程，其他模块无元数据时保持原行为。
+- 训练明细 `QuestionResult` 可选携带 `topic` / `relatedLessonId` / `errorKind`（`wrong` | `timeout` | `unanswered`）；puzzle-trainer 写 theme 与关联课程，range-trainer 写 `actionType` 并沿用既有 `inferRelatedLessonId` 映射，pot-odds 写 `category`。旧记录缺字段保持兼容；`unanswered` 不计入主题弱项，range 只发布已作答的 details（与 `totalQuestions` 已答口径一致）。
 - 单一事实源：`progress/utils/learningWeakness.ts`，经 `features/progress/index.ts` 公共导出；跨模块禁止深引 progress 内部实现。
 - 派生口径：近 30 天、至少 3 次、正确率低于 70%，取前 3 个弱项；谜题成绩不直接更新 ELO，QuickDrill 只把关联课程作为优先选题信号。
 - 首页默认习惯任务在 5 题速训与 8 题每日谜题间二选一；完成态分别取 `lastQuickDrillDate` 与当日 `puzzle-trainer + daily` 训练记录，不复用全站 Streak 冒充速训完成。
 - QuickDrill 记录使用 `quick-drill` mode；进度统计按该 mode 独立分组，最近训练标签显示「速训」，课程练习仍归策略学院。
-- 模块级“今日优先补强”与主题级弱项是两套显式契约：`progress/utils/moduleWeakness.ts` 只统计近 30 天、至少 10 题的四个训练模块，供 DrillHub 与进度中心共用；不得用 ELO 雷达或主题弱项替代模块正确率。
+- 模块级“今日优先补强”与主题级弱项是两套显式契约：`progress/utils/moduleWeakness.ts` 只统计近 30 天、至少 10 题的四个训练模块，供 DrillHub、进度中心与每日训练计划共用（每日计划只取 `getModuleWeaknessRanking` 中 `range-trainer` / `pot-odds` 且正确率低于 80% 的首项，不再维护全历史第三套弱项并跳过从未练习者）；不得用 ELO 雷达或主题弱项替代模块正确率。
+- 本地学习效果报告：`progress/utils/learningEffectReport.ts` 的 `buildLearningEffectReport(records, now)` 只用四个训练模块，近 14 天对比前 14 天；两窗口各自至少 10 题才计算 `accuracyDeltaPoints`，无样本时 accuracy / delta / coverage 用 null。UI `components/replay/LearningEffectReport.tsx` 挂在概览，显示两窗口正确率、当前最关注模块（复用 `getModuleWeakness`）、主题 / errorKind 覆盖；无样本显示空态，不展示 0%。
 - 四训练模块路径与 drill mode 以 `progress/utils/moduleRoutes.ts` 为唯一事实源；`ModuleDrillMode`、`MODULE_PRACTICE_ROUTES`、`MODULE_DRILL_MODES`、`buildDrillHubPath` / `buildModuleStatsPath` 经公共入口导出，消费方不得复制路由或查询参数契约。
 
 #### 位置渐进解锁
@@ -2600,7 +2607,8 @@ persist `version` 数值以各 store 代码中的 `persist` 配置为唯一事�
 - 公共入口三层（唯一跨模块面）：`features/progress/index.ts`（聚合：复习项工具 / 每日训练推荐 / 主题弱项 `getLearningWeakness` / 模块弱项 `getModuleWeakness` / 成就数据 / QuickDrill 混合）、`api.ts` + `api.types.ts`（`useProgressState` / `progressCommands` / `ProgressReadModel`，含运行态 `recordsLoaded`）、`ui.ts`（`SessionLimitGuard` / `OnboardingGate` / `TiltWarning` / `MilestoneCelebrationHost` / `ProgressPersistErrorNotice`）。
 - 深引禁令：`@/features/progress/store`、`/store.bootstrap`、`/components/*`、`/utils/*`、`/types`、`/data/*` 一律禁止（改为在 `api.ts` / `ui.ts` 增补导出）；装配例外仅 `src/main.tsx` 的 `store.bootstrap` 与 `src/app/routes.tsx` 的页面 lazy import。守卫 `src/guards/progressPublicApi.guard.test.ts`（失败信息带 `file:line`）。
 - 保存语义：记录提交后才算「已保存」。`addRecord` 先写内存，落库结果由 `RecordPersistResult` 表达（`ok: true` = `inserted` / `exists`；`ok: false` = `invalid` / `cancelled` / `failed` + `retainedInMemory`）；`persistRecord` 永不 reject，调用方不得把「已入内存」当「已保存」。`submitRecord` 对内存同 ID 重新走持久化确认，避免 pending 记录被误报为重复。
-- 加载与保留：`recordsLoaded` 在 IndexedDB 恢复期间为 false，结束后为 true；加载失败复位 init 闸门以支持真实重试。records 库仅保留最近 1000 条，cleanup 的被删 ID 同步裁剪内存。
+- 加载与保留：`recordsLoaded` 在 IndexedDB 恢复期间为 false，结束后为 true；加载失败复位 init 闸门以支持真实重试。records 库仅保留最近 1000 条 active，cleanup 的被删 ID 同步裁剪内存；超出部分带 `archivedAt` 迁入 `records-archive` 再删除 active（同一事务，失败回滚）。cleanup 先用 count 早退，未超限不扫描全量记录；`getArchived()` 供测试/备份读取。
+- 写合并：`runInProgressPersistBatch` 在 `recordLearningAnswerTask` / `completeLearningTask` 内把同一同步动作的多次 persist set 合并为结束时的最后一次同步 flush，异常也 flush；单次直接 set 行为不变。
 - 分源持久化状态：`persistenceStatus.ts`（`localStorage` / `records` / `cleanup`，运行态不进 persist，代次防迟到成功覆盖新失败）由 `ProgressPersistErrorNotice` 消费，两个壳层各挂一次；重试只重写存储，不重复 emit / 评分，删除与清空会取消在途写入防复活。
 - 迁移保护：legacy records 由 `store.bootstrap` 幂等迁入 IndexedDB，延迟加载用 `epoch` 屏障 + `removedIds` 过滤，清空不会被旧快照回填。
 
@@ -2795,7 +2803,7 @@ graph TD
 | L1 | 单元 | Node | 纯函数、store action、parser、迁移、排序、公式 | `pnpm test:unit` | 同上 |
 | L2 | 组件 | jsdom | 渲染、交互、键盘、a11y、双语真实文案 | `pnpm test:component` | 同上 |
 | L3 | 全局不变式 | Node（少数 jsdom） | 跨模块快照、i18n 对称、课程 / 题库完整性、设计 token、行数棘轮 | `pnpm test:guards` / `pnpm test` | 同上 |
-| L4 | 浏览器验收（E2E） | Chromium / Firefox / WebKit + 生产构建（`vite preview`） | 关键用户路径、跨页状态、离线可用、跨浏览器关键闭环 | `pnpm test:e2e` / `pnpm test:e2e:cross` / `pnpm verify:release` | PR CI + main CI（deploy 上传制品前） |
+| L4 | 浏览器验收（E2E） | Chromium 桌面 + 移动视口 + 生产构建（`vite preview`） | 关键用户路径、跨页状态、离线可用 | `pnpm test:e2e` / `pnpm verify:release` | PR CI + main CI（deploy 上传制品前） |
 | R | 发布 | Node + Vite | 生产构建、首屏体积 | `pnpm build && pnpm size:check` | main CI / 发布 |
 
 ```mermaid
@@ -2814,8 +2822,8 @@ flowchart LR
 
 L4 由 Playwright 自动门禁 + 人工验收共同承担：
 
-- **自动化部分**（`e2e/**/*.test.ts`，配置 `playwright.config.ts`）：跑**生产构建**（`vite preview`，base `/dezhou/`，禁止复用已有预览服务），当前覆盖学习闭环、首页习惯任务、GTO 会话、课程枢纽与来源返回、学院内容按 Level 懒加载、帮助中心检索、移动端底栏与反馈、持久化失败、离线深层路由、Service Worker 升级、设置页与牌局导入；Firefox/WebKit 只跑范围训练、课程返回与 Pages 404 英文深链三条关键闭环。`forbidOnly: true` + `retries: 0`，失败保留 trace / screenshot 作为证据。
-- **仍属人工的部分**（见 §11 已知缺口）：视觉细节与响应式断点、动效、真实滚动、性能感知、真实设备与 Safari/PWA 安装/配额验收、部署后的 Pages 环境验证。Firefox/WebKit 的关键闭环已自动化，但不替代真机兼容验收。PR 描述仍需记录“已验证 / 未验证 + 原因”。
+- **自动化部分**（`e2e/**/*.test.ts`，配置 `playwright.config.ts`）：跑**生产构建**（`vite preview`，base `/dezhou/`，禁止复用已有预览服务），当前覆盖学习闭环、首页习惯任务、GTO 会话、课程枢纽与来源返回、学院内容按 Level 懒加载、帮助中心检索、移动端底栏与反馈、持久化失败、离线深层路由、Service Worker 升级、设置页与牌局导入；移动视口只跑 `mobile.test.ts`。`forbidOnly: true` + `retries: 0`，失败保留 trace / screenshot 作为证据。
+- **仍属人工的部分**（见 §11 已知缺口）：视觉细节与响应式断点、动效、真实滚动、性能感知、真实设备与 PWA 安装/配额验收、部署后的 Pages 环境验证。PR 描述仍需记录“已验证 / 未验证 + 原因”。
 
 > PR CI 的阻断力依赖仓库分支保护：需把 `CI` workflow 设为 required check；workflow 本身只负责执行与报告。
 
@@ -2832,8 +2840,8 @@ L4 由 Playwright 自动门禁 + 人工验收共同承担：
 | Lint | `pnpm lint:e2e`（`pnpm lint` 仍只覆盖 `src`） |
 | CI 位置 | `.github/workflows/ci.yml`（PR / 非 main push）与 `.github/workflows/deploy.yml`（push main，在上传 Pages 制品**之前**阻断） |
 | 失败证据 | trace / screenshot / HTML 报告落在 `test-results/` 与 `playwright-report/`（已 gitignore），CI 失败时以 `playwright-artifacts` 上传 |
-| 浏览器 | 本机与 CI 均安装 `chromium firefox webkit`；CI 使用 `pnpm exec playwright install --with-deps chromium firefox webkit` |
-| 本地兜底 | 本机网络无法下载 Playwright 浏览器时，可用 `PLAYWRIGHT_LOCAL_CHANNEL=chrome pnpm test:e2e` 借用系统 Chrome；该通道只启用 Chromium/移动 Chromium，CI 不设置，仍跑完整三内核矩阵 |
+| 浏览器 | 本机与 CI 均安装 `chromium`；CI 使用 `pnpm exec playwright install --with-deps chromium` |
+| 本地兜底 | 本机网络无法下载 Playwright 浏览器时，可用 `PLAYWRIGHT_LOCAL_CHANNEL=chrome pnpm test:e2e` 借用系统 Chrome；该通道只启用 Chromium 桌面 + 移动视口，CI 不设置 |
 
 约定：
 
@@ -2946,8 +2954,8 @@ L4 由 Playwright 自动门禁 + 人工验收共同承担：
 | 覆盖率审计 | `pnpm test:coverage` | unit + component v8 报告 | 仅定位缺口，不阻断；结果记录于 CHANGELOG |
 | 提交前 | `pnpm lint` + `pnpm test:guards`（hook 负责 lint 与 agent map；建议手动加跑守卫层） | 快 | 不把 focused 测试 / 守卫清单漂移带进提交 |
 | 推送前 | `pnpm verify` | 全量 | 与 CI 同序列 |
-| E2E（本地） | `pnpm verify:release`（或 `pnpm build` + `pnpm test:e2e`） | 生产构建 + Chromium / Firefox / WebKit 关键闭环 | 学习闭环 / 离线冒烟通过；失败先看 `test-results/` 的 trace |
-| E2E（CI） | `ci.yml` / `deploy.yml` 统一调用 `verify:release` | verify + E2E 类型/Lint + build + release/size + 三内核 E2E | PR 与发布前必过；deploy 失败即不上传制品 |
+| E2E（本地） | `pnpm verify:release`（或 `pnpm build` + `pnpm test:e2e`） | 生产构建 + Chromium 桌面 + 移动视口 | 学习闭环 / 离线冒烟通过；失败先看 `test-results/` 的 trace |
+| E2E（CI） | `ci.yml` / `deploy.yml` 统一调用 `verify:release` | verify + E2E 类型/Lint + build + release/size + Chromium E2E | PR 与发布前必过；deploy 失败即不上传制品 |
 | PR CI | `.github/workflows/ci.yml` | `pnpm verify:release` | 合并前必过（需在 GitHub 分支保护中设为 required check） |
 | main / 发布 | `.github/workflows/deploy.yml` | `pnpm verify:release` + 部署 | 不通过不部署 |
 | 本地排障 | `pnpm verify:parallel` | 并行 + 分级重试 | 仅用于本地基础设施抖动；不得据此判定测试稳定 |
@@ -3005,7 +3013,7 @@ PR 自检（与 `AGENTS.md` Feature PR Checklist 同步）：
 
 已知缺口（按风险排序）：
 
-1. **E2E 覆盖面仍窄（已落地，范围待扩）**：学习闭环、习惯任务、GTO 会话、课程枢纽、帮助中心、移动端、持久化失败、离线与 SW 升级、设置页、牌局导入均已纳入 PR CI / main CI；赔率训练与牌局回放尚未纳入；Firefox/WebKit 关键闭环已配置并由 CI 执行，本机未安装这两套浏览器时仍需在 CI 或授权环境验证。扩面原则：只加**真实闭环 + 可观察断言**（真实文案、真实题量、刷新后数据仍在），禁止退化成“页面存在即通过”。
+1. **E2E 覆盖面仍窄（已落地，范围待扩）**：学习闭环、习惯任务、GTO 会话、课程枢纽、帮助中心、移动端、持久化失败、离线与 SW 升级、设置页、牌局导入均已纳入 PR CI / main CI；赔率训练与牌局回放尚未纳入。扩面原则：只加**真实闭环 + 可观察断言**（真实文案、真实题量、刷新后数据仍在），禁止退化成“页面存在即通过”。
 2. **入口 / 组合壳不做直接单测**：`src/main.tsx`（启动副作用、SW 注册）与 `src/App.tsx`（路由 + Providers + Toaster 组合）由 `routes.test.tsx` / `providers.test.tsx` 间接覆盖；如出现入口回归，再补 bootstrap 集成测试。
 3. **浏览器专属行为**：真实滚动、动画、响应式布局、IDB quota / blocked、Worker 运行时崩溃等只能在真实浏览器或专用 polyfill 下验证；jsdom 测试锁可观察契约，L4 手工验收补足。
 4. **不可达 / 防御分支**：如 `detectVariant`（无消费方）、穷尽联合类型的 `default`、不可触发的空态守卫等，不为覆盖率硬造非法数据；确认死代码时按仓库流程清理，并在 CHANGELOG 记录。

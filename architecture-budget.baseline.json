@@ -11,11 +11,11 @@
         "maxFanOut": 21
       },
       "src/features/strategy-academy/components/PracticeDrill.tsx": {
-        "maxLines": 1045,
+        "maxLines": 898,
         "maxFanOut": 31
       },
       "src/features/strategy-academy/components/ConceptGraph.tsx": {
-        "maxLines": 697
+        "maxLines": 549
       },
       "src/features/pot-odds/components/PotOddsQuizPage.tsx": {
         "maxLines": 536,
@@ -163,9 +163,9 @@
   "reuse": {
     "files": {
       "src/features/progress/store.ts": {
-        "maxFanIn": 33,
-        "reason": "2026-12-11 棘轮加锁时的既有值（历史复用增长，未逐次登记）",
-        "date": "2026-12-12"
+        "maxFanIn": 36,
+        "reason": "2026-12-17 学习档案 v4 导入编排 backupImport 新增 progress store 复用",
+        "date": "2026-12-17"
       },
       "src/features/strategy-academy/store.ts": {
         "maxFanIn": 25,
@@ -173,9 +173,9 @@
         "date": "2026-12-12"
       },
       "src/features/strategy-academy/types.ts": {
-        "maxFanIn": 144,
-        "reason": "2026-12-11 棘轮加锁时的既有值（历史复用增长，未逐次登记）",
-        "date": "2026-12-12"
+        "maxFanIn": 146,
+        "reason": "2026-12-17 SRS v2 practiceDrillSrs 新增 PracticeQuestion 类型复用；PracticeDrill 拆分 practiceDrillDisplay 新增 QuestionDifficulty 类型复用",
+        "date": "2026-12-17"
       },
       "src/features/theory-academy/types.ts": {
         "maxFanIn": 143,
@@ -183,14 +183,14 @@
         "date": "2026-12-12"
       },
       "src/shared/utils/cn.ts": {
-        "maxFanIn": 115,
-        "reason": "2026-12-14 Slider 基础件新增 cn 复用",
-        "date": "2026-12-14"
+        "maxFanIn": 116,
+        "reason": "2026-12-14 Slider 基础件新增 cn 复用；2026-12-17 PracticeDrillCountdown 拆分新增 cn 复用",
+        "date": "2026-12-17"
       },
       "src/shared/utils/motion.ts": {
-        "maxFanIn": 67,
-        "reason": "2026-12-11 棘轮加锁时的既有值（历史复用增长，未逐次登记）",
-        "date": "2026-12-12"
+        "maxFanIn": 68,
+        "reason": "2026-12-11 棘轮加锁时的既有值（历史复用增长，未逐次登记）；2026-12-17 PracticeDrillCountdown 拆分新增 motion 复用",
+        "date": "2026-12-17"
       },
       "src/shared/components/ui/button.tsx": {
         "maxFanIn": 141,
@@ -213,14 +213,14 @@
         "date": "2026-12-12"
       },
       "src/shared/utils/spacedRepetition.ts": {
-        "maxFanIn": 34,
-        "reason": "2026-12-11 棘轮加锁时的既有值（历史复用增长，未逐次登记）",
-        "date": "2026-12-12"
+        "maxFanIn": 35,
+        "reason": "2026-12-17 SRS v2 practiceDrillSrs 新增共享 SRS 调度工具复用",
+        "date": "2026-12-17"
       },
       "src/features/progress/types.ts": {
-        "maxFanIn": 21,
-        "reason": "2026-12-11 棘轮加锁时的既有值（历史复用增长，未逐次登记）",
-        "date": "2026-12-12"
+        "maxFanIn": 22,
+        "reason": "2026-12-17 学习档案 v4 provider 与设置页恢复编排新增 progress types 复用",
+        "date": "2026-12-17"
       },
       "src/shared/components/academy/index.ts": {
         "maxFanIn": 28,

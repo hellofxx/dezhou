@@ -37,7 +37,7 @@ pnpm typecheck / lint / test / test:unit / test:component / test:guards / test:w
 pnpm verify / verify:parallel / verify:release
 pnpm arch:check / content:check / release:check
 pnpm size:check / repo:check / docs:check
-pnpm typecheck:e2e / lint:e2e / test:e2e / test:e2e:cross
+pnpm typecheck:e2e / lint:e2e / test:e2e
 pnpm agents:map / agents:map:check
 ```
 
@@ -146,7 +146,7 @@ src/
 - **架构预算棘轮**：`architecture-budget.json` 与台账 `architecture-budget.baseline.json` 必须逐项相等（`pnpm arch:check` + `src/guards/architectureBudgetRatchet.guard.test.ts` 强制）。预算变更分三类——**收紧**随时可做但须同步下调台账；**复用型**（`maxFanIn`）上调须在台账登记新值 + `reason` + `date`；**复杂度型**（`maxLines` / `maxFanOut` / `maxFiles`）放宽须先在 `docs/DECISIONS.md` 记 ADR 并同步台账。余量带与放宽流程见 ADR-0007（行数 +5%、fan-out +10%、模块文件数 +10%，用完即止，不自动续期）。行数硬约束另由 `src/guards/line-count-guard.test.ts` 的 allowlist 独立把关。
 - **测试后缀**：`.test.ts` = unit（Node）；`.test.tsx` = component（jsdom）；禁止 `.spec.ts(x)` 与 `__tests__/`。persist store 必须有 `store.persist-shape.test.ts`（version > 1 还须 `store.migrate.test.ts`）。
 - **仓库 / 地图 / 文档**：`repo:check`、`agents:map:check`、`docs:check` 已接入 verify、CI 与 pre-commit。`docs:check` 额外校验内联路径、锚点、`pnpm` 脚本、孤儿文档与文件头新鲜度；历史记录只告警。
-- **E2E（Playwright）**：`pnpm typecheck:e2e` / `pnpm lint:e2e` → `pnpm test:e2e`（校验全量构建新鲜度后跑 Chromium 全量、移动 Chromium 与 Firefox/WebKit 关键闭环）；`pnpm test:e2e:cross` 可单跑跨浏览器用例；`PLAYWRIGHT_LOCAL_CHANNEL` 本地兜底只启用 Chromium/移动 Chromium。用例只走真实 UI，禁止 `.only` / `.skip` / `.fixme` 与重试变绿。
+- **E2E（Playwright）**：`pnpm typecheck:e2e` / `pnpm lint:e2e` → `pnpm test:e2e`（校验全量构建新鲜度后跑 Chromium 桌面全量 + 移动视口）；`PLAYWRIGHT_LOCAL_CHANNEL` 本地兜底只替换 Chromium 可执行通道。用例只走真实 UI，禁止 `.only` / `.skip` / `.fixme` 与重试变绿。
 - **浏览器发布门禁**：`pnpm verify:release` = `verify → typecheck:e2e → lint:e2e → build → release:check → size:check → test:e2e`；`verify:e2e` 为其兼容别名。触及路由 / 布局 / 持久化 / 离线的变更必须跑通该链后才可发布。
 - **Feature PR Checklist**：同步所有权与插件技能（模块 `AGENTS.md` / 本文 §Agent 协作）；行为变更补测试（缺陷附回归锁）；课程/题库变更同批过内容守卫；UI/路由改浏览器验证；新增守卫登记 README；新增跨模块边登记白名单；persist schema 变更 version + migrate；架构预算变更须说明属于收紧 / 复用型登记 / 复杂度放宽（后者附 ADR 链接）；`pnpm verify` 全绿。
 
@@ -229,6 +229,7 @@ src/
 | 课程变体上下文 | `src/shared/types/theoryDataSource.ts`（读侧 `getActiveVariant` / 写侧 `switchVariant`）+ `src/shared/types/academyDataSource.ts`（canonical 读侧 `getActiveVariant`）+ `src/features/strategy-academy/**`（CourseHub canonical 切换入口） | 策略 store 为 canonical；theory bootstrap 注册实现（读理论 `activeVariant`、经理论既有 action 切换）并在自身注册后与学院数据源注册时对齐 canonical 一次（深链 / 刷新直进理论页不经过枢纽）；枢纽仍是唯一**用户切换**命令发出方，地图与执行页只读当前变体；未实现可选方法时消费方降级为只读展示，不新增 store / 不改 persist |
 | 变体规则卡（单挑） | `src/shared/types/variantRules.ts` / `constants/headsUpRules.ts` / `utils/academyVariantRules.ts` / `components/academy/AcademyVariantRuleCard.tsx` | 消费方 theory-academy / strategy-academy 各做薄包装（变体判定 + `variant.headsUpRules.*` 字面量 key 翻译）；shared 不读 store、不拼路由 |
 | 课程区来源感知返回 | `src/shared/utils/courseBack.ts`（平台层持有）+ `src/layouts/navSections.ts` / `AppLayout.tsx` / `MobileNav.tsx`（课程激活 / 展宽） | 消费方 strategy-academy（CourseView / 阶段卡）与 theory-academy（TheoryChapterView / 章节导轨）；`courseFrom` state 与 `resolveCourseBack` 是唯一来源判定，模块内禁止另写返回推断；返回控件仍走 `shared/components/layout/BackLink` |
+| 学习档案备份 v4 | `src/shared/types/learningArchive.ts` / `src/shared/stores/learningArchiveRegistry.ts` / `src/shared/utils/learningArchiveSnapshot.ts` + `src/features/progress/utils/learningArchiveBackup.ts` | 设置页导出/导入四个 persist store（progress / strategy / theory / puzzle）的 `schemaVersion + state`；feature 在 `store.bootstrap` 注册 provider（progress 只消费注册表），入口 loader 负责按需加载；导入先校验并展示摘要，可选仅合并记录与牌局（不改学习状态）或完整恢复（四 store apply + records/hands 原子替换）；完整恢复要求备份完整、四 store 齐全、recordsLoaded 且无无效记录 |
 
 ### 边界与协作流程
 
