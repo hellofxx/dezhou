@@ -57,6 +57,9 @@ function createFakeIndexedDB(): IDBFactory {
           queueMicrotask(() => req.onsuccess?.());
           return req as unknown as IDBRequest;
         },
+        clear: () => {
+          hands.clear();
+        },
       };
       Object.assign(tx, { objectStore: () => store });
       if (mode === 'readwrite') queueMicrotask(() => (tx.oncomplete as Handler)?.());
@@ -123,6 +126,22 @@ describe('handHistoryBackup', () => {
     expect(hands).toHaveLength(2);
     const h1 = hands.find((h) => h.id === 'h1');
     expect(h1?.pot).toBe(999);
+  });
+
+  it('replaceAllHands 整体替换并支持空数组清空', async () => {
+    await backup.saveAllHands([
+      { id: 'h1', pot: 100 },
+      { id: 'h2', pot: 200 },
+    ]);
+    await backup.replaceAllHands([
+      { id: 'h2', pot: 999 },
+      { id: 'h3', pot: 300 },
+    ]);
+    expect((await backup.loadAllHands()).map((h) => h.id).toSorted()).toEqual(['h2', 'h3']);
+    expect((await backup.loadAllHands()).find((h) => h.id === 'h2')?.pot).toBe(999);
+
+    await backup.replaceAllHands([]);
+    expect(await backup.loadAllHands()).toEqual([]);
   });
 
   it('空数组写入直接返回，不触碰数据库', async () => {

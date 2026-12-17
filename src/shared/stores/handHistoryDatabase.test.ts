@@ -195,6 +195,15 @@ describe('hand-history IndexedDB 游标与事务', () => {
     expect(await database.readAllHandHistoryRecords()).toEqual([]);
   });
 
+  it('replaceHandHistoryRecords 清空旧牌局并整体写入新牌局', async () => {
+    await database.putHandHistoryRecords([{ id: 'old-1' }, { id: 'old-2' }]);
+    await database.replaceHandHistoryRecords([{ id: 'new-1' }, { id: 'new-2' }]);
+    const restored = await database.readAllHandHistoryRecords<{ id: string }>();
+    expect(restored.map((h) => h.id).toSorted()).toEqual(['new-1', 'new-2']);
+    await database.replaceHandHistoryRecords([]);
+    expect(await database.readAllHandHistoryRecords()).toEqual([]);
+  });
+
   it('批量 put 同步抛错时 abort 已排队写入，原错误 reject 且读取为空', async () => {
     const abort = vi.spyOn(IDBTransaction.prototype, 'abort');
 
@@ -224,6 +233,7 @@ describe('hand-history IndexedDB 游标与事务', () => {
     ['put', (module) => module.putHandHistoryRecords([{ id: 'h1' }])],
     ['delete', (module) => module.deleteHandHistoryRecord('h1')],
     ['clear', (module) => module.clearHandHistoryRecords()],
+    ['replace', (module) => module.replaceHandHistoryRecords([{ id: 'h1' }])],
   ];
 
   for (const outcome of ['error', 'abort'] as const) {

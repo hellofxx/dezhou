@@ -5,7 +5,11 @@
  * 由应用入口 import 本文件触发注册（见 src/main.tsx）。
  */
 import { registerAchievementSource } from '@/shared/stores/achievementRegistry';
+import { registerLearningArchiveProvider } from '@/shared/stores/learningArchiveRegistry';
 import { usePuzzleStore } from './store';
+import { puzzleLearningArchiveProvider } from './utils/learningArchive';
+
+registerLearningArchiveProvider(puzzleLearningArchiveProvider);
 
 // 成就检查数据源：progress store 的 checkCondition 经注册表查询（T7/B4 idempotency）
 registerAchievementSource({

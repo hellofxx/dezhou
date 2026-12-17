@@ -9,6 +9,7 @@
  * 「部分导出」，不得用空数组冒充完整备份。
  */
 import {
+  replaceHandHistoryRecords,
   putHandHistoryRecords,
   readAllHandHistoryRecords,
 } from '@/shared/stores/handHistoryDatabase';
@@ -25,4 +26,9 @@ export async function loadAllHands(): Promise<BackupHand[]> {
 export async function saveAllHands(hands: BackupHand[]): Promise<void> {
   if (hands.length === 0) return;
   await putHandHistoryRecords(hands);
+}
+
+/** 完整恢复用：以备份内容替换全部牌局（空数组会清空），旧牌局不再保留。 */
+export async function replaceAllHands(hands: BackupHand[]): Promise<void> {
+  await replaceHandHistoryRecords(hands);
 }

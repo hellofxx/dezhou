@@ -6,6 +6,7 @@
  */
 import { registerAchievementSource } from '@/shared/stores/achievementRegistry';
 import { registerTheoryDataSource } from '@/shared/stores/theoryDataSourceRegistry';
+import { registerLearningArchiveProvider } from '@/shared/stores/learningArchiveRegistry';
 import { getAcademyDataSource, onAcademyDataRegister } from '@/shared/stores/academyDataSourceRegistry';
 import type {
   TheoryChapterAttemptSnapshot,
@@ -17,6 +18,9 @@ import type { TheoryChapterSummary, TheoryProgress } from './types';
 import { findLevelSummaryByChapterId, findNextTheoryChapter, isLevelFullyCompleted } from './utils/theoryMeta';
 import { chapterTitleKey } from './utils/titleKeys';
 import { getChapterCatalog } from './utils/chapterCatalog';
+import { theoryLearningArchiveProvider } from './utils/learningArchive';
+
+registerLearningArchiveProvider(theoryLearningArchiveProvider);
 
 // 成就检查数据源（仅 theory 专用可选方法；academy 类方法返回安全缺省值，T7/B4 idempotency）
 registerAchievementSource({

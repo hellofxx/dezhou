@@ -1,14 +1,18 @@
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
-import { render, cleanup, fireEvent, waitFor } from '@testing-library/react';
+import { render, cleanup, fireEvent, waitFor, within } from '@testing-library/react';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import SettingsPage from './SettingsPage';
 import { useProgressStore, DEFAULT_STREAK_STATE, DEFAULT_ONBOARDING } from '../../store';
 import { DEFAULT_EMOTION_STATE } from '../../types';
 import { __resetPersistenceStatus } from '../../persistenceStatus';
+import { cancelAllPendingRecords } from '../../recordPersistence';
 import { useDebugModeStore, DEBUG_UNLOCK_CODE } from '@/shared/stores/debugMode';
 import { MENTOR_PROFILES } from '@/shared/types/mentor';
 import type { TrainingRecord } from '../../types';
 import { toLocalDateKey } from '@/shared/utils/toLocalDateKey';
+import { registerLearningArchiveProvider } from '@/shared/stores/learningArchiveRegistry';
+import { LEARNING_ARCHIVE_PROVIDER_IDS } from '@/shared/types/learningArchive';
+import { captureProgressArchiveSnapshot } from '../../utils/learningArchive';
 
 /**
  * SettingsPage 设置页（jsdom 冒烟 + 关键分支）。
@@ -23,6 +27,7 @@ import { toLocalDateKey } from '@/shared/utils/toLocalDateKey';
  * - 数据管理：导入按 submitRecord 实际结果分别统计新增 / 重复 / 无效 / 未保存；
  *   牌局恢复失败不影响记录统计；导出在 hands 读取失败时仍下载部分备份并明确标注；
  *   v3 备份额外包含个人偏好（教练风格 / 游戏变体 / 每日题量上限）并按白名单恢复；
+ *   v4 追加完整学习档案 stores，导入先校验并显示摘要，可选仅合并记录与牌局或完整恢复；版本过新 / 形状不匹配不改状态；
  *   清除只针对训练记录，失败时按持久化上报回滚（不假装成功）；
  * - 开发者选项默认折叠，错误调试码报错、正确调试码解锁并可关闭。
  */
@@ -31,22 +36,34 @@ const DAY = 24 * 60 * 60 * 1000;
 const TODAY = toLocalDateKey(Date.now());
 const YESTERDAY = toLocalDateKey(Date.now() - DAY);
 
+// 本文件只验证设置页编排，不加载其它 feature 的 bootstrap；用同契约的假 provider 代表三个分区。
+for (const id of LEARNING_ARCHIVE_PROVIDER_IDS) {
+  registerLearningArchiveProvider({
+    id,
+    capture: () => ({ schemaVersion: 1, state: { synthetic: id } }),
+    prepareRestore: () => ({ ok: true, apply: () => {} }),
+  });
+}
+
 // 存储边界与牌局备份拆成替身：本文件只验证「按实际结果统计 / 反馈」，不依赖真实 IndexedDB
 const dbMock = vi.hoisted(() => ({
   add: vi.fn(async (_records: unknown[]): Promise<void> => {}),
   addIfAbsent: vi.fn(async (_record: unknown): Promise<'inserted' | 'exists'> => 'inserted'),
   delete: vi.fn(async (_id: string): Promise<void> => {}),
   clear: vi.fn(async (): Promise<void> => {}),
+  replaceAll: vi.fn(async (_records: unknown[]): Promise<void> => {}),
   cleanup: vi.fn(async (_limit: number): Promise<{ removed: number; removedIds: string[] }> => ({
     removed: 0,
     removedIds: [],
   })),
   getAll: vi.fn(async (): Promise<unknown[]> => []),
+  getArchived: vi.fn(async (): Promise<unknown[]> => []),
 }));
 
 const handsMock = vi.hoisted(() => ({
   loadAllHands: vi.fn(async (): Promise<Array<Record<string, unknown>>> => []),
   saveAllHands: vi.fn(async (_hands: Array<Record<string, unknown>>): Promise<void> => {}),
+  replaceAllHands: vi.fn(async (_hands: Array<Record<string, unknown>>): Promise<void> => {}),
 }));
 
 vi.mock('../../utils/recordDatabase', () => ({ recordDatabase: dbMock }));
@@ -80,6 +97,7 @@ function LocationProbe() {
 function seedStore(overrides: Record<string, unknown> = {}) {
   useProgressStore.setState({
     records: [],
+    recordsLoaded: true,
     streak: { ...DEFAULT_STREAK_STATE },
     emotion: { ...DEFAULT_EMOTION_STATE },
     onboarding: { ...DEFAULT_ONBOARDING },
@@ -144,16 +162,23 @@ function dataActionButton(container: HTMLElement, index: number): HTMLButtonElem
 
 beforeEach(() => {
   seedStore();
+  cancelAllPendingRecords();
   dbMock.addIfAbsent.mockReset();
   dbMock.addIfAbsent.mockResolvedValue('inserted');
   dbMock.clear.mockReset();
   dbMock.clear.mockResolvedValue(undefined);
+  dbMock.replaceAll.mockReset();
+  dbMock.replaceAll.mockResolvedValue(undefined);
   dbMock.cleanup.mockReset();
   dbMock.cleanup.mockResolvedValue({ removed: 0, removedIds: [] });
+  dbMock.getArchived.mockReset();
+  dbMock.getArchived.mockResolvedValue([]);
   handsMock.loadAllHands.mockReset();
   handsMock.loadAllHands.mockResolvedValue([]);
   handsMock.saveAllHands.mockReset();
   handsMock.saveAllHands.mockResolvedValue(undefined);
+  handsMock.replaceAllHands.mockReset();
+  handsMock.replaceAllHands.mockResolvedValue(undefined);
   downloadCalls.blobs = [];
   Object.defineProperty(globalThis.URL, 'createObjectURL', {
     configurable: true,
@@ -517,6 +542,169 @@ describe('SettingsPage 数据管理 · 偏好备份（v3）', () => {
   });
 });
 
+describe('SettingsPage 数据管理 · 完整学习档案 v4', () => {
+  function v4Payload(overrides: Record<string, unknown> = {}) {
+    const stores: Record<string, unknown> = { progress: captureProgressArchiveSnapshot() };
+    for (const id of LEARNING_ARCHIVE_PROVIDER_IDS) {
+      stores[id] = { schemaVersion: 1, state: { synthetic: id } };
+    }
+    return { dataVersion: 4, records: [], hands: [], stores, ...overrides };
+  }
+
+  async function openImportPreview(container: HTMLElement, payload: unknown): Promise<HTMLElement> {
+    importJson(container, payload);
+    await waitFor(() => {
+      expect(document.body.textContent).toContain('确认学习档案导入');
+    });
+    const dialog = document.querySelector<HTMLElement>('[role="dialog"]');
+    if (!dialog) throw new Error('missing import preview dialog');
+    return dialog;
+  }
+
+  it('v4 先展示摘要且不改状态，取消后零写入', async () => {
+    seedStore({ mentorStyle: 'encouraging' });
+    const payload = v4Payload({ records: [buildRecord('new-1')], hands: [{ id: 'hand-1' }] });
+    seedStore();
+
+    const { container } = renderPage();
+    openSection(container, '数据管理');
+    const dialog = await openImportPreview(container, payload);
+
+    expect(dialog.textContent).toContain('备份版本 v4 · 学习档案 4/4 类 · 训练记录 1 条 · 牌局 1 个');
+    expect(useProgressStore.getState().mentorStyle).toBe('strict-math');
+    expect(useProgressStore.getState().records).toEqual([]);
+    expect(dbMock.replaceAll).not.toHaveBeenCalled();
+    expect(handsMock.replaceAllHands).not.toHaveBeenCalled();
+
+    fireEvent.click(within(dialog).getByRole('button', { name: '取消' }));
+    await waitFor(() => {
+      expect(document.querySelector('[role="dialog"]')).toBeNull();
+    });
+    expect(useProgressStore.getState().mentorStyle).toBe('strict-math');
+    expect(useProgressStore.getState().records).toEqual([]);
+  });
+
+  it('完整恢复覆盖四类学习档案并替换训练记录与牌局', async () => {
+    seedStore({
+      mentorStyle: 'encouraging',
+      currentGameVariant: 'short-deck',
+      streak: { ...DEFAULT_STREAK_STATE, currentStreak: 11, longestStreak: 14 },
+      settings: {
+        theme: 'light',
+        soundEnabled: false,
+        defaultQuizTime: 20,
+        defaultQuestionCount: 30,
+        language: 'zh',
+      },
+    });
+    const payload = v4Payload({
+      records: [buildRecord('restored-a'), buildRecord('restored-b')],
+      hands: [{ id: 'hand-a' }, { id: 'hand-b' }],
+    });
+    seedStore({ records: [buildRecord('keep-me')] });
+
+    const { container } = renderPage();
+    openSection(container, '数据管理');
+    const dialog = await openImportPreview(container, payload);
+    fireEvent.click(within(dialog).getByRole('button', { name: '完整恢复' }));
+
+    await waitFor(() => {
+      expect(container.textContent).toContain('已完整恢复 4 类学习档案、2 条训练记录与 2 个牌局');
+    });
+    const state = useProgressStore.getState();
+    expect(state.mentorStyle).toBe('encouraging');
+    expect(state.currentGameVariant).toBe('short-deck');
+    expect(state.streak.currentStreak).toBe(11);
+    expect(state.settings.theme).toBe('light');
+    expect(state.records.map((r) => r.id)).toEqual(['restored-a', 'restored-b']);
+    expect(dbMock.replaceAll).toHaveBeenCalledWith(payload.records);
+    expect(handsMock.replaceAllHands).toHaveBeenCalledWith(payload.hands);
+    expect(handsMock.saveAllHands).not.toHaveBeenCalled();
+  });
+
+  it('仅合并记录与牌局时不改动学习状态', async () => {
+    seedStore({ mentorStyle: 'encouraging' });
+    const payload = v4Payload({
+      records: [buildRecord('new-1')],
+      hands: [{ id: 'hand-1' }],
+    });
+    seedStore({ records: [buildRecord('dup-1')] });
+
+    const { container } = renderPage();
+    openSection(container, '数据管理');
+    const dialog = await openImportPreview(container, payload);
+    fireEvent.click(within(dialog).getByRole('button', { name: '仅合并记录与牌局' }));
+
+    await waitFor(() => {
+      expect(container.textContent).toContain('导入完成：新增 1 条');
+    });
+    expect(useProgressStore.getState().mentorStyle).toBe('strict-math');
+    expect(useProgressStore.getState().records.map((r) => r.id).toSorted()).toEqual([
+      'dup-1',
+      'new-1',
+    ]);
+    expect(handsMock.saveAllHands).toHaveBeenCalledWith(payload.hands);
+    expect(dbMock.replaceAll).not.toHaveBeenCalled();
+    expect(handsMock.replaceAllHands).not.toHaveBeenCalled();
+  });
+
+  it('部分备份禁止完整恢复，且不写入当前状态', async () => {
+    seedStore({ mentorStyle: 'encouraging' });
+    const snapshot = captureProgressArchiveSnapshot();
+    seedStore();
+
+    const { container } = renderPage();
+    openSection(container, '数据管理');
+    const dialog = await openImportPreview(container, { dataVersion: 4, stores: { progress: snapshot } });
+
+    expect(dialog.textContent).toContain('部分备份');
+    const fullButton = within(dialog).getByRole('button', { name: '完整恢复' }) as HTMLButtonElement;
+    expect(fullButton.disabled).toBe(true);
+    expect(useProgressStore.getState().mentorStyle).toBe('strict-math');
+  });
+
+  it('训练记录未加载完成时禁止完整恢复', async () => {
+    seedStore({ recordsLoaded: false });
+    const { container } = renderPage();
+    openSection(container, '数据管理');
+    const dialog = await openImportPreview(container, v4Payload());
+
+    const fullButton = within(dialog).getByRole('button', { name: '完整恢复' }) as HTMLButtonElement;
+    expect(fullButton.disabled).toBe(true);
+  });
+
+  it('拒绝来自未来版本的备份且不修改现有数据', async () => {
+    seedStore({ records: [buildRecord('keep')] });
+    const { container } = renderPage();
+    openSection(container, '数据管理');
+
+    importJson(container, { dataVersion: 5, records: [buildRecord('future')] });
+
+    await waitFor(() => {
+      expect(container.textContent).toContain('该备份来自更新版本的应用');
+    });
+    expect(useProgressStore.getState().records.map((r) => r.id)).toEqual(['keep']);
+  });
+
+  it('v4 学习档案校验失败时不写入记录或学习状态', async () => {
+    seedStore({ records: [buildRecord('keep')], mentorStyle: 'encouraging' });
+    const { container } = renderPage();
+    openSection(container, '数据管理');
+
+    importJson(container, {
+      dataVersion: 4,
+      records: [buildRecord('never')],
+      stores: { progress: { schemaVersion: 18, state: { unexpected: true } } },
+    });
+
+    await waitFor(() => {
+      expect(container.textContent).toContain('学习档案校验失败，未改动任何学习状态');
+    });
+    expect(useProgressStore.getState().records.map((r) => r.id)).toEqual(['keep']);
+    expect(useProgressStore.getState().mentorStyle).toBe('encouraging');
+  });
+});
+
 describe('SettingsPage 数据管理 · 导出', () => {
   it('hands 读取失败仍导出 records+settings，并明确标注为部分导出', async () => {
     seedStore({ records: [buildRecord('exp-1')] });
@@ -538,7 +726,14 @@ describe('SettingsPage 数据管理 · 导出', () => {
     expect(payload).not.toHaveProperty('hands');
     expect((payload.records as TrainingRecord[]).map((r) => r.id)).toEqual(['exp-1']);
     expect(payload.settings).toMatchObject({ soundEnabled: true });
-    expect(payload.dataVersion).toBe(3);
+    expect(payload.dataVersion).toBe(4);
+    expect(payload.missingSections).toEqual(['hands']);
+    expect(Object.keys(payload.stores as object).toSorted()).toEqual([
+      'progress',
+      'puzzle-trainer',
+      'strategy-academy',
+      'theory-academy',
+    ]);
     expect(payload.preferences).toMatchObject({
       mentorStyle: 'strict-math',
       currentGameVariant: 'standard',
@@ -554,12 +749,91 @@ describe('SettingsPage 数据管理 · 导出', () => {
     fireEvent.click(dataActionButton(container, 0));
 
     await waitFor(() => {
-      expect(container.textContent).toContain('已导出 0 条训练记录与个人设置');
+      expect(container.textContent).toContain('已导出 0 条训练记录与完整学习档案');
     });
 
     const payload = JSON.parse(await readBlobText(downloadCalls.blobs[0]!)) as Record<string, unknown>;
     expect(payload.partial).toBe(false);
     expect(payload.hands).toEqual([{ id: 'hand-1' }]);
+    expect(payload.stores).toMatchObject({
+      progress: { schemaVersion: 18, state: expect.any(Object) },
+    });
+  });
+
+  it('训练记录尚未加载完成时仍可导出，但标记为部分备份并说明缺失', async () => {
+    useProgressStore.setState({ recordsLoaded: false });
+    const { container } = renderPage();
+    openSection(container, '数据管理');
+
+    fireEvent.click(dataActionButton(container, 0));
+
+    await waitFor(() => {
+      expect(container.textContent).toContain('已导出部分备份');
+      expect(container.textContent).toContain('训练记录尚未加载完成');
+    });
+    const payload = JSON.parse(await readBlobText(downloadCalls.blobs[0]!)) as Record<string, unknown>;
+    expect(payload.partial).toBe(true);
+    expect(payload.missingSections).toEqual(['records']);
+    expect(payload.hands).toEqual([]);
+  });
+
+  it('导出 records 合并归档与当前记录：按 id 去重且 active 优先，createdAt 升序', async () => {
+    const activeDuplicate = buildRecord('dup', {
+      createdAt: 3000,
+      result: { ...buildRecord('dup').result, correctAnswers: 9, accuracy: 0.9 },
+    });
+    seedStore({
+      records: [activeDuplicate, buildRecord('active-new', { createdAt: 4000 })],
+    });
+    dbMock.getArchived.mockResolvedValue([
+      { ...buildRecord('archived-old', { createdAt: 1000 }), archivedAt: 5000 },
+      { ...buildRecord('dup', { createdAt: 2000 }), archivedAt: 5001 },
+    ]);
+
+    const { container } = renderPage();
+    openSection(container, '数据管理');
+    fireEvent.click(dataActionButton(container, 0));
+
+    await waitFor(() => {
+      expect(container.textContent).toContain('已导出 3 条训练记录与完整学习档案');
+    });
+
+    const payload = JSON.parse(await readBlobText(downloadCalls.blobs[0]!)) as {
+      records: TrainingRecord[];
+    };
+    expect(payload.records.map((record) => record.id)).toEqual([
+      'archived-old',
+      'dup',
+      'active-new',
+    ]);
+    // 同 id 时 active 覆盖归档（内容来自当前记录，不带 archivedAt）
+    const duplicate = payload.records.find((record) => record.id === 'dup');
+    expect(duplicate?.result.correctAnswers).toBe(9);
+    expect(duplicate).not.toHaveProperty('archivedAt');
+    expect(payload.records[0]).toMatchObject({ id: 'archived-old', archivedAt: 5000 });
+    expect(dbMock.getArchived).toHaveBeenCalledTimes(1);
+  });
+
+  it('归档读取失败时不冒充完整：标记 records 缺失 / partial，并保底导出当前 records', async () => {
+    seedStore({ records: [buildRecord('current-1', { createdAt: 2000 })] });
+    dbMock.getArchived.mockRejectedValue(new Error('archive blocked'));
+
+    const { container } = renderPage();
+    openSection(container, '数据管理');
+    fireEvent.click(dataActionButton(container, 0));
+
+    await waitFor(() => {
+      expect(container.textContent).toContain('已导出部分备份');
+    });
+    const payload = JSON.parse(await readBlobText(downloadCalls.blobs[0]!)) as Record<
+      string,
+      unknown
+    >;
+    expect(payload.partial).toBe(true);
+    expect(payload.missingSections).toEqual(['records']);
+    expect((payload.records as TrainingRecord[]).map((record) => record.id)).toEqual([
+      'current-1',
+    ]);
   });
 });
 

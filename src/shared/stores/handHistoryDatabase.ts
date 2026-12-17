@@ -119,3 +119,11 @@ export function deleteHandHistoryRecord(id: string): Promise<void> {
 export function clearHandHistoryRecords(): Promise<void> {
   return writeTransaction('hands.clear', (store) => store.clear());
 }
+
+/** 原子替换全部牌局：同一事务内 clear + put；任一写入失败 abort，旧数据保留。 */
+export function replaceHandHistoryRecords<T>(hands: readonly T[]): Promise<void> {
+  return writeTransaction('hands.replace', (store) => {
+    store.clear();
+    for (const hand of hands) store.put(hand);
+  });
+}

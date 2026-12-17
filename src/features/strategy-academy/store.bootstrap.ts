@@ -6,6 +6,7 @@
  */
 import { registerAchievementSource } from '@/shared/stores/achievementRegistry';
 import { registerAcademyDataSource } from '@/shared/stores/academyDataSourceRegistry';
+import { registerLearningArchiveProvider } from '@/shared/stores/learningArchiveRegistry';
 import type { PokerVariant } from '@/shared/types/elo';
 import type {
   AcademyLessonMeta,
@@ -24,6 +25,9 @@ import {
 } from './utils/academyMeta';
 import { buildLearningStages } from './utils/learningStages';
 import { findNextAccessibleLesson } from './utils/nextStep';
+import { academyLearningArchiveProvider } from './utils/learningArchive';
+
+registerLearningArchiveProvider(academyLearningArchiveProvider);
 
 // 成就检查数据源：progress store 的 checkCondition 经注册表查询（T7/B4 idempotency）
 registerAchievementSource({

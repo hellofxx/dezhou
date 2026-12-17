@@ -5,7 +5,9 @@
  * - add 以 id 为主键 put，重复写入同 id 幂等覆盖；
  * - addIfAbsent 在同一事务内「判重 + 插入」，库内已有同 id 时返回 exists 且不覆盖；
  * - getAll 返回全部记录；delete 按 id 删除；clear 清空；
- * - cleanup(limit) 保留最近 N 条（按 createdAt 降序），返回被删除条数与 ID，且读 + 删同事务；
+ * - cleanup(limit) 保留最近 N 条（按 createdAt 降序），stale 带 archivedAt 迁入 records-archive 后再删 active，
+ *   返回被删除条数与 ID，且读 + 归档 + 删同事务（任一写入 / 删除抛错整体 abort）；
+ * - getArchived() 按 createdAt 升序（同时间 id 升序）读归档；clear / replaceAll 同时清空 active 与 archive；
  * - 事务成功只认 oncomplete：onerror / onabort 一律失败，绝不返回成功；
  * - open 被 blocked 时结束等待（不永久挂起），后续调用可重试。
  *
@@ -181,6 +183,12 @@ describe('recordDatabase（IndexedDB 训练记录持久层）', () => {
     expect(result).toEqual({ removed: 1, removedIds: ['oldest'] });
     const remaining = await recordDatabase.getAll();
     expect(remaining.map((r) => r.id).toSorted()).toEqual(['middle', 'newest']);
+    const archived = await recordDatabase.getArchived();
+    expect(archived.map((r) => r.id)).toEqual(['oldest']);
+    expect(archived[0]?.createdAt).toBe(1000);
+    expect(archived[0]?.archivedAt).toEqual(expect.any(Number));
+    // 归档保存完整旧记录（result 不丢）
+    expect(archived[0]?.result.totalQuestions).toBe(10);
   });
 
   it('cleanup 在记录数未超限时不删除任何数据', async () => {
@@ -190,6 +198,21 @@ describe('recordDatabase（IndexedDB 训练记录持久层）', () => {
 
     expect(result).toEqual({ removed: 0, removedIds: [] });
     expect(await recordDatabase.getAll()).toHaveLength(2);
+    expect(await recordDatabase.getArchived()).toEqual([]);
+  });
+
+  it('cleanup 未超限时用 count 早退，不扫描 / 排序全量记录', async () => {
+    await recordDatabase.add([buildRecord('a', 1000), buildRecord('b', 2000)]);
+    const getAllSpy = vi.spyOn(IDBObjectStore.prototype, 'getAll');
+    const putSpy = vi.spyOn(IDBObjectStore.prototype, 'put');
+    try {
+      expect(await recordDatabase.cleanup(1000)).toEqual({ removed: 0, removedIds: [] });
+      expect(getAllSpy).not.toHaveBeenCalled();
+      expect(putSpy).not.toHaveBeenCalled();
+    } finally {
+      getAllSpy.mockRestore();
+      putSpy.mockRestore();
+    }
   });
 
   it('cleanup(0) 清空全部记录并返回全部被删 ID（读 + 删同事务）', async () => {
@@ -198,6 +221,25 @@ describe('recordDatabase（IndexedDB 训练记录持久层）', () => {
     const result = await recordDatabase.cleanup(0);
 
     expect(result).toEqual({ removed: 2, removedIds: ['b', 'a'] });
+    expect(await recordDatabase.getAll()).toEqual([]);
+    expect((await recordDatabase.getArchived()).map((r) => r.id)).toEqual(['a', 'b']);
+  });
+
+  it('getArchived 固定按 createdAt 升序返回，同时间按 id 升序', async () => {
+    await recordDatabase.add([
+      buildRecord('late', 3000),
+      buildRecord('tie-b', 1000),
+      buildRecord('mid', 2000),
+      buildRecord('tie-a', 1000),
+    ]);
+    await recordDatabase.cleanup(0);
+
+    expect((await recordDatabase.getArchived()).map((r) => r.id)).toEqual([
+      'tie-a',
+      'tie-b',
+      'mid',
+      'late',
+    ]);
     expect(await recordDatabase.getAll()).toEqual([]);
   });
 
@@ -222,14 +264,138 @@ describe('recordDatabase（IndexedDB 训练记录持久层）', () => {
 
     const remaining = await recordDatabase.getAll();
     expect(remaining.map((r) => r.id).toSorted()).toEqual(['a', 'b']);
+    // 先写入的归档也随事务 abort 回滚，不出现「archive 有 / active 仍有」
+    expect(await recordDatabase.getArchived()).toEqual([]);
+  });
+
+  it('cleanup 归档写入同步抛错时 abort：active 保留、archive 不新增', async () => {
+    await recordDatabase.add([buildRecord('a', 1000), buildRecord('b', 2000)]);
+    const originalPut = IDBObjectStore.prototype.put;
+    const putSpy = vi.spyOn(IDBObjectStore.prototype, 'put').mockImplementation(function (
+      this: IDBObjectStore,
+      value: unknown,
+      key?: IDBValidKey,
+    ) {
+      const id = (value as TrainingRecord | undefined)?.id;
+      if (this.name === 'records-archive' && id === 'a') throw new Error('sync archive put failed');
+      return originalPut.call(this, value as TrainingRecord, key);
+    });
+    try {
+      await expect(recordDatabase.cleanup(0)).rejects.toThrow(
+        /transaction|abort|sync archive put failed/i,
+      );
+    } finally {
+      putSpy.mockRestore();
+    }
+
+    expect((await recordDatabase.getAll()).map((r) => r.id).toSorted()).toEqual(['a', 'b']);
+    expect(await recordDatabase.getArchived()).toEqual([]);
+  });
+
+  it('cleanup 重复执行不会在 archive 产生重复 id（put 覆盖）', async () => {
+    await recordDatabase.add([buildRecord('same', 1000)]);
+    await recordDatabase.cleanup(0);
+    // 同 id 再次进入 active 后再次裁剪：archive 仍只有一行（put 覆盖）
+    await recordDatabase.add([buildRecord('same', 1000)]);
+    await recordDatabase.cleanup(0);
+
+    const archived = await recordDatabase.getArchived();
+    expect(archived.map((r) => r.id)).toEqual(['same']);
+    expect(await recordDatabase.getAll()).toEqual([]);
   });
 
   it('clear 清空全部记录', async () => {
     await recordDatabase.add([buildRecord('a', 1000), buildRecord('b', 2000)]);
+    await recordDatabase.cleanup(0);
+    await recordDatabase.add([buildRecord('c', 3000)]);
 
     await recordDatabase.clear();
 
     expect(await recordDatabase.getAll()).toEqual([]);
+    expect(await recordDatabase.getArchived()).toEqual([]);
+  });
+
+  it('replaceAll 在同一事务内替换全部记录', async () => {
+    await recordDatabase.add([buildRecord('old-a', 1000), buildRecord('old-b', 2000)]);
+    await recordDatabase.replaceAll([buildRecord('new-a', 3000), buildRecord('new-b', 4000)]);
+    expect((await recordDatabase.getAll()).map((r) => r.id).toSorted()).toEqual(['new-a', 'new-b']);
+  });
+
+  it('replaceAll 同时清空 archive，只保留新的 active 记录', async () => {
+    await recordDatabase.add([buildRecord('old-a', 1000), buildRecord('old-b', 2000)]);
+    await recordDatabase.cleanup(0);
+    await recordDatabase.add([buildRecord('mid', 3000)]);
+
+    await recordDatabase.replaceAll([buildRecord('new-a', 4000)]);
+
+    expect((await recordDatabase.getAll()).map((r) => r.id)).toEqual(['new-a']);
+    expect(await recordDatabase.getArchived()).toEqual([]);
+  });
+
+  it('delete 只删 active，不影响 archive', async () => {
+    await recordDatabase.add([buildRecord('archived', 1000), buildRecord('active', 2000)]);
+    await recordDatabase.cleanup(1);
+
+    await recordDatabase.delete('active');
+
+    expect(await recordDatabase.getAll()).toEqual([]);
+    expect((await recordDatabase.getArchived()).map((r) => r.id)).toEqual(['archived']);
+  });
+
+  it('replaceAll 写入同 id 时覆盖旧值，空数组时清空', async () => {
+    await recordDatabase.add([buildRecord('same', 1000)]);
+    await recordDatabase.replaceAll([buildRecord('same', 9000)]);
+    expect((await recordDatabase.getAll())[0]?.createdAt).toBe(9000);
+    await recordDatabase.replaceAll([]);
+    expect(await recordDatabase.getAll()).toEqual([]);
+  });
+
+  it('replaceAll 同步抛错时 abort 事务并保留旧记录', async () => {
+    await recordDatabase.add([buildRecord('keep-a', 1000), buildRecord('keep-b', 2000)]);
+    const originalPut = IDBObjectStore.prototype.put;
+    const putSpy = vi.spyOn(IDBObjectStore.prototype, 'put').mockImplementation(function (
+      this: IDBObjectStore,
+      value: unknown,
+      key?: IDBValidKey,
+    ) {
+      const id = (value as TrainingRecord | undefined)?.id;
+      if (id === 'boom') throw new Error('sync put failed');
+      return originalPut.call(this, value as TrainingRecord, key);
+    });
+    try {
+      await expect(recordDatabase.replaceAll([buildRecord('boom', 3000)])).rejects.toThrow(
+        /transaction|abort|sync put failed/i,
+      );
+    } finally {
+      putSpy.mockRestore();
+    }
+    expect((await recordDatabase.getAll()).map((r) => r.id).toSorted()).toEqual(['keep-a', 'keep-b']);
+  });
+
+  it('replaceAll 同步抛错时 abort：旧 active 与旧归档都保留', async () => {
+    await recordDatabase.add([buildRecord('archived', 500)]);
+    await recordDatabase.cleanup(0);
+    await recordDatabase.add([buildRecord('keep-a', 1000), buildRecord('keep-b', 2000)]);
+    const originalPut = IDBObjectStore.prototype.put;
+    const putSpy = vi.spyOn(IDBObjectStore.prototype, 'put').mockImplementation(function (
+      this: IDBObjectStore,
+      value: unknown,
+      key?: IDBValidKey,
+    ) {
+      const id = (value as TrainingRecord | undefined)?.id;
+      if (id === 'boom') throw new Error('sync put failed');
+      return originalPut.call(this, value as TrainingRecord, key);
+    });
+    try {
+      await expect(recordDatabase.replaceAll([buildRecord('boom', 3000)])).rejects.toThrow(
+        /transaction|abort|sync put failed/i,
+      );
+    } finally {
+      putSpy.mockRestore();
+    }
+
+    expect((await recordDatabase.getAll()).map((r) => r.id).toSorted()).toEqual(['keep-a', 'keep-b']);
+    expect((await recordDatabase.getArchived()).map((r) => r.id)).toEqual(['archived']);
   });
 });
 

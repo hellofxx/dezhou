@@ -28,6 +28,11 @@ export function DataSection() {
     clearDialogOpen,
     setClearDialogOpen,
     confirmClear,
+    pendingImportPreview: preview,
+    fullRestoreAvailable,
+    cancelImport,
+    confirmMergeOnly,
+    confirmFullRestore,
   } = useDataManagement();
 
   return (
@@ -101,7 +106,7 @@ export function DataSection() {
       <p className="text-xs text-[var(--ivory-dim)]">
         {t('settings.dataScopeNote', {
           defaultValue:
-            '导出为完整备份（含个人偏好与牌局复盘数据）；导入逐条校验记录字段，重复记录自动跳过。',
+            '导出为完整学习档案（含 ELO、复习队列、学院与谜题进度、个人偏好与牌局复盘）；导入先校验并显示摘要，可选择完整恢复（覆盖学习档案并替换训练记录与牌局）或仅合并记录与牌局。',
         })}
       </p>
 
@@ -128,6 +133,95 @@ export function DataSection() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      {preview !== null && (
+        <Dialog
+          open
+          onOpenChange={(open) => {
+            if (!open) cancelImport();
+          }}
+        >
+          <DialogContent className="border-[var(--walnut-border)] bg-[var(--surface)]">
+            <DialogHeader>
+              <DialogTitle className="text-[var(--ivory)]">
+                {t('settings.importPreviewTitle', { defaultValue: '确认学习档案导入' })}
+              </DialogTitle>
+              <DialogDescription>
+                {t('settings.importPreviewDesc', {
+                  defaultValue: '请选择导入方式。完整恢复会替换当前学习状态与数据，仅合并只写入记录和牌局。',
+                })}
+              </DialogDescription>
+            </DialogHeader>
+            <div className="space-y-2 text-sm text-[var(--ivory-dim)]">
+              <p>
+                {t('settings.importPreviewSummary', {
+                  defaultValue: '备份版本 v{{version}} · 学习档案 {{stores}}/4 类 · 训练记录 {{records}} 条 · 牌局 {{hands}} 个',
+                  version: preview.dataVersion,
+                  stores: preview.archiveStoreIds.length,
+                  records: preview.recordCount,
+                  hands: preview.handCount,
+                })}
+              </p>
+              {preview.invalidRecordCount > 0 && (
+                <p role="alert" className="text-[var(--danger-text)]">
+                  {t('settings.importPreviewInvalidRecords', {
+                    defaultValue: '其中 {{count}} 条训练记录无效，完整恢复不可用。',
+                    count: preview.invalidRecordCount,
+                  })}
+                </p>
+              )}
+              {preview.partial && (
+                <p role="alert" className="text-[var(--danger-text)]">
+                  {t('settings.importPreviewPartial', {
+                    defaultValue: '这是部分备份，缺少某些分区；不能完整恢复。',
+                  })}
+                </p>
+              )}
+              {fullRestoreAvailable ? (
+                <p>
+                  {t('settings.importFullRestoreHint', {
+                    defaultValue: '完整恢复会覆盖四类学习档案，并把训练记录与牌局替换为备份内容。建议先导出当前备份。',
+                  })}
+                </p>
+              ) : (
+                <p>
+                  {t('settings.importFullRestoreUnavailable', {
+                    defaultValue: '备份不完整、档案类型不全、训练记录尚未加载或含无效记录，暂不能完整恢复；仍可仅合并记录与牌局。',
+                  })}
+                </p>
+              )}
+              <p>
+                {t('settings.importMergeOnlyHint', {
+                  defaultValue: '仅合并记录与牌局：不改 ELO、SRS、学院进度等学习状态；同一 ID 的记录与牌局会去重。',
+                })}
+              </p>
+            </div>
+            <DialogFooter className="flex-wrap gap-2">
+              <Button variant="outline" onClick={cancelImport} disabled={busy}>
+                {t('settings.cancel', { defaultValue: '取消' })}
+              </Button>
+              <Button
+                variant="outline"
+                onClick={() => {
+                  void confirmMergeOnly();
+                }}
+                disabled={busy || (preview.recordCount === 0 && preview.handCount === 0)}
+              >
+                {t('settings.importMergeOnly', { defaultValue: '仅合并记录与牌局' })}
+              </Button>
+              <Button
+                variant="destructive"
+                onClick={() => {
+                  void confirmFullRestore();
+                }}
+                disabled={busy || !fullRestoreAvailable}
+              >
+                {t('settings.importFullRestore', { defaultValue: '完整恢复' })}
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+      )}
     </SettingsSection>
   );
 }

@@ -250,3 +250,31 @@ export function clearPersistedRecords(onFailure: () => void): void {
     },
   );
 }
+
+export type ReplacePersistedRecordsResult =
+  | { ok: true }
+  | { ok: false; reason: 'busy' | 'failed' };
+
+/**
+ * 学习档案『完整恢复』用：在同一次 IDB 事务里清空并重新写入给定记录。
+ * 仍有待写 / 在途写入时拒绝执行，避免旧写入完成后的补偿删除误删新档案记录。
+ */
+export async function replacePersistedRecords(
+  records: TrainingRecord[],
+): Promise<ReplacePersistedRecordsResult> {
+  if (pending.size > 0 || inFlight.size > 0) return { ok: false, reason: 'busy' };
+  cancelAllPendingRecords();
+  const generation = getPersistenceGeneration('records');
+  try {
+    await recordDatabase.replaceAll(records);
+    reportPersistenceSuccess('records', { generation, pending: pending.size });
+    return { ok: true };
+  } catch (error) {
+    reportPersistenceFailure('records', {
+      reason: classifyPersistenceReason(error),
+      operation: 'replace',
+      pending: pending.size,
+    });
+    return { ok: false, reason: 'failed' };
+  }
+}

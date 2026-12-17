@@ -10,17 +10,23 @@
  * 事务语义（本切片的硬约束）：
  * - 写操作以 `tx.oncomplete` 判定成功，`onerror` / `onabort` 一律 reject（绝不返回成功）；
  * - `addIfAbsent` 的「判重 + 插入」在同一 readwrite 事务内完成，避免 TOCTOU；
- * - `cleanup(limit)` 在单个 readwrite 事务内完成「读全量 + 删历史」，不做多次往返；
+ * - `cleanup(limit)` 在单个 readwrite 事务内完成「读全量 + 旧记录写归档 + 删历史」，不做多次往返；
+ * - `clear` / `replaceAll` 在同一 readwrite 事务内同时清空 active 与 archive；
  * - `open` 被阻塞（onblocked）或连接失效（onclose / onversionchange / InvalidStateError）
  *   时立即结束等待并复位连接，下一次调用可重试一次。
  *
- * 裁剪策略：cleanup(limit) 保留最近 N 条（按 createdAt 降序），删除历史旧数据。
+ * 裁剪策略：cleanup(limit) 保留最近 N 条（按 createdAt 降序）；其余旧记录带 archivedAt
+ * 迁入同库独立 store `records-archive`（keyPath: id），再删除 active。归档只存旧记录，
+ * 与 active 不重复；`getArchived()` 按 createdAt 升序返回归档。
  */
 import type { TrainingRecord } from '@/shared/types/training';
 
 const DB_NAME = 'poker-training-records';
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 const STORE_NAME = 'records';
+const ARCHIVE_STORE_NAME = 'records-archive';
+/** 同时读写 active 与 archive 的事务作用域。 */
+const RECORD_STORES = [STORE_NAME, ARCHIVE_STORE_NAME];
 
 /** addIfAbsent 的结果：inserted = 本次写入；exists = 库内已有同 id（不覆盖） */
 export type AddOutcome = 'inserted' | 'exists';
@@ -29,6 +35,9 @@ export interface RecordCleanupResult {
   removed: number;
   removedIds: string[];
 }
+
+/** 归档记录：超出 active 保留上限的历史训练记录 + 归档时间（毫秒时间戳）。 */
+export type ArchivedTrainingRecord = TrainingRecord & { archivedAt: number };
 
 interface TransactionContext {
   tx: IDBTransaction;
@@ -68,6 +77,11 @@ function openDatabase(): Promise<IDBDatabase> {
         const store = db.createObjectStore(STORE_NAME, { keyPath: 'id' });
         store.createIndex('createdAt', 'createdAt', { unique: false });
         store.createIndex('module', 'module', { unique: false });
+      }
+      // v1 → v2：只新增独立的归档 store，已有 records 原样保留
+      if (!db.objectStoreNames.contains(ARCHIVE_STORE_NAME)) {
+        const archive = db.createObjectStore(ARCHIVE_STORE_NAME, { keyPath: 'id' });
+        archive.createIndex('createdAt', 'createdAt', { unique: false });
       }
     };
     request.onsuccess = () => {
@@ -155,10 +169,11 @@ function transactionDone(tx: IDBTransaction): Promise<void> {
 async function withTransaction<T>(
   mode: IDBTransactionMode,
   run: (context: TransactionContext) => Promise<T>,
+  storeNames: string[] = [STORE_NAME],
 ): Promise<T> {
   const attempt = async (): Promise<T> => {
     const db = await getDatabase();
-    const tx = db.transaction(STORE_NAME, mode);
+    const tx = db.transaction(storeNames, mode);
     return run({ tx, store: tx.objectStore(STORE_NAME) });
   };
   try {
@@ -227,6 +242,25 @@ export const recordDatabase = {
     });
   },
 
+  /** 读取归档 store，固定 createdAt 升序（同时间按 id 升序）；不含 active 记录。 */
+  async getArchived(): Promise<ArchivedTrainingRecord[]> {
+    return withTransaction(
+      'readonly',
+      async ({ tx }) => {
+        const done = transactionDone(tx);
+        const request = tx.objectStore(ARCHIVE_STORE_NAME).getAll();
+        await done;
+        const archived = (request.result ?? []) as ArchivedTrainingRecord[];
+        return archived.toSorted(
+          (a, b) =>
+            (a.createdAt ?? 0) - (b.createdAt ?? 0) ||
+            (a.id < b.id ? -1 : a.id > b.id ? 1 : 0),
+        );
+      },
+      RECORD_STORES,
+    );
+  },
+
   async delete(id: string): Promise<void> {
     await withTransaction('readwrite', async ({ tx, store }) => {
       const done = transactionDone(tx);
@@ -236,40 +270,94 @@ export const recordDatabase = {
   },
 
   async clear(): Promise<void> {
-    await withTransaction('readwrite', async ({ tx, store }) => {
-      const done = transactionDone(tx);
-      store.clear();
-      await done;
-    });
+    await withTransaction(
+      'readwrite',
+      async ({ tx, store }) => {
+        const done = transactionDone(tx);
+        let writeError: unknown;
+        try {
+          store.clear();
+          tx.objectStore(ARCHIVE_STORE_NAME).clear();
+        } catch (error) {
+          writeError = error;
+          abortQuietly(tx);
+        }
+        try {
+          await done;
+        } catch (error) {
+          if (writeError === undefined) throw error;
+        }
+        if (writeError !== undefined) throw toError(writeError, 'IndexedDB clear failed');
+      },
+      RECORD_STORES,
+    );
   },
 
-  /** 保留最近 limit 条（createdAt 降序），读 + 删在同一个 readwrite 事务内完成。 */
+  /** 原子替换全部记录：同一 readwrite 事务内清空 active + archive 再 put；失败 abort 时旧数据保留。 */
+  async replaceAll(records: TrainingRecord[]): Promise<void> {
+    await withTransaction('readwrite', async ({ tx, store }) => {
+      const done = transactionDone(tx);
+      let writeError: unknown;
+      try {
+        store.clear();
+        tx.objectStore(ARCHIVE_STORE_NAME).clear();
+        for (const record of records) store.put(record);
+      } catch (error) {
+        writeError = error;
+        abortQuietly(tx);
+      }
+      try {
+        await done;
+      } catch (error) {
+        if (writeError === undefined) throw error;
+      }
+      if (writeError !== undefined) throw writeError;
+    }, RECORD_STORES);
+  },
+
+  /**
+   * 保留最近 limit 条（createdAt 降序），读 + 归档 + 删在同一个 readwrite 事务内完成。
+   * stale 先带 archivedAt 写入 archive，再从 active 删除；任一写入 / 删除抛错都 abort 整体回滚。
+   * 每次新增记录后都会调用；先用 count 快速判断，未超限时不再读取 / 排序全量记录。
+   */
   async cleanup(limit: number = 1000): Promise<RecordCleanupResult> {
     const keep = Math.max(0, Math.floor(limit));
-    return withTransaction('readwrite', async ({ tx, store }) => {
-      const done = transactionDone(tx);
-      const request = store.getAll();
-      let removed = 0;
-      const removedIds: string[] = [];
-      let deleteError: unknown;
-      request.onsuccess = () => {
-        const all = (request.result ?? []) as TrainingRecord[];
-        const sorted = all.toSorted((a, b) => (b.createdAt ?? 0) - (a.createdAt ?? 0));
-        const stale = sorted.slice(keep);
-        try {
-          for (const record of stale) store.delete(record.id);
-        } catch (error) {
-          deleteError = error;
-          abortQuietly(tx);
-          return;
-        }
-        // 仅在所有删除请求同步入事务成功后公布裁剪结果；abort 仍由 done reject。
-        removed = stale.length;
-        removedIds.push(...stale.map((record) => record.id));
-      };
-      await done;
-      if (deleteError !== undefined) throw toError(deleteError, 'IndexedDB cleanup failed');
-      return { removed, removedIds };
-    });
+    return withTransaction(
+      'readwrite',
+      async ({ tx, store }) => {
+        const done = transactionDone(tx);
+        let removed = 0;
+        const removedIds: string[] = [];
+        let writeError: unknown;
+        const countRequest = store.count();
+        countRequest.onsuccess = () => {
+          if (countRequest.result <= keep) return;
+          const request = store.getAll();
+          request.onsuccess = () => {
+            const all = (request.result ?? []) as TrainingRecord[];
+            const sorted = all.toSorted((a, b) => (b.createdAt ?? 0) - (a.createdAt ?? 0));
+            const stale = sorted.slice(keep);
+            try {
+              const archivedAt = Date.now();
+              const archive = tx.objectStore(ARCHIVE_STORE_NAME);
+              // 先归档、再删 active：任一 put / delete 抛错都在同一事务内 abort，不会半边提交。
+              for (const record of stale) archive.put({ ...record, archivedAt });
+              for (const record of stale) store.delete(record.id);
+            } catch (error) {
+              writeError = error;
+              abortQuietly(tx);
+              return;
+            }
+            // 仅在归档写入与删除请求都同步入事务成功后公布裁剪结果；abort 仍由 done reject。
+            removed = stale.length;
+            removedIds.push(...stale.map((record) => record.id));
+          };
+        };
+        await done;
+        if (writeError !== undefined) throw toError(writeError, 'IndexedDB cleanup failed');
+        return { removed, removedIds };
+      },
+      RECORD_STORES,
+    );
   },
 };

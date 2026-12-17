@@ -17,6 +17,7 @@ import type { RecordPersistResult } from './recordPersistence';
 const dbMock = vi.hoisted(() => ({
   addIfAbsent: vi.fn(async (_record: unknown): Promise<'inserted' | 'exists'> => 'inserted'),
   delete: vi.fn(async (_id: string): Promise<void> => {}),
+  replaceAll: vi.fn(async (_records: unknown[]): Promise<void> => {}),
   cleanup: vi.fn(async (_limit: number): Promise<{ removed: number; removedIds: string[] }> => ({
     removed: 0,
     removedIds: [],
@@ -68,6 +69,8 @@ beforeEach(() => {
   dbMock.addIfAbsent.mockResolvedValue('inserted');
   dbMock.delete.mockReset();
   dbMock.delete.mockResolvedValue(undefined);
+  dbMock.replaceAll.mockReset();
+  dbMock.replaceAll.mockResolvedValue(undefined);
   dbMock.cleanup.mockReset();
   dbMock.cleanup.mockResolvedValue({ removed: 0, removedIds: [] });
 });
@@ -314,5 +317,44 @@ describe('初始化屏障', () => {
     expect(coordinator.isPersistableRecord(buildRecord('empty', 0))).toBe(false);
     expect(coordinator.isPersistableRecord(null)).toBe(false);
     expect(coordinator.isPersistableRecord(undefined)).toBe(false);
+  });
+});
+
+describe('replacePersistedRecords 完整恢复写入', () => {
+  it('空闲时一次事务替换全部记录并上报成功', async () => {
+    const { coordinator } = await load();
+    const next = [buildRecord('new-1'), buildRecord('new-2')];
+    dbMock.replaceAll.mockResolvedValue(undefined);
+
+    await expect(coordinator.replacePersistedRecords(next)).resolves.toEqual({ ok: true });
+    expect(dbMock.replaceAll).toHaveBeenCalledWith(next);
+    expect(coordinator.getPendingRecordCount()).toBe(0);
+  });
+
+  it('有待写记录时返回 busy，不触碰 IndexedDB', async () => {
+    const { coordinator } = await load();
+    dbMock.addIfAbsent.mockRejectedValueOnce(new Error('quota'));
+    await coordinator.persistRecord(buildRecord('pending-1'));
+    expect(coordinator.getPendingRecordCount()).toBe(1);
+
+    await expect(coordinator.replacePersistedRecords([])).resolves.toEqual({
+      ok: false,
+      reason: 'busy',
+    });
+    expect(dbMock.replaceAll).not.toHaveBeenCalled();
+  });
+
+  it('替换失败时返回 failed 并上报 records 来源', async () => {
+    const { coordinator, status } = await load();
+    dbMock.replaceAll.mockRejectedValueOnce(new Error('IDB blocked'));
+
+    await expect(coordinator.replacePersistedRecords([])).resolves.toEqual({
+      ok: false,
+      reason: 'failed',
+    });
+    expect(status.getPersistenceStatus().records).toMatchObject({
+      active: true,
+      operation: 'replace',
+    });
   });
 });

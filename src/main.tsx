@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import '@/styles/globals.css'
 import '@/i18n/config'
 import { APP_VERSION } from '@/shared/constants/app'
+import { setLearningArchiveProviderLoader } from '@/shared/stores/learningArchiveRegistry'
 import App from './App'
 
 // 启动引导：
@@ -13,17 +14,24 @@ import App from './App'
 import { initProgressStore, waitForProgressHydration } from '@/features/progress/store.bootstrap'
 import { installWoodTexture } from '@/app/woodTexture';
 
+/** 三个 feature 引导同时承担成就 / 数据源 / 学习档案 provider 注册；按需加载可避免设置页深链竞态。 */
+function loadFeatureBootstraps(): Promise<unknown[]> {
+  return Promise.all([
+    import('@/features/strategy-academy/store.bootstrap'),
+    import('@/features/puzzle-trainer/store.bootstrap'),
+    import('@/features/theory-academy/store.bootstrap'),
+  ]);
+}
+
+setLearningArchiveProviderLoader(loadFeatureBootstraps);
+
 // 兜底：hydration 回调若因存储异常不触发，3 秒后仍渲染应用，避免永久白屏。
 async function bootstrapAndRender() {
   // 后台任务与 hydration 并行启动，不阻塞首屏
   void initProgressStore().catch((err: unknown) => {
     console.error('[bootstrap] Progress init failed:', err);
   });
-  void Promise.all([
-    import('@/features/strategy-academy/store.bootstrap'),
-    import('@/features/puzzle-trainer/store.bootstrap'),
-    import('@/features/theory-academy/store.bootstrap'),
-  ]).catch((err: unknown) => {
+  void loadFeatureBootstraps().catch((err: unknown) => {
     console.error('[bootstrap] Feature data sources failed:', err);
   });
 
