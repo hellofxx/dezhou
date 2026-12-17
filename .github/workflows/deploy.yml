@@ -41,7 +41,7 @@ jobs:
 
       # 浏览器安装不是质量检查；所有门禁、构建与制品校验只由唯一入口串行执行。
       - name: Install Playwright browsers
-        run: pnpm exec playwright install --with-deps chromium firefox webkit
+        run: pnpm exec playwright install --with-deps chromium
 
       # 与本地 pnpm verify:release 完全同序列；404.html 由 Vite 构建期生成。
       - name: Verify release

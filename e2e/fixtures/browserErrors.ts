@@ -37,7 +37,7 @@ export function guardBrowserErrors(page: Page): BrowserErrorGuard {
   const allowedConsoleErrors: Array<{ text: string; locationUrl?: string }> = [];
   const allowedResponses: Array<{ status: number; url: string }> = [];
   const allowedDocumentStatuses = new Set<number>();
-  /** 已放行的文档响应，用于关联后到的 console 噪声（WebKit 会为 404 文档输出一条 console error） */
+  /** 已放行的文档响应，用于关联后到的 console 噪声（部分浏览器会为 404 文档输出一条 console error） */
   const allowedDocuments: Array<{ status: number; url: string }> = [];
   let consoleErrors: Array<{ text: string; url: string }> = [];
   let pageErrors: string[] = [];

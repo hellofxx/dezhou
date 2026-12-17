@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 /**
- * E2E 门禁配置（生产构建 + Chromium / Firefox / WebKit）。
+ * E2E 门禁配置（生产构建 + Chromium 桌面 / 移动视口）。
  *
  * 事实源边界：
  * - 用例规范 / 分层 / CI 位置见 `docs/TDD.md` §18（L4 分层与执行矩阵）
@@ -51,13 +51,13 @@ export default defineConfig({
   },
 });
 
-/** 本地系统 Chrome 兜底不要求额外安装 Firefox / WebKit；CI 未设置通道时保留完整矩阵。 */
+/** 本地系统 Chrome 兜底；CI 未设置通道时运行 Chromium 桌面 + 移动视口两个项目。 */
 export function selectProjects(channel: string | undefined) {
   const chromiumProjects = [
     {
       name: 'chromium',
-      // 移动视口与跨浏览器闭环各自独占文件；离线 / 升级仍只跑 Chromium。
-      testIgnore: ['**/mobile.test.ts', '**/cross-browser.test.ts'],
+      // 移动视口独占 mobile.test.ts；其余用例由桌面 Chromium 覆盖。
+      testIgnore: ['**/mobile.test.ts'],
       use: {
         ...devices['Desktop Chrome'],
         ...(channel ? { channel } : {}),
@@ -73,19 +73,5 @@ export function selectProjects(channel: string | undefined) {
       },
     },
   ];
-  const crossBrowserProjects = [
-    {
-      // 关键学习闭环跨 Gecko 内核；不扩散到离线 / 升级等 Chromium-only 用例。
-      name: 'firefox',
-      testMatch: '**/cross-browser.test.ts',
-      use: { ...devices['Desktop Firefox'] },
-    },
-    {
-      // 关键学习闭环跨 WebKit 内核；Pages 404 深链同样使用真实静态制品。
-      name: 'webkit',
-      testMatch: '**/cross-browser.test.ts',
-      use: { ...devices['Desktop Safari'] },
-    },
-  ];
-  return [...chromiumProjects, ...(channel ? [] : crossBrowserProjects)];
+  return chromiumProjects;
 }

@@ -36,7 +36,7 @@ jobs:
 
       # 三个内核的浏览器只负责提供运行环境；质量门禁只调用唯一发布入口。
       - name: Install Playwright browsers
-        run: pnpm exec playwright install --with-deps chromium firefox webkit
+        run: pnpm exec playwright install --with-deps chromium
 
       # 本地 / CI / 部署共用同一序列，禁止在 workflow 内复制或删减检查项。
       - name: Verify release

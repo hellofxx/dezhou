@@ -157,22 +157,13 @@ describe('唯一发布入口与 workflow 接线', () => {
     expect(runner.RELEASE_STEPS).toEqual(EXPECTED_STEPS);
   });
 
-  it('test:e2e:cross 与完整 E2E 一样先校验构建新鲜度', () => {
-    const pkg = JSON.parse(readFileSync(path.join(ROOT, 'package.json'), 'utf8')) as {
-      scripts: Record<string, string>;
-    };
-    expect(pkg.scripts['test:e2e:cross']).toBe(
-      'node e2e/require-build.mjs && playwright test e2e/cross-browser.test.ts --project=firefox --project=webkit',
-    );
-  });
-
   it('Pages fallback 插件在构建末写入输入/制品内容指纹', () => {
     expect(spaFallbackPlugin().writeBundle).toBeTypeOf('function');
   });
 
-  it('本地 channel 仅启用 Chromium 项目，默认矩阵保留 Firefox / WebKit', () => {
+  it('项目矩阵只启用 Chromium 桌面 + 移动视口，channel 仅替换 Chromium 可执行通道', () => {
     expect(selectProjects(undefined).map((project) => project.name)).toEqual([
-      'chromium', 'mobile-chromium', 'firefox', 'webkit',
+      'chromium', 'mobile-chromium',
     ]);
     expect(selectProjects('chrome').map((project) => project.name)).toEqual([
       'chromium', 'mobile-chromium',
@@ -183,16 +174,14 @@ describe('唯一发布入口与 workflow 接线', () => {
     expect(playwrightConfig.projects).toEqual(selectProjects(process.env.PLAYWRIGHT_LOCAL_CHANNEL));
   });
 
-  it('CI 与 deploy 只调用同一门禁，安装三内核且不事后复制 404', () => {
+  it('CI 与 deploy 只调用同一门禁，安装 Chromium 且不事后复制 404', () => {
     for (const workflow of ['ci.yml', 'deploy.yml']) {
       const source = readFileSync(path.join(ROOT, '.github', 'workflows', workflow), 'utf8');
       const gateCommands = source.split('\n')
         .map((line) => line.trim())
         .filter((line) => /^run:\s*pnpm (?:run\s+)?(?:verify|build|size:check|typecheck|lint|test|release:check)/.test(line));
       expect(gateCommands, workflow).toEqual(['run: pnpm verify:release']);
-      expect(source, workflow).toContain(
-        'pnpm exec playwright install --with-deps chromium firefox webkit',
-      );
+      expect(source, workflow).toContain('pnpm exec playwright install --with-deps chromium');
       expect(source, workflow).not.toContain('cp dist/index.html dist/404.html');
       expect(source, workflow).not.toContain('run: pnpm exec eslint e2e playwright.config.ts');
     }

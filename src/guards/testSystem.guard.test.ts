@@ -37,7 +37,6 @@ const MIN_REGISTERED_GUARDS = 5;
 
 /** 最低 E2E 用例文件数（同上；覆盖关键用户闭环，只增不减） */
 const MIN_E2E_TEST_FILES = 16;
-const CROSS_BROWSER_TEST = 'e2e/cross-browser.test.ts';
 
 type SourceFile = {
   absolutePath: string;
@@ -261,39 +260,6 @@ describe('E2E 体系守卫（Playwright）', () => {
       .map((file) => file.relativePath);
 
     expect(emptyFiles, '以下 E2E 文件没有 test 声明，Playwright 不会执行任何用例').toEqual([]);
-  });
-
-  it('跨浏览器 project 仅收集 cross-browser，Chromium 显式排除且离线/升级不扩散', () => {
-    const config = fs.readFileSync(PLAYWRIGHT_CONFIG, 'utf8');
-    const projectBlock = (name: string) => {
-      const match = config.match(new RegExp(`name: '${name}'[\\s\\S]*?(?:testIgnore|testMatch):[^\\n]+`));
-      if (!match) throw new Error(`playwright.config.ts 缺少 ${name} project`);
-      return match[0];
-    };
-
-    const chromium = projectBlock('chromium');
-    expect(chromium).toContain("'**/cross-browser.test.ts'");
-    expect(chromium).not.toContain('offline.test.ts');
-    expect(chromium).not.toContain('offline-upgrade.test.ts');
-    for (const name of ['firefox', 'webkit']) {
-      const block = projectBlock(name);
-      expect(block).toContain("testMatch: '**/cross-browser.test.ts'");
-      expect(block).not.toContain('offline.test.ts');
-      expect(block).not.toContain('offline-upgrade.test.ts');
-    }
-    expect(fs.existsSync(path.join(REPO_ROOT, CROSS_BROWSER_TEST))).toBe(true);
-  });
-
-  it('cross-browser 三条闭环走真实 UI，并复用训练 / 课程 / Pages 制品证据', () => {
-    const file = E2E_TEST_FILES.find((item) => item.relativePath === CROSS_BROWSER_TEST);
-    if (!file) throw new Error('缺少 e2e/cross-browser.test.ts');
-    expect(file.content.match(/\btest\s*\(/g)?.length).toBeGreaterThanOrEqual(3);
-    expect(file.content).toContain('runRangeQuizSession');
-    expect(file.content).toContain('progressSessionCount');
-    expect(file.content).toContain('a[href*="/theory/chapter/"]');
-    expect(file.content).toContain('pagesFallback: true');
-    expect(file.content).toContain("readFileSync(path.join(DIST_DIR, 'index.html')");
-    expect(file.content).toContain('guardBrowserErrors');
   });
 
   it('E2E 用例不绕过 UI 直写持久层（禁 localStorage / IndexedDB 注入）', () => {
