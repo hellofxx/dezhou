@@ -146,7 +146,7 @@ describe('useOddsLearningRecorder（统一逐题学习入口）', () => {
 
   beforeEach(() => resetProgress());
 
-  it('一次调用同时写 math ELO、SRS 与情绪计数', () => {
+  it('答对：写 math ELO 与情绪计数，不创建 SRS 项', () => {
     const { result } = renderHook(() => useOddsLearningRecorder());
     const before = standardElo();
 
@@ -158,6 +158,21 @@ describe('useOddsLearningRecorder（统一逐题学习入口）', () => {
     expect(after.gamesPlayed).toBe(before.gamesPlayed + 1);
     expect(useProgressStore.getState().emotion.dailyQuestionsAnswered).toBe(1);
     expect(useProgressStore.getState().emotion.dailyCorrect).toBe(1);
+    expect(useProgressStore.getState().reviewItems).toEqual([]);
+  });
+
+  it('答错：一次调用同时写 math ELO、SRS 与情绪计数', () => {
+    const { result } = renderHook(() => useOddsLearningRecorder());
+    const before = standardElo();
+
+    act(() => result.current(question, false, 1000, nextAnswerKey()));
+
+    const after = standardElo();
+    expect(after.math).toBeLessThan(before.math);
+    expect(after.preflop).toBe(DEFAULT_ELO.preflop);
+    expect(after.gamesPlayed).toBe(before.gamesPlayed + 1);
+    expect(useProgressStore.getState().emotion.dailyQuestionsAnswered).toBe(1);
+    expect(useProgressStore.getState().emotion.dailyCorrect).toBe(0);
 
     const items = useProgressStore.getState().reviewItems;
     expect(items).toHaveLength(1);
@@ -165,7 +180,7 @@ describe('useOddsLearningRecorder（统一逐题学习入口）', () => {
       id: `odds:${question.id}`,
       category: 'odds',
       label: question.scenario,
-      repetitions: 1,
+      repetitions: 0,
       interval: 1,
       metadata: {
         front: question.question,
@@ -211,7 +226,7 @@ describe('useOddsLearningRecorder（统一逐题学习入口）', () => {
 
   it('同一题在新 answerKey 下原地更新 SRS，不产生重复复习项', () => {
     const { result } = renderHook(() => useOddsLearningRecorder());
-    act(() => result.current(question, true, 1000, nextAnswerKey()));
+    act(() => result.current(question, false, 1000, nextAnswerKey()));
     const afterFirst = useProgressStore.getState().reviewItems[0]!;
 
     act(() => result.current(question, false, 1000, nextAnswerKey()));
@@ -227,26 +242,26 @@ describe('useOddsLearningRecorder（统一逐题学习入口）', () => {
     const key = nextAnswerKey();
 
     act(() => {
-      result.current(question, true, 1000, key);
-      result.current(question, true, 1000, key);
+      result.current(question, false, 1000, key);
+      result.current(question, false, 1000, key);
     });
 
     expect(standardElo().gamesPlayed).toBe(1);
     expect(useProgressStore.getState().emotion.dailyQuestionsAnswered).toBe(1);
     expect(useProgressStore.getState().reviewItems).toHaveLength(1);
-    expect(useProgressStore.getState().reviewItems[0]!.repetitions).toBe(1);
+    expect(useProgressStore.getState().reviewItems[0]!.repetitions).toBe(0);
   });
 
-  it('快答（<5s）比慢答（≥5s）获得更高 SRS 质量分', () => {
+  it('训练错题统一 quality 1：快答与慢答的 SRS 调度结果一致', () => {
     const { result } = renderHook(() => useOddsLearningRecorder());
-    act(() => result.current(question, true, 1000, nextAnswerKey()));
+    act(() => result.current(question, false, 1000, nextAnswerKey()));
     const fastEase = useProgressStore.getState().reviewItems[0]!.easeFactor;
 
     act(() => resetProgress());
-    act(() => result.current(question, true, 6000, nextAnswerKey()));
+    act(() => result.current(question, false, 6000, nextAnswerKey()));
     const slowEase = useProgressStore.getState().reviewItems[0]!.easeFactor;
 
-    expect(fastEase).toBeGreaterThan(slowEase);
+    expect(fastEase).toBe(slowEase);
   });
 
   it('连续答错累计情绪计数并触发降级，答对后清零', () => {

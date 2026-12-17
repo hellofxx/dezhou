@@ -19,7 +19,12 @@ import { transitionStandard } from '@/shared/utils/motion';
 import { useProgressStore } from '../../store';
 import { progressCommands } from '../../api';
 import type { ReviewItem } from '@/shared/utils/spacedRepetition';
-import { processReview, getTodayReviewItems, FAST_ANSWER_SECONDS } from '@/shared/utils/spacedRepetition';
+import {
+  processReview,
+  getTodayReviewItems,
+  FAST_ANSWER_SECONDS,
+  markReviewItemReviewedToday,
+} from '@/shared/utils/spacedRepetition';
 import { useEnsureReviewSourceI18n } from './useEnsureReviewSourceI18n';
 
 interface ReviewSessionProps {
@@ -117,7 +122,7 @@ export default function ReviewSession({ open, onOpenChange, initialItems }: Revi
       // quality 评分：答对+快→5，答对→4，答错→1（自评"记得"=5，"不记得"=1）
       // PROG-04：5000ms（5 秒）快速作答阈值命名化，避免魔法数字
       const quality = isCorrect ? (timeTakenMs < QUICK_ANSWER_MS ? 5 : 4) : 1;
-      const updated = processReview(currentItem, quality);
+      const updated = markReviewItemReviewedToday(processReview(currentItem, quality));
       recordLearningAnswer({
         action: 'review', answerKey: `${reviewSessionId}:${sessionGenerationRef.current}:${currentItem.id}`,
         isCorrect, timeTakenMs, reviewItem: updated,

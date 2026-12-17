@@ -244,7 +244,9 @@
   },
   "practice": {
     "reviewBanner": "Wrong answers detected. Review the theory before continuing.",
-    "reviewAction": "Back to review"
+    "reviewAction": "Back to review",
+    "srsLabel": "Practice drill · {{position}} · {{hand}}",
+    "srsFront": "{{position}}, hand {{hand}}, pot {{pot}}BB. Choose the best action."
   },
   "lessons_new": {
     "l3-3bet-postflop": "3-bet Pot Postflop Strategy",

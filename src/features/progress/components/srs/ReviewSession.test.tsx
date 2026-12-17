@@ -135,6 +135,7 @@ describe('ReviewSession 多选题模式', () => {
     const updated = storedItem('mc-1');
     expect(updated?.repetitions).toBe(1);
     expect(updated?.nextReviewDate).not.toBe('2026-01-01');
+    expect(updated?.metadata?.lastReviewedOn).toBe(getTodayString());
     expect(recordLearningAnswer).toHaveBeenCalledWith(expect.objectContaining({
       action: 'review',
       isCorrect: true,

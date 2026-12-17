@@ -201,11 +201,20 @@ describe('useGtoLearningRecorder（postflop 维度）', () => {
 describe('useGtoLearningRecorder（复习项）', () => {
   beforeEach(resetProgress);
 
-  it('首次答题新建复习项：稳定 id + 静态 key 载荷 + quality 5', () => {
+  it('训练答对不新建复习项', () => {
     const scenario = getEasyGTOScenario(0);
     const { result } = renderHook(() => useGtoLearningRecorder());
 
-    act(() => result.current(scenario, true, 1000, 'srs-new'));
+    act(() => result.current(scenario, true, 1000, 'srs-correct'));
+
+    expect(useProgressStore.getState().reviewItems).toEqual([]);
+  });
+
+  it('首次答错新建复习项：稳定 id + 静态 key 载荷 + quality 1', () => {
+    const scenario = getEasyGTOScenario(0);
+    const { result } = renderHook(() => useGtoLearningRecorder());
+
+    act(() => result.current(scenario, false, 1000, 'srs-new'));
 
     const items = useProgressStore.getState().reviewItems;
     expect(items).toHaveLength(1);
@@ -217,31 +226,49 @@ describe('useGtoLearningRecorder（复习项）', () => {
     expect(item.metadata?.front).toBe('gto.review.front');
     expect(item.metadata?.back).toBe('gto.review.back.raise');
     expect(item.metadata?.params).toMatchObject({ position: 'BTN', hand: 'AA', amount: 2.5 });
-    // 快答（<5s）+ 最优 → quality 5 → 连对计数 1
-    expect(item.repetitions).toBe(1);
+    // 答错 → quality 1 → 连对计数 0，easeFactor 下调
+    expect(item.repetitions).toBe(0);
+    expect(item.easeFactor).toBeLessThan(2.5);
   });
 
-  it('同一 spot + 手牌再次答题时原地推进已有复习项（不重复新增）', () => {
+  it('同一 spot + 手牌再次答错时原地更新已有复习项（不重复新增）', () => {
     const scenario = getEasyGTOScenario(0);
-    // upsertReviewItem 的既有契约：命中同 id 时复用原项（label / metadata 保留），仅推进调度
+    // upsertReviewItem 的既有契约：命中同 id 时复用原项（label / metadata 保留），仅更新调度
+    const existing = createReviewItem('gto:btn_open:AA', 'gto.review.label', 'gto', {
+      front: 'gto.review.front',
+      back: 'gto.review.back.raise',
+      source: 'gto',
+    });
     useProgressStore.setState({
-      reviewItems: [
-        createReviewItem('gto:btn_open:AA', 'gto.review.label', 'gto', {
-          front: 'gto.review.front',
-          back: 'gto.review.back.raise',
-          source: 'gto',
-        }),
-      ],
+      reviewItems: [{ ...existing, repetitions: 2 }],
     });
     const { result } = renderHook(() => useGtoLearningRecorder());
 
-    act(() => result.current(scenario, true, 1000, 'srs-existing'));
+    act(() => result.current(scenario, false, 1000, 'srs-existing'));
 
     const items = useProgressStore.getState().reviewItems;
     expect(items).toHaveLength(1);
     expect(items[0]!.repetitions).toBe(1);
     expect(items[0]!.lastReviewedAt).toBeTypeOf('number');
     expect(items[0]!.metadata?.back).toBe('gto.review.back.raise');
+    expect(items[0]!.easeFactor).toBeLessThan(existing.easeFactor);
+  });
+
+  it('训练答对不推进已有复习项', () => {
+    const scenario = getEasyGTOScenario(0);
+    const existing = createReviewItem('gto:btn_open:AA', 'gto.review.label', 'gto', {
+      front: 'gto.review.front',
+      back: 'gto.review.back.raise',
+      source: 'gto',
+    });
+    useProgressStore.setState({ reviewItems: [existing] });
+    const { result } = renderHook(() => useGtoLearningRecorder());
+
+    act(() => result.current(scenario, true, 1000, 'srs-existing-correct'));
+
+    const items = useProgressStore.getState().reviewItems;
+    expect(items).toHaveLength(1);
+    expect(items[0]).toEqual(existing);
   });
 });
 

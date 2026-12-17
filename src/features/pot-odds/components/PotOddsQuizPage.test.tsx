@@ -255,7 +255,7 @@ describe('PotOddsQuizPage 初始渲染与选项排序', () => {
 });
 
 describe('PotOddsQuizPage 答题反馈与三处同步', () => {
-  it('同 tick 双击只触发一次 ELO/SRS/Emotion，切题后重新解锁', async () => {
+  it('同 tick 双击只触发一次 ELO/Emotion，答对不写 SRS，切题后重新解锁', async () => {
     const recordLearningAnswer = vi.spyOn(progressCommands, 'recordLearningAnswer');
     const { container } = renderQuiz();
     const q1 = QUIZ_QUESTIONS[0]!;
@@ -276,7 +276,7 @@ describe('PotOddsQuizPage 答题反馈与三处同步', () => {
       isCorrect: true,
       eloDimension: 'math',
     });
-    expect(useProgressStore.getState().reviewItems[0]!.repetitions).toBe(1);
+    expect(useProgressStore.getState().reviewItems).toEqual([]);
 
     fireEvent.click(getButton(container, '下一题'));
     const q2 = QUIZ_QUESTIONS[1]!;
@@ -292,7 +292,7 @@ describe('PotOddsQuizPage 答题反馈与三处同步', () => {
     });
   });
 
-  it('答对：显示正确反馈与最优评级，并同步 ELO(math) / SRS / Emotion', async () => {
+  it('答对：显示正确反馈与最优评级，并同步 ELO(math) / Emotion，不写 SRS', async () => {
     const { container } = renderQuiz();
     const q1 = QUIZ_QUESTIONS[0]!;
     expect(mathElo()).toBe(DEFAULT_ELO.math);
@@ -307,10 +307,7 @@ describe('PotOddsQuizPage 答题反馈与三处同步', () => {
     expect(screen.queryByText('相关课程')).toBeNull();
 
     expect(mathElo()).toBeGreaterThan(DEFAULT_ELO.math);
-    const reviewItems = useProgressStore.getState().reviewItems;
-    expect(reviewItems).toHaveLength(1);
-    expect(reviewItems[0]!.id).toBe(`odds:${q1.id}`);
-    expect(reviewItems[0]!.label).toBe(q1.scenario);
+    expect(useProgressStore.getState().reviewItems).toEqual([]);
 
     const emotion = useProgressStore.getState().emotion;
     expect(emotion.dailyQuestionsAnswered).toBe(1);

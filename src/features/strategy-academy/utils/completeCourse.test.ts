@@ -2,7 +2,6 @@ import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { createLocalStorageStub } from '@/shared/utils/localStorageStub';
 import type { Lesson } from '../types';
 import type { TrainingRecord } from '@/shared/types/training';
-import { lessonTitleKey } from './titleKeys';
 
 /**
  * completeCourse 的 SRS 入队契约用例（PRD §12.4.3「复习/回忆类状态必须存 i18n key」）。
@@ -45,44 +44,37 @@ beforeEach(() => {
   vi.stubGlobal('window', { localStorage: storageStub });
 });
 
-describe('completeCourse 复习项 label 语言中立', () => {
-  it('quiz 完成后入队的 label 为 academy.lessonTitle.<id>，而非中文原文', async () => {
+describe('completeCourse：不再创建课时级复习项', () => {
+  // 首次动态 import 会串起 store / progress / completeCourse 多个模块；并发 verify 下 5s 偶发不够。
+  it('quiz 完成（无错题）不创建课时级复习项', async () => {
     const { completeCourse, useProgressStore } = await loadStores();
+    useProgressStore.setState({ reviewItems: [] });
     const lesson = makeLesson();
 
     completeCourse({ lessonId: lesson.id, score: 80, mode: 'quiz', lesson, totalQuestions: 1 });
 
-    const item = useProgressStore.getState().reviewItems.find((r) => r.id === lesson.id);
-    expect(item).toBeDefined();
-    expect(item!.label).toBe(lessonTitleKey(lesson.id));
-    expect(item!.label).toBe('academy.lessonTitle.l3-cbet');
-    // 关键断言：不得与数据层中文原文同值（英文界面会原样回显）
-    expect(item!.label).not.toBe(lesson.title);
-    expect(item!.label).not.toMatch(/[一-鿿]/);
-    expect(item!.category).toBe('strategy');
-  });
+    expect(useProgressStore.getState().reviewItems).toEqual([]);
+  }, 20_000);
 
-  it('高分复习项保留 interval 3 天调整，且 label 仍为 key', async () => {
+  it('高分（≥90）也不再创建课时级复习项', async () => {
     const { completeCourse, useProgressStore } = await loadStores();
+    useProgressStore.setState({ reviewItems: [] });
     const lesson = makeLesson({ id: 'l4-mdf', title: '最小防御频率 (MDF)' });
 
     completeCourse({ lessonId: lesson.id, score: 95, mode: 'quiz', lesson, totalQuestions: 1 });
 
-    const item = useProgressStore.getState().reviewItems.find((r) => r.id === lesson.id);
-    expect(item!.label).toBe('academy.lessonTitle.l4-mdf');
-    expect(item!.interval).toBe(3);
+    expect(useProgressStore.getState().reviewItems).toEqual([]);
   });
 
-  it('同一课程重复完成不重复入队（addReviewItem 幂等，label 保持 key 形态）', async () => {
+  it('同一课程重复完成也不创建课时级复习项', async () => {
     const { completeCourse, useProgressStore } = await loadStores();
+    useProgressStore.setState({ reviewItems: [] });
     const lesson = makeLesson({ id: 'l2-squeeze', title: 'Squeeze Play' });
 
     completeCourse({ lessonId: lesson.id, score: 60, mode: 'quiz', lesson, totalQuestions: 1 });
     completeCourse({ lessonId: lesson.id, score: 90, mode: 'quiz', lesson, totalQuestions: 1 });
 
-    const items = useProgressStore.getState().reviewItems.filter((r) => r.id === lesson.id);
-    expect(items).toHaveLength(1);
-    expect(items[0]!.label).toBe('academy.lessonTitle.l2-squeeze');
+    expect(useProgressStore.getState().reviewItems).toEqual([]);
   });
 });
 
@@ -119,7 +111,7 @@ describe('completeCourse：题级 SRS 与尝试记录（P0 学习闭环）', () 
     expect(item!.metadata?.back).toBe('academy.lessonQuiz.q2.explanation');
     expect(item!.metadata?.route).toBe(`/lesson/${lesson.id}`);
     expect(item!.category).toBe('strategy');
-    // 有错题时不重复建课时级复习项（避免与题级条目重叠）
+    // 有错题时只建题级复习项
     expect(useProgressStore.getState().reviewItems.some((r) => r.id === lesson.id)).toBe(false);
   });
 
@@ -132,7 +124,7 @@ describe('completeCourse：题级 SRS 与尝试记录（P0 学习闭环）', () 
     expect(useProgressStore.getState().reviewItems.some((r) => r.id.startsWith('strategy:'))).toBe(false);
   });
 
-  it('满分（无错题）与 Drill 完成仍保留课时级复习项', async () => {
+  it('满分（无错题）与 Drill 完成不再创建课时级复习项', async () => {
     const { completeCourse, useProgressStore } = await loadStores();
     const lesson = makeLesson({ quiz });
 
@@ -147,8 +139,9 @@ describe('completeCourse：题级 SRS 与尝试记录（P0 学习闭环）', () 
     });
 
     const ids = useProgressStore.getState().reviewItems.map((item) => item.id);
-    expect(ids).toContain(lesson.id);
-    expect(ids).toContain('drill-outs');
+    expect(ids).not.toContain(lesson.id);
+    expect(ids).not.toContain('drill-outs');
+    expect(ids).toEqual([]);
   });
 
   it('首考与重复完成分别标记 course-first/course-practice，并保留本次错题复习项', async () => {

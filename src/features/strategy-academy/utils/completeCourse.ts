@@ -3,19 +3,17 @@
  *
  * 封装 handleDrillComplete / handleQuizComplete 的公共逻辑：
  * recordQuizScore → completeLesson → recordLessonAttempt
- * → completeLearning → 题级/课时级 SRS
+ * → completeLearning → 题级 SRS
  *
  * P0 学习闭环口径（TDD §5.8）：
  * - 每次作答（含重考）都写 attempts 与训练日（Streak 口径不变），并照常 emit 训练事件；
  * - 题级 SRS：本次答错的题逐条入队（`strategy:<questionId>`，回链所属课时）；
- * - 课时级复习项只保留给「满分（无错题）」或 Drill 课，避免与题级重复占用人注意力。
+ * - 不再创建课时级复习项（满分 / Drill 均不例外）。
  */
 import { useAcademyStore } from '../store';
 import { progressCommands } from '@/features/progress/api';
 import type { TrainingRecord } from '@/shared/types/training';
 import type { ReviewItem } from '@/shared/utils/spacedRepetition';
-import { createReviewItem, toLocalDateString } from '@/shared/utils/spacedRepetition';
-import { lessonTitleKey } from './titleKeys';
 import { buildStrategyQuestionReviewItems } from './strategySrs';
 import type { Lesson } from '../types';
 import type { DrillResult } from '../components/drills/types';
@@ -27,11 +25,11 @@ export interface CompleteCourseParams {
   score: number;
   /** 完成模式 */
   mode: 'drill' | 'quiz';
-  /** 课程对象（可选；用于 quiz 题库过滤与课时级复习项创建） */
+  /** 课程对象（可选；用于 quiz 题库过滤） */
   lesson?: Lesson;
   /** Drill 结果（仅 drill 模式需要） */
   drillResult?: DrillResult;
-  /** 本次答错的题 id（quiz 模式；缺省视为未上报，按满分口径保留课时级复习项） */
+  /** 本次答错的题 id（quiz 模式；缺省视为未上报） */
   wrongQuestionIds?: string[];
   /** 本次实际答题量与答对数（缺省按分数与题量推算） */
   correctCount?: number;
@@ -84,20 +82,6 @@ export function completeCourse(params: CompleteCourseParams): void {
   // 题级 SRS：本次答错的每一道题一条复习项（id = strategy:<questionId>）
   if (lesson && wrongIds.length > 0) {
     reviewItems.push(...buildStrategyQuestionReviewItems(lesson.id, lesson.quiz, wrongIds));
-  }
-
-  // 课时级复习项：仅满分（无错题）或 Drill 课保留，避免与题级条目重复
-  if (lesson && (mode === 'drill' || wrongIds.length === 0)) {
-    // label 存 i18n key（academy.lessonTitle.<id>）而非中文原文：复习队列渲染 t(item.label)，
-    // 存原文会让英文界面回显中文（契约见 AGENTS.md / PRD §12.4.3「复习态必须存 key」）
-    const reviewItem = createReviewItem(lesson.id, lessonTitleKey(lesson.id), 'strategy');
-    if (score >= 90) {
-      reviewItem.interval = 3;
-      const date = new Date();
-      date.setDate(date.getDate() + 3);
-      reviewItem.nextReviewDate = toLocalDateString(date);
-    }
-    reviewItems.push(reviewItem);
   }
 
   progressCommands.completeLearning({

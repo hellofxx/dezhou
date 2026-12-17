@@ -51,7 +51,7 @@ describe('useQuizEngine SRS 复合键', () => {
 
   it('同一位置和手牌跨动作类型不覆盖，metadata.params 同步动作', () => {
     const { result } = renderHook(() => useQuizEngine());
-    act(() => result.current.recordAnswer(question, true, 1000));
+    act(() => result.current.recordAnswer(question, false, 1000));
 
     act(() => {
       useRangeTrainerStore.setState({
@@ -60,7 +60,7 @@ describe('useQuizEngine SRS 复合键', () => {
     });
     act(() => result.current.recordAnswer(
       { ...question, correctAction: 'raise', context: 'BB 3bet' },
-      true,
+      false,
       1000,
     ));
 
@@ -80,12 +80,12 @@ describe('useQuizEngine SRS 复合键', () => {
 
   it('同一位置和手牌跨变体不覆盖，metadata.params 同步变体', () => {
     const { result } = renderHook(() => useQuizEngine());
-    act(() => result.current.recordAnswer(question, true, 1000));
+    act(() => result.current.recordAnswer(question, false, 1000));
 
     act(() => {
       useRangeTrainerStore.setState({ gameVariant: 'short-deck' });
     });
-    act(() => result.current.recordAnswer(question, true, 1000));
+    act(() => result.current.recordAnswer(question, false, 1000));
 
     const items = useProgressStore.getState().reviewItems;
     expect(items.map((item) => item.id)).toEqual([
@@ -95,19 +95,22 @@ describe('useQuizEngine SRS 复合键', () => {
     expect(items[1]?.metadata?.params?.variant).toBe('short-deck');
   });
 
-  it('复合键完全相同时原地推进已有复习项', () => {
+  it('复合键完全相同时原地更新已有复习项', () => {
     const { result } = renderHook(() => useQuizEngine());
-    act(() => result.current.recordAnswer(question, true, 1000));
+    act(() => result.current.recordAnswer(question, false, 1000));
+    const afterFirst = useProgressStore.getState().reviewItems[0]!;
     act(() => {
       useRangeTrainerStore.setState((state) => ({
         quizState: { ...state.quizState, questionStartTime: state.quizState.questionStartTime + 1 },
       }));
     });
-    act(() => result.current.recordAnswer(question, true, 1000));
+    act(() => result.current.recordAnswer(question, false, 1000));
 
     const items = useProgressStore.getState().reviewItems;
     expect(items).toHaveLength(1);
-    expect(items[0]?.repetitions).toBe(2);
+    expect(items[0]?.id).toBe(afterFirst.id);
+    expect(items[0]?.repetitions).toBe(0);
+    expect(items[0]?.easeFactor).toBeLessThan(afterFirst.easeFactor);
   });
 
   it.each([
@@ -124,7 +127,7 @@ describe('useQuizEngine SRS 复合键', () => {
     }));
     const { result } = renderHook(() => useQuizEngine());
 
-    act(() => result.current.recordAnswer(question, true, 1000));
+    act(() => result.current.recordAnswer(question, false, 1000));
 
     expect(useProgressStore.getState().reviewItems[0]?.metadata?.difficulty).toBe(difficulty);
   });
@@ -139,12 +142,12 @@ describe('useQuizEngine SRS 复合键', () => {
     }));
     const { result } = renderHook(() => useQuizEngine());
 
-    act(() => result.current.recordAnswer(question, true, 1000));
+    act(() => result.current.recordAnswer(question, false, 1000));
 
     expect(useProgressStore.getState().reviewItems[0]?.metadata?.difficulty).toBe('advanced');
   });
 
-  it('legacy 复习项仍按原复合键推进，不补写或猜测 difficulty', () => {
+  it('legacy 复习项仍按原复合键更新错题，不补写或猜测 difficulty', () => {
     const legacy = createReviewItem(
       'range:standard:call-vs-raise:BB:AA',
       'legacy range item',
@@ -154,12 +157,38 @@ describe('useQuizEngine SRS 复合键', () => {
     useProgressStore.setState({ reviewItems: [legacy] });
     const { result } = renderHook(() => useQuizEngine());
 
-    act(() => result.current.recordAnswer(question, true, 1000));
+    act(() => result.current.recordAnswer(question, false, 1000));
 
     const updated = useProgressStore.getState().reviewItems[0]!;
     expect(updated.id).toBe(legacy.id);
-    expect(updated.repetitions).toBe(legacy.repetitions + 1);
+    expect(updated.repetitions).toBe(0);
+    expect(updated.easeFactor).toBeLessThan(legacy.easeFactor);
+    expect(updated.lastReviewedAt).toBeTypeOf('number');
     expect(updated.metadata).toEqual(legacy.metadata);
     expect(updated.metadata?.difficulty).toBeUndefined();
+  });
+
+  it('训练答对：不新建 SRS，也不推进已有复习项', () => {
+    const { result } = renderHook(() => useQuizEngine());
+    act(() => result.current.recordAnswer(question, true, 1000));
+    expect(useProgressStore.getState().reviewItems).toEqual([]);
+
+    const legacy = createReviewItem(
+      'range:standard:call-vs-raise:BB:AA',
+      'legacy range item',
+      'range',
+      { front: 'rangeTrainer.srs.howToAct', back: 'call' },
+    );
+    useProgressStore.setState({ reviewItems: [legacy] });
+    act(() => {
+      useRangeTrainerStore.setState((state) => ({
+        quizState: { ...state.quizState, questionStartTime: state.quizState.questionStartTime + 1 },
+      }));
+    });
+    act(() => result.current.recordAnswer(question, true, 1000));
+
+    const items = useProgressStore.getState().reviewItems;
+    expect(items).toHaveLength(1);
+    expect(items[0]).toEqual(legacy);
   });
 });

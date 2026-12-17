@@ -321,13 +321,15 @@ describe('TrainingSession 会话流程', () => {
     renderSession();
 
     const correct = quizState().questions[0]!.correctAction;
-    const button = findButtonByText(container, correct === 'fold' ? 'Fold' : correct === 'call' ? 'Call' : 'Raise');
+    const wrongAction = correct === 'fold' ? 'call' : 'fold';
+    const button = findButtonByText(container, wrongAction === 'call' ? 'Call' : 'Fold');
     act(() => {
       button.dispatchEvent(new MouseEvent('click', { bubbles: true }));
       button.dispatchEvent(new MouseEvent('click', { bubbles: true }));
     });
 
-    expect(quizState().answers[0]).toBe(correct);
+    expect(quizState().answers[0]).toBe(wrongAction);
+    expect(quizState().isCorrect[0]).toBe(false);
     expect(progress().eloByVariant.standard.gamesPlayed).toBe(1);
     expect(progress().reviewItems).toHaveLength(1);
     expect(progress().emotion.dailyQuestionsAnswered).toBe(1);
@@ -369,6 +371,7 @@ describe('TrainingSession 会话流程', () => {
 
     answerCorrect();
     expect(quizState().isCorrect[0]).toBe(true);
+    expect(progress().reviewItems).toHaveLength(0);
 
     act(() => {
       vi.advanceTimersByTime(1600);

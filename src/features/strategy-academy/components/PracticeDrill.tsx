@@ -35,6 +35,7 @@ import { DifficultyStairChart, type DifficultyChange } from './DifficultyStairCh
 import { DrillResultView } from './drills/DrillResultView';
 import { DrillProgressHeader } from './drills/DrillProgressHeader';
 import { ReviewScenarioCard } from './ReviewScenarioCard';
+import { recordPracticeDrillWrongAnswerToSrs } from '../utils/practiceDrillSrs';
 
 export type DrillMode = 'normal' | 'pressure';
 
@@ -225,6 +226,7 @@ export function PracticeDrillComponent({ drill, lessonId, mode = 'normal', onCom
   const { t } = useTranslation();
   const { adaptiveConfig, recordPracticeResult, recentPracticeResults } = useAcademyStore();
   const settings = useProgressState((s) => s.settings);
+  const reviewItems = useProgressState((s) => s.reviewItems);
   // P0 学习闭环：每题经统一入口写 ELO 与情绪计数。
   const recordLearningAnswer = progressCommands.recordLearningAnswer;
 
@@ -349,6 +351,9 @@ export function PracticeDrillComponent({ drill, lessonId, mode = 'normal', onCom
 
       // 记录自适应难度窗口（不写能力评估）；ELO 与情绪由统一学习入口编排。
       recordPracticeResult({ isCorrect: gradedCorrect, timeTaken: elapsed, difficulty: questionDifficulty });
+      const reviewItem = recordPracticeDrillWrongAnswerToSrs({
+        question: currentQuestion, questions: drill.questions, lessonId, isCorrect: gradedCorrect, elapsedMs: elapsed * 1000, reviewItems,
+      });
       recordLearningAnswer({
         action: 'training',
         answerKey: `${lessonId}:${drill.id}:${practiceId}:${currentIndex}:${currentQuestion?.id ?? 'unknown'}`,
@@ -356,6 +361,7 @@ export function PracticeDrillComponent({ drill, lessonId, mode = 'normal', onCom
         timeTakenMs: elapsed * 1000,
         eloDimension: getLessonMeta(currentQuestion?.relatedLessonId ?? lessonId).eloDimension,
         difficulty: getQuestionEloDifficulty(questionDifficulty),
+        reviewItem,
       });
 
       if (gradedCorrect) {
@@ -397,7 +403,7 @@ export function PracticeDrillComponent({ drill, lessonId, mode = 'normal', onCom
         checkDifficultyAdjustment(recentResults);
       }
     },
-    [isAnswered, currentQuestion, times, currentIndex, adaptive, recordPracticeResult, checkDifficultyAdjustment, initSound, timeLimit, consecutiveWrong, isPressure, recordLearningAnswer, lessonId, drill.id, practiceId]
+    [isAnswered, currentQuestion, times, currentIndex, adaptive, recordPracticeResult, checkDifficultyAdjustment, initSound, timeLimit, consecutiveWrong, isPressure, recordLearningAnswer, lessonId, drill.id, drill.questions, practiceId, reviewItems]
   );
 
   // 超时处理（P1E-13: 系统代选仅用于展示，判分强制计错 — 见 handleSelect 的 gradedCorrect）

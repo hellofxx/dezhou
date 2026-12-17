@@ -41,6 +41,7 @@ describe('quickDrillSrs（专批 B）', () => {
     expect(updated).toHaveLength(1);
     expect(updated[0]!.id).toBe('lesson-1');
     expect(updated[0]!.repetitions).toBe(item.repetitions + 1);
+    expect(updated[0]!.metadata?.lastReviewedOn).toBe(today);
     // YYYY-MM-DD 字典序即时间序：推进后必须晚于今天（闭环生效）
     expect(updated[0]!.nextReviewDate > today).toBe(true);
   });

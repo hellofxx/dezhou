@@ -184,7 +184,7 @@ describe('GTOSessionPage 单步场景', () => {
     expect(screen.getByRole('button', { name: 'Fold' })).toBeTruthy();
   });
 
-  it('答题后展示五级反馈、记录 ELO/SRS/Emotion，按钮文案为训练结果', () => {
+  it('答对：展示五级反馈、记录 ELO/Emotion，不写 SRS，按钮文案为训练结果', () => {
     const before = progress().eloByVariant.standard;
     const { container } = renderPage();
 
@@ -195,13 +195,13 @@ describe('GTOSessionPage 单步场景', () => {
     expect(findButton(container, '训练结果')).toBeTruthy();
 
     expect(store().session!.decisions).toHaveLength(1);
-    expect(progress().reviewItems).toHaveLength(1);
+    expect(progress().reviewItems).toEqual([]);
     expect(progress().emotion.dailyQuestionsAnswered).toBe(1);
     expect(progress().eloByVariant.standard.gamesPlayed).toBe(before.gamesPlayed + 1);
     expect(progress().eloByVariant.standard.postflop).not.toBe(before.postflop);
   });
 
-  it('非最优决策展示错误反馈与「再做一题」入口（仍可继续）', () => {
+  it('非最优决策展示错误反馈与「再做一题」入口（仍可继续），并写入 SRS', () => {
     store().startSession([makeScenario('suboptimal', [RAISE_OPTIMAL])]);
     const { container } = renderPage();
 
@@ -209,6 +209,7 @@ describe('GTOSessionPage 单步场景', () => {
 
     expect(screen.getByText('决策错误')).toBeTruthy();
     expect(findButton(container, '再做一题')).toBeTruthy();
+    expect(progress().reviewItems).toHaveLength(1);
   });
 
   it('点击继续完成会话：发布 trainingEvents、记录连续训练并跳转结果页', () => {
@@ -263,10 +264,10 @@ describe('GTOSessionPage 标定与动作合法性', () => {
 
 describe('GTOSessionPage 多步场景', () => {
   it('首节点继续后切到下一节点，仅首节点记录 ELO/SRS/Emotion', () => {
-    store().startSession([makeScenario('multi', [FOLD_OPTIMAL, SECOND_NODE])]);
+    store().startSession([makeScenario('multi', [RAISE_OPTIMAL, SECOND_NODE])]);
     const { container } = renderPage();
 
-    expect(screen.getByText('fold-optimal-desc')).toBeTruthy();
+    expect(screen.getByText('raise-optimal-desc')).toBeTruthy();
 
     // 继续按钮仅在反馈态出现：先答题再看「下一步 →」
     fireEvent.click(screen.getByRole('button', { name: 'Fold' }));

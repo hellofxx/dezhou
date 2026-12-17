@@ -11,7 +11,11 @@
  * 间隔推进由 processReview（SM-2 简化版，1→3→7→14→30，答错重置 1 天）负责。
  */
 import type { ReviewItem } from '@/shared/utils/spacedRepetition';
-import { processReview, answerQuality } from '@/shared/utils/spacedRepetition';
+import {
+  processReview,
+  answerQuality,
+  markReviewItemReviewedToday,
+} from '@/shared/utils/spacedRepetition';
 import type { PracticeAnswerDetail } from '../types';
 
 /** 复习题 PracticeQuestion.id 前缀（见 quickDrillMix.reviewItemToPracticeQuestion） */
@@ -50,7 +54,9 @@ export function computeReviewWriteBacks(
     const itemId = ans.questionId.slice(REVIEW_QUESTION_PREFIX.length);
     const item = byId.get(itemId);
     if (!item) continue;
-    const next = processReview(item, reviewQualityFor(ans.isCorrect, ans.timeTaken));
+    const next = markReviewItemReviewedToday(
+      processReview(item, reviewQualityFor(ans.isCorrect, ans.timeTaken)),
+    );
     byId.set(itemId, next); // 同项多次作答时基于最新状态推进
     updated.push(next);
   }

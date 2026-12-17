@@ -43,12 +43,12 @@ describe('学习动作语义单源', () => {
     });
   });
 
-  it('普通训练会话的 ELO/SRS/情绪按题更新，完成时记录会话与训练日', () => {
+  it('普通训练会话的 ELO/情绪按题更新、仅错题写 SRS，完成时记录会话与训练日', () => {
     expect(LEARNING_ACTION_SEMANTICS.training).toEqual({
       record: true,
       trainingDay: true,
       elo: 'per-answer',
-      srs: 'per-answer',
+      srs: 'wrong-answers',
       emotion: 'per-answer',
     });
   });

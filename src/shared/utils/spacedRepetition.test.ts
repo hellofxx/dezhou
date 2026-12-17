@@ -7,6 +7,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
+  DAILY_REVIEW_LIMIT,
   FAST_ANSWER_SECONDS,
   answerQuality,
   createReviewItem,
@@ -14,6 +15,8 @@ import {
   getReviewStats,
   getTodayReviewItems,
   getTodayString,
+  isReviewItemGraduated,
+  markReviewItemReviewedToday,
   processReview,
   quizScoreToQuality,
   toLocalDateString,
@@ -167,6 +170,48 @@ describe('spacedRepetition — 复习队列筛选 / 统计', () => {
     expect(getDaysSinceLastReview(baseItem())).toBeNull();
     const twoAndHalfDaysAgo = NOW.getTime() - 2.5 * 86_400_000;
     expect(getDaysSinceLastReview(baseItem({ lastReviewedAt: twoAndHalfDaysAgo }))).toBe(2);
+  });
+
+  it('每日复习上限按 lastReviewedOn 当日计数扣减，达到上限返回空', () => {
+    const items = [
+      baseItem({ id: 'strategy:a' }),
+      baseItem({ id: 'strategy:b' }),
+      baseItem({ id: 'strategy:c' }),
+    ];
+    expect(getTodayReviewItems(items, 2).map((item) => item.id)).toEqual(['strategy:a', 'strategy:b']);
+    expect(DAILY_REVIEW_LIMIT).toBeGreaterThan(0);
+
+    const oneReviewed = items.map((item, index) =>
+      index === 0
+        ? { ...markReviewItemReviewedToday(item), nextReviewDate: '2025-01-16' }
+        : item,
+    );
+    expect(getTodayReviewItems(oneReviewed, 2).map((item) => item.id)).toEqual(['strategy:b']);
+    const full = items.slice(0, 1).map((item) => markReviewItemReviewedToday(item));
+    expect(getTodayReviewItems(full, 1)).toEqual([]);
+  });
+
+  it('做到 30 天档且连续 5 次正确的项掌握退出；reps 未达不退出', () => {
+    const graduated = baseItem({ id: 'strategy:grad', repetitions: 5, interval: 30 });
+    const learning = baseItem({ id: 'strategy:still', repetitions: 4, interval: 30 });
+    expect(isReviewItemGraduated(graduated)).toBe(true);
+    expect(isReviewItemGraduated(learning)).toBe(false);
+    expect(getTodayReviewItems([graduated, learning]).map((item) => item.id)).toEqual([
+      'strategy:still',
+    ]);
+  });
+
+  it('同到期日 / 同难度因子下，连续正确更少的先复习；标记复习不改调度字段', () => {
+    const many = baseItem({ id: 'strategy:many', repetitions: 3 });
+    const few = baseItem({ id: 'strategy:few', repetitions: 1 });
+    expect(getTodayReviewItems([many, few]).map((item) => item.id)).toEqual([
+      'strategy:few',
+      'strategy:many',
+    ]);
+    const marked = markReviewItemReviewedToday(few);
+    expect(marked.metadata?.lastReviewedOn).toBe('2025-01-15');
+    expect(marked.repetitions).toBe(few.repetitions);
+    expect(marked.nextReviewDate).toBe(few.nextReviewDate);
   });
 });
 

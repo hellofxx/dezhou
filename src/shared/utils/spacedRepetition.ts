@@ -26,6 +26,8 @@ export interface ReviewItemMetadata {
   params?: Record<string, string | number>;
   /** 题目难度；严格速训只接收匹配项，旧数据缺省时不得猜测 */
   difficulty?: 'beginner' | 'intermediate' | 'advanced';
+  /** 最近一次在到期复习队列中作答的本地日期（YYYY-MM-DD）；普通训练错题不写，用于每日复习上限。 */
+  lastReviewedOn?: string;
 }
 
 // 知识点复习项
@@ -47,6 +49,8 @@ const INTERVAL_SEQUENCE = [1, 3, 7, 14, 30];
 // 默认难度因子
 const DEFAULT_EASE_FACTOR = 2.5;
 const MIN_EASE_FACTOR = 1.3;
+/** 每日到期复习队列的批次上限（按 lastReviewedOn 当日计数，达到即停到今天结束）。 */
+export const DAILY_REVIEW_LIMIT = 20;
 
 /** 快答阈值（秒）：答对且用时低于该值视为"完美记忆"（quality 5）。
  * 单点事实源，供各 trainer SRS 记录器与 QuickDrill 复用，避免各处硬编码 5000ms。 */
@@ -148,18 +152,42 @@ export function processReview(item: ReviewItem, quality: number): ReviewItem {
  * @param items 所有复习项
  * @returns 今日需要复习的项目
  */
-export function getTodayReviewItems(items: ReviewItem[]): ReviewItem[] {
+export function getTodayReviewItems(
+  items: ReviewItem[],
+  dailyLimit: number = DAILY_REVIEW_LIMIT,
+): ReviewItem[] {
   const today = getTodayString();
+  const reviewedToday = items.filter((item) => item.metadata?.lastReviewedOn === today).length;
+  const remaining = Math.max(0, dailyLimit - reviewedToday);
+  if (remaining === 0) return [];
   return items
-    .filter((item) => item.nextReviewDate <= today)
+    .filter((item) => item.nextReviewDate <= today && !isReviewItemGraduated(item))
     .toSorted((a, b) => {
       // 按到期日期排序，最旧的优先
       if (a.nextReviewDate !== b.nextReviewDate) {
         return a.nextReviewDate.localeCompare(b.nextReviewDate);
       }
       // 同一天按难度因子排序，难的优先
-      return a.easeFactor - b.easeFactor;
-    });
+      if (a.easeFactor !== b.easeFactor) return a.easeFactor - b.easeFactor;
+      // 同期仍并列时连续正确更少的优先；id 作为确定性兜底
+      if (a.repetitions !== b.repetitions) return a.repetitions - b.repetitions;
+      return a.id.localeCompare(b.id);
+    })
+    .slice(0, remaining);
+}
+
+/** 掌握退出：走到 30 天档并完成 5 次连续正确后，不再进入到期队列；再次答错可自然回到学习中。 */
+export function isReviewItemGraduated(item: ReviewItem): boolean {
+  const lastInterval = INTERVAL_SEQUENCE[INTERVAL_SEQUENCE.length - 1]!;
+  return item.repetitions >= INTERVAL_SEQUENCE.length && item.interval >= lastInterval;
+}
+
+/** 标记一次"到期复习作答"（只由 ReviewSession / QuickDrill 复习回写调用），不修改调度参数。 */
+export function markReviewItemReviewedToday(item: ReviewItem, today: string = getTodayString()): ReviewItem {
+  return {
+    ...item,
+    metadata: { ...item.metadata, lastReviewedOn: today },
+  };
 }
 
 /**
@@ -298,9 +326,8 @@ export function getReviewStats(items: ReviewItem[]): {
   learning: number;    // 正在学习中
   dueToday: number;    // 今日待复习
 } {
-  const today = getTodayString();
   const mastered = items.filter((item) => item.interval >= 14).length;
-  const dueToday = items.filter((item) => item.nextReviewDate <= today).length;
+  const dueToday = getTodayReviewItems(items).length;
 
   return {
     total: items.length,

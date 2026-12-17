@@ -244,7 +244,9 @@
   },
   "practice": {
     "reviewBanner": "检测到连续答错，建议先复习相关理论再继续",
-    "reviewAction": "返回复习"
+    "reviewAction": "返回复习",
+    "srsLabel": "实战练习 · {{position}} · {{hand}}",
+    "srsFront": "{{position}} 位，手牌 {{hand}}，底池 {{pot}}BB。请选择最佳动作。"
   },
   "lessons_new": {
     "l3-3bet-postflop": "3-bet 底池的翻后策略",

@@ -26,22 +26,42 @@ function makeStore(reviewItems: ReviewItem[] = []) {
 }
 
 describe('recordLearningAnswerTask', () => {
-  it('普通训练逐题更新 ELO/Emotion/SRS', () => {
+  it('普通训练答对：更新 ELO/Emotion，不新建也不推进 SRS', () => {
+    const existing = makeReviewItem();
+    const store = makeStore([existing]);
+
+    recordLearningAnswerTask({
+      action: 'training',
+      answerKey: 'session-1:correct',
+      isCorrect: true,
+      timeTakenMs: 1000,
+      eloDimension: 'preflop',
+      difficulty: 0.4,
+      reviewItem: existing,
+    }, store);
+
+    expect(store.updateElo).toHaveBeenCalledWith('preflop', true, 0.4);
+    expect(store.recordAnswer).toHaveBeenCalledWith(true);
+    expect(store.addReviewItem).not.toHaveBeenCalled();
+    expect(store.updateReviewItem).not.toHaveBeenCalled();
+  });
+
+  it('普通训练错题：更新 ELO/Emotion 并新建 SRS 项', () => {
     const store = makeStore();
     const item = makeReviewItem();
 
     recordLearningAnswerTask({
       action: 'training',
-      answerKey: 'session-1:0',
-      isCorrect: true,
+      answerKey: 'session-1:wrong',
+      isCorrect: false,
       timeTakenMs: 1000,
       eloDimension: 'preflop',
       difficulty: 0.4,
       reviewItem: item,
     }, store);
 
-    expect(store.updateElo).toHaveBeenCalledWith('preflop', true, 0.4);
-    expect(store.recordAnswer).toHaveBeenCalledWith(true);
+    expect(store.updateElo).toHaveBeenCalledWith('preflop', false, 0.4);
+    expect(store.recordAnswer).toHaveBeenCalledWith(false);
     expect(store.addReviewItem).toHaveBeenCalledWith(item);
   });
 
@@ -127,7 +147,7 @@ describe('recordLearningAnswerTask', () => {
     expect(store.addReviewItem).toHaveBeenCalledWith(item);
   });
 
-  it('复习只更新已有 SRS 项', () => {
+  it('复习答对只更新已有 SRS 项，不新建', () => {
     const item = makeReviewItem('theory:q1');
     const store = makeStore([item]);
 
@@ -141,6 +161,7 @@ describe('recordLearningAnswerTask', () => {
     expect(store.updateElo).not.toHaveBeenCalled();
     expect(store.recordAnswer).not.toHaveBeenCalled();
     expect(store.updateReviewItem).toHaveBeenCalledWith(item);
+    expect(store.addReviewItem).not.toHaveBeenCalled();
   });
 
   it('review-only 只更新已有 SRS 项，不新增', () => {

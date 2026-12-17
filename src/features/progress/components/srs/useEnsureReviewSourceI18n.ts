@@ -43,8 +43,8 @@ export function collectReviewSourceModules(
 }
 
 const THEORY_QUIZ_KEY_RE = /^theory\.quiz\.(.+)\.(?:question|explanation|options\.\d+)$/;
-const STRATEGY_QUIZ_KEY_RE = /^academy\.lessonQuiz\.(.+)\.(?:question|explanation|options\.\d+)$/;
-const ACADEMY_LESSON_ROUTE_RE = /^\/academy\/lesson\/([^/?#]+)/;
+const STRATEGY_LESSON_KEY_RE = /^academy\.lesson(?:Quiz|Practice)\./;
+const ACADEMY_LESSON_ROUTE_RE = /^(?:\/academy)?\/lesson\/([^/?#]+)/;
 
 /** 从复习项 key 载荷中提取理论题 id（label / metadata.front|back） */
 export function collectTheoryQuestionIds(items: readonly ReviewItem[]): string[] {
@@ -59,12 +59,17 @@ export function collectTheoryQuestionIds(items: readonly ReviewItem[]): string[]
   return [...ids].toSorted();
 }
 
-/** 从策略题级复习项的 route 提取 lessonId（label/front/back 命中 academy.lessonQuiz 时才收集）。 */
+/** 从策略题级复习项的 route 提取 lessonId（label/front/back 命中 academy.lessonQuiz / lessonPractice 时才收集）。 */
 export function collectStrategyLessonIds(items: readonly ReviewItem[]): string[] {
   const ids = new Set<string>();
   for (const item of items) {
-    const values = [item.label, item.metadata?.front, item.metadata?.back];
-    if (!values.some((value) => typeof value === 'string' && STRATEGY_QUIZ_KEY_RE.test(value))) {
+    const values: Array<string | undefined> = [
+      item.label,
+      item.metadata?.front,
+      item.metadata?.back,
+      ...(item.metadata?.options ?? []).flatMap((option) => [option.text, option.explanation]),
+    ];
+    if (!values.some((value) => typeof value === 'string' && STRATEGY_LESSON_KEY_RE.test(value))) {
       continue;
     }
     const match = ACADEMY_LESSON_ROUTE_RE.exec(item.metadata?.route ?? '');

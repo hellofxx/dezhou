@@ -131,7 +131,7 @@ export default function SpacedRepetitionPanel({
             <CheckCircle2 className="w-8 h-8 text-[var(--ivory-muted)] mx-auto mb-2" />
             <p className="text-sm text-[var(--ivory-dim)]">
               {t('spacedRepetition.emptyToday', {
-                defaultValue: '今天没有待复习的内容，完成训练后会自动加入复习队列',
+                defaultValue: '今天没有待复习的内容，答错的题会自动加入复习队列',
               })}
             </p>
           </div>

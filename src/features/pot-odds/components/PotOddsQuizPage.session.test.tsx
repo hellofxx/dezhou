@@ -174,8 +174,8 @@ describe('PotOddsQuizPage 完整会话结算', () => {
     expect(recordTrainingDay).toHaveBeenCalledTimes(1);
     expect(emitted).toHaveLength(1);
 
-    // 三处同步覆盖整场会话
-    expect(useProgressStore.getState().reviewItems).toHaveLength(19);
+    // 全程答对：ELO/情绪同步，但不写 SRS
+    expect(useProgressStore.getState().reviewItems).toEqual([]);
     expect(useProgressStore.getState().emotion.dailyQuestionsAnswered).toBe(19);
     expect(useProgressStore.getState().eloByVariant.standard.math).toBeGreaterThan(DEFAULT_ELO.math);
   });
@@ -249,10 +249,10 @@ describe('PotOddsQuizPage 完整会话结算', () => {
     // 第 19 题（简单末题）答错，第 20 题（补救题 odds:9998）答对
     expect(record.result.details[18]!.isCorrect).toBe(false);
     expect(record.result.details[19]!.isCorrect).toBe(true);
-    // SRS：简单末题 + 补救题均以固定 id 入队（去重键可复用）
+    // SRS：仅错答的简单末题以固定 id 入队；补救题答对不入队
     const reviewIds = useProgressStore.getState().reviewItems.map((item) => item.id);
     expect(reviewIds).toContain('odds:9999');
-    expect(reviewIds).toContain('odds:9998');
+    expect(reviewIds).not.toContain('odds:9998');
   });
 
   it('移动端末题答错时 Sheet 内与关闭后的续做 CTA 均不显示查看成绩', { timeout: 30000 }, async () => {

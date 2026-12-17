@@ -5,7 +5,7 @@
   "startReview": "开始复习",
   "allDone": "已完成",
   "allDoneMessage": "✅ 今日复习已完成，继续保持节奏！",
-  "emptyToday": "今天没有待复习的内容，完成训练后会自动加入复习队列",
+  "emptyToday": "今天没有待复习的内容，答错的题会自动加入复习队列",
   "progressLabel": "今日进度",
   "lastReview": "上次复习 {{days}} 天前",
   "moreItems": "还有 {{count}} 项待复习",

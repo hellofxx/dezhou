@@ -69,6 +69,16 @@ describe('collectStrategyLessonIds', () => {
     expect(collectStrategyLessonIds(items)).toEqual(['l1-basics']);
   });
 
+  it('支持 canonical /lesson/<id> 路由与 PracticeDrill 的 lessonPractice key', () => {
+    const item = createReviewItem('strategy:l1-basics-p1', 'academy.practice.srsLabel', 'strategy', {
+      source: 'strategy',
+      route: '/lesson/l1-basics',
+      front: 'academy.practice.srsFront',
+      options: [{ text: 'academy.lessonPractice.l1-basics-p1.option.0.action', isCorrect: true }],
+    });
+    expect(collectStrategyLessonIds([item])).toEqual(['l1-basics']);
+  });
+
   it('无 route / 非策略题 key 不收集', () => {
     const noRoute = createReviewItem('strategy:q1', 'academy.lessonQuiz.q1.question', 'strategy', {
       source: 'strategy',

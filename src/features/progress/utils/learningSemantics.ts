@@ -4,7 +4,7 @@ interface LearningActionPolicy {
   record: boolean;
   trainingDay: boolean;
   elo: 'per-answer' | 'first-attempt' | false;
-  srs: 'per-answer' | 'wrong-answers' | 'review-only' | true | false;
+  srs: 'wrong-answers' | 'review-only' | true | false;
   emotion: 'per-answer' | 'first-attempt' | false;
 }
 
@@ -13,7 +13,7 @@ export const LEARNING_ACTION_SEMANTICS: Record<LearningActionKind, LearningActio
     record: true,
     trainingDay: true,
     elo: 'per-answer',
-    srs: 'per-answer',
+    srs: 'wrong-answers',
     emotion: 'per-answer',
   },
   puzzle: {
