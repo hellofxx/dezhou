@@ -10,8 +10,9 @@ import { spaFallbackPlugin } from '../../scripts/spa-fallback-plugin.ts';
  * Service Worker 全量预缓存守卫（P0-1，ADR-0004）。
  *
  * 保护三组不变式：
- * 1. public/sw.js 模板：两个构建占位符各出现一次；不得重新引入「跳过等待 / 立即接管」
- *    调用（部署竞态回归锁）；meta 缓存在 activate 清理排除条件中；fetch 三规则保留。
+ * 1. public/sw.js 模板：两个构建占位符各出现一次；不得自动「跳过等待 / 立即接管」
+ *    （部署竞态回归锁），SKIP_WAITING 仅由用户确认后的 message 触发；meta 缓存在
+ *    activate 清理排除条件中；fetch 三规则保留。
  * 2. renderSwSource 纯函数：注入无残留、清单可回解析、hash = sha256(排序去重 JSON) 前 8 位、
  *    乱序 / 重复输入结果不变（同版本重部署的缓存名稳定性）。
  * 3. 插件钩子：generateBundle 为 post 对象钩子，排除 .map / sw.js 自身，base 前缀正确，
@@ -47,12 +48,12 @@ describe('sw.js 模板不变式', () => {
     expect(countOccurrences(TEMPLATE, HASH_PLACEHOLDER)).toBe(1);
   });
 
-  it('不得重新引入跳过等待 / 立即接管调用（部署竞态回归锁）', () => {
-    // 动态拼接标记，避免守卫自身源码成为扫描样本；模板注释也不得出现这两个词
-    const forbidden = ['skip' + 'Waiting', 'clients.' + 'claim'];
-    for (const marker of forbidden) {
-      expect(TEMPLATE.includes(marker), `模板不得包含 ${marker}`).toBe(false);
-    }
+  it('不得立即接管；跳过等待只能由用户确认的 SKIP_WAITING 消息触发', () => {
+    // clients.claim 一律禁止；skipWaiting 只允许出现在 message 协议调用点（共 1 处）
+    expect(TEMPLATE.includes('clients.' + 'claim')).toBe(false);
+    expect(countOccurrences(TEMPLATE, 'self.' + 'skipWaiting()')).toBe(1);
+    expect(TEMPLATE.includes("self.addEventListener('message'")).toBe(true);
+    expect(TEMPLATE.includes("event.data?.type === 'SKIP_WAITING'")).toBe(true);
   });
 
   it('缓存名含清单 hash，meta 缓存在清理排除条件中', () => {
@@ -247,6 +248,8 @@ describe('install 预缓存复用行为（沙箱执行 public/sw.js）', () => {
   function createSandbox(options: { manifest: string[]; previous?: Record<string, string> }) {
     const stores = new Map<string, Store>();
     const fetched: string[] = [];
+    const listeners = new Map<string, Array<(event: { data?: unknown }) => void>>();
+    let skipWaitingCalls = 0;
 
     const toUrl = (key: unknown): string =>
       typeof key === 'string' ? key : (key as { url: string }).url;
@@ -302,7 +305,14 @@ describe('install 预缓存复用行为（沙箱执行 public/sw.js）', () => {
 
     const self = {
       location: { pathname: '/dezhou/sw.js', origin: 'https://example.test', search: '?v=1' },
-      addEventListener: () => {},
+      addEventListener: (type: string, listener: (event: { data?: unknown }) => void) => {
+        const registered = listeners.get(type) ?? [];
+        registered.push(listener);
+        listeners.set(type, registered);
+      },
+      skipWaiting: () => {
+        skipWaitingCalls += 1;
+      },
       __PRECACHE_MANIFEST__: options.manifest,
       __MANIFEST_HASH__: 'deadbeef',
     };
@@ -324,8 +334,29 @@ describe('install 预缓存复用行为（沙箱执行 public/sw.js）', () => {
       reuseFromPrevious: (cache: unknown, urls: string[]) => Promise<Set<string>>;
     };
 
-    return { api, stores, fetched, caches };
+    return {
+      api,
+      stores,
+      fetched,
+      caches,
+      dispatchMessage: (data: unknown) => {
+        for (const listener of listeners.get('message') ?? []) listener({ data });
+      },
+      skipWaitingCalls: () => skipWaitingCalls,
+    };
   }
+
+  it('安装不自动 skipWaiting；只有页面发送 SKIP_WAITING 消息才激活新 SW', () => {
+    const sandbox = createSandbox({ manifest: MANIFEST });
+    expect(sandbox.skipWaitingCalls()).toBe(0);
+
+    sandbox.dispatchMessage({ type: 'OTHER' });
+    sandbox.dispatchMessage(undefined);
+    expect(sandbox.skipWaitingCalls()).toBe(0);
+
+    sandbox.dispatchMessage({ type: 'SKIP_WAITING' });
+    expect(sandbox.skipWaitingCalls()).toBe(1);
+  });
 
   it('上一版缓存已有的哈希资产直接复用，不再重新下载', async () => {
     const sandbox = createSandbox({ manifest: MANIFEST });

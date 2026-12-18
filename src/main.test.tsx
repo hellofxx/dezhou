@@ -6,13 +6,17 @@
  */
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
-const register = vi.fn();
+const { register, setupServiceWorkerUpdates } = vi.hoisted(() => ({
+  register: vi.fn(),
+  setupServiceWorkerUpdates: vi.fn(),
+}));
 
 vi.mock('@/features/progress/store.bootstrap', () => ({
   initProgressStore: () => Promise.resolve(),
   waitForProgressHydration: () => Promise.resolve(),
 }));
 vi.mock('@/app/woodTexture', () => ({ installWoodTexture: vi.fn() }));
+vi.mock('@/app/serviceWorkerUpdate', () => ({ setupServiceWorkerUpdates }));
 vi.mock('react-dom/client', () => ({
   createRoot: () => ({ render: vi.fn() }),
 }));
@@ -41,6 +45,7 @@ describe('应用入口 Service Worker 注册', () => {
 
   beforeEach(() => {
     register.mockReset();
+    setupServiceWorkerUpdates.mockReset();
     consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
   });
 
@@ -63,11 +68,12 @@ describe('应用入口 Service Worker 注册', () => {
   });
 
   it('注册成功时不输出错误信号', async () => {
-    register.mockResolvedValue(undefined);
+    const registration = { waiting: null, installing: null };
+    register.mockResolvedValue(registration);
     window.dispatchEvent(new Event('load'));
 
     await vi.waitFor(() => {
-      expect(register).toHaveBeenCalled();
+      expect(setupServiceWorkerUpdates).toHaveBeenCalledWith(registration);
     });
     expect(consoleError).not.toHaveBeenCalledWith(
       SW_FAILURE_MESSAGE,

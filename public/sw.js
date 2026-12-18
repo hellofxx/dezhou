@@ -97,15 +97,16 @@ async function precacheAll() {
 }
 
 // Install: 全量预缓存（首次打开后后台下载，任何课程 / 训练页离线可用）。
-// 不主动跳过等待阶段：新 SW 等旧标签页全部关闭后才激活，旧标签页在此期间
-// 始终由旧 SW + 旧缓存服务，部署后懒加载旧 chunk 不会因缓存被删而失败。
+// 不主动跳过等待阶段：新 SW 等旧标签页全部关闭，或由页面提示并得到用户确认后
+// 发送 SKIP_WAITING 才激活；旧标签页在此期间始终由旧 SW + 旧缓存服务，
+// 部署后懒加载旧 chunk 不会因缓存被删而失败。
 self.addEventListener('install', (event) => {
   event.waitUntil(precacheAll());
 });
 
 // Activate: 把当前缓存名写入 meta，删除除「当前 / 上一版 / meta」外的所有
 // poker-training-* 缓存。保留上一版为回滚部署兜底（配额代价见 ADR-0004）。
-// 不立即接管旧标签页：激活时旧标签页已全部关闭，新版本由新 SW 统一服务。
+// 不主动接管旧标签页：用户确认后 page 发送 SKIP_WAITING、本页 controllerchange 才刷新；其他标签页不被打断。
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     (async () => {
@@ -127,6 +128,14 @@ self.addEventListener('activate', (event) => {
       );
     })()
   );
+});
+
+// 更新提示由页面（serviceWorkerUpdate）展示；只有用户确认后页面才会发送该消息。
+// 不在 install 中自动调用 skipWaiting，守住多标签页的旧 chunk 可用性。
+self.addEventListener('message', (event) => {
+  if (event.data?.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
 });
 
 /** 预缓存命中查询（ignoreVary：预缓存请求不带 Origin 头，服务器响应可能带 Vary: Origin）。 */

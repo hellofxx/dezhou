@@ -13,6 +13,7 @@ import App from './App'
 // store 订阅 / useAcademyDataSource 的 late-registration 自愈触发重渲染。
 import { initProgressStore, waitForProgressHydration } from '@/features/progress/store.bootstrap'
 import { installWoodTexture } from '@/app/woodTexture';
+import { setupServiceWorkerUpdates } from '@/app/serviceWorkerUpdate';
 
 /** 三个 feature 引导同时承担成就 / 数据源 / 学习档案 provider 注册；按需加载可避免设置页深链竞态。 */
 function loadFeatureBootstraps(): Promise<unknown[]> {
@@ -72,9 +73,14 @@ bootstrapAndRender();
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     const swUrl = import.meta.env.BASE_URL + 'sw.js?v=' + APP_VERSION;
-    navigator.serviceWorker.register(swUrl).catch((error: unknown) => {
-      // 注册失败时离线能力不可用，但应用仍可正常在线使用
-      console.error('[bootstrap] Service worker registration failed', swUrl, APP_VERSION, error);
-    });
+    navigator.serviceWorker
+      .register(swUrl)
+      .then((registration) => {
+        setupServiceWorkerUpdates(registration);
+      })
+      .catch((error: unknown) => {
+        // 注册失败时离线能力不可用，但应用仍可正常在线使用
+        console.error('[bootstrap] Service worker registration failed', swUrl, APP_VERSION, error);
+      });
   });
 }

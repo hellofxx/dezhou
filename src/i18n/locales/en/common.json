@@ -94,6 +94,12 @@
       "partialNote": "Excludes history and hands that may not be loaded — not a complete backup"
     }
   },
+  "update": {
+    "available": "A new version is ready. The page will reload after updating.",
+    "reload": "Update now",
+    "later": "Later",
+    "failed": "Update failed. Refresh the page and try again."
+  },
   "errorBoundary": {
     "title": "Rendering Error",
     "description": "An unexpected error occurred. Please try refreshing the page or clearing your browser cache.",
