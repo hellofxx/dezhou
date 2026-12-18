@@ -1,5 +1,5 @@
 /** 设置页完整备份 v4 的纯数据装配：读取归档与当前 records、hands、捕获四 store 档案并标记缺失分区。 */
-import { APP_VERSION } from '@/shared/constants/app';
+import { APP_VERSION, BUILD_INFO } from '@/shared/constants/app';
 import type { GameVariant } from '@/shared/types/poker';
 import type { MentorStyle } from '@/shared/types/mentor';
 import type { TrainingRecord, UserSettings } from '../../types';
@@ -100,6 +100,7 @@ export async function buildBackupExport(source: BackupExportSource): Promise<Bac
     recordCount: records.length,
     payload: {
       version: APP_VERSION,
+      buildInfo: BUILD_INFO,
       dataVersion: EXPORT_DATA_VERSION,
       exportedAt: new Date().toISOString(),
       partial: missing.length > 0,

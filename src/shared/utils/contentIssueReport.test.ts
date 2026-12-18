@@ -51,6 +51,21 @@ describe('buildIssueReport', () => {
     expect(report).toContain('Locale: zh-CN');
   });
 
+  it('附带构建诊断时输出版本 / 提交 / run / 构建时间，空字段省略', () => {
+    const withDiagnostics = buildIssueReport({
+      ...BASE,
+      scope: 'Theory',
+      contextLabel: 'Chapter',
+      commitSha: 'abc123',
+      runId: '999',
+      builtAt: '2026-12-18T10:00:00.000Z',
+    });
+    expect(withDiagnostics).toContain(
+      'App version: 1.2.3\nCommit: abc123\nRun ID: 999\nBuilt at: 2026-12-18T10:00:00.000Z\nLocale: zh-CN',
+    );
+    expect(buildIssueReport({ ...BASE, scope: 'Theory', contextLabel: 'Chapter' })).not.toContain('Commit:');
+  });
+
   it('时间戳转 ISO、备注去首尾空白', () => {
     const report = buildIssueReport({ ...BASE, scope: 'Theory', contextLabel: 'Chapter' });
 

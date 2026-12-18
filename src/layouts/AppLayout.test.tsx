@@ -60,11 +60,11 @@ describe('AppLayout', () => {
     expect(sidebarNav()).toBeTruthy();
   });
 
-  it('侧边栏版本行展示应用版本，测试环境不渲染更新时间', () => {
+  it('侧边栏版本行展示应用版本，测试环境不渲染构建时间', () => {
     renderLayout();
 
     expect(screen.getByText(/^v\d+\.\d+\.\d+/)).toBeTruthy();
-    expect(screen.queryByText(/更新于/)).toBeNull();
+    expect(screen.queryByText(/构建于/)).toBeNull();
   });
 
   it('侧边栏为六项扁平主入口，且不再渲染分组眉标', () => {

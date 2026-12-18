@@ -2,12 +2,15 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ContentIssueReportDialog } from '@/shared/components/academy';
 import { toast } from '@/shared/components/ui/toast';
-import { APP_VERSION } from '@/shared/constants/app';
+import { APP_VERSION, BUILD_INFO } from '@/shared/constants/app';
 import { buildIssueMailto, buildIssueReport } from '@/shared/utils/contentIssueReport';
 
 /** 报告附带的环境上下文（纯前端静态信息，无用户标识） */
 export interface StrategyContentIssueInput {
   appVersion: string;
+  commitSha?: string;
+  runId?: string;
+  builtAt?: string;
   locale: string;
   lessonId: string;
   /** 可选：具体题 id（课后小测 / Drill 题目） */
@@ -27,6 +30,9 @@ export function buildStrategyIssueReport(input: StrategyContentIssueInput): stri
     contextLabel: 'Lesson',
     contextId: input.lessonId,
     appVersion: input.appVersion,
+    commitSha: input.commitSha,
+    runId: input.runId,
+    builtAt: input.builtAt,
     locale: input.locale,
     questionId: input.questionId,
     sectionIndex: input.sectionIndex,
@@ -85,6 +91,9 @@ export function StrategyContentIssueReport({
   const email = readReportEmail();
   const report = buildStrategyIssueReport({
     appVersion: APP_VERSION,
+    commitSha: BUILD_INFO.commitSha,
+    runId: BUILD_INFO.runId,
+    builtAt: BUILD_INFO.builtAt,
     locale: i18n.language,
     lessonId,
     questionId,

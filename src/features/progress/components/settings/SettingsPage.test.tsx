@@ -13,6 +13,7 @@ import { toLocalDateKey } from '@/shared/utils/toLocalDateKey';
 import { registerLearningArchiveProvider } from '@/shared/stores/learningArchiveRegistry';
 import { LEARNING_ARCHIVE_PROVIDER_IDS } from '@/shared/types/learningArchive';
 import { captureProgressArchiveSnapshot } from '../../utils/learningArchive';
+import { BUILD_INFO } from '@/shared/constants/app';
 
 /**
  * SettingsPage 设置页（jsdom 冒烟 + 关键分支）。
@@ -727,6 +728,7 @@ describe('SettingsPage 数据管理 · 导出', () => {
     expect((payload.records as TrainingRecord[]).map((r) => r.id)).toEqual(['exp-1']);
     expect(payload.settings).toMatchObject({ soundEnabled: true });
     expect(payload.dataVersion).toBe(4);
+    expect(payload.buildInfo).toEqual(BUILD_INFO);
     expect(payload.missingSections).toEqual(['hands']);
     expect(Object.keys(payload.stores as object).toSorted()).toEqual([
       'progress',

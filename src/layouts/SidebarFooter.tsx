@@ -12,7 +12,7 @@ interface SidebarFooterProps {
 
 /**
  * 侧边栏底部：玩家信息 + 语言切换 + 版本行。
- * 版本行展示语义版本（部署自动递增）与构建更新时间（测试环境为空串 → 仅显示版本）。
+ * 版本行展示语义版本（部署序号递增）与构建时间（测试环境为空串 → 仅显示版本）。
  */
 export default function SidebarFooter({
   collapsed,

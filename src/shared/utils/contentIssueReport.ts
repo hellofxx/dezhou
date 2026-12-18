@@ -5,6 +5,8 @@
  * 结构完全一致，差异仅在学院前缀与上下文标签（课时 / 章节），故收敛到此处。
  */
 
+import { formatBuildDiagnostics } from '../constants/app';
+
 /** 报告归属的学院：决定报告首行与邮件主题前缀 */
 export type IssueReportScope = 'Strategy' | 'Theory';
 
@@ -14,6 +16,10 @@ export interface IssueReportInput {
   contextLabel: 'Lesson' | 'Chapter';
   contextId: string;
   appVersion: string;
+  /** 构建元数据（可选，旧调用 / 测试缺省时只输出 App version）。 */
+  commitSha?: string;
+  runId?: string;
+  builtAt?: string;
   locale: string;
   questionId?: string;
   /** 正文段落下标（0 起、含 heading 段） */
@@ -32,7 +38,12 @@ export interface IssueReportInput {
 export function buildIssueReport(input: IssueReportInput): string {
   const lines = [
     `[${input.scope} Academy content issue]`,
-    `App version: ${input.appVersion}`,
+    ...formatBuildDiagnostics({
+      version: input.appVersion,
+      commitSha: input.commitSha ?? '',
+      runId: input.runId ?? '',
+      builtAt: input.builtAt ?? '',
+    }).split('\n'),
     `Locale: ${input.locale}`,
   ];
   if (input.includeContext) {

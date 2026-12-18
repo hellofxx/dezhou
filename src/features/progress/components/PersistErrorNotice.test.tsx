@@ -6,6 +6,7 @@ import { useProgressStore, DEFAULT_STREAK_STATE, DEFAULT_ONBOARDING } from '../s
 import { DEFAULT_EMOTION_STATE } from '../types';
 import type { TrainingRecord } from '../types';
 import { clearPersistenceFailure, reportPersistenceFailure } from '../persistenceStatus';
+import { BUILD_INFO } from '@/shared/constants/app';
 
 /**
  * 持久化失败提示条（分源 + 三条动作）。
@@ -201,6 +202,7 @@ describe('PersistErrorNotice 下载与导航', () => {
     });
     const payload = JSON.parse(await readBlobText(downloadBlobs[0]!)) as Record<string, unknown>;
     expect(payload.partial).toBe(true);
+    expect(payload.buildInfo).toEqual(BUILD_INFO);
     expect(payload.handsIncluded).toBe(false);
     expect(payload).not.toHaveProperty('hands');
     expect((payload.records as TrainingRecord[]).map((r) => r.id)).toEqual(['mem-1']);

@@ -25,7 +25,7 @@ import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { AlertTriangle, Download, Settings, X } from 'lucide-react';
 import { Button } from '@/shared/components/ui/button';
-import { APP_VERSION } from '@/shared/constants/app';
+import { APP_VERSION, BUILD_INFO } from '@/shared/constants/app';
 import { useProgressStore } from '../store';
 import { initProgressStore } from '../store.bootstrap';
 import { isLegacyBridgeActive } from '../utils/legacyRecordsBridge';
@@ -135,6 +135,7 @@ export default function PersistErrorNotice() {
     // 直接序列化内存快照：不 open IDB、不 await，避免在存储已异常时再次失败
     const payload = {
       version: APP_VERSION,
+      buildInfo: BUILD_INFO,
       dataVersion: 1,
       exportedAt: new Date().toISOString(),
       /** 明示为部分备份：历史与牌局可能尚未加载 */

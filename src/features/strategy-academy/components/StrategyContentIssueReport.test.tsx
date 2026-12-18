@@ -62,6 +62,18 @@ describe('buildStrategyIssueReport', () => {
     expect(report).not.toContain('Section:');
     expect(report).not.toContain('Question:');
   });
+
+  it('构建诊断字段随报告输出（提交 / run / 构建时间）', () => {
+    const report = buildStrategyIssueReport({
+      ...BASE_INPUT,
+      commitSha: 'abc123',
+      runId: '999',
+      builtAt: '2026-12-18T10:00:00.000Z',
+    });
+    expect(report).toContain('Commit: abc123');
+    expect(report).toContain('Run ID: 999');
+    expect(report).toContain('Built at: 2026-12-18T10:00:00.000Z');
+  });
 });
 
 describe('buildStrategyIssueMailto', () => {
