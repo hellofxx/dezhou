@@ -1,6 +1,6 @@
 # 德州扑克训练平台 — 技术设计文档 (TDD)
 
-> 状态：Current · 最后复核：2026-12-17
+> 状态：Current · 最后复核：2026-12-18
 
 ## 1. 文档信息
 
@@ -8,7 +8,7 @@
 |------|------|
 | 文档版本 | 不单独维护；以文件头最后复核日期与 git 历史为准 |
 | 作者 | 开发团队 |
-| 最后复核 | 2026-12-17 |
+| 最后复核 | 2026-12-18 |
 | 状态 | Current；承接 PRD 职责分离回归（从 PRD 迁入 Streak/ELO/SRS/反馈补救/Drill 题库等技术实现细节） |
 
 > **文档职责**：本文件描述技术实现细节（How）。产品规格见 `PRD.md`，版本演进与执行历史见 `CHANGELOG.md`。
@@ -2119,9 +2119,10 @@ pnpm build    # content:check && tsc -b && vite build
 - `index.html` — 入口
 - `404.html` — 构建期生成，与 index.html 字节一致，供 Pages 在线深链回退
 - `assets/` — JS chunks、CSS、字体
+- `build-info.json` — 构建元数据（`version` / `builtAt` / `commitSha` / `runId`），供诊断、发布校验与 e2e 读取
 - 所有资源路径为绝对路径，可部署到任意静态服务器
 
-**构建版本信息**：`vite.config.ts` 以 `define` 注入 `__APP_BUILD_INFO__`（`version` / `builtAt`）。`version` = `package.json` 语义版本 + 部署序号（GitHub Actions 的 `GITHUB_RUN_NUMBER`，每次部署 patch +1，不回写仓库；本地构建无该变量时保持基础版本）；`builtAt` 为构建时刻。`src/shared/constants/app.ts` 消费该信息导出 `APP_VERSION` / `APP_BUILD_TIME`，侧边栏版本行展示 `vX.Y.Z · 更新于 <本地化时间>`，SW 注册的 `?v=` 亦取同一版本。
+**构建版本信息**：`vite.config.ts` 调 `src/shared/constants/app.ts` 的 `resolveBuildInfo()`，把 `package.json` 基础语义版本、`APP_BUILD_NUMBER` 与构建元数据解析为 `{ version, builtAt, commitSha, runId }`，以 `define` 注入 `__APP_BUILD_INFO__` 并由构建插件写出 `build-info.json`（诊断 / 发布校验 / e2e 的产物事实源）。`APP_BUILD_NUMBER` 仅由 `.github/workflows/deploy.yml` 显式设为 GitHub Actions 的 `run_number`：稳定版 patch 累加，预发布版在 prerelease 后追加序号（如 `1.0.0-rc.1` + 5 → `1.0.0-rc.1.5`），不回写仓库；不设该变量的本地构建与 PR CI 得到 `-dev`（如 `0.1.0-dev`），非法序号或基础版本使构建失败。`commitSha` / `runId` 来自 `GITHUB_SHA` / `GITHUB_RUN_ID`（缺失为空串），只用于诊断；`builtAt` 是构建开始时刻的 ISO UTC 串（不是部署完成时刻）。`src/shared/constants/app.ts` 导出 `APP_VERSION` / `APP_BUILD_TIME` / `BUILD_INFO` / `formatBuildDiagnostics()`；侧边栏与设置关于页显示版本、`构建于` 本地化时间及 commit 短 SHA / run ID，关于页可复制完整诊断。内容纠错报告、备份导出、持久化失败下载载荷也携带同一诊断（`buildInfo`）。`scripts/check-release.mjs` 校验 `build-info.json` 的字段、semver、ISO 时间，以及设置 `APP_BUILD_NUMBER` 时版本不得仍是 `-dev`；e2e 升级夹具从产物读取版本，不再镜像解析 `GITHUB_RUN_NUMBER`。SW 注册的 `?v=` 仍取 `APP_VERSION`。
 
 ### 12.2 PWA Service Worker 缓存策略
 
@@ -2129,11 +2130,11 @@ pnpm build    # content:check && tsc -b && vite build
 - `manifest.json` 声明 PWA 元数据（名称、图标、主题色）；`display: standalone` 模式，安装后全屏运行
 - 全量预缓存：install 时 shell 三件套以 `cache:'reload'` 强制拉新，其余清单按 32 条/批串行 `addAll`，失败重试一次后抛出（不容忍 404）；首次打开后全部路由离线可用
 - 缓存名为 `poker-training-<版本号>-<清单hash>`：版本号经 SW 注册 URL 查询参数 `v` 传入（`APP_VERSION` 常量，由 `main.tsx` 在注册时动态注入）；清单 hash 为排序去重清单 JSON 的 sha256 前 8 位，同版本重部署也会更换缓存名
-- 更新与保留：新 SW 不跳过等待、不立即接管，旧标签页全部关闭后才激活；activate 经 `poker-training-meta` 缓存记录上一版，仅保留当前 + 上一版 + meta，删除其余 `poker-training-*` 缓存，杜绝部署后旧标签页懒加载 chunk 失败
+- 更新与保留：新 SW 不自动跳过等待、不 `clients.claim`，旧标签页不被静默打断。`src/app/serviceWorkerUpdate.ts` 的 `setupServiceWorkerUpdates` 监听 waiting / updatefound → installed；已有 controller 时 toast 提示新版本（同 worker 去重，首次安装 controller 为空不提示），用户点击「立即更新」才发送 `{type:'SKIP_WAITING'}`，SW 的 message 监听仅收到该消息才 `self.skipWaiting()`；仅确认的本页在 `controllerchange` 后 reload 一次（`稍后` 不发送消息，其他标签页不刷新）。online / visibility visible 时最多每 30 分钟调用 `registration.update()`。activate 经 `poker-training-meta` 缓存记录上一版，仅保留当前 + 上一版 + meta，删除其余 `poker-training-*` 缓存，杜绝部署后旧标签页懒加载 chunk 失败
 - fetch 三规则：导航 network-first（仅 `response.ok` 回写 shell 缓存，离线唯一回退 `index.html`）；`assets/` 哈希资产 cache-first（匹配 `ignoreVary`：模块请求带 Origin 头而预缓存请求没有，兼容服务器 `Vary: Origin`）；其余同源 GET network-first 且成功响应不回写，网络失败时先回退全量预缓存（manifest / icon / public 资源），仍未命中才返回 503
 - `404.html` 只供 Pages 在线深链，显式排除 SW 预缓存；`release:check` 锁定 index/404 同源、清单无 404/map/sw、每个 URL 都有制品。
 - dev 直接服务模板：占位符降级为空清单 + `dev` hash，不污染生产缓存
-- 守卫：`src/guards/swPrecache.guard.test.ts`（模板不变式 / 注入确定性 / 插件钩子 / 接线与扫描面自检）
+- 守卫：`src/guards/swPrecache.guard.test.ts`（模板不变式 / 注入确定性 / 插件钩子 / 接线与扫描面自检；install 不自动 `skipWaiting`，仅 `SKIP_WAITING` 消息触发，仍禁 `clients.claim`）
 
 ### 12.3 推荐部署平台
 

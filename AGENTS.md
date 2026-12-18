@@ -87,7 +87,7 @@ src/
 - 页面必须 `React.lazy()` + `<LazyWrapper>`；`lazyPage` 用 `Promise.all([loader(), preloadI18n(keys)])` 并行加载页面与 i18n。
 - 布局：`AppLayout`（主导航 + OnboardingGate）/ `BlankLayout`（无导航）；<768px 显示 `MobileNav`。
 - 分包规则以 `vite.config.ts` 的 `manualChunks` 为准；Service Worker 以 `public/sw.js` 模板 + 构建期注入的全量预缓存清单与 hash 为准（`scripts/sw-precache-plugin.ts`，决策记录见 [`docs/DECISIONS.md`](docs/DECISIONS.md) 的 ADR-0004）；路由 `basename` 使用 `import.meta.env.BASE_URL`。
-- **版本信息**：`vite.config.ts` 以 `define` 注入 `__APP_BUILD_INFO__` —— `package.json` 语义版本 + 部署序号（CI `GITHUB_RUN_NUMBER`，每次部署 patch +1，不回写仓库）+ 构建时刻；侧边栏展示版本与更新时间，禁止在组件内硬编码版本号。
+- **版本信息**：`vite.config.ts` 以 `define` 注入 `__APP_BUILD_INFO__` 并产出 `build-info.json` —— `package.json` 语义版本 + 显式部署序号（仅 `deploy.yml` 设置 `APP_BUILD_NUMBER: ${{ github.run_number }}`；稳定版 patch 累加、预发布版追加 prerelease 序号、不回写仓库，本地 / PR CI 未设置时为 `-dev`）+ `builtAt` / `commitSha` / `runId`。设置关于页、侧边栏与诊断载荷都使用同一 `BUILD_INFO`（展示「构建于」与 commit / run 诊断），禁止在组件内硬编码版本号；`release:check` 校验 `build-info.json`，e2e 从产物读取版本。Service Worker 不自动跳过等待：页面提示且用户确认后才发送 `SKIP_WAITING`，仅确认的本页在 `controllerchange` 后刷新；在线 / 恢复可见时按 30 分钟节流检查更新（细节 `docs/TDD.md` §12）。
 
 ## 跨模块复用契约（摘要）
 

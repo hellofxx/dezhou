@@ -1,6 +1,6 @@
 # 架构决策记录（DECISIONS）
 
-> 状态：Current · 最后复核：2026-12-12
+> 状态：Current · 最后复核：2026-12-18
 > 本文件合并自原 adr 目录（已归档到本地 .archive，历史见 git），是架构决策的唯一事实源。
 > 规则：只追加，不改写历史；新决策加在末尾；取代旧决策时把旧条目标为 `Superseded` 并链接到新条目。
 
@@ -342,6 +342,37 @@ strategy-academy（223 个生产文件）与 theory-academy（175 个生产文�
 - `AGENTS.md` §跨模块复用契约 — 学院共享组件 / 选项排序单源
 
 ## 新增决策模板
+## ADR-0012：构建元数据可追溯与用户确认的 Service Worker 更新
+
+- 状态：Accepted
+- 日期：2026-12-18
+- 相关：部分细化 ADR-0004 / ADR-0010 的「不跳过等待」措辞；缓存复用的其余契约继续有效
+
+### Context
+
+旧版本逻辑直接把 `GITHUB_RUN_NUMBER` 当作部署序号，但它是每个 workflow 各自递增的运行号：PR CI 也读取它，同一提交的 CI 与部署构建版本不同，本地构建则永远保持基础版本，产物无法区分“本地开发”与“已部署”。`__APP_BUILD_INFO__` 只有 `version` / `builtAt`，问题报告无法定位对应提交和运行；e2e 夹具还重复实现了一份版本解析公式。另一方面，Service Worker 默认仅在全部旧标签页关闭后才激活，用户既不知道新版本已经就绪，也无法在当前页主动切换。
+
+### Decision
+
+- 部署序号只由 `.github/workflows/deploy.yml` 显式设置 `APP_BUILD_NUMBER: ${{ github.run_number }}`；`vite.config.ts` 统一调用 `src/shared/constants/app.ts` 的 `resolveBuildInfo()`。未设置的本地 / PR CI 构建带 `-dev` 后缀，稳定版序号累加 patch，预发布版序号追加在 prerelease 后，不回写 `package.json`；非法序号或基础版本让构建直接失败。`commitSha` / `runId` 取 GitHub 默认的 `GITHUB_SHA` / `GITHUB_RUN_ID`，`builtAt` 是构建开始时刻，三者只作诊断，不承担缓存失效或排序。
+- Vite `define` 注入的 `__APP_BUILD_INFO__` 与 `build-info.json` 使用同一对象；`scripts/check-release.mjs` 校验产物的字段、semver、ISO 时间与 dev / 部署矛盾，e2e 升级夹具从产物读取版本并删除重复解析公式。`formatBuildDiagnostics()` 统一诊断文本：关于页展示 commit 短 SHA / run ID / 构建时间并可复制，内容纠错报告、备份导出与持久化失败下载载荷携带完整 `buildInfo`。
+- Service Worker 继续不自动 `skipWaiting`、不 `clients.claim`：`src/app/serviceWorkerUpdate.ts` 在已有 controller 时对 waiting / installed 的新 worker 提示一次；用户点击「立即更新」才向 SW 发送 `SKIP_WAITING`，SW 的 message 监听仅收到该消息后调用 `self.skipWaiting()`，且仅确认的本页在 `controllerchange` 后刷新一次。在线或恢复可见时按 30 分钟节流调用 `registration.update()`；其他标签页不被强制刷新，保留旧标签页懒加载 chunk 的安全边界。
+- ADR-0004 / ADR-0010 中“新 SW 不跳过等待 / 不立即接管”的语义细化为“不自动跳过等待”：仅用户确认后的显式消息可触发 `skipWaiting()`；全量预缓存、当前 + 上一版保留与哈希资产复用等条文不变。
+
+### Consequences
+
+- `-dev` 版本可横跨多次本地构建；部署序号与 run ID 只帮助定位，不驱动 SW 缓存名。同版本重部署的缓存失效仍依赖清单 hash。
+- 更新不会静默打断正在学习或离线使用的页面，但需要用户点击才立即生效；未刷新的旧标签页仍可继续使用旧缓存，直到关闭或确认更新。
+- 构建元数据成为可校验的发布制品；新增 i18n 文案与 toast 交互，相关守卫与单元测试覆盖非法构建参数、SW 消息协议、提示与节流行为。
+
+### References
+
+- `vite.config.ts`、`src/shared/constants/app.ts` — 版本与构建元数据单源
+- `scripts/check-release.mjs`、`src/guards/releasePipeline.guard.test.ts` — 制品校验
+- `e2e/fixtures/upgradeBuilds.ts` — 升级夹具读取产物版本
+- `src/app/serviceWorkerUpdate.ts`、`public/sw.js`、`src/guards/swPrecache.guard.test.ts` — 受控更新与消息协议
+- `docs/TDD.md` §12 — 静态构建输出与 PWA 缓存策略
+
 
 ```md
 ## ADR-XXXX：<决策标题>

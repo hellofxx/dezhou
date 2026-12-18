@@ -1,6 +1,6 @@
 # 变更日志（CHANGELOG）
 
-> 状态：Historical · 最后复核：2026-12-17
+> 状态：Historical · 最后复核：2026-12-18
 > 本文件归档德州扑克训练平台的版本演进，仅保留当月变更。
 > 跨月记录从 git 历史追溯；本地 `.archive/` 仅作备份，不入库、不作事实源。
 > PRD.md 与 TDD.md 仅保留当前规格，执行历史统一汇集于此。
@@ -8,6 +8,13 @@
 ---
 
 ## [Unreleased]
+
+### 2026-12-18 构建可追溯 · 受控的 Service Worker 更新提示
+
+- **构建元数据**：`resolveBuildInfo()` 统一解析 `package.json` 语义版本、`APP_BUILD_NUMBER`、`GITHUB_SHA` / `GITHUB_RUN_ID` 与构建时刻；部署序号改由 `.github/workflows/deploy.yml` 显式注入 `APP_BUILD_NUMBER: ${{ github.run_number }}`，不设置该变量的本地 / PR CI 构建自动带 `-dev`，预发布版序号追加到 prerelease 后；非法序号或基础版本使构建失败。`__APP_BUILD_INFO__` 增 `commitSha` / `runId`，Vite 同时产出 `build-info.json` 并接入 `release:check`；e2e 升级夹具改读产物，删除重复的版本解析公式。
+- **诊断可见**：设置关于页显示版本、构建时间（「更新于」语义改为「构建于」）、commit 短 SHA 与 run ID，新增「复制诊断信息」；`formatBuildDiagnostics()` 统一内容纠错报告、备份导出与持久化失败下载载荷的诊断字段（`buildInfo` / commit / run / builtAt），`PersistErrorNotice` 与导出 payload 同步。
+- **受控 Service Worker 更新**：新增 `src/app/serviceWorkerUpdate.ts` 监听 waiting / updatefound → installed；已有 controller 时 toast 提示新版本（同 worker 去重、首装不提示），用户点击「立即更新」才 message `SKIP_WAITING`，`public/sw.js` 仅在 message 监听中调用 `skipWaiting()`，确认的本页在 `controllerchange` 后 reload 一次；不自动跳过等待、不 `clients.claim`。online / 恢复可见时按 30 分钟节流 `registration.update()`；补齐中英 `common.update.*` 文案与更新提示 / 消息协议测试。
+- **验证**：定向测试 9 个文件 / 106 条用例通过；`pnpm verify:release` 全链 exit 0（verify、e2e 类型检查 / lint、生产构建、release:check、size:check、E2E；`PLAYWRIGHT_LOCAL_CHANNEL=chrome`）。
 
 ### 2026-12-17 推荐顺序2 · 学习档案导入安全与 SRS v2
 
