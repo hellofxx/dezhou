@@ -20,6 +20,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    env:
+      # 只有部署 workflow 显式提供构建序号（APP_BUILD_NUMBER）；CI 与本地不设 → -dev。
+      # github.run_number 会跳号/重置，且同版本重新部署时不变，因此只用于展示追踪，
+      # 不承担缓存失效（SW 缓存名由预缓存清单 MANIFEST_HASH 区分）。
+      APP_BUILD_NUMBER: ${{ github.run_number }}
     steps:
       - name: Checkout
         uses: actions/checkout@v5

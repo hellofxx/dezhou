@@ -8,7 +8,6 @@ import { startStaticSite, type StaticSite } from './fixtures/staticSite';
 import {
   REPO_ROOT,
   findAOnlyChunk,
-  readAppVersion,
   readBuildInfo,
   readMainChunk,
   variantDir,
@@ -62,9 +61,8 @@ test.beforeAll(async () => {
   test.setTimeout(600_000);
   execFileSync(process.execPath, [BUILD_SCRIPT], { cwd: REPO_ROOT, stdio: 'inherit' });
 
-  const appVersion = readAppVersion();
-  buildA = readBuildInfo('A', appVersion);
-  buildB = readBuildInfo('B', appVersion);
+  buildA = readBuildInfo('A');
+  buildB = readBuildInfo('B');
 
   // B 与 A 的可验证差异：入口 hash / 清单 hash / 缓存名 / chunk 字节标记
   expect(buildA.mainScript).not.toBe(buildB.mainScript);

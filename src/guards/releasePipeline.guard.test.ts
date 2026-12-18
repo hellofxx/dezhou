@@ -107,14 +107,29 @@ function createReleaseFixture() {
   writeFileSync(path.join(dist, 'assets', 'app.js'), 'console.log("app")');
   writeFileSync(path.join(dist, 'assets', 'app.css'), 'body{}');
   writeFileSync(path.join(dist, 'manifest.json'), '{}');
+  writeBuildInfo(dist);
   const precache = [
     '/dezhou/assets/app.css',
     '/dezhou/assets/app.js',
+    '/dezhou/build-info.json',
     '/dezhou/index.html',
     '/dezhou/manifest.json',
   ];
   writeSw(dist, precache);
   return { dist, html, precache };
+}
+
+function writeBuildInfo(dist: string, overrides: Record<string, unknown> = {}) {
+  writeFileSync(
+    path.join(dist, 'build-info.json'),
+    JSON.stringify({
+      version: '0.1.42',
+      builtAt: '2026-12-18T10:00:00.000Z',
+      commitSha: 'abc123',
+      runId: '999',
+      ...overrides,
+    }),
+  );
 }
 
 async function loadValidator(): Promise<(distDir: string) => ReleaseValidation> {
@@ -241,6 +256,41 @@ describe('release:check 制品契约', () => {
       '<script type="module" src="/dezhou/assets/app.js"></script>' +
       '<script type="module" src="/dezhou/assets/missing.js"></script>');
     expect(() => validateRelease(dist)).toThrow('index.html 引用的制品不存在: assets/missing.js');
+  });
+
+  it('build-info.json 缺失、非法字段或 dev 版本与部署序号矛盾时失败', async () => {
+    const validateRelease = await loadValidator();
+
+    const missing = createReleaseFixture();
+    rmSync(path.join(missing.dist, 'build-info.json'));
+    expect(() => validateRelease(missing.dist)).toThrow('缺少制品: build-info.json');
+
+    const invalidJson = createReleaseFixture();
+    writeFileSync(path.join(invalidJson.dist, 'build-info.json'), '{not json');
+    expect(() => validateRelease(invalidJson.dist)).toThrow('build-info.json 不是合法 JSON');
+
+    const badField = createReleaseFixture();
+    writeBuildInfo(badField.dist, { runId: 999 });
+    expect(() => validateRelease(badField.dist)).toThrow('build-info.json 的 runId 必须是字符串');
+
+    const badVersion = createReleaseFixture();
+    writeBuildInfo(badVersion.dist, { version: 'v0.1.42' });
+    expect(() => validateRelease(badVersion.dist)).toThrow('build-info.json 的 version 不是合法语义版本');
+
+    const badTime = createReleaseFixture();
+    writeBuildInfo(badTime.dist, { builtAt: 'yesterday' });
+    expect(() => validateRelease(badTime.dist)).toThrow('build-info.json 的 builtAt 不是合法 ISO 时间');
+
+    const dev = createReleaseFixture();
+    writeBuildInfo(dev.dist, { version: '0.1.42-dev' });
+    const previous = process.env.APP_BUILD_NUMBER;
+    process.env.APP_BUILD_NUMBER = '42';
+    try {
+      expect(() => validateRelease(dev.dist)).toThrow('APP_BUILD_NUMBER 已设置，但构建版本仍是 dev: 0.1.42-dev');
+    } finally {
+      if (previous === undefined) delete process.env.APP_BUILD_NUMBER;
+      else process.env.APP_BUILD_NUMBER = previous;
+    }
   });
 });
 

@@ -38,6 +38,7 @@ jobs:
       - name: Install Playwright browsers
         run: pnpm exec playwright install --with-deps chromium
 
+      # CI 不设置 APP_BUILD_NUMBER：构建版本保持 -dev，与部署版本明确区分。
       # 本地 / CI / 部署共用同一序列，禁止在 workflow 内复制或删减检查项。
       - name: Verify release
         run: pnpm verify:release

@@ -20,47 +20,36 @@ export interface BuildInfo {
   mainScript: string;
   /** 构建注入标记的标识符（chunk 内出现；值随变体不同，minify 后引号形式不固定） */
   marker: string;
+  /** 构建期写出的 build-info.json 中的版本（含 -dev 或部署构建序号） */
+  version: string;
   /** sw.js 注入的预缓存清单 hash（8 位） */
   manifestHash: string;
-  /** SW 缓存名：poker-training-<APP_VERSION>-<manifestHash> */
+  /** SW 缓存名：poker-training-<version>-<manifestHash> */
   cacheName: string;
   /** sw.js 预缓存清单（/dezhou/ 前缀） */
   precache: string[];
 }
 
 /**
- * APP_VERSION 事实源：与 vite.config.ts:13-16 同源 —— package.json version 经部署序号
- * （CI GITHUB_RUN_NUMBER，本地 0）递增 patch 后由 `define` 注入 `__APP_BUILD_INFO__`。
- *
- * 旧实现从 app.ts 正则读取 `APP_VERSION = '<literal>'`；自 913dd76 起 APP_VERSION 改为
- * `BUILD_INFO.version`（Vite define 派生），字面量消失，故改读 package.json 并镜像
- * `resolveAppVersion` 规则。tsconfig.e2e 的 include 不含 src，故内联镜像避免跨配置类型依赖。
+ * 构建版本事实源：Vite 构建期写出产物 build-info.json（version / builtAt / commitSha / runId），
+ * 用例只读产物，不再在 e2e 内镜像 resolveAppVersion 或读取 GITHUB_RUN_NUMBER。
  */
-export function readAppVersion(): string {
-  const pkg = JSON.parse(readFileSync(path.join(REPO_ROOT, 'package.json'), 'utf8')) as { version?: string };
-  const base = pkg.version;
-  if (!base) throw new Error('无法从 package.json 读取 version');
-  const sequence = Number.parseInt(process.env.GITHUB_RUN_NUMBER ?? '', 10);
-  return applyDeploySequence(base, Number.isNaN(sequence) ? 0 : sequence);
-}
-
-/** 与 src/shared/constants/app.ts 的 resolveAppVersion 同规则：序号 > 0 时递增 patch。 */
-function applyDeploySequence(baseVersion: string, sequence: number): string {
-  if (!/^\d+\.\d+\.\d+$/.test(baseVersion)) return baseVersion;
-  const [major = '0', minor = '0', patch = '0'] = baseVersion.split('.');
-  const patchNumber = Number.parseInt(patch, 10);
-  if (!Number.isFinite(sequence) || sequence <= 0 || !Number.isFinite(patchNumber)) {
-    return baseVersion;
+function readArtifactVersion(dir: string): string {
+  const raw = readFileSync(path.join(dir, 'build-info.json'), 'utf8');
+  const meta = JSON.parse(raw) as { version?: unknown };
+  if (typeof meta.version !== 'string' || meta.version.length === 0) {
+    throw new Error(`${dir} 的 build-info.json 缺少有效 version`);
   }
-  return `${major}.${minor}.${patchNumber + Math.floor(sequence)}`;
+  return meta.version;
 }
 
 export function variantDir(variant: BuildVariant): string {
   return path.join(BUILD_ROOT, variant);
 }
 
-export function readBuildInfo(variant: BuildVariant, appVersion = readAppVersion()): BuildInfo {
+export function readBuildInfo(variant: BuildVariant): BuildInfo {
   const dir = variantDir(variant);
+  const version = readArtifactVersion(dir);
   const indexHtml = readFileSync(path.join(dir, 'index.html'), 'utf8');
   const swSource = readFileSync(path.join(dir, 'sw.js'), 'utf8');
 
@@ -81,8 +70,9 @@ export function readBuildInfo(variant: BuildVariant, appVersion = readAppVersion
     dir,
     mainScript,
     marker: '__E2E_BUILD_VARIANT__',
+    version,
     manifestHash,
-    cacheName: `poker-training-${appVersion}-${manifestHash}`,
+    cacheName: `poker-training-${version}-${manifestHash}`,
     precache,
   };
 }

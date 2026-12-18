@@ -76,6 +76,47 @@ export function validateRelease(distDir) {
     }
   }
 
+  // 构建期写出的 build-info.json 是版本 / 提交 / run id 的事实源（e2e 不再镜像解析规则），
+  // 必须随制品存在、字段类型正确，并由下方「所有 json 资产必须入预缓存」约束纳入 SW。
+  if (!diskFiles.includes('build-info.json')) {
+    violations.push('缺少制品: build-info.json');
+  } else {
+    let buildInfo;
+    try {
+      buildInfo = JSON.parse(readFileSync(path.join(root, 'build-info.json'), 'utf8'));
+    } catch (error) {
+      violations.push(`build-info.json 不是合法 JSON: ${error instanceof Error ? error.message : String(error)}`);
+    }
+    if (buildInfo !== undefined) {
+      if (typeof buildInfo !== 'object' || buildInfo === null || Array.isArray(buildInfo)) {
+        violations.push('build-info.json 必须是对象');
+      } else {
+        for (const field of ['version', 'builtAt', 'commitSha', 'runId']) {
+          if (typeof buildInfo[field] !== 'string') {
+            violations.push(`build-info.json 的 ${field} 必须是字符串`);
+          }
+        }
+        const { version, builtAt } = buildInfo;
+        if (typeof version === 'string' &&
+            !/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/.test(version)) {
+          violations.push(`build-info.json 的 version 不是合法语义版本: ${version}`);
+        }
+        if (typeof builtAt === 'string' && builtAt !== '') {
+          const timestamp = Date.parse(builtAt);
+          if (Number.isNaN(timestamp) || new Date(timestamp).toISOString() !== builtAt) {
+            violations.push(`build-info.json 的 builtAt 不是合法 ISO 时间: ${builtAt}`);
+          }
+        } else if (typeof builtAt === 'string') {
+          violations.push('build-info.json 的 builtAt 不能为空');
+        }
+        if ((process.env.APP_BUILD_NUMBER ?? '').trim() !== '' && typeof version === 'string' &&
+            (/-dev(?:\+.*)?$/.test(version) || /\.dev(?:\+.*)?$/.test(version))) {
+          violations.push(`APP_BUILD_NUMBER 已设置，但构建版本仍是 dev: ${version}`);
+        }
+      }
+    }
+  }
+
   const swSource = readFileSync(swPath, 'utf8');
   if (swSource.includes('self.__PRECACHE_MANIFEST__') || swSource.includes('self.__MANIFEST_HASH__')) {
     violations.push('sw.js 仍含未注入的构建占位符');
