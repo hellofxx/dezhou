@@ -283,3 +283,54 @@ describe('progress store migrate 分步（v16→v17 策略复习项 key 化接�
     expect(result.focusModule).toBeNull();
   });
 });
+
+/** v18 → v19：首考已结算键账本。老存档注入空数组，已有账本跨升级保全。 */
+describe('progress store migrate 分步（v18→v19 首考键账本）', () => {
+  const loadMigrate = async (
+    seed: Record<string, unknown>,
+    fromVersion: number,
+  ): Promise<Record<string, unknown>> => {
+    const storageStub = createLocalStorageStub();
+    vi.stubGlobal('localStorage', storageStub);
+    vi.stubGlobal('window', { localStorage: storageStub });
+    const { useProgressStore } = await import('./store');
+    const migrate = useProgressStore.persist.getOptions().migrate!;
+    const result = migrate(seed as never, fromVersion) as unknown as Record<string, unknown>;
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    return result;
+  };
+
+  it('v19：老存档缺少 processedFirstAttemptKeys → 注入空数组，原有状态不动', async () => {
+    const result = await loadMigrate(
+      { reviewItems: [{ id: 'keep-me', interval: 7 }], focusModule: 'odds' },
+      18,
+    );
+    expect(result.processedFirstAttemptKeys).toEqual([]);
+    expect(result.reviewItems).toEqual([{ id: 'keep-me', interval: 7 }]);
+    expect(result.focusModule).toBe('odds');
+  });
+
+  it('v19：已有首考账本原样保留；非数组脏值归为空数组', async () => {
+    const ledger = ['theory-first:t1:1:q1', 'checkpoint-first:level-1:1:q2'];
+    const kept = await loadMigrate({ processedFirstAttemptKeys: ledger }, 18);
+    expect(kept.processedFirstAttemptKeys).toEqual(ledger);
+
+    const repaired = await loadMigrate({ processedFirstAttemptKeys: 'broken' }, 18);
+    expect(repaired.processedFirstAttemptKeys).toEqual([]);
+  });
+
+  it('全链路（v0 → v19）：早期迁移与账本保全同时生效', async () => {
+    const ledger = ['theory-first:t1:1:q1'];
+    const result = await loadMigrate(
+      {
+        records: [],
+        lastTrainingDate: new Date(2024, 0, 15, 12).getTime(),
+        processedFirstAttemptKeys: ledger,
+      },
+      0,
+    );
+    expect(result.processedFirstAttemptKeys).toEqual(ledger);
+    expect((result.streak as { lastTrainingDate?: string }).lastTrainingDate).toBe('2024-01-15');
+    expect(result.focusModule).toBeNull();
+  });
+});

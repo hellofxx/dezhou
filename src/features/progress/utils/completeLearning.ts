@@ -39,6 +39,8 @@ interface LearningReviewStore {
 interface LearningAnswerStore extends LearningReviewStore {
   updateElo(dimension: EloDimension, isCorrect: boolean, difficulty: number): void;
   recordAnswer(isCorrect: boolean): void;
+  /** 持久化首考已结算键：跨重挂载 / 刷新 / 重新水合仍能拦截同一题重复计分。 */
+  claimFirstAttemptAnswer?: (key: string) => boolean;
 }
 
 const processedAnswers = new Set<string>();
@@ -67,12 +69,17 @@ export function recordLearningAnswerTask(
   if (input.difficulty !== undefined && !Number.isFinite(input.difficulty)) return;
 
   const key = `${input.action}:${input.answerKey}`;
-  if (processedAnswers.has(key)) return;
-  processedAnswers.add(key);
-  answerOrder.push(key);
-  if (answerOrder.length > MAX_PROCESSED_ANSWERS) {
-    const expired = answerOrder.shift();
-    if (expired) processedAnswers.delete(expired);
+  const isFirstAttempt = policy.elo === 'first-attempt' || policy.emotion === 'first-attempt';
+  if (isFirstAttempt && typeof store.claimFirstAttemptAnswer === 'function') {
+    if (!store.claimFirstAttemptAnswer(key)) return;
+  } else {
+    if (processedAnswers.has(key)) return;
+    processedAnswers.add(key);
+    answerOrder.push(key);
+    if (answerOrder.length > MAX_PROCESSED_ANSWERS) {
+      const expired = answerOrder.shift();
+      if (expired) processedAnswers.delete(expired);
+    }
   }
 
   // 一次作答可能触发 ELO + 情绪 + SRS 三次 set；在同一个同步批次里只 flush 最后一版。

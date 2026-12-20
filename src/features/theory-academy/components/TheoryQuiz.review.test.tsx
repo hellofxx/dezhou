@@ -10,6 +10,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import { MotionGlobalConfig } from 'framer-motion';
 import i18n from '@/i18n/config';
 import { TheoryQuiz } from './TheoryQuiz';
+import { useProgressStore } from '@/features/progress/store';
 import { useTheoryStore } from '../store';
 import type { TheoryChapter } from '../types';
 
@@ -69,6 +70,7 @@ beforeEach(() => {
   act(() => {
     useTheoryStore.setState({ progress: { ...progress, chapterAttempts: {} } });
   });
+  useProgressStore.setState({ processedFirstAttemptKeys: [] });
   void i18n.changeLanguage('zh');
 });
 

@@ -45,6 +45,7 @@ export type OnboardingAbility = OnboardingState['initialAbility'];
 
 interface LearningAnswerInputBase {
   action: LearningActionKind;
+  /** 首考语义（first-attempt）的 answerKey 必须稳定：跨挂载、刷新、重新水合保持一致才会被持久账本拦住。 */
   answerKey: string;
   isCorrect: boolean;
   timeTakenMs?: number;
@@ -78,7 +79,7 @@ export interface ProgressCommands {
   updateSettings(partial: Partial<UserSettings>): void;
   updateElo(dimension: EloDimension, isCorrect: boolean, difficulty: number): void;
   seedEloFromOnboardingAbility(ability: OnboardingAbility): void;
-  /** 统一逐题学习副作用；answerKey 在当前运行时内去重。 */
+  /** 统一逐题学习副作用；首考动作按持久化账本去重（answerKey 必须稳定），其余动作在当前运行时内去重。 */
   recordLearningAnswer(input: LearningAnswerInput): void;
   addReviewItem(item: ReviewItem): void;
   updateReviewItem(item: ReviewItem): void;

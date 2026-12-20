@@ -25,6 +25,19 @@ function makeStore(reviewItems: ReviewItem[] = []) {
   };
 }
 
+function makeClaimStore(initialKeys: string[] = [], reviewItems: ReviewItem[] = []) {
+  const processed = new Set(initialKeys);
+  return {
+    ...makeStore(reviewItems),
+    processed,
+    claimFirstAttemptAnswer: vi.fn((key: string) => {
+      if (processed.has(key)) return false;
+      processed.add(key);
+      return true;
+    }),
+  };
+}
+
 describe('recordLearningAnswerTask', () => {
   it('普通训练答对：更新 ELO/Emotion，不新建也不推进 SRS', () => {
     const existing = makeReviewItem();
@@ -218,5 +231,107 @@ describe('recordLearningAnswerTask', () => {
     expect(store.recordAnswer).toHaveBeenCalledWith(false);
     expect(store.addReviewItem).not.toHaveBeenCalled();
     expect(store.updateReviewItem).not.toHaveBeenCalled();
+  });
+
+  it('首考先 claim 持久账本：同一稳定 answerKey 只结算一次', () => {
+    const store = makeClaimStore();
+    const item = makeReviewItem('theory:ledger-q1');
+    const input: LearningAnswerInput = {
+      action: 'theory-first',
+      answerKey: 'ledger-t1:1:q1',
+      isCorrect: false,
+      eloDimension: 'postflop',
+      difficulty: 0.5,
+      reviewItem: item,
+    };
+
+    recordLearningAnswerTask(input, store);
+    recordLearningAnswerTask(input, store);
+
+    expect(store.claimFirstAttemptAnswer).toHaveBeenCalledTimes(2);
+    expect(store.claimFirstAttemptAnswer).toHaveBeenCalledWith('theory-first:ledger-t1:1:q1');
+    expect(store.claimFirstAttemptAnswer.mock.invocationCallOrder[0]!).toBeLessThan(
+      store.updateElo.mock.invocationCallOrder[0]!,
+    );
+    expect(store.updateElo).toHaveBeenCalledTimes(1);
+    expect(store.recordAnswer).toHaveBeenCalledTimes(1);
+    expect(store.addReviewItem).toHaveBeenCalledTimes(1);
+    expect(store.addReviewItem).toHaveBeenCalledWith(item);
+  });
+
+  it('首考 claim 返回 false 时 ELO / 情绪 / SRS 均不产生副作用', () => {
+    const store = makeClaimStore();
+    store.claimFirstAttemptAnswer.mockReturnValue(false);
+    const item = makeReviewItem('theory:ledger-rejected');
+
+    recordLearningAnswerTask({
+      action: 'theory-first',
+      answerKey: 'ledger-rejected',
+      isCorrect: false,
+      eloDimension: 'postflop',
+      difficulty: 0.5,
+      reviewItem: item,
+    }, store);
+
+    expect(store.claimFirstAttemptAnswer).toHaveBeenCalledWith('theory-first:ledger-rejected');
+    expect(store.updateElo).not.toHaveBeenCalled();
+    expect(store.recordAnswer).not.toHaveBeenCalled();
+    expect(store.addReviewItem).not.toHaveBeenCalled();
+    expect(store.updateReviewItem).not.toHaveBeenCalled();
+  });
+
+  it('预置持久账本（运行态已清空 / 重新水合）仍拦住重复首考结算', () => {
+    const key = 'checkpoint-first:ledger-remount:1:q1';
+    const store = makeClaimStore([key]);
+
+    recordLearningAnswerTask({
+      action: 'checkpoint-first',
+      answerKey: 'ledger-remount:1:q1',
+      isCorrect: false,
+      eloDimension: 'preflop',
+      difficulty: 0.3,
+      reviewItem: makeReviewItem('theory:ledger-remount'),
+    }, store);
+
+    expect(store.claimFirstAttemptAnswer).toHaveBeenCalledWith(key);
+    expect(store.updateElo).not.toHaveBeenCalled();
+    expect(store.recordAnswer).not.toHaveBeenCalled();
+    expect(store.addReviewItem).not.toHaveBeenCalled();
+  });
+
+  it('练习不经过首考账本，即使账本已有同键也照常写 SRS', () => {
+    const store = makeClaimStore(['course-practice:ledger-practice:1:q1']);
+    const item = makeReviewItem('strategy:ledger-practice');
+
+    recordLearningAnswerTask({
+      action: 'course-practice',
+      answerKey: 'ledger-practice:1:q1',
+      isCorrect: false,
+      eloDimension: 'postflop',
+      difficulty: 0.5,
+      reviewItem: item,
+    }, store);
+
+    expect(store.claimFirstAttemptAnswer).not.toHaveBeenCalled();
+    expect(store.updateElo).not.toHaveBeenCalled();
+    expect(store.recordAnswer).not.toHaveBeenCalled();
+    expect(store.addReviewItem).toHaveBeenCalledWith(item);
+  });
+
+  it('无 claim 的旧 store mock 仍按运行态去重首考', () => {
+    const store = makeStore();
+    const input: LearningAnswerInput = {
+      action: 'theory-first',
+      answerKey: 'legacy-claimless:1:q1',
+      isCorrect: true,
+      eloDimension: 'postflop',
+      difficulty: 0.5,
+    };
+
+    recordLearningAnswerTask(input, store);
+    recordLearningAnswerTask(input, store);
+
+    expect(store.updateElo).toHaveBeenCalledTimes(1);
+    expect(store.recordAnswer).toHaveBeenCalledTimes(1);
   });
 });

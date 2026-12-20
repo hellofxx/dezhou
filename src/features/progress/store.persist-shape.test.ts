@@ -25,6 +25,8 @@ import type { ReviewItem } from '@/shared/utils/spacedRepetition';
  *
  * v17（策略复习项 key 化）：同 v16，仅把 category==='strategy' 项的 label 值由中文课名
  * 改写为 academy.lessonTitle.<lessonId> key，持久化键与 ReviewItem 字段形状均不变。
+ *
+ * v19：新增首考已结算键账本 processedFirstAttemptKeys（string[]），跨挂载去重 ELO / 情绪。
  */
 describe('progress store persisted shape', () => {
   it('持久化键结构与当前快照一致（变化即需 bump version + migrate）', async () => {
@@ -117,6 +119,7 @@ describe('progress store persisted shape', () => {
           "startedAt": "number",
         },
         "pendingMilestone": "null",
+        "processedFirstAttemptKeys": "array",
         "quickDrillBest": "null",
         "quickDrillStreak": "number",
         "reviewItems": "array",

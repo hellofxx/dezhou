@@ -758,7 +758,7 @@ describe('SettingsPage 数据管理 · 导出', () => {
     expect(payload.partial).toBe(false);
     expect(payload.hands).toEqual([{ id: 'hand-1' }]);
     expect(payload.stores).toMatchObject({
-      progress: { schemaVersion: 18, state: expect.any(Object) },
+      progress: { schemaVersion: 19, state: expect.any(Object) },
     });
   });
 

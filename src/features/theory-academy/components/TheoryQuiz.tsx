@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect, useRef, useId } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, Flag, BookOpen } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -57,7 +57,6 @@ interface TheoryQuizProps {
  */
 export function TheoryQuiz({ chapter, onComplete, onReview }: TheoryQuizProps) {
   const { t } = useTranslation();
-  const quizId = useId();
   const chapterAttempts = useTheoryStore((s) => s.progress.chapterAttempts);
   const flaggedQuestions = useTheoryStore((s) => s.progress.flaggedQuestions);
   const toggleFlagQuestion = useTheoryStore((s) => s.toggleFlagQuestion);
@@ -115,7 +114,8 @@ export function TheoryQuiz({ chapter, onComplete, onReview }: TheoryQuizProps) {
     else wrongQuestionIdsRef.current = [...wrongQuestionIdsRef.current, question.id];
     progressCommands.recordLearningAnswer({
       action: isPractice ? 'theory-practice' : 'theory-first',
-      answerKey: `${chapter.id}:${attemptNumber}:${quizId}:${question.id}`,
+      // 按持久化的章节 + 作答序号 + 题 id 稳定去重：回顾重进 / 刷新仍是同一键。
+      answerKey: `${chapter.id}:${attemptNumber}:${question.id}`,
       isCorrect: correct,
       eloDimension: chapter.eloDimension,
       difficulty: getChapterDifficulty(chapter.level),

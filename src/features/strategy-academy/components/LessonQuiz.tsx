@@ -1,4 +1,4 @@
-import { useState, useMemo, useRef, useId } from 'react';
+import { useState, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, RotateCcw, Trophy, BookOpen } from 'lucide-react';
@@ -50,7 +50,6 @@ export function LessonQuiz({
   onReview,
 }: LessonQuizProps) {
   const { t } = useTranslation();
-  const quizId = useId();
   const recordLearningAnswer = progressCommands.recordLearningAnswer;
   // 答案位置偏差治理：渲染前先 t() 解析（key 缺失回退数据层中文），再抽题（lessonId + attempt
   // 种子稳定、重考换题），最后重排选项（数值升序 / id 稳定种子洗牌）——
@@ -71,7 +70,6 @@ export function LessonQuiz({
   const [finished, setFinished] = useState(false);
   // 答错题 id（供上层写题级 SRS）。用 ref：只在事件处理器内追加、不参与渲染
   const wrongQuestionIdsRef = useRef<string[]>([]);
-  const retryRef = useRef(0);
 
   const question = orderedQuestions[currentIndex];
 
@@ -98,7 +96,8 @@ export function LessonQuiz({
     }
     recordLearningAnswer({
       action: isPractice ? 'course-practice' : 'course-first',
-      answerKey: `${lessonId}:${attemptNumber}:${quizId}:${retryRef.current}:${question.id}`,
+      // 按课时 + 尝试序号 + 题 id 稳定去重：同一次首考内「重新测验」也不再重复计分。
+      answerKey: `${lessonId}:${attemptNumber}:${question.id}`,
       isCorrect: correct,
       eloDimension: getLessonMeta(lessonId).eloDimension,
       difficulty: getLessonEloDifficulty(level),
@@ -122,7 +121,6 @@ export function LessonQuiz({
     setShowExplanation(false);
     setCorrectCount(0);
     wrongQuestionIdsRef.current = [];
-    retryRef.current += 1;
     setFinished(false);
   };
 

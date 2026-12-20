@@ -297,6 +297,10 @@ const MIGRATIONS: Array<(state: Record<string, unknown>) => void> = [
       s.reviewItems = migrated;
     }
   },
+  // v18 → v19：首考已结算键账本，跨挂载 / 刷新 / 重新水合不重复计 ELO / 情绪。
+  (s) => {
+    if (!Array.isArray(s.processedFirstAttemptKeys)) s.processedFirstAttemptKeys = [];
+  },
 ];
 
 interface ProgressStore {
@@ -332,6 +336,8 @@ interface ProgressStore {
 
   // 间隔重复复习
   reviewItems: ReviewItem[];
+  processedFirstAttemptKeys: string[];
+  claimFirstAttemptAnswer: (key: string) => boolean;
   dismissedRecommendations: string[];  // 今日已跳过的推荐 id
   lastDismissalDate: string;           // 上次重置日期
   updateReviewItem: (item: ReviewItem) => void;
@@ -547,6 +553,7 @@ export const useProgressStore = create<ProgressStore>()(
 
       // 间隔重复复习
       reviewItems: [],
+      processedFirstAttemptKeys: [],
       dismissedRecommendations: [],
       lastDismissalDate: getTodayString(),
 
@@ -568,6 +575,12 @@ export const useProgressStore = create<ProgressStore>()(
           };
         }),
 
+      claimFirstAttemptAnswer: (key) => {
+        const state = get();
+        if (state.processedFirstAttemptKeys.includes(key)) return false;
+        set({ processedFirstAttemptKeys: [...state.processedFirstAttemptKeys, key] });
+        return true;
+      },
       dismissRecommendation: (id) => set((state) => {
         // 去重：同一 id 重复调用不重复 push
         if (state.dismissedRecommendations.includes(id)) return state;
@@ -1007,7 +1020,7 @@ export const useProgressStore = create<ProgressStore>()(
     }),
     {
       name: 'poker-training-progress',
-      version: 18,
+      version: 19,
       storage: progressPersistStorage ?? undefined,
       migrate: (persistedState: unknown, fromVersion: number) => {
         // 兼容老数据：顶层 lastTrainingDate (number 时间戳) 已在 v2 迁移中并入 streak。
@@ -1198,4 +1211,3 @@ function tryEarnFragment(probability: number) {
     useProgressStore.getState().earnFragment();
   }
 }
-

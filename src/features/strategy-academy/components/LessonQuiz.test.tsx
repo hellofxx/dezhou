@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { LessonQuiz, LESSON_QUIZ_DRAW_SIZE } from './LessonQuiz';
 import { useProgressStore } from '@/features/progress/store';
@@ -41,6 +41,11 @@ const baseProps = {
   attemptNumber: 1,
   isPractice: false,
 };
+
+// 首考账本会跨用例持久生效：多数用例共用 l1-basics / q1，需逐例归零。
+beforeEach(() => {
+  useProgressStore.setState({ processedFirstAttemptKeys: [] });
+});
 
 afterEach(() => {
   cleanup();
@@ -188,5 +193,32 @@ describe('LessonQuiz：ELO 与 SRS 口径', () => {
       total: 1,
       wrongQuestionIds: ['q1'],
     });
+  });
+
+  it('首次作答后点「重新测验」再答同题，不重复计 ELO / 情绪', () => {
+    const recordLearningAnswer = vi.spyOn(progressCommands, 'recordLearningAnswer');
+    const before = useProgressStore.getState().eloByVariant.standard;
+    const beforeEmotion = useProgressStore.getState().emotion.dailyQuestionsAnswered;
+    render(<LessonQuiz {...baseProps} questions={[twinA]} onComplete={() => {}} />);
+
+    fireEvent.click(screen.getByText('30%'));
+    fireEvent.click(screen.getByText('查看结果'));
+    const once = useProgressStore.getState().eloByVariant.standard;
+    const onceAnswered = useProgressStore.getState().emotion.dailyQuestionsAnswered;
+    expect(once.gamesPlayed).toBe(before.gamesPlayed + 1);
+    expect(onceAnswered).toBe(beforeEmotion + 1);
+
+    fireEvent.click(screen.getByText('重新测验'));
+    expect(screen.getByText('第 1 / 1 题')).toBeTruthy();
+    fireEvent.click(screen.getByText('30%'));
+
+    expect(useProgressStore.getState().eloByVariant.standard).toEqual(once);
+    expect(useProgressStore.getState().emotion.dailyQuestionsAnswered).toBe(onceAnswered);
+    const keys = recordLearningAnswer.mock.calls.map(([input]) => input.answerKey);
+    expect(keys).toHaveLength(2);
+    expect(new Set(keys).size).toBe(1);
+    expect(useProgressStore.getState().processedFirstAttemptKeys).toEqual([
+      'course-first:l1-basics:1:q1',
+    ]);
   });
 });

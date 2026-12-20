@@ -108,6 +108,11 @@ function progressSnapshot() {
   };
 }
 
+// 首考账本会跨用例持久生效：多数用例共用同一 CHAPTER_ID / 题 id，需逐例归零。
+beforeEach(() => {
+  useProgressStore.setState({ processedFirstAttemptKeys: [] });
+});
+
 const SINGLE_QUESTION = [
   {
     id: 't1-test-q1',
@@ -299,6 +304,36 @@ describe('TheoryQuiz 首次 vs 练习口径', () => {
       isCorrect: true,
       eloDimension: 'math',
     }));
+  });
+
+  it('首考同题回顾重挂载（未完成、attemptNumber 仍为 1）不重复计 ELO / 情绪', () => {
+    seedChapterAttempts(null);
+    const before = progressSnapshot();
+    const q = SINGLE_QUESTION[0]!;
+    act(() => {
+      root.render(<TheoryQuiz chapter={makeChapter(SINGLE_QUESTION)} onComplete={() => {}} />);
+    });
+    clickOption(container, q.options[q.correctIndex]!);
+    const once = progressSnapshot();
+    expect(once.gamesPlayed).toBe(before.gamesPlayed + 1);
+    expect(once.answered).toBe(before.answered + 1);
+
+    // 模拟回顾后卸载再挂载：新 root 的 useId 变化，但稳定 answerKey 不应变化。
+    act(() => root.unmount());
+    container.remove();
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+    act(() => {
+      root.render(<TheoryQuiz chapter={makeChapter(SINGLE_QUESTION)} onComplete={() => {}} />);
+    });
+    expect(container.textContent).toContain('首次作答');
+    clickOption(container, q.options[q.correctIndex]!);
+
+    expect(progressSnapshot()).toEqual(once);
+    expect(useProgressStore.getState().processedFirstAttemptKeys).toEqual([
+      'theory-first:t1-test-chapter:1:t1-test-q1',
+    ]);
   });
 });
 
