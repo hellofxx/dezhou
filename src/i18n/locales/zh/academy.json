@@ -841,18 +841,6 @@
     "handReading": "读牌",
     "mental": "心态"
   },
-  "dailyPlan": {
-    "title": "今日计划",
-    "focusLabel": "今日重点",
-    "review": "复习",
-    "newLesson": "学习新课",
-    "practice": "定向练习",
-    "practiceCount": "{{count}} 组",
-    "practiceDesc": "基于弱点的强化",
-    "refresh": "刷新计划",
-    "estimatedTime": "约 {{time}}",
-    "noContent": "今日暂无推荐，先自由探索吧"
-  },
   "ability": {
     "rangeKnowledge": "范围知识",
     "oddsCalculation": "赔率计算",

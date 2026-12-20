@@ -841,18 +841,6 @@
     "handReading": "Hand reading",
     "mental": "Mental"
   },
-  "dailyPlan": {
-    "title": "Today's Plan",
-    "focusLabel": "Today's focus",
-    "review": "Review",
-    "newLesson": "New lesson",
-    "practice": "Targeted drill",
-    "practiceCount": "{{count}} sets",
-    "practiceDesc": "Weakness-based training",
-    "refresh": "Refresh plan",
-    "estimatedTime": "~{{time}}",
-    "noContent": "Nothing queued today — explore freely"
-  },
   "ability": {
     "rangeKnowledge": "Range Knowledge",
     "oddsCalculation": "Odds Calculation",

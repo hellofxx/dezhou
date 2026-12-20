@@ -17,6 +17,7 @@ interface PersistedShape {
   lastAttemptScores?: Record<string, number>;
   lessonAttempts?: Record<string, LessonAttemptRecord>;
   practiceResults?: PracticeResult[];
+  dailyPlan?: unknown;
   certifications?: Record<string, LevelCertification>;
   placement?: PlacementState | null;
   checkpoints?: Record<number, CheckpointRecord>;
@@ -34,7 +35,7 @@ const EMPTY_PROGRESS: AcademyProgress = {
   completedUnits: {},
 };
 
-/** strategy-academy persist v0 → v8 迁移（纯函数，便于单测）。 */
+/** strategy-academy persist v0 → v9 迁移（纯函数，便于单测）。 */
 export function migrateStrategyAcademyState(
   persistedState: unknown,
   fromVersion: number,
@@ -86,12 +87,16 @@ export function migrateStrategyAcademyState(
     const firstScores = next.firstAttemptScores ?? {};
     const lastScores = next.lastAttemptScores ?? {};
     const quizScores = progress.quizScores ?? {};
-    const ids = new Set<string>([
-      ...completed,
-      ...Object.keys(firstScores),
-      ...Object.keys(lastScores),
-      ...Object.keys(quizScores),
-    ]);
+    // recordPracticeScore 以 practice-<lessonId> 写入 quizScores，是实战成绩不是课时测验，
+    // 不参与 lessonAttempts 反推。
+    const ids = new Set<string>(
+      [
+        ...completed,
+        ...Object.keys(firstScores),
+        ...Object.keys(lastScores),
+        ...Object.keys(quizScores),
+      ].filter((lessonId) => !lessonId.startsWith('practice-')),
+    );
     const seeded: Record<string, LessonAttemptRecord> = { ...(next.lessonAttempts ?? {}) };
 
     for (const lessonId of ids) {
@@ -127,6 +132,11 @@ export function migrateStrategyAcademyState(
     delete next.abilityAssessment;
     delete next.firstAttemptScores;
     delete next.lastAttemptScores;
+  }
+
+  // v8 → v9：删除无生产消费者的每日计划状态（唯一写入方 refreshDailyPlan 已移除）。
+  if (fromVersion < 9) {
+    delete next.dailyPlan;
   }
 
   return next;

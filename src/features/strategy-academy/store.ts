@@ -6,7 +6,6 @@ import type {
   PracticeResult,
   AdaptiveConfig,
   QuestionDifficulty,
-  DailyPlan,
   LevelCertification,
   LessonAttemptRecord,
   CertificationAttemptPayload,
@@ -56,7 +55,6 @@ import { LEARNING_TRACKS } from './data/learningTracks';
 import { isDebugUnlockActive } from '@/shared/stores/debugMode';
 import { progressCommands } from '@/features/progress/api';
 import { DEFAULT_ADAPTIVE_CONFIG } from './utils/adaptiveDifficulty';
-import { generateDailyPlan, isDailyPlanFresh } from './utils/dailyPlan';
 import type { PokerVariant } from '@/shared/types/elo';
 import { DEFAULT_VARIANT } from '@/shared/types/elo';
 import type { ReviewItem } from '@/shared/utils/spacedRepetition';
@@ -74,7 +72,6 @@ interface AcademyStore {
   basicsProgress: BasicsProgress;
   adaptiveConfig: AdaptiveConfig;
   recentPracticeResults: RecentPracticeResult[];
-  dailyPlan: DailyPlan | null;
   certifications: Record<number, LevelCertification>;
   /** 课后尝试记录（首次成绩计掌握度/ELO，重考只更新 best/last） */
   lessonAttempts: Record<string, LessonAttemptRecord>;
@@ -111,8 +108,6 @@ interface AcademyStore {
   /** 记录一次实战练习结果（仅供自适应难度窗口消费，cap 50） */
   recordPracticeResult: (result: RecentPracticeResult) => void;
   setAdaptiveConfig: (config: Partial<AdaptiveConfig>) => void;
-  // 新增：每日训练计划（options.force 为用户显式刷新意图，绕过同日新鲜度守卫）
-  refreshDailyPlan: (reviewQueue?: string[], options?: { force?: boolean }) => void;
   // 新增：级别认证
   isCertified: (level: number) => boolean;
   /** 某 level 数字的全部课程是否已完成（L4 含 4A/4B 两个节点；供成就系统判定） */
@@ -166,7 +161,6 @@ export const useAcademyStore = create<AcademyStore>()(
       basicsProgress: initialBasicsProgress,
       adaptiveConfig: DEFAULT_ADAPTIVE_CONFIG,
       recentPracticeResults: [],
-      dailyPlan: null,
       certifications: {},
       lessonAttempts: {},
       placement: null,
@@ -260,7 +254,7 @@ export const useAcademyStore = create<AcademyStore>()(
       },
 
       // ACAD-08：重置进度时联动清理由进度派生的关联状态，避免 UI 残留旧数据。
-      // 包括：练习明细 / 认证记录 / 课后尝试 / 每日计划 / 学习轨道 / 自适应配置。
+      // 包括：练习明细 / 认证记录 / 课后尝试 / 学习轨道 / 自适应配置。
       resetProgress: () =>
         set({
           progress: { ...initialProgress },
@@ -268,7 +262,6 @@ export const useAcademyStore = create<AcademyStore>()(
           basicsProgress: { ...initialBasicsProgress },
           adaptiveConfig: DEFAULT_ADAPTIVE_CONFIG,
           recentPracticeResults: [],
-          dailyPlan: null,
           certifications: {},
           lessonAttempts: {},
           placement: null,
@@ -359,27 +352,6 @@ export const useAcademyStore = create<AcademyStore>()(
         set((state) => ({
           adaptiveConfig: { ...state.adaptiveConfig, ...config },
         })),
-
-      // ===== 每日训练计划 =====
-      refreshDailyPlan: (reviewQueue = [], options) =>
-        set((state) => {
-          // 同日新鲜度守卫只约束自动/惰性生成入口（消费方挂载时的 refreshDailyPlan()）；
-          // 用户显式点击刷新（options.force）属明确意图，绕过守卫强制重新生成 ——
-          // BUG-ACA-006 修复：旧实现守卫一并拦截手动刷新按钮，当天点击完全无效
-          if (
-            !options?.force &&
-            state.dailyPlan &&
-            isDailyPlanFresh(state.dailyPlan.generatedAt)
-          ) {
-            return {};
-          }
-          const plan = generateDailyPlan(
-            state.progress.completedLessons,
-            progressCommands.getStandardEloRating(),
-            reviewQueue
-          );
-          return { dailyPlan: plan };
-        }),
 
       isCertified: (level) => isCertificationValid(get().certifications[level]),
 
@@ -475,7 +447,7 @@ export const useAcademyStore = create<AcademyStore>()(
     }),
     {
       name: 'strategy-academy-progress',
-      version: 8,
+      version: 9,
       migrate: (persistedState: unknown, fromVersion: number) =>
         migrateStrategyAcademyState(persistedState, fromVersion) as AcademyStore,
     }

@@ -2,10 +2,10 @@ import { describe, expect, it, vi } from 'vitest';
 import { createLocalStorageStub, buildPersistPayload } from '@/shared/utils/localStorageStub';
 
 /**
- * strategy-academy store persist migrate 冒烟测试（v0 → v8）。
+ * strategy-academy store persist migrate 冒烟测试（v0 → v9）。
  * 通过预置旧版本 localStorage 数据触发 rehydrate 验证迁移。
  */
-describe('strategy-academy store migrate (v0 → v8)', () => {
+describe('strategy-academy store migrate (v0 → v9)', () => {
   it('v0 数据完成全链路迁移：旧镜像字段被清理，已有字段不被触碰', async () => {
     const storageStub = createLocalStorageStub({
       'strategy-academy-progress': buildPersistPayload(
@@ -218,6 +218,35 @@ describe('strategy-academy store migrate (v5 → v6)', () => {
     });
   });
 
+  it('v5 的 practice-* 实战分数不生成 lessonAttempts，真实课时仍由 quizScores 反推', async () => {
+    vi.resetModules();
+    const storageStub = createLocalStorageStub({
+      'strategy-academy-progress': buildPersistPayload(
+        {
+          progress: {
+            completedLessons: [],
+            quizScores: { 'l1-basics': 90, 'practice-l1-basics': 80 },
+            currentLesson: null,
+            startedAt: 1700000000000,
+            completedUnits: {},
+          },
+        },
+        5
+      ),
+    });
+    vi.stubGlobal('localStorage', storageStub);
+    vi.stubGlobal('window', { localStorage: storageStub });
+
+    const { useAcademyStore } = await import('./store');
+    const state = useAcademyStore.getState();
+    expect(state.lessonAttempts['l1-basics']).toMatchObject({
+      attempts: 1,
+      firstScore: 90,
+      lastScore: 90,
+    });
+    expect(state.lessonAttempts).not.toHaveProperty('practice-l1-basics');
+  });
+
   it('已有 lessonAttempts 不被迁移覆盖', async () => {
     vi.resetModules();
     const existing = {
@@ -325,6 +354,44 @@ describe('strategy-academy store migrate (v6 → v7)', () => {
     expect(state.placement).toEqual(placement);
     expect(state.bookmarkedLessons).toEqual(['l1-basics']);
     expect(state.lessonNotes['l1-basics']?.text).toBe('note');
+  });
+});
+
+describe('strategy-academy store migrate (v8 → v9)', () => {
+  it('删除已废弃的 dailyPlan 状态，保留进度与持久化字段', async () => {
+    vi.resetModules();
+    const storageStub = createLocalStorageStub({
+      'strategy-academy-progress': buildPersistPayload(
+        {
+          progress: {
+            completedLessons: ['l1-basics'],
+            quizScores: { 'l1-basics': 90 },
+            currentLesson: null,
+            startedAt: 1700000000000,
+            completedUnits: { 'l1-basics': ['u1'] },
+          },
+          dailyPlan: {
+            reviewLessons: ['l1-basics'],
+            newLesson: 'l1-position',
+            practiceSpots: ['l1-basics'],
+            estimatedTime: '5-10 分钟',
+            focusArea: 'preflop',
+            generatedAt: 1700000000000,
+          },
+          activeVariant: 'standard',
+        },
+        8
+      ),
+    });
+    vi.stubGlobal('localStorage', storageStub);
+    vi.stubGlobal('window', { localStorage: storageStub });
+
+    const { useAcademyStore } = await import('./store');
+    const state = useAcademyStore.getState();
+    expect(state).not.toHaveProperty('dailyPlan');
+    expect(state.progress.completedLessons).toEqual(['l1-basics']);
+    expect(state.progress.quizScores).toEqual({ 'l1-basics': 90 });
+    expect(state.progress.completedUnits).toEqual({ 'l1-basics': ['u1'] });
   });
 });
 

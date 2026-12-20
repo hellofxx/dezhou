@@ -137,7 +137,6 @@ describe('strategy-academy store gates', () => {
     s.recordPracticeResult({ isCorrect: true, timeTaken: 5, difficulty: 'beginner' });
     s.setActiveTrack('track-beginner');
     s.recordLessonAttempt('l1-basics', { score: 80, correct: 4, total: 5 });
-    s.refreshDailyPlan();
 
     useAcademyStore.getState().resetProgress();
     const reset = useAcademyStore.getState();
@@ -148,7 +147,6 @@ describe('strategy-academy store gates', () => {
     expect(reset.certifications).toEqual({});
     expect(reset.activeTrackId).toBeNull();
     expect(reset.lessonAttempts).toEqual({});
-    expect(reset.dailyPlan).toBeNull();
     expect(reset.basicsProgress).toEqual({ currentStep: 0, completed: false });
   });
 

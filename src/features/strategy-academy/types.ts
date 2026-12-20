@@ -1,4 +1,4 @@
-import type { EloDimension, PokerVariant } from '@/shared/types/elo';
+import type { PokerVariant } from '@/shared/types/elo';
 import type { AcademyQuizQuestion } from '@/shared/types/academy';
 
 // 题目难度级别
@@ -312,17 +312,6 @@ export interface BasicsStep {
   content: LessonSection[];
 }
 
-// ===== 每日训练计划 =====
-
-export interface DailyPlan {
-  reviewLessons: string[];        // 需要复习的课程ID（基于 spaced repetition）
-  newLesson: string | null;       // 建议学习的新课程
-  practiceSpots: string[];        // 基于弱点的定向练习课程ID
-  estimatedTime: string;          // 预计用时
-  focusArea: EloDimension | null; // 今日重点维度（ELO 五维之一；P0 起不再用 abilityAssessment）
-  generatedAt: number;            // 生成时间戳
-}
-
 // ===== 学习轨道 =====
 
 export interface LearningTrack {
@@ -396,4 +385,3 @@ export interface LessonUnit {
   checkpoint?: boolean;        // 是否在示例前插入预测暂停（P2 使用）
   durationMin?: number;        // 可选，路线图时间估算
 }
-

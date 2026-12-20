@@ -61,7 +61,6 @@ describe('strategy-academy store actions', () => {
     expect(s.basicsProgress).toEqual({ currentStep: 0, completed: false });
     expect(s.adaptiveConfig.enabled).toBe(true);
     expect(s.activeVariant).toBe('standard');
-    expect(s.dailyPlan).toBeNull();
     expect(s.certifications).toEqual({});
   });
 

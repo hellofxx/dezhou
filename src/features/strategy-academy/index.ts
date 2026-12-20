@@ -12,7 +12,6 @@ export type { DrillMode } from './components/PracticeDrill';
 export { ConceptGraph } from './components/ConceptGraph';
 export { LevelLadder, findActiveLevelId } from './components/LevelLadder';
 export { DEFAULT_ADAPTIVE_CONFIG, getCurrentDifficulty, selectQuestionsByDifficulty, shouldRecommendReview, updateAbilityScore, pickReviewTargetUnit, REVIEW_TOPICS_SEVERE, REVIEW_TOPICS_MILD, REVIEW_TOPIC_UNIT_ANCHORS } from './utils/adaptiveDifficulty';
-export { generateDailyPlan, isDailyPlanFresh } from './utils/dailyPlan';
 export { getQuickDrillQuestions, collectAllPracticeQuestions, getQuestionPoolStats } from './utils/quickDrill';
 export { OPPONENT_PROFILES, getOpponentProfile, OPPONENT_DRILL_QUESTIONS, getOpponentDrillQuestion } from './data/opponentProfiles';
 export type { OpponentDrillQuestion } from './data/opponentProfiles';
@@ -41,7 +40,6 @@ export type {
   OpponentProfile,
   OpponentStats,
   GameContext,
-  DailyPlan,
   LearningTrack,
   ConceptNode,
   LevelCertification,

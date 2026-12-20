@@ -42,7 +42,6 @@ describe('strategy-academy store persisted shape', () => {
         "bookmarkedLessons": "array",
         "certifications": {},
         "checkpoints": {},
-        "dailyPlan": "null",
         "lessonAttempts": {},
         "lessonNotes": {},
         "placement": "null",
