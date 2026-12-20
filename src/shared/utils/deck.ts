@@ -1,51 +1,4 @@
-import { Card, Suit, Rank, HandNotation, GameVariant } from '@/shared/types/poker';
-import { SUITS, RANKS, RANK_DISPLAY, SUIT_SYMBOLS, SHORT_DECK_RANKS } from '@/shared/constants/poker';
-
-/** 创建标准52张牌 */
-export function createDeck(): Card[] {
-  const deck: Card[] = [];
-  for (const suit of SUITS) {
-    for (const rank of RANKS) {
-      deck.push({ suit, rank });
-    }
-  }
-  return deck;
-}
-
-/** 创建短牌牌组（36张：6-A，移除2-5） */
-export function createShortDeck(): Card[] {
-  const deck: Card[] = [];
-  for (const suit of SUITS) {
-    for (const rank of SHORT_DECK_RANKS) {
-      deck.push({ suit, rank });
-    }
-  }
-  return deck;
-}
-
-/** 根据变体创建对应牌组 */
-export function createDeckForVariant(variant: GameVariant): Card[] {
-  return variant === 'short-deck' ? createShortDeck() : createDeck();
-}
-
-/** Fisher-Yates 洗牌 */
-export function shuffleDeck(deck: Card[]): Card[] {
-  const shuffled = [...deck];
-  for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    const tmp = shuffled[i]!;
-    shuffled[i] = shuffled[j]!;
-    shuffled[j] = tmp;
-  }
-  return shuffled;
-}
-
-/** 发牌，返回 [发出的牌, 剩余牌] */
-export function dealCards(deck: Card[], count: number): [Card[], Card[]] {
-  const dealt = deck.slice(0, count);
-  const remaining = deck.slice(count);
-  return [dealt, remaining];
-}
+import { Card, Suit, Rank, HandNotation } from '@/shared/types/poker';
 
 const SUIT_SHORT: Record<Suit, string> = {
   [Suit.Hearts]: 'h',
@@ -96,11 +49,6 @@ export function stringToCard(str: string): Card {
   if (!rank) throw new Error(`Invalid rank: ${rankChar}`);
   if (!suit) throw new Error(`Invalid suit: ${suitChar}`);
   return { suit, rank };
-}
-
-/** 获取显示名如 "A♥", "K♠" */
-export function getCardDisplayName(card: Card): string {
-  return `${RANK_DISPLAY[card.rank]}${SUIT_SYMBOLS[card.suit]}`;
 }
 
 /** 返回所有169种规范手牌表示 */

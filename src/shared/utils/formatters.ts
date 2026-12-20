@@ -3,16 +3,6 @@ export function formatPercentage(value: number, decimals: number = 1): string {
   return `${value.toFixed(decimals)}%`;
 }
 
-/** 格式化货币 "$1,500" */
-export function formatCurrency(value: number, currency: string = 'USD'): string {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency,
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
-  }).format(value);
-}
-
 /** 格式化为大盲注单位 "2.5bb" */
 export function formatBB(value: number): string {
   return `${value}bb`;

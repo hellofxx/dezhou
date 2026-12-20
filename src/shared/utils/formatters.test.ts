@@ -1,10 +1,10 @@
 /**
- * formatters 契约：数字 → 展示字符串的四条出口。
+ * formatters 契约：数字 → 展示字符串的三条出口。
  * 边界重点是「单位换算阈值」与「四舍五入后的跨档进位」——
  * 后者曾出现 `999,999 → "1000.0K"` 的越档显示（同一数值出现 4 位整数 + 单位）。
  */
 import { describe, expect, it } from 'vitest';
-import { formatBB, formatChipCount, formatCurrency, formatPercentage } from './formatters';
+import { formatBB, formatChipCount, formatPercentage } from './formatters';
 
 describe('formatPercentage', () => {
   it('默认保留 1 位小数并追加百分号', () => {
@@ -20,24 +20,6 @@ describe('formatPercentage', () => {
   it('零与负值照原样格式化（不做视觉钳制，由调用方决定语义）', () => {
     expect(formatPercentage(0)).toBe('0.0%');
     expect(formatPercentage(-12.5)).toBe('-12.5%');
-  });
-});
-
-describe('formatCurrency', () => {
-  it('USD 使用千分位整数（无小数）', () => {
-    expect(formatCurrency(1500)).toBe('$1,500');
-    expect(formatCurrency(0)).toBe('$0');
-  });
-
-  it('小数四舍五入到整数位', () => {
-    expect(formatCurrency(1500.4)).toBe('$1,500');
-    expect(formatCurrency(1500.6)).toBe('$1,501');
-  });
-
-  it('币种可替换（币种符号跟随 currency 参数）', () => {
-    const eur = formatCurrency(1000, 'EUR');
-    expect(eur).toContain('1,000');
-    expect(eur).not.toContain('$');
   });
 });
 

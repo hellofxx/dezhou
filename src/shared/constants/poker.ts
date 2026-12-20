@@ -1,7 +1,5 @@
 import { Suit, Rank, GameVariant, GameVariantConfig } from '@/shared/types/poker';
 
-export const SUITS = [Suit.Hearts, Suit.Diamonds, Suit.Clubs, Suit.Spades] as const;
-
 export const RANKS = [
   Rank.Two, Rank.Three, Rank.Four, Rank.Five, Rank.Six,
   Rank.Seven, Rank.Eight, Rank.Nine, Rank.Ten,
@@ -27,7 +25,7 @@ export const RANK_DISPLAY: Record<Rank, string> = {
 /**
  * 扑克牌牌面（实物）专用显示。与 RANK_DISPLAY 不同：
  * 10 在牌面上渲染为 "10"，而 "T" 仅保留给手牌 notation / 理论文字表述
- * （如 deck.ts 的 RANK_SHORT 与 getCardDisplayName）。
+ * （如 deck.ts 的 RANK_SHORT）。
  */
 export const RANK_CARD_FACE_DISPLAY: Record<Rank, string> = {
   ...RANK_DISPLAY,
