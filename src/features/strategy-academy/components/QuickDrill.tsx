@@ -14,6 +14,7 @@ import { progressCommands, useProgressState } from '@/features/progress';
 import { getLessonMeta } from '../data/lessonMeta';
 import {
   computeQuickDrillScore,
+  ELO_DIMENSIONS,
   getQuickDrillQuestions,
   type QuickDrillMode,
 } from '../utils/quickDrill';
@@ -33,9 +34,6 @@ interface QuickDrillSession {
   drill: PracticeDrill;
   reviewCount: number;
 }
-
-/** ELO 五维（弱点维度判定与 mode 映射的遍历源） */
-const ELO_DIMENSIONS: readonly EloDimension[] = ['preflop', 'postflop', 'math', 'handReading', 'mental'];
 
 const MODE_LABEL_DEFAULTS: Record<QuickDrillMode, string> = {
   range: '翻前',

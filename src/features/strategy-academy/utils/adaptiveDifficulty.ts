@@ -1,4 +1,5 @@
 import type { PracticeQuestion, QuestionDifficulty, AdaptiveConfig, LessonUnit } from '../types';
+import { shuffleArray } from './shuffle';
 
 // 默认配置
 export const DEFAULT_ADAPTIVE_CONFIG: AdaptiveConfig = {
@@ -152,18 +153,6 @@ export function updateAbilityScore(
 
   // 限制在 0-100 范围
   return Math.max(0, Math.min(100, Math.round(currentScore + delta)));
-}
-
-/**
- * Fisher-Yates 洗牌算法
- */
-function shuffleArray<T>(array: T[]): T[] {
-  const shuffled = [...array];
-  for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [shuffled[i], shuffled[j]] = [shuffled[j]!, shuffled[i]!];
-  }
-  return shuffled;
 }
 
 /**

@@ -2,7 +2,8 @@ import type { EloDimension, EloRating } from '@/shared/types/elo';
 import { getLessonMeta } from '../data/lessonMeta';
 import { getVariantLessonSummaries } from './academyMeta';
 
-const DIMENSIONS: readonly EloDimension[] = [
+/** ELO 五维遍历源；顺序同时决定同分时最弱维的选择。 */
+export const ELO_DIMENSIONS: readonly EloDimension[] = [
   'preflop',
   'postflop',
   'math',
@@ -12,9 +13,9 @@ const DIMENSIONS: readonly EloDimension[] = [
 
 /** 五维 ELO 最低维度；同分按固定顺序取先者（结果稳定）。 */
 export function findWeakestEloDimension(elo: EloRating): EloDimension {
-  let weakest: EloDimension = DIMENSIONS[0]!;
+  let weakest: EloDimension = ELO_DIMENSIONS[0]!;
   let lowest = Number.POSITIVE_INFINITY;
-  for (const dimension of DIMENSIONS) {
+  for (const dimension of ELO_DIMENSIONS) {
     if (elo[dimension] < lowest) {
       lowest = elo[dimension];
       weakest = dimension;

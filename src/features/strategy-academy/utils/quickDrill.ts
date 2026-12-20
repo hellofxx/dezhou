@@ -1,6 +1,10 @@
 import type { Lesson, PracticeQuestion, QuestionDifficulty } from '../types';
 import type { EloDimension } from '@/shared/types/elo';
 import { getLessonMeta } from '../data/lessonMeta';
+import { shuffleArray } from './shuffle';
+
+// 经 quickDrill 既有入口转导 ELO 五维，QuickDrill.tsx 不再新增直接依赖边；单一来源仍是 leakFix。
+export { ELO_DIMENSIONS } from './leakFix';
 
 export type QuickDrillMode = 'range' | 'odds' | 'mixed';
 
@@ -133,14 +137,4 @@ export function getQuestionPoolStats(
   }
 
   return { total: allQuestions.length, byDifficulty, byStreet };
-}
-
-/** Fisher-Yates 洗牌 */
-function shuffleArray<T>(array: T[]): T[] {
-  const shuffled = [...array];
-  for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [shuffled[i], shuffled[j]] = [shuffled[j]!, shuffled[i]!];
-  }
-  return shuffled;
 }
