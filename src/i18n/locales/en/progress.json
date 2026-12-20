@@ -28,12 +28,6 @@
   "noRecords": "No training records yet",
   "recentRecords": "Recent Training Records",
   "recentRecordsEmpty": "No training records yet — start your first session!",
-  "firstVisit": {
-    "title": "Welcome to the Poker Training Platform",
-    "description": "Start with the basics to quickly master core concepts like hand strength, position, and pot odds.",
-    "primaryCta": "Start with the Basics",
-    "secondaryCta": "Browse All Courses"
-  },
   "moduleEntry": {
     "rangeTitle": "Range Trainer Details",
     "rangeDesc": "Detailed stats and weaknesses for range training",
@@ -200,11 +194,6 @@
     "lastAttempt": "Latest",
     "improvement": "+{score} improvement",
     "noData": "Complete more lessons to see your progress"
-  },
-  "dailyGoal": {
-    "eyebrow": "Today's Goal",
-    "count": "{{completed}}/{{total}} tasks",
-    "minutes": "{{minutes}} minutes learned today"
   },
   "ring": {
     "aria": "{{pct}}% complete"

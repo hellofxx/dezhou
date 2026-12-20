@@ -107,7 +107,7 @@ export const CORE_MODULES = [
  * 子路由含动态参数（:sessionId 等），最长前缀优先匹配（见 routes.tsx 的 lazyPage 实现）。
  */
 export const FEATURE_GROUPS = {
-  // Dashboard 首页树：FeltArena/VariantEloOverview/FirstVisitBanner 消费 progress；
+  // Dashboard 首页树：FeltArena/VariantEloOverview 等消费 progress；
   // DailyChallenge/SpacedRepetitionPanel/DownswingAlert/MoodTracker 分别消费 dailyChallenge/spacedRepetition/downswing/mood；
   // RankUpCelebration/ReviewSession 由 Dashboard 渲染，分别消费 rankUp/review
   // Dashboard 每日计划的理论卡消费 theory.chapterTitle.*（progress 经 registry 只传 key，不 import theory）

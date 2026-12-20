@@ -4,7 +4,6 @@ import {
   calculateLongestStreak,
   daysBetween,
   isEarnBackActive,
-  checkNewMilestone,
   getTodayString,
   getYesterdayString,
   updateStreak,
@@ -83,22 +82,6 @@ describe('isEarnBackActive', () => {
 
   it('超过24h → false', () => {
     expect(isEarnBackActive(Date.now() - 25 * 60 * 60 * 1000)).toBe(false);
-  });
-});
-
-describe('checkNewMilestone', () => {
-  it('streak=3 且 day3 未达成 → 返回 3', () => {
-    expect(checkNewMilestone(3, freshMilestones())).toBe(3);
-  });
-
-  it('streak=7 且 day3 已达成 → 返回 7', () => {
-    const m = { ...freshMilestones(), day3: true };
-    expect(checkNewMilestone(7, m)).toBe(7);
-  });
-
-  it('所有里程碑已达成 → null', () => {
-    const all = { day3: true, day7: true, day30: true, day100: true, day365: true };
-    expect(checkNewMilestone(400, all)).toBeNull();
   });
 });
 

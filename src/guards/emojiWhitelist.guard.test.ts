@@ -44,7 +44,6 @@ const EXTRA_TARGETS = [
  */
 const ILLUSTRATION_ALLOWLIST = [
   'features/onboarding/components/CelebrationStep.tsx',
-  'features/progress/components/achievement/AchievementBadges.tsx',
   'features/progress/components/achievement/AchievementWall.tsx',
   'features/progress/components/celebration/RankUpCelebration.tsx',
   'features/progress/components/streak/StreakCelebration.tsx',

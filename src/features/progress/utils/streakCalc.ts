@@ -1,5 +1,4 @@
-import type { TrainingRecord, StreakState, StreakMilestones } from '../types';
-import { MILESTONE_DAYS } from '../types';
+import type { TrainingRecord, StreakState } from '../types';
 import { toLocalDateKey } from '@/shared/utils/toLocalDateKey';
 import { toLocalDateString } from '@/shared/utils/spacedRepetition';
 
@@ -140,7 +139,7 @@ export function isEarnBackActive(streakBrokenAt: number | null, now: number = Da
  * 生效（计入 lastTrainingDate），不再存在“被吞掉的训练”。
  *
  * @param state 当前 streak 状态
- * @returns 更新后的 streak 状态（不修改 milestones / lastMilestoneCelebrated，由 checkNewMilestone 处理）
+ * @returns 更新后的 streak 状态（不修改 milestones / lastMilestoneCelebrated，由 store.checkMilestone 处理）
  */
 export function updateStreak(state: StreakState): StreakState {
   const today = toLocalDateString();
@@ -230,27 +229,6 @@ export function updateStreak(state: StreakState): StreakState {
     lastTrainingDate: today,
     streakFreezeUsedToday: false,
   };
-}
-
-/**
- * 检查并返回新达成的里程碑
- *
- * @param currentStreak 当前连续天数
- * @param milestones 已记录的里程碑达成状态
- * @returns 新达成的里程碑天数（3/7/30/100/365），若有多个未达成且当前 streak 已超越，返回最大的那个；无则返回 null
- */
-export function checkNewMilestone(
-  currentStreak: number,
-  milestones: StreakMilestones,
-): number | null {
-  let newMilestone: number | null = null;
-  for (const day of MILESTONE_DAYS) {
-    const key = `day${day}` as keyof StreakMilestones;
-    if (!milestones[key] && currentStreak >= day) {
-      newMilestone = day;
-    }
-  }
-  return newMilestone;
 }
 
 /**

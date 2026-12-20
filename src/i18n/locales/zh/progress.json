@@ -28,12 +28,6 @@
   "noRecords": "暂无训练记录",
   "recentRecords": "最近训练记录",
   "recentRecordsEmpty": "暂无训练记录，开始你的第一次训练吧！",
-  "firstVisit": {
-    "title": "欢迎来到德州扑克训练平台",
-    "description": "建议从基础入门开始你的学习之旅，快速掌握牌力、位置与底池赔率核心概念。",
-    "primaryCta": "开始基础入门",
-    "secondaryCta": "浏览全部课程"
-  },
   "moduleEntry": {
     "rangeTitle": "手牌范围训练详情",
     "rangeDesc": "查看范围训练的详细统计与薄弱点",
@@ -200,11 +194,6 @@
     "lastAttempt": "最近",
     "improvement": "+{score} 提升",
     "noData": "完成更多课程后将显示你的进步轨迹"
-  },
-  "dailyGoal": {
-    "eyebrow": "今日目标",
-    "count": "{{completed}}/{{total}} 项任务",
-    "minutes": "今日已学习 {{minutes}} 分钟"
   },
   "ring": {
     "aria": "{{pct}}% 完成"

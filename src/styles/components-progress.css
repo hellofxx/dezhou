@@ -152,16 +152,3 @@
   .rp-plaque-score { font-size: 20px; }
 }
 
-/* ---- FirstVisitBanner（progress dashboard 首次引导横幅） ---- */
-/* 深色默认：brass 引导光 + walnut→felt 递进；light 主题单独浅色适配 */
-.first-visit-banner {
-  border-left: 3px solid var(--brass);
-  background: var(--first-visit-banner-bg);
-}
-.first-visit-banner-icon {
-  background: radial-gradient(circle at 30% 30%,
-    color-mix(in srgb, var(--brass-bright) 35%, transparent),
-    color-mix(in srgb, var(--brass) 12%, transparent));
-  border: 1px solid color-mix(in srgb, var(--brass) 40%, transparent);
-}
-
