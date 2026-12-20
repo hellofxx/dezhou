@@ -23,7 +23,7 @@ import { getTodayString } from '@/shared/utils/spacedRepetition';
  * 学院数据源在测试环境未注册，故 mock progress 侧 hook（跨模块契约不变）。
  */
 
-const { mockStages, mockCompleted } = vi.hoisted(() => ({
+const { mockStages, mockCompleted, mockGate } = vi.hoisted(() => ({
   mockStages: [
     {
       id: 's1',
@@ -49,11 +49,15 @@ const { mockStages, mockCompleted } = vi.hoisted(() => ({
     },
   ],
   mockCompleted: [] as string[],
+  mockGate: { basicsCompleted: undefined as boolean | undefined },
 }));
 
 vi.mock('@/features/progress/hooks/useAcademyDataSource', () => ({
   useAcademyLearningStages: () => ({ stages: mockStages }),
-  useAcademyProgressSnapshot: () => ({ completedLessons: mockCompleted }),
+  useAcademyProgressSnapshot: () => ({
+    completedLessons: mockCompleted,
+    basicsCompleted: mockGate.basicsCompleted,
+  }),
 }));
 
 const FIVE_OLD_RECORDS = Array.from({ length: 5 }, (_, i) =>
@@ -124,11 +128,13 @@ function renderHome() {
 
 beforeEach(() => {
   mockCompleted.length = 0;
+  mockGate.basicsCompleted = undefined;
   seedStore([]);
 });
 
 afterEach(() => {
   cleanup();
+  mockGate.basicsCompleted = undefined;
   seedStore([]);
 });
 
@@ -275,6 +281,15 @@ describe('JourneyHome 学习旅程图', () => {
     const { container } = renderHome();
     const nextLink = screen.getByRole('link', { name: '继续学习' });
     expect(nextLink.getAttribute('href')).toBe('/lesson/l1-b');
+    expect(screen.getByRole('heading', { name: '下一步 · 入门 · 识局' })).not.toBeNull();
+    // 主行动在阶段网格之前：先告诉用户下一步做什么，再看地图。
+    const next = container.querySelector('.next-lesson');
+    const track = container.querySelector('.journey-track');
+    expect(next).not.toBeNull();
+    expect(track).not.toBeNull();
+    expect(
+      next!.compareDocumentPosition(track!) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
 
     // 已解锁阶段的 chip 是链接（未完成课时优先），锁定阶段的 chip 不是
     const unlockedChips = container.querySelectorAll('a.lesson-chip');
@@ -293,6 +308,25 @@ describe('JourneyHome 学习旅程图', () => {
 
     expect(container.textContent).not.toContain('下一步');
     expect(screen.queryByRole('link', { name: '继续学习' })).toBeNull();
+  });
+
+  it('基础入门未完成时，先显示入门入口，再显示锁定的阶段网格', () => {
+    mockGate.basicsCompleted = false;
+    seedStore(FIVE_OLD_RECORDS);
+
+    const { container } = renderHome();
+
+    const nextLink = screen.getByRole('link', { name: '继续学习' });
+    expect(nextLink.getAttribute('href')).toBe('/academy/basics');
+    expect(screen.getByRole('heading', { name: '下一步 · 基础入门' })).not.toBeNull();
+    const next = container.querySelector('.next-lesson');
+    const track = container.querySelector('.journey-track');
+    expect(next).not.toBeNull();
+    expect(track).not.toBeNull();
+    expect(
+      next!.compareDocumentPosition(track!) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(container.querySelectorAll('.stage-node.locked')).toHaveLength(2);
   });
 });
 
