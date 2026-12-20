@@ -90,29 +90,6 @@ export type DailyRecommendation =
   | GtoPracticeRecommendation;
 
 /**
- * 计算各模块正确率
- */
-function calculateModuleAccuracy(records: TrainingRecord[]): Map<string, number> {
-  const moduleStats = new Map<string, { total: number; correct: number }>();
-
-  for (const record of records) {
-    const stats = moduleStats.get(record.module) || { total: 0, correct: 0 };
-    stats.total += record.result.totalQuestions;
-    stats.correct += record.result.correctAnswers;
-    moduleStats.set(record.module, stats);
-  }
-
-  const accuracyMap = new Map<string, number>();
-  for (const [module, stats] of moduleStats) {
-    if (stats.total > 0) {
-      accuracyMap.set(module, stats.correct / stats.total);
-    }
-  }
-
-  return accuracyMap;
-}
-
-/**
  * 找到下一个未完成的课程（经学院数据源查询，依赖倒置）
  */
 function findNextLesson(
@@ -223,8 +200,8 @@ export function generateCrossModuleDailyPlan(
 
   // 4. 薄弱环节 — 只复用 moduleWeakness 的 30 天 / ≥10 题口径，不另算第三套。
   // 弱项卡只支持 range / pot-odds；GTO / 谜题即使更弱也不遮蔽它们。
-  const accuracyMap = calculateModuleAccuracy(trainingRecords);
-  const weakest = getModuleWeaknessRanking(trainingRecords).find(
+  const weaknessRanking = getModuleWeaknessRanking(trainingRecords);
+  const weakest = weaknessRanking.find(
     (snapshot) => (snapshot.module === 'range-trainer' || snapshot.module === 'pot-odds')
       && snapshot.accuracy < 0.8,
   );
@@ -259,7 +236,7 @@ export function generateCrossModuleDailyPlan(
   for (const item of availableModules) {
     if (recommendations.length >= 4) break;
     if (!usedTypes.has(item.type)) {
-      const accuracy = accuracyMap.get(item.module);
+      const accuracy = weaknessRanking.find((snapshot) => snapshot.module === item.module)?.accuracy;
       recommendations.push({
         id: `practice-${item.module}`,
         type: item.type,

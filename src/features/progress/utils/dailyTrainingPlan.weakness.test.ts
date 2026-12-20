@@ -76,4 +76,28 @@ describe('generateCrossModuleDailyPlan · 模块弱项统一口径', () => {
     ], [], 0);
     expect(weakCards(plan)).toEqual([]);
   });
+
+  it('多样性练习卡附带的正确率同样只取 30 天 / ≥10 题快照，不混入全历史均值', () => {
+    const plan = generateCrossModuleDailyPlan([], [
+      buildRecord('old', 'range-trainer', 0, 100, NOW - 31 * DAY),
+      buildRecord('recent', 'range-trainer', 9, 10),
+    ], [], 0);
+    const practice = plan.find((card) => card.reason === 'dailyPractice' && card.type === 'range-quiz');
+
+    expect(practice).toMatchObject({
+      description: 'dashboard.dataPlan.descPracticeAccuracy',
+      descParams: { accuracy: 90 },
+    });
+  });
+
+  it('近 30 天样本不足 10 题时练习卡不附正确率（不退回全历史均值）', () => {
+    const plan = generateCrossModuleDailyPlan([], [
+      buildRecord('old', 'range-trainer', 0, 20, NOW - 40 * DAY),
+      buildRecord('recent', 'range-trainer', 5, 5),
+    ], [], 0);
+    const practice = plan.find((card) => card.reason === 'dailyPractice' && card.type === 'range-quiz');
+
+    expect(practice).toMatchObject({ description: 'dashboard.dataPlan.descPracticeNone' });
+    expect(practice?.descParams).toBeUndefined();
+  });
 });
