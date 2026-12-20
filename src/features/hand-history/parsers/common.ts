@@ -1,4 +1,4 @@
-import { Card, Suit, Rank, GameVariant } from '@/shared/types/poker';
+import { Card, Suit, Rank } from '@/shared/types/poker';
 import { Position } from '@/shared/types/position';
 import { ActionType } from '@/shared/types/action';
 import type { PlayerAction } from '@/shared/types/action';
@@ -65,7 +65,7 @@ export function parseAmount(str: string): number {
 
 // 按人数的座位环位置序列（从按钮位起顺时针：BTN → SB → BB → 最早位 … → CO）。
 // HU（2 人）按钮位即小盲（shared/types/position.ts getPositionsForPlayerCount 口径），
-// 另一位为 BB；5 人无 UTG（HJ 为最早行动位）；7/8 人为 9 人序列前缀。
+// 另一位为 BB；5 人无 UTG（HJ 为最早行动位）；7/8 人为按人数裁剪的序列。
 const POSITIONS_BY_COUNT: Record<number, Position[]> = {
   2: [Position.BTN, Position.BB],
   3: [Position.BTN, Position.SB, Position.BB],
@@ -74,7 +74,7 @@ const POSITIONS_BY_COUNT: Record<number, Position[]> = {
   6: [Position.BTN, Position.SB, Position.BB, Position.UTG, Position.HJ, Position.CO],
   7: [Position.BTN, Position.SB, Position.BB, Position.UTG, Position.UTG1, Position.HJ, Position.CO],
   8: [Position.BTN, Position.SB, Position.BB, Position.UTG, Position.UTG1, Position.MP, Position.HJ, Position.CO],
-  9: [Position.BTN, Position.SB, Position.BB, Position.UTG, Position.UTG1, Position.MP, Position.MP, Position.HJ, Position.CO],
+  9: [Position.BTN, Position.SB, Position.BB, Position.UTG, Position.UTG1, Position.UTG2, Position.MP, Position.HJ, Position.CO],
 };
 
 const POSITIONS_FALLBACK_6: Position[] = [Position.BTN, Position.SB, Position.BB, Position.UTG, Position.HJ, Position.CO];
@@ -178,29 +178,4 @@ export function normalizeToAmounts(actions: PlayerAction[]): PlayerAction[] {
     }
     return a;
   });
-}
-
-/**
- * 检测游戏变体
- * - 文本中包含 "Short Deck" / "6+" / "ShortDeck" 关键词 → 短牌
- * - 牌面中未出现 2-5 的牌 → 可能是短牌（启发式判断）
- */
-export function detectVariant(text: string, cards?: Card[]): GameVariant {
-  // 关键词检测
-  if (/short\s*deck|6\+|six\s*plus/i.test(text)) {
-    return 'short-deck';
-  }
-
-  // 启发式：如果提供了牌面，检查是否包含 2-5
-  if (cards && cards.length > 0) {
-    const hasLowRank = cards.some(
-      (c) => c.rank === Rank.Two || c.rank === Rank.Three || c.rank === Rank.Four || c.rank === Rank.Five
-    );
-    if (!hasLowRank && cards.length >= 5) {
-      // 所有牌面都是 6+  可能是短牌
-      return 'short-deck';
-    }
-  }
-
-  return 'standard';
 }

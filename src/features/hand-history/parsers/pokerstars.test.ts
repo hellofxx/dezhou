@@ -32,6 +32,13 @@ describe('assignPositions 人数感知', () => {
       Position.HJ, Position.CO, Position.BTN, Position.SB, Position.BB, Position.UTG,
     ]);
   });
+
+  it('9 人：按钮位在座位 5 时座位 1/2 分别是 UTG2/MP，且 MP 只出现一次', () => {
+    expect(assignPositions(9, 5, [1, 2, 3, 4, 5, 6, 7, 8, 9])).toEqual([
+      Position.UTG2, Position.MP, Position.HJ, Position.CO, Position.BTN,
+      Position.SB, Position.BB, Position.UTG, Position.UTG1,
+    ]);
+  });
 });
 
 // ─── parsePokerStarsHand（6-max 标准牌局）──────────────────
