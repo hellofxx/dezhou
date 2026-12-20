@@ -1,4 +1,5 @@
 // Web Worker for GTO strategy lookup and EV calculations
+import { calculateGrade } from '@/shared/types/decisionFeedback';
 
 const _self = (typeof self !== 'undefined'
   ? self
@@ -141,28 +142,6 @@ function calculateHandStrength(
   base += posBonus[position] ?? 0;
 
   return Math.max(0, Math.min(1, base));
-}
-
-/**
- * 五级评级阈值（与 shared/types/decisionFeedback.ts 的 GRADE_THRESHOLDS 一致，在 worker 上下文中复制是因为 Web Worker 有独立执行上下文，无法直接 ES module 导入）。
- * 通过 gtoWorkerThresholds.test.ts 守护与源一致性，禁止在此手改阈值。
- */
-export const WORKER_GRADE_THRESHOLDS = {
-  best: 0,
-  correct: 0.5,
-  inaccuracy: 2,
-  wrong: 5,
-};
-
-export function calculateGrade(evLoss: number): string {
-  // NaN 防御与源 calculateGrade parity：非法 EV 损失按 0 处理，
-  // 防止 NaN 落入比较链末端被误判为 blunder
-  const safeLoss = Number.isNaN(evLoss) ? 0 : evLoss;
-  if (safeLoss <= WORKER_GRADE_THRESHOLDS.best) return 'best';
-  if (safeLoss < WORKER_GRADE_THRESHOLDS.correct) return 'correct';
-  if (safeLoss <= WORKER_GRADE_THRESHOLDS.inaccuracy) return 'inaccuracy';
-  if (safeLoss <= WORKER_GRADE_THRESHOLDS.wrong) return 'wrong';
-  return 'blunder';
 }
 
 /**

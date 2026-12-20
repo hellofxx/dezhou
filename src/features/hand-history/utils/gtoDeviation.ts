@@ -1,7 +1,7 @@
 import type { HandHistory } from '../types';
 import { ActionType } from '@/shared/types/action';
-import { Rank } from '@/shared/types/poker';
 import type { Card } from '@/shared/types/poker';
+import { classifyHand } from '@/shared/utils/handClassifier';
 
 // ─── Types ────────────────────────────────────────────────
 
@@ -66,31 +66,13 @@ export function clearDeviationCache(): void {
 
 // ─── Card helpers ─────────────────────────────────────────
 
-const RANK_ORDER: Record<number, number> = {
-  [Rank.Two]: 2, [Rank.Three]: 3, [Rank.Four]: 4, [Rank.Five]: 5,
-  [Rank.Six]: 6, [Rank.Seven]: 7, [Rank.Eight]: 8, [Rank.Nine]: 9,
-  [Rank.Ten]: 10, [Rank.Jack]: 11, [Rank.Queen]: 12, [Rank.King]: 13, [Rank.Ace]: 14,
-};
-
-const RANK_CHAR: Record<number, string> = {
-  [Rank.Two]: '2', [Rank.Three]: '3', [Rank.Four]: '4', [Rank.Five]: '5',
-  [Rank.Six]: '6', [Rank.Seven]: '7', [Rank.Eight]: '8', [Rank.Nine]: '9',
-  [Rank.Ten]: 'T', [Rank.Jack]: 'J', [Rank.Queen]: 'Q', [Rank.King]: 'K', [Rank.Ace]: 'A',
-};
-
 /**
  * Convert two hole cards to hand notation like "AKs", "QQ", "JTo".
  */
 function holeCardsToNotation(cards: Card[]): string {
   if (cards.length < 2) return 'AA'; // fallback
-  const sorted = [...cards].toSorted((a, b) => (RANK_ORDER[b.rank] ?? 0) - (RANK_ORDER[a.rank] ?? 0));
-  const high = sorted[0]!;
-  const low = sorted[1]!;
-  const r1 = RANK_CHAR[high.rank] ?? '?';
-  const r2 = RANK_CHAR[low.rank] ?? '?';
-  if (high.rank === low.rank) return `${r1}${r2}`;
-  const suited = high.suit === low.suit ? 's' : 'o';
-  return `${r1}${r2}${suited}`;
+  const [high, low] = [...cards].toSorted((a, b) => b.rank - a.rank);
+  return classifyHand(high!, low!);
 }
 
 // ─── Extract decisions from a hand ────────────────────────

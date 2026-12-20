@@ -1,10 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { cardToNotation, cardsToNotation, formatAction, formatDate, formatHandSummary } from './handNotation';
+import { formatAction, formatDate } from './handNotation';
 import { ActionType } from '@/shared/types/action';
 import type { PlayerAction } from '@/shared/types/action';
-import { Rank, Suit } from '@/shared/types/poker';
 import { Position } from '@/shared/types/position';
-import type { HandHistory } from '../types';
 
 /**
  * 牌局记法与文本格式工具（L1）。
@@ -16,47 +14,6 @@ const PLAYERS = [
   { id: 0, name: 'Alice', position: Position.BTN, seatNumber: 1, stack: 100 },
   { id: 1, name: 'Bob', position: Position.BB, seatNumber: 2, stack: 100 },
 ];
-
-function hand(overrides: Partial<HandHistory> = {}): HandHistory {
-  return {
-    id: 'h1',
-    site: 'pokerstars',
-    handNumber: '12345',
-    timestamp: new Date(2024, 0, 15, 20, 30).getTime(),
-    gameType: "No Limit Hold'em",
-    stakes: { smallBlind: 1, bigBlind: 2 },
-    players: PLAYERS,
-    board: [],
-    streets: {
-      preflop: [],
-      flop: { cards: [], actions: [] },
-      turn: { cards: [], actions: [] },
-      river: { cards: [], actions: [] },
-    },
-    pot: 42,
-    annotations: {},
-    ...overrides,
-  };
-}
-
-describe('cardToNotation / cardsToNotation', () => {
-  it('单张牌转短记法（rank + suit 字符）', () => {
-    expect(cardToNotation({ rank: Rank.Ace, suit: Suit.Hearts })).toBe('Ah');
-    expect(cardToNotation({ rank: Rank.Ten, suit: Suit.Spades })).toBe('Ts');
-    expect(cardToNotation({ rank: Rank.Two, suit: Suit.Diamonds })).toBe('2d');
-  });
-
-  it('多张牌按顺序拼接', () => {
-    expect(
-      cardsToNotation([
-        { rank: Rank.Ace, suit: Suit.Hearts },
-        { rank: Rank.King, suit: Suit.Spades },
-        { rank: Rank.Queen, suit: Suit.Diamonds },
-      ]),
-    ).toBe('AhKsQd');
-    expect(cardsToNotation([])).toBe('');
-  });
-});
 
 describe('formatAction（HH-020 to 金额 → 可见增量）', () => {
   it('fold / check 不带金额', () => {
@@ -90,21 +47,6 @@ describe('formatAction（HH-020 to 金额 → 可见增量）', () => {
   it('未知动作类型回退为动作字面量', () => {
     const odd = { type: 'time-bank', playerIndex: 0 } as unknown as PlayerAction;
     expect(formatAction(odd, PLAYERS)).toBe('Alice: time-bank');
-  });
-});
-
-describe('formatHandSummary', () => {
-  it('包含手牌号 / 盲注 / 赢家 / 底池', () => {
-    const summary = formatHandSummary(hand({ winner: { playerId: 1, amount: 42 } }));
-    expect(summary).toContain('#12345');
-    expect(summary).toContain('1/2');
-    expect(summary).toContain('Winner: Bob');
-    expect(summary).toContain('$42');
-  });
-
-  it('无 winner 时显示 N/A；winner.playerId 悬空时显示 Unknown', () => {
-    expect(formatHandSummary(hand())).toContain('Winner: N/A');
-    expect(formatHandSummary(hand({ winner: { playerId: 9, amount: 10 } }))).toContain('Winner: Unknown');
   });
 });
 

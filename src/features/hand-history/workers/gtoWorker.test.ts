@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi, type Mock } from 'vite
  * Worker 在独立执行上下文中以 module 形式加载，入口把 `self.onmessage` 赋值为消息处理器，
  * 因此测试在 import 前用 vi.stubGlobal('self', ...) 伪造 worker 全局，然后直接投递消息验证
  * lookupStrategy / calculateEV / batchAnalyze 三条通道与未知类型兜底。
- * 阈值 parity 由 gtoWorkerThresholds.test.ts 守护，本文件不重复。
+ * 五级评级阈值与 calculateGrade 来自 shared/types/decisionFeedback 单一来源，本文件不重复。
  */
 
 interface FakeWorkerScope {
@@ -40,9 +40,8 @@ afterEach(() => {
 });
 
 async function loadWorker(): Promise<void> {
-  const mod = await import('./gtoWorker');
   // 确保加载的是新实例（每个用例独立 stub 的 self）
-  expect(typeof mod.calculateGrade).toBe('function');
+  await import('./gtoWorker');
 }
 
 describe('gtoWorker lookupStrategy', () => {
