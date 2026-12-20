@@ -1,5 +1,5 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import CourseView from './CourseView';
 import { useAcademyStore } from '../store';
@@ -63,7 +63,7 @@ function renderAt(lessonId: string, hash = '', container?: HTMLElement) {
  * 逐题走完课后测验（每题选项按答题区样式定位，切题等 AnimatePresence 退出完成）。
  * P0：课时测验按 lessonId + attempt 抽 5 题，实考题量 = min(题库量, 5)。
  */
-async function answerQuiz(container: HTMLElement, lessonId: string) {
+async function answerQuiz(container: HTMLElement, lessonId: string, closeSlip = true) {
   const total = Math.min(quizCounts.get(lessonId) ?? 0, 5);
   expect(screen.getByText('课后测验')).toBeTruthy();
 
@@ -79,13 +79,13 @@ async function answerQuiz(container: HTMLElement, lessonId: string) {
 
   expect(screen.getByText('课程完成！')).toBeTruthy();
   // 结果纸条默认打开；关闭后回执面板（推荐轨道/重学/下一课）才可交互
-  fireEvent.click(screen.getByRole('button', { name: '关闭' }));
+  if (closeSlip) fireEvent.click(screen.getByRole('button', { name: '关闭' }));
 }
 
 /** 理论课：阅读完成 → 课后测验 → 完成页 */
-async function finishTheoryLesson(container: HTMLElement, lessonId: string) {
+async function finishTheoryLesson(container: HTMLElement, lessonId: string, closeSlip = true) {
   fireEvent.click(screen.getByText('完成学习'));
-  await answerQuiz(container, lessonId);
+  await answerQuiz(container, lessonId, closeSlip);
 }
 
 /** 含实战课：逐节推进 → 实战作答 → 课后测验 → 完成页 */
@@ -184,6 +184,23 @@ describe('CourseView：完成页推荐与跳转', () => {
     // 跳转后新课时标题同时出现在页头与学习导轨
     await waitFor(() => expect(screen.getAllByText(nextTitle!).length).toBeGreaterThan(0));
     expect(screen.queryByText('课程完成！')).toBeNull();
+  });
+
+  it('结果纸条未关闭时点下一课：重置完成态并进入新课阅读态', { timeout: 20000 }, async () => {
+    useAcademyStore.getState().completeBasics();
+    const { container } = renderAt(THEORY_LESSON);
+    await finishTheoryLesson(container, THEORY_LESSON, false);
+
+    // 此时仍在完成页，结果纸条未关闭。纸条上的「下一课」与主完成页共用状态重置。
+    const dialog = screen.getByRole('dialog');
+    const nextTitle = findLessonSummaryById('l1-leaks')?.title;
+    fireEvent.click(within(dialog).getByText(new RegExp(`^下一课：${nextTitle ?? ''}`)));
+
+    await waitFor(() => expect(screen.getAllByText(nextTitle!).length).toBeGreaterThan(0));
+    expect(screen.getByText('课程路线图')).toBeTruthy();
+    expect(screen.queryByText('课程完成！')).toBeNull();
+    expect(screen.queryByText('测验得分')).toBeNull();
+    expect(screen.queryByRole('dialog')).toBeNull();
   });
 
   it('不推荐已包含本课的关联轨道（l1-basics 与「理论到实践」）', { timeout: 20000 }, async () => {

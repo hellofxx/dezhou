@@ -236,6 +236,13 @@ export default function CourseView() {
 
   const nextLesson = getNextLessonSummary(lesson.id);
 
+  // 主完成页与结果纸条共用：重置完成态后进入下一课，避免同一 CourseView 实例沿用旧 phase。
+  const goNextLesson = () => {
+    if (!nextLesson) return;
+    handleRestart('units');
+    navigate(`/lesson/${nextLesson.id}`, { state: location.state });
+  };
+
   // 查找当前课程所属路径的关联路径（用于完成页推荐）
   // P2-04: 过滤排除（a）lessonIds 包含当前 lesson.id 的关联轨道；（b）用户已完成全部课程的轨道
   const currentTrack = LEARNING_TRACKS.find((t) => t.lessonIds.includes(lesson.id));
@@ -329,14 +336,7 @@ export default function CourseView() {
               theoryAnchors={getLessonMeta(lesson.id).theoryAnchors} onNavigateTheory={(route) => navigate(route, { state: location.state })}
               onBack={() => navigate(back.to)}
               backLabel={t(back.labelKey)}
-              onNext={() => {
-                setPhase('reading');
-                setQuizScore(0);
-                setDrillResult(null);
-                setDoneSlipOpen(false);
-                setRestartTarget('units');
-                navigate(`/lesson/${nextLesson!.id}`, { state: location.state });
-              }}
+              onNext={goNextLesson}
               onRestart={handleRestart}
               onNavigateToTrack={(trackId) => navigate(`/academy/tracks?track=${trackId}`)}
             />
@@ -346,10 +346,7 @@ export default function CourseView() {
               quizScore={quizScore}
               drillResult={drillResult}
               nextLesson={nextLesson}
-              onNext={() => {
-                setDoneSlipOpen(false);
-                navigate(`/lesson/${nextLesson!.id}`, { state: location.state });
-              }}
+              onNext={goNextLesson}
               onBack={() => navigate(back.to)}
               backLabel={t(back.labelKey)}
               onRestart={() => handleRestart('units')}
