@@ -358,3 +358,115 @@ describe('replacePersistedRecords 完整恢复写入', () => {
     });
   });
 });
+
+describe('删除 / 清空 / 裁剪后同一 ID 可重新导入（B-01）', () => {
+  it('取消后重新 persist 同 ID：新代次真正落库，不被旧墓碑误判 cancelled，也不补偿删新行', async () => {
+    const { coordinator } = await load();
+    const gate = deferred<'inserted'>();
+    dbMock.addIfAbsent.mockReturnValueOnce(gate.promise);
+
+    const first = coordinator.persistRecord(buildRecord('reuse-cancel'));
+    coordinator.cancelPendingRecord('reuse-cancel');
+    gate.resolve('inserted');
+    await expect(first).resolves.toEqual({
+      ok: false,
+      reason: 'cancelled',
+      retainedInMemory: false,
+    });
+    dbMock.delete.mockClear();
+
+    await expect(coordinator.persistRecord(buildRecord('reuse-cancel'))).resolves.toEqual({
+      ok: true,
+      status: 'inserted',
+    });
+    await flush();
+    expect(dbMock.addIfAbsent).toHaveBeenCalledTimes(2);
+    expect(dbMock.delete).not.toHaveBeenCalled();
+    expect(coordinator.isRecordRemoved('reuse-cancel')).toBe(false);
+  });
+
+  it('旧在途写迟到落库时已有一个新写入代次：旧任务 cancelled，但不得补偿删除新行', async () => {
+    const { coordinator } = await load();
+    const oldGate = deferred<'inserted'>();
+    dbMock.addIfAbsent.mockReturnValueOnce(oldGate.promise);
+    const oldTask = coordinator.persistRecord(buildRecord('reuse-race'));
+    coordinator.cancelPendingRecord('reuse-race');
+
+    const newGate = deferred<'inserted'>();
+    dbMock.addIfAbsent.mockReturnValueOnce(newGate.promise);
+    const newTask = coordinator.persistRecord(buildRecord('reuse-race'));
+    expect(dbMock.addIfAbsent).toHaveBeenCalledTimes(2);
+
+    oldGate.resolve('inserted');
+    await expect(oldTask).resolves.toEqual({
+      ok: false,
+      reason: 'cancelled',
+      retainedInMemory: false,
+    });
+    expect(dbMock.delete).not.toHaveBeenCalled();
+
+    newGate.resolve('inserted');
+    await expect(newTask).resolves.toEqual({ ok: true, status: 'inserted' });
+    await flush();
+    expect(dbMock.delete).not.toHaveBeenCalled();
+    expect(coordinator.isRecordRemoved('reuse-race')).toBe(false);
+  });
+
+  it('清理清空后重新写入同 ID 不复用旧 cancelled Promise', async () => {
+    const { coordinator } = await load();
+    const oldGate = deferred<'inserted'>();
+    dbMock.addIfAbsent.mockReturnValueOnce(oldGate.promise);
+    const oldTask = coordinator.persistRecord(buildRecord('reuse-clear'));
+
+    coordinator.cancelAllPendingRecords();
+    const newTask = coordinator.persistRecord(buildRecord('reuse-clear'));
+    expect(dbMock.addIfAbsent).toHaveBeenCalledTimes(2);
+    await expect(newTask).resolves.toEqual({ ok: true, status: 'inserted' });
+
+    oldGate.resolve('inserted');
+    await expect(oldTask).resolves.toEqual({
+      ok: false,
+      reason: 'cancelled',
+      retainedInMemory: false,
+    });
+    await flush();
+    // 新代次已落库：旧任务不得补偿删除新行；旧代次任务自己也没有删库入口
+    expect(dbMock.delete).not.toHaveBeenCalled();
+    expect(coordinator.isRecordRemoved('reuse-clear')).toBe(false);
+  });
+
+  it('cleanup 裁剪旧 ID 后重新落库同 ID 成功，不被延迟加载墓碑挡住', async () => {
+    const { coordinator } = await load();
+    dbMock.cleanup.mockResolvedValueOnce({ removed: 1, removedIds: ['reuse-pruned'] });
+
+    await coordinator.persistRecord(buildRecord('fresh-after-prune'));
+    await flush();
+    expect(coordinator.isRecordRemoved('reuse-pruned')).toBe(true);
+
+    await expect(coordinator.persistRecord(buildRecord('reuse-pruned'))).resolves.toEqual({
+      ok: true,
+      status: 'inserted',
+    });
+    await flush();
+    expect(dbMock.delete).not.toHaveBeenCalled();
+  });
+
+  it('complete restore 成功替换后清除所有旧过滤墓碑', async () => {
+    const { coordinator } = await load();
+    dbMock.cleanup.mockResolvedValueOnce({ removed: 1, removedIds: ['reuse-replaced'] });
+    await coordinator.persistRecord(buildRecord('fresh-replace'));
+    await flush();
+    expect(coordinator.isRecordRemoved('reuse-replaced')).toBe(true);
+    coordinator.markRecordsLoadingDone();
+    coordinator.markRecordsLoadingStart();
+    // 加载期裁剪集同样应被成功替换清掉
+    dbMock.cleanup.mockResolvedValueOnce({ removed: 1, removedIds: ['reuse-loading'] });
+    await coordinator.persistRecord(buildRecord('fresh-replace-2'));
+    await flush();
+    expect(coordinator.isRecordRemoved('reuse-loading')).toBe(true);
+
+    await expect(coordinator.replacePersistedRecords([buildRecord('reuse-replaced')])).resolves.toEqual({ ok: true });
+    expect(coordinator.isRecordRemoved('reuse-replaced')).toBe(false);
+    expect(coordinator.isRecordRemoved('reuse-loading')).toBe(false);
+  });
+});

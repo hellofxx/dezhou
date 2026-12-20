@@ -279,4 +279,67 @@ describe('clearAllRecords / deleteRecord 持久化语义', () => {
     await flush();
     expect(dbMock.delete).toHaveBeenCalledWith('d1');
   });
+
+  it('删除后同 ID 重新 submitRecord 真正落库：返回 inserted、内存恢复，且不被旧墓碑取消', async () => {
+    const { store } = await loadStore();
+    store.setState({ records: [buildRecord('reimport-delete', 10, 5)] });
+    store.getState().deleteRecord('reimport-delete');
+    await flush();
+    dbMock.delete.mockClear();
+
+    const result = await store.getState().submitRecord(buildRecord('reimport-delete', 10, 8));
+
+    expect(result).toEqual({ ok: true, status: 'inserted' });
+    expect(store.getState().records.map((record) => record.id)).toEqual(['reimport-delete']);
+    await flush();
+    expect(dbMock.delete).not.toHaveBeenCalled();
+    expect(dbMock.addIfAbsent).toHaveBeenCalledTimes(1);
+  });
+
+  it('清空后同 ID 重新 submitRecord 仍可保存（旧代次写入不会取消新代次）', async () => {
+    const { store } = await loadStore();
+    store.setState({ records: [buildRecord('reimport-clear', 10, 5)] });
+    store.getState().deleteRecord('reimport-clear');
+    await flush();
+    store.getState().clearAllRecords();
+    await flush();
+    dbMock.delete.mockClear();
+
+    const result = await store.getState().submitRecord(buildRecord('reimport-clear', 10, 9));
+
+    expect(result).toEqual({ ok: true, status: 'inserted' });
+    expect(store.getState().records.map((record) => record.id)).toEqual(['reimport-clear']);
+    await flush();
+    expect(dbMock.delete).not.toHaveBeenCalled();
+    expect(dbMock.addIfAbsent).toHaveBeenCalledTimes(1);
+  });
+
+  it('备份「仅合并记录」能重新导入刚删除的同一 ID 并计入 added', async () => {
+    const { store } = await loadStore();
+    store.setState({ records: [buildRecord('reimport-backup', 10, 5)] });
+    store.getState().deleteRecord('reimport-backup');
+    await flush();
+    dbMock.delete.mockClear();
+    const { mergeBackupRecordsAndHands } = await import('./components/settings/backupImport');
+
+    const outcome = await mergeBackupRecordsAndHands({
+      dataVersion: 4,
+      records: [buildRecord('reimport-backup', 10, 7)],
+      settings: {},
+      preferences: {},
+      hands: [],
+      stores: {},
+      partial: false,
+      missingSections: [],
+    });
+
+    expect(outcome).toEqual({
+      summary: { added: 1, duplicate: 0, invalid: 0, failed: 0 },
+      handsRestored: 0,
+      handsFailed: false,
+    });
+    expect(store.getState().records.map((record) => record.id)).toEqual(['reimport-backup']);
+    await flush();
+    expect(dbMock.delete).not.toHaveBeenCalled();
+  });
 });
