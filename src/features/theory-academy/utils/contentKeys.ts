@@ -25,15 +25,6 @@ export function theoryContentKey(chapterId: string, sectionIndex: number): strin
   return `theory.content.${chapterId}.${sectionIndex}`;
 }
 
-/** 解析正文段落文本：key 命中取译文，否则回退数据层原文 */
-export function resolveTheorySectionText(
-  t: TFunction,
-  section: { content: string },
-  key: string,
-): string {
-  return t(key, { defaultValue: section.content });
-}
-
 // ===== 章末小测（TheoryQuizQuestion 有稳定 id）=====
 
 export function theoryQuizQuestionKey(questionId: string): string {

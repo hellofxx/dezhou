@@ -90,11 +90,6 @@ function getLevelSequence(levelId: string): TheoryLevelSummary[] {
   return LEVELS_BY_VARIANT[level.variant];
 }
 
-/** 获取所有章节的目录摘要（仅标准系列，保持与旧 getAllChapters 口径一致） */
-export function getAllChapterSummaries(): TheoryChapterSummary[] {
-  return [...(CHAPTERS_BY_VARIANT.get('standard') ?? [])];
-}
-
 /** 增补章判定：`supplemental` 缺省视为核心章（存量 37 章零改动即 core） */
 export function isSupplementalChapter(chapter: TheoryChapterSummary): boolean {
   return chapter.supplemental === true;

@@ -12,8 +12,8 @@ import { applyOptionOrder, computeOptionOrder, remapCorrectIndex } from '@/share
 import type { OrderStrategy } from '@/shared/utils/optionOrder';
 import type { TheoryQuizQuestion } from '../types';
 
-/** 题型排序策略：数值选项集升序，其余按 id 种子洗牌 */
-function quizStrategy(id: string): OrderStrategy {
+/** 题型排序策略：数值选项集升序，其余按 id 种子洗牌（章末小测与定位测评共用） */
+export function quizStrategy(id: string): OrderStrategy {
   return {
     kind: 'conditional',
     if: 'numericStrict',
