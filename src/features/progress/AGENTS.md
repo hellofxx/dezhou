@@ -35,6 +35,7 @@
 - IndexedDB 最近 1000 条裁剪须同步移除内存镜像；被裁 ID 写入墓碑，记录加载期间须完整保留本批被裁 ID，延迟快照不得回填。`recordsLoaded` 在恢复期间为 false、结束后为 true，且不进入 persist；init generation 防止旧 attempt 覆盖新加载态。
 - 裁剪在同一 readwrite 事务内把超限旧记录带 `archivedAt` 迁入同库 `records-archive` 后再从 `records` 删除（失败 abort 整体回滚）；`clear` / `replaceAll` 同时清 archive；备份导出合并 archive + 当前 records（按 id 去重、active 优先、createdAt 升序），archive 读取失败把 `missingSections` 标为含 `records` 的部分备份。
 - `deleteRecord` / `clearAllRecords` 先 `cancelPendingRecord` / `cancelAllPendingRecords`（在途结果变 `cancelled` 并补偿删除），再删库，防止旧待写任务把已删记录复活。
+- 同 ID 的在途写入按逐条写入代次 token 区分：删除 / 清空 / 裁剪只让旧代次失效，同 ID 新写入建新 token、不复用旧 Promise；旧写迟到仅在仍为最新代次时补偿删除。`removedIds` / `loadPrunedIds` 只用于延迟加载过滤，不参与写入取消判定。
 
 ## 分源持久化状态
 
@@ -53,7 +54,7 @@
 
 - `store.ts`：五大系统 + persist（唯一事实源）
 - `types.ts`：状态类型定义
-- `utils/completeLearning.ts`：逐题 ELO / SRS / Emotion 与完成编排统一入口，`answerKey` 运行态去重；有效 record 发布 + action 推导训练日 + 最终 SRS/成就，不写入 store，避免中枢行数增长
+- `utils/completeLearning.ts`：逐题 ELO / SRS / Emotion 与完成编排统一入口。首考动作（ELO/Emotion 为 first-attempt）的 `answerKey` 须稳定，经 store 持久账本 `claimFirstAttemptAnswer` 去重（跨挂载 / 刷新 / 重新水合）；其余动作运行态去重。有效 record 发布 + action 推导训练日 + 最终 SRS/成就，不写入 store，避免中枢行数增长
 - `utils/learningSemantics.ts`：完成 / 首考 / 练习 / 复习的副作用语义单源
 - `utils/learningArchive*.ts`：完整学习档案 v4 的进度快照捕获 / 恢复编排（仅设置页内部使用，不新增 progress 公共入口）
 - 学习档案备份：四 store 的 `schemaVersion + state` 经 shared `learningArchiveRegistry` 采集；全部 prepare 通过并展示摘要后，可选仅合并记录与牌局（不改学习状态）或完整恢复（四 store apply + records/hands 原子替换）；完整恢复不经过 `completeLearning`，要求 recordsLoaded 且无无效记录

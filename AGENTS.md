@@ -113,7 +113,7 @@ src/
 
 > 完整契约（含各模块推导函数、阈值、9 处门禁清单与选项排序规则）见 `docs/TDD.md` §16「跨模块复用契约」。
 
-- **策略学院 persist v8 清理（迁移记录，当前版本数值以 `store.ts` 为准）**：`abilityAssessment`、`firstAttemptScores` / `lastAttemptScores` 镜像与 legacy `attemptCertification` 已删除；`lessonAttempts` 为课后尝试唯一事实源，认证只走 `submitCertificationAttempt`，进步回放经 `AcademyDataSource.getLessonAttemptsSnapshot()` 读快照。
+- **策略学院 persist v8–v9 清理（迁移记录，当前版本数值以 `store.ts` 为准）**：`abilityAssessment`、`firstAttemptScores` / `lastAttemptScores` 镜像与 legacy `attemptCertification` 已删除；`lessonAttempts` 为课后尝试唯一事实源，认证只走 `submitCertificationAttempt`，进步回放经 `AcademyDataSource.getLessonAttemptsSnapshot()` 读快照；v9 删除无消费方的 `dailyPlan` 字段。
 
 ## 文档维护（状态与职责）
 
@@ -224,7 +224,7 @@ src/
 | trainingEvents emit / 订阅 | `src/features/progress/utils/completeLearning.ts`（progress 内部总线）+ 统一完成协调器 emit | hand-history、help-center 合理豁免；外部模块不再自 emit |
 | 调试解锁（9 处门禁） | `src/shared/stores/debugMode.ts` | 全局旁路，清单见 `docs/TDD.md` §16「调试解锁」 |
 | 阈值 / 评级源 | `src/features/range-trainer/constants.ts` / `src/shared/types/decisionFeedback.ts` | 位置解锁以 constants.ts；GRADE_THRESHOLDS 以 decisionFeedback.ts；worker 拷贝须 parity |
-| 每日计划生成（双源已消歧） | `src/features/strategy-academy/**` 持 `generateDailyPlan`（academy 内部）/ `src/features/progress/**` 持 `generateCrossModuleDailyPlan`（跨模块日训） | 两者命名已区分，禁止混用 |
+| 每日计划生成 | `src/features/progress/**` 持 `generateCrossModuleDailyPlan`（经 progress 公共入口导出） | 唯一每日计划生成入口；原 strategy-academy 的 `generateDailyPlan` 已删除，禁止在学院侧新增第二套每日计划 |
 | 理论数据源 registry | `src/shared/stores/theoryDataSourceRegistry.ts`（注册）+ `src/features/progress/**`（消费） | 每日计划/下一章；theory bootstrap 注册，progress 只消费接口，不 import theory |
 | 课程变体上下文 | `src/shared/types/theoryDataSource.ts`（读侧 `getActiveVariant` / 写侧 `switchVariant`）+ `src/shared/types/academyDataSource.ts`（canonical 读侧 `getActiveVariant`）+ `src/features/strategy-academy/**`（CourseHub canonical 切换入口） | 策略 store 为 canonical；theory bootstrap 注册实现（读理论 `activeVariant`、经理论既有 action 切换）并在自身注册后与学院数据源注册时对齐 canonical 一次（深链 / 刷新直进理论页不经过枢纽）；枢纽仍是唯一**用户切换**命令发出方，地图与执行页只读当前变体；未实现可选方法时消费方降级为只读展示，不新增 store / 不改 persist |
 | 变体规则卡（单挑） | `src/shared/types/variantRules.ts` / `constants/headsUpRules.ts` / `utils/academyVariantRules.ts` / `components/academy/AcademyVariantRuleCard.tsx` | 消费方 theory-academy / strategy-academy 各做薄包装（变体判定 + `variant.headsUpRules.*` 字面量 key 翻译）；shared 不读 store、不拼路由 |

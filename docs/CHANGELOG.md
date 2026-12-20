@@ -1,6 +1,6 @@
 # 变更日志（CHANGELOG）
 
-> 状态：Historical · 最后复核：2026-12-18
+> 状态：Historical · 最后复核：2026-12-20
 > 本文件归档德州扑克训练平台的版本演进，仅保留当月变更。
 > 跨月记录从 git 历史追溯；本地 `.archive/` 仅作备份，不入库、不作事实源。
 > PRD.md 与 TDD.md 仅保留当前规格，执行历史统一汇集于此。
@@ -8,6 +8,24 @@
 ---
 
 ## [Unreleased]
+
+### 2026-12-20 冗余清理与缺陷修复
+
+- **手牌与评级**：修复 9 人桌位置表重复 `MP`、缺 `UTG2`；GTO 对手评分改为复用 shared `calculateGrade`，删除 worker 的阈值拷贝；`gto-simulator` / `hand-history` 的手牌记法统一复用 `shared/utils/handClassifier.classifyHand`，删除三份重复实现。
+- **学院修复与减重**：结果纸条「下一课」统一走 `goNextLesson` 重置完成态；v5→v6 迁移过滤 `practice-*` 伪课时；删除无消费方的 `dailyPlan` 生成器 / action / 类型 / 持久化字段（strategy persist v8→v9），合并两处 Fisher–Yates 洗牌与 ELO 五维定义。
+- **首考结算与进度持久化**：理论 / 策略 / 练习首考 `answerKey` 改为稳定键，新增 progress `processedFirstAttemptKeys` 持久账本（v18→v19），避免重挂载 / 刷新重复计 ELO / 情绪；记录写入按 id 的逐条代次 token 取消，删除后同 ID 重导入不再被永久墓碑阻断；每日计划两张卡复用同一 30 天 / ≥10 题弱项快照。
+- **死代码与单一来源**：删除无生产消费的 `TheoryResume`、progress 旧展示组件与 legacy indexedDB 封装、零引用导出及对应测试；理论小测与定位测评共用排序策略，`StatPair` 单消费回迁 strategy-academy；同步 TDD、模块 AGENTS 与 `MODULE_MAP`。
+- **验证**：补充稳定首考键、删后同 ID 重导入、弱项口径、学院迁移与下一课回归锁；最终 `pnpm verify` 全绿。
+
+### 2026-12-18 课程枢纽下一步更具体 · 移动端定位条更紧凑
+
+- **下一步卡**：下一实战理由显示具体课时名（`{{lesson}}`），不再只说“下一步是实战课”；复习到期改用专属「开始复习」CTA（新增双语 `ctaReview`），保留唯一主 CTA 与既有 nextAction 优先级 / 路由。
+- **移动端定位条**：<768px 总进度环置于定位条右上（`top-5 right-5`），标题区预留右侧内边距，变体切换保留一行，下一步卡更早进入首屏；≥768px 布局不变。阶段卡概念 / 实战的「查看全部」按钮增加泳道上下文 `aria-label`，展开后切换为「概念/实战: 收起」。
+- **测试**：新增 `NextActionCard.test.tsx`（下一实战课时名与目标、复习 CTA）并扩展 `CourseStageCard.test.tsx`（同名按钮上下文与展开状态）；定向 4 文件 / 31 用例通过，`pnpm verify:release` 全链通过（36 条 E2E）。
+
+### 2026-12-18 首屏主行动前置
+
+- **学习旅程**：`JourneyTrack` 将「下一步」条（`h3` 标题 + 唯一「继续学习」主 CTA）从阶段网格之后移到面板头之后、地图之前；普通状态指向首个未完成课时，`basicsCompleted=false` 时同位置提供「下一步 · 基础入门」→ `/academy/basics`，全部完成时隐藏；无数据源兜底也遵循基础入门门禁。轨道保持四段布局与既有响应式，仅将 `.next-lesson` 间距改为下方 12px。回归测试覆盖 DOM 阅读顺序、标题与入门 CTA 链接。
 
 ### 2026-12-18 构建可追溯 · 受控的 Service Worker 更新提示
 

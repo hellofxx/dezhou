@@ -25,7 +25,7 @@ src/shared/
 │  │                 # RelatedLessonChip / TryAgainButton / EmptyState / LoadingState /
 │  │                 # ComparisonView / ResultSlip / ResultHeader / ResultActions
 │  ├─ academy/       # 学院共享组件（见下）+ ContentBlocks + index.ts（唯一 facade）
-│  ├─ data-display/  # ProgressBar（ui/progress 薄包装）/ ProgressRing / StatCard / StatPair
+│  ├─ data-display/  # ProgressBar（ui/progress 薄包装）/ ProgressRing / StatCard
 │  ├─ system/        # ErrorBoundary（全局错误兜底整页视图）
 │  └─ layout/        # BackLink（返回入口统一）/ SectionLabel（section/panel 标题统一）
 ├─ constants/        # app / headsUpRules / mentorStyles / poker
@@ -44,7 +44,7 @@ src/shared/
 
 - `components/academy/`（15 个共享组件 + 内容块）：`AcademyBridgeCard` / `AcademyMasteryCard` / `AcademyVariantRuleCard` / `AcademySearchShell` / `AcademyBookmarksPanel` / `AcademyNotesPanel` / `ContentIssueReportDialog` / `AcademyReadingPlane` / `FormulaDerivation`（公式推导单源，计算层 `formulaParse.ts`；非结构化保持 legacy DOM）/ `AcademyTakeawayCard`（章末要点卡，自动装配走 `utils/academyTakeaway`）/ `AcademyPeek`（quiz 原文折叠壳，label/children 消费者注入）/ `AcademyStickyCta`（移动 sticky CTA 单节点容器，包装 ui/Button）/ `ContentBlocks`（`LabeledBlock` / `AsciiMonoText`）/ `AcademyQuizOption`（四态答题选项，焦点环 / aria-label / 44px 触摸目标单源）/ `AcademyQuizExplanation`（答后解析框）/ `AcademyStudyRail`（学习导轨骨架，路由与文案由消费者注入）；`index.ts` 汇总全部公开导出
 - `components/ui/`：`Button`（default/secondary 金属族 + quiet/link 结构变体）、`Input`、`Textarea`、`Progress`（Radix 单源）、`Dialog` / `Select` / `Toast` / `Tooltip`；`focusRing.ts` 导出 `FOCUS_RING` / `FOCUS_RING_VISIBLE`
-- `components/data-display/`：`ProgressBar`（`ui/progress` 薄包装，值钳制 + `size` / `indicatorClassName`）、`ProgressRing`（环形进度，`valueMax` / `variant` / `center` / `ariaLabel`，具名导出）、`StatCard`（统计卡，`size`（含 `xl`）/ `layout` / `surface`（含 `solid`）/ `accent` / `className` / `contentClassName` / `label: ReactNode`）、`StatPair`（`<dl>` 成对指标）
+- `components/data-display/`：`ProgressBar`（`ui/progress` 薄包装，值钳制 + `size` / `indicatorClassName`）、`ProgressRing`（环形进度，`valueMax` / `variant` / `center` / `ariaLabel`，具名导出）、`StatCard`（统计卡，`size`（含 `xl`）/ `layout` / `surface`（含 `solid`）/ `accent` / `className` / `contentClassName` / `label: ReactNode`）
 - `components/feedback/`：`ResultSlip`（结果纸条：overlay Dialog / page dealer-slip，统一钢印、指标、徽章、导师语、详情槽与动作组；标题固定 h2）、`ResultHeader`（结果页标题，默认 h2，可挂 `ring` 槽）、`ResultActions`（结果页动作组，`row` / `stack`）、`DecisionAnalysis`（五级反馈渲染，相关课程路由由 `onRelatedLessonOpen` 注入）、`MobileFeedbackSheet`（移动端底部反馈 Sheet）、`RelatedLessonChip`（纯展示 chip，`onOpen(lessonId)`，shared 不拼路由）、`GradeIcon` / `ComparisonView` / `EmptyState` / `LoadingState` / `TryAgainButton`
 - `components/poker/`：牌面与变体可视化（`VariantGlyph` / `OpponentGlyph` 等；`VariantToggle` 因单消费已回迁 `strategy-academy`）
 - `components/layout/BackLink`：返回入口统一件（`to` / `historyBack` / 文本·胶囊·按钮三变体，icon-only 必填 `aria-label`，触摸目标 ≥44px）

@@ -1,6 +1,6 @@
 # 德州扑克训练平台 — 技术设计文档 (TDD)
 
-> 状态：Current · 最后复核：2026-12-18
+> 状态：Current · 最后复核：2026-12-20
 
 ## 1. 文档信息
 
@@ -8,7 +8,7 @@
 |------|------|
 | 文档版本 | 不单独维护；以文件头最后复核日期与 git 历史为准 |
 | 作者 | 开发团队 |
-| 最后复核 | 2026-12-18 |
+| 最后复核 | 2026-12-20 |
 | 状态 | Current；承接 PRD 职责分离回归（从 PRD 迁入 Streak/ELO/SRS/反馈补救/Drill 题库等技术实现细节） |
 
 > **文档职责**：本文件描述技术实现细节（How）。产品规格见 `PRD.md`，版本演进与执行历史见 `CHANGELOG.md`。
@@ -184,7 +184,7 @@ src/
 │       │   ├── dashboard/        # Dashboard / ModuleStatsPanel / ModuleStatsPage / AccuracyChart
 │       │   ├── stats/            # GTOStatsPage / RangeStatsPage / WeaknessAnalysis / DifficultyIndicator
 │       │   ├── streak/           # StreakTracker / StreakCelebration / StreakRail
-│       │   ├── achievement/      # AchievementWall / AchievementBadges / DailyChallenge / Leaderboard
+│       │   ├── achievement/      # AchievementWall / DailyChallenge / Leaderboard
 │       │   ├── gate/             # OnboardingGate / SessionLimitGuard / TiltWarning / DownswingAlert
 │       │   ├── settings/         # SettingsPage / MoodTracker
 │       │   ├── srs/              # SpacedRepetitionPanel / ReviewSession
@@ -229,7 +229,7 @@ src/
 │   │   └── types.ts
 │   │
 │   ├── theory-academy/            # 理论学院模块（2026-07 新增，设计见 5.8b）
-│   │   ├── components/            # TheoryHome / TheoryChapterView / TheoryQuiz / TheoryLadder / TheoryResume / PracticeBridgeCard 等
+│   │   ├── components/            # TheoryHome / TheoryChapterView / TheoryQuiz / TheoryLadder / PracticeBridgeCard 等
 │   │   ├── data/                  # levels/（index.ts 兼容层 + variants/ 三变体子目录 + theoryIntegrity.test.ts）
 │   │   ├── hooks/                 # useTheory
 │   │   ├── utils/                 # theoryProgress（纯函数）/ quizOrder（选项排序薄包装，委托 shared/utils/optionOrder）/ getLevelTargetChapter
@@ -250,7 +250,7 @@ src/
 │   │   ├── quiz/                 # QuizCard + quizCardModel（range-trainer / onboarding 专用）
 │   │   ├── feedback/             # 决策反馈与结果页（DecisionAnalysis / GradeIcon / MobileFeedbackSheet / RelatedLessonChip（onOpen 注入路由）/ TryAgainButton / EmptyState / LoadingState / ComparisonView / ResultSlip / ResultHeader / ResultActions）
 │   │   ├── academy/              # 学院共享组件（AcademyBridgeCard / AcademyMasteryCard / AcademyVariantRuleCard / AcademySearchShell / AcademyBookmarksPanel / AcademyNotesPanel / ContentIssueReportDialog / AcademyReadingPlane / FormulaDerivation / AcademyTakeawayCard / AcademyPeek / AcademyStickyCta）+ ContentBlocks + index.ts（唯一 facade）
-│   │   ├── data-display/         # 数据展示（ProgressBar 为 ui/progress 薄包装 / ProgressRing 具名导出 / StatCard 含 xl/solid / StatPair）
+│   │   ├── data-display/         # 数据展示（ProgressBar 为 ui/progress 薄包装 / ProgressRing 具名导出 / StatCard 含 xl/solid）
 │   │   ├── system/               # ErrorBoundary（全局错误兜底整页视图）
 │   │   └── layout/               # BackLink（返回入口统一）/ SectionLabel（section/panel 标题统一；TableRail 等应用外壳在 src/layouts/）
 │   ├── data/
@@ -951,6 +951,7 @@ interface DailyRecommendation {
    - 外部逐题学习调用 `progressCommands.recordLearningAnswer`，会话完成调用 `progressCommands.completeLearning({ action, record, reviewItems })`。
    - `completeLearning` 位于 progress 内部，按 `learningSemantics.ts` 编排训练记录、SRS、训练日与成就；有效记录才通过内部 `trainingEvents` 广播。
    - progress bootstrap 订阅内部事件后 `addRecord`，按记录 id 去重；外部模块不得直接 emit 或写 Streak/ELO/Emotion/SRS。
+   - 首考动作（ELO / Emotion 为 first-attempt）的 `answerKey` 必须对同一作答事实跨挂载 / 刷新稳定；`recordLearningAnswerTask` 在结算前经 store 持久账本 `claimFirstAttemptAnswer` 记录 `processedFirstAttemptKeys`，重复键不重复计 ELO / 情绪，重考仍按 practice 处理；其余动作保留运行态去重。
 
 2. **统计聚合算法** (`statsAggregator.ts`)：
    - `aggregateStats(records)` → 总会话数、总题数、总正确率、平均用时、连续天数
@@ -963,6 +964,7 @@ interface DailyRecommendation {
    - `poker-training-progress` 只持久化 `partialize` 后的跨模块状态与偏好；`records` 排除在 localStorage 之外，避免无上限数组每次全量 JSON 序列化。
    - 训练记录写入独立 IndexedDB `poker-training-records` / `records`，内存保留 `records[]` 供实时统计；启动时异步回填，不阻塞首屏。
    - 保存结果以 `RecordPersistResult.ok === true` 为准，失败记录进入运行态 pending 队列；重试只重写存储，不重新 emit 或评分。重复导入内存同 ID 时重新确认落库结果，pending / 在途记录不得误报为 `exists`。
+   - 同 ID 的在途写入按逐条写入代次 token 区分：删除 / 清空 / 裁剪只让旧代次失效，同 ID 的新写入建新 token、不复用旧 Promise；迟到的旧写仅在仍为最新代次时补偿删除，不得误删新写入。`removedIds` / `loadPrunedIds` 只用于延迟加载过滤，不参与写入取消判定。
    - `recordsLoaded` 是运行态加载屏障（不进 persist）：IndexedDB 恢复期间为 false，成功或降级结束后为 true；进度中心在恢复期间显示骨架，不先渲染 0 / 空态。加载失败时复位初始化闸门，提示条重试会真正重新读库；每次新 init 递增 generation，旧 attempt 不得合并快照或覆盖新加载态。
    - IndexedDB 仅保留最近 1000 条记录，cleanup 返回被删 ID 并同步裁剪内存镜像；被裁 ID 写入墓碑，记录加载期间完整保留本批被裁 ID，延迟快照不得回填。内存与库内统计口径一致，刷新不会因单侧裁剪漂移。
 
@@ -1124,7 +1126,7 @@ interface DailyRecommendation {
 | data | courses.ts / learningTracks / levels/ / localLessons/ / opponentProfiles | 课程数据（courses.ts 现为 re-export 兼容层）、学习路径、分级课程数据、本地课程、对手形象 |
 | hooks | useAcademy | 学院进度 hook |
 | utils | lessonUnits | 课程小节派生（显式 units 优先 → heading 分节 → 兜底单 unit → examples 分配 → 综合示例尾节标识符，`resolveUnitTitle` 渲染层翻译） |
-| store | store.ts | Zustand store（lessonAttempts / placement / checkpoints / bookmarkedLessons / lessonNotes；v8 起无 abilityAssessment 与首末次得分镜像） |
+| store | store.ts | Zustand store（lessonAttempts / placement / checkpoints / bookmarkedLessons / lessonNotes；v8 起无 abilityAssessment 与首末次得分镜像；v9 删除 dailyPlan） |
 | types.ts | 类型定义 | Course / Lesson / LearningTrack / OpponentProfile 等 |
 
 **关键设计**：
@@ -1187,10 +1189,9 @@ interface DailyRecommendation {
    - 连续答错 ≥3 次时调用 `progress.shouldDownshiftDifficulty()`，自动降级难度（不低于 beginner）
    - 降级后的题目从更低难度池抽取
 
-10. **每日计划职责区分**：
-    - `strategy-academy/utils/dailyPlan.ts` 的 `generateDailyPlan` 返回学院焦点计划 `DailyPlan`（一个新课 + 复习 + 练习）。
-    - `progress/utils/dailyTrainingPlan.ts` 的 `generateCrossModuleDailyPlan` 返回跨模块推荐列表 `DailyRecommendation[]`，覆盖训练模块与理论复习/下一章。
-    - 两者命名与返回类型已区分，禁止混用；`ABILITY_LESSON_MAP` 的错误 lesson ID 已修正。
+10. **每日计划生成**：
+    - `progress/utils/dailyTrainingPlan.ts` 的 `generateCrossModuleDailyPlan` 是唯一每日计划生成入口，返回跨模块推荐列表 `DailyRecommendation[]`，覆盖训练模块与理论复习/下一章。
+    - 原 strategy-academy 的 `dailyPlan.ts` / `generateDailyPlan` 已删除，禁止在学院侧新增第二套每日计划。
 
 10b. **课程内容渲染层 key 覆盖**（2026-08 全量迁移）：
     - **背景**：课程正文/题库/例题/实战数据（data/** 约 1.5MB 中文）保持硬编码中文原文，全量重写数据层成本极高且破坏引用完整性。
@@ -1229,7 +1230,7 @@ interface DailyRecommendation {
 
 19. **Store 评估状态（v8 收敛）**：`lessonAttempts: Record<lessonId, { attempts; firstScore; firstCorrect; firstTotal; bestScore; lastScore; lastAt }>` + `recordLessonAttempt` 是课后尝试的**唯一事实源**（首次成绩计掌握度/ELO，重考只更新 best/last 并进题级 SRS）。v8 已移除 `firstAttemptScores` / `lastAttemptScores` 镜像与 legacy `attemptCertification`；进步回放与掌握度改读同一份数据（`AcademyDataSource.getLessonAttemptsSnapshot()`）。认证记录含 `variant:'standard'` / `totalQuestions` / `poolSize` / `questionIds?`；`getCertificationState` 与 `submitCertificationAttempt` 为唯一认证入口（完成门禁、标准变体、有效期内不可重考、失败 24h 冷却、过期续期）。
 
-20. **ELO 统一写入**：课时测验首考逐题 `progress.updateElo(lessonMeta.eloDimension, correct, difficulty)` + `recordAnswer`；重考不写 ELO/情绪计数。`PracticeDrill` 每答写 ELO（维度取 `relatedLessonId` → `lessonMeta`，兜底 postflop），并以 `recordPracticeResult` 只维护 `recentPracticeResults`（cap 50）作为自适应难度窗口——v8 起不再维护 `abilityAssessment`。基础 Drill 完成时按正确率写一次；认证不写 ELO（凭证不是学习）；Level Checkpoint 首轮写 ELO、重考不写（见第 27 条）。`dailyPlan` 读 `EloRating`；`store.bootstrap` 改调 progress store 的 `seedEloFromOnboardingAbility(onboarding.initialAbility)`（仅 `gamesPlayed === 0` 时播种），`syncEloFromAcademyAbility` 已随 v8 移除。用户可见能力画像以 `eloByVariant` 为单一事实源。
+20. **ELO 统一写入**：课时测验首考逐题 `progress.updateElo(lessonMeta.eloDimension, correct, difficulty)` + `recordAnswer`；重考不写 ELO/情绪计数。`PracticeDrill` 每答写 ELO（维度取 `relatedLessonId` → `lessonMeta`，兜底 postflop），并以 `recordPracticeResult` 只维护 `recentPracticeResults`（cap 50）作为自适应难度窗口——v8 起不再维护 `abilityAssessment`。基础 Drill 完成时按正确率写一次；认证不写 ELO（凭证不是学习）；Level Checkpoint 首轮写 ELO、重考不写（见第 27 条）。`store.bootstrap` 改调 progress store 的 `seedEloFromOnboardingAbility(onboarding.initialAbility)`（仅 `gamesPlayed === 0` 时播种），`syncEloFromAcademyAbility` 已随 v8 移除。用户可见能力画像以 `eloByVariant` 为单一事实源。
 
 21. **题级 SRS**：`utils/strategySrs.ts` 薄包装 shared `buildQuestionReviewItems`；id 前缀 `strategy:`（与 theory 的 `theory:`、旧 lessonId 裸键隔离），label/front/back 存 `academy.lessonQuiz.<qid>.question/.explanation`，metadata 带 `/lesson/<lessonId>`。`completeCourse` 在每次尝试都 emit + `recordTrainingDay`，**仅按 `wrongQuestionIds` 写题级 SRS**；满分或 Drill 不再新建课时级整课复习项（存量旧项保留，不迁移、不删除，仍按同一 SRS v2 调度并可在达到掌握条件后退出）。`PracticeDrill` / `QuickDrill` 新题答错由 `utils/practiceDrillSrs.ts` 写入题级项（`strategy:<questionId>`、`academy.practice.srsFront/srsLabel` + `academy.lessonPractice.*` 选项 key；复习题 `review-*` 不走新建，只按 QuickDrill 回写路径推进）。`useEnsureReviewSourceI18n` 从 canonical `/lesson/<lessonId>`（兼容旧 `/academy/lesson/...`）与 `academy.lesson(Quiz|Practice).*` key 反解 lessonId，按需加载 `academy-course` 文件。
 
@@ -1237,7 +1238,7 @@ interface DailyRecommendation {
 
 23. **两院共享层（2026-11）**：`shared/types/academy.ts` 统一 `AcademyQuizQuestion` / `AcademyBridgeItem` / `AcademySearchItem` / `MasterySummary`；`shared/utils/academyQuizBank.ts`（`mergeQuizBank`）、`academyQuizDraw.ts`（`drawByAttempt`）、`academySrs.ts`（`buildQuestionReviewItems`）；掌握度派生 `academyMastery.ts`（`summarizeMastery`）因单消费位于 `strategy-academy/utils/`；`shared/components/academy/` 提供 `AcademyBridgeCard` / `AcademyMasteryCard` / `AcademySearchShell` / `AcademyBookmarksPanel`（strip / panel 两形态）/ `AcademyNotesPanel`（受控草稿 + 字数上限 + 显式保存）/ `ContentIssueReportDialog`（mailto / 剪贴板降级）/ `AcademyReadingPlane`（阅读页双栏骨架：主列 768 + xl 学习导轨，导轨内容由两院注入）。理论 S2、策略 T3/T4 与 P2 工具均以薄包装消费，shared 层只接收 items / labels / callbacks，禁止读 store、查目录、拼路由或 import feature；理论原有 ARIA/文案/视觉保持不变。
 
-24. **persist v5 → v8**（`migrateStrategyAcademyState` 纯函数，按 `fromVersion` 逐版顺序执行）：**v6** 由 `firstAttemptScores` / `lastAttemptScores` / `quizScores` / `completedLessons` 反推 `lessonAttempts`，已完成但无分数的课时补 `attempts=1`（避免重考被误判首次），已有 `lessonAttempts` 不覆盖；**v7** 注入 P2 字段默认值（`placement: null` / `checkpoints: {}` / `bookmarkedLessons: []` / `lessonNotes: {}`）；**v8** 删除 `abilityAssessment`、`firstAttemptScores` / `lastAttemptScores` 镜像与 legacy `attemptCertification`（只删字段，不动 `progress` / `certifications` / `lessonAttempts`）。迁移为原地合并，进度 / 认证 / lessonAttempts / P2 字段全程保留；老存档零丢失，回滚只丢失新增字段。
+24. **persist v5 → v9**（`migrateStrategyAcademyState` 纯函数，按 `fromVersion` 逐版顺序执行）：**v6** 由 `firstAttemptScores` / `lastAttemptScores` / `quizScores` / `completedLessons` 反推 `lessonAttempts`（过滤 `practice-*` 非课时键），已完成但无分数的课时补 `attempts=1`（避免重考被误判首次），已有 `lessonAttempts` 不覆盖；**v7** 注入 P2 字段默认值（`placement: null` / `checkpoints: {}` / `bookmarkedLessons: []` / `lessonNotes: {}`）；**v8** 删除 `abilityAssessment`、`firstAttemptScores` / `lastAttemptScores` 镜像与 legacy `attemptCertification`（只删字段，不动 `progress` / `certifications` / `lessonAttempts`）；**v9** 删除无消费方的 `dailyPlan` 字段。迁移为原地合并，进度 / 认证 / lessonAttempts / P2 字段全程保留；老存档零丢失，回滚只丢失新增字段。
 
 25. **变体认证 de-scope**：本批 `getCertificationState` / `submitCertificationAttempt` 在非 standard 变体返回 `wrong-variant`；`LevelCard` / `LevelLadder` 仅在标准变体展示认证入口；PRD §5.16.8 / §5.17.3 同步声明“标准变体认证已上线、变体认证规划中”。变体认证接入时需新增 variant 维度键并提升 persist version。
 
@@ -1407,7 +1408,7 @@ interface DailyRecommendation {
 - ≥ 0.6 → 高级（danger 色）
 
 **目标章节推导**：
-- 口径：「首个未完成章节，全完成则回到第一章」；`TheoryLadder` 的展开直达与 `TheoryResume` 的「继续阅读」CTA 按同一口径**内联实现**
+- 口径：「首个未完成章节，全完成则回到第一章」；`TheoryLadder` 的展开直达按该口径**内联实现**
 - `utils/theoryProgress.ts` 保留同口径纯函数 `getLevelTargetChapter(level, completedChapters)`，当前无生产消费方（THY-006 删除 TheoryLearningMap / TheoryLevelCard 后遗留），登记为待收敛/死代码候选
 
 **章节切换骨架屏**（2026-08）：
@@ -1732,7 +1733,7 @@ persist(
 | `useHandHistoryStore` | `hands[]` + `currentHand` + `replayState` + `filter` | IndexedDB |
 | `useProgressStore` | `records[]`（内存）+ `settings` + `onboarding` + `streak` + `eloByVariant` + `activeVariant` + `quickDrillStreak` + `lastQuickDrillDate` + `quickDrillBest` + `mentorStyle` + `emotion` + `unlockedAchievements` + `achievementUnlockDates` + `freezeCardFragments` + `focusModule` + `reviewItems` | localStorage 保存 `partialize` 后的跨模块状态；IndexedDB `poker-training-records` 保存 records（版本以 store.ts 为唯一事实源） |
 | `usePuzzleTrainerStore` | `rushBest` + `dailyBest` + `themeBest` + `dailyCompleted` + `history` | localStorage（persist version 以 store.ts 配置为唯一事实源，见 §9.4） |
-| `useStrategyAcademyStore` | `progress` + `practiceResults`（cap 200） + `basicsProgress` + `adaptiveConfig` + `recentPracticeResults` + `dailyPlan` + `certifications` + `lessonAttempts` + `placement` + `checkpoints` + `bookmarkedLessons` + `lessonNotes` + `activeTrackId` + `activeVariant`（v8 起无 `abilityAssessment` / `firstAttemptScores` / `lastAttemptScores`） | localStorage（persist version 以 store.ts 配置为唯一事实源，见 §9.4） |
+| `useStrategyAcademyStore` | `progress` + `practiceResults`（cap 200） + `basicsProgress` + `adaptiveConfig` + `recentPracticeResults` + `certifications` + `lessonAttempts` + `placement` + `checkpoints` + `bookmarkedLessons` + `lessonNotes` + `activeTrackId` + `activeVariant`（v9 已移除 `dailyPlan`；v8 起无 `abilityAssessment` / `firstAttemptScores` / `lastAttemptScores`） | localStorage（persist version 以 store.ts 配置为唯一事实源，见 §9.4） |
 | `useTheoryAcademyStore` | `progress`（completedChapters / quizScores / chapterAttempts / checkpoints / placement / bookmarkedChapters / chapterNotes / currentChapter / startedAt / flaggedQuestions / activeVariant / variantMetadata / legacyUnlockedLevels） | localStorage（persist version 以 store.ts 配置为唯一事实源，见 §9.4） |
 | `useDebugModeStore` | `unlockAll` | localStorage（persist version 以 store.ts 配置为唯一事实源，见 §9.4） |
 
@@ -1968,7 +1969,7 @@ persist(
 |---|---|---|---|
 | progress | `poker-training-progress` | 以 `store.ts` persist 配置为唯一事实源 | settings / onboarding / streak / eloByVariant / activeVariant / quickDrillStreak / lastQuickDrillDate / quickDrillBest / mentorStyle / emotion / unlockedAchievements / achievementUnlockDates / freezeCardFragments / focusModule / reviewItems（records 不进 localStorage） |
 | puzzle-trainer | `puzzle-trainer-store` | 以 `store.ts`persist 配置为唯一事实源 | rushBest / dailyBest / themeBest / dailyCompleted / history（上限 50 条）|
-| strategy-academy | `strategy-academy-progress` | 以 `store.ts`persist 配置为唯一事实源 | progress（completedLessons / quizScores / currentLesson / startedAt / **completedUnits**）/ practiceResults（cap 200） / basicsProgress / adaptiveConfig / recentPracticeResults（cap 50） / dailyPlan / certifications（含 variant/totalQuestions/poolSize/questionIds）/ **lessonAttempts** / **placement**（recommendedLevelId / creditLevels / correct / total / takenAt）/ **checkpoints**（attempts / firstScore / bestScore / lastScore / questionIds / lastAt）/ **bookmarkedLessons** / **lessonNotes**（text / updatedAt，2000 字上限）/ activeTrackId / activeVariant。v8 已移除 abilityAssessment、firstAttemptScores / lastAttemptScores 镜像与 legacy attemptCertification |
+| strategy-academy | `strategy-academy-progress` | 以 `store.ts`persist 配置为唯一事实源 | progress（completedLessons / quizScores / currentLesson / startedAt / **completedUnits**）/ practiceResults（cap 200） / basicsProgress / adaptiveConfig / recentPracticeResults（cap 50） / certifications（含 variant/totalQuestions/poolSize/questionIds）/ **lessonAttempts** / **placement**（recommendedLevelId / creditLevels / correct / total / takenAt）/ **checkpoints**（attempts / firstScore / bestScore / lastScore / questionIds / lastAt）/ **bookmarkedLessons** / **lessonNotes**（text / updatedAt，2000 字上限）/ activeTrackId / activeVariant。v9 已移除 dailyPlan；v8 已移除 abilityAssessment、firstAttemptScores / lastAttemptScores 镜像与 legacy attemptCertification |
 | theory-academy | `theory-academy-progress` | 以 `store.ts` persist 配置为唯一事实源 | progress（completedChapters / quizScores / chapterAttempts / checkpoints / placement / bookmarkedChapters / chapterNotes / currentChapter / startedAt / flaggedQuestions / activeVariant / variantMetadata / legacyUnlockedLevels） |
 | debugMode | `poker-debug-mode` | 以 `store.ts`persist 配置为唯一事实源 | unlockAll |
 
@@ -2034,6 +2035,7 @@ persist(
 | progress v12 → v14 | 删除顶层 `elo` 兼容字段并再次清理可能回写的镜像，统一 `eloByVariant` |
 | progress v14 → v15 | 注入 `focusModule: null`，支持速训模式维度筛选 |
 | progress v15 → v18 | 理论 / 策略 / 赔率复习项载荷依次归一为完整 i18n key，保留 SRS 调度字段 |
+| progress v18 → v19 | 注入 `processedFirstAttemptKeys: []` 首考已结算键账本，跨挂载 / 刷新去重 ELO / 情绪 |
 | puzzle-trainer v1 → v2 | 快速训练 Best Record：注入 `quickDrillBest: null` 默认值 |
 | puzzle-trainer v2 → v3 | quickDrillBest 迁至 progress store：清理本模块存量字段 |
 | strategy-academy v0 → v1 | 进步回放得分记录迁移：注入 `firstAttemptScores: {}` 和 `lastAttemptScores: {}` 默认值（两镜像已于 v8 删除，事实源改为 `lessonAttempts`） |
@@ -2041,9 +2043,10 @@ persist(
 | strategy-academy v2 → v3 | 认证系统升级：certifications 逐条注入 `cooldownPeriod: 24` 与 `lastAttemptAt` 默认值（validUntil 保持可选） |
 | strategy-academy v3 → v4 | 小节完成状态持久化：防御性合并 progress（`{ ...initialProgress, ...progress, completedUnits: progress.completedUnits ?? {} }`），注入 `completedUnits: {}`，已有值不覆盖 |
 | strategy-academy v4 → v5 | 变体上下文：注入 `activeVariant` 默认值（standard） |
-| strategy-academy v5 → v6 | 课后尝试记录：由 `firstAttemptScores` / `lastAttemptScores` / `quizScores` / `completedLessons` 反推 `lessonAttempts`，已完成但无分课时补 `attempts=1` |
+| strategy-academy v5 → v6 | 课后尝试记录：由 `firstAttemptScores` / `lastAttemptScores` / `quizScores` / `completedLessons` 反推 `lessonAttempts`（仅真实课时，`practice-*` 键不入内），已完成但无分课时补 `attempts=1` |
 | strategy-academy v6 → v7 | P2 字段：注入 `placement: null` / `checkpoints: {}` / `bookmarkedLessons: []` / `lessonNotes: {}`（保留 lessonAttempts 与认证） |
 | strategy-academy v7 → v8 | 技术债清理：删除 `abilityAssessment`、`firstAttemptScores` / `lastAttemptScores` 镜像与 legacy `attemptCertification`；progress / certifications / lessonAttempts / P2 字段原样保留 |
+| strategy-academy v8 → v9 | 删除无消费方的 `dailyPlan` 字段；其余状态原样保留 |
 | theory-academy v0 → v1 | 首版兜底：防御性合并 progress 默认值（新 store，无存量迁移负担） |
 | theory-academy v1 → v2 | 注入 `flaggedQuestions` 等缺失进度字段 |
 | theory-academy v2 → v3 | 注入 `activeVariant` / `variantMetadata` 变体上下文 |
@@ -2581,7 +2584,7 @@ persist `version` 数值以各 store 代码中的 `persist` 配置为唯一事�
 - 阶段契约：`AcademyLearningStage.theoryChapterIds` 由 strategy `learningStages.ts` 从 `lessonMeta.theoryAnchors` 生成（去重保序，短牌为 `[]`）；四段归并与阶段状态/下一课推导在 `shared/utils/academyJourneyGroups.ts`。
 - 理论只读契约：`TheoryDataSource.getLearningSnapshot()`（completedChapters / chapterAttempts / quizScores）与 `getChapterCatalog(variant)`（chapterId / levelId / practiceLessonIds），仍由 theory bootstrap 注册，经 shared registry 消费。
 - 变体上下文契约：`TheoryDataSource` 提供可选 `getActiveVariant()` / `switchVariant(variant)`；课程枢纽（`CourseHub`）是变体 canonical 切换入口，地图与执行页只读当前变体，不得各自持久化第二份选择。切换经两院既有 action 落地，registry 机制与 persist 均不变；实现方未提供该可选方法时，消费方降级为只读展示（模块内不得另写变体切换旁路）。规则见 §17 R5。策略侧 `AcademyDataSource.getActiveVariant()` 提供 canonical 读侧；理论 bootstrap 在自身注册后与学院数据源注册时对齐 canonical 一次（深链 / 刷新直进理论页不经过枢纽），只读 canonical 并复用理论既有 action，不新增 store / persist 字段。
-- nextAction 顺序：基础入门 → 理论 SRS → 通用 SRS → 段内弱概念 → 段内下一实战 → 段内未读概念 → 全部完成；阈值复用 `ACADEMY_MASTERY_THRESHOLDS`。
+- nextAction 顺序：基础入门 → 理论 SRS → 通用 SRS → 段内弱概念 → 段内下一实战 → 段内未读概念 → 全部完成；阈值复用 `ACADEMY_MASTERY_THRESHOLDS`。展示层不得只给泛化动作：`NextActionCard` 的下一实战理由必须带 `lesson` 的课时名，`review` 用 `academy.courseHub.next.ctaReview`（开始复习）；枢纽定位条在 <768px 将总进度环置于右上（不占新行），≥768px 维持原布局。
 - 不新增 store / registry、不改 persist；短牌无锚点时概念泳道显示「概念关联待补充」，实战泳道与下一步照常。
 - 学习闭环呈现（批次 4）：阶段卡步骤 `01 概念 / 02 实战 / 03 自查`，步骤③仅标准变体、链 `/academy#assessment`（不直链检查点页，保持 R2 → R3 闭环）；双迷你进度环只呈现（`complete` / 解锁仍由实战驱动）；实战 chip 副标题取 `lessonMeta.theoryAnchors[0]`。掌握度派生 `academyMastery` 为单消费，位于 `strategy-academy/utils/`；地图掌握度卡已移除，单源为枢纽 `CourseMasteryDualCard`。
 - 地图角色：`/academy` = 实战地图、`/theory` = 理论地图（`nav.academy` / `nav.theory` 单源），地图根只回课程主线；来源感知返回与锚点回位的实现细节见 §返回入口 与 §17。
@@ -3017,7 +3020,7 @@ PR 自检（与 `AGENTS.md` Feature PR Checklist 同步）：
 1. **E2E 覆盖面仍窄（已落地，范围待扩）**：学习闭环、习惯任务、GTO 会话、课程枢纽、帮助中心、移动端、持久化失败、离线与 SW 升级、设置页、牌局导入均已纳入 PR CI / main CI；赔率训练与牌局回放尚未纳入。扩面原则：只加**真实闭环 + 可观察断言**（真实文案、真实题量、刷新后数据仍在），禁止退化成“页面存在即通过”。
 2. **入口 / 组合壳不做直接单测**：`src/main.tsx`（启动副作用、SW 注册）与 `src/App.tsx`（路由 + Providers + Toaster 组合）由 `routes.test.tsx` / `providers.test.tsx` 间接覆盖；如出现入口回归，再补 bootstrap 集成测试。
 3. **浏览器专属行为**：真实滚动、动画、响应式布局、IDB quota / blocked、Worker 运行时崩溃等只能在真实浏览器或专用 polyfill 下验证；jsdom 测试锁可观察契约，L4 手工验收补足。
-4. **不可达 / 防御分支**：如 `detectVariant`（无消费方）、穷尽联合类型的 `default`、不可触发的空态守卫等，不为覆盖率硬造非法数据；确认死代码时按仓库流程清理，并在 CHANGELOG 记录。
+4. **不可达 / 防御分支**：如穷尽联合类型的 `default`、不可触发的空态守卫等，不为覆盖率硬造非法数据；确认死代码时按仓库流程清理，并在 CHANGELOG 记录。
 5. **少量既有真实计时器等待**：部分 progress 测试仍用 20ms `setTimeout` 等待模块底部副作用；新增测试禁止复制，逐步替换为 fake timers。
 6. **测试数量漂移与 MODULE_MAP**：新增 / 删除 feature 模块测试文件会改变 `docs/agents/MODULE_MAP.md` 的测试计数；提交前运行 `pnpm agents:map`，否则 `agents:map:check` 会在 CI 变红。
 
