@@ -10,8 +10,10 @@ import { ConceptGraph } from './ConceptGraph';
 import { useAcademyStore } from '../store';
 import { getTotalLessonCount } from '../utils/academyMeta';
 import { CONCEPT_NODES } from '../data/conceptNodes';
+import { getConceptChapterLink } from '../data/conceptChapterLinks';
 import { resolveConceptName, resolveConceptDescription } from '../utils/titleKeys';
 import { Button } from '@/shared/components/ui/button';
+import { theoryChapterRoute } from './TheoryBridgeCard';
 
 export default function ConceptGraphView() {
   const { t } = useTranslation();
@@ -24,6 +26,10 @@ export default function ConceptGraphView() {
 
   const handleNodeClick = (lessonId: string) => {
     navigate(`/lesson/${lessonId}`, { state: academyMapFrom() });
+  };
+
+  const handleChapterClick = (chapterId: string) => {
+    navigate(theoryChapterRoute(chapterId), { state: academyMapFrom() });
   };
 
   return (
@@ -131,29 +137,56 @@ export default function ConceptGraphView() {
               };
               const colorClass = categoryColors[concept.category] ?? categoryColors.fundamental;
               const relatedLessonExists = concept.relatedLessons[0];
+              const chapterId = getConceptChapterLink(concept.id);
+              const chapterTitleKey = chapterId ? `theory.chapterTitle.${chapterId}` : undefined;
+              const resolvedChapterTitle = chapterTitleKey ? t(chapterTitleKey) : undefined;
+              // 理论章标题命名空间未加载时降级为 id，绝不把裸 key 渲染给学员。
+              const chapterTitle =
+                chapterId && resolvedChapterTitle !== chapterTitleKey ? resolvedChapterTitle : chapterId;
 
               return (
-                <Button variant="bare"
+                <div
                   key={concept.id}
-                  onClick={() => {
-                    if (relatedLessonExists) {
-                      handleNodeClick(relatedLessonExists);
-                    }
-                  }}
-                  className={`text-left rounded-md border px-3 py-2.5 transition-all hover:-translate-y-0.5 hover:shadow-md ${colorClass}`}
+                  className={`flex flex-col rounded-md border transition-all hover:-translate-y-0.5 hover:shadow-md ${colorClass}`}
                 >
-                  <div className="text-xs font-semibold mb-0.5">{resolveConceptName(t, concept)}</div>
-                  <div className="text-[11px] opacity-70 leading-snug">{resolveConceptDescription(t, concept)}</div>
-                  {concept.relatedModules.length > 0 && (
-                    <div className="flex gap-1 mt-1.5 flex-wrap">
-                      {concept.relatedModules.map((mod) => (
-                        <span key={mod} className="text-[11px] px-1.5 py-0.5 rounded bg-[var(--room-inset)]">
-                          {mod === 'pot-odds' ? t('academy.conceptGraph.moduleOdds') : mod === 'range-trainer' ? t('academy.conceptGraph.moduleRange') : mod === 'gto-simulator' ? t('academy.conceptGraph.moduleGto') : t('academy.conceptGraph.moduleReview')}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                </Button>
+                  <Button
+                    variant="bare"
+                    onClick={() => {
+                      if (relatedLessonExists) {
+                        handleNodeClick(relatedLessonExists);
+                      }
+                    }}
+                    className="flex-1 text-left px-3 pt-2.5 pb-2"
+                  >
+                    <div className="text-xs font-semibold mb-0.5">{resolveConceptName(t, concept)}</div>
+                    <div className="text-[11px] opacity-70 leading-snug">{resolveConceptDescription(t, concept)}</div>
+                    {concept.relatedModules.length > 0 && (
+                      <div className="flex gap-1 mt-1.5 flex-wrap">
+                        {concept.relatedModules.map((mod) => (
+                          <span key={mod} className="text-[11px] px-1.5 py-0.5 rounded bg-[var(--room-inset)]">
+                            {mod === 'pot-odds' ? t('academy.conceptGraph.moduleOdds') : mod === 'range-trainer' ? t('academy.conceptGraph.moduleRange') : mod === 'gto-simulator' ? t('academy.conceptGraph.moduleGto') : t('academy.conceptGraph.moduleReview')}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </Button>
+                  <div className="border-t border-[var(--walnut-border)] px-3 py-2">
+                    {chapterId ? (
+                      <Button
+                        variant="link"
+                        size="sm"
+                        onClick={() => handleChapterClick(chapterId)}
+                        className="w-full min-h-0 justify-start whitespace-normal px-0 py-0 text-left text-[11px] font-normal leading-snug underline underline-offset-2"
+                      >
+                        {t('academy.conceptGraph.theoryChapterLink', { title: chapterTitle })}
+                      </Button>
+                    ) : (
+                      <span className="text-[11px] leading-snug opacity-60">
+                        {t('academy.conceptGraph.theoryChapterUncovered')}
+                      </span>
+                    )}
+                  </div>
+                </div>
               );
             })}
           </div>

@@ -10,7 +10,11 @@ export function theoryChapterRoute(chapterId: string): string {
 
 export interface TheoryBridgeCardProps {
   /** 理论锚点：理论学院章节 id（事实源 `data/lessonMeta/*`） */
-  anchors: string[];
+  anchors?: string[];
+  /** 已带关系类型、理由与可访问性状态的桥接项（新关系消费方传入；缺省时按 anchors 生成兼容旧入口） */
+  items?: AcademyBridgeItem[];
+  /** 关系为空/不可用/未建立主关联时的说明，追加在副标题后 */
+  emptyMessage?: string;
   /** 跳转回调：由调用方注入路由能力（共享层与薄包装都不持有 router） */
   onNavigate: (route: string) => void;
   /** 卡片标题（缺省 `academy.theoryBridge.title`） */
@@ -29,15 +33,18 @@ export interface TheoryBridgeCardProps {
  */
 export function TheoryBridgeCard({
   anchors,
+  items,
+  emptyMessage,
   onNavigate,
   title,
   subtitle,
 }: TheoryBridgeCardProps) {
   const { t } = useTranslation();
 
-  if (anchors.length === 0) return null;
+  const resolvedAnchors = anchors ?? [];
+  if (resolvedAnchors.length === 0 && !items && !emptyMessage) return null;
 
-  const items: AcademyBridgeItem[] = anchors.map((chapterId) => {
+  const compatItems: AcademyBridgeItem[] = resolvedAnchors.map((chapterId) => {
     const key = `theory.chapterTitle.${chapterId}`;
     const resolved = t(key);
     return {
@@ -47,12 +54,16 @@ export function TheoryBridgeCard({
     };
   });
 
+  const resolvedItems = items ?? compatItems;
+  const baseSubtitle = subtitle ?? t('academy.theoryBridge.subtitle');
+  if (resolvedItems.length === 0 && !emptyMessage) return null;
+
   return (
     <AcademyBridgeCard
       title={title ?? t('academy.theoryBridge.title')}
-      subtitle={subtitle ?? t('academy.theoryBridge.subtitle')}
+      subtitle={emptyMessage ? `${baseSubtitle} ${emptyMessage}` : baseSubtitle}
       icon={<BookOpen className="w-4 h-4" />}
-      items={items}
+      items={resolvedItems}
       onNavigate={onNavigate}
     />
   );

@@ -59,6 +59,8 @@ export interface TheoryDataSource {
   getChapterCatalog?(variant: PokerVariant): readonly TheoryChapterIndexEntry[];
   /** 章节所属理论 Level 当前是否可访问（可选；未实现时消费方视为全部可访问） */
   isChapterAccessible?(chapterId: string): boolean;
+  /** 该理论 Level 的检查点是否已解锁（可选；原样暴露理论模块门禁，未实现时消费方不得提供检查点链接） */
+  isCheckpointUnlocked?(levelId: string, completedChapterIds: readonly string[]): boolean;
   /** 当前理论变体（可选；枢纽 canonical 变体切换命令的读侧，未实现时消费方降级为未知） */
   getActiveVariant?(): PokerVariant;
   /** 切换理论变体（可选；枢纽 canonical 变体切换命令的写侧，未实现时消费方降级为只读展示） */

@@ -220,6 +220,20 @@ describe('CourseHub', () => {
     });
   });
 
+  it('下一步次要动作沿规范主关系指向可访问理论章并携带阶段来源', () => {
+    const { container } = renderHubWithProbe();
+    const secondary = container.querySelector<HTMLAnchorElement>('[data-hub-action="secondary"]');
+
+    expect(secondary).toBeTruthy();
+    expect(secondary!.getAttribute('href')).toBe('/theory/chapter/t1-combinatorics');
+    expect(secondary!.textContent).toContain('回看概念 · 先修概念');
+    fireEvent.click(secondary!);
+    expect(JSON.parse(screen.getByTestId('location').textContent ?? '{}')).toEqual({
+      path: '/theory/chapter/t1-combinatorics',
+      state: { courseFrom: { source: 'hub', stageIndex: 1 } },
+    });
+  });
+
   it('基础未完成时给出基础入门入口并锁定阶段', () => {
     setBasics(false);
     const { container } = renderHub();
@@ -275,11 +289,12 @@ describe('CourseHub', () => {
     expect(screen.getAllByRole('img', { name: '实战 0/1' }).length).toBeGreaterThan(0);
   });
 
-  it('实战 chip 展示首个理论锚点的前置概念', () => {
+  it('阶段卡以规范关系标注理论与实战的主关联和先修类型', () => {
     const { container } = renderHub();
 
     const stage1 = container.querySelector('#hub-stage-1');
-    expect(stage1!.textContent).toContain('前置概念');
+    expect(stage1!.textContent).toContain('主关联');
+    expect(stage1!.textContent).toContain('先修概念');
   });
 
   it('短牌没有理论锚点时显示概念待补充，实战仍在', () => {

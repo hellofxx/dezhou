@@ -5,13 +5,14 @@ import { Button } from '@/shared/components/ui/button';
 import { hubFrom } from '@/shared/utils/courseBack';
 import { findLessonSummaryById } from '../../utils/academyMeta';
 import type { HubNextAction } from '../../utils/hubNextAction';
+import type { NextStepSecondary } from '../../utils/buildNextStepSecondary';
 
 interface NextActionCardProps {
   action: HubNextAction;
-  secondaryRoute?: string;
+  secondary?: NextStepSecondary;
 }
 
-export default function NextActionCard({ action, secondaryRoute }: NextActionCardProps) {
+export default function NextActionCard({ action, secondary }: NextActionCardProps) {
   const { t } = useTranslation();
   if (action.kind === 'blocked') return null;
 
@@ -57,14 +58,16 @@ export default function NextActionCard({ action, secondaryRoute }: NextActionCar
           <p className="m-0 text-sm leading-relaxed text-[var(--ivory-dim)]">{reason}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          {secondaryRoute ? (
+          {secondary ? (
             <Link
-              to={secondaryRoute}
+              to={secondary.to}
               state={linkState}
               data-hub-action="secondary"
               className="inline-flex min-h-11 items-center rounded-md border border-[var(--walnut-border)] px-3 text-xs font-semibold text-[var(--ivory-dim)] transition-colors hover:border-[var(--brass)]/40 hover:text-[var(--ivory)]"
             >
-              {t('academy.courseHub.next.practiceCta')}
+              {secondary.typeKey
+                ? t(secondary.labelKey, { type: t(`academy.${secondary.typeKey}`) })
+                : t(secondary.labelKey)}
             </Link>
           ) : null}
           <Button asChild className="min-h-11" data-hub-action="next">

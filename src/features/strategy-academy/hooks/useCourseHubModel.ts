@@ -5,6 +5,7 @@ import type { TheoryLearningSnapshot } from '@/shared/types/theoryDataSource';
 import type { PokerVariant } from '@/shared/types/elo';
 import type { ReviewItem } from '@/shared/utils/spacedRepetition';
 import { getTheoryDataSource } from '@/shared/stores/theoryDataSourceRegistry';
+import { getAccessibleLessonIds } from '@/shared/utils/courseRelationAccess';
 import { getTodayReviewItems } from '@/features/progress';
 import { isTheoryReviewItem } from '@/shared/utils/academySrs';
 import { summarizeMastery } from '../utils/academyMastery';
@@ -13,6 +14,7 @@ import { buildHubStages, summarizeHubProgress } from '../utils/hubStages';
 import { getLessonMeta } from '../data/lessonMeta';
 import { buildConceptScores } from '../utils/hubConcepts';
 import { buildHubNextAction } from '../utils/hubNextAction';
+import { buildNextStepSecondary } from '../utils/buildNextStepSecondary';
 import { buildLocalBranchSummary } from '../utils/localTrackGate';
 import type { MasteryBlock } from '../components/hub/CourseMasteryDualCard';
 import type { AcademyProgress, LessonAttemptRecord } from '../types';
@@ -148,6 +150,27 @@ export function useCourseHubModel({
       strategyScores,
     ],
   );
+  const accessibleLessonIds = useMemo(
+    () =>
+      getAccessibleLessonIds(
+        stages,
+        { basicsCompleted, completedLessons, creditLevels },
+        activeVariant,
+        { debugUnlocked },
+      ),
+    [stages, basicsCompleted, completedLessons, creditLevels, activeVariant, debugUnlocked],
+  );
+  const secondary = useMemo(
+    () =>
+      buildNextStepSecondary({
+        action: nextAction,
+        variant: activeVariant,
+        completedLessonIds: completedLessons,
+        accessibleLessonIds,
+        accessibleChapterIds: accessibleForNext,
+      }),
+    [nextAction, activeVariant, completedLessons, accessibleLessonIds, accessibleForNext],
+  );
   const chapterLabels = useMemo(() => {
     const ids = new Set(
       hubStages.flatMap((stage) => [
@@ -234,13 +257,6 @@ export function useCourseHubModel({
       unavailable,
     };
   }, [hubStages, activeVariant]);
-  const conceptPracticeRoute = useMemo(() => {
-    if (nextAction.kind !== 'concept' || !nextAction.chapterId) return undefined;
-    const lessonId = catalog.find((entry) => entry.chapterId === nextAction.chapterId)
-      ?.practiceLessonIds?.[0];
-    return lessonId ? `/lesson/${lessonId}` : undefined;
-  }, [nextAction, catalog]);
-
   return {
     localBranch,
     summary,
@@ -255,6 +271,6 @@ export function useCourseHubModel({
     strategyMastery,
     theoryMastery,
     coverage,
-    conceptPracticeRoute,
+    secondary,
   };
 }

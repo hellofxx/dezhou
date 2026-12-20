@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
+import { useId, type ReactNode } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, ChevronRight, Swords } from 'lucide-react';
+import { ArrowRight, ChevronRight, Lock, Swords } from 'lucide-react';
 import { cn } from '@/shared/utils/cn';
 import { Button } from '@/shared/components/ui/button';
 import { transitionStandard } from '@/shared/utils/motion';
@@ -50,6 +50,7 @@ export function AcademyBridgeCard({
   onNavigate,
 }: AcademyBridgeCardProps) {
   const prefersReducedMotion = useReducedMotion();
+  const itemDescriptionId = useId();
   const hasItems = items.length > 0;
 
   return (
@@ -72,23 +73,66 @@ export function AcademyBridgeCard({
       ) : null}
 
       <ul className={cn(hasItems && 'space-y-2', hasItems && !subtitle && 'mt-4')}>
-        {items.map((item) => (
-          <li key={item.id}>
-            <Button
-              type="button"
-              variant="quiet"
-              onClick={() => onNavigate(item.route)}
-              aria-label={itemAriaLabel?.(item) ?? item.label}
-              className="flex h-auto w-full min-h-11 items-center justify-between gap-2 rounded-lg border border-[var(--walnut-border)] bg-[var(--felt)] px-4 py-2.5 text-left text-sm font-normal text-[var(--ivory-dim)] transition-all hover:border-[var(--brass)]/50 hover:bg-[var(--felt-raised)]/40 hover:text-[var(--ivory-dim)]"
-            >
-              <span className="min-w-0 truncate">{item.label}</span>
-              <ChevronRight
-                className="w-4 h-4 shrink-0 text-[var(--ivory-muted)]"
-                aria-hidden="true"
-              />
-            </Button>
-          </li>
-        ))}
+        {items.map((item, index) => {
+          const descriptionId = `${itemDescriptionId}-${index}`;
+          const hasDescription = Boolean(item.meta || item.description);
+          const content = (
+            <>
+              <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                <span className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+                  <span className="min-w-0 truncate">{item.label}</span>
+                  {item.meta ? (
+                    <span className="shrink-0 rounded-sm border border-[var(--brass)]/40 px-1 text-[11px] uppercase tracking-wider text-[var(--brass-text)]">
+                      {item.meta}
+                    </span>
+                  ) : null}
+                </span>
+                {item.description ? (
+                  <span className="text-xs leading-relaxed text-[var(--ivory-muted)]">{item.description}</span>
+                ) : null}
+              </span>
+            </>
+          );
+          return (
+            <li key={item.id}>
+              {item.disabled ? (
+                <div
+                  role="note"
+                  aria-disabled="true"
+                  className="flex min-h-11 items-start justify-between gap-2 rounded-lg border border-dashed border-[var(--walnut-border)] bg-[var(--felt)] px-4 py-2.5 text-sm text-[var(--ivory-muted)] opacity-70"
+                >
+                  <span className="min-w-0 flex-1">
+                    {content}
+                    {item.disabledReason ? (
+                      <span className="mt-1 block text-xs leading-relaxed">{item.disabledReason}</span>
+                    ) : null}
+                  </span>
+                  <Lock className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                </div>
+              ) : (
+                <Button
+                  type="button"
+                  variant="quiet"
+                  onClick={() => onNavigate(item.route)}
+                  aria-label={itemAriaLabel?.(item) ?? item.label}
+                  aria-describedby={hasDescription ? descriptionId : undefined}
+                  className="flex h-auto w-full min-h-11 items-start justify-between gap-2 rounded-lg border border-[var(--walnut-border)] bg-[var(--felt)] px-4 py-2.5 text-left text-sm font-normal text-[var(--ivory-dim)] transition-all hover:border-[var(--brass)]/50 hover:bg-[var(--felt-raised)]/40 hover:text-[var(--ivory-dim)]"
+                >
+                  {hasDescription ? (
+                    <span id={descriptionId} className="sr-only">
+                      {[item.meta, item.description].filter(Boolean).join(' ')}
+                    </span>
+                  ) : null}
+                  <span className="flex min-w-0 flex-1 items-start gap-1.5">{content}</span>
+                  <ChevronRight
+                    className="mt-0.5 w-4 h-4 shrink-0 text-[var(--ivory-muted)]"
+                    aria-hidden="true"
+                  />
+                </Button>
+              )}
+            </li>
+          );
+        })}
       </ul>
 
       {cta ? (

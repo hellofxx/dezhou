@@ -19,6 +19,9 @@ import i18n from '@/i18n/config';
 import { preloadI18n } from '@/i18n/preload';
 import { ALL_VARIANT_THEORY_LEVELS } from '../data/levels/variants';
 import type { PracticeRecommendation } from '../types';
+import { getChapterRelations } from '@/shared/utils/courseRelationGraph';
+import { inferLessonVariantFromId } from '@/shared/utils/courseRelationAccess';
+import type { PokerVariant } from '@/shared/types/elo';
 import { PracticeBridgeCard } from './PracticeBridgeCard';
 
 MotionGlobalConfig.skipAnimations = true;
@@ -27,14 +30,17 @@ const HAN = /[㐀-鿿]/;
 
 /** 变体章节的章节级推荐（Level 级推荐不在本文件对象内） */
 const variantBridges = ALL_VARIANT_THEORY_LEVELS.filter((level) => level.variant !== 'standard')
-  .flatMap((level) => level.chapters)
-  .map((chapter) => ({ chapterId: chapter.id, rec: chapter.practiceRecommendations }))
-  .filter((item): item is { chapterId: string; rec: PracticeRecommendation } => !!item.rec);
+  .flatMap((level) => level.chapters.map((chapter) => ({
+    chapterId: chapter.id,
+    variant: level.variant,
+    rec: chapter.practiceRecommendations,
+  })))
+  .filter((item): item is { chapterId: string; variant: PokerVariant; rec: PracticeRecommendation } => !!item.rec);
 
 let container: HTMLDivElement | undefined;
 let root: Root | undefined;
 
-function mountBridge(rec: PracticeRecommendation) {
+function mountBridge(rec: PracticeRecommendation, chapterId?: string, variant: PokerVariant = 'standard') {
   if (root) {
     act(() => root!.unmount());
     container?.remove();
@@ -46,7 +52,12 @@ function mountBridge(rec: PracticeRecommendation) {
     root!.render(
       <MemoryRouter initialEntries={['/theory']}>
         <LocationProbe />
-        <PracticeBridgeCard recommendations={rec} subtitleKey="theory.bridge.chapterSubtitle" />
+        <PracticeBridgeCard
+          recommendations={rec}
+          chapterId={chapterId}
+          variant={variant}
+          subtitleKey="theory.bridge.chapterSubtitle"
+        />
       </MemoryRouter>,
     );
   });
@@ -98,18 +109,38 @@ describe('PracticeBridgeCard 变体章节级桥接', () => {
   it('zh：每张课时卡数量与数据一致、标题取 academy 权威值、点击进入对应课时', async () => {
     await preloadI18n(['theory', 'academy'], 'zh');
 
-    for (const { chapterId, rec } of variantBridges) {
-      mountBridge(rec);
+    for (const { chapterId, variant, rec } of variantBridges) {
+      const read = getChapterRelations(variant, chapterId);
+      expect(['ok', 'empty'], `${chapterId} 关系资料存在（旧表只有跨变体边的章迁移后为空）`).toContain(read.status);
+      const items = read.status === 'ok' ? read.items : [];
+      mountBridge(rec, chapterId, variant);
       const buttons = lessonButtons();
-      expect(buttons.length, `${chapterId} 课时卡数`).toBe(rec.lessons.length);
-      rec.lessons.forEach((lesson, i) => {
-        const authority = lessonTitleOf(lesson.id);
+      expect(buttons.length, `${chapterId} 课时卡数`).toBe(items.length);
+      if (read.status === 'empty') {
+        expect(buttons, `${chapterId} 空关系不把旧跨变体推荐当出口`).toHaveLength(0);
+        expect(container!.textContent).toContain(i18n.t('theory.bridge.noPracticeRelations'));
+        continue;
+      }
+      // chapterPracticeMap 是迁移来源而非权威：旧表残留的跨变体引用已按迁移规则过滤。
+      // 只有本变体的合法旧边必须仍出现在规范关系中；不恢复已删除的跨变体边。
+      const localLessons = rec.lessons.filter((lesson) => inferLessonVariantFromId(lesson.id) === variant);
+      expect(localLessons.length, `${chapterId} 至少一条本变体旧推荐`).toBeGreaterThan(0);
+      for (const lesson of localLessons) {
+        expect(items.some((item) => item.lessonId === lesson.id), `${chapterId} 保留原推荐 ${lesson.id}`).toBe(true);
+      }
+      for (const lesson of rec.lessons.filter((entry) => inferLessonVariantFromId(entry.id) !== variant)) {
+        expect(items.some((item) => item.lessonId === lesson.id), `${chapterId} 不恢复跨变体旧边 ${lesson.id}`).toBe(false);
+      }
+      items.forEach((relation, i) => {
+        const authority = lessonTitleOf(relation.lessonId);
         expect(buttons[i]!.getAttribute('aria-label')).toBe(
           i18n.t('theory.bridge.gotoLesson', { title: authority }),
         );
         expect(buttons[i]!.textContent).toContain(authority);
+        expect(buttons[i]!.textContent).toContain(i18n.t(`theory.${relation.typeKey}`));
+        expect(buttons[i]!.textContent).toContain(i18n.t(`theory.${relation.rationaleKey}`));
         act(() => buttons[i]!.dispatchEvent(new MouseEvent('click', { bubbles: true })));
-        expect(path(), `${chapterId} → ${lesson.id} 跳转`).toBe(`/lesson/${lesson.id}`);
+        expect(path(), `${chapterId} → ${relation.lessonId} 跳转`).toBe(`/lesson/${relation.lessonId}`);
       });
     }
   });
@@ -118,12 +149,22 @@ describe('PracticeBridgeCard 变体章节级桥接', () => {
     await preloadI18n(['theory', 'academy'], 'en');
     await i18n.changeLanguage('en');
 
-    for (const { chapterId, rec } of variantBridges) {
-      mountBridge(rec);
+    for (const { chapterId, variant, rec } of variantBridges) {
+      mountBridge(rec, chapterId, variant);
       const text = container!.textContent ?? '';
       expect(HAN.test(text), `${chapterId} en 桥接卡含汉字：${text.slice(0, 60)}`).toBe(false);
       expect(text).not.toContain('academy.lessonTitle.');
-      rec.lessons.forEach((lesson) => expect(text).toContain(lessonTitleOf(lesson.id)));
+      const read = getChapterRelations(variant, chapterId);
+      expect(['ok', 'empty'], `${chapterId} 关系资料存在`).toContain(read.status);
+      if (read.status === 'empty') {
+        expect(text).toContain(i18n.t('theory.bridge.noPracticeRelations'));
+        continue;
+      }
+      const items = read.status === 'ok' ? read.items : [];
+      items.forEach((relation) => expect(text).toContain(lessonTitleOf(relation.lessonId)));
+      rec.lessons
+        .filter((lesson) => inferLessonVariantFromId(lesson.id) === variant)
+        .forEach((lesson) => expect(text).toContain(lessonTitleOf(lesson.id)));
     }
   });
 });
@@ -166,4 +207,3 @@ describe('PracticeBridgeCard 轨道 CTA（共享卡口径）', () => {
     expect(lessonButtons()).toHaveLength(1);
   });
 });
-

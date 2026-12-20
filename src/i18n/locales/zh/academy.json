@@ -32,7 +32,9 @@
     "legendNotStarted": "未开始",
     "legendLocked": "未解锁",
     "legendCompletedPath": "已完成路径",
-    "legendPrerequisite": "前置依赖"
+    "legendPrerequisite": "前置依赖",
+    "theoryChapterLink": "对应理论章：{{title}}",
+    "theoryChapterUncovered": "理论章未覆盖"
   },
   "conceptGraphDesc": "可视化课程知识依赖关系，了解学习路径",
   "enter": "进入",
@@ -170,7 +172,10 @@
       "ctaBasics": "去基础入门",
       "ctaDone": "查看学习轨道",
       "ctaReview": "开始复习",
-      "practiceCta": "先去实战"
+      "practiceCta": "先去实战",
+      "reviewConcept": "回看概念",
+      "reviewConceptWithType": "回看概念 · {{type}}",
+      "practiceWithType": "去实战 · {{type}}"
     },
     "mastery": {
       "theoryTitle": "概念掌握",
@@ -968,5 +973,35 @@
     "exploitative-play-live-poker": {
       "note": "现场低级别剥削思路，对应 L7-L8 的调整与偏离。"
     }
+  },
+  "relation": {
+    "types": {
+      "prerequisite": "先修概念",
+      "application": "实战应用",
+      "extension": "进阶延伸"
+    },
+    "rationale": {
+      "prerequisite": "先理解这一章，再进入实战练习，更容易看懂每一步为什么这样做。",
+      "application": "把这一章的原理放进具体牌局，练习从概念到行动的转换。",
+      "extension": "掌握基础后，用这一章延伸理解更复杂的实战场景，把知识连成网络。"
+    },
+    "primaryBadge": "主关联",
+    "unlinked": "尚未建立主关联",
+    "unavailable": "关系资料暂不可用",
+    "whyLabel": "为什么这样学",
+    "practiceExitLabel": "实战：{{title}} · {{type}}",
+    "conceptLinkLabel": "概念：{{title}} · {{type}}",
+    "moreLinks": "另有 {{count}} 条关系",
+    "showLinks": "展开学习关系",
+    "hideLinks": "收起学习关系",
+    "relationsTitle": "理论与实战的学习关系",
+    "relationCount": "{{count}} 条关系",
+    "openConcept": "回看概念：{{title}}",
+    "openPractice": "前往实战：{{title}}",
+    "unlockHint": "完成对应前置学习后即可解锁。",
+    "noRelations": "这一课还没有建立理论学习关系。",
+    "checkpoint": "检查点自测",
+    "checkpointLocked": "完成本级全部核心章后可解锁检查点自测。",
+    "practiceUnavailable": "实战入口暂不可用"
   }
 }

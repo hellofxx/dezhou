@@ -1,0 +1,36 @@
+/**
+ * 理论页的实战可访问性投影：复用 progress 公开快照与共享纯函数，
+ * 与课程枢纽 / 策略学院使用同一解锁口径。数据源尚未注册时返回 unknown（保留旧链接语义），
+ * 避免首屏数据源晚于渲染的瞬间把所有推荐误判为锁定。
+ */
+import { useMemo } from 'react';
+import { useAcademyLearningStages, useAcademyProgressSnapshot } from '@/features/progress';
+import { useDebugModeStore } from '@/shared/stores/debugMode';
+import { getAccessibleLessonIds } from '@/shared/utils/courseRelationAccess';
+import type { PokerVariant } from '@/shared/types/elo';
+
+export interface AcademyLessonAccess {
+  known: boolean;
+  accessibleLessonIds: ReadonlySet<string> | null;
+}
+
+export function useAcademyLessonAccess(variant: PokerVariant): AcademyLessonAccess {
+  const { stages } = useAcademyLearningStages();
+  const progress = useAcademyProgressSnapshot();
+  const debugUnlocked = useDebugModeStore((state) => state.unlockAll);
+
+  return useMemo<AcademyLessonAccess>(() => {
+    if (stages.length === 0) return { known: false, accessibleLessonIds: null };
+    const accessibleLessonIds = getAccessibleLessonIds(
+      stages,
+      {
+        basicsCompleted: progress.basicsCompleted ?? true,
+        completedLessons: progress.completedLessons,
+        creditLevels: progress.creditLevels ?? [],
+      },
+      variant,
+      { debugUnlocked },
+    );
+    return { known: true, accessibleLessonIds };
+  }, [stages, progress, debugUnlocked, variant]);
+}

@@ -9,6 +9,14 @@
 
 ## [Unreleased]
 
++### 2026-12-20 理论学习 × 实战关系链接
+
+- **规范学习关系**：新增 shared 显式关系表（standard / short-deck / heads-up 共 301 条），每门课至多一条主锚点，区分先修 / 应用 / 延伸并带理由文案；关系读取区分 ok / empty / unavailable / not-found，按变体隔离。旧 `theoryAnchors` 与 `chapterPracticeMap` 保留为历史事实源，阶段 `theoryChapterIds` 仍按旧锚点投影并以三变体 golden 锁定；清理 4 条旧表跨变体引用。
+- **学习入口串联**：课程枢纽阶段卡同时展示每门实战课的全部概念锚点与每章的实践出口；课时页概念导轨、完成页回链、理论章实践推荐与概念图谱命名标注改用同一关系数据。读取遗漏、未关联、不可用与锁定章均给真实降级，不造链接。
+- **可访问性与下一步**：抽 shared 可访问性纯函数，策略学院与理论推荐共用基础门禁、逐级完成、L1–L4 免修与 debug 规则；下一步卡的概念 / 实战成对建议仅指向已解锁且未重复的伙伴，无可用伙伴时不显示次按钮。完成页仅在本级核心章全部完成时显示检查点入口，不写完成 / SRS / 认证记录。
+- **只读体检**：新增 `pnpm relation:audit`（不改文件、不接入 verify）与 `optimization-candidates.md`；修复跨变体引用后真实仓库为 0 error、213 warning、6 info，主要剩旧映射待迁移、单锚点扩展、无实践出口与未覆盖概念等需负责人确认的教育候选。
+- **范围**：不新增 store、不改 persist schema；同步 PRD / TDD §17 / MODULE_MAP 与 zh/en 文案。
+
 ### 2026-12-20 冗余清理与缺陷修复
 
 - **手牌与评级**：修复 9 人桌位置表重复 `MP`、缺 `UTG2`；GTO 对手评分改为复用 shared `calculateGrade`，删除 worker 的阈值拷贝；`gto-simulator` / `hand-history` 的手牌记法统一复用 `shared/utils/handClassifier.classifyHand`，删除三份重复实现。

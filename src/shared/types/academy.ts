@@ -14,6 +14,14 @@ export interface AcademyBridgeItem {
   id: string;
   label: string;
   route: string;
+  /** 条目附带的已翻译类型徽章（如「先修概念」）。 */
+  meta?: string;
+  /** 条目附带的已翻译学习理由，显示在名称下方。 */
+  description?: string;
+  /** 不可进入时保留条目展示，但不提供可点击控件。 */
+  disabled?: boolean;
+  /** 不可进入的原因（已翻译，由消费方注入）。 */
+  disabledReason?: string;
 }
 
 /** 通用桥接卡 CTA（可选）。 */

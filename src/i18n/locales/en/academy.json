@@ -32,7 +32,9 @@
     "legendNotStarted": "Not Started",
     "legendLocked": "Locked",
     "legendCompletedPath": "Completed Path",
-    "legendPrerequisite": "Prerequisite"
+    "legendPrerequisite": "Prerequisite",
+    "theoryChapterLink": "Related theory chapter: {{title}}",
+    "theoryChapterUncovered": "No linked theory chapter"
   },
   "conceptGraphDesc": "Visualize knowledge dependencies and learning paths",
   "enter": "Enter",
@@ -170,7 +172,10 @@
       "ctaBasics": "Go to Basics",
       "ctaDone": "View learning tracks",
       "ctaReview": "Start review",
-      "practiceCta": "Practice first"
+      "practiceCta": "Practice first",
+      "reviewConcept": "Review concept",
+      "reviewConceptWithType": "Review concept · {{type}}",
+      "practiceWithType": "Practice · {{type}}"
     },
     "mastery": {
       "theoryTitle": "Concept mastery",
@@ -968,5 +973,35 @@
     "exploitative-play-live-poker": {
       "note": "Live low-stakes exploits for the L7-L8 adjustments."
     }
+  },
+  "relation": {
+    "types": {
+      "prerequisite": "Prerequisite concept",
+      "application": "Practical application",
+      "extension": "Further extension"
+    },
+    "rationale": {
+      "prerequisite": "Understand this idea first, then practise it: each decision becomes easier to follow.",
+      "application": "Put this chapter into real hands and practise turning the idea into action.",
+      "extension": "After the basics, use this chapter to explore a more complex situation and connect what you know."
+    },
+    "primaryBadge": "Main link",
+    "unlinked": "No main link yet",
+    "unavailable": "Learning-relationship data is unavailable",
+    "whyLabel": "Why learn this",
+    "practiceExitLabel": "Practice: {{title}} · {{type}}",
+    "conceptLinkLabel": "Concept: {{title}} · {{type}}",
+    "moreLinks": "{{count}} more links",
+    "showLinks": "Show learning links",
+    "hideLinks": "Hide learning links",
+    "relationsTitle": "How theory and practice connect",
+    "relationCount": "{{count}} links",
+    "openConcept": "Review concept: {{title}}",
+    "openPractice": "Go to practice: {{title}}",
+    "unlockHint": "Complete the corresponding prerequisite to unlock this.",
+    "noRelations": "No theory learning links have been set for this lesson yet.",
+    "checkpoint": "Checkpoint self-check",
+    "checkpointLocked": "Complete all core chapters in this level to unlock the checkpoint self-check.",
+    "practiceUnavailable": "Practice entry unavailable"
   }
 }

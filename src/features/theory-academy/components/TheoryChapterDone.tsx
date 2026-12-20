@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { FOCUS_RING } from '@/shared/components/ui/focusRing';
 import type { TheoryChapter, TheoryChapterSummary, TheoryLevelInfo } from '../types';
 import { PracticeBridgeCard } from './PracticeBridgeCard';
+import { getChapterRelations } from '@/shared/utils/courseRelationGraph';
 import { NextChapterNav } from './NextChapterNav';
 import { Button } from '@/shared/components/ui/button';
 
@@ -43,6 +44,7 @@ export function TheoryChapterDone({
   // 章节粒度桥接与 Level 粒度共存时的去重：章节推荐若已被 Level 推荐覆盖且本级已全部完成，
   // 只保留更宽的 Level 卡，避免同一列表在同屏重复渲染两次
   const chapterRecommendations = chapter.practiceRecommendations;
+  const hasChapterRelations = getChapterRelations(level.variant, chapter.id).status === 'ok';
   const chapterCoveredByLevel =
     !!chapterRecommendations &&
     levelCompleted &&
@@ -68,14 +70,21 @@ export function TheoryChapterDone({
         </div>
       ) : null}
       {/* 章节粒度实践推荐（被 Level 推荐覆盖时不重复展示） */}
-      {chapterRecommendations && !chapterCoveredByLevel ? (
+      {(chapterRecommendations || hasChapterRelations) && !chapterCoveredByLevel ? (
         <PracticeBridgeCard
-          recommendations={chapterRecommendations}
+          recommendations={chapterRecommendations ?? { lessons: [] }}
+          chapterId={chapter.id}
+          variant={level.variant}
           subtitleKey="theory.bridge.chapterSubtitle"
         />
       ) : null}
       {/* Level 全部完成时展示实践桥接推荐 */}
-      {levelCompleted ? <PracticeBridgeCard recommendations={level.practiceRecommendations} /> : null}
+      {levelCompleted ? (
+        <PracticeBridgeCard
+          recommendations={level.practiceRecommendations}
+          variant={level.variant}
+        />
+      ) : null}
       <div className="panel flex flex-col-reverse gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-2">
           {/* 单一来源感知返回（原「回到课程枢纽」直链与「返回目录」双返回已收敛） */}

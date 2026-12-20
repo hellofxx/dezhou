@@ -137,7 +137,7 @@ export default function CourseHub() {
     strategyMastery,
     theoryMastery,
     coverage,
-    conceptPracticeRoute,
+    secondary,
   } = model;
 
   return (
@@ -151,7 +151,7 @@ export default function CourseHub() {
           activeVariant={activeVariant}
           variantSlot={<VariantToggle active={activeVariant} onSelect={handleVariantSelect} />}
         />
-        <NextActionCard action={nextAction} secondaryRoute={conceptPracticeRoute} />
+        <NextActionCard action={nextAction} secondary={secondary ?? undefined} />
 
         <section aria-labelledby="course-hub-path-title">
           <SectionLabel as="h2" id="course-hub-path-title" className="mb-2">
@@ -167,6 +167,7 @@ export default function CourseHub() {
                 completedLessonIds={completedLessonSet}
                 completedChapterIds={completedChapterSet}
                 drillLessonIds={drillLessonIds}
+                variant={activeVariant}
                 nextLessonId={nextAction.kind === 'practice' ? nextAction.targetId : undefined}
                 showCheckStep={activeVariant === 'standard'}
               />

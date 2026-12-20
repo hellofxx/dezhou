@@ -7,8 +7,13 @@
 import { CheckCircle2, Home, ArrowRight, RotateCcw, Zap } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/shared/components/ui/button';
+import type { AcademyBridgeItem } from '@/shared/types/academy';
+import type { PokerVariant } from '@/shared/types/elo';
+import { getTheoryDataSource } from '@/shared/stores/theoryDataSourceRegistry';
+import { getLessonRelations } from '@/shared/utils/courseRelationGraph';
+import { useTheoryLearningSnapshot } from '../hooks/useTheoryLearningSnapshot';
 import { resolveTrackName, resolveTrackDescription, resolveTrackDuration } from '../utils/titleKeys';
-import TheoryBridgeCard from './TheoryBridgeCard';
+import TheoryBridgeCard, { theoryChapterRoute } from './TheoryBridgeCard';
 import type { DrillResult } from './drills/types';
 import type { LearningTrack } from '../types';
 
@@ -25,6 +30,9 @@ export interface CourseDoneViewProps {
   hasPractice?: boolean;
   /** 本课理论锚点（事实源 `data/lessonMeta/*`）；为空或缺省时不渲染“查看理论推导”区块 */
   theoryAnchors?: string[];
+  /** 关系驱动入口：传入课时与变体后展示全部主/补充关系、类型与可访问性 */
+  lessonId?: string;
+  variant?: PokerVariant;
   /** 理论章节跳转回调（CourseView 传入自己的 navigate）；缺省时区块可见但点击不跳转 */
   onNavigateTheory?: (route: string) => void;
   onBack: () => void;
@@ -44,6 +52,8 @@ export default function CourseDoneView({
   completedLessons,
   hasPractice = false,
   theoryAnchors,
+  lessonId,
+  variant = 'standard',
   onNavigateTheory,
   onBack,
   backLabel,
@@ -53,6 +63,49 @@ export default function CourseDoneView({
 }: CourseDoneViewProps) {
   const { t } = useTranslation();
   const anchors = theoryAnchors ?? [];
+  const theorySnapshot = useTheoryLearningSnapshot();
+  const theorySource = getTheoryDataSource();
+  const relationRead = lessonId ? getLessonRelations(variant, lessonId) : null;
+  const chapterCatalog = relationRead ? theorySource?.getChapterCatalog?.(variant) ?? [] : [];
+  const relationItems: AcademyBridgeItem[] = relationRead?.status === 'ok'
+    ? relationRead.items.map((relation) => {
+        const key = 'theory.chapterTitle.' + relation.chapterId;
+        const resolved = t(key);
+        const accessible = theorySource?.isChapterAccessible?.(relation.chapterId) ?? true;
+        return {
+          id: relation.chapterId,
+          label: resolved === key ? relation.chapterId : resolved,
+          route: theoryChapterRoute(relation.chapterId),
+          meta: t('academy.' + relation.typeKey),
+          description: t('academy.' + relation.rationaleKey),
+          disabled: !accessible,
+          disabledReason: accessible ? undefined : t('academy.relation.unlockHint'),
+        };
+      })
+    : [];
+  let relationNotice: string | undefined;
+  if (relationRead?.status === 'unavailable' || relationRead?.status === 'not-found') {
+    relationNotice = t('academy.relation.unavailable');
+  } else if (relationRead && (relationRead.status === 'empty' || !relationRead.primaryId)) {
+    relationNotice = t('academy.relation.unlinked');
+  }
+  const primaryChapterId = relationRead?.status === 'ok' ? relationRead.primaryId : undefined;
+  const checkpointLevelId = primaryChapterId
+    ? chapterCatalog.find((entry) => entry.chapterId === primaryChapterId)?.levelId
+    : undefined;
+  const checkpointChapterAccessible = primaryChapterId
+    ? theorySource?.isChapterAccessible?.(primaryChapterId) ?? true
+    : false;
+  const checkpointUnlocked = Boolean(
+    checkpointLevelId &&
+      checkpointChapterAccessible &&
+      theorySource?.isCheckpointUnlocked &&
+      theorySnapshot &&
+      theorySource.isCheckpointUnlocked(checkpointLevelId, theorySnapshot.completedChapters),
+  );
+  const showCheckpointNote = Boolean(checkpointLevelId && checkpointChapterAccessible && !checkpointUnlocked);
+  const hasRelationBridge = Boolean(lessonId && (relationItems.length > 0 || relationNotice));
+  const hasLegacyBridge = !lessonId && anchors.length > 0;
   return (
     <>
       <div className="panel p-8 text-center">
@@ -127,9 +180,26 @@ export default function CourseDoneView({
         </div>
       </div>
 
-      {anchors.length > 0 && (
+      {(hasRelationBridge || hasLegacyBridge) && (
         <div className="mt-8">
-          <TheoryBridgeCard anchors={anchors} onNavigate={onNavigateTheory ?? NOOP_NAVIGATE} />
+          <TheoryBridgeCard
+            anchors={hasLegacyBridge ? anchors : undefined}
+            items={lessonId ? relationItems : undefined}
+            emptyMessage={lessonId ? relationNotice : undefined}
+            onNavigate={onNavigateTheory ?? NOOP_NAVIGATE}
+          />
+          {checkpointUnlocked && checkpointLevelId && onNavigateTheory && (
+            <div className="mt-3">
+              <Button variant='bare' onClick={() => onNavigateTheory('/theory/checkpoint/' + checkpointLevelId)}>
+                {t('academy.relation.checkpoint')}
+              </Button>
+            </div>
+          )}
+          {showCheckpointNote && (
+            <p className="mt-3 text-xs text-[var(--ivory-muted)]">
+              {t('academy.relation.checkpointLocked')}
+            </p>
+          )}
         </div>
       )}
 

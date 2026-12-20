@@ -191,6 +191,19 @@ describe('store.bootstrap 理论数据源注册', () => {
     expect(listener).not.toHaveBeenCalled();
   });
 
+  it('isCheckpointUnlocked 原样转发理论模块门禁（核心章全完成且增补章不参与）', () => {
+    const source = getTheoryDataSource();
+    expect(source?.isCheckpointUnlocked).toBeTypeOf('function');
+    const core = coreOf('t1').map((chapter) => chapter.id);
+    expect(source!.isCheckpointUnlocked!('t1', [])).toBe(false);
+    expect(source!.isCheckpointUnlocked!('t1', core.slice(0, -1))).toBe(false);
+    const level = findLevelSummaryById('t1')!;
+    const supplemental = getSupplementalChaptersOfLevel(level).map((chapter) => chapter.id);
+    expect(source!.isCheckpointUnlocked!('t1', [...core.slice(0, -1), ...supplemental])).toBe(false);
+    expect(source!.isCheckpointUnlocked!('t1', core)).toBe(true);
+  });
+
+
   it('getActiveVariant 读理论进度变体，switchVariant 切换 store 并通知订阅者', () => {
     const source = getTheoryDataSource();
     expect(source?.getActiveVariant).toBeTypeOf('function');

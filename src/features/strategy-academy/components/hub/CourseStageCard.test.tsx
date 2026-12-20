@@ -1,8 +1,9 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import CourseStageCard from './CourseStageCard';
 import type { HubStage } from '../../utils/hubStages';
+import type { PokerVariant } from '@/shared/types/elo';
 
 afterEach(() => cleanup());
 
@@ -33,14 +34,27 @@ function makeStage(overrides: Partial<HubStage> = {}): HubStage {
 }
 
 const CHAPTER_LABELS = { 't1-combinatorics': '组合数学基础' };
+const LESSON_LABELS = { 'l1-basics': '基础导入', 'unknown-lesson': '未登记课' };
 
-function renderCard(stage: HubStage, showCheckStep = true) {
+function LocationProbe() {
+  const location = useLocation();
+  return <output data-testid="location">{`${location.pathname}|${JSON.stringify(location.state)}`}</output>;
+}
+
+function renderCard(
+  stage: HubStage,
+  showCheckStep = true,
+  chapterLabels: Readonly<Record<string, string>> = CHAPTER_LABELS,
+  lessonLabels: Readonly<Record<string, string>> = LESSON_LABELS,
+  variant: PokerVariant = 'standard',
+) {
   return render(
     <MemoryRouter>
       <CourseStageCard
         stage={stage}
-        chapterLabels={CHAPTER_LABELS}
-        lessonLabels={{ 'l1-basics': '基础导入', 'unknown-lesson': '未登记课' }}
+        variant={variant}
+        chapterLabels={chapterLabels}
+        lessonLabels={lessonLabels}
         completedLessonIds={new Set()}
         completedChapterIds={new Set()}
         drillLessonIds={new Set()}
@@ -92,17 +106,117 @@ describe('CourseStageCard 学习闭环呈现', () => {
     expect(screen.getByRole('img', { name: '实战 0/1' })).toBeTruthy();
   });
 
-  it('有锚点的实战 chip 显示前置概念，无锚点课时降级不显示', () => {
+  it('实战课时从关系表展示主关联与理由，无关系课时显示尚未建立主关联', () => {
     const { container } = renderCard(
       makeStage({ lessonIds: ['l1-basics', 'unknown-lesson'], totalLessons: 2 }),
     );
+    const practice = container.querySelector<HTMLElement>('[data-hub-lane="practice"]')!;
+    const lessonLinks = practice.querySelectorAll('a[href^="/lesson/"]');
+    expect([...lessonLinks].map((link) => link.getAttribute('href'))).toEqual([
+      '/lesson/l1-basics',
+      '/lesson/unknown-lesson',
+    ]);
+    expect(practice.textContent).toContain('组合数学基础');
+    expect(practice.textContent).toContain('先修概念');
+    expect(practice.textContent).toContain('先理解这一章，再进入实战练习');
+    expect(practice.textContent).toContain('尚未建立主关联');
+    expect(practice.textContent).not.toContain('undefined');
+  });
 
-    const anchors = container.querySelectorAll('a[href^="/lesson/"]');
-    expect(anchors.length).toBe(2);
-    expect(container.textContent).toContain('前置概念：组合数学基础');
-    expect(container.textContent).not.toContain('前置概念：undefined');
-    expect(container.querySelector('a[href="/lesson/unknown-lesson"]')!.textContent).not.toContain(
-      '前置概念',
+  it('多锚点实战课时全部展示，主关联排最前并标出各类型和理由', () => {
+    const labels = {
+      't3-position-value': '位置价值',
+      't1-sixmax-table': '六人桌结构',
+      't3-blind-battle': '盲注对抗',
+    };
+    const { container } = renderCard(
+      makeStage({ lessonIds: ['l1-position'], theoryChapterIds: ['t3-position-value'] }),
+      true,
+      labels,
+      { 'l1-position': '位置入门' },
+    );
+    const practice = container.querySelector<HTMLElement>('[data-hub-lane="practice"]')!;
+    const anchors = [...practice.querySelectorAll<HTMLAnchorElement>('a[href^="/theory/chapter/"]')];
+    expect(anchors.map((link) => link.textContent)).toEqual(['位置价值', '六人桌结构', '盲注对抗']);
+    expect(anchors.map((link) => link.getAttribute('href'))).toEqual([
+      '/theory/chapter/t3-position-value',
+      '/theory/chapter/t1-sixmax-table',
+      '/theory/chapter/t3-blind-battle',
+    ]);
+    expect(practice.textContent).toContain('主关联');
+    expect(practice.textContent).toContain('先修概念');
+    expect(practice.textContent).toContain('实战应用');
+    expect(practice.textContent).toContain('进阶延伸');
+    expect(practice.textContent).toContain('把这一章的原理放进具体牌局');
+    expect(practice.textContent).toContain('用这一章延伸理解更复杂的实战场景');
+  });
+
+  it('理论章没有实践出口时保留普通章链接，不伪造实践出口', () => {
+    const { container } = renderCard(
+      makeStage({ theoryChapterIds: ['t1sd-outs'], lessonIds: ['l1sd-basics'] }),
+      true,
+      { 't1sd-outs': '短牌 Outs 与赔率' },
+      { 'l1sd-basics': '短牌入门' },
+      'short-deck',
+    );
+    const theory = container.querySelector<HTMLElement>('[data-hub-lane="theory"]')!;
+    expect([...theory.querySelectorAll<HTMLAnchorElement>('a[href^="/theory/chapter/"]')].map((link) => link.getAttribute('href'))).toEqual([
+      '/theory/chapter/t1sd-outs',
+    ]);
+    expect(theory.querySelector('a[href^="/lesson/"]')).toBeNull();
+    expect(theory.textContent).toContain('短牌 Outs 与赔率');
+  });
+
+  it('关系资料未覆盖时显示统一不可用降级，不显示关系链接', () => {
+    // 当前三变体都有资料；从未知变体读取器的空表路径验证「未覆盖」降级合同。
+    const { container } = renderCard(makeStage(), true, CHAPTER_LABELS, LESSON_LABELS, 'not-covered' as PokerVariant);
+    const theory = container.querySelector<HTMLElement>('[data-hub-lane="theory"]')!;
+    const practice = container.querySelector<HTMLElement>('[data-hub-lane="practice"]')!;
+    expect(theory.textContent).toContain('关系资料暂不可用');
+    expect(practice.textContent).toContain('关系资料暂不可用');
+    expect(theory.querySelectorAll('a[href^="/lesson/"]').length).toBe(0);
+    expect(practice.querySelectorAll('a[href^="/theory/chapter/"]').length).toBe(0);
+    expect(theory.querySelector('a[href="/theory/chapter/t1-combinatorics"]')).not.toBeNull();
+  });
+
+  it('概念章展示全部实践出口的课名与类型，并携带枢纽阶段回位 state', () => {
+    const { container } = renderCard(makeStage(), true, CHAPTER_LABELS, {
+      'l1-basics': '基础导入',
+      'l1-hand-selection': '起手牌选择',
+      'drill-hand-ranking': '手牌排名练习',
+    });
+    const theory = container.querySelector<HTMLElement>('[data-hub-lane="theory"]')!;
+    const exits = [...theory.querySelectorAll<HTMLAnchorElement>('a[href^="/lesson/"]')];
+    expect(exits.map((link) => link.getAttribute('href'))).toEqual([
+      '/lesson/l1-basics',
+      '/lesson/l1-hand-selection',
+      '/lesson/drill-hand-ranking',
+    ]);
+    expect(exits[0]!.textContent).toContain('主关联');
+    expect(exits[0]!.textContent).toContain('实战：基础导入 · 先修概念');
+    expect(exits[1]!.textContent).toContain('实战：起手牌选择 · 先修概念');
+    expect(exits.every((link) => link.textContent?.includes('先修概念'))).toBe(true);
+  });
+
+  it('从概念章进入实践课的链接保留 hubFrom 阶段来源', () => {
+    render(
+      <MemoryRouter initialEntries={['/academy']}>
+        <Routes>
+          <Route path="/academy" element={<CourseStageCard
+            stage={makeStage()}
+            chapterLabels={CHAPTER_LABELS}
+            lessonLabels={LESSON_LABELS}
+            completedLessonIds={new Set()}
+            completedChapterIds={new Set()}
+            drillLessonIds={new Set()}
+          />} />
+          <Route path="*" element={<LocationProbe />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByRole('link', { name: /实战：基础导入/ }));
+    expect(screen.getByTestId('location').textContent).toBe(
+      '/lesson/l1-basics|{"courseFrom":{"source":"hub","stageIndex":1}}',
     );
   });
 
@@ -122,5 +236,9 @@ describe('CourseStageCard 学习闭环呈现', () => {
 
     expect(theoryToggle.getAttribute('aria-expanded')).toBe('true');
     expect(theoryToggle.getAttribute('aria-label')).toBe('概念: 收起');
+    expect(theoryToggle.tagName).toBe('BUTTON');
+    expect(theoryToggle.hasAttribute('disabled')).toBe(false);
+    theoryToggle.focus();
+    expect(document.activeElement).toBe(theoryToggle);
   });
 });

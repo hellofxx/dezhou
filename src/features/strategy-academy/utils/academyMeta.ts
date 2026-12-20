@@ -1,5 +1,10 @@
 import type { PokerVariant } from '@/shared/types/elo';
 import {
+  inferLessonVariantFromId,
+  isCourseStageUnlockedByCompleted,
+  type CourseAccessStage,
+} from '@/shared/utils/courseRelationAccess';
+import {
   ALL_VARIANT_LESSON_SUMMARIES,
   HEADS_UP_LEVEL_SUMMARIES,
   SHORT_DECK_LEVEL_SUMMARIES,
@@ -115,9 +120,7 @@ export function getQuizCountForLevel(level: number): number {
 
 /** 课程 id → 变体（变体课程前缀 l<n>sd- / l<n>hu-；本土课与 drill 归 standard） */
 export function inferVariantFromLessonId(lessonId: string): PokerVariant {
-  if (/^l\d+sd-/.test(lessonId)) return 'short-deck';
-  if (/^l\d+hu-/.test(lessonId)) return 'heads-up';
-  return 'standard';
+  return inferLessonVariantFromId(lessonId);
 }
 
 /** 同变体序列内的下一课（目录层，替代旧 getAllLessons 全量推导） */
@@ -167,32 +170,16 @@ export function isLevelEntryUnlockedByCompleted(
    */
   levels: readonly LevelSummary[] = STANDARD_LEVEL_SUMMARIES,
 ): boolean {
-  const entryId = entry.id ?? String(entry.level);
-  const levelById = new Map(
-    levels.map((level) => [level.id ?? String(level.level), level] as const),
-  );
-  // 定位免修只放宽 L1-L4B；L5+ 必须实际完成（credit 不作为其前置旁路）
-  const creditEligible = entry.level <= 4;
-  if (creditEligible && isLevelEntryCredited(entry, creditLevels)) return true;
-  if (entry.level <= 1) return basicsCompleted;
-  const completed = new Set(completedLessons);
-  if (entry.prerequisiteLevelIds && entry.prerequisiteLevelIds.length > 0) {
-    return entry.prerequisiteLevelIds.every((prerequisiteId) => {
-      const prerequisite = levelById.get(prerequisiteId);
-      if (creditEligible && prerequisite && isLevelEntryCredited(prerequisite, creditLevels)) {
-        return true;
-      }
-      return prerequisite
-        ? getCoreLevelLessons(prerequisite).every((lesson) => completed.has(lesson.id))
-        : false;
-    });
-  }
-  const index = levels.findIndex((item) => (item.id ?? String(item.level)) === entryId);
-  if (index <= 0) return basicsCompleted;
-  const previous = levels[index - 1];
-  if (!previous) return false;
-  return (
-    (creditEligible && isLevelEntryCredited(previous, creditLevels)) ||
-    getCoreLevelLessons(previous).every((lesson) => completed.has(lesson.id))
-  );
+  const toAccessStage = (level: LevelSummary): CourseAccessStage => ({
+    id: level.id ?? String(level.level),
+    level: level.level,
+    prerequisiteStageIds: level.prerequisiteLevelIds ?? [],
+    lessonIds: getCoreLevelLessons(level).map((lesson) => lesson.id),
+  });
+  // 公式唯一实现位于 shared：strategy store 与理论页可访问性使用同一判定。
+  return isCourseStageUnlockedByCompleted(toAccessStage(entry), levels.map(toAccessStage), {
+    basicsCompleted,
+    completedLessons,
+    creditLevels,
+  });
 }

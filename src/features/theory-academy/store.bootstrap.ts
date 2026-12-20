@@ -19,6 +19,7 @@ import { findLevelSummaryByChapterId, findNextTheoryChapter, isLevelFullyComplet
 import { chapterTitleKey } from './utils/titleKeys';
 import { getChapterCatalog } from './utils/chapterCatalog';
 import { theoryLearningArchiveProvider } from './utils/learningArchive';
+import { isCheckpointUnlocked } from './utils/checkpoint';
 
 registerLearningArchiveProvider(theoryLearningArchiveProvider);
 
@@ -118,6 +119,7 @@ registerTheoryDataSource({
     if (!level) return false;
     return useTheoryStore.getState().isTheoryLevelUnlocked(level.id);
   },
+  isCheckpointUnlocked,
   // 课程变体上下文：读侧直读理论进度，写侧复用理论 store 既有 action（枢纽 canonical 切换命令）
   getActiveVariant: () => useTheoryStore.getState().progress.activeVariant,
   switchVariant: (variant) => useTheoryStore.getState().switchVariant(variant),

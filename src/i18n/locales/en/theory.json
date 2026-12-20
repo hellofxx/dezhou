@@ -493,7 +493,8 @@
     "gotoTrack": "Go to recommended learning track",
     "enterTrack": "Enter recommended learning track",
     "lockedHint": "Unlocks after finishing the remaining chapters: {{title}}",
-    "nextChapterLabel": "Next chapter: {{title}}"
+    "nextChapterLabel": "Next chapter: {{title}}",
+    "noPracticeRelations": "No practice lessons are linked to this chapter yet."
   },
   "chapterView": {
     "backAria": "Back to Theory Academy",
@@ -849,5 +850,35 @@
     "retryPracticeHint": "Retakes update practice scores only; the first-attempt score and mastery stay unchanged",
     "drawCount": "{{count}} questions drawn",
     "practiceBanner": "Practice mode: this attempt is not counted toward progress or rating"
+  },
+  "relation": {
+    "types": {
+      "prerequisite": "Prerequisite concept",
+      "application": "Practical application",
+      "extension": "Further extension"
+    },
+    "rationale": {
+      "prerequisite": "Understand this idea first, then practise it: each decision becomes easier to follow.",
+      "application": "Put this chapter into real hands and practise turning the idea into action.",
+      "extension": "After the basics, use this chapter to explore a more complex situation and connect what you know."
+    },
+    "primaryBadge": "Main link",
+    "unlinked": "No main link yet",
+    "unavailable": "Learning-relationship data is unavailable",
+    "whyLabel": "Why learn this",
+    "practiceExitLabel": "Practice: {{title}} · {{type}}",
+    "conceptLinkLabel": "Concept: {{title}} · {{type}}",
+    "moreLinks": "{{count}} more links",
+    "showLinks": "Show learning links",
+    "hideLinks": "Hide learning links",
+    "relationsTitle": "How theory and practice connect",
+    "relationCount": "{{count}} links",
+    "openConcept": "Review concept: {{title}}",
+    "openPractice": "Go to practice: {{title}}",
+    "unlockHint": "Complete the corresponding prerequisite to unlock this.",
+    "noRelations": "No theory learning links have been set for this lesson yet.",
+    "checkpoint": "Checkpoint self-check",
+    "checkpointLocked": "Complete all core chapters in this level to unlock the checkpoint self-check.",
+    "practiceUnavailable": "Practice entry unavailable"
   }
 }

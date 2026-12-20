@@ -1,19 +1,58 @@
 import { useTranslation } from 'react-i18next';
-import { getLessonMeta } from '../data/lessonMeta';
-import { TheoryBridgeCard } from './TheoryBridgeCard';
+import type { AcademyBridgeItem } from '@/shared/types/academy';
+import type { PokerVariant } from '@/shared/types/elo';
+import { getTheoryDataSource } from '@/shared/stores/theoryDataSourceRegistry';
+import { getLessonRelations } from '@/shared/utils/courseRelationGraph';
+import { TheoryBridgeCard, theoryChapterRoute } from './TheoryBridgeCard';
 
 interface CourseConceptRailProps {
   lessonId: string;
+  /** 课程所属 canonical 变体；缺省 standard 以兼容旧调用 */
+  variant?: PokerVariant;
   onNavigate: (route: string) => void;
 }
 
-/** 课程阅读页的「本课概念」桥接块（桌面导轨与移动正文共用）。 */
-export default function CourseConceptRail({ lessonId, onNavigate }: CourseConceptRailProps) {
+/**
+ * 课程阅读页的「本课概念」桥接块（桌面导轨与移动正文共用）。
+ * 全部概念来自规范学习关系（主锚点在前），沿用调用方的来源 state 导航。
+ * 目标理论章不可进入时禁用链接并说明条件；关系缺失时保留可读提示，不显示假入口。
+ */
+export default function CourseConceptRail({
+  lessonId,
+  variant = 'standard',
+  onNavigate,
+}: CourseConceptRailProps) {
   const { t } = useTranslation();
+  const read = getLessonRelations(variant, lessonId);
+  const source = getTheoryDataSource();
+  let emptyMessage: string | undefined;
+  if (read.status === 'unavailable' || read.status === 'not-found') {
+    emptyMessage = t('academy.relation.unavailable');
+  } else if (read.status === 'empty' || !read.primaryId) {
+    emptyMessage = t('academy.relation.unlinked');
+  }
+
+  const items: AcademyBridgeItem[] = read.status === 'ok'
+    ? read.items.map((relation) => {
+        const key = `theory.chapterTitle.${relation.chapterId}`;
+        const resolved = t(key);
+        const accessible = source?.isChapterAccessible?.(relation.chapterId) ?? true;
+        return {
+          id: relation.chapterId,
+          label: resolved === key ? relation.chapterId : resolved,
+          route: theoryChapterRoute(relation.chapterId),
+          meta: t(`academy.${relation.typeKey}`),
+          description: t(`academy.${relation.rationaleKey}`),
+          disabled: !accessible,
+          disabledReason: accessible ? undefined : t('academy.relation.unlockHint'),
+        };
+      })
+    : [];
 
   return (
     <TheoryBridgeCard
-      anchors={getLessonMeta(lessonId).theoryAnchors}
+      items={items}
+      emptyMessage={emptyMessage}
       onNavigate={onNavigate}
       title={t('academy.courseHub.conceptRail.title')}
       subtitle={t('academy.courseHub.conceptRail.subtitle')}

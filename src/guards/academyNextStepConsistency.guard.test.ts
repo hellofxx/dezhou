@@ -13,7 +13,10 @@ import { listLocalBranchLessonIds } from '@/features/strategy-academy/utils/loca
 import { buildLearningStages } from '@/features/strategy-academy/utils/learningStages';
 import { buildHubStages, summarizeHubProgress } from '@/features/strategy-academy/utils/hubStages';
 import { buildHubNextAction } from '@/features/strategy-academy/utils/hubNextAction';
+import { buildNextStepSecondary } from '@/features/strategy-academy/utils/buildNextStepSecondary';
 import { resolveTrackNextLesson } from '@/features/strategy-academy/utils/trackMeta';
+import { getChapterRelations, getLessonRelations } from '@/shared/utils/courseRelationGraph';
+import { getAccessibleLessonIds } from '@/shared/utils/courseRelationAccess';
 import {
   getCoreChaptersOfLevel,
   getLevelSummariesByVariant as getTheoryLevels,
@@ -105,6 +108,15 @@ describe('课程下一步与枢纽一致性守卫', () => {
   it('枢纽下一步永不为锁定章 / 锁定课时；概念总数按去重并集', () => {
     const stages = buildLearningStages(standardLevels).stages;
     for (const state of STATE_CASES) {
+      const accessibleLessonIds = getAccessibleLessonIds(
+        stages,
+        {
+          basicsCompleted: state.basicsCompleted,
+          completedLessons: state.completedLessons,
+          creditLevels: state.creditLevels ?? [],
+        },
+        'standard',
+      );
       for (const completedChapters of CHAPTER_CASES) {
         const accessible = accessibleChaptersFor(completedChapters);
         const completedChapterSet = new Set(completedChapters);
@@ -154,6 +166,36 @@ describe('课程下一步与枢纽一致性守卫', () => {
             ),
           ).toBe(true);
           expect(entry.lessons.map((lesson) => lesson.id)).toContain(action.targetId);
+        }
+        const secondary = buildNextStepSecondary({
+          action,
+          variant: 'standard',
+          completedLessonIds: state.completedLessons,
+          accessibleLessonIds,
+          accessibleChapterIds: accessible,
+        });
+        if (action.kind === 'concept' && action.chapterId) {
+          const read = getChapterRelations('standard', action.chapterId);
+          const primary = read.status === 'ok' ? read.items[0] : undefined;
+          const expected =
+            primary && primary.tier === 'primary' &&
+            accessibleLessonIds.has(primary.lessonId) &&
+            !state.completedLessons.includes(primary.lessonId)
+              ? `/lesson/${primary.lessonId}`
+              : null;
+          expect(secondary?.to ?? null).toBe(expected);
+          if (secondary) expect(secondary.typeKey).toBe(primary!.typeKey);
+        } else if (action.kind === 'practice' && action.targetId) {
+          const read = getLessonRelations('standard', action.targetId);
+          const primary = read.status === 'ok' ? read.items[0] : undefined;
+          const expected =
+            primary && primary.tier === 'primary' && accessible.has(primary.chapterId)
+              ? `/theory/chapter/${primary.chapterId}`
+              : null;
+          expect(secondary?.to ?? null).toBe(expected);
+          if (secondary) expect(secondary.typeKey).toBe(primary!.typeKey);
+        } else {
+          expect(secondary).toBeNull();
         }
       }
     }

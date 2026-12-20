@@ -30,6 +30,7 @@
     "content:fingerprint": "node scripts/generate-content-fingerprint.mjs",
     "content:fingerprint:check": "node scripts/generate-content-fingerprint.mjs --check",
     "content:zh": "node scripts/write-zh-mirror.mjs",
+    "relation:audit": "node scripts/audit-course-relations.mjs",
     "agents:map": "node scripts/generate-agent-map.mjs",
     "agents:map:check": "node scripts/generate-agent-map.mjs --check",
     "verify": "pnpm arch:check && pnpm content:check && pnpm content:fingerprint:check && pnpm typecheck && pnpm lint && pnpm repo:check && pnpm docs:check && pnpm agents:map:check && pnpm test",

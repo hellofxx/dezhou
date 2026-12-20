@@ -21,7 +21,6 @@ import {
 import { isLocalLessonUnlocked } from '../utils/localTrackGate';
 import { LOCAL_TRACK } from '../data/localTrack';
 import { LEARNING_TRACKS } from '../data/learningTracks';
-import { getLessonMeta } from '../data/lessonMeta';
 import { LessonContent } from './LessonContent';
 import type { LessonQuizResult } from './LessonQuiz';
 import { CourseQuizSection } from './CourseQuizSection';
@@ -293,7 +292,7 @@ export default function CourseView() {
         {phase === 'reading' && !isDrill && (
           <div>
             <div className="xl:hidden max-w-3xl mx-auto mb-4">
-              <CourseConceptRail lessonId={lesson.id} onNavigate={(route) => navigate(route, { state: location.state })} />
+              <CourseConceptRail lessonId={lesson.id} variant={lesson.variant ?? 'standard'} onNavigate={(route) => navigate(route, { state: location.state })} />
             </div>
             <div className="panel p-6 max-w-3xl mx-auto">
               <LessonContent
@@ -333,7 +332,9 @@ export default function CourseView() {
               relatedTracks={relatedTracks}
               completedLessons={completedLessons}
               hasPractice={!!lesson.practice}
-              theoryAnchors={getLessonMeta(lesson.id).theoryAnchors} onNavigateTheory={(route) => navigate(route, { state: location.state })}
+              lessonId={lesson.id}
+              variant={lesson.variant ?? 'standard'}
+              onNavigateTheory={(route) => navigate(route, { state: location.state })}
               onBack={() => navigate(back.to)}
               backLabel={t(back.labelKey)}
               onNext={goNextLesson}
@@ -369,7 +370,7 @@ export default function CourseView() {
           contentClassName="space-y-5"
           rail={
             <div className="space-y-3">
-              <CourseConceptRail lessonId={lesson.id} onNavigate={(route) => navigate(route, { state: location.state })} />
+              <CourseConceptRail lessonId={lesson.id} variant={lesson.variant ?? 'standard'} onNavigate={(route) => navigate(route, { state: location.state })} />
               <CourseStudyRail
                 lesson={lesson}
                 levelEntry={levelEntry}
