@@ -32,6 +32,8 @@ export default function NextActionCard({ action, secondaryRoute }: NextActionCar
   const ctaKey =
     action.kind === 'basics'
       ? 'academy.courseHub.next.ctaBasics'
+      : action.kind === 'review'
+        ? 'academy.courseHub.next.ctaReview'
       : action.kind === 'done'
         ? 'academy.courseHub.next.ctaDone'
         : 'academy.courseHub.next.cta';

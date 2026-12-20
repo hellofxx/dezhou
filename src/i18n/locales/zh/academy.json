@@ -169,6 +169,7 @@
       "cta": "继续学习",
       "ctaBasics": "去基础入门",
       "ctaDone": "查看学习轨道",
+      "ctaReview": "开始复习",
       "practiceCta": "先去实战"
     },
     "mastery": {
@@ -202,7 +203,7 @@
       "reviewGeneric": "今天有 {{count}} 道复习到期，先巩固再前进",
       "weakConcept": "{{stage}} 的「{{chapter}}」掌握偏弱，建议先补概念",
       "nextConcept": "{{stage}} 的实战已完成，继续读「{{chapter}}」",
-      "nextPractice": "{{stage}} 的下一步是实战课",
+      "nextPractice": "{{stage}} 的下一节实战课：{{lesson}}",
       "weakLesson": "{{stage}} 的「{{lesson}}」掌握偏弱，建议先复习",
       "allDone": "全部阶段已完成，去学习轨道或查看成长",
       "blocked": "暂无可用的课程数据"

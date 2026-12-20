@@ -38,7 +38,7 @@ export default function CourseHubHeader({
         className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,var(--brass),transparent)]"
       />
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="min-w-0">
+        <div className="min-w-0 max-md:w-full max-md:pr-20">
           <p className="m-0 font-numeric text-3xs uppercase tracking-[0.2em] text-[var(--brass-text)]">
             {t('academy.courseHub.eyebrow')}
           </p>
@@ -75,12 +75,13 @@ export default function CourseHubHeader({
             </span>
           </div>
         </div>
-        <div className="flex flex-wrap items-center gap-4">
+        <div className="flex flex-wrap items-center gap-4 max-md:w-full md:w-auto">
           {variantSlot}
           <ProgressRing
             value={ratio}
             size={76}
             variant="academy"
+            className="max-md:absolute max-md:top-5 max-md:right-5 md:relative"
             ariaLabel={t('academy.courseHub.ringAria', { pct: Math.round(ratio * 100) })}
             center={
               <span className="font-numeric text-base font-semibold text-[var(--brass-bright)]">

@@ -169,6 +169,7 @@
       "cta": "Continue",
       "ctaBasics": "Go to Basics",
       "ctaDone": "View learning tracks",
+      "ctaReview": "Start review",
       "practiceCta": "Practice first"
     },
     "mastery": {
@@ -202,7 +203,7 @@
       "reviewGeneric": "{{count}} reviews are due — consolidate first",
       "weakConcept": "{{chapter}} in {{stage}} is weak — revisit the concept",
       "nextConcept": "{{stage}} practice is done — continue with {{chapter}}",
-      "nextPractice": "{{stage}} is ready for its next practice lesson",
+      "nextPractice": "Next practice lesson in {{stage}}: {{lesson}}",
       "weakLesson": "{{lesson}} in {{stage}} is weak — review it first",
       "allDone": "All stages are complete — review tracks or progress",
       "blocked": "No course data is available yet"

@@ -151,6 +151,7 @@ function Lane({
               type="button"
               onClick={() => setExpanded((value) => !value)}
               aria-expanded={expanded}
+              aria-label={`${title}: ${expanded ? t('academy.courseHub.lanes.collapse') : t('academy.courseHub.lanes.viewAll')}`}
               className={cn(
                 'mt-2 inline-flex min-h-11 items-center gap-1 text-xs text-[var(--ivory-muted)] hover:text-[var(--brass-bright)]',
                 FOCUS_RING,

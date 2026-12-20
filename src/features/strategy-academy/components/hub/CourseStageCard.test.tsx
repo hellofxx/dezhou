@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import CourseStageCard from './CourseStageCard';
 import type { HubStage } from '../../utils/hubStages';
@@ -104,5 +104,23 @@ describe('CourseStageCard 学习闭环呈现', () => {
     expect(container.querySelector('a[href="/lesson/unknown-lesson"]')!.textContent).not.toContain(
       '前置概念',
     );
+  });
+
+  it('同名展开按钮带泳道上下文，展开后切换为收起', () => {
+    renderCard(
+      makeStage({
+        theoryChapterIds: ['t1-combinatorics', 't2', 't3'],
+        lessonIds: ['l1-basics', 'l2', 'l3'],
+      }),
+    );
+
+    const theoryToggle = screen.getByRole('button', { name: '概念: 查看全部' });
+    expect(screen.getByRole('button', { name: '实战: 查看全部' })).toBeTruthy();
+    expect(theoryToggle.getAttribute('aria-expanded')).toBe('false');
+
+    fireEvent.click(theoryToggle);
+
+    expect(theoryToggle.getAttribute('aria-expanded')).toBe('true');
+    expect(theoryToggle.getAttribute('aria-label')).toBe('概念: 收起');
   });
 });
