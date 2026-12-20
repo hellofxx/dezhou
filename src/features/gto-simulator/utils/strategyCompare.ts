@@ -4,6 +4,7 @@ import { ActionType } from '@/shared/types/action';
 import type { HandStrategy } from '../types';
 // P1C-10：isOptimal 边界与五级反馈阈值统一（只读引用 shared 常量，不修改 shared）
 import { GRADE_THRESHOLDS } from '@/shared/types/decisionFeedback';
+import { classifyHand } from '@/shared/utils/handClassifier';
 
 // ─── Equity 估算 ───────────────────────────────
 
@@ -82,22 +83,8 @@ const PREFLOP_EQUITY: Record<string, number> = {
   '32o': 0.389,
 };
 
-const RANK_NAMES: Record<number, string> = {
-  14: 'A', 13: 'K', 12: 'Q', 11: 'J', 10: 'T',
-  9: '9', 8: '8', 7: '7', 6: '6', 5: '5', 4: '4', 3: '3', 2: '2',
-};
-
-function handToNotation(c1: Card, c2: Card): string {
-  const r1 = RANK_NAMES[c1.rank] ?? '';
-  const r2 = RANK_NAMES[c2.rank] ?? '';
-  const suited = c1.suit === c2.suit;
-  const [high, low] = c1.rank >= c2.rank ? [r1, r2] : [r2, r1];
-  if (high === low) return high + low;
-  return high + low + (suited ? 's' : 'o');
-}
-
 function estimatePreflopEquity(heroHand: [Card, Card]): number {
-  const notation = handToNotation(heroHand[0], heroHand[1]);
+  const notation = classifyHand(heroHand[0], heroHand[1]);
   return PREFLOP_EQUITY[notation] ?? 0.50;
 }
 

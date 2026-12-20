@@ -3,10 +3,10 @@ import {
   STRONG_HANDS,
   INTERMEDIATE_HANDS,
   ADVANCED_HANDS,
-  handToNotation,
   notationToHand,
   selectHandForDifficulty,
 } from './handDifficulty';
+import { classifyHand } from '@/shared/utils/handClassifier';
 
 describe('handDifficulty 169 全覆盖守卫（P1C-08）', () => {
   const all = [...STRONG_HANDS, ...INTERMEDIATE_HANDS, ...ADVANCED_HANDS];
@@ -44,19 +44,19 @@ describe('notationToHand 反向构造', () => {
   it('AKs → 同花两张，round-trip 还原 notation', () => {
     const [c1, c2] = notationToHand('AKs')!;
     expect(c1.suit).toBe(c2.suit);
-    expect(handToNotation(c1, c2)).toBe('AKs');
+    expect(classifyHand(c1, c2)).toBe('AKs');
   });
 
   it('QJo → 非同花两张，round-trip 还原 notation', () => {
     const [c1, c2] = notationToHand('QJo')!;
     expect(c1.suit).not.toBe(c2.suit);
-    expect(handToNotation(c1, c2)).toBe('QJo');
+    expect(classifyHand(c1, c2)).toBe('QJo');
   });
 
   it('TT → 对子', () => {
     const [c1, c2] = notationToHand('TT')!;
     expect(c1.rank).toBe(c2.rank);
-    expect(handToNotation(c1, c2)).toBe('TT');
+    expect(classifyHand(c1, c2)).toBe('TT');
   });
 
   it('非法 notation 返回 null', () => {
@@ -70,16 +70,16 @@ describe('selectHandForDifficulty 100% 命中目标难度（回归：旧 50 次�
   it('beginner 100 次全部落在 STRONG_HANDS', () => {
     for (let i = 0; i < 100; i++) {
       const hand = selectHandForDifficulty('beginner');
-      expect(STRONG_HANDS).toContain(handToNotation(hand[0], hand[1]));
+      expect(STRONG_HANDS).toContain(classifyHand(hand[0], hand[1]));
     }
   });
 
   it('intermediate / advanced 同样命中各自池', () => {
     for (let i = 0; i < 100; i++) {
       const inter = selectHandForDifficulty('intermediate');
-      expect(INTERMEDIATE_HANDS).toContain(handToNotation(inter[0], inter[1]));
+      expect(INTERMEDIATE_HANDS).toContain(classifyHand(inter[0], inter[1]));
       const adv = selectHandForDifficulty('advanced');
-      expect(ADVANCED_HANDS).toContain(handToNotation(adv[0], adv[1]));
+      expect(ADVANCED_HANDS).toContain(classifyHand(adv[0], adv[1]));
     }
   });
 

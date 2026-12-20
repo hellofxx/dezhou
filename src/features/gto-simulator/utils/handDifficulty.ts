@@ -89,20 +89,6 @@ export const ADVANCED_HANDS = [
   '54o', '53o', '52o', '43o', '42o', '32o',
 ];
 
-const RANK_NAMES: Record<number, string> = {
-  14: 'A', 13: 'K', 12: 'Q', 11: 'J', 10: 'T',
-  9: '9', 8: '8', 7: '7', 6: '6', 5: '5', 4: '4', 3: '3', 2: '2',
-};
-
-export function handToNotation(c1: Card, c2: Card): string {
-  const r1 = RANK_NAMES[c1.rank] ?? '';
-  const r2 = RANK_NAMES[c2.rank] ?? '';
-  const suited = c1.suit === c2.suit;
-  const [high, low] = c1.rank >= c2.rank ? [r1, r2] : [r2, r1];
-  if (high === low) return high + low;
-  return high + low + (suited ? 's' : 'o');
-}
-
 const RANK_VALUE: Record<string, number> = {
   A: 14, K: 13, Q: 12, J: 11, T: 10,
   '9': 9, '8': 8, '7': 7, '6': 6, '5': 5, '4': 4, '3': 3, '2': 2,
