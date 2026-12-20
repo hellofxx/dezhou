@@ -1,7 +1,7 @@
 import { ChevronDown } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { SectionLabel } from '@/shared/components/layout/SectionLabel';
-import { StatPair } from '@/shared/components/data-display/StatPair';
+import { StatPair } from './StatPair';
 import { FOCUS_RING } from '@/shared/components/ui/focusRing';
 
 export interface CourseCoverageCardProps {
