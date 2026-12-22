@@ -36,7 +36,7 @@
 - `reason` 是带参数的判别对象（例如 `dueReview { count }`、`weakConcept { score, threshold }`、`weakLesson { score, threshold }`、`preparePractice { chapterId, lessonId }`、`nextLesson` / `nextConcept`），不是渲染好的字符串；
 - `completionKind: 'basics' | 'review' | 'chapter' | 'lesson' | 'none'`，由卡片用 i18n 呈现「怎样算完成这一小步」。
 
-顺序固定为：基础入门 → 理论到期复习 → 通用到期复习 → 理论弱概念 → 低分实战 → 当前阶段下一课（必要时先读主锚点章）→ 阶段内未读理论章 → 完成。没有 `current` 阶段时沿用旧逻辑，在已解锁阶段中收尾未读理论章再回到 done。重复传入同一份状态必须产生完全相同的对象；纯函数不做日期、随机、I/O 或读取 store。`hubNextAction.ts` 与其测试迁移到这一入口并删除旧函数；弱分阈值统一引用 `ACADEMY_MASTERY_THRESHOLDS.passing`，删除本地 60 常量。
+顺序固定为：基础入门 → 理论到期复习 → 通用到期复习 → 理论弱概念 → 低分实战 → 当前阶段下一课（必要时先读主锚点章）→ 阶段内未读理论章 → 完成。没有 `current` 阶段时沿用旧逻辑，在已解锁阶段中收尾未读理论章再回到 done。重复传入同一份状态必须产生完全相同的对象；纯函数不做日期、随机、I/O 或读取 store。`hubNextAction.ts` 与其测试迁移到这一入口并删除旧函数；弱分阈值统一引用 `ACADEMY_MASTERY_THRESHOLDS.passing`，删除本地 60 常量。弱项候选只取当前阶段内可访问、未完成且非免修的目标（章看 `accessibleChapterIds` 与 `completedChapters`，课看 `accessibleLessonIds`、`nonExemptLessonIds` 与 `completedLessons`）；已完成课即使首考分低也不再被推荐，后续由 SRS / 复习承接。
 
 **备选**：保留 `hubNextAction` 并另写 `guidance.ts` 在 hook 中二选一。否决：同一首页会出现两套可能分叉的优先级与阈值，守卫也无法证明它们一致。
 
@@ -45,10 +45,12 @@
 在弱项、到期复习都处理完、准备推荐 `current.nextLessonId ?? firstIncomplete` 时，先读以下条件**全部**成立才把这一步变成“为新课做准备”的理论章推荐：
 
 1. `theoryReady` 为真（理论快照存在，不能把未加载当作未读）；
-2. `getLessonRelations(variant, lessonId)` 为 `ok` 且有 primary 主锚点；
+2. `getLessonRelations(variant, lessonId)` 为 `ok` 且有 tier=primary 且 type=prerequisite 的主锚点（application / extension 主锚点保留展示但不触发先读；例如 l1-basics 与 t1-combinatorics 调整为 application 主锚点，让学员先掌握规则与牌型，再深化组合计数，不强迫先读数理）；
 3. 该主锚点章在既有理论门禁可访问集合内；
 4. 该章未在 `completedChapters` 中；
 5. 该课没有任何练习证据：`lessonAttempts[lessonId]` 未定义，且 `academyProgress.quizScores[lessonId]` 未定义，且该课不在 `completedLessons` 中。
+
+可访问性以共享 `getAccessibleLessonIds` 为准：除阶段门禁、免修与已完成前项外，还应用课时级 `lessonPrerequisites`，且跨变体课时不进入集合；先读章也必须在理论门禁可访问集合内。
 
 条件不满足就直接推荐该实战课。若关系资料缺失/该变体未覆盖（`unavailable` / `empty` / `not-found`），也直接推荐该课，并在卡片上用现有的「关系资料暂不可用」提示，不猜锚点。`reason.kind='preparePractice'` 携带章与课 id，卡片从标题映射取课名，用建议性语言说明“先读这一章，为下一步练《某课》准备”，完成标准仍是本章小测。只有这个函数会改变首页推荐；直接打开 `/lesson/:id`、理论章页、完成页的路径和门禁完全不变，所以先读建议不会成为新门槛。
 
@@ -64,15 +66,15 @@
 
 不新增路由。`CourseHub` 维护 `view: 'task' | 'map'`，初值由 URL 决定：`location.search` 中 `view=map`，或 `location.hash` 匹配 `#hub-stage-N` 时即为 `map`。默认 task 视图包含：精简页头（课程名/当前阶段标题、最小进度数字、既有 `VariantToggle`）、单张 `CourseGuidanceCard`、显眼的「查看完整课程地图」按钮，以及通往既有 `/academy`、`/theory` 地图的入口。默认视图不渲染 `CourseStageCard`、掌握度双卡、覆盖率、完整目录，也不渲染第二个学习动作 CTA。
 
-学员点击「查看完整课程地图」时把 URL 变为 `/lesson?view=map` 再渲染；提供「回到当前任务」把 URL 变回 `/lesson`。地图视图保留 `CourseHubHeader`、四段 `CourseStageCard`（含全部关系）、`CourseLocalBranchCard`、`CourseMasteryDualCard`、`CourseCoverageCard`、`CourseHubCatalog`，顶部不再放 `NextActionCard`，避免推荐与地图争抢。`/lesson#hub-stage-N` 或 `/lesson?view=map#hub-stage-N` 要在本视图下等待一次渲染后滚动到目标元素，滚动效果依赖 `[view, location.hash, stages.length]`；`hash` 为空且 `view` 不为 map 时回到 task。返回链接继续用 `hubFrom(stageIndex)` → `resolveCourseBack` → `/lesson#hub-stage-N`，无需改 `courseBack.ts`。只要打开地图或从地图进入又返回，推荐与学习状态都不变。
+学员点击「查看完整课程地图」时把 URL 变为 `/lesson?view=map` 再渲染；提供「回到当前任务」把 URL 变回 `/lesson`。地图视图保留 `CourseHubHeader`、四段 `CourseStageCard`（含全部关系）、`CourseLocalBranchCard`、`CourseMasteryDualCard`、`CourseCoverageCard`、`CourseHubCatalog`，顶部不再放 `NextActionCard`，避免推荐与地图争抢。`/lesson#hub-stage-N` 或 `/lesson?view=map#hub-stage-N` 要在本视图下等待一次渲染后滚动到目标元素，滚动效果依赖 `[view, location.hash, stages.length]`；`hash` 为空且 `view` 不为 map 时回到 task。默认任务卡入口统一传 `hubFrom()`（不带 stageIndex），执行页返回 `/lesson` 任务视图；只有地图的阶段卡 / 泳道链接传 `hubFrom(stageIndex)`，返回 `/lesson#hub-stage-N` 重新打开地图并定位到原阶段。理论章完成页 `PracticeBridgeCard` 进入实战时传 `practiceBridgeFrom(chapterId)`；`resolveCourseBack` 对 `hub` 来源且经路径白名单校验的 `returnTo` 回到原 `/theory/chapter/:id`（labelKey=`nav.backToOriginChapter`），不回课程主线。只要打开地图或从地图进入又返回，推荐与学习状态都不变。
 
 **备选**：新增 `/lesson/map` 路由。否决：会新增一条导航主线并需要更多 route/lazy chunk 与返回适配；查询参数与 hash 足够表达并按需渲染，也不改变现有 `/lesson` 深链。
 
 ### 决策 5：删除首页并列 CTA；成对步骤回到学习情境里
 
-`useCourseHubModel` 不再计算 `secondary`；删除 `buildNextStepSecondary.ts` 及其测试，`NextActionCard` 由 `CourseGuidanceCard` 取代（只保留一个 `<Link>` 主 CTA，非 CTA 的纯文本完成标准不作为一个动作）。`academyNextStepConsistency.guard.test.ts` 保留并改为验证新推荐函数的跨状态不变量：每个任务的 route 对应可访问目标、先读章必须是 primary 且可访问且未完成、练习证据存在时不得再推荐同一章先读、没有可访问章时必须直接给实战课、结果确定。
+`useCourseHubModel` 不再计算 `secondary`；删除 `buildNextStepSecondary.ts` 及其测试，`NextActionCard` 由 `CourseGuidanceCard` 取代（只保留一个 `<Link>` 主 CTA，非 CTA 的纯文本完成标准不作为一个动作）。`academyNextStepConsistency.guard.test.ts` 保留并改为验证新推荐函数的跨状态不变量：每个任务的 route 对应可访问目标、先读章必须是 type=prerequisite 的 primary、可访问且未完成、练习证据存在时不得再推荐同一章先读、没有可访问章时必须直接给实战课、结果确定。
 
-理论章完成的 `PracticeBridgeCard`、实战阅读/完成页的 `CourseConceptRail` 仍以规范主关系给出成对入口；它们不改首页优先级。`CourseConceptRail` 改为先显示主锚点的一句「建议先读 · 目的」链接（可访问），再提供「查看全部 N 条概念关系」折叠按钮，把现有 `TheoryBridgeCard` 的全部锚点列表放进展开区；主章不可访问时显示现有门禁说明且不出可点击链接。`CourseDoneView` 的「查看理论推导」区复用同一边界：先给主锚点回链与理由，再按需展开全部锚点；检查点入口继续只在 `isCheckpointUnlocked` 为真时渲染，不放宽检查点条件、不写记录。理论章末实践推荐保持已过滤的当前变体可访问项，仅调整文案语义。
+理论章完成的 `PracticeBridgeCard`、实战阅读/完成页的 `CourseConceptRail` 仍以规范主关系给出成对入口；它们不改首页优先级。`CourseConceptRail` 改为先显示主锚点的一句「建议先读 · 目的」链接（可访问），再提供「查看全部 N 条概念关系」折叠按钮，把现有 `TheoryBridgeCard` 的全部锚点列表放进展开区；主章不可访问时显示现有门禁说明且不出可点击链接。`CourseDoneView` 的「查看理论推导」区复用同一边界：先给主锚点回链与理由，再按需展开全部锚点；检查点入口继续只在 `isCheckpointUnlocked` 为真时渲染，不放宽检查点条件、不写记录。理论章末实践推荐保持已过滤的当前变体可访问项并排除已完成课时（全部已完成只提示可去轨道挑战，原本无关联则提示无关联），仅调整文案语义。地图 StageLane 的实战 / 概念关系出口同样按真实可访问性过滤：不可访问目标渲染为非链接说明并保留真实解锁条件。`RelationBridgeDisclosure` / `CourseConceptRail` / `CourseDoneView`、地图泳道的关系出口和枢纽引导卡的关系提示只在 items 为空或资料不可用时显示未关联 / 不可用；有补充关系但缺主锚点时仍展示全部，不误报未关联。
 
 **备选**：把所有关系卡片直接删掉或全部默认折叠隐藏。否决：它们正是“先读—练习—回看”的完整学习环，只是不应代替首页决策。
 

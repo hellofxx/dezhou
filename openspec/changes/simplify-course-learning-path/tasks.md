@@ -34,6 +34,14 @@
 - [x] 5.3 真实浏览器验收 `/lesson` 默认（只有 1 主 CTA 与地图入口）→ 打开地图 → 非推荐路线进入课时并返回原 `#hub-stage-N` 自动展开定位；验证先读建议在读完/练过后消失、直接进入未读主锚点的实战课仍可完成并记录，完成后完成页主概念/全部锚点与检查点门禁符合契约。用 Playwright/Chromium 在桌面与 390px 移动视口检查无横向溢出、交互命中区 ≥44px、键盘可展开，并记录控制台/页面错误为空。验证：真实 UI 观察与断言通过。
 - [x] 5.4 运行最终 OpenSpec 校验（`openspec validate simplify-course-learning-path --strict`，本仓库 CLI 可用绝对路径调用）并复核全部任务勾选后状态为 all_done；检查工作区 diff 仅包含本轮文件、预存 `.design-qa/`、`.design-qa.yaml`、`.dsh-super-code/` 未动，临时脚本/截图已清理且未自动提交。验证：校验 exit 0、status 全部 done、git 状态干净地列出预期变更。
 
+## 6. 审查修复批次（2026-12-22）
+
+- [x] 6.1 收敛理论章完成页桥接：`PracticeBridgeCard` 按当前变体完成集合过滤已完成实战（章 / Level 两粒度），全部已完成与原本无关联给不同说明；从章完成页进入实战带 `practiceBridgeFrom(chapterId)`，返回文案与目标精确回原理论章，非法 `returnTo` 回退主线。补组件状态测试与 `courseBack` 白名单测试。
+- [x] 6.2 修正默认任务卡返回语义并补齐地图锁定：`CourseGuidanceCard` 的所有入口传 `hubFrom()` 返回任务视图，地图链路保留 `hubFrom(stageIndex)`；`StageLane` / `CourseStageCard` 对不可访问关系出口渲染非链接说明（含课时级先修），修 practice 泳道锁定文案与 i18n 回退，补 `StageLane` 测试。
+- [x] 6.3 统一先读与可访问口径：`buildCourseGuidance` 弱项只取可访问、未完成、非免修目标，先读仅接受 `tier=primary` 且 `type=prerequisite` 的主锚点；`l1-basics` 改 application 主锚点并进入 `t1-combinatorics` 实践推荐，使学员先掌握规则牌型；shared 可访问性应用 `lessonPrerequisites`（`nonExemptLessonIds` / `accessibleLessonIds` 接线）；更新 `courseGuidance` / `courseRelationAccess` / `learningStages` / `hubStages` 测试。
+- [x] 6.4 清理误报与死字段：无 primary 但有 items 时 `RelationBridgeDisclosure` / `CourseConceptRail` / `CourseDoneView`、地图 `StageLane` 的实践泳道关系出口与 `CourseHub` 引导卡关系提示展示全部补充关系、不显示未关联；删除 `lessonHasPrimaryAnchor` 与无引用 i18n key；重写 `academyNextStepConsistency` 守卫状态扫描，传入练习证据与可访问集合并断言先读仅 prerequisite、可访问、未完成。
+- [x] 6.5 同步 design / 两份 delta spec / PRD / TDD §16–17 / CHANGELOG / 根 AGENTS 契约表；运行 `pnpm exec openspec validate simplify-course-learning-path --strict`、关系审计（error=0）、`pnpm verify` 与浏览器 / 发布门禁，确认无回归后勾选本批。
+
 ## Workflow follow-up
 
 - 用户验收后执行 `/openspec-archive-change`，由归档流程同步 delta specs 到主规范并提交 Git。

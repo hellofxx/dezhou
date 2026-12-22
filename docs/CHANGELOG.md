@@ -1,6 +1,6 @@
 # 变更日志（CHANGELOG）
 
-> 状态：Historical · 最后复核：2026-12-20
+> 状态：Historical · 最后复核：2026-12-22
 > 本文件归档德州扑克训练平台的版本演进，仅保留当月变更。
 > 跨月记录从 git 历史追溯；本地 `.archive/` 仅作备份，不入库、不作事实源。
 > PRD.md 与 TDD.md 仅保留当前规格，执行历史统一汇集于此。
@@ -9,15 +9,24 @@
 
 ## [Unreleased]
 
+### 2026-12-22 课程学习路径审查整改：可访问性、证据与返回闭环
+
+- **先读与弱项口径**：`buildCourseGuidance` 仅当 primary 锚点是 prerequisite 时插入先读（application / extension 只展示）；下一步先在当前变体可访问、未完成、未免修候选中取（`nonExemptLessonIds` + `accessibleLessonIds`）；弱概念 / 低分课排除已完成与不可访问项。`l1-basics ↔ t1-combinatorics` 的 primary 纠正为 application（先规则牌型再组合计数），并补入该章实践推荐；课时级 `lessonPrerequisites` 经 `getAccessibleLessonIds` 统一应用（debug 旁路除外）。
+- **可访问出口与空态**：枢纽双泳道关系出口按 `accessibleChapterIds` / `accessibleLessonIds` 过滤，不可访问项只显示锁与说明（新增 `lockedPractice`，优先从 i18n 取章节 / 课时标题，关系类型独立徽标）；理论章完成页桥接过滤已完成课，只留当前变体可访问且未完成目标，区分「全部实践已完成」与「无关系」；实战完成页 / 概念导轨 / 地图实践泳道有补充关系但无 primary 时展示全部条目，不误报未关联，枢纽引导卡也不再对这类关系误报；删除 `lessonHasPrimaryAnchor` 与零引用关系文案。
+- **返回与状态**：默认任务卡入口统一 `hubFrom()` 回任务视图，只有地图入口传 stageIndex 回原阶段；`practiceBridgeFrom(chapterId)` 携 `returnTo` 白名单，从理论章完成页桥接实战后「返回原理论章」，非法值兜底 `/lesson`。
+- **守卫与测试**：`academyNextStepConsistency` 守卫传入 `accessibleLessonIds` / `lessonAttempts` / `quizScores` 并构造部分完成态，覆盖有证据不再先读；新增 `PracticeBridgeCard.state.test.tsx` / `StageLane.test.tsx`，补 courseBack、CourseConceptRail、CourseDoneView 回归；清理旧 `courseHub.next` / `courseHub.reason` 与关系死 key。
+- **文档**：同步 PRD §5.16.15、TDD §16–17、OpenSpec change design / delta specs / tasks §6 与根 AGENTS 契约。
+- **验证**：定向 unit / component / guard 回归通过；`pnpm verify` 全绿；`pnpm typecheck:e2e`、`pnpm lint:e2e`、`pnpm build`、`pnpm release:check`、`pnpm size:check` 均 exit 0；聚焦 Playwright（lesson-hub + ia-navigation）11 通过；OpenSpec strict validate 通过；关系审计 error=0、warning=212、info=6、diagnosticCount=218。
+
 ### 2026-12-21 课程学习路径简化：单一任务、按需地图与渐进关系
 
 - **单一推荐内核**：`buildCourseGuidance` 取代 `buildHubNextAction` / `buildNextStepSecondary`（连同 `NextActionCard` 删除），首页只出一张 `CourseGuidanceCard` 与一个主 CTA；理由只来自同一个 `reason` 对象（到期次数、首考分 / 60 分线、主章与目标课）；无成绩不编造薄弱诊断，阶段空 / done / blocked 如实说明。
-- **先读证据**：下一实战在理论快照就绪、规范主锚点可访问且未完成、且无练习 / 完成证据时才建议先读该章；章已完成、有成绩或已练过即直接实战。建议不参与解锁判定，从地图仍可直接进入并完成。
+- **先读证据**：下一实战在理论快照就绪、`type=prerequisite` 的规范主锚点可访问且未完成、且无练习 / 完成证据时才建议先读该章；章已完成、有成绩或已练过即直接实战。建议不参与解锁判定，从地图仍可直接进入并完成（2026-12-22 审查修复补齐证据与 prerequisite 口径）。
 - **双视图**：`/lesson` 默认只留精简页头、任务卡与完整地图入口；`?view=map` 或 `#hub-stage-N` 首帧即既有完整地图（阶段双泳道、掌握度、覆盖率、目录），回到当前任务清 query；来源返回仍落回原阶段。空阶段保留骨架 / 10 秒超时 / 重试与两院地图链接。
-- **渐进关系与建议性措辞**：实战阅读页与完成页默认只给一条主锚点入口与理由，原生 `aria-expanded` 按钮按需展开全部锚点（复用 `TheoryBridgeCard`）；检查点仍只认 `isCheckpointUnlocked`，跳转不写记录。zh/en `relation.*` 改为建议先读 / 主要对应 / 读完后可练，保留真实门禁文案；关系表、store、persist、解锁、认证、SRS、课程正文与题库未改。
+- **渐进关系与建议性措辞**：实战阅读页与完成页默认只给一条主锚点入口与理由，原生 `aria-expanded` 按钮按需展开全部锚点（复用 `TheoryBridgeCard`）；检查点仍只认 `isCheckpointUnlocked`，跳转不写记录。zh/en `relation.*` 改为建议先读 / 主要对应 / 读完后可练，保留真实门禁文案；store、persist、解锁、认证、SRS、课程正文与题库未改。
 - **文档与验证**：同步 TDD §17 / PRD 5.16.11 · 5.16.12 · 5.16.15 / 本日志；新增与重写推荐内核、任务卡、枢纽与关系披露组件测试；未新增路由、依赖或持久化字段。
 
-+### 2026-12-20 理论学习 × 实战关系链接
+### 2026-12-20 理论学习 × 实战关系链接
 
 - **规范学习关系**：新增 shared 显式关系表（standard / short-deck / heads-up 共 301 条），每门课至多一条主锚点，区分先修 / 应用 / 延伸并带理由文案；关系读取区分 ok / empty / unavailable / not-found，按变体隔离。旧 `theoryAnchors` 与 `chapterPracticeMap` 保留为历史事实源，阶段 `theoryChapterIds` 仍按旧锚点投影并以三变体 golden 锁定；清理 4 条旧表跨变体引用。
 - **学习入口串联**：课程枢纽阶段卡同时展示每门实战课的全部概念锚点与每章的实践出口；课时页概念导轨、完成页回链、理论章实践推荐与概念图谱命名标注改用同一关系数据。读取遗漏、未关联、不可用与锁定章均给真实降级，不造链接。
