@@ -13,6 +13,8 @@ interface CourseHubHeaderProps {
   activeVariant?: PokerVariant;
   /** 变体 canonical 切换控件（主线唯一入口，随定位条同屏呈现） */
   variantSlot?: ReactNode;
+  /** 默认任务视图只要阶段标题、最小进度数字与变体切换；不重复地图说明。 */
+  compact?: boolean;
 }
 
 export default function CourseHubHeader({
@@ -22,6 +24,7 @@ export default function CourseHubHeader({
   basicsCompleted,
   activeVariant = 'standard',
   variantSlot,
+  compact = false,
 }: CourseHubHeaderProps) {
   const { t } = useTranslation();
   const ratio = summary.totalLessons === 0 ? 0 : summary.doneLessons / summary.totalLessons;
@@ -45,14 +48,16 @@ export default function CourseHubHeader({
           <h2 id="course-hub-title" className="mt-2 font-display text-[22px] tracking-wide text-[var(--ivory)]">
             {title}
           </h2>
-          <p className="mt-1 text-sm text-[var(--ivory-dim)]">
-            {basicsCompleted
-              ? t('academy.courseHub.summary', {
-                  done: summary.doneLessons,
-                  total: summary.totalLessons,
-                })
-              : t('academy.courseHub.basicsFirstSub')}
-          </p>
+          {compact && basicsCompleted ? null : (
+            <p className="mt-1 text-sm text-[var(--ivory-dim)]">
+              {basicsCompleted
+                ? t('academy.courseHub.summary', {
+                    done: summary.doneLessons,
+                    total: summary.totalLessons,
+                  })
+                : t('academy.courseHub.basicsFirstSub')}
+            </p>
+          )}
           {activeVariant !== 'standard' ? (
             <p className="mt-1 text-xs leading-relaxed text-[var(--ivory-muted)]">
               {t('academy.courseHub.variantNote')}

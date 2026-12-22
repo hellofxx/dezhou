@@ -212,6 +212,61 @@
       "weakLesson": "{{stage}} 的「{{lesson}}」掌握偏弱，建议先复习",
       "allDone": "全部阶段已完成，去学习轨道或查看成长",
       "blocked": "暂无可用的课程数据"
+    },
+    "guidance": {
+      "eyebrow": "现在学什么",
+      "title": "下一步",
+      "target": {
+        "basics": "基础入门",
+        "review": "到期复习",
+        "concept": "{{chapter}}",
+        "practice": "{{lesson}}"
+      },
+      "reason": {
+        "basics": "先用几节入门课补齐基础，之后的课程路径会自动解锁。",
+        "reviewTheory": "今天有 {{count}} 道理论复习到期。先巩固这些内容，再继续新课。",
+        "reviewGeneric": "今天有 {{count}} 道复习到期。先回顾一遍，再继续新课。",
+        "weakConcept": "「{{chapter}}」的首次成绩是 {{score}} 分，低于 {{threshold}} 分的掌握线。重读这一章，补上最需要巩固的地方。",
+        "weakConceptNoScore": "「{{chapter}}」还需要再巩固。先重读这一章，梳理关键概念。",
+        "weakLesson": "「{{lesson}}」的首次成绩是 {{score}} 分，低于 {{threshold}} 分的掌握线。再练一次并回看错题，会更容易接上后面的内容。",
+        "weakLessonNoScore": "「{{lesson}}」还需要再练一次。回看这一步的思路，再试一遍。",
+        "nextLesson": "开始下一节实战课。读讲解、做练习，再完成课后小测。",
+        "nextConcept": "接着读这一章，把概念弄清楚后再回到实战。",
+        "preparePractice": "先读这一章，为下一节实战《{{lesson}}》做准备。了解原理后再去练，会更容易看懂每一步。",
+        "allDone": "当前路线的学习任务已经完成。查看学习轨道，或用完整课程地图自由复习。",
+        "blocked": "暂时没有可推荐的学习任务。可以打开完整课程地图自由浏览，或稍后刷新重试。"
+      },
+      "completion": {
+        "label": "怎样算完成这一小步",
+        "basics": "完成基础入门。",
+        "review": "做完本轮到期复习。",
+        "chapter": "读完本章并完成章末小测。",
+        "lesson": "读完本课并完成课后小测。"
+      },
+      "cta": {
+        "basics": "开始基础入门",
+        "review": "开始复习",
+        "concept": "学这一章",
+        "practice": "学这一课",
+        "default": "继续学习"
+      },
+      "terminal": {
+        "done": "当前路线的学习任务已经完成。你可以继续查看学习轨道，或打开完整课程地图自由复习。",
+        "blocked": "暂时没有可推荐的学习任务。请打开完整课程地图，或稍后刷新重试。"
+      },
+      "openAllCourses": "查看学习轨道",
+      "openMap": "查看完整课程地图"
+    },
+    "map": {
+      "title": "完整课程地图",
+      "backToTask": "回到当前任务",
+      "academy": "实战地图",
+      "theory": "理论地图",
+      "retry": "重试",
+      "emptyHint": "可先浏览两院地图；恢复后这里会重新给出学习任务。",
+      "mapHint": "这里列出全部阶段、概念与实战。可以自由浏览，不必按推荐顺序。",
+      "exploreTitle": "自由浏览",
+      "exploreLabel": "其他课程地图入口"
     }
   },
   "theoryBridge": {
@@ -976,30 +1031,30 @@
   },
   "relation": {
     "types": {
-      "prerequisite": "先修概念",
-      "application": "实战应用",
-      "extension": "进阶延伸"
+      "prerequisite": "建议先读",
+      "application": "结合实战",
+      "extension": "延伸阅读"
     },
     "rationale": {
-      "prerequisite": "先理解这一章，再进入实战练习，更容易看懂每一步为什么这样做。",
+      "prerequisite": "先读这一章，了解决策背后的原理，实战时更容易看懂每一步。",
       "application": "把这一章的原理放进具体牌局，练习从概念到行动的转换。",
       "extension": "掌握基础后，用这一章延伸理解更复杂的实战场景，把知识连成网络。"
     },
-    "primaryBadge": "主关联",
-    "unlinked": "尚未建立主关联",
-    "unavailable": "关系资料暂不可用",
-    "whyLabel": "为什么这样学",
-    "practiceExitLabel": "实战：{{title}} · {{type}}",
-    "conceptLinkLabel": "概念：{{title}} · {{type}}",
-    "moreLinks": "另有 {{count}} 条关系",
-    "showLinks": "展开学习关系",
-    "hideLinks": "收起学习关系",
-    "relationsTitle": "理论与实战的学习关系",
-    "relationCount": "{{count}} 条关系",
-    "openConcept": "回看概念：{{title}}",
-    "openPractice": "前往实战：{{title}}",
+    "primaryBadge": "主要对应",
+    "unlinked": "还没有推荐的学习关联",
+    "unavailable": "学习关联资料暂不可用",
+    "whyLabel": "为什么推荐这时学",
+    "practiceExitLabel": "读完后可练：{{title}} · {{type}}",
+    "conceptLinkLabel": "建议先读：{{title}} · {{type}}",
+    "moreLinks": "另外 {{count}} 条相关内容",
+    "showLinks": "查看全部学习关联",
+    "hideLinks": "收起全部学习关联",
+    "relationsTitle": "理论与实战的联系",
+    "relationCount": "{{count}} 条学习关联",
+    "openConcept": "回看这一章：{{title}}",
+    "openPractice": "去练这一课：{{title}}",
     "unlockHint": "完成对应前置学习后即可解锁。",
-    "noRelations": "这一课还没有建立理论学习关系。",
+    "noRelations": "这一课暂时没有推荐的理论章节。",
     "checkpoint": "检查点自测",
     "checkpointLocked": "完成本级全部核心章后可解锁检查点自测。",
     "practiceUnavailable": "实战入口暂不可用"

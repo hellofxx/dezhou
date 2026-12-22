@@ -63,21 +63,31 @@ describe('CourseDoneView 关系回链与检查点门禁', () => {
     return [...container.querySelectorAll('button')].filter((button) => button.hasAttribute('aria-label'));
   }
 
-  it('展示全部主/补充关系，并可点击理论章（不改动 progress 快照）', () => {
+  function toggle() {
+    return [...container.querySelectorAll('button')].find((button) => button.hasAttribute('aria-expanded'));
+  }
+
+  it('默认只给主锚点回看与理由，展开后看到全部规范锚点（不改动 progress 快照）', () => {
     const onNavigateTheory = vi.fn();
     const progressBefore = JSON.stringify(useProgressStore.getState());
     act(() => root.render(
       <CourseDoneView {...baseProps} lessonId="l1-position" variant="standard" onNavigateTheory={onNavigateTheory} />,
     ));
+    expect(relationButtons().map((button) => button.getAttribute('aria-label'))).toEqual(['位置价值的来源']);
+    expect(relationButtons()[0]!.textContent).toContain('建议先读');
+    expect(container.textContent).toContain('先读这一章');
+    expect(toggle()!.getAttribute('aria-expanded')).toBe('false');
+    act(() => toggle()!.click());
+    expect(toggle()!.getAttribute('aria-expanded')).toBe('true');
     const buttons = relationButtons();
     expect(buttons.map((button) => button.getAttribute('aria-label'))).toEqual([
       '位置价值的来源',
       '6-max 座位结构与位置分组',
       '盲注战：SB 与 BB 的强制博弈',
     ]);
-    expect(buttons[0]!.textContent).toContain('先修概念');
-    expect(buttons[1]!.textContent).toContain('实战应用');
-    expect(buttons[2]!.textContent).toContain('进阶延伸');
+    expect(buttons[0]!.textContent).toContain('建议先读');
+    expect(buttons[1]!.textContent).toContain('结合实战');
+    expect(buttons[2]!.textContent).toContain('延伸阅读');
     act(() => buttons[0]!.click());
     expect(onNavigateTheory).toHaveBeenCalledWith('/theory/chapter/t3-position-value');
     expect(JSON.stringify(useProgressStore.getState())).toBe(progressBefore);
@@ -86,12 +96,11 @@ describe('CourseDoneView 关系回链与检查点门禁', () => {
 
   it('未关联课时显示提示，且不渲染任何理论章或检查点入口', () => {
     act(() => root.render(<CourseDoneView {...baseProps} lessonId="l1-unknown-relation" />));
-    expect(container.textContent).toContain('尚未建立主关联');
+    expect(container.textContent).toContain('还没有推荐的学习关联');
     expect(relationButtons()).toHaveLength(0);
     expect(container.textContent).not.toContain('检查点自测');
     expect(isCheckpointUnlocked).not.toHaveBeenCalled();
   });
-
   it('检查点未解锁时只显示解锁说明，不提供检查点按钮', () => {
     const onNavigateTheory = vi.fn();
     act(() => root.render(
@@ -121,7 +130,7 @@ describe('CourseDoneView 关系回链与检查点门禁', () => {
     expect(onNavigateTheory).toHaveBeenCalledWith('/theory/checkpoint/t3');
   });
 
-  it('主理论章不可访问时禁用关系入口，即使进度完成也不暴露检查点', () => {
+  it('主理论章不可访问时默认只显示真实门禁说明，展开后仅其他可访问锚点可点，也不暴露检查点', () => {
     snapshot = {
       completedChapters: ['t3-position-value'],
       chapterAttempts: {},
@@ -132,14 +141,15 @@ describe('CourseDoneView 关系回链与检查点门禁', () => {
     act(() => root.render(
       <CourseDoneView {...baseProps} lessonId="l1-position" onNavigateTheory={onNavigateTheory} />,
     ));
-    const buttons = relationButtons();
-    expect(buttons.map((button) => button.getAttribute('aria-label'))).toEqual([
-      '6-max 座位结构与位置分组',
-      '盲注战：SB 与 BB 的强制博弈',
-    ]);
+    expect(relationButtons()).toHaveLength(0);
     expect(container.textContent).toContain('位置价值的来源');
     expect(container.textContent).toContain('完成对应前置学习后即可解锁。');
     expect(container.querySelector('[role="note"]')).toBeTruthy();
+    act(() => toggle()!.click());
+    expect(relationButtons().map((button) => button.getAttribute('aria-label'))).toEqual([
+      '6-max 座位结构与位置分组',
+      '盲注战：SB 与 BB 的强制博弈',
+    ]);
     expect([...container.querySelectorAll('button')].some((button) => button.textContent?.includes('检查点自测'))).toBe(false);
     expect(isCheckpointUnlocked).not.toHaveBeenCalled();
   });

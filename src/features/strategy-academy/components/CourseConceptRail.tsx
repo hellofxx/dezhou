@@ -3,7 +3,8 @@ import type { AcademyBridgeItem } from '@/shared/types/academy';
 import type { PokerVariant } from '@/shared/types/elo';
 import { getTheoryDataSource } from '@/shared/stores/theoryDataSourceRegistry';
 import { getLessonRelations } from '@/shared/utils/courseRelationGraph';
-import { TheoryBridgeCard, theoryChapterRoute } from './TheoryBridgeCard';
+import { theoryChapterRoute } from './TheoryBridgeCard';
+import RelationBridgeDisclosure from './RelationBridgeDisclosure';
 
 interface CourseConceptRailProps {
   lessonId: string;
@@ -14,7 +15,7 @@ interface CourseConceptRailProps {
 
 /**
  * 课程阅读页的「本课概念」桥接块（桌面导轨与移动正文共用）。
- * 全部概念来自规范学习关系（主锚点在前），沿用调用方的来源 state 导航。
+ * 默认只给一条规范主锚点「建议先读」入口，按需展开全部锚点；沿用调用方的来源 state 导航。
  * 目标理论章不可进入时禁用链接并说明条件；关系缺失时保留可读提示，不显示假入口。
  */
 export default function CourseConceptRail({
@@ -50,8 +51,9 @@ export default function CourseConceptRail({
     : [];
 
   return (
-    <TheoryBridgeCard
+    <RelationBridgeDisclosure
       items={items}
+      primaryId={read.status === 'ok' ? read.primaryId : undefined}
       emptyMessage={emptyMessage}
       onNavigate={onNavigate}
       title={t('academy.courseHub.conceptRail.title')}

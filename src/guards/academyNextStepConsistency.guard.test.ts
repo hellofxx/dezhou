@@ -12,10 +12,9 @@ import { findNextAccessibleLesson } from '@/features/strategy-academy/utils/next
 import { listLocalBranchLessonIds } from '@/features/strategy-academy/utils/localTrackGate';
 import { buildLearningStages } from '@/features/strategy-academy/utils/learningStages';
 import { buildHubStages, summarizeHubProgress } from '@/features/strategy-academy/utils/hubStages';
-import { buildHubNextAction } from '@/features/strategy-academy/utils/hubNextAction';
-import { buildNextStepSecondary } from '@/features/strategy-academy/utils/buildNextStepSecondary';
+import { buildCourseGuidance } from '@/features/strategy-academy/utils/courseGuidance';
 import { resolveTrackNextLesson } from '@/features/strategy-academy/utils/trackMeta';
-import { getChapterRelations, getLessonRelations } from '@/shared/utils/courseRelationGraph';
+import { getLessonRelations, selectPrimaryAnchor } from '@/shared/utils/courseRelationGraph';
 import { getAccessibleLessonIds } from '@/shared/utils/courseRelationAccess';
 import {
   getCoreChaptersOfLevel,
@@ -138,8 +137,9 @@ describe('课程下一步与枢纽一致性守卫', () => {
           [...union].filter((id) => completedChapterSet.has(id)).length,
         );
 
-        const action = buildHubNextAction({
+        const action = buildCourseGuidance({
           stages: hubStages,
+          variant: 'standard',
           completedLessons: state.completedLessons,
           completedChapters,
           conceptScores: {},
@@ -148,8 +148,21 @@ describe('课程下一步与枢纽一致性守卫', () => {
           basicsCompleted: state.basicsCompleted,
           accessibleChapterIds: accessible,
         });
+        // 确定性：同一份快照重复读取必须得到完全相同的任务。
+        expect(buildCourseGuidance({
+          stages: hubStages,
+          variant: 'standard',
+          completedLessons: state.completedLessons,
+          completedChapters,
+          conceptScores: {},
+          dueReviewCounts: { theory: 0, generic: 0 },
+          theoryReady: true,
+          basicsCompleted: state.basicsCompleted,
+          accessibleChapterIds: accessible,
+        })).toEqual(action);
         if (action.kind === 'concept' && action.chapterId) {
           expect(accessible.has(action.chapterId)).toBe(true);
+          expect(action.route).toBe(`/theory/chapter/${action.chapterId}`);
         }
         if (action.kind === 'practice' && action.targetId) {
           const entry = standardLevels.find((level) =>
@@ -166,36 +179,55 @@ describe('课程下一步与枢纽一致性守卫', () => {
             ),
           ).toBe(true);
           expect(entry.lessons.map((lesson) => lesson.id)).toContain(action.targetId);
+          expect(action.route).toBe(`/lesson/${action.targetId}`);
         }
-        const secondary = buildNextStepSecondary({
-          action,
-          variant: 'standard',
-          completedLessonIds: state.completedLessons,
-          accessibleLessonIds,
-          accessibleChapterIds: accessible,
-        });
-        if (action.kind === 'concept' && action.chapterId) {
-          const read = getChapterRelations('standard', action.chapterId);
-          const primary = read.status === 'ok' ? read.items[0] : undefined;
-          const expected =
-            primary && primary.tier === 'primary' &&
-            accessibleLessonIds.has(primary.lessonId) &&
-            !state.completedLessons.includes(primary.lessonId)
-              ? `/lesson/${primary.lessonId}`
-              : null;
-          expect(secondary?.to ?? null).toBe(expected);
-          if (secondary) expect(secondary.typeKey).toBe(primary!.typeKey);
-        } else if (action.kind === 'practice' && action.targetId) {
+        if (action.kind === 'practice' && action.targetId) {
           const read = getLessonRelations('standard', action.targetId);
-          const primary = read.status === 'ok' ? read.items[0] : undefined;
-          const expected =
-            primary && primary.tier === 'primary' && accessible.has(primary.chapterId)
-              ? `/theory/chapter/${primary.chapterId}`
-              : null;
-          expect(secondary?.to ?? null).toBe(expected);
-          if (secondary) expect(secondary.typeKey).toBe(primary!.typeKey);
-        } else {
-          expect(secondary).toBeNull();
+          const primary = read.status === 'ok' ? selectPrimaryAnchor(read.items) : undefined;
+          const hasEvidence =
+            state.completedLessons.includes(action.targetId);
+          if (
+            action.reason.kind === 'nextLesson' &&
+            hasEvidence
+          ) {
+            // 已有练习/完成证据：不得再把同一主章当作先读步骤挡在前面。
+            expect(action.kind).toBe('practice');
+          }
+          if (
+            action.reason.kind === 'nextLesson' &&
+            !hasEvidence &&
+            primary &&
+            accessible.has(primary.chapterId) &&
+            !completedChapters.includes(primary.chapterId)
+          ) {
+            throw new Error(`有可访问未完成主章时却直接推荐实战：${action.targetId}`);
+          }
+          if (
+            action.reason.kind === 'nextLesson' &&
+            !hasEvidence &&
+            primary &&
+            !accessible.has(primary.chapterId)
+          ) {
+            // 主章不可访问/不存在时不猜锚点，直接推荐可访问实战。
+            expect(action.kind).toBe('practice');
+          }
+          if (accessible.size === 0 && !hasEvidence) {
+            expect(action.kind).toBe('practice');
+          }
+        }
+        if (action.reason.kind === 'preparePractice') {
+          const { chapterId, lessonId } = action.reason;
+          const read = getLessonRelations('standard', lessonId);
+          const primary = read.status === 'ok' ? selectPrimaryAnchor(read.items) : undefined;
+          expect(primary).toBeDefined();
+          expect(primary!.chapterId).toBe(chapterId);
+          expect(action.chapterId).toBe(chapterId);
+          expect(action.kind).toBe('concept');
+          expect(accessible.has(chapterId)).toBe(true);
+          expect(completedChapters).not.toContain(chapterId);
+          expect(state.completedLessons).not.toContain(lessonId);
+          expect(accessibleLessonIds.has(lessonId)).toBe(true);
+          expect(action.route).toBe(`/theory/chapter/${chapterId}`);
         }
       }
     }

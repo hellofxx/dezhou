@@ -15,7 +15,7 @@ import {
  */
 test.use({ viewport: { width: 1440, height: 900 } });
 
-test('课程侧栏进入枢纽，新用户看到基础入门 CTA 与阶段路径', async ({ page }) => {
+test('课程侧栏进入枢纽：新用户只看到单一基础入门任务，完整地图按需打开', async ({ page }) => {
   const guard = guardBrowserErrors(page);
   await skipOnboarding(page);
 
@@ -23,10 +23,17 @@ test('课程侧栏进入枢纽，新用户看到基础入门 CTA 与阶段路径
   await expect(page).toHaveURL(/\/dezhou\/lesson$/);
   await expectPageHeading(page, '课程');
 
-  await expect(page.getByRole('main').getByRole('link', { name: '去基础入门' })).toBeVisible();
-  await expect(page.getByRole('main').getByRole('heading', { level: 2, name: '阶段路径' })).toBeVisible();
-  await expect(page.getByRole('main').getByRole('link', { name: '实战地图' })).toBeVisible();
-  await expect(page.getByRole('main').getByRole('link', { name: '理论地图' })).toBeVisible();
+  const main = page.getByRole('main');
+  await expect(main.getByRole('link', { name: '开始基础入门' })).toBeVisible();
+  await expect(main.locator('[data-hub-action="next"]')).toHaveCount(1);
+  await expect(main.getByRole('heading', { level: 2, name: '阶段路径' })).toHaveCount(0);
+  await expect(main.getByRole('link', { name: '实战地图', exact: true })).toBeVisible();
+  await expect(main.getByRole('link', { name: '理论地图', exact: true })).toBeVisible();
+
+  await main.getByRole('button', { name: '查看完整课程地图' }).click();
+  await expect(page).toHaveURL(/\/dezhou\/lesson\?view=map$/);
+  await expect(main.getByRole('heading', { level: 2, name: '阶段路径' })).toBeVisible();
+  await expect(main.locator('[data-hub-stage]').first()).toBeVisible();
 
   guard.assertClean();
 });
@@ -35,11 +42,11 @@ test('枢纽 → 章节 → 返回课程目录：回到主线并回位阶段锚�
   const guard = guardBrowserErrors(page);
   await skipOnboarding(page);
 
-  await page.goto(`${APP_ROOT}lesson`);
+  await page.goto(`${APP_ROOT}lesson?view=map`);
   await expectPageHeading(page, '课程');
 
-  // 新用户点 L1 实战 chip 会先被基础入门接管；概念泳道 T1 默认解锁，
-  // 同样携带 stageIndex 来源，且面包屑返回是真实按钮。
+  // 地图完整呈现双泳道：概念泳道 T1 默认解锁，链接携带 stageIndex 来源，
+  // 返回是真实按钮；返回后首帧仍是地图并定位到原阶段。
   const firstStage = page.locator('[data-hub-stage]').first();
   const stageIndex = await firstStage.getAttribute('data-hub-stage');
   expect(stageIndex).toBeTruthy();
@@ -53,6 +60,8 @@ test('枢纽 → 章节 → 返回课程目录：回到主线并回位阶段锚�
   await page.getByRole('button', { name: BACK_TO_COURSE_HUB }).first().click();
   await expect(page).toHaveURL(new RegExp(`/dezhou/lesson#hub-stage-${stageIndex}$`));
   await expectPageHeading(page, '课程');
+  await expect(page.getByRole('main').getByRole('heading', { level: 2, name: '阶段路径' })).toBeVisible();
+  await expect(page.locator(`#hub-stage-${stageIndex}`)).toBeVisible();
 
   guard.assertClean();
 });
@@ -61,7 +70,7 @@ test('阶段卡闭环步骤③进入实战地图评估区，并可按 R3 返回�
   const guard = guardBrowserErrors(page);
   await skipOnboarding(page);
 
-  await page.goto(`${APP_ROOT}lesson`);
+  await page.goto(`${APP_ROOT}lesson?view=map`);
   await expectPageHeading(page, '课程');
 
   const checkLink = page.locator('[data-hub-stage] a[href$="#assessment"]').first();
@@ -101,7 +110,7 @@ test('基础入门页仍可从枢纽进入，旧课时深链不受影响', async
 
   await page.goto(`${APP_ROOT}lesson`);
   await expectPageHeading(page, '课程');
-  await page.getByRole('main').getByRole('link', { name: '去基础入门' }).click();
+  await page.getByRole('main').getByRole('link', { name: '开始基础入门' }).click();
   await expect(page).toHaveURL(/\/dezhou\/academy\/basics$/);
 
   guard.assertClean();

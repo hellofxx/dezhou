@@ -106,7 +106,7 @@ describe('CourseStageCard 学习闭环呈现', () => {
     expect(screen.getByRole('img', { name: '实战 0/1' })).toBeTruthy();
   });
 
-  it('实战课时从关系表展示主关联与理由，无关系课时显示尚未建立主关联', () => {
+  it('实战课时从关系表展示主要对应与理由，无关系课时显示还没有推荐的学习关联', () => {
     const { container } = renderCard(
       makeStage({ lessonIds: ['l1-basics', 'unknown-lesson'], totalLessons: 2 }),
     );
@@ -117,13 +117,13 @@ describe('CourseStageCard 学习闭环呈现', () => {
       '/lesson/unknown-lesson',
     ]);
     expect(practice.textContent).toContain('组合数学基础');
-    expect(practice.textContent).toContain('先修概念');
-    expect(practice.textContent).toContain('先理解这一章，再进入实战练习');
-    expect(practice.textContent).toContain('尚未建立主关联');
+    expect(practice.textContent).toContain('建议先读');
+    expect(practice.textContent).toContain('先读这一章，了解决策背后的原理');
+    expect(practice.textContent).toContain('还没有推荐的学习关联');
     expect(practice.textContent).not.toContain('undefined');
   });
 
-  it('多锚点实战课时全部展示，主关联排最前并标出各类型和理由', () => {
+  it('多锚点实战课时全部展示，主要对应排最前并标出各类型和理由', () => {
     const labels = {
       't3-position-value': '位置价值',
       't1-sixmax-table': '六人桌结构',
@@ -143,12 +143,15 @@ describe('CourseStageCard 学习闭环呈现', () => {
       '/theory/chapter/t1-sixmax-table',
       '/theory/chapter/t3-blind-battle',
     ]);
-    expect(practice.textContent).toContain('主关联');
-    expect(practice.textContent).toContain('先修概念');
-    expect(practice.textContent).toContain('实战应用');
-    expect(practice.textContent).toContain('进阶延伸');
+    expect(practice.textContent).toContain('主要对应');
+    expect(practice.textContent).toContain('建议先读');
+    expect(practice.textContent).toContain('结合实战');
+    expect(practice.textContent).toContain('延伸阅读');
+    expect(practice.textContent).not.toContain('主关联');
+    expect(practice.textContent).not.toContain('先修概念');
     expect(practice.textContent).toContain('把这一章的原理放进具体牌局');
     expect(practice.textContent).toContain('用这一章延伸理解更复杂的实战场景');
+    expect(practice.textContent).toBeTruthy();
   });
 
   it('理论章没有实践出口时保留普通章链接，不伪造实践出口', () => {
@@ -172,8 +175,8 @@ describe('CourseStageCard 学习闭环呈现', () => {
     const { container } = renderCard(makeStage(), true, CHAPTER_LABELS, LESSON_LABELS, 'not-covered' as PokerVariant);
     const theory = container.querySelector<HTMLElement>('[data-hub-lane="theory"]')!;
     const practice = container.querySelector<HTMLElement>('[data-hub-lane="practice"]')!;
-    expect(theory.textContent).toContain('关系资料暂不可用');
-    expect(practice.textContent).toContain('关系资料暂不可用');
+    expect(theory.textContent).toContain('学习关联资料暂不可用');
+    expect(practice.textContent).toContain('学习关联资料暂不可用');
     expect(theory.querySelectorAll('a[href^="/lesson/"]').length).toBe(0);
     expect(practice.querySelectorAll('a[href^="/theory/chapter/"]').length).toBe(0);
     expect(theory.querySelector('a[href="/theory/chapter/t1-combinatorics"]')).not.toBeNull();
@@ -192,10 +195,10 @@ describe('CourseStageCard 学习闭环呈现', () => {
       '/lesson/l1-hand-selection',
       '/lesson/drill-hand-ranking',
     ]);
-    expect(exits[0]!.textContent).toContain('主关联');
-    expect(exits[0]!.textContent).toContain('实战：基础导入 · 先修概念');
-    expect(exits[1]!.textContent).toContain('实战：起手牌选择 · 先修概念');
-    expect(exits.every((link) => link.textContent?.includes('先修概念'))).toBe(true);
+    expect(exits[0]!.textContent).toContain('主要对应');
+    expect(exits[0]!.textContent).toContain('读完后可练：基础导入 · 建议先读');
+    expect(exits[1]!.textContent).toContain('读完后可练：起手牌选择 · 建议先读');
+    expect(exits.every((link) => link.textContent?.includes('建议先读'))).toBe(true);
   });
 
   it('从概念章进入实践课的链接保留 hubFrom 阶段来源', () => {
@@ -214,7 +217,7 @@ describe('CourseStageCard 学习闭环呈现', () => {
         </Routes>
       </MemoryRouter>,
     );
-    fireEvent.click(screen.getByRole('link', { name: /实战：基础导入/ }));
+    fireEvent.click(screen.getByRole('link', { name: /读完后可练：基础导入/ }));
     expect(screen.getByTestId('location').textContent).toBe(
       '/lesson/l1-basics|{"courseFrom":{"source":"hub","stageIndex":1}}',
     );

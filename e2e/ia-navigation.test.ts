@@ -59,7 +59,7 @@ test('侧栏 6 项文案与落点正确，主路由 h1 正确（/lesson 进入�
   await navigateFromSidebar(page, '课程');
   await expect(page).toHaveURL(/\/dezhou\/lesson$/);
   await expectPageHeading(page, '课程');
-  await expect(page.getByRole('main').getByRole('link', { name: '去基础入门' })).toBeVisible();
+  await expect(page.getByRole('main').getByRole('link', { name: '开始基础入门' })).toBeVisible();
 
   // 其余主路由：侧栏点击 → 落点 + h1
   for (const route of SIDEBAR_ROUTES) {

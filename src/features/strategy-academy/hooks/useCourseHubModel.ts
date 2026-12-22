@@ -5,7 +5,6 @@ import type { TheoryLearningSnapshot } from '@/shared/types/theoryDataSource';
 import type { PokerVariant } from '@/shared/types/elo';
 import type { ReviewItem } from '@/shared/utils/spacedRepetition';
 import { getTheoryDataSource } from '@/shared/stores/theoryDataSourceRegistry';
-import { getAccessibleLessonIds } from '@/shared/utils/courseRelationAccess';
 import { getTodayReviewItems } from '@/features/progress';
 import { isTheoryReviewItem } from '@/shared/utils/academySrs';
 import { summarizeMastery } from '../utils/academyMastery';
@@ -13,8 +12,7 @@ import { findLessonSummaryById } from '../utils/academyMeta';
 import { buildHubStages, summarizeHubProgress } from '../utils/hubStages';
 import { getLessonMeta } from '../data/lessonMeta';
 import { buildConceptScores } from '../utils/hubConcepts';
-import { buildHubNextAction } from '../utils/hubNextAction';
-import { buildNextStepSecondary } from '../utils/buildNextStepSecondary';
+import { buildCourseGuidance } from '../utils/courseGuidance';
 import { buildLocalBranchSummary } from '../utils/localTrackGate';
 import type { MasteryBlock } from '../components/hub/CourseMasteryDualCard';
 import type { AcademyProgress, LessonAttemptRecord } from '../types';
@@ -125,51 +123,36 @@ export function useCourseHubModel({
     }
     return { ids, scores };
   }, [hubStages, lessonAttempts, academyProgress]);
-  const nextAction = useMemo(
+  const guidance = useMemo(
     () =>
-      buildHubNextAction({
+      buildCourseGuidance({
         stages: hubStages,
+        variant: activeVariant,
         completedLessons,
         completedChapters,
         conceptScores,
+        lessonScores: strategyScores.scores,
         dueReviewCounts,
         theoryReady: theoryKnown,
         basicsCompleted,
         accessibleChapterIds: accessibleForNext,
-        lessonScores: strategyScores.scores,
+        lessonAttempts,
+        quizScores: academyProgress.quizScores,
       }),
     [
       hubStages,
+      activeVariant,
       completedLessons,
       completedChapters,
       conceptScores,
+      strategyScores,
       dueReviewCounts,
       theoryKnown,
       basicsCompleted,
       accessibleForNext,
-      strategyScores,
+      lessonAttempts,
+      academyProgress.quizScores,
     ],
-  );
-  const accessibleLessonIds = useMemo(
-    () =>
-      getAccessibleLessonIds(
-        stages,
-        { basicsCompleted, completedLessons, creditLevels },
-        activeVariant,
-        { debugUnlocked },
-      ),
-    [stages, basicsCompleted, completedLessons, creditLevels, activeVariant, debugUnlocked],
-  );
-  const secondary = useMemo(
-    () =>
-      buildNextStepSecondary({
-        action: nextAction,
-        variant: activeVariant,
-        completedLessonIds: completedLessons,
-        accessibleLessonIds,
-        accessibleChapterIds: accessibleForNext,
-      }),
-    [nextAction, activeVariant, completedLessons, accessibleLessonIds, accessibleForNext],
   );
   const chapterLabels = useMemo(() => {
     const ids = new Set(
@@ -264,13 +247,12 @@ export function useCourseHubModel({
     hubStages,
     completedLessonSet,
     completedChapterSet,
-    nextAction,
+    guidance,
     chapterLabels,
     lessonLabels,
     drillLessonIds,
     strategyMastery,
     theoryMastery,
     coverage,
-    secondary,
   };
 }

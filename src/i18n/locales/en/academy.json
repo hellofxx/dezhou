@@ -212,6 +212,61 @@
       "weakLesson": "{{lesson}} in {{stage}} is weak — review it first",
       "allDone": "All stages are complete — review tracks or progress",
       "blocked": "No course data is available yet"
+    },
+    "guidance": {
+      "eyebrow": "What to learn now",
+      "title": "Next step",
+      "target": {
+        "basics": "Basics",
+        "review": "Due reviews",
+        "concept": "{{chapter}}",
+        "practice": "{{lesson}}"
+      },
+      "reason": {
+        "basics": "Start with a few basics lessons to build the foundation and unlock the course path.",
+        "reviewTheory": "{{count}} theory reviews are due today. Consolidate them before starting new content.",
+        "reviewGeneric": "{{count}} reviews are due today. Review them before starting new content.",
+        "weakConcept": "The first score for {{chapter}} was {{score}}, below the {{threshold}} mastery line. Re-read this chapter to strengthen what needs the most work.",
+        "weakConceptNoScore": "{{chapter}} could use another review. Re-read the chapter and revisit its key ideas.",
+        "weakLesson": "The first score for {{lesson}} was {{score}}, below the {{threshold}} mastery line. Practise it again and review the questions that went wrong.",
+        "weakLessonNoScore": "{{lesson}} could use another run. Revisit the reasoning and try again.",
+        "nextLesson": "Start the next practice lesson. Read the explanation, do the exercise, then finish the lesson quiz.",
+        "nextConcept": "Continue with this chapter to clarify the concept before returning to practice.",
+        "preparePractice": "Read this chapter to prepare for the next practice lesson, {{lesson}}. Understanding the idea first makes each decision easier to follow.",
+        "allDone": "You have completed the learning tasks in this route. View your learning tracks or revisit anything from the full course map.",
+        "blocked": "There is no learning task to recommend right now. Open the full course map to explore, or refresh and try again shortly."
+      },
+      "completion": {
+        "label": "How to count this step as done",
+        "basics": "Finish Basics.",
+        "review": "Complete this round of due reviews.",
+        "chapter": "Read the chapter and finish its end-of-chapter quiz.",
+        "lesson": "Read the lesson and finish its quiz."
+      },
+      "cta": {
+        "basics": "Start Basics",
+        "review": "Start reviewing",
+        "concept": "Study this chapter",
+        "practice": "Study this lesson",
+        "default": "Continue"
+      },
+      "terminal": {
+        "done": "The learning tasks in this route are complete. Continue to your learning tracks, or use the full course map to revisit anything.",
+        "blocked": "There is no learning task to recommend right now. Open the full course map, or refresh and try again shortly."
+      },
+      "openAllCourses": "View learning tracks",
+      "openMap": "View full course map"
+    },
+    "map": {
+      "title": "Full course map",
+      "backToTask": "Back to current task",
+      "academy": "Practice map",
+      "theory": "Theory map",
+      "retry": "Try again",
+      "emptyHint": "You can browse the academy maps for now; a learning task will appear here again once data is ready.",
+      "mapHint": "This is every stage, concept and practice lesson. Explore freely, not only in the recommended order.",
+      "exploreTitle": "Explore on your own",
+      "exploreLabel": "Other course map entries"
     }
   },
   "theoryBridge": {
@@ -976,30 +1031,30 @@
   },
   "relation": {
     "types": {
-      "prerequisite": "Prerequisite concept",
-      "application": "Practical application",
-      "extension": "Further extension"
+      "prerequisite": "Suggested first read",
+      "application": "Try it in practice",
+      "extension": "Further reading"
     },
     "rationale": {
-      "prerequisite": "Understand this idea first, then practise it: each decision becomes easier to follow.",
+      "prerequisite": "Read this chapter first to understand the idea behind each decision, so practice is easier to follow.",
       "application": "Put this chapter into real hands and practise turning the idea into action.",
       "extension": "After the basics, use this chapter to explore a more complex situation and connect what you know."
     },
-    "primaryBadge": "Main link",
-    "unlinked": "No main link yet",
-    "unavailable": "Learning-relationship data is unavailable",
-    "whyLabel": "Why learn this",
-    "practiceExitLabel": "Practice: {{title}} · {{type}}",
-    "conceptLinkLabel": "Concept: {{title}} · {{type}}",
-    "moreLinks": "{{count}} more links",
-    "showLinks": "Show learning links",
-    "hideLinks": "Hide learning links",
+    "primaryBadge": "Main match",
+    "unlinked": "No suggested learning link yet",
+    "unavailable": "Learning link data is unavailable",
+    "whyLabel": "Why read this now",
+    "practiceExitLabel": "Practice after reading: {{title}} · {{type}}",
+    "conceptLinkLabel": "Suggested first read: {{title}} · {{type}}",
+    "moreLinks": "{{count}} more related items",
+    "showLinks": "Show all learning links",
+    "hideLinks": "Hide all learning links",
     "relationsTitle": "How theory and practice connect",
-    "relationCount": "{{count}} links",
-    "openConcept": "Review concept: {{title}}",
-    "openPractice": "Go to practice: {{title}}",
+    "relationCount": "{{count}} learning links",
+    "openConcept": "Revisit this chapter: {{title}}",
+    "openPractice": "Practise this lesson: {{title}}",
     "unlockHint": "Complete the corresponding prerequisite to unlock this.",
-    "noRelations": "No theory learning links have been set for this lesson yet.",
+    "noRelations": "No suggested theory chapters for this lesson yet.",
     "checkpoint": "Checkpoint self-check",
     "checkpointLocked": "Complete all core chapters in this level to unlock the checkpoint self-check.",
     "practiceUnavailable": "Practice entry unavailable"

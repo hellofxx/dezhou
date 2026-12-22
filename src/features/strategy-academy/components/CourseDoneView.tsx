@@ -14,6 +14,7 @@ import { getLessonRelations } from '@/shared/utils/courseRelationGraph';
 import { useTheoryLearningSnapshot } from '../hooks/useTheoryLearningSnapshot';
 import { resolveTrackName, resolveTrackDescription, resolveTrackDuration } from '../utils/titleKeys';
 import TheoryBridgeCard, { theoryChapterRoute } from './TheoryBridgeCard';
+import RelationBridgeDisclosure from './RelationBridgeDisclosure';
 import type { DrillResult } from './drills/types';
 import type { LearningTrack } from '../types';
 
@@ -182,12 +183,19 @@ export default function CourseDoneView({
 
       {(hasRelationBridge || hasLegacyBridge) && (
         <div className="mt-8">
-          <TheoryBridgeCard
-            anchors={hasLegacyBridge ? anchors : undefined}
-            items={lessonId ? relationItems : undefined}
-            emptyMessage={lessonId ? relationNotice : undefined}
-            onNavigate={onNavigateTheory ?? NOOP_NAVIGATE}
-          />
+          {hasRelationBridge && (
+            <RelationBridgeDisclosure
+              title={t('academy.theoryBridge.title')}
+              subtitle={t('academy.theoryBridge.subtitle')}
+              items={relationItems}
+              primaryId={primaryChapterId}
+              emptyMessage={relationNotice}
+              onNavigate={onNavigateTheory ?? NOOP_NAVIGATE}
+            />
+          )}
+          {hasLegacyBridge && (
+            <TheoryBridgeCard anchors={anchors} onNavigate={onNavigateTheory ?? NOOP_NAVIGATE} />
+          )}
           {checkpointUnlocked && checkpointLevelId && onNavigateTheory && (
             <div className="mt-3">
               <Button variant='bare' onClick={() => onNavigateTheory('/theory/checkpoint/' + checkpointLevelId)}>

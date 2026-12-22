@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { ArrowLeft } from 'lucide-react';
 import {
   useAcademyLearningStages,
   useAcademyProgressSnapshot,
@@ -9,6 +10,8 @@ import {
 import { getTheoryDataSource } from '@/shared/stores/theoryDataSourceRegistry';
 import { PageSkeleton } from '@/shared/components/feedback/LoadingState';
 import { SectionLabel } from '@/shared/components/layout/SectionLabel';
+import { Button } from '@/shared/components/ui/button';
+import { getLessonRelations, selectPrimaryAnchor } from '@/shared/utils/courseRelationGraph';
 import { VariantToggle } from './VariantToggle';
 import type { PokerVariant } from '@/shared/types/elo';
 import { useAcademyStore } from '../store';
@@ -16,7 +19,7 @@ import { useTheoryLearningSnapshot } from '../hooks/useTheoryLearningSnapshot';
 import { useCourseHubModel } from '../hooks/useCourseHubModel';
 import { useDebugModeStore } from '@/shared/stores/debugMode';
 import CourseHubHeader from './hub/CourseHubHeader';
-import NextActionCard from './hub/NextActionCard';
+import CourseGuidanceCard from './hub/CourseGuidanceCard';
 import CourseStageCard from './hub/CourseStageCard';
 import CourseHubCatalog from './hub/CourseHubCatalog';
 import CourseMasteryDualCard from './hub/CourseMasteryDualCard';
@@ -26,14 +29,18 @@ import CourseLocalBranchCard from './hub/CourseLocalBranchCard';
 /** 阶段数据为空多久后改渲染空态（数据来自内存 store，同步可得，10s 足够排除慢设备误报） */
 const STAGES_UNAVAILABLE_TIMEOUT_MS = 10_000;
 const EMPTY_CREDIT_LEVELS: readonly string[] = [];
+const STAGE_HASH = /^#hub-stage-\d+$/;
 
 /**
- * 课程枢纽（/lesson）：策略实战 + 理论概念双泳道。
+ * 课程枢纽（/lesson）：默认只给当前唯一学习任务；完整双泳道地图按需打开。
+ * `?view=map` 或 `#hub-stage-N` 首帧即地图；返回链接由 hubFrom / resolveCourseBack 解析回这里。
  * 理论数据只经 shared TheoryDataSource 读取；progress 只经公共入口读取。
  */
 export default function CourseHub() {
   const { t } = useTranslation();
   const location = useLocation();
+  const navigate = useNavigate();
+  const isMapView = new URLSearchParams(location.search).get('view') === 'map' || STAGE_HASH.test(location.hash);
   const { stages } = useAcademyLearningStages();
   const { completedLessons } = useAcademyProgressSnapshot();
   const basicsCompleted = useAcademyStore((s) => s.basicsProgress.completed);
@@ -49,30 +56,30 @@ export default function CourseHub() {
   const debugUnlocked = useDebugModeStore((s) => s.unlockAll);
 
   const model = useCourseHubModel({
-    t,
-    stages,
-    completedLessons,
-    basicsCompleted,
-    creditLevels,
-    activeVariant,
-    lessonAttempts,
-    academyProgress,
-    reviewItems,
-    theorySnapshot,
-    debugUnlocked,
+    t, stages, completedLessons, basicsCompleted, creditLevels, activeVariant,
+    lessonAttempts, academyProgress, reviewItems, theorySnapshot, debugUnlocked,
   });
+  const { guidance } = model;
+
+  // 推荐下一实战但没法给先读建议时，如实提示资料缺失，不改为第二个学习动作。
+  const relationNotice = useMemo<'unavailable' | 'unlinked' | undefined>(() => {
+    if (guidance.kind !== 'practice' || guidance.reason.kind !== 'nextLesson' || !guidance.targetId) return undefined;
+    if (!theoryKnown) return 'unavailable';
+    const read = getLessonRelations(activeVariant, guidance.targetId);
+    if (read.status === 'unavailable') return 'unavailable';
+    if (read.status !== 'ok' || !selectPrimaryAnchor(read.items)) return 'unlinked';
+    return undefined;
+  }, [guidance, theoryKnown, activeVariant]);
 
   // 枢纽是变体切换的唯一命令发出方：一次切换同时驱动策略与理论两院。
-  const handleVariantSelect = useCallback(
-    (variant: PokerVariant) => {
-      switchAcademyVariant(variant);
-      getTheoryDataSource()?.switchVariant?.(variant);
-    },
-    [switchAcademyVariant],
-  );
+  const handleVariantSelect = useCallback((variant: PokerVariant) => {
+    switchAcademyVariant(variant);
+    getTheoryDataSource()?.switchVariant?.(variant);
+  }, [switchAcademyVariant]);
+  const openMap = useCallback(() => navigate('/lesson?view=map'), [navigate]);
+  const backToTask = useCallback(() => navigate('/lesson'), [navigate]);
 
-  // 冷启动对齐：理论 store 变体可能落后于策略 canonical 变体，仅在两侧不一致时补一次；
-  // 对齐后理论快照会更新但 theoryKnown 仍为 true，依赖不变故不会回环。
+  // 冷启动对齐：理论 store 变体可能落后于策略 canonical 变体，仅在两侧不一致时补一次。
   useEffect(() => {
     if (!theoryKnown) return;
     const theory = getTheoryDataSource();
@@ -81,9 +88,9 @@ export default function CourseHub() {
     theory?.switchVariant?.(activeVariant);
   }, [activeVariant, theoryKnown]);
 
-  // 阶段锚点回位：#hub-stage-N（执行页/理论页返回枢纽）；短延迟等待阶段卡挂载
+  // 阶段锚点只在完整地图中生效：#hub-stage-N 回枢纽时首帧即地图，等待挂载后滚到该阶段。
   useEffect(() => {
-    if (!location.hash || stages.length === 0) return;
+    if (!isMapView || !location.hash || stages.length === 0) return;
     const id = location.hash.slice(1);
     if (!id) return;
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -94,10 +101,9 @@ export default function CourseHub() {
       });
     }, 50);
     return () => clearTimeout(timer);
-  }, [location.hash, stages.length]);
+  }, [isMapView, location.hash, stages.length]);
 
-  // 骨架不区分「加载中」与「加载失败」：阶段数据来自内存 store，同步可得，
-  // 若持续为空即为数据源未就绪，超时后给出可见出口而非永久骨架。
+  // 骨架不区分「加载中」与「加载失败」：阶段数据来自内存 store；持续为空时给出可退出出口。
   const [stagesTimedOut, setStagesTimedOut] = useState(false);
   useEffect(() => {
     if (stages.length > 0) {
@@ -110,13 +116,27 @@ export default function CourseHub() {
 
   if (stages.length === 0) {
     return stagesTimedOut ? (
-      <div className="py-16 text-center">
+      <div className="py-16 text-center" data-hub-state="unavailable">
         <SectionLabel as="h2" className="mb-2">
           {t('academy.courseHub.stagesUnavailable')}
         </SectionLabel>
         <p className="mx-auto max-w-md text-sm text-[var(--ivory-muted)]">
           {t('academy.courseHub.stagesUnavailableHint')}
         </p>
+        <p className="mx-auto mt-2 max-w-md text-xs text-[var(--ivory-muted)]">
+          {t('academy.courseHub.map.emptyHint')}
+        </p>
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+          <Button onClick={() => window.location.reload()} className="min-h-11">
+            {t('academy.courseHub.map.retry')}
+          </Button>
+          <Button asChild variant="outline" className="min-h-11">
+            <Link to="/academy">{t('academy.courseHub.map.academy')}</Link>
+          </Button>
+          <Button asChild variant="outline" className="min-h-11">
+            <Link to="/theory">{t('academy.courseHub.map.theory')}</Link>
+          </Button>
+        </div>
       </div>
     ) : (
       <div className="py-6"><PageSkeleton /></div>
@@ -124,26 +144,15 @@ export default function CourseHub() {
   }
 
   const {
-    localBranch,
-    summary,
-    currentStage,
-    hubStages,
-    completedLessonSet,
-    completedChapterSet,
-    nextAction,
-    chapterLabels,
-    lessonLabels,
-    drillLessonIds,
-    strategyMastery,
-    theoryMastery,
-    coverage,
-    secondary,
+    localBranch, summary, currentStage, hubStages, completedLessonSet, completedChapterSet,
+    chapterLabels, lessonLabels, drillLessonIds, strategyMastery, theoryMastery, coverage,
   } = model;
 
   return (
     <div className="h-full overflow-auto">
       <div className="py-4 space-y-5">
         <CourseHubHeader
+          compact={!isMapView}
           summary={summary}
           currentStage={currentStage}
           theoryKnown={theoryKnown}
@@ -151,37 +160,62 @@ export default function CourseHub() {
           activeVariant={activeVariant}
           variantSlot={<VariantToggle active={activeVariant} onSelect={handleVariantSelect} />}
         />
-        <NextActionCard action={nextAction} secondary={secondary ?? undefined} />
 
-        <section aria-labelledby="course-hub-path-title">
-          <SectionLabel as="h2" id="course-hub-path-title" className="mb-2">
-            {t('academy.courseHub.pathTitle')}
-          </SectionLabel>
-          <div className="space-y-3">
-            {hubStages.map((stage) => (
-              <CourseStageCard
-                key={stage.id}
-                stage={stage}
-                chapterLabels={chapterLabels}
-                lessonLabels={lessonLabels}
-                completedLessonIds={completedLessonSet}
-                completedChapterIds={completedChapterSet}
-                drillLessonIds={drillLessonIds}
-                variant={activeVariant}
-                nextLessonId={nextAction.kind === 'practice' ? nextAction.targetId : undefined}
-                showCheckStep={activeVariant === 'standard'}
-              />
-            ))}
+        {isMapView ? (
+          <>
+            <div className="flex flex-wrap items-center gap-3">
+              <Button variant="secondary" onClick={backToTask} className="min-h-11" data-hub-action="back-to-task">
+                <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+                {t('academy.courseHub.map.backToTask')}
+              </Button>
+              <p className="m-0 max-w-xl text-xs leading-relaxed text-[var(--ivory-muted)]">
+                {t('academy.courseHub.map.mapHint')}
+              </p>
+            </div>
+
+            <section aria-labelledby="course-hub-path-title">
+              <SectionLabel as="h2" id="course-hub-path-title" className="mb-2">
+                {t('academy.courseHub.pathTitle')}
+              </SectionLabel>
+              <div className="space-y-3">
+                {hubStages.map((stage) => (
+                  <CourseStageCard
+                    key={stage.id}
+                    stage={stage}
+                    chapterLabels={chapterLabels}
+                    lessonLabels={lessonLabels}
+                    completedLessonIds={completedLessonSet}
+                    completedChapterIds={completedChapterSet}
+                    drillLessonIds={drillLessonIds}
+                    variant={activeVariant}
+                    nextLessonId={guidance.kind === 'practice' ? guidance.targetId : undefined}
+                    showCheckStep={activeVariant === 'standard'}
+                  />
+                ))}
+              </div>
+            </section>
+
+            <CourseLocalBranchCard summary={localBranch} />
+            <CourseMasteryDualCard strategy={strategyMastery} theory={theoryMastery} />
+            <CourseCoverageCard {...coverage} />
+            <CourseHubCatalog />
+          </>
+        ) : (
+          <div className="space-y-4" data-hub-view="task">
+            <CourseGuidanceCard guidance={guidance} onOpenMap={openMap} relationNotice={relationNotice} />
+            <nav aria-label={t('academy.courseHub.map.exploreLabel')} className="flex flex-wrap items-center gap-2">
+              <span className="mr-1 text-xs text-[var(--ivory-muted)]">
+                {t('academy.courseHub.map.exploreTitle')}
+              </span>
+              <Button asChild variant="outline" className="min-h-11">
+                <Link to="/academy" data-hub-action="academy-map">{t('academy.courseHub.map.academy')}</Link>
+              </Button>
+              <Button asChild variant="outline" className="min-h-11">
+                <Link to="/theory" data-hub-action="theory-map">{t('academy.courseHub.map.theory')}</Link>
+              </Button>
+            </nav>
           </div>
-        </section>
-
-        <CourseLocalBranchCard summary={localBranch} />
-
-        <CourseMasteryDualCard strategy={strategyMastery} theory={theoryMastery} />
-
-        <CourseCoverageCard {...coverage} />
-
-        <CourseHubCatalog />
+        )}
       </div>
     </div>
   );
