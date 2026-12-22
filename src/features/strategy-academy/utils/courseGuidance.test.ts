@@ -20,9 +20,10 @@ beforeEach(async () => {
 afterEach(() => vi.restoreAllMocks());
 
 function stage(overrides: Partial<HubStage> = {}): HubStage {
+  const lessonIds = overrides.lessonIds ?? ['l1-basics'];
   return {
     id: 'journey-stage-1', index: 1, level: 1, titleKey: 'dashboard.path.stage1', subtitleKey: 'dashboard.path.stage1Sub',
-    lessonIds: ['l1-basics'], theoryChapterIds: ['t1-combinatorics'], basicsChapterIds: [], supplementalChapterIds: [],
+    lessonIds, nonExemptLessonIds: lessonIds, theoryChapterIds: ['t1-combinatorics'], basicsChapterIds: [], supplementalChapterIds: [],
     doneLessons: 0, totalLessons: 1, doneChapters: 0, totalChapters: 1,
     unlocked: true, current: true, complete: false, exempt: false, lockedChapterIds: [], theoryKnown: true, theoryUnavailable: false,
     ...overrides,
@@ -154,46 +155,122 @@ describe('buildCourseGuidance 优先级与回退', () => {
 });
 
 describe('buildCourseGuidance 先读建议与证据', () => {
-  it('下一实战无证据且主锚点可读未完成时为准备实战先读主章', () => {
-    const g = build();
-    expect(g).toMatchObject({ kind: 'concept', route: '/theory/chapter/t1-combinatorics', targetId: 't1-combinatorics', stageIndex: 1, completionKind: 'chapter' });
-    expect(g.reason).toEqual({ kind: 'preparePractice', chapterId: 't1-combinatorics', lessonId: 'l1-basics' });
+  const positionStage = () => stage({ lessonIds: ['l1-position'], theoryChapterIds: ['t3-position-value'] });
+
+  it('主锚点为 prerequisite 型且可读未完成时，为准备实战先读主章', () => {
+    const g = build({ stages: [positionStage()] });
+    expect(g).toMatchObject({ kind: 'concept', route: '/theory/chapter/t3-position-value', targetId: 't3-position-value', stageIndex: 1, completionKind: 'chapter' });
+    expect(g.reason).toEqual({ kind: 'preparePractice', chapterId: 't3-position-value', lessonId: 'l1-position' });
   });
 
-  it('章已完成、或该课有首次/重考试图、最高分或完成证据时直接实战', () => {
-    expect(build({ completedChapters: ['t1-combinatorics'] })).toMatchObject({ kind: 'practice', targetId: 'l1-basics', reason: { kind: 'nextLesson' } });
-    expect(build({ lessonAttempts: { 'l1-basics': { attempts: 1, firstScore: 20 } } })).toMatchObject({ kind: 'practice', targetId: 'l1-basics' });
-    expect(build({ quizScores: { 'l1-basics': 40 } })).toMatchObject({ kind: 'practice', targetId: 'l1-basics' });
-    expect(build({ completedLessons: ['l1-basics'], stages: [stage({ nextLessonId: 'l1-basics' })] })).toMatchObject({ kind: 'practice', targetId: 'l1-basics' });
+  it('l1-basics 主锚点仅为 application：不先读组合计数，直接推荐规则与牌型实战', () => {
+    const g = build();
+    expect(g).toMatchObject({ kind: 'practice', targetId: 'l1-basics', reason: { kind: 'nextLesson' } });
+    const read = relations.getLessonRelations('standard', 'l1-basics');
+    expect(read.status).toBe('ok');
+    if (read.status === 'ok') {
+      expect(read.items.find((item) => item.tier === 'primary')?.type).toBe('application');
+    }
+  });
+
+  it('章已完成、或该课有首次/重考成绩、最高分等练习证据时直接实战，不重复先读', () => {
+    const stages = [positionStage()];
+    expect(build({ stages, completedChapters: ['t3-position-value'] })).toMatchObject({ kind: 'practice', targetId: 'l1-position', reason: { kind: 'nextLesson' } });
+    expect(build({ stages, lessonAttempts: { 'l1-position': { attempts: 1, firstScore: 20 } } })).toMatchObject({ kind: 'practice', targetId: 'l1-position' });
+    expect(build({ stages, quizScores: { 'l1-position': 40 } })).toMatchObject({ kind: 'practice', targetId: 'l1-position' });
+  });
+
+  it('nextLessonId 指向已完成的课时也不再返回该实战，回落到未读章', () => {
+    const doneLesson = build({
+      stages: [stage({ lessonIds: ['l1-position'], theoryChapterIds: ['t3-position-value'], nextLessonId: 'l1-position' })],
+      completedLessons: ['l1-position'],
+    });
+    expect(doneLesson.kind).not.toBe('practice');
+    expect(doneLesson).toMatchObject({ kind: 'concept', targetId: 't3-position-value', reason: { kind: 'nextConcept' } });
   });
 
   it('theoryReady=false、主章不可访问、关系缺失时不猜锚点，直接推荐可访问实战', () => {
-    expect(build({ theoryReady: false }).kind).toBe('practice');
-    expect(build({ accessibleChapterIds: new Set<string>() }).kind).toBe('practice');
+    const stages = [positionStage()];
+    expect(build({ stages, theoryReady: false }).kind).toBe('practice');
+    expect(build({ stages, accessibleChapterIds: new Set<string>() }).kind).toBe('practice');
     for (const status of ['unavailable', 'empty', 'not-found'] as const) {
       relations.getLessonRelations.mockReturnValueOnce({ status, variant: 'standard', items: [] });
-      expect(build()).toMatchObject({ kind: 'practice', targetId: 'l1-basics' });
+      expect(build({ stages })).toMatchObject({ kind: 'practice', targetId: 'l1-position' });
     }
     // 关系 ok 但只有补充锚点（无 primary）也不猜
     relations.getLessonRelations.mockReturnValueOnce({
-      status: 'ok', variant: 'standard', items: [{ variant: 'standard', chapterId: 't1-sixmax-table', lessonId: 'l1-basics', type: 'application', tier: 'supplementary', rationaleKey: 'relation.rationale.application', source: 'lesson-meta', isPrimary: false, typeKey: 'relation.types.application' }],
+      status: 'ok', variant: 'standard', items: [{ variant: 'standard', chapterId: 't1-sixmax-table', lessonId: 'l1-position', type: 'application', tier: 'supplementary', rationaleKey: 'relation.rationale.application', source: 'lesson-meta', isPrimary: false, typeKey: 'relation.types.application' }],
     });
-    expect(build().kind).toBe('practice');
+    expect(build({ stages }).kind).toBe('practice');
   });
 
   it('先读只影响推荐，不参与可访问课时的判定', () => {
-    const stages = [{ id: 's1', level: 1, lessonIds: ['l1-basics'], theoryChapterIds: ['t1-combinatorics'] }];
+    const stages = [{ id: 's1', level: 1, lessonIds: ['l1-position'], theoryChapterIds: ['t3-position-value'] }];
     const progress = { basicsCompleted: true, completedLessons: [] as string[] };
     const before = [...getAccessibleLessonIds(stages, progress, 'standard')];
-    const g = build();
+    const g = build({ stages: [positionStage()] });
     expect(g.kind).toBe('concept');
+    expect(g.reason.kind).toBe('preparePractice');
     expect([...getAccessibleLessonIds(stages, progress, 'standard')]).toEqual(before);
-    expect(before).toContain('l1-basics');
+    expect(before).toContain('l1-position');
   });
 
   it('跨变体：short-deck 主章不属于 standard 时直接实战，不回退 standard 锚点', () => {
     const g = build({ variant: 'short-deck', stages: [stage({ lessonIds: ['l1sd-combinatorics'], theoryChapterIds: ['t1sd-combinatorics'] })] });
     expect(g).toMatchObject({ kind: 'practice', targetId: 'l1sd-combinatorics' });
     expect(g.reason).toEqual({ kind: 'nextLesson' });
+  });
+});
+
+describe('buildCourseGuidance 可访问性与弱项范围', () => {
+  it('弱实战跳过已完成、不可访问与免修课时', () => {
+    const stages = [stage({ lessonIds: ['l1-basics', 'l1-position'], theoryChapterIds: ['t3-position-value'] })];
+    const lessonScores = { 'l1-basics': 20, 'l1-position': 40 };
+    expect(build({ stages, lessonScores, completedLessons: ['l1-basics'] })).toMatchObject({
+      kind: 'practice', targetId: 'l1-position', reason: { kind: 'weakLesson', score: 40 },
+    });
+    expect(build({ stages, lessonScores, accessibleLessonIds: new Set(['l1-basics']) })).toMatchObject({
+      kind: 'practice', targetId: 'l1-basics', reason: { kind: 'weakLesson', score: 20 },
+    });
+    expect(build({
+      stages: [stage({ lessonIds: ['l1-basics', 'l1-position'], theoryChapterIds: ['t3-position-value'], nonExemptLessonIds: ['l1-position'] })],
+      lessonScores,
+    })).toMatchObject({
+      kind: 'practice', targetId: 'l1-position', reason: { kind: 'weakLesson', score: 40 },
+    });
+    const allDone = build({
+      stages, lessonScores, completedLessons: ['l1-basics', 'l1-position'], completedChapters: ['t3-position-value'],
+    });
+    expect(allDone.kind).toBe('done');
+  });
+
+  it('弱概念跳过已完成与不可访问章', () => {
+    const stages = [stage({ lessonIds: ['l1-basics'], theoryChapterIds: ['t1-combinatorics', 't3-position-value'] })];
+    const conceptScores = { 't1-combinatorics': 20, 't3-position-value': 30 };
+    expect(build({ stages, conceptScores, completedChapters: ['t1-combinatorics'] })).toMatchObject({
+      kind: 'concept', targetId: 't3-position-value', reason: { kind: 'weakConcept', score: 30 },
+    });
+    expect(build({ stages, conceptScores, accessibleChapterIds: new Set(['t3-position-value']) })).toMatchObject({
+      kind: 'concept', targetId: 't3-position-value', reason: { kind: 'weakConcept', score: 30 },
+    });
+  });
+
+  it('下一实战只在非免修、可访问且未完成的课时中选取', () => {
+    const stages = [stage({ lessonIds: ['l1-basics', 'l1-position'], theoryChapterIds: ['t3-position-value'], nextLessonId: 'l1-basics' })];
+    expect(build({ stages, completedLessons: ['l1-basics'], completedChapters: ['t3-position-value'] })).toMatchObject({
+      kind: 'practice', targetId: 'l1-position', reason: { kind: 'nextLesson' },
+    });
+    expect(build({ stages, accessibleLessonIds: new Set(['l1-position']), completedChapters: ['t3-position-value'] })).toMatchObject({
+      kind: 'practice', targetId: 'l1-position', reason: { kind: 'nextLesson' },
+    });
+    expect(build({
+      stages: [stage({ lessonIds: ['l1-basics', 'l1-position'], theoryChapterIds: ['t3-position-value'], nonExemptLessonIds: ['l1-position'], nextLessonId: 'l1-basics' })],
+      completedChapters: ['t3-position-value'],
+    })).toMatchObject({
+      kind: 'practice', targetId: 'l1-position', reason: { kind: 'nextLesson' },
+    });
+    expect(build({ stages, accessibleLessonIds: new Set<string>(), completedChapters: ['t3-position-value'] })).toMatchObject({
+      kind: 'done', reason: { kind: 'allDone' },
+    });
   });
 });

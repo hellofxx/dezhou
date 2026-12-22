@@ -19,6 +19,8 @@ export interface HubStage {
   titleKey: string;
   subtitleKey: string;
   lessonIds: readonly string[];
+  /** 非免修条目的课时有序并集（免修 Level 的课不作为推荐/弱项候选） */
+  nonExemptLessonIds: readonly string[];
   theoryChapterIds: readonly string[];
   /** 未锚定的基础层章节：常驻展示，不进折叠的补充阅读 */
   basicsChapterIds: readonly string[];
@@ -110,6 +112,9 @@ export function buildHubStages({
     const index = stageIndex(stage.id, order + 1);
     const stageIdx = index - 1;
     const members = memberByGroup.get(journeyGroupIndex(stage.level)) ?? [];
+    const nonExemptLessonIds = members
+      .filter((entry) => !isCredited(entry))
+      .flatMap((entry) => entry.lessonIds);
     const theoryChapterIds = orderByCatalog(stage.theoryChapterIds, catalogOrder);
     // 变体课程从 L3 起时四段中没有第 1 段：首个学习段承接更早理论段的基础章，避免 T1 基础章丢失。
     const extras = theoryUnavailable
@@ -164,6 +169,7 @@ export function buildHubStages({
       titleKey: STAGE_META[index - 1]?.titleKey ?? STAGE_META[0].titleKey,
       subtitleKey: STAGE_META[index - 1]?.subtitleKey ?? STAGE_META[0].subtitleKey,
       lessonIds: stage.lessonIds,
+      nonExemptLessonIds,
       theoryChapterIds,
       basicsChapterIds,
       supplementalChapterIds,

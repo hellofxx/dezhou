@@ -4,6 +4,13 @@ import { createRoot, type Root } from 'react-dom/client';
 import { registerTheoryDataSource } from '@/shared/stores/theoryDataSourceRegistry';
 import type { TheoryChapterIndexEntry, TheoryDataSource, TheoryLearningSnapshot } from '@/shared/types/theoryDataSource';
 import { useProgressStore } from '@/features/progress/store';
+const relationMock = vi.hoisted(() => ({
+  getLessonRelations: vi.fn<typeof import('@/shared/utils/courseRelationGraph').getLessonRelations>(),
+}));
+vi.mock('@/shared/utils/courseRelationGraph', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/shared/utils/courseRelationGraph')>();
+  return { ...actual, getLessonRelations: relationMock.getLessonRelations };
+});
 import CourseDoneView from './CourseDoneView';
 import type { LearningTrack } from '../types';
 
@@ -34,7 +41,10 @@ describe('CourseDoneView 关系回链与检查点门禁', () => {
   let accessibleChapters: Set<string>;
   let isCheckpointUnlocked: (levelId: string, completed: readonly string[]) => boolean;
 
-  beforeEach(() => {
+  beforeEach(async () => {
+    const actual = await vi.importActual<typeof import('@/shared/utils/courseRelationGraph')>('@/shared/utils/courseRelationGraph');
+    relationMock.getLessonRelations.mockReset();
+    relationMock.getLessonRelations.mockImplementation(actual.getLessonRelations);
     snapshot = { completedChapters: [], chapterAttempts: {}, quizScores: {} };
     accessibleChapters = new Set(CHAPTERS.map((chapter) => chapter.chapterId));
     isCheckpointUnlocked = vi.fn(
@@ -92,6 +102,18 @@ describe('CourseDoneView 关系回链与检查点门禁', () => {
     expect(onNavigateTheory).toHaveBeenCalledWith('/theory/chapter/t3-position-value');
     expect(JSON.stringify(useProgressStore.getState())).toBe(progressBefore);
     expect(snapshot).toEqual({ completedChapters: [], chapterAttempts: {}, quizScores: {} });
+  });
+
+  it('关系存在但没有主锚点时展示全部补充项，不误报未关联', async () => {
+    const actual = await vi.importActual<typeof import('@/shared/utils/courseRelationGraph')>('@/shared/utils/courseRelationGraph');
+    const read = actual.getLessonRelations('standard', 'l1-position');
+    if (read.status !== 'ok') throw new Error('fixture relation missing');
+    relationMock.getLessonRelations.mockReturnValue({ ...read, primaryId: undefined });
+    act(() => root.render(<CourseDoneView {...baseProps} lessonId="l1-position" onNavigateTheory={() => {}} />));
+    expect(relationButtons()).toHaveLength(read.items.length);
+    expect(container.textContent).toContain('位置价值的来源');
+    expect(container.textContent).not.toContain('还没有推荐的学习关联');
+    expect(isCheckpointUnlocked).not.toHaveBeenCalled();
   });
 
   it('未关联课时显示提示，且不渲染任何理论章或检查点入口', () => {

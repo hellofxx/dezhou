@@ -29,7 +29,7 @@ export default function CourseConceptRail({
   let emptyMessage: string | undefined;
   if (read.status === 'unavailable' || read.status === 'not-found') {
     emptyMessage = t('academy.relation.unavailable');
-  } else if (read.status === 'empty' || !read.primaryId) {
+  } else if (read.status === 'empty') {
     emptyMessage = t('academy.relation.unlinked');
   }
 

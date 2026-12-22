@@ -2,7 +2,7 @@ import type { CourseRelation } from '@/shared/types/courseRelation';
 
 /** standard 变体的规范学习关系（由旧映射并集迁移；表序即人工编排顺序，禁止运行时重排）。 */
 export const STANDARD_COURSE_RELATIONS: readonly CourseRelation[] = [
-  {"variant":"standard","chapterId":"t1-combinatorics","lessonId":"l1-basics","type":"prerequisite","tier":"primary","rationaleKey":"relation.rationale.prerequisite","source":"lesson-meta"},
+  {"variant":"standard","chapterId":"t1-combinatorics","lessonId":"l1-basics","type":"application","tier":"primary","rationaleKey":"relation.rationale.application","source":"both"},
   {"variant":"standard","chapterId":"t3-position-value","lessonId":"l1-position","type":"prerequisite","tier":"primary","rationaleKey":"relation.rationale.prerequisite","source":"both"},
   {"variant":"standard","chapterId":"t1-sixmax-table","lessonId":"l1-position","type":"application","tier":"supplementary","rationaleKey":"relation.rationale.application","source":"both"},
   {"variant":"standard","chapterId":"t1-combinatorics","lessonId":"l1-hand-selection","type":"prerequisite","tier":"primary","rationaleKey":"relation.rationale.prerequisite","source":"both"},

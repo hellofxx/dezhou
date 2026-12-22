@@ -14,6 +14,13 @@ import { getLessonMeta } from '../data/lessonMeta';
 
 /** Level 条目 → 学习段；id 缺省时兜底 `l<level>`（与 academyMeta 的同口径兜底一致） */
 export function toLearningStage(level: LevelSummary): AcademyLearningStage {
+  const lessons = getCoreLevelLessons(level);
+  const lessonPrerequisites: Record<string, readonly string[]> = {};
+  for (const lesson of lessons) {
+    if (lesson.prerequisites && lesson.prerequisites.length > 0) {
+      lessonPrerequisites[lesson.id] = lesson.prerequisites;
+    }
+  }
   return {
     id: level.id ?? `l${level.level}`,
     level: level.level,
@@ -22,7 +29,8 @@ export function toLearningStage(level: LevelSummary): AcademyLearningStage {
     icon: level.icon,
     unlockRequirement: level.unlockRequirement,
     prerequisiteStageIds: level.prerequisiteLevelIds ?? [],
-    lessonIds: getCoreLevelLessons(level).map((lesson) => lesson.id),
+    lessonIds: lessons.map((lesson) => lesson.id),
+    ...(Object.keys(lessonPrerequisites).length > 0 ? { lessonPrerequisites } : {}),
     theoryChapterIds: [
       ...new Set(
         level.lessons.flatMap((lesson) => getLessonMeta(lesson.id).theoryAnchors),

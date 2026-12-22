@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import CourseGuidanceCard from './CourseGuidanceCard';
+import { resolveCourseBack } from '@/shared/utils/courseBack';
 import type { CourseGuidance } from '../../utils/courseGuidance';
 import { findLessonSummaryById } from '../../utils/academyMeta';
 
@@ -55,7 +56,7 @@ describe('CourseGuidanceCard 唯一学习任务', () => {
     expect(container.textContent).not.toContain('undefined');
   });
 
-  it('主 CTA 携带所属阶段来源，完成 / 复习类型使用同一 reason 的数值', () => {
+  it('主 CTA 携带来源任务卡（不带阶段序号，返回回任务视图而非展开地图），完成 / 复习类型使用同一 reason 的数值', () => {
     const review = guidance({
       kind: 'review', id: 'hub-review-theory', route: '/theory/review',
       reason: { kind: 'reviewTheory', count: 7 }, completionKind: 'review', stageIndex: undefined, targetId: undefined,
@@ -75,8 +76,27 @@ describe('CourseGuidanceCard 唯一学习任务', () => {
     );
     fireEvent.click(stateView.container.querySelector('[data-hub-action="next"]')!);
     expect(JSON.parse(stateView.getByTestId('location').textContent ?? '{}')).toEqual({
-      path: '/lesson/l1-basics', state: { courseFrom: { source: 'hub', stageIndex: 1 } },
+      path: '/lesson/l1-basics', state: { courseFrom: { source: 'hub' } },
     });
+  });
+
+  it('先读建议等带 stageIndex 的任务从默认任务卡进入后，返回解析仍回 /lesson 默认任务视图', () => {
+    const item = guidance({
+      kind: 'concept', id: 'hub-prepare-t1-combinatorics', route: '/theory/chapter/t1-combinatorics',
+      reason: { kind: 'preparePractice', chapterId: 't1-combinatorics', lessonId: 'l1-basics' },
+      completionKind: 'chapter', chapterId: 't1-combinatorics', targetId: 't1-combinatorics', stageIndex: 2,
+    });
+    render(
+      <MemoryRouter initialEntries={['/lesson']}>
+        <CourseGuidanceCard guidance={item} onOpenMap={() => {}} />
+        <LocationProbe />
+      </MemoryRouter>,
+    );
+    fireEvent.click(document.querySelector('[data-hub-action="next"]')!);
+    const raw = document.querySelector('[data-testid="location"]')?.textContent ?? '{}';
+    const parsed = JSON.parse(raw);
+    expect(parsed.state).toEqual({ courseFrom: { source: 'hub' } });
+    expect(resolveCourseBack(parsed.state)).toEqual({ to: '/lesson', labelKey: 'nav.backToCourseHub' });
   });
 
   it('弱概念 / 弱实战显示真实首考成绩与阈值；0 分也不能当成没有成绩', () => {

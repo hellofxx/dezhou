@@ -7,6 +7,7 @@ import type { ReviewItem } from '@/shared/utils/spacedRepetition';
 import { getTheoryDataSource } from '@/shared/stores/theoryDataSourceRegistry';
 import { getTodayReviewItems } from '@/features/progress';
 import { isTheoryReviewItem } from '@/shared/utils/academySrs';
+import { getAccessibleLessonIds } from '@/shared/utils/courseRelationAccess';
 import { summarizeMastery } from '../utils/academyMastery';
 import { findLessonSummaryById } from '../utils/academyMeta';
 import { buildHubStages, summarizeHubProgress } from '../utils/hubStages';
@@ -113,6 +114,16 @@ export function useCourseHubModel({
     () => accessibleChapterIds ?? new Set(hubStages.flatMap((stage) => stage.theoryChapterIds)),
     [accessibleChapterIds, hubStages],
   );
+  const accessibleLessonIds = useMemo(
+    () =>
+      getAccessibleLessonIds(
+        stages,
+        { basicsCompleted, completedLessons, creditLevels },
+        activeVariant,
+        { debugUnlocked },
+      ),
+    [stages, basicsCompleted, completedLessons, creditLevels, activeVariant, debugUnlocked],
+  );
   const strategyScores = useMemo(() => {
     const ids = [...new Set(hubStages.flatMap((stage) => stage.lessonIds))].filter(
       (id) => findLessonSummaryById(id)?.type !== 'drill',
@@ -136,6 +147,7 @@ export function useCourseHubModel({
         theoryReady: theoryKnown,
         basicsCompleted,
         accessibleChapterIds: accessibleForNext,
+        accessibleLessonIds,
         lessonAttempts,
         quizScores: academyProgress.quizScores,
       }),
@@ -150,6 +162,7 @@ export function useCourseHubModel({
       theoryKnown,
       basicsCompleted,
       accessibleForNext,
+      accessibleLessonIds,
       lessonAttempts,
       academyProgress.quizScores,
     ],
@@ -169,9 +182,12 @@ export function useCourseHubModel({
   const lessonLabels = useMemo(() => {
     const ids = new Set(hubStages.flatMap((stage) => stage.lessonIds));
     return Object.fromEntries(
-      [...ids].map((id) => [id, findLessonSummaryById(id)?.title ?? id]),
+      [...ids].map((id) => [
+        id,
+        t(`academy.lessonTitle.${id}`, { defaultValue: findLessonSummaryById(id)?.title ?? id }),
+      ]),
     );
-  }, [hubStages]);
+  }, [hubStages, t]);
   const drillLessonIds = useMemo(
     () =>
       new Set(
@@ -245,6 +261,8 @@ export function useCourseHubModel({
     summary,
     currentStage,
     hubStages,
+    accessibleChapterIds,
+    accessibleLessonIds,
     completedLessonSet,
     completedChapterSet,
     guidance,

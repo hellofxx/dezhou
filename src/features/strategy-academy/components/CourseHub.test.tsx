@@ -119,7 +119,7 @@ describe('CourseHub 默认任务视图', () => {
     const { container } = renderHub();
     expect(container.querySelector('[data-hub-view="task"]')).toBeTruthy();
     expect(container.querySelectorAll('[data-hub-guidance]')).toHaveLength(1);
-    expect(container.querySelector('[data-hub-guidance="concept"]')).toBeTruthy();
+    expect(container.querySelector('[data-hub-guidance="practice"]')).toBeTruthy();
     expect(container.querySelectorAll('[data-hub-action="next"]')).toHaveLength(1);
     expect(container.querySelector('[data-hub-action="secondary"]')).toBeNull();
     expect(container.querySelector('#hub-stage-1')).toBeNull();
@@ -132,25 +132,30 @@ describe('CourseHub 默认任务视图', () => {
     expect(container.querySelector('[data-hub-action="open-map"]')!.textContent).toContain('查看完整课程地图');
   });
 
-  it('首个任务先建议先读主锚点，章已完成且有证据后才直接推荐实战，目标不变', () => {
+  it('新学员首个任务直接指向 l1-basics 实战（application 主锚点不作先读任务）', () => {
     const first = renderHub();
-    const firstTarget = first.container.querySelector('[data-hub-guidance]')!.getAttribute('data-hub-target');
-    expect(firstTarget).toBe('t1-combinatorics');
-    expect(first.container.querySelector('[data-hub-action="next"]')!.getAttribute('href')).toBe('/theory/chapter/t1-combinatorics');
+    expect(first.container.querySelector('[data-hub-guidance="practice"]')).toBeTruthy();
+    expect(first.container.querySelector('[data-hub-guidance]')!.getAttribute('data-hub-target')).toBe('l1-basics');
+    expect(first.container.querySelector('[data-hub-action="next"]')!.getAttribute('href')).toBe('/lesson/l1-basics');
     first.unmount();
     completePrimaryConcepts();
-    const second = renderHub();
-    expect(second.container.querySelector('[data-hub-guidance="practice"]')).toBeTruthy();
-    expect(second.container.querySelector('[data-hub-action="next"]')!.getAttribute('href')).toBe('/lesson/l1-basics');
-    expect(second.container.querySelectorAll('[data-hub-action="next"]')).toHaveLength(1);
+    ACADEMY_PROGRESS.completedLessons = ['l1-basics'];
+    try {
+      const second = renderHub();
+      expect(second.container.querySelector('[data-hub-guidance="practice"]')).toBeTruthy();
+      expect(second.container.querySelector('[data-hub-action="next"]')!.getAttribute('href')).toBe('/lesson/l5-bankroll');
+      expect(second.container.querySelectorAll('[data-hub-action="next"]')).toHaveLength(1);
+    } finally {
+      ACADEMY_PROGRESS.completedLessons.length = 0;
+    }
   });
 
-  it('下一步 CTA 携带所属阶段序号', () => {
+  it('下一步 CTA 只携带 hub 任务卡来源（不带阶段序号），返回仍落回默认任务视图', () => {
     completePrimaryConcepts();
     const { container } = renderHubWithProbe();
     fireEvent.click(container.querySelector('[data-hub-action="next"]')!);
     expect(JSON.parse(screen.getByTestId('location').textContent ?? '{}')).toMatchObject({
-      path: '/lesson/l1-basics', state: { courseFrom: { source: 'hub', stageIndex: 1 } },
+      path: '/lesson/l1-basics', state: { courseFrom: { source: 'hub' } },
     });
   });
 
@@ -200,6 +205,22 @@ describe('CourseHub 默认任务视图', () => {
     expect(container.querySelector('[data-hub-guidance="practice"]')).toBeTruthy();
     expect(container.querySelector('[data-hub-action="next"]')!.getAttribute('href')).toBe('/lesson/l1-basics');
     expect(container.querySelector('[data-hub-relation-notice]')!.textContent).toContain('学习关联资料暂不可用');
+  });
+
+  it('关系存在但只有补充关系时仍推下一实战，不误报未关联', () => {
+    relationMock.getLessonRelations.mockReturnValue({
+      status: 'ok',
+      variant: 'standard',
+      items: [{
+        variant: 'standard', chapterId: 't1-combinatorics', lessonId: 'l1-basics',
+        type: 'extension', tier: 'supplementary', rationaleKey: 'relation.rationale.extension',
+        source: 'both', isPrimary: false, typeKey: 'relation.types.extension',
+      }],
+    });
+    const { container } = renderHub();
+    expect(container.querySelector('[data-hub-guidance="practice"]')).toBeTruthy();
+    expect(container.querySelector('[data-hub-action="next"]')!.getAttribute('href')).toBe('/lesson/l1-basics');
+    expect(container.querySelector('[data-hub-relation-notice]')).toBeNull();
   });
 
   it('当前路线全部完成时如实说明，不给假 CTA，仍可打开完整地图', () => {
@@ -310,15 +331,21 @@ describe('CourseHub 按需完整地图', () => {
 
   it('短牌没有理论锚点时地图显示概念待补充，实战仍在且不呈自查步骤', () => {
     const original = STAGES.map((item) => item.theoryChapterIds);
+    const originalLessons = STAGES.map((item) => item.lessonIds);
     STAGES.forEach((item) => { item.theoryChapterIds = []; });
+    STAGES[0]!.lessonIds = ['l1sd-basics'];
+    STAGES[1]!.lessonIds = ['l5sd-bankroll'];
     setBasics(true, 'short-deck');
     try {
       const { container } = renderHub('/lesson?view=map');
       expect(screen.getAllByText(/概念关联待补充/).length).toBeGreaterThan(0);
-      expect(container.querySelector('#hub-stage-1 a[href="/lesson/l1-basics"]')).toBeTruthy();
+      expect(container.querySelector('#hub-stage-1 a[href="/lesson/l1sd-basics"]')).toBeTruthy();
       expect(container.querySelector('a[href="/academy#assessment"]')).toBeNull();
     } finally {
-      STAGES.forEach((item, index) => { item.theoryChapterIds = original[index] ?? []; });
+      STAGES.forEach((item, index) => {
+        item.theoryChapterIds = original[index] ?? [];
+        item.lessonIds = originalLessons[index] ?? [];
+      });
     }
   });
 });

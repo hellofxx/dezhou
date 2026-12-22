@@ -18,6 +18,9 @@ interface CourseStageCardProps {
   drillLessonIds: ReadonlySet<string>;
   variant?: PokerVariant;
   nextLessonId?: string;
+  /** 真实可访问性（含门禁与课时先修）；缺省时地图不额外加锁 */
+  accessibleChapterIds?: ReadonlySet<string>;
+  accessibleLessonIds?: ReadonlySet<string>;
   /** 闭环步骤③（自查）仅标准变体显示，链接实战地图评估区锚点 */
   showCheckStep?: boolean;
 }
@@ -41,12 +44,17 @@ export default function CourseStageCard({
   drillLessonIds,
   variant = 'standard',
   nextLessonId,
+  accessibleChapterIds,
+  accessibleLessonIds,
   showCheckStep = false,
 }: CourseStageCardProps) {
   const { t } = useTranslation();
   const doneLessons = new Set(stage.lessonIds.filter((id) => completedLessonIds.has(id)));
   const doneChapters = new Set(stage.theoryChapterIds.filter((id) => completedChapterIds.has(id)));
   const lockedChapterIds = new Set(stage.lockedChapterIds);
+  const lockedLessonIds = accessibleLessonIds
+    ? new Set(stage.lessonIds.filter((id) => !accessibleLessonIds.has(id)))
+    : undefined;
   const chapterChip = (id: string) => {
     const locked = lockedChapterIds.has(id);
     const content = (
@@ -150,6 +158,8 @@ export default function CourseStageCard({
           known={stage.theoryKnown}
           stageIndex={stage.index}
           lockedIds={lockedChapterIds}
+          accessibleChapterIds={accessibleChapterIds}
+          accessibleLessonIds={accessibleLessonIds}
         />
         <StageLane
           mode="practice"
@@ -167,6 +177,9 @@ export default function CourseStageCard({
           nextId={nextLessonId}
           drillIds={drillLessonIds}
           stageIndex={stage.index}
+          lockedIds={lockedLessonIds}
+          accessibleChapterIds={accessibleChapterIds}
+          accessibleLessonIds={accessibleLessonIds}
         />
       </div>
 

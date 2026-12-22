@@ -31,7 +31,8 @@ export default function CourseGuidanceCard({ guidance, onOpenMap, relationNotice
   const titleId = useId();
   const reason = guidance.reason;
   const hasAction = guidance.kind !== 'blocked' && guidance.kind !== 'done';
-  const linkState = hubFrom(guidance.stageIndex);
+  // 任务卡来自默认首页（非地图）：不带 stageIndex，返回时回 /lesson 任务视图而非完整地图。
+  const linkState = hubFrom();
   return (
     <section
       className="panel relative overflow-hidden"

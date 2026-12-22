@@ -8,13 +8,15 @@ import type { PokerVariant } from '@/shared/types/elo';
 afterEach(() => cleanup());
 
 function makeStage(overrides: Partial<HubStage> = {}): HubStage {
+  const lessonIds = overrides.lessonIds ?? ['l1-basics'];
   return {
     id: 'journey-stage-1',
     index: 1,
     level: 1,
     titleKey: 'dashboard.path.stage1',
     subtitleKey: 'dashboard.path.stage1Sub',
-    lessonIds: ['l1-basics'],
+    lessonIds,
+    nonExemptLessonIds: lessonIds,
     theoryChapterIds: ['t1-combinatorics'],
     basicsChapterIds: [],
     supplementalChapterIds: [],
@@ -117,8 +119,8 @@ describe('CourseStageCard 学习闭环呈现', () => {
       '/lesson/unknown-lesson',
     ]);
     expect(practice.textContent).toContain('组合数学基础');
-    expect(practice.textContent).toContain('建议先读');
-    expect(practice.textContent).toContain('先读这一章，了解决策背后的原理');
+    expect(practice.textContent).toContain('结合实战');
+    expect(practice.textContent).toContain('把这一章的原理放进具体牌局');
     expect(practice.textContent).toContain('还没有推荐的学习关联');
     expect(practice.textContent).not.toContain('undefined');
   });
@@ -195,10 +197,13 @@ describe('CourseStageCard 学习闭环呈现', () => {
       '/lesson/l1-hand-selection',
       '/lesson/drill-hand-ranking',
     ]);
-    expect(exits[0]!.textContent).toContain('主要对应');
-    expect(exits[0]!.textContent).toContain('读完后可练：基础导入 · 建议先读');
-    expect(exits[1]!.textContent).toContain('读完后可练：起手牌选择 · 建议先读');
-    expect(exits.every((link) => link.textContent?.includes('建议先读'))).toBe(true);
+    const rows = exits.map((link) => link.closest('li')!.textContent ?? '');
+    expect(rows[0]).toContain('主要对应');
+    expect(rows[0]).toContain('基础导入');
+    expect(rows[0]).toContain('结合实战');
+    expect(rows[1]).toContain('起手牌选择');
+    expect(rows[1]).toContain('建议先读');
+    expect(exits.every((link) => !link.textContent?.includes('读完后可练'))).toBe(true);
   });
 
   it('从概念章进入实践课的链接保留 hubFrom 阶段来源', () => {
@@ -217,7 +222,8 @@ describe('CourseStageCard 学习闭环呈现', () => {
         </Routes>
       </MemoryRouter>,
     );
-    fireEvent.click(screen.getByRole('link', { name: /读完后可练：基础导入/ }));
+    const theory = document.querySelector<HTMLElement>('[data-hub-lane="theory"]')!;
+    fireEvent.click(theory.querySelector('a[href="/lesson/l1-basics"]')!);
     expect(screen.getByTestId('location').textContent).toBe(
       '/lesson/l1-basics|{"courseFrom":{"source":"hub","stageIndex":1}}',
     );

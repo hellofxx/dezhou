@@ -66,6 +66,18 @@ describe('CourseConceptRail 本课概念回链', () => {
     expect(container.textContent).not.toContain('必须先读');
   });
 
+  it('关系存在但没有主锚点时展示全部补充项，不误报未关联', async () => {
+    const actual = await vi.importActual<typeof import('@/shared/utils/courseRelationGraph')>('@/shared/utils/courseRelationGraph');
+    const read = actual.getLessonRelations('standard', 'l1-position');
+    if (read.status !== 'ok') throw new Error('fixture relation missing');
+    relationMock.getLessonRelations.mockReturnValue({ ...read, primaryId: undefined });
+    act(() => root.render(<CourseConceptRail lessonId="l1-position" onNavigate={() => {}} />));
+    expect(relationButtons()).toHaveLength(read.items.length);
+    expect(container.textContent).toContain('位置价值的来源');
+    expect(container.textContent).not.toContain('还没有推荐的学习关联');
+    expect(container.textContent).not.toContain('学习关联资料暂不可用');
+  });
+
   it('没有关系时明确显示「还没有推荐的学习关联」，不渲染假入口', () => {
     act(() => root.render(<CourseConceptRail lessonId="l1-unknown-relation" onNavigate={() => {}} />));
     expect(container.textContent).toContain('本课概念');

@@ -16,6 +16,8 @@ import { buildCourseGuidance } from '@/features/strategy-academy/utils/courseGui
 import { resolveTrackNextLesson } from '@/features/strategy-academy/utils/trackMeta';
 import { getLessonRelations, selectPrimaryAnchor } from '@/shared/utils/courseRelationGraph';
 import { getAccessibleLessonIds } from '@/shared/utils/courseRelationAccess';
+import { ACADEMY_MASTERY_THRESHOLDS } from '@/features/strategy-academy/utils/academyMastery';
+import type { LessonAttemptRecord } from '@/features/strategy-academy/types';
 import {
   getCoreChaptersOfLevel,
   getLevelSummariesByVariant as getTheoryLevels,
@@ -65,7 +67,28 @@ const CHAPTER_CASES: string[][] = [
   theoryLevels.slice(0, 4).flatMap((level) => getCoreChaptersOfLevel(level).map((chapter) => chapter.id)),
 ];
 
-const STATE_CASES: { basicsCompleted: boolean; completedLessons: string[]; creditLevels?: string[] }[] = [
+interface GuardState {
+  basicsCompleted: boolean;
+  completedLessons: string[];
+  creditLevels?: string[];
+  lessonAttempts?: Record<string, LessonAttemptRecord>;
+  quizScores?: Record<string, number>;
+  conceptScores?: Record<string, number>;
+}
+
+function attemptRecord(firstScore: number): LessonAttemptRecord {
+  return {
+    attempts: 1,
+    firstScore,
+    firstCorrect: firstScore,
+    firstTotal: 100,
+    bestScore: firstScore,
+    lastScore: firstScore,
+    lastAt: 1_700_000_000_000,
+  };
+}
+
+const STATE_CASES: GuardState[] = [
   { basicsCompleted: false, completedLessons: [] },
   { basicsCompleted: true, completedLessons: [] },
   ...LEVEL_PREFIXES.map((ids) => ({
@@ -78,6 +101,20 @@ const STATE_CASES: { basicsCompleted: boolean; completedLessons: string[]; credi
     completedLessons: completedForLevelIds(standardLevels.map((level) => level.id ?? String(level.level))),
     creditLevels: ['l1', 'l2', 'l3', 'l4a'],
   },
+  // 部分完成：只完成 L1 第一课，下一课 l1-position 的 prerequisite 主章尚未读。
+  { basicsCompleted: true, completedLessons: ['l1-basics'] },
+  // L2 部分完成：l2-3bet-basics 未完成时，依赖它的 l2-4bet-strategy / l2-squeeze 仍不可访问。
+  { basicsCompleted: true, completedLessons: [...completedForLevelIds(['l1']), 'l2-raise-sizing'] },
+  // 已有 lessonAttempts（低首考）但未完成：合法落到 weakLesson，而非 preparePractice。
+  { basicsCompleted: true, completedLessons: [], lessonAttempts: { 'l1-basics': attemptRecord(40) } },
+  // 只有 quizScores 记录未完成：同样属于练习证据。
+  { basicsCompleted: true, completedLessons: [], quizScores: { 'l1-basics': 40 } },
+  // 已完成但首考低分：不再被 weakLesson 重复推荐（交给复习承接）。
+  { basicsCompleted: true, completedLessons: ['l1-basics'], lessonAttempts: { 'l1-basics': attemptRecord(30) } },
+  // 已完成概念章即使低分也不再 weakConcept；未完成时可 weakConcept。
+  { basicsCompleted: true, completedLessons: [], conceptScores: { 't1-combinatorics': 30 } },
+  // 下一课已有练习证据：即使存在可访问未完成 prerequisite 主章，也直接 practice nextLesson。
+  { basicsCompleted: true, completedLessons: ['l1-basics'], lessonAttempts: { 'l1-position': attemptRecord(80) } },
 ];
 
 describe('课程下一步与枢纽一致性守卫', () => {
@@ -106,6 +143,13 @@ describe('课程下一步与枢纽一致性守卫', () => {
 
   it('枢纽下一步永不为锁定章 / 锁定课时；概念总数按去重并集', () => {
     const stages = buildLearningStages(standardLevels).stages;
+    const seen = {
+      preparePractice: 0,
+      weakLesson: 0,
+      weakConcept: 0,
+      nextConcept: 0,
+      evidenceNextLesson: 0,
+    };
     for (const state of STATE_CASES) {
       const accessibleLessonIds = getAccessibleLessonIds(
         stages,
@@ -137,29 +181,33 @@ describe('课程下一步与枢纽一致性守卫', () => {
           [...union].filter((id) => completedChapterSet.has(id)).length,
         );
 
-        const action = buildCourseGuidance({
+        const lessonAttempts = state.lessonAttempts ?? {};
+        const quizScores = state.quizScores ?? {};
+        const conceptScores = state.conceptScores ?? {};
+        const lessonScores: Record<string, number | undefined> = {};
+        for (const stage of stages) {
+          for (const id of stage.lessonIds) {
+            lessonScores[id] = lessonAttempts[id]?.firstScore ?? quizScores[id];
+          }
+        }
+        const guidanceInput = {
           stages: hubStages,
-          variant: 'standard',
+          variant: 'standard' as const,
           completedLessons: state.completedLessons,
           completedChapters,
-          conceptScores: {},
+          conceptScores,
+          lessonScores,
           dueReviewCounts: { theory: 0, generic: 0 },
           theoryReady: true,
           basicsCompleted: state.basicsCompleted,
           accessibleChapterIds: accessible,
-        });
+          accessibleLessonIds,
+          lessonAttempts,
+          quizScores,
+        };
+        const action = buildCourseGuidance(guidanceInput);
         // 确定性：同一份快照重复读取必须得到完全相同的任务。
-        expect(buildCourseGuidance({
-          stages: hubStages,
-          variant: 'standard',
-          completedLessons: state.completedLessons,
-          completedChapters,
-          conceptScores: {},
-          dueReviewCounts: { theory: 0, generic: 0 },
-          theoryReady: true,
-          basicsCompleted: state.basicsCompleted,
-          accessibleChapterIds: accessible,
-        })).toEqual(action);
+        expect(buildCourseGuidance(guidanceInput)).toEqual(action);
         if (action.kind === 'concept' && action.chapterId) {
           expect(accessible.has(action.chapterId)).toBe(true);
           expect(action.route).toBe(`/theory/chapter/${action.chapterId}`);
@@ -180,40 +228,42 @@ describe('课程下一步与枢纽一致性守卫', () => {
           ).toBe(true);
           expect(entry.lessons.map((lesson) => lesson.id)).toContain(action.targetId);
           expect(action.route).toBe(`/lesson/${action.targetId}`);
+          expect(accessibleLessonIds.has(action.targetId)).toBe(true);
+          expect(state.completedLessons).not.toContain(action.targetId);
+          expect(hubStages.some((stage) => stage.nonExemptLessonIds.includes(action.targetId!))).toBe(true);
+          if (action.reason.kind === 'weakLesson') {
+            expect(lessonScores[action.targetId]).toBeLessThan(ACADEMY_MASTERY_THRESHOLDS.passing);
+            seen.weakLesson += 1;
+          }
+          if (action.reason.kind === 'nextLesson') {
+            const hasEvidence =
+              state.completedLessons.includes(action.targetId) ||
+              lessonAttempts[action.targetId] !== undefined ||
+              quizScores[action.targetId] !== undefined;
+            const read = getLessonRelations('standard', action.targetId);
+            const primary = read.status === 'ok' ? selectPrimaryAnchor(read.items) : undefined;
+            const hasOpenPrereqAnchor =
+              primary?.type === 'prerequisite' &&
+              accessible.has(primary.chapterId) &&
+              !completedChapters.includes(primary.chapterId);
+            if (!hasEvidence && hasOpenPrereqAnchor) {
+              throw new Error(`有可访问未完成 prerequisite 主章时却直接推荐实战：${action.targetId}`);
+            }
+            if (hasEvidence) seen.evidenceNextLesson += 1;
+          }
         }
-        if (action.kind === 'practice' && action.targetId) {
-          const read = getLessonRelations('standard', action.targetId);
-          const primary = read.status === 'ok' ? selectPrimaryAnchor(read.items) : undefined;
-          const hasEvidence =
-            state.completedLessons.includes(action.targetId);
-          if (
-            action.reason.kind === 'nextLesson' &&
-            hasEvidence
-          ) {
-            // 已有练习/完成证据：不得再把同一主章当作先读步骤挡在前面。
-            expect(action.kind).toBe('practice');
+        if (action.reason.kind === 'weakConcept') {
+          expect(action.targetId).toBeDefined();
+          if (action.targetId) {
+            expect(completedChapters).not.toContain(action.targetId);
+            expect(accessible.has(action.targetId)).toBe(true);
           }
-          if (
-            action.reason.kind === 'nextLesson' &&
-            !hasEvidence &&
-            primary &&
-            accessible.has(primary.chapterId) &&
-            !completedChapters.includes(primary.chapterId)
-          ) {
-            throw new Error(`有可访问未完成主章时却直接推荐实战：${action.targetId}`);
-          }
-          if (
-            action.reason.kind === 'nextLesson' &&
-            !hasEvidence &&
-            primary &&
-            !accessible.has(primary.chapterId)
-          ) {
-            // 主章不可访问/不存在时不猜锚点，直接推荐可访问实战。
-            expect(action.kind).toBe('practice');
-          }
-          if (accessible.size === 0 && !hasEvidence) {
-            expect(action.kind).toBe('practice');
-          }
+          seen.weakConcept += 1;
+        }
+        if (action.reason.kind === 'nextConcept') {
+          expect(action.targetId).toBeDefined();
+          if (action.targetId) expect(completedChapters).not.toContain(action.targetId);
+          seen.nextConcept += 1;
         }
         if (action.reason.kind === 'preparePractice') {
           const { chapterId, lessonId } = action.reason;
@@ -221,16 +271,25 @@ describe('课程下一步与枢纽一致性守卫', () => {
           const primary = read.status === 'ok' ? selectPrimaryAnchor(read.items) : undefined;
           expect(primary).toBeDefined();
           expect(primary!.chapterId).toBe(chapterId);
+          expect(primary!.type).toBe('prerequisite');
           expect(action.chapterId).toBe(chapterId);
           expect(action.kind).toBe('concept');
           expect(accessible.has(chapterId)).toBe(true);
           expect(completedChapters).not.toContain(chapterId);
           expect(state.completedLessons).not.toContain(lessonId);
           expect(accessibleLessonIds.has(lessonId)).toBe(true);
+          expect(lessonAttempts[lessonId]).toBeUndefined();
+          expect(quizScores[lessonId]).toBeUndefined();
           expect(action.route).toBe(`/theory/chapter/${chapterId}`);
+          seen.preparePractice += 1;
         }
       }
     }
+    expect(seen.preparePractice).toBeGreaterThan(0);
+    expect(seen.weakLesson).toBeGreaterThan(0);
+    expect(seen.weakConcept).toBeGreaterThan(0);
+    expect(seen.nextConcept).toBeGreaterThan(0);
+    expect(seen.evidenceNextLesson).toBeGreaterThan(0);
   });
 
   it('学习轨道解析永不返回锁定课时；blocked 必须带缺失前置', () => {

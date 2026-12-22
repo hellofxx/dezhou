@@ -11,7 +11,7 @@ import { getTheoryDataSource } from '@/shared/stores/theoryDataSourceRegistry';
 import { PageSkeleton } from '@/shared/components/feedback/LoadingState';
 import { SectionLabel } from '@/shared/components/layout/SectionLabel';
 import { Button } from '@/shared/components/ui/button';
-import { getLessonRelations, selectPrimaryAnchor } from '@/shared/utils/courseRelationGraph';
+import { getLessonRelations } from '@/shared/utils/courseRelationGraph';
 import { VariantToggle } from './VariantToggle';
 import type { PokerVariant } from '@/shared/types/elo';
 import { useAcademyStore } from '../store';
@@ -66,8 +66,8 @@ export default function CourseHub() {
     if (guidance.kind !== 'practice' || guidance.reason.kind !== 'nextLesson' || !guidance.targetId) return undefined;
     if (!theoryKnown) return 'unavailable';
     const read = getLessonRelations(activeVariant, guidance.targetId);
-    if (read.status === 'unavailable') return 'unavailable';
-    if (read.status !== 'ok' || !selectPrimaryAnchor(read.items)) return 'unlinked';
+    if (read.status === 'unavailable' || read.status === 'not-found') return 'unavailable';
+    if (read.status === 'empty') return 'unlinked';
     return undefined;
   }, [guidance, theoryKnown, activeVariant]);
 
@@ -146,6 +146,7 @@ export default function CourseHub() {
   const {
     localBranch, summary, currentStage, hubStages, completedLessonSet, completedChapterSet,
     chapterLabels, lessonLabels, drillLessonIds, strategyMastery, theoryMastery, coverage,
+    accessibleChapterIds, accessibleLessonIds,
   } = model;
 
   return (
@@ -189,6 +190,8 @@ export default function CourseHub() {
                     drillLessonIds={drillLessonIds}
                     variant={activeVariant}
                     nextLessonId={guidance.kind === 'practice' ? guidance.targetId : undefined}
+                    accessibleChapterIds={accessibleChapterIds}
+                    accessibleLessonIds={accessibleLessonIds}
                     showCheckStep={activeVariant === 'standard'}
                   />
                 ))}

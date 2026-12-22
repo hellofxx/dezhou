@@ -144,6 +144,7 @@
       "emptyPractice": "本段暂无实战课",
       "anchorPrefix": "前置概念：{{title}}",
       "lockedConcept": "需先完成前置理论章",
+      "lockedPractice": "需先完成前置课程学习",
       "viewAll": "查看全部",
       "collapse": "收起"
     },
@@ -165,17 +166,6 @@
     "conceptRail": {
       "title": "本课概念",
       "subtitle": "读正文前先补这一章，理解决策背后的原理"
-    },
-    "next": {
-      "title": "下一步",
-      "cta": "继续学习",
-      "ctaBasics": "去基础入门",
-      "ctaDone": "查看学习轨道",
-      "ctaReview": "开始复习",
-      "practiceCta": "先去实战",
-      "reviewConcept": "回看概念",
-      "reviewConceptWithType": "回看概念 · {{type}}",
-      "practiceWithType": "去实战 · {{type}}"
     },
     "mastery": {
       "theoryTitle": "概念掌握",
@@ -201,17 +191,6 @@
       "cta": "继续本土路径",
       "allDone": "查看本土路径",
       "locked": "完成 L1–L3 核心课后开放"
-    },
-    "reason": {
-      "basics": "完成基础入门后解锁课程路径",
-      "reviewTheory": "今天有 {{count}} 道理论复习到期，先巩固再前进",
-      "reviewGeneric": "今天有 {{count}} 道复习到期，先巩固再前进",
-      "weakConcept": "{{stage}} 的「{{chapter}}」掌握偏弱，建议先补概念",
-      "nextConcept": "{{stage}} 的实战已完成，继续读「{{chapter}}」",
-      "nextPractice": "{{stage}} 的下一节实战课：{{lesson}}",
-      "weakLesson": "{{stage}} 的「{{lesson}}」掌握偏弱，建议先复习",
-      "allDone": "全部阶段已完成，去学习轨道或查看成长",
-      "blocked": "暂无可用的课程数据"
     },
     "guidance": {
       "eyebrow": "现在学什么",
@@ -1044,19 +1023,13 @@
     "unlinked": "还没有推荐的学习关联",
     "unavailable": "学习关联资料暂不可用",
     "whyLabel": "为什么推荐这时学",
-    "practiceExitLabel": "读完后可练：{{title}} · {{type}}",
-    "conceptLinkLabel": "建议先读：{{title}} · {{type}}",
-    "moreLinks": "另外 {{count}} 条相关内容",
     "showLinks": "查看全部学习关联",
     "hideLinks": "收起全部学习关联",
     "relationsTitle": "理论与实战的联系",
     "relationCount": "{{count}} 条学习关联",
-    "openConcept": "回看这一章：{{title}}",
-    "openPractice": "去练这一课：{{title}}",
     "unlockHint": "完成对应前置学习后即可解锁。",
     "noRelations": "这一课暂时没有推荐的理论章节。",
     "checkpoint": "检查点自测",
-    "checkpointLocked": "完成本级全部核心章后可解锁检查点自测。",
-    "practiceUnavailable": "实战入口暂不可用"
+    "checkpointLocked": "完成本级全部核心章后可解锁检查点自测。"
   }
 }

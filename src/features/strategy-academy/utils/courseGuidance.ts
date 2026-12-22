@@ -44,6 +44,8 @@ export interface BuildCourseGuidanceInput {
   basicsCompleted: boolean;
   /** 理论门禁可访问章集合：推荐只指向可进入章 */
   accessibleChapterIds: ReadonlySet<string>;
+  /** 实战门禁可访问课时集合（含课时级先修）；未传时回退为已解锁阶段的全部课时 */
+  accessibleLessonIds?: ReadonlySet<string>;
   /** 该课任一首次/重考成绩记录、历史最高分或完成记录都视为已有练习证据 */
   lessonAttempts?: Readonly<Record<string, unknown>>;
   quizScores?: Readonly<Record<string, number | undefined>>;
@@ -67,8 +69,16 @@ function weakestLessonInStage(
   return weakest;
 }
 
-function nextLessonTarget(current: HubStage, completedLessonSet: ReadonlySet<string>): string | undefined {
-  return current.nextLessonId ?? current.lessonIds.find((id) => !completedLessonSet.has(id));
+function nextLessonTarget(
+  current: HubStage,
+  completedLessonSet: ReadonlySet<string>,
+  accessibleLessonIds: ReadonlySet<string>,
+): string | undefined {
+  const candidates = (current.nonExemptLessonIds ?? current.lessonIds).filter(
+    (id) => accessibleLessonIds.has(id) && !completedLessonSet.has(id),
+  );
+  if (current.nextLessonId && candidates.includes(current.nextLessonId)) return current.nextLessonId;
+  return candidates[0];
 }
 
 /**
@@ -87,6 +97,7 @@ export function buildCourseGuidance({
   theoryReady,
   basicsCompleted,
   accessibleChapterIds,
+  accessibleLessonIds,
   lessonAttempts = {},
   quizScores = {},
 }: BuildCourseGuidanceInput): CourseGuidance {
@@ -129,6 +140,11 @@ export function buildCourseGuidance({
 
   const passing = ACADEMY_MASTERY_THRESHOLDS.passing;
   const accessibleChapters = (ids: readonly string[]) => ids.filter((id) => accessibleChapterIds.has(id));
+  const accessibleLessons: ReadonlySet<string> =
+    accessibleLessonIds ??
+    new Set(stages.filter((stage) => stage.unlocked).flatMap((stage) => stage.lessonIds));
+  const completedChapterSet = new Set(completedChapters);
+  const completedLessonSet = new Set(completedLessons);
   const nextConceptGuidance = (chapterId: string, stage: HubStage, reason: CourseGuidanceReason, idPrefix: string): CourseGuidance => ({
     kind: 'concept',
     id: `${idPrefix}${chapterId}`,
@@ -167,7 +183,7 @@ export function buildCourseGuidance({
 
   if (theoryReady) {
     const weakConcept = selectWeakConceptInStage(
-      accessibleChapters(current.theoryChapterIds),
+      accessibleChapters(current.theoryChapterIds).filter((id) => !completedChapterSet.has(id)),
       conceptScores,
       ACADEMY_MASTERY_THRESHOLDS,
     );
@@ -182,8 +198,13 @@ export function buildCourseGuidance({
     }
   }
 
-  const completedLessonSet = new Set(completedLessons);
-  const weakestLesson = weakestLessonInStage(current.lessonIds, lessonScores, passing);
+  const weakestLesson = weakestLessonInStage(
+    (current.nonExemptLessonIds ?? current.lessonIds).filter(
+      (id) => accessibleLessons.has(id) && !completedLessonSet.has(id),
+    ),
+    lessonScores,
+    passing,
+  );
   if (weakestLesson) {
     return {
       kind: 'practice',
@@ -197,7 +218,7 @@ export function buildCourseGuidance({
     };
   }
 
-  const nextLesson = nextLessonTarget(current, completedLessonSet);
+  const nextLesson = nextLessonTarget(current, completedLessonSet, accessibleLessons);
   if (nextLesson) {
     const hasPracticeEvidence =
       lessonAttempts[nextLesson] !== undefined ||
@@ -206,7 +227,12 @@ export function buildCourseGuidance({
     if (theoryReady && !hasPracticeEvidence) {
       const read = getLessonRelations(variant, nextLesson);
       const primary = read.status === 'ok' ? selectPrimaryAnchor(read.items) : undefined;
-      if (primary && accessibleChapterIds.has(primary.chapterId) && !completedChapters.includes(primary.chapterId)) {
+      if (
+        primary &&
+        primary.type === 'prerequisite' &&
+        accessibleChapterIds.has(primary.chapterId) &&
+        !completedChapterSet.has(primary.chapterId)
+      ) {
         return nextConceptGuidance(
           primary.chapterId,
           current,

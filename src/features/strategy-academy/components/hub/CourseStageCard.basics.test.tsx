@@ -11,6 +11,7 @@ const STAGE: HubStage = {
   titleKey: 'dashboard.path.stage2',
   subtitleKey: 'dashboard.path.stage2Sub',
   lessonIds: ['l3sd-intro'],
+  nonExemptLessonIds: ['l3sd-intro'],
   theoryChapterIds: ['t3sd-rankings'],
   basicsChapterIds: ['t1sd-outs'],
   supplementalChapterIds: ['t4sd-range-advantage'],

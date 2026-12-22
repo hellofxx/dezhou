@@ -87,7 +87,7 @@ export default function CourseDoneView({
   let relationNotice: string | undefined;
   if (relationRead?.status === 'unavailable' || relationRead?.status === 'not-found') {
     relationNotice = t('academy.relation.unavailable');
-  } else if (relationRead && (relationRead.status === 'empty' || !relationRead.primaryId)) {
+  } else if (relationRead && relationRead.status === 'empty') {
     relationNotice = t('academy.relation.unlinked');
   }
   const primaryChapterId = relationRead?.status === 'ok' ? relationRead.primaryId : undefined;
@@ -198,7 +198,7 @@ export default function CourseDoneView({
           )}
           {checkpointUnlocked && checkpointLevelId && onNavigateTheory && (
             <div className="mt-3">
-              <Button variant='bare' onClick={() => onNavigateTheory('/theory/checkpoint/' + checkpointLevelId)}>
+              <Button variant='bare' className='min-h-11' onClick={() => onNavigateTheory('/theory/checkpoint/' + checkpointLevelId)}>
                 {t('academy.relation.checkpoint')}
               </Button>
             </div>

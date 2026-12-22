@@ -144,6 +144,7 @@
       "emptyPractice": "No practice lessons in this stage",
       "anchorPrefix": "Concept: {{title}}",
       "lockedConcept": "Complete the prerequisite theory chapters first",
+      "lockedPractice": "Complete the prerequisite lessons first",
       "viewAll": "View all",
       "collapse": "Collapse"
     },
@@ -165,17 +166,6 @@
     "conceptRail": {
       "title": "This lesson's concepts",
       "subtitle": "Read the related chapter before the lesson to understand the why"
-    },
-    "next": {
-      "title": "Next step",
-      "cta": "Continue",
-      "ctaBasics": "Go to Basics",
-      "ctaDone": "View learning tracks",
-      "ctaReview": "Start review",
-      "practiceCta": "Practice first",
-      "reviewConcept": "Review concept",
-      "reviewConceptWithType": "Review concept · {{type}}",
-      "practiceWithType": "Practice · {{type}}"
     },
     "mastery": {
       "theoryTitle": "Concept mastery",
@@ -201,17 +191,6 @@
       "cta": "Continue native path",
       "allDone": "View native path",
       "locked": "Unlocks after completing L1–L3 core lessons"
-    },
-    "reason": {
-      "basics": "Complete Basics to unlock the course path",
-      "reviewTheory": "{{count}} theory reviews are due — consolidate first",
-      "reviewGeneric": "{{count}} reviews are due — consolidate first",
-      "weakConcept": "{{chapter}} in {{stage}} is weak — revisit the concept",
-      "nextConcept": "{{stage}} practice is done — continue with {{chapter}}",
-      "nextPractice": "Next practice lesson in {{stage}}: {{lesson}}",
-      "weakLesson": "{{lesson}} in {{stage}} is weak — review it first",
-      "allDone": "All stages are complete — review tracks or progress",
-      "blocked": "No course data is available yet"
     },
     "guidance": {
       "eyebrow": "What to learn now",
@@ -1044,19 +1023,13 @@
     "unlinked": "No suggested learning link yet",
     "unavailable": "Learning link data is unavailable",
     "whyLabel": "Why read this now",
-    "practiceExitLabel": "Practice after reading: {{title}} · {{type}}",
-    "conceptLinkLabel": "Suggested first read: {{title}} · {{type}}",
-    "moreLinks": "{{count}} more related items",
     "showLinks": "Show all learning links",
     "hideLinks": "Hide all learning links",
     "relationsTitle": "How theory and practice connect",
     "relationCount": "{{count}} learning links",
-    "openConcept": "Revisit this chapter: {{title}}",
-    "openPractice": "Practise this lesson: {{title}}",
     "unlockHint": "Complete the corresponding prerequisite to unlock this.",
     "noRelations": "No suggested theory chapters for this lesson yet.",
     "checkpoint": "Checkpoint self-check",
-    "checkpointLocked": "Complete all core chapters in this level to unlock the checkpoint self-check.",
-    "practiceUnavailable": "Practice entry unavailable"
+    "checkpointLocked": "Complete all core chapters in this level to unlock the checkpoint self-check."
   }
 }

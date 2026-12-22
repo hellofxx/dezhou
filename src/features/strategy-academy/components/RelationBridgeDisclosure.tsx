@@ -14,7 +14,7 @@ export interface RelationBridgeDisclosureProps {
   subtitle?: string;
   /** 主锚点在前的全部规范锚点（已带类型、理由与可访问性） */
   items: AcademyBridgeItem[];
-  /** 当前规范主锚点 id；缺省或找不到时只展示 emptyMessage，不猜锚点 */
+  /** 当前规范主锚点 id；缺省或找不到时直接展示全部 items（不猜锚点，也不丢补充关系） */
   primaryId?: string;
   emptyMessage?: string;
   onNavigate: (route: string) => void;
@@ -33,11 +33,22 @@ export default function RelationBridgeDisclosure({
   const listId = useId();
   const primary = primaryId ? items.find((item) => item.id === primaryId) : undefined;
 
-  if (!primary) {
+  if (!primary && items.length === 0) {
     return (
       <TheoryBridgeCard
         items={[]}
         emptyMessage={emptyMessage}
+        onNavigate={onNavigate}
+        title={title}
+        subtitle={subtitle}
+      />
+    );
+  }
+
+  if (!primary) {
+    return (
+      <TheoryBridgeCard
+        items={items}
         onNavigate={onNavigate}
         title={title}
         subtitle={subtitle}

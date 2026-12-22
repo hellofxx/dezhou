@@ -11,7 +11,6 @@ import {
   getChapterRelations,
   getLessonRelations,
   isCourseRelationCovered,
-  selectPrimaryAnchor,
 } from '@/shared/utils/courseRelationGraph';
 
 interface StageLaneProps {
@@ -31,6 +30,9 @@ interface StageLaneProps {
   drillIds?: ReadonlySet<string>;
   stageIndex: number;
   lockedIds?: ReadonlySet<string>;
+  /** 地图关系出口同样遵守真实可访问性：缺省视为全部可访问 */
+  accessibleChapterIds?: ReadonlySet<string>;
+  accessibleLessonIds?: ReadonlySet<string>;
 }
 
 function orderUnread(ids: readonly string[], done: ReadonlySet<string>): string[] {
@@ -53,11 +55,13 @@ function PracticeRelations({
   lessonId,
   stageIndex,
   chapterLabels,
+  accessibleChapterIds,
 }: {
   variant: PokerVariant;
   lessonId: string;
   stageIndex: number;
   chapterLabels: Readonly<Record<string, string>>;
+  accessibleChapterIds?: ReadonlySet<string>;
 }) {
   const { t } = useTranslation();
   if (!isCourseRelationCovered(variant)) return null;
@@ -68,17 +72,14 @@ function PracticeRelations({
   if (read.status !== 'ok') {
     return <p className="m-0 px-1 text-[11px] text-[var(--ivory-muted)]">{t('academy.relation.unlinked')}</p>;
   }
-  const primary = selectPrimaryAnchor(read.items);
   const state = hubFrom(stageIndex);
   return (
     <div className="flex flex-col gap-1.5">
-      {primary ? null : (
-        <p className="m-0 px-1 text-[11px] text-[var(--ivory-muted)]">{t('academy.relation.unlinked')}</p>
-      )}
       <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
         {read.items.map((relation) => {
-          const title = chapterLabels[relation.chapterId] ?? relation.chapterId;
+          const title = chapterLabels[relation.chapterId] ?? t(`theory.chapterTitle.${relation.chapterId}`, { defaultValue: relation.chapterId });
           const typeLabel = t(`academy.${relation.typeKey}`);
+          const locked = accessibleChapterIds !== undefined && !accessibleChapterIds.has(relation.chapterId);
           return (
             <li key={`${relation.chapterId}-${relation.lessonId}`} className="rounded-md bg-[var(--felt)]/50 px-2 py-1.5">
               <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
@@ -87,13 +88,26 @@ function PracticeRelations({
                     {t('academy.relation.primaryBadge')}
                   </span>
                 ) : null}
-                <Link
-                  to={`/theory/chapter/${relation.chapterId}`}
-                  state={state}
-                  className={cn('min-h-11 inline-flex items-center text-[11px] text-[var(--ivory)] underline decoration-[var(--brass)]/50 underline-offset-2', FOCUS_RING)}
-                >
-                  {title}
-                </Link>
+                {locked ? (
+                  <span
+                    role="note"
+                    aria-disabled="true"
+                    title={t('academy.relation.unlockHint')}
+                    className="inline-flex min-h-11 items-center gap-1 text-[11px] text-[var(--ivory-muted)]"
+                  >
+                    {title}
+                    <Lock className="h-3 w-3 shrink-0" aria-hidden="true" />
+                    <span className="sr-only">{t('academy.relation.unlockHint')}</span>
+                  </span>
+                ) : (
+                  <Link
+                    to={`/theory/chapter/${relation.chapterId}`}
+                    state={state}
+                    className={cn('min-h-11 inline-flex items-center text-[11px] text-[var(--ivory)] underline decoration-[var(--brass)]/50 underline-offset-2', FOCUS_RING)}
+                  >
+                    {title}
+                  </Link>
+                )}
                 <span className="text-[11px] text-[var(--brass-text)]">{typeLabel}</span>
               </div>
               <p className="m-0 mt-0.5 text-[11px] leading-relaxed text-[var(--ivory-muted)]">
@@ -113,11 +127,13 @@ function ChapterExits({
   chapterId,
   stageIndex,
   lessonLabels,
+  accessibleLessonIds,
 }: {
   variant: PokerVariant;
   chapterId: string;
   stageIndex: number;
   lessonLabels: Readonly<Record<string, string>>;
+  accessibleLessonIds?: ReadonlySet<string>;
 }) {
   const { t } = useTranslation();
   if (!isCourseRelationCovered(variant)) return null;
@@ -127,22 +143,42 @@ function ChapterExits({
   return (
     <ul className="m-0 mt-1 flex w-full list-none flex-col gap-1 p-0">
       {read.items.map((relation) => {
-        const title = lessonLabels[relation.lessonId] ?? relation.lessonId;
+        const title =
+          lessonLabels[relation.lessonId] ??
+          t(`academy.lessonTitle.${relation.lessonId}`, { defaultValue: relation.lessonId });
         const typeLabel = t(`academy.${relation.typeKey}`);
+        const locked = accessibleLessonIds !== undefined && !accessibleLessonIds.has(relation.lessonId);
         return (
-          <li key={`${relation.chapterId}-${relation.lessonId}`}>
-            <Link
-              to={`/lesson/${relation.lessonId}`}
-              state={state}
-              className={cn('min-h-11 inline-flex flex-wrap items-center gap-1 text-[11px] text-[var(--ivory)] underline decoration-[var(--brass)]/50 underline-offset-2', FOCUS_RING)}
-            >
-              {relation.isPrimary ? (
-                    <span className="rounded-sm border border-[var(--brass)]/40 px-1 text-[11px] uppercase tracking-wider text-[var(--brass-text)]">
-                  {t('academy.relation.primaryBadge')}
-                </span>
-              ) : null}
-              {t('academy.relation.practiceExitLabel', { title, type: typeLabel })}
-            </Link>
+          <li
+            key={`${relation.chapterId}-${relation.lessonId}`}
+            className="flex flex-wrap items-center gap-x-1.5 gap-y-1"
+          >
+            {relation.isPrimary ? (
+              <span className="rounded-sm border border-[var(--brass)]/40 px-1 text-[11px] uppercase tracking-wider text-[var(--brass-text)]">
+                {t('academy.relation.primaryBadge')}
+              </span>
+            ) : null}
+            {locked ? (
+              <span
+                role="note"
+                aria-disabled="true"
+                title={t('academy.relation.unlockHint')}
+                className="inline-flex min-h-11 items-center gap-1 text-[11px] text-[var(--ivory-muted)]"
+              >
+                {title}
+                <Lock className="h-3 w-3 shrink-0" aria-hidden="true" />
+                <span className="sr-only">{t('academy.relation.unlockHint')}</span>
+              </span>
+            ) : (
+              <Link
+                to={`/lesson/${relation.lessonId}`}
+                state={state}
+                className={cn('min-h-11 inline-flex items-center text-[11px] text-[var(--ivory)] underline decoration-[var(--brass)]/50 underline-offset-2', FOCUS_RING)}
+              >
+                {title}
+              </Link>
+            )}
+            <span className="text-[11px] text-[var(--brass-text)]">{typeLabel}</span>
           </li>
         );
       })}
@@ -168,9 +204,14 @@ export default function StageLane({
   drillIds,
   stageIndex,
   lockedIds,
+  accessibleChapterIds,
+  accessibleLessonIds,
 }: StageLaneProps) {
   const { t } = useTranslation();
   const [expanded, setExpanded] = useState(false);
+  const lockedText = t(
+    mode === 'practice' ? 'academy.courseHub.lanes.lockedPractice' : 'academy.courseHub.lanes.lockedConcept',
+  );
   const ordered = orderUnread(ids, doneIds);
   const visible = expanded ? ordered : ordered.slice(0, 2);
   const labels = mode === 'theory' ? chapterLabels : lessonLabels;
@@ -200,13 +241,13 @@ export default function StageLane({
                     key={id}
                     role="note"
                     aria-disabled="true"
-                    title={t('academy.courseHub.lanes.lockedConcept')}
+                    title={lockedText}
                     className={cn(chipClass(done), 'cursor-not-allowed border-dashed opacity-60')}
                   >
                     <span className="inline-flex min-w-0 max-w-full items-center gap-1.5">
                       <span className="truncate">{labels[id] ?? id}</span>
                       <Lock className="h-3 w-3 shrink-0" aria-hidden="true" />
-                      <span className="sr-only">{t('academy.courseHub.lanes.lockedConcept')}</span>
+                      <span className="sr-only">{lockedText}</span>
                     </span>
                   </span>
                 );
@@ -237,6 +278,7 @@ export default function StageLane({
                       lessonId={id}
                       stageIndex={stageIndex}
                       chapterLabels={chapterLabels}
+                      accessibleChapterIds={accessibleChapterIds}
                     />
                   ) : (
                     <ChapterExits
@@ -244,6 +286,7 @@ export default function StageLane({
                       chapterId={id}
                       stageIndex={stageIndex}
                       lessonLabels={lessonLabels}
+                      accessibleLessonIds={accessibleLessonIds}
                     />
                   )}
                 </div>
