@@ -128,4 +128,18 @@ describe('courseRelationAccess', () => {
       isLessonAccessibleInStageSnapshot(STAGES, progress(), 'standard', 'l5-a', { debugUnlocked: true }),
     ).toBe(true);
   });
+
+  it('课时级先修未完成时不可访问；满足后可访问，debugUnlocked 放行', () => {
+    const staged: readonly CourseAccessStage[] = [
+      { id: 's1', level: 1, lessonIds: ['l1-a', 'l1-b'], lessonPrerequisites: { 'l1-b': ['l1-a'] } },
+    ];
+    expect([...getAccessibleLessonIds(staged, progress(), 'standard')]).toEqual(['l1-a']);
+    expect(isLessonAccessibleInStageSnapshot(staged, progress(), 'standard', 'l1-b')).toBe(false);
+    const completed = progress({ completedLessons: ['l1-a'] });
+    expect([...getAccessibleLessonIds(staged, completed, 'standard')]).toEqual(['l1-a', 'l1-b']);
+    expect(isLessonAccessibleInStageSnapshot(staged, completed, 'standard', 'l1-b')).toBe(true);
+    expect([...getAccessibleLessonIds(staged, progress(), 'standard', { debugUnlocked: true })]).toEqual(['l1-a', 'l1-b']);
+    // 无 lessonPrerequisites 的旧快照语义不变
+    expect([...getAccessibleLessonIds(STAGES, progress(), 'standard')]).toEqual(['l1-basics']);
+  });
 });

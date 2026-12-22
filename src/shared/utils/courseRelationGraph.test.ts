@@ -151,7 +151,7 @@ describe('createCourseRelationGraph 四态与诊断', () => {
     expect(graph.getChapterRelations('t1-missing', { chapterIds: ['t1-a'] }).status).toBe('not-found');
   });
 
-  it('主锚点排最前、补充保持声明序，并暴露派生 typeKey 与 lessonHasPrimaryAnchor', () => {
+  it('主锚点排最前、补充保持声明序，并暴露派生 typeKey', () => {
     const graph = createCourseRelationGraph('standard', [
       relation({ chapterId: 't1-a', tier: 'supplementary', type: 'extension' }),
       relation({ chapterId: 't1-b', tier: 'primary', type: 'prerequisite' }),
@@ -171,7 +171,6 @@ describe('createCourseRelationGraph 四态与诊断', () => {
     const fromChapter = graph.getChapterRelations('t1-b');
     expect(fromChapter.status).toBe('ok');
     if (fromChapter.status !== 'ok') return;
-    expect(fromChapter.items[0]?.lessonHasPrimaryAnchor).toBe(true);
     expect(fromChapter.primaryId).toBe('l1-a');
   });
 

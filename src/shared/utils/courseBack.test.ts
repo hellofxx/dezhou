@@ -4,6 +4,7 @@ import {
   academyMapFrom,
   hubFrom,
   resolveCourseBack,
+  practiceBridgeFrom,
   theoryMapFrom,
 } from './courseBack';
 
@@ -49,5 +50,54 @@ describe('resolveCourseBack：来源感知返回', () => {
     expect(hubFrom(2)).toEqual({ courseFrom: { source: 'hub', stageIndex: 2 } });
     expect(theoryMapFrom()).toEqual({ courseFrom: { source: 'theory-map' } });
     expect(academyMapFrom()).toEqual({ courseFrom: { source: 'academy-map' } });
+    expect(practiceBridgeFrom('t1-combinatorics')).toEqual({
+      courseFrom: { source: 'hub', returnTo: '/theory/chapter/t1-combinatorics' },
+    });
+  });
+});
+
+describe('resolveCourseBack：理论章桥接单跳返回', () => {
+  it('合法的 returnTo 优先于 stageIndex，返回原理论章并使用独立文案', () => {
+    expect(resolveCourseBack(practiceBridgeFrom('t1-variance'))).toEqual({
+      to: '/theory/chapter/t1-variance',
+      labelKey: 'nav.backToOriginChapter',
+    });
+    expect(resolveCourseBack({
+      courseFrom: { source: 'hub', stageIndex: 2, returnTo: '/theory/chapter/t1-variance' },
+    })).toEqual({ to: '/theory/chapter/t1-variance', labelKey: 'nav.backToOriginChapter' });
+  });
+
+  it('只接受安全的 /theory/chapter/<id> 路径，非法 returnTo 整条 state 回退', () => {
+    const invalid = [
+      '',
+      '/theory',
+      '/theory/chapter/',
+      '/theory/chapter/a/b',
+      '/theory/chapter/../lesson',
+      '/theory/chapter/t1%2Fx',
+      '/theory/chapter/t1?x=1',
+      '/theory/chapter/t1#x',
+      'https://evil.example/theory/chapter/t1',
+      '/lesson/l1-basics',
+      42,
+    ];
+    for (const returnTo of invalid) {
+      expect(resolveCourseBack({ courseFrom: { source: 'hub', returnTo } }), String(returnTo)).toEqual({
+        to: '/lesson',
+        labelKey: 'nav.backToCourseHub',
+      });
+    }
+    expect(resolveCourseBack({
+      courseFrom: { source: 'hub', stageIndex: 2, returnTo: '/evil' },
+    })).toEqual({ to: '/lesson', labelKey: 'nav.backToCourseHub' });
+  });
+
+  it('仅 hub 来源消费 returnTo，其他来源语义不变', () => {
+    expect(resolveCourseBack({
+      courseFrom: { source: 'theory-map', returnTo: '/theory/chapter/t1-variance' },
+    })).toEqual({ to: '/theory', labelKey: 'nav.backToTheoryMap' });
+    expect(resolveCourseBack({
+      courseFrom: { source: 'academy-map', returnTo: '/theory/chapter/t1-variance' },
+    })).toEqual({ to: '/academy', labelKey: 'nav.backToAcademyMap' });
   });
 });

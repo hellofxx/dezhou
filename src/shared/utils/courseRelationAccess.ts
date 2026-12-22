@@ -5,6 +5,8 @@ export interface CourseAccessStage {
   id: string;
   level: number;
   prerequisiteStageIds?: readonly string[];
+  /** 课时级前置（lessonId → 需先完成的 lessonId 列表）；缺省视为无课时先修 */
+  lessonPrerequisites?: Readonly<Record<string, readonly string[]>>;
   lessonIds: readonly string[];
 }
 
@@ -70,7 +72,7 @@ export function isCourseStageUnlockedByCompleted(
   );
 }
 
-/** 当前变体快照下的可访问实战课：仅已解锁阶段的课程；已完成仍可回看。 */
+/** 当前变体快照下的可访问实战课：已解锁阶段内、课时级先修已满足（或已 debug 解锁）的课程；已完成仍可回看。 */
 export function getAccessibleLessonIds(
   stages: readonly CourseAccessStage[],
   progress: CourseAccessProgress,
@@ -78,10 +80,16 @@ export function getAccessibleLessonIds(
   options: CourseAccessOptions = {},
 ): ReadonlySet<string> {
   const accessible = new Set<string>();
+  const completed = new Set(progress.completedLessons);
   for (const stage of stages) {
     if (!isCourseStageUnlockedByCompleted(stage, stages, progress, options)) continue;
     for (const lessonId of stage.lessonIds) {
-      if (inferLessonVariantFromId(lessonId) === variant) accessible.add(lessonId);
+      if (inferLessonVariantFromId(lessonId) !== variant) continue;
+      const lessonPrerequisites = stage.lessonPrerequisites?.[lessonId] ?? [];
+      if (!options.debugUnlocked && !lessonPrerequisites.every((id) => completed.has(id))) {
+        continue;
+      }
+      accessible.add(lessonId);
     }
   }
   return accessible;

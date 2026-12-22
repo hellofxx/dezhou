@@ -23,11 +23,10 @@ export interface LessonRelationView extends CourseRelation {
   typeKey: string;
 }
 
-/** 理论章视角：额外标明该实践课是否有主锚点（不改变边）。 */
+/** 理论章视角：isPrimary 表示该边是否为本章主锚点，typeKey 为派生 i18n key。 */
 export interface ChapterRelationView extends CourseRelation {
   isPrimary: boolean;
   typeKey: string;
-  lessonHasPrimaryAnchor: boolean;
 }
 
 export type RelationRead<T> =

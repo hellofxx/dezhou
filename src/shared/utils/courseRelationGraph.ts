@@ -63,9 +63,6 @@ export function createCourseRelationGraph(
     seen.set(key, entry);
     unique.push(entry);
   });
-  const hasPrimaryInRows = (lessonId: string) =>
-    unique.some((entry) => entry.relation.lessonId === lessonId && entry.relation.tier === 'primary');
-
   function getLessonRelations(lessonId: string, catalog?: CourseRelationCatalog): RelationRead<LessonRelationView> {
     if (!covered) return { status: 'unavailable', variant, items: [] };
     if (catalog?.lessonIds && !catalog.lessonIds.includes(lessonId)) {
@@ -103,7 +100,6 @@ export function createCourseRelationGraph(
       ...relation,
       isPrimary: relation.tier === 'primary',
       typeKey: courseRelationTypeKey(relation.type),
-      lessonHasPrimaryAnchor: hasPrimaryInRows(relation.lessonId),
     }));
     const primary = selectPrimaryAnchor(items);
     return { status: 'ok', variant, items, primaryId: primary?.lessonId };

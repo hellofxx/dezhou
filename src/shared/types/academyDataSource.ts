@@ -53,6 +53,8 @@ export interface AcademyLearningStage {
   unlockRequirement: string;
   prerequisiteStageIds: readonly string[];
   lessonIds: readonly string[];
+  /** 课时级前置（lessonId → 需先完成的 lessonId 列表）；缺省视为无课时先修 */
+  lessonPrerequisites?: Readonly<Record<string, readonly string[]>>;
   /** 该段课时理论锚点的去重并集（保序）；短牌等无映射时为 [] */
   theoryChapterIds: readonly string[];
 }
