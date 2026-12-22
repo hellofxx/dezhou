@@ -494,7 +494,8 @@
     "enterTrack": "进入推荐学习轨道",
     "lockedHint": "完成本级剩余章节后解锁：{{title}}",
     "nextChapterLabel": "下一章：{{title}}",
-    "noPracticeRelations": "本章还没有关联的实战练习。"
+    "noPracticeRelations": "本章还没有关联的实战练习。",
+    "allPracticeCompleted": "配套的实战课时已全部完成，可以去学习轨道继续挑战。"
   },
   "chapterView": {
     "backAria": "返回理论学院",
@@ -866,19 +867,13 @@
     "unlinked": "还没有推荐的学习关联",
     "unavailable": "学习关联资料暂不可用",
     "whyLabel": "为什么推荐这时学",
-    "practiceExitLabel": "读完后可练：{{title}} · {{type}}",
-    "conceptLinkLabel": "建议先读：{{title}} · {{type}}",
-    "moreLinks": "另外 {{count}} 条相关内容",
     "showLinks": "查看全部学习关联",
     "hideLinks": "收起全部学习关联",
     "relationsTitle": "理论与实战的联系",
     "relationCount": "{{count}} 条学习关联",
-    "openConcept": "回看这一章：{{title}}",
-    "openPractice": "去练这一课：{{title}}",
     "unlockHint": "完成对应前置学习后即可解锁。",
     "noRelations": "这一课暂时没有推荐的理论章节。",
     "checkpoint": "检查点自测",
-    "checkpointLocked": "完成本级全部核心章后可解锁检查点自测。",
-    "practiceUnavailable": "实战入口暂不可用"
+    "checkpointLocked": "完成本级全部核心章后可解锁检查点自测。"
   }
 }

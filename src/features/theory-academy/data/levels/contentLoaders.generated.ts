@@ -142,7 +142,7 @@ export const THEORY_LEVEL_CONTENT_REFS: Readonly<Record<string, TheoryLevelConte
 };
 
 export const THEORY_CHAPTER_PRACTICE_LESSON_IDS: Readonly<Record<string, readonly string[]>> = {
-  "t1-combinatorics": ["l1-hand-selection"],
+  "t1-combinatorics": ["l1-basics", "l1-hand-selection"],
   "t1-outs": ["l3-draws"],
   "t1-variance": ["l5-bankroll", "l5-session-review"],
   "t1-sixmax-table": ["l1-position", "l2-raise-sizing"],

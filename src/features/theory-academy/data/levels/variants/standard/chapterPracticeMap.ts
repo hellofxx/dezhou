@@ -14,7 +14,7 @@ const lesson = (id: string, title: string) => ({ id, title });
 
 export const CHAPTER_PRACTICE_RECOMMENDATIONS: Readonly<Record<string, PracticeRecommendation>> = {
   // T1 概率论基础
-  't1-combinatorics': { lessons: [lesson('l1-hand-selection', '起手牌选择')] },
+  't1-combinatorics': { lessons: [lesson('l1-basics', '德州扑克规则与牌型'), lesson('l1-hand-selection', '起手牌选择')] },
   't1-outs': { lessons: [lesson('l3-draws', '听牌处理')] },
   't1-variance': {
     lessons: [lesson('l5-bankroll', '资金管理'), lesson('l5-session-review', 'Session Review 方法论')],

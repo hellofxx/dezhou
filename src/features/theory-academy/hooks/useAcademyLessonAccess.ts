@@ -12,6 +12,8 @@ import type { PokerVariant } from '@/shared/types/elo';
 export interface AcademyLessonAccess {
   known: boolean;
   accessibleLessonIds: ReadonlySet<string> | null;
+  /** 当前进度快照中已完成的实战课（即使可回看也不作为新任务重复推荐）。 */
+  completedLessonIds: ReadonlySet<string>;
 }
 
 export function useAcademyLessonAccess(variant: PokerVariant): AcademyLessonAccess {
@@ -20,7 +22,9 @@ export function useAcademyLessonAccess(variant: PokerVariant): AcademyLessonAcce
   const debugUnlocked = useDebugModeStore((state) => state.unlockAll);
 
   return useMemo<AcademyLessonAccess>(() => {
-    if (stages.length === 0) return { known: false, accessibleLessonIds: null };
+    if (stages.length === 0) {
+      return { known: false, accessibleLessonIds: null, completedLessonIds: new Set<string>() };
+    }
     const accessibleLessonIds = getAccessibleLessonIds(
       stages,
       {
@@ -31,6 +35,10 @@ export function useAcademyLessonAccess(variant: PokerVariant): AcademyLessonAcce
       variant,
       { debugUnlocked },
     );
-    return { known: true, accessibleLessonIds };
+    return {
+      known: true,
+      accessibleLessonIds,
+      completedLessonIds: new Set(progress.completedLessons),
+    };
   }, [stages, progress, debugUnlocked, variant]);
 }

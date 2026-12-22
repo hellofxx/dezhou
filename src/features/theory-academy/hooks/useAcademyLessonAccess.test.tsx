@@ -61,6 +61,7 @@ describe('useAcademyLessonAccess', () => {
     const { result } = renderHook(() => useAcademyLessonAccess('standard'));
     expect(result.current.known).toBe(false);
     expect(result.current.accessibleLessonIds).toBeNull();
+    expect(result.current.completedLessonIds.size).toBe(0);
   });
 
   it('只投影已解锁阶段的课，完成 L1 后才出现 L2 且 L1 仍可回看', () => {
@@ -73,6 +74,7 @@ describe('useAcademyLessonAccess', () => {
     rerender();
     expect(accessibleIds(result)).toEqual(['l1-a', 'l2-a']);
     expect(result.current.accessibleLessonIds?.has('l3-a')).toBe(false);
+    expect([...result.current.completedLessonIds]).toEqual(['l1-a']);
   });
 
   it('基础入门未完成时为空集，debugUnlocked 时放行所有阶段', () => {

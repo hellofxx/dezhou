@@ -494,7 +494,8 @@
     "enterTrack": "Enter recommended learning track",
     "lockedHint": "Unlocks after finishing the remaining chapters: {{title}}",
     "nextChapterLabel": "Next chapter: {{title}}",
-    "noPracticeRelations": "No practice lessons are linked to this chapter yet."
+    "noPracticeRelations": "No practice lessons are linked to this chapter yet.",
+    "allPracticeCompleted": "You have completed all linked practice lessons — explore learning tracks for more challenges."
   },
   "chapterView": {
     "backAria": "Back to Theory Academy",
@@ -866,19 +867,13 @@
     "unlinked": "No suggested learning link yet",
     "unavailable": "Learning link data is unavailable",
     "whyLabel": "Why read this now",
-    "practiceExitLabel": "Practice after reading: {{title}} · {{type}}",
-    "conceptLinkLabel": "Suggested first read: {{title}} · {{type}}",
-    "moreLinks": "{{count}} more related items",
     "showLinks": "Show all learning links",
     "hideLinks": "Hide all learning links",
     "relationsTitle": "How theory and practice connect",
     "relationCount": "{{count}} learning links",
-    "openConcept": "Revisit this chapter: {{title}}",
-    "openPractice": "Practise this lesson: {{title}}",
     "unlockHint": "Complete the corresponding prerequisite to unlock this.",
     "noRelations": "No suggested theory chapters for this lesson yet.",
     "checkpoint": "Checkpoint self-check",
-    "checkpointLocked": "Complete all core chapters in this level to unlock the checkpoint self-check.",
-    "practiceUnavailable": "Practice entry unavailable"
+    "checkpointLocked": "Complete all core chapters in this level to unlock the checkpoint self-check."
   }
 }
