@@ -9,6 +9,14 @@
 
 ## [Unreleased]
 
+### 2026-12-21 课程学习路径简化：单一任务、按需地图与渐进关系
+
+- **单一推荐内核**：`buildCourseGuidance` 取代 `buildHubNextAction` / `buildNextStepSecondary`（连同 `NextActionCard` 删除），首页只出一张 `CourseGuidanceCard` 与一个主 CTA；理由只来自同一个 `reason` 对象（到期次数、首考分 / 60 分线、主章与目标课）；无成绩不编造薄弱诊断，阶段空 / done / blocked 如实说明。
+- **先读证据**：下一实战在理论快照就绪、规范主锚点可访问且未完成、且无练习 / 完成证据时才建议先读该章；章已完成、有成绩或已练过即直接实战。建议不参与解锁判定，从地图仍可直接进入并完成。
+- **双视图**：`/lesson` 默认只留精简页头、任务卡与完整地图入口；`?view=map` 或 `#hub-stage-N` 首帧即既有完整地图（阶段双泳道、掌握度、覆盖率、目录），回到当前任务清 query；来源返回仍落回原阶段。空阶段保留骨架 / 10 秒超时 / 重试与两院地图链接。
+- **渐进关系与建议性措辞**：实战阅读页与完成页默认只给一条主锚点入口与理由，原生 `aria-expanded` 按钮按需展开全部锚点（复用 `TheoryBridgeCard`）；检查点仍只认 `isCheckpointUnlocked`，跳转不写记录。zh/en `relation.*` 改为建议先读 / 主要对应 / 读完后可练，保留真实门禁文案；关系表、store、persist、解锁、认证、SRS、课程正文与题库未改。
+- **文档与验证**：同步 TDD §17 / PRD 5.16.11 · 5.16.12 · 5.16.15 / 本日志；新增与重写推荐内核、任务卡、枢纽与关系披露组件测试；未新增路由、依赖或持久化字段。
+
 +### 2026-12-20 理论学习 × 实战关系链接
 
 - **规范学习关系**：新增 shared 显式关系表（standard / short-deck / heads-up 共 301 条），每门课至多一条主锚点，区分先修 / 应用 / 延伸并带理由文案；关系读取区分 ok / empty / unavailable / not-found，按变体隔离。旧 `theoryAnchors` 与 `chapterPracticeMap` 保留为历史事实源，阶段 `theoryChapterIds` 仍按旧锚点投影并以三变体 golden 锁定；清理 4 条旧表跨变体引用。
