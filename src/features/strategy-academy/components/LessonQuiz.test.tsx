@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { LessonQuiz, LESSON_QUIZ_DRAW_SIZE } from './LessonQuiz';
 import { useProgressStore } from '@/features/progress/store';
 import { progressCommands } from '@/features/progress/api';
@@ -73,10 +73,10 @@ describe('LessonQuiz：作答与结算', () => {
     await waitFor(() => expect(screen.getByText('第 2 / 2 题')).toBeTruthy());
   });
 
-  it('答错时展示错误解析，结算返回分数/题量/错题 id，并允许重新测验', async () => {
+  it('答错时展示错误解析，结算返回分数/题量/错题 id，题面内不另开结果页', async () => {
     const onComplete = vi.fn();
     const firstDrawnId = drawByAttempt(twins, { key: baseProps.lessonId, attemptNumber: 1, size: 5 })[0]!.id;
-    render(<LessonQuiz {...baseProps} questions={twins} onComplete={onComplete} />);
+    const { container } = render(<LessonQuiz {...baseProps} questions={twins} onComplete={onComplete} />);
 
     // 第 1 题选错（30%）
     fireEvent.click(screen.getByText('30%'));
@@ -96,16 +96,14 @@ describe('LessonQuiz：作答与结算', () => {
       total: 2,
       wrongQuestionIds: [firstDrawnId],
     });
-    expect(screen.getByText('继续加油！')).toBeTruthy();
-    expect(screen.getByText('答对 1/2 题')).toBeTruthy();
-
-    fireEvent.click(screen.getByText('重新测验'));
-    expect(screen.getByText('第 1 / 2 题')).toBeTruthy();
+    expect(container.textContent).toBe('');
+    expect(screen.queryByText('继续加油！')).toBeNull();
+    expect(screen.queryByText('重新测验')).toBeNull();
   });
 
-  it('全对时展示通过文案、无错题 id 且不出现重试按钮', () => {
+  it('全对时返回无错题 id，题面内不另开通过结果页', () => {
     const onComplete = vi.fn();
-    render(<LessonQuiz {...baseProps} questions={[twinA]} onComplete={onComplete} />);
+    const { container } = render(<LessonQuiz {...baseProps} questions={[twinA]} onComplete={onComplete} />);
 
     fireEvent.click(screen.getByText('20%'));
     fireEvent.click(screen.getByText('查看结果'));
@@ -115,8 +113,8 @@ describe('LessonQuiz：作答与结算', () => {
       total: 1,
       wrongQuestionIds: [],
     });
-    expect(screen.getByText('测验通过！')).toBeTruthy();
-    expect(screen.queryByText('重新测验')).toBeNull();
+    expect(container.textContent).toBe('');
+    expect(screen.queryByText('测验通过！')).toBeNull();
   });
 
   it('空题目数组不渲染任何内容', () => {
@@ -195,30 +193,20 @@ describe('LessonQuiz：ELO 与 SRS 口径', () => {
     });
   });
 
-  it('首次作答后点「重新测验」再答同题，不重复计 ELO / 情绪', () => {
-    const recordLearningAnswer = vi.spyOn(progressCommands, 'recordLearningAnswer');
-    const before = useProgressStore.getState().eloByVariant.standard;
-    const beforeEmotion = useProgressStore.getState().emotion.dailyQuestionsAnswered;
-    render(<LessonQuiz {...baseProps} questions={[twinA]} onComplete={() => {}} />);
+  it('连续触发最后一题按钮只结算一次，重考由父层唯一结果视图接管', () => {
+    const onComplete = vi.fn();
+    const { container } = render(<LessonQuiz {...baseProps} questions={[twinA]} onComplete={onComplete} />);
 
-    fireEvent.click(screen.getByText('30%'));
-    fireEvent.click(screen.getByText('查看结果'));
-    const once = useProgressStore.getState().eloByVariant.standard;
-    const onceAnswered = useProgressStore.getState().emotion.dailyQuestionsAnswered;
-    expect(once.gamesPlayed).toBe(before.gamesPlayed + 1);
-    expect(onceAnswered).toBe(beforeEmotion + 1);
+    fireEvent.click(screen.getByText('20%'));
+    const finishButton = screen.getByText('查看结果').closest('button');
+    expect(finishButton).not.toBeNull();
+    act(() => {
+      finishButton?.click();
+      finishButton?.click();
+    });
 
-    fireEvent.click(screen.getByText('重新测验'));
-    expect(screen.getByText('第 1 / 1 题')).toBeTruthy();
-    fireEvent.click(screen.getByText('30%'));
-
-    expect(useProgressStore.getState().eloByVariant.standard).toEqual(once);
-    expect(useProgressStore.getState().emotion.dailyQuestionsAnswered).toBe(onceAnswered);
-    const keys = recordLearningAnswer.mock.calls.map(([input]) => input.answerKey);
-    expect(keys).toHaveLength(2);
-    expect(new Set(keys).size).toBe(1);
-    expect(useProgressStore.getState().processedFirstAttemptKeys).toEqual([
-      'course-first:l1-basics:1:q1',
-    ]);
+    expect(onComplete).toHaveBeenCalledTimes(1);
+    expect(container.textContent).toBe('');
+    expect(screen.queryByText('重新测验')).toBeNull();
   });
 });

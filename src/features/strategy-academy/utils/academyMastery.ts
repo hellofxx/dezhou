@@ -1,13 +1,13 @@
-/** 课程枢纽掌握度派生（展示层，不门禁）：策略掌握与理论掌握投影共用口径。 */
+/** 策略掌握度派生（展示层，不门禁）：阈值与状态口径来自 shared，两院共用。 */
 import type { MasteryState, MasterySummary } from '@/shared/types/academy';
+import {
+  ACADEMY_MASTERY_THRESHOLDS,
+  getMasteryState,
+  type MasteryThresholds,
+} from '@/shared/utils/academyMasteryScale';
 
-/** 掌握度阈值（唯一事实源）：≥80 已掌握，60–79 通过，<60 待复习。 */
-export const ACADEMY_MASTERY_THRESHOLDS = { mastered: 80, passing: 60 } as const;
-
-export interface MasteryThresholds {
-  mastered: number;
-  passing: number;
-}
+export { ACADEMY_MASTERY_THRESHOLDS, getMasteryState };
+export type { MasteryThresholds };
 
 /**
  * 掌握度分数口径（两院共用）：首次成绩优先，缺失时回退 quizScores 历史最高分。
@@ -21,16 +21,6 @@ export function resolveFirstScore<T extends { firstScore: number }>(
   const attempt = attempts?.[id];
   if (attempt) return attempt.firstScore;
   return quizScores[id];
-}
-
-export function getMasteryState(
-  score: number | undefined,
-  thresholds: MasteryThresholds = ACADEMY_MASTERY_THRESHOLDS,
-): MasteryState {
-  if (typeof score !== 'number') return 'untested';
-  if (score >= thresholds.mastered) return 'mastered';
-  if (score >= thresholds.passing) return 'passing';
-  return 'needsReview';
 }
 
 /**

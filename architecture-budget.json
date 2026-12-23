@@ -90,7 +90,7 @@
     },
     "src/features/strategy-academy/types.ts": {
       "maxLines": 420,
-      "maxFanIn": 146,
+      "maxFanIn": 147,
       "maxFanOut": 5
     },
     "src/features/theory-academy/types.ts": {
@@ -138,7 +138,7 @@
     },
     "src/shared/components/academy/index.ts": {
       "maxLines": 80,
-      "maxFanIn": 28,
+      "maxFanIn": 29,
       "maxFanOut": 18
     },
     "src/app/routes.tsx": {

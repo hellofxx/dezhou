@@ -11,6 +11,8 @@ import { MemoryRouter } from 'react-router-dom';
 import { MotionGlobalConfig } from 'framer-motion';
 import i18n from '@/i18n/config';
 import { findChapterById, findLevelByChapterId } from '../utils/theoryProgress';
+import { getNextChapterSummary } from '../utils/theoryMeta';
+import type { TheoryChapterSummary } from '../types';
 import { TheoryChapterDone } from './TheoryChapterDone';
 
 MotionGlobalConfig.skipAnimations = true;
@@ -18,24 +20,37 @@ MotionGlobalConfig.skipAnimations = true;
 const CHAPTER_ID = 't1-combinatorics';
 const chapter = findChapterById(CHAPTER_ID)!;
 const level = findLevelByChapterId(CHAPTER_ID)!;
+const NEXT_CHAPTER = getNextChapterSummary(CHAPTER_ID) as TheoryChapterSummary;
 
 let container: HTMLDivElement;
 let root: Root;
 
-async function mount(overrides: { backLabel?: string; onRetry?: () => void } = {}) {
+type MountOverrides = {
+  backLabel?: string;
+  onRetry?: () => void;
+  result?: { score: number; correct: number; total: number };
+  firstScore?: number;
+  attemptCount?: number;
+  nextChapter?: TheoryChapterSummary;
+  nextChapterUnlocked?: boolean;
+};
+
+async function mount(overrides: MountOverrides = {}) {
   await act(async () => {
     root.render(
       <MemoryRouter>
         <TheoryChapterDone
-          result={{ score: 80, correct: 4, total: 5 }}
+          result={overrides.result ?? { score: 80, correct: 4, total: 5 }}
           chapter={chapter}
           level={level}
           levelCompleted
-          nextChapter={undefined}
-          nextChapterUnlocked={false}
+          nextChapter={overrides.nextChapter}
+          nextChapterUnlocked={overrides.nextChapterUnlocked ?? false}
           onRetry={overrides.onRetry ?? (() => {})}
           onBackToChapters={() => {}}
           {...(overrides.backLabel === undefined ? {} : { backLabel: overrides.backLabel })}
+          {...(overrides.firstScore === undefined ? {} : { firstScore: overrides.firstScore })}
+          {...(overrides.attemptCount === undefined ? {} : { attemptCount: overrides.attemptCount })}
         />
       </MemoryRouter>,
     );
@@ -95,5 +110,74 @@ describe('TheoryChapterDone 返回收敛', () => {
       (a.getAttribute('href') ?? '').includes('/theory/checkpoint/'),
     );
     expect(checkpoint).toBeDefined();
+  });
+});
+describe('TheoryChapterDone 掌握度反馈', () => {
+  it.each([
+    { score: 80, state: 'mastered', title: '本章已掌握', badge: '掌握度：已掌握', tone: 'text-[var(--poker-success)]' },
+    { score: 79, state: 'passing', title: '通过，继续巩固', badge: '掌握度：通过', tone: 'text-[var(--brass-bright)]' },
+    { score: 60, state: 'passing', title: '通过，继续巩固', badge: '掌握度：通过', tone: 'text-[var(--brass-bright)]' },
+    { score: 59, state: 'needsReview', title: '待复习，先补薄弱点', badge: '掌握度：待复习', tone: 'text-[var(--poker-terra-bright)]' },
+  ])('首次 $score 分 → $state', async ({ score, state, title, badge, tone }) => {
+    await mount({ result: { score, correct: 4, total: 5 }, firstScore: score });
+    const panel = container.querySelector<HTMLElement>('[data-mastery-state]');
+    expect(panel?.getAttribute('data-mastery-state')).toBe(state);
+    expect(panel?.querySelector('h2')?.textContent).toBe(title);
+    expect(panel?.textContent).toContain(badge);
+    expect(panel?.querySelector('svg')?.getAttribute('class')).toContain(tone);
+    if (score < 80) expect(panel?.textContent).not.toContain('本章已掌握');
+  });
+
+  it('重考 100 分不刷新首考 60 分的通过结论，并并列展示首考与本次成绩', async () => {
+    await mount({ result: { score: 100, correct: 5, total: 5 }, firstScore: 60, attemptCount: 2 });
+    const panel = container.querySelector<HTMLElement>('[data-mastery-state]');
+    const text = panel?.textContent ?? '';
+    expect(panel?.getAttribute('data-mastery-state')).toBe('passing');
+    expect(panel?.querySelector('h2')?.textContent).toBe('通过，继续巩固');
+    expect(text).toContain('本次得分 100 分');
+    expect(text).toContain('首考 60 分');
+    expect(text).toContain('重考只作练习；掌握度仍按首次正式小测成绩判定。');
+    expect(text).not.toContain('本章已掌握');
+  });
+
+  it('通过时重考为主 CTA，下一章 outline 降级但保持可点击', async () => {
+    await mount({
+      result: { score: 79, correct: 4, total: 5 },
+      firstScore: 79,
+      nextChapter: NEXT_CHAPTER,
+      nextChapterUnlocked: true,
+    });
+    const retry = buttons().find((b) => (b.textContent ?? '').includes(i18n.t('theory.retryQuiz')));
+    const next = buttons().find((b) => (b.textContent ?? '').includes('下一章'));
+    expect(retry?.className).toContain('btn-brass');
+    expect(next).toBeDefined();
+    expect(next?.disabled).toBe(false);
+    expect(next?.className).not.toContain('btn-brass');
+    expect(next?.className).toContain('border');
+  });
+
+  it('已掌握时下一章为主 CTA，重考降级', async () => {
+    await mount({
+      result: { score: 80, correct: 4, total: 5 },
+      firstScore: 80,
+      nextChapter: NEXT_CHAPTER,
+      nextChapterUnlocked: true,
+    });
+    const retry = buttons().find((b) => (b.textContent ?? '').includes(i18n.t('theory.retryQuiz')));
+    const next = buttons().find((b) => (b.textContent ?? '').includes('下一章'));
+    expect(next?.className).toContain('btn-brass');
+    expect(retry?.className).not.toContain('btn-brass');
+    expect(retry?.disabled).toBe(false);
+  });
+
+  it('下一章未解锁时仍只显示锁定入口，不伪造可点击下一章', async () => {
+    await mount({
+      result: { score: 59, correct: 3, total: 5 },
+      firstScore: 59,
+      nextChapter: NEXT_CHAPTER,
+      nextChapterUnlocked: false,
+    });
+    expect(buttons().some((b) => (b.textContent ?? '').includes('下一章'))).toBe(false);
+    expect(container.textContent).toContain(NEXT_CHAPTER.title);
   });
 });

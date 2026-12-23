@@ -4,9 +4,10 @@
  * P2-01: 从 CourseView 抽取，用于收敛 done 阶段 JSX（约 84 行）。
  * 包含：成绩展示 + 来源感知返回/下一课按钮 + 理论推导回链 + 推荐下一步轨道卡列表。
  */
-import { CheckCircle2, Home, ArrowRight, RotateCcw, Zap } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Home, ArrowRight, RotateCcw, Trophy, Zap } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/shared/components/ui/button';
+import { ACADEMY_MASTERY_THRESHOLDS, getMasteryState } from '@/shared/utils/academyMasteryScale';
 import type { AcademyBridgeItem } from '@/shared/types/academy';
 import type { PokerVariant } from '@/shared/types/elo';
 import { getTheoryDataSource } from '@/shared/stores/theoryDataSourceRegistry';
@@ -15,8 +16,9 @@ import { useTheoryLearningSnapshot } from '../hooks/useTheoryLearningSnapshot';
 import { resolveTrackName, resolveTrackDescription, resolveTrackDuration } from '../utils/titleKeys';
 import TheoryBridgeCard, { theoryChapterRoute } from './TheoryBridgeCard';
 import RelationBridgeDisclosure from './RelationBridgeDisclosure';
+import CourseMistakeReview from './CourseMistakeReview';
 import type { DrillResult } from './drills/types';
-import type { LearningTrack } from '../types';
+import type { LearningTrack, QuizQuestion } from '../types';
 
 /** 调用方未接线路由时的占位回调：区块可见但点击不跳转（CourseView 应传入自己的 navigate） */
 const NOOP_NAVIGATE = () => {};
@@ -24,6 +26,14 @@ const NOOP_NAVIGATE = () => {};
 export interface CourseDoneViewProps {
   isDrill: boolean;
   quizScore: number;
+  /** 首次正式测验成绩（掌握度口径）；缺省回退本次成绩。 */
+  firstScore?: number;
+  /** 已完成测验次数；大于 1 时并列展示首考成绩。 */
+  attemptCount?: number;
+  /** 本轮测验答错题 id；仅用于本次结果复盘，不属于掌握度或持久化。 */
+  wrongQuestionIds?: readonly string[];
+  /** 本轮测验题库；按 id 复原本地化题面、正确选项与解析。 */
+  quizQuestions?: readonly QuizQuestion[];
   drillResult: DrillResult | null;
   nextLesson: { id: string; title: string } | undefined;
   relatedTracks: LearningTrack[];
@@ -47,6 +57,10 @@ export interface CourseDoneViewProps {
 export default function CourseDoneView({
   isDrill,
   quizScore,
+  firstScore,
+  attemptCount = 1,
+  wrongQuestionIds,
+  quizQuestions,
   drillResult,
   nextLesson,
   relatedTracks,
@@ -63,6 +77,51 @@ export default function CourseDoneView({
   onNavigateToTrack,
 }: CourseDoneViewProps) {
   const { t } = useTranslation();
+  // 训练没有掌握度门槛：不调用阈值判定，保持中性的完成图标。
+  const masteryState = isDrill ? 'untested' : getMasteryState(firstScore ?? quizScore);
+  const isMastered = masteryState === 'mastered';
+  const isRetake = attemptCount > 1;
+  const OutcomeIcon = isDrill
+    ? CheckCircle2
+    : masteryState === 'mastered'
+      ? Trophy
+      : masteryState === 'passing'
+        ? CheckCircle2
+        : AlertTriangle;
+  const outcomeIconClass =
+    masteryState === 'mastered'
+      ? 'text-[var(--poker-success)]'
+      : masteryState === 'passing'
+        ? 'text-[var(--brass-bright)]'
+        : 'text-[var(--poker-terra-bright)]';
+  const outcomeTitle = isMastered
+    ? t('academy.courseView.lessonMastered', { defaultValue: '本课已掌握' })
+    : masteryState === 'passing'
+      ? t('academy.courseView.lessonPassing', { defaultValue: '通过，继续巩固' })
+      : t('academy.courseView.lessonNeedsReview', { defaultValue: '待复习，先补薄弱点' });
+  const thresholdArgs = {
+    mastered: ACADEMY_MASTERY_THRESHOLDS.mastered,
+    passing: ACADEMY_MASTERY_THRESHOLDS.passing,
+  };
+  const outcomeHint = isMastered
+    ? t('academy.courseView.masteryHintMastered', {
+        defaultValue: '首次测验达到 {{mastered}} 分，已掌握本课核心。继续下一课，把知识用起来。',
+        ...thresholdArgs,
+      })
+    : masteryState === 'passing'
+      ? t('academy.courseView.masteryHintPassing', {
+          defaultValue: '首次测验达到通过线，但未到 {{mastered}} 分掌握线。回看错题解析，再重学一次。',
+          ...thresholdArgs,
+        })
+      : t('academy.courseView.masteryHintNeedsReview', {
+          defaultValue: '首次测验未到 {{passing}} 分通过线。先回看错题解析、重学本课，再重练一次。',
+          ...thresholdArgs,
+        });
+  const masteryBadgeLabel = isMastered
+    ? t('academy.courseView.masteryBadgeMastered', { defaultValue: '掌握度：已掌握' })
+    : masteryState === 'passing'
+      ? t('academy.courseView.masteryBadgePassing', { defaultValue: '掌握度：通过' })
+      : t('academy.courseView.masteryBadgeNeedsReview', { defaultValue: '掌握度：待复习' });
   const anchors = theoryAnchors ?? [];
   const theorySnapshot = useTheoryLearningSnapshot();
   const theorySource = getTheoryDataSource();
@@ -109,12 +168,23 @@ export default function CourseDoneView({
   const hasLegacyBridge = !lessonId && anchors.length > 0;
   return (
     <>
-      <div className="panel p-8 text-center">
-        <CheckCircle2 className="w-14 h-14 text-[var(--success)] mx-auto mb-4" />
+      <div
+        className="panel p-8 text-center"
+        {...(isDrill ? {} : { 'data-mastery-state': masteryState })}
+      >
+        <OutcomeIcon
+          className={`w-14 h-14 mx-auto mb-4 ${isDrill ? 'text-[var(--success)]' : outcomeIconClass}`}
+          aria-hidden="true"
+        />
+        {isDrill ? null : (
+          <p className="mb-1 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--ivory-muted)]">
+            {masteryBadgeLabel}
+          </p>
+        )}
         <h2 className="font-display text-2xl text-[var(--ivory)] mb-2">
           {isDrill
             ? t('academy.courseView.drillComplete', { defaultValue: '训练完成！' })
-            : t('academy.courseView.courseComplete', { defaultValue: '课程完成！' })}
+            : outcomeTitle}
         </h2>
         {isDrill && drillResult ? (
           <>
@@ -134,15 +204,41 @@ export default function CourseDoneView({
           </>
         ) : (
           <>
-            <p className="text-[var(--ivory-dim)] mb-1">
-              {t('academy.courseView.quizScoreLabel', { defaultValue: '测验得分' })}
-            </p>
-            <p className="font-numeric text-4xl text-[var(--brass-bright)] mb-8">
-              {quizScore}
-              {t('academy.courseView.scoreUnit', { defaultValue: '分' })}
-            </p>
+            <div className="mb-8 space-y-1">
+              <p className="text-[var(--ivory-dim)]">
+                {t('academy.courseView.quizScoreLabel', { defaultValue: '本次得分' })}
+              </p>
+              <p className="font-numeric text-4xl text-[var(--brass-bright)]">
+                {quizScore}
+                {t('academy.courseView.scoreUnit', { defaultValue: '分' })}
+              </p>
+              {isRetake ? (
+                <p className="text-sm text-[var(--ivory-dim)]">
+                  {t('academy.courseView.firstQuizScore', { defaultValue: '首考成绩' })}{' '}
+                  {firstScore ?? quizScore}
+                  {t('academy.courseView.scoreUnit', { defaultValue: '分' })}
+                </p>
+              ) : null}
+              <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-[var(--ivory-dim)]">
+                {outcomeHint}
+              </p>
+              {isRetake ? (
+                <p className="mx-auto max-w-xl text-xs leading-relaxed text-[var(--ivory-muted)]">
+                  {t('academy.courseView.retakeMasteryNote', {
+                    defaultValue: '重考只作练习；掌握度仍按首次测验成绩判定。',
+                  })}
+                </p>
+              ) : null}
+            </div>
           </>
         )}
+        {!isDrill && wrongQuestionIds && quizQuestions ? (
+          <CourseMistakeReview
+            wrongQuestionIds={wrongQuestionIds}
+            questions={quizQuestions}
+            className="my-6"
+          />
+        ) : null}
         <div className="flex items-center justify-center gap-3 flex-wrap">
           <Button variant="bare"
             onClick={onBack}
@@ -160,15 +256,24 @@ export default function CourseDoneView({
               {t('academy.courseView.restartPractice', { defaultValue: '重新实战' })}
             </Button>
           )}
-          <Button variant="bare"
+          <Button
+            variant={isMastered ? 'bare' : 'default'}
             onClick={() => onRestart('units')}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[var(--walnut-raised)] text-[var(--ivory-muted)] hover:text-[var(--ivory)] hover:bg-[var(--walnut-raised)]/80 transition-colors text-sm"
+            className={
+              isMastered
+                ? 'inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[var(--walnut-raised)] text-[var(--ivory-muted)] hover:text-[var(--ivory)] hover:bg-[var(--walnut-raised)]/80 transition-colors text-sm'
+                : 'min-h-11'
+            }
           >
             <RotateCcw className="w-4 h-4" />
             {t('academy.courseView.restartLesson', { defaultValue: '重学本课' })}
           </Button>
           {nextLesson && (
-            <Button variant="default" onClick={onNext} className="max-w-full">
+            <Button
+              variant={isMastered ? 'default' : 'outline'}
+              onClick={onNext}
+              className="max-w-full min-h-11"
+            >
               <span className="truncate min-w-0 max-w-[10rem] sm:max-w-[14rem]">
                 {t('academy.courseView.nextLesson', {
                   defaultValue: '下一课：{{title}}',

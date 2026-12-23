@@ -44,7 +44,7 @@ function LocationProbe() {
 let container: HTMLDivElement | undefined;
 let root: Root | undefined;
 
-function mount(unlocked: boolean, state?: unknown) {
+function mount(unlocked: boolean, state?: unknown, variant: 'default' | 'outline' = 'default') {
   container = document.createElement('div');
   document.body.appendChild(container);
   root = createRoot(container);
@@ -56,7 +56,12 @@ function mount(unlocked: boolean, state?: unknown) {
             path="*"
             element={
               <>
-                <NextChapterNav nextChapter={NEXT_CHAPTER} unlocked={unlocked} state={state} />
+                <NextChapterNav
+                  nextChapter={NEXT_CHAPTER}
+                  unlocked={unlocked}
+                  state={state}
+                  variant={variant}
+                />
                 <LocationProbe />
               </>
             }
@@ -105,6 +110,19 @@ describe('NextChapterNav 主 CTA', () => {
     });
     expect(el.textContent).toContain(`/theory/chapter/${NEXT_CHAPTER.id}`);
     expect(el.querySelector('[data-testid="state-source"]')!.textContent).toBe('theory-map');
+  });
+
+  it('outline 降级：不抢主 CTA 金属件，但下一章仍可点击跳转', () => {
+    const el = mount(true, undefined, 'outline');
+    const cta = el.querySelector('button');
+    expect(cta).not.toBeNull();
+    expect(cta!.className).not.toContain('btn-brass');
+    expect(cta!.className).toContain('border');
+    expect(cta!.disabled).toBe(false);
+    act(() => {
+      cta!.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    });
+    expect(el.textContent).toContain(`/theory/chapter/${NEXT_CHAPTER.id}`);
   });
 
   it('未解锁态：不渲染按钮，只显示解锁提示文案', () => {

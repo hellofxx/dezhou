@@ -1,0 +1,172 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { act } from 'react';
+import { createRoot, type Root } from 'react-dom/client';
+import CourseDoneView, { type CourseDoneViewProps } from './CourseDoneView';
+import type { LearningTrack, QuizQuestion } from '../types';
+
+const NEXT_LESSON = { id: 'l2-mastery-next', title: '掌握后的下一课' };
+const NEXT_LABEL = '下一课：掌握后的下一课';
+
+let container: HTMLDivElement;
+let root: Root;
+
+const baseProps: CourseDoneViewProps = {
+  isDrill: false,
+  quizScore: 80,
+  drillResult: null,
+  nextLesson: NEXT_LESSON,
+  relatedTracks: [] as LearningTrack[],
+  completedLessons: [],
+  backLabel: '返回课程目录',
+  onBack: () => {},
+  onNext: () => {},
+  onRestart: () => {},
+  onNavigateToTrack: () => {},
+};
+
+function render(overrides: Partial<CourseDoneViewProps> = {}) {
+  act(() => {
+    root.render(<CourseDoneView {...baseProps} {...overrides} />);
+  });
+}
+
+function primaryPanel(): HTMLElement | null {
+  return container.querySelector<HTMLElement>('[data-mastery-state]');
+}
+
+function buttons(): HTMLButtonElement[] {
+  return Array.from(container.querySelectorAll<HTMLButtonElement>('button'));
+}
+
+function button(label: string): HTMLButtonElement | undefined {
+  return buttons().find((item) => (item.textContent ?? '').includes(label));
+}
+
+beforeEach(() => {
+  container = document.createElement('div');
+  document.body.appendChild(container);
+  root = createRoot(container);
+});
+
+afterEach(() => {
+  act(() => root.unmount());
+  container.remove();
+});
+
+describe('CourseDoneView 掌握度反馈', () => {
+  it.each([
+    { score: 80, state: 'mastered', title: '本课已掌握', tone: 'text-[var(--poker-success)]' },
+    { score: 79, state: 'passing', title: '通过，继续巩固', tone: 'text-[var(--brass-bright)]' },
+    { score: 60, state: 'passing', title: '通过，继续巩固', tone: 'text-[var(--brass-bright)]' },
+    { score: 59, state: 'needsReview', title: '待复习，先补薄弱点', tone: 'text-[var(--poker-terra-bright)]' },
+  ])('首次 $score 分 → $state', ({ score, state, title, tone }) => {
+    render({ quizScore: score, firstScore: score, attemptCount: 1 });
+    const panel = primaryPanel();
+    expect(panel?.getAttribute('data-mastery-state')).toBe(state);
+    expect(panel?.querySelector('h2')?.textContent).toBe(title);
+    expect(panel?.querySelector('svg')?.getAttribute('class')).toContain(tone);
+    if (state !== 'mastered') {
+      expect(panel?.textContent).not.toContain('本课已掌握');
+    }
+  });
+
+  it('重考 100 分不刷新首考 60 分的通过结论，并列显示两次成绩', () => {
+    render({ quizScore: 100, firstScore: 60, attemptCount: 2 });
+    const panel = primaryPanel();
+    const text = panel?.textContent ?? '';
+    expect(panel?.getAttribute('data-mastery-state')).toBe('passing');
+    expect(panel?.querySelector('h2')?.textContent).toBe('通过，继续巩固');
+    expect(text).toContain('本次得分');
+    expect(text).toContain('100分');
+    expect(text).toContain('首考成绩 60分');
+    expect(text).toContain('重考只作练习；掌握度仍按首次测验成绩判定。');
+    expect(text).not.toContain('本课已掌握');
+  });
+
+  it.each([60, 59])('首考 %i 分未掌握：重学为主 CTA，下一课降级但仍可点', (score) => {
+    const onNext = vi.fn();
+    render({ quizScore: score, firstScore: score, onNext });
+    const restart = button('重学本课');
+    const next = button(NEXT_LABEL);
+    expect(restart?.className).toContain('btn-brass');
+    expect(next).toBeDefined();
+    expect(next?.disabled).toBe(false);
+    expect(next?.className).not.toContain('btn-brass');
+    expect(next?.className).toContain('border');
+    act(() => next?.click());
+    expect(onNext).toHaveBeenCalledTimes(1);
+  });
+
+  it('已掌握时下一课为主 CTA，重学仍可点击', () => {
+    const onNext = vi.fn();
+    const onRestart = vi.fn();
+    render({ quizScore: 80, firstScore: 80, onNext, onRestart });
+    const next = button(NEXT_LABEL);
+    const restart = button('重学本课');
+    expect(next?.className).toContain('btn-brass');
+    expect(restart?.className).not.toContain('btn-brass');
+    expect(restart?.disabled).toBe(false);
+    act(() => next?.click());
+    act(() => restart?.click());
+    expect(onNext).toHaveBeenCalledTimes(1);
+    expect(onRestart).toHaveBeenCalledWith('units');
+  });
+
+  it.each([59, 80])('没有下一课（首考 %i 分）时不伪造下一课入口', (score) => {
+    render({ quizScore: score, firstScore: score, nextLesson: undefined });
+    expect(button('下一课')).toBeUndefined();
+    expect(button('重学本课')).toBeDefined();
+  });
+
+  it('Drill 低分没有掌握度判定，仍显示训练完成级联状态', () => {
+    render({
+      isDrill: true,
+      quizScore: 20,
+      firstScore: 20,
+      drillResult: { correct: 1, total: 5, timeTaken: 1000 },
+    });
+    expect(container.querySelector('h2')?.textContent).toBe('训练完成！');
+    expect(container.textContent).not.toContain('掌握度');
+    expect(container.textContent).not.toContain('待复习');
+    expect(primaryPanel()).toBeNull();
+    const icon = container.querySelector('.panel svg');
+    expect(icon?.getAttribute('class')).toContain('text-[var(--success)]');
+    expect(icon?.getAttribute('class')).not.toContain('poker-terra-bright');
+  });
+
+  it('有本轮错题时，完成页显示可折叠的错题复盘', () => {
+    const question: QuizQuestion = {
+      id: 'q-review',
+      question: '本轮错题的题干',
+      options: ['正确选项', '干扰项'],
+      correctIndex: 0,
+      explanation: '这道题的解析。',
+    };
+    render({ quizScore: 80, wrongQuestionIds: [question.id], quizQuestions: [question] });
+    const review = container.querySelector<HTMLElement>('[data-mistake-review]');
+    expect(review).not.toBeNull();
+    expect(review?.textContent).toContain('错题复盘');
+    expect(review?.textContent).toContain(question.question);
+    expect(button('查看第 1 题解析')).toBeDefined();
+  });
+
+  it('Drill 即使收到错题列表也不显示掌握度式错题复盘', () => {
+    const question: QuizQuestion = {
+      id: 'q-drill',
+      question: 'Drill 训练题',
+      options: ['对', '错'],
+      correctIndex: 0,
+      explanation: '训练解析。',
+    };
+    render({
+      isDrill: true,
+      quizScore: 20,
+      firstScore: 20,
+      drillResult: { correct: 1, total: 5, timeTaken: 1000 },
+      wrongQuestionIds: [question.id],
+      quizQuestions: [question],
+    });
+    expect(container.querySelector('[data-mistake-review]')).toBeNull();
+    expect(container.textContent).not.toContain('错题复盘');
+  });
+});

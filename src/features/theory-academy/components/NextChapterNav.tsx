@@ -11,6 +11,8 @@ interface NextChapterNavProps {
   unlocked: boolean;
   /** 透传当前 location.state：下一章页沿用同一返回来源（theory-map / hub 等） */
   state?: unknown;
+  /** 视觉层级：已掌握用 default，未掌握以重考/重学为主时降级为 outline（默认不变）。 */
+  variant?: 'default' | 'outline';
 }
 
 /**
@@ -21,7 +23,12 @@ interface NextChapterNavProps {
  * 主 CTA 走 `Button variant="default"`（金属件，交互状态与黄铜焦点环由 Button 接管）；
  * `whitespace-normal` 覆盖 Button 基类的 nowrap：标题含章节名，窄屏必须允许换行。
  */
-export function NextChapterNav({ nextChapter, unlocked, state }: NextChapterNavProps) {
+export function NextChapterNav({
+  nextChapter,
+  unlocked,
+  state,
+  variant = 'default',
+}: NextChapterNavProps) {
   const navigate = useNavigate();
   const { t } = useTranslation();
   if (!nextChapter) return null;
@@ -37,7 +44,7 @@ export function NextChapterNav({ nextChapter, unlocked, state }: NextChapterNavP
 
   return (
     <Button
-      variant="default"
+      variant={variant}
       onClick={() => navigate(`/theory/chapter/${nextChapter.id}`, { state })}
       className="min-h-11 whitespace-normal"
     >

@@ -1,6 +1,6 @@
 # 德州扑克训练平台 — 技术设计文档 (TDD)
 
-> 状态：Current · 最后复核：2026-12-22
+> 状态：Current · 最后复核：2026-12-23
 
 ## 1. 文档信息
 
@@ -8,7 +8,7 @@
 |------|------|
 | 文档版本 | 不单独维护；以文件头最后复核日期与 git 历史为准 |
 | 作者 | 开发团队 |
-| 最后复核 | 2026-12-22 |
+| 最后复核 | 2026-12-23 |
 | 状态 | Current；承接 PRD 职责分离回归（从 PRD 迁入 Streak/ELO/SRS/反馈补救/Drill 题库等技术实现细节） |
 
 > **文档职责**：本文件描述技术实现细节（How）。产品规格见 `PRD.md`，版本演进与执行历史见 `CHANGELOG.md`。
@@ -1236,7 +1236,7 @@ interface DailyRecommendation {
 
 22. **lessonMeta 与双向桥接**：`data/lessonMeta/` 覆盖 92 门标准课（含 Drill/本土课）与 12 门单挑课（`headsUp.ts`），每课 `eloDimension` + `theoryAnchors`（≥1 理论章 id）。标准与单挑分表导出、运行时合并查询：标准锚点只允许 `t<n>-*`，单挑锚点只允许 `t<n>hu-*`；`lessonMeta.integrity.test.ts` 用 raw glob 分别扫描理论标准/单挑数据断言锚点存在且不跨变体，`theoryReferenceIntegrity.test.ts` 同时校验 inline `theory-reference` 与 lessonMeta 锚点（按课时 id 前缀分流）。策略首页/课程完成页/认证失败页用 `TheoryBridgeCard`（薄包装 shared `AcademyBridgeCard`）链到 `/theory/chapter/<id>`；理论 Checkpoint 完成后提供 `/academy/certification/<mappedLevel>` CTA。跨模块只传路由/ID 字符串。
 
-23. **两院共享层（2026-11）**：`shared/types/academy.ts` 统一 `AcademyQuizQuestion` / `AcademyBridgeItem` / `AcademySearchItem` / `MasterySummary`；`shared/utils/academyQuizBank.ts`（`mergeQuizBank`）、`academyQuizDraw.ts`（`drawByAttempt`）、`academySrs.ts`（`buildQuestionReviewItems`）；掌握度派生 `academyMastery.ts`（`summarizeMastery`）因单消费位于 `strategy-academy/utils/`；`shared/components/academy/` 提供 `AcademyBridgeCard` / `AcademyMasteryCard` / `AcademySearchShell` / `AcademyBookmarksPanel`（strip / panel 两形态）/ `AcademyNotesPanel`（受控草稿 + 字数上限 + 显式保存）/ `ContentIssueReportDialog`（mailto / 剪贴板降级）/ `AcademyReadingPlane`（阅读页双栏骨架：主列 768 + xl 学习导轨，导轨内容由两院注入）。理论 S2、策略 T3/T4 与 P2 工具均以薄包装消费，shared 层只接收 items / labels / callbacks，禁止读 store、查目录、拼路由或 import feature；理论原有 ARIA/文案/视觉保持不变。
+23. **两院共享层（2026-11）**：`shared/types/academy.ts` 统一 `AcademyQuizQuestion` / `AcademyBridgeItem` / `AcademySearchItem` / `MasterySummary`；`shared/utils/academyQuizBank.ts`（`mergeQuizBank`）、`academyQuizDraw.ts`（`drawByAttempt`）、`academySrs.ts`（`buildQuestionReviewItems`）、`academyMasteryScale.ts`（`ACADEMY_MASTERY_THRESHOLDS` / `getMasteryState`，两院阈值与三态单源）；掌握度汇总 `academyMastery.ts`（`summarizeMastery` / `resolveFirstScore`）因单消费位于 `strategy-academy/utils/`，只 re-export 旧阈值入口、不再自持阈值；`shared/components/academy/` 提供 `AcademyBridgeCard` / `AcademyMasteryCard` / `AcademySearchShell` / `AcademyBookmarksPanel`（strip / panel 两形态）/ `AcademyNotesPanel`（受控草稿 + 字数上限 + 显式保存）/ `ContentIssueReportDialog`（mailto / 剪贴板降级）/ `AcademyReadingPlane`（阅读页双栏骨架：主列 768 + xl 学习导轨，导轨内容由两院注入）。理论 S2、策略 T3/T4 与 P2 工具均以薄包装消费，shared 层只接收 items / labels / callbacks，禁止读 store、查目录、拼路由或 import feature；理论原有 ARIA/文案/视觉保持不变。
 
 24. **persist v5 → v9**（`migrateStrategyAcademyState` 纯函数，按 `fromVersion` 逐版顺序执行）：**v6** 由 `firstAttemptScores` / `lastAttemptScores` / `quizScores` / `completedLessons` 反推 `lessonAttempts`（过滤 `practice-*` 非课时键），已完成但无分数的课时补 `attempts=1`（避免重考被误判首次），已有 `lessonAttempts` 不覆盖；**v7** 注入 P2 字段默认值（`placement: null` / `checkpoints: {}` / `bookmarkedLessons: []` / `lessonNotes: {}`）；**v8** 删除 `abilityAssessment`、`firstAttemptScores` / `lastAttemptScores` 镜像与 legacy `attemptCertification`（只删字段，不动 `progress` / `certifications` / `lessonAttempts`）；**v9** 删除无消费方的 `dailyPlan` 字段。迁移为原地合并，进度 / 认证 / lessonAttempts / P2 字段全程保留；老存档零丢失，回滚只丢失新增字段。
 
@@ -1361,10 +1361,13 @@ interface DailyRecommendation {
     - 增补章语义由副标题承载（「6-max 现金局补强（可选，不影响解锁）」），`TheoryChapterView` 的门禁逻辑不变（Level 解锁即可读），避免在已到行数上限的视图里加分支
 
 20. **掌握度与学习路径**（产品规格见 PRD §5.27.12，展示层不门禁）：
-    - `strategy-academy/utils/academyMastery.ts`：`MASTERY_THRESHOLDS` 与 `summarizeMastery(coreChapters, quizScores, chapterAttempts?)` 统一派生两院掌握度；**优先读首次成绩 `firstScore`，无记录回退 `quizScores`**（`resolveFirstScore`），练习最佳分另列展示。该工具因单消费回迁策略学院，shared 不再保留 `theoryMastery` / `academyMastery` 第二实现
+    - 阈值单源 `shared/utils/academyMasteryScale.ts`：`ACADEMY_MASTERY_THRESHOLDS = { mastered: 80, passing: 60 }`、`MasteryThresholds` 与 `getMasteryState(score, thresholds?)`；未测（undefined）→ `untested`，≥80 `mastered`，≥60 `passing`，否则 `needsReview`。`strategy-academy/utils/academyMastery.ts` 保留并 re-export 旧阈值入口，另提供 `resolveFirstScore` 与 `summarizeMastery(coreChapters, quizScores, chapterAttempts?)`；**优先读首次成绩 `firstScore`，无记录回退 `quizScores`**，练习最佳分另列展示。该汇总工具因单消费回迁策略学院，shared 不保留 `theoryMastery` 汇总第二实现，但阈值与三态被两院结果反馈共用
     - `data/theoryPaths.ts`：三条静态路径 `sixmax-cash-core` / `postflop-deep` / `mtt-bridge`（id + 主题标签 + 成员章节 id），成员由 `pathTags` 聚合，**不新增解锁条件**，也不扩大跨模块引用面
     - 组件：两院掌握度统一由课程枢纽 `CourseMasteryDualCard` 展示（含双泳道最弱项导航），理论地图不再保留独立掌握度卡；`TheoryLearningPaths` 仅标准变体渲染，展示 `x/y` 进度与下一章入口，不参与路由门禁
     - 守卫：路径完整性（路径 id 唯一、单路径成员不重复、成员都带对应 `pathTags`、标题与描述 key 双语齐备）+ 掌握度边界用例（79 / 80、59 / 60、无分、weakest 同分 tie-break）
+    - **结果反馈（2026-12）**：`CourseDoneView` / `CourseDoneSlip` / `TheoryChapterDone` 均以 shared `getMasteryState(firstScore ?? 当前分)` 显示三态标题、图标 / tone、提示与「掌握度：…」徽章（只有无首考记录才回退本次）；`attemptCount > 1` 时并列本次与首考并写明掌握度仍按首次正式成绩，重考高分不改写掌握度。未掌握（passing / needsReview）时重学 / 重新挑战小测为主 CTA，下一课 / 下一章只是降级为 outline 且仍可点；已掌握时下一课 / 下一章为主。反馈只读，不改完成 / 解锁 / ELO / SRS / persist，也不能因完成态显示已掌握。Drill 不调用 `getMasteryState`、不显示掌握度徽章，标题为「训练完成！」。
+    - **完成回执只在一处**：`LessonQuiz` 只负责答题并一次性调用 `onComplete`（`completionSentRef` + `if (finished) return null`），答完直接交父层 `CourseDoneView` / `CourseDoneSlip`；删除 `score >= 70` 的第二结果屏、本地 `handleRetry` 与其图标 / 文案，避免与首次成绩掌握度口径冲突。
+    - **本轮错题复盘（2026-12）**：`CourseView` 只在测验完成时把 `LessonQuizResult.wrongQuestionIds` 存入局部 state 并传给 `CourseDoneView` / `CourseDoneSlip`，`handleRestart` 与 `handleDrillComplete` 清空；不写入 store / persist。两结果面共用策略组件 `CourseMistakeReview`（`data-mistake-review`）：按 `wrongQuestionIds` 顺序去重、Map 匹配该课 `quiz` 并跳过未知 id，经 `resolveQuizQuestion(t, source)` 本地化题面与题解；`AcademyPeek` 默认折叠，展开用 `AcademyQuizExplanation tone="neutral"` 显示正确选项与解析；无有效错题返回 null。只有 `!isDrill` 且数组与题库非空时渲染，`CourseDoneSlip` 将其与重考说明一起放入既有 `ResultSlip.detail` 滚动区。复用 shared 折叠 / 标题 / 解析容器，不新增 shared、模态、路由或依赖；回归由 `CourseMistakeReview.test.tsx`、`CourseView.mistakeReview.test.tsx` 及结果面 mastery 测试锁定（当轮排序 / 去重 / 题目本地化、全对与 Drill 不显示、重学清空）。
 
 21. **新增守卫与持久化边界**：
     - `src/guards/sixMaxBenchmarkGuard.test.ts`：6-max 基准跨模块单源（见第 18 条）
@@ -2516,9 +2519,9 @@ persist `version` 数值以各 store 代码中的 `persist` 配置为唯一事�
 
 #### 学院共享组件与纯函数
 
-- 单一事实源：`src/shared/components/academy/`（`AcademyBridgeCard` / `AcademyMasteryCard` / `AcademyVariantRuleCard` / `AcademySearchShell` / `AcademyBookmarksPanel` / `AcademyNotesPanel` / `ContentIssueReportDialog` / `AcademyReadingPlane` / `FormulaDerivation` / `AcademyTakeawayCard` / `AcademyPeek` / `AcademyStickyCta`）与 `src/shared/utils/academy*`（`academyQuizBank` / `academyQuizDraw` / `academySrs` / `academyVariantRules` / `academyTakeaway`）；掌握度派生 `academyMastery` 单消费，位于 `strategy-academy/utils/`。
+- 单一事实源：`src/shared/components/academy/`（`AcademyBridgeCard` / `AcademyMasteryCard` / `AcademyVariantRuleCard` / `AcademySearchShell` / `AcademyBookmarksPanel` / `AcademyNotesPanel` / `ContentIssueReportDialog` / `AcademyReadingPlane` / `FormulaDerivation` / `AcademyTakeawayCard` / `AcademyPeek` / `AcademyStickyCta`）与 `src/shared/utils/academy*`（`academyQuizBank` / `academyQuizDraw` / `academySrs` / `academyMasteryScale`（阈值 / 三态单源） / `academyVariantRules` / `academyTakeaway`）；掌握度汇总 `academyMastery` 单消费位于 `strategy-academy/utils/`（re-export 旧阈值入口）。
 - 理论学院与策略学院只允许薄包装消费：路由拼接、数据适配、i18n 文案留在 feature 内；shared 组件只接收 props/callbacks，禁止 import 任何 feature。
-- 理论侧 `PracticeBridgeCard` / `TheorySearch*` / `theorySrs` / `applyStandardQuizBank` / `quizDraw` 与策略侧对应实现均改为薄包装；两院掌握度统一由课程枢纽 `CourseMasteryDualCard` 消费 `strategy-academy/utils/academyMastery.ts`，不再保留 `TheoryMasteryCard` / `theoryMastery`。
+- 理论侧 `PracticeBridgeCard` / `TheorySearch*` / `theorySrs` / `applyStandardQuizBank` / `quizDraw` 与策略侧对应实现均改为薄包装；两院掌握度统一由课程枢纽 `CourseMasteryDualCard` 消费 `strategy-academy/utils/academyMastery.ts`，不再保留 `TheoryMasteryCard` / `theoryMastery`；掌握度阈值与三态由 `shared/utils/academyMasteryScale.ts` 供两院结果反馈共用。
 - **阅读页双栏骨架**：`AcademyReadingPlane` 只负责「主阅读列（上限 768px）+ xl 学习导轨」的布局与 sticky 行为，导轨内容与文案由理论 `TheoryChapterRail` / 策略 `CourseStudyRail` 注入；shared 不读 store、不拼路由。
 - **P2 学习工具同源**：`AcademyBookmarksPanel`（strip / panel 两形态）/ `AcademyNotesPanel`（受控草稿 + 字数上限 + 显式保存）/ `ContentIssueReportDialog`（内容纠错弹层）由 shared 提供，理论 `TheoryBookmarksPanel` / `TheoryNotesPanel` / `ContentIssueReport` 与策略 `StrategyBookmarksPanel` / `StrategyNotesPanel` / `StrategyContentIssueReport` 只做文案与数据适配；shared 不读 store、不拼路由。
 - **课程阅读页四件同源（2026-11）**：消费者均为 strategy-academy + theory-academy。
@@ -2653,7 +2656,7 @@ persist `version` 数值以各 store 代码中的 `persist` 配置为唯一事�
 - **课时 / 章节**：课时（含 Drill 型）与理论章节是两种执行载体；课时 id 与理论章节 id 分属不同命名空间，跨院只传 id / 路由字符串。枢纽只做投影：不新增 store / registry，不改 persist。
 - **概念锚点**：课时数据层声明锚点，理论章按锚点归入阶段；没有锚点的章节进入折叠「补充阅读」。短牌缺锚点时显示「概念关联待补充」，不伪造映射。概念候选按理论目录顺序（T 级→章序）重排，阶段汇总 `summarizeHubProgress` 的概念总数取各段去重并集。
 - **门禁感知的下一步（2026-12）**：`AcademyProgressSnapshot` 暴露 `creditLevels` / `basicsCompleted`；`AcademyDataSource.findNextLesson(completedLessons, options?)` 为唯一“下一课”解析（基础入门未完成不出课、跳过已免修与未解锁条目）；`TheoryDataSource.isChapterAccessible?(chapterId)` 提供章的 Level 可访问性，`buildCourseGuidance` 必须接收 `accessibleChapterIds` 且概念候选（弱概念 / 下一概念）只从可访问集合中取；`theoryReady=false` 时跳过理论复习以外的未读章 / 弱概念并允许直接推荐下一实战，不把缺分当弱项；概念泳道锁定章渲染为非链接 chip（带锁标记与缺项提示），理论章节页直达未解锁时渲染缺项视图而非静默跳转。本土 17 课在 manifest 摘要层带 `branch: 'local'`，`AcademyLearningStage.lessonIds` 只含核心课，进度 / 认证 / 检查点题池均只统计核心课（题池运行时按 `isLocalBranchLessonId` 过滤）；独立分支卡与轨道解析 `resolveTrackNextLesson` 只返回可进入课时，blocked 必带缺失前置。`getAccessibleLessonIds` 还应用课时级 `lessonPrerequisites`（未满足则不可进入；debug 旁路除外），枢纽用 `accessibleLessonIds` 同源过滤；`HubStage.nonExemptLessonIds` 保留未免修候选，下一步与低分弱课只从可访问、未完成、非免修课时取，已完成低分不再作为首页弱项。
-- **掌握度 / SRS**：首次成绩判定 `resolveFirstScore` 与理论复习项判定 `isTheoryReviewItem` 是单一事实源；掌握度派生（`summarizeMastery` / 阈值）位于 `strategy-academy/utils/academyMastery.ts`（枢纽投影两院掌握，单消费回迁），题级复习以 `shared/utils/academySrs.ts` 为准，模块内不得另写第二套阈值或判定。
+- **掌握度 / SRS**：首次成绩判定 `resolveFirstScore` 与理论复习项判定 `isTheoryReviewItem` 是单一事实源；掌握度阈值与三态（`ACADEMY_MASTERY_THRESHOLDS` / `getMasteryState`）以 `shared/utils/academyMasteryScale.ts` 为单源；枢纽汇总 `summarizeMastery` 位于 `strategy-academy/utils/academyMastery.ts`（单消费回迁，re-export 旧阈值入口），策略与理论结果页共用 `getMasteryState`；题级复习以 `shared/utils/academySrs.ts` 为准，模块内不得另写第二套阈值或判定。
  - **规范学习关系（2026-12）**：理论章与实战课时的学习关系由 `shared/types/courseRelation.ts` + `shared/data/courseRelations/{standard,short-deck,heads-up}.ts` 的显式变体表表达，`getCourseRelationReader(variant)` 只读所属变体，缺失或空表不跨变体兜底。每条关系固定记录 `variant` / `chapterId` / `lessonId` / 唯一主类型 `type`（`prerequisite` 先修、`application` 应用、`extension` 延伸）/ 可选 `secondaryTypes` / `tier`（`primary` 主锚点或 `supplementary` 补充）/ 学员可读的 `rationaleKey` / 来源 `source`（`both`、`chapter-map`、`lesson-meta`）；每门核心课至多一条 primary。关系表是静态事实，不是完成态或门禁的存储。
  - **关系读取与降级**：`shared/utils/courseRelationGraph.ts` 的 `getLessonRelations(variant, lessonId, catalog?)` 与 `getChapterRelations(variant, chapterId, catalog?)` 双向读取同一批边，primary 排最前，其余保持表序；`selectPrimaryAnchor` / `hasPrimaryAnchor` 只认 primary。`RelationRead` 的四态为 `ok`、`empty`（明确未关联）、`unavailable`（该变体没有关系资料）与 `not-found`（目录确认 id 不属于该变体），有目录时不得把未知 id 当 empty；重复 `(chapterId, lessonId)` 只取表序首条，并由 `getCourseRelationDuplicates` 暴露只读诊断。阶段 `theoryChapterIds` 仍只由课时 `theoryAnchors` 投影，不按关系表重算；`chapterPracticeMap` 独有边只用于理论页推荐与 legacy 体检，不反推完成或解锁。
  - **可访问性单源**：`shared/utils/courseRelationAccess.ts` 参数化「基础入门 → 阶段先修 / 免修 / 已完成的同序列前项」判定，`isCourseStageUnlockedByCompleted` 与 `getAccessibleLessonIds` 供两个学院按同一快照推导；strategy 的 `academyMeta.isLevelEntryUnlockedByCompleted` 委托之，theory 的 `useAcademyLessonAccess` 经 `AcademyDataSource` 订阅快照并用同一函数过滤。已完成课仍可回看，跨变体 lesson 不进集合；`AcademyLearningStage.lessonPrerequisites?` 逐课声明「先完成的 lessonId 列表」并由 `getAccessibleLessonIds` 统一过滤（debug 解锁旁路），不新增 store 或 persist。关系出口、下一步与理论推荐对不可访问目标只给说明、不渲染可点击链接。

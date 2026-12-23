@@ -173,9 +173,9 @@
         "date": "2026-12-12"
       },
       "src/features/strategy-academy/types.ts": {
-        "maxFanIn": 146,
-        "reason": "2026-12-17 SRS v2 practiceDrillSrs 新增 PracticeQuestion 类型复用；PracticeDrill 拆分 practiceDrillDisplay 新增 QuestionDifficulty 类型复用",
-        "date": "2026-12-17"
+        "maxFanIn": 147,
+        "reason": "2026-12-23 错题复盘 CourseMistakeReview 新增复用 QuizQuestion 类型",
+        "date": "2026-12-23"
       },
       "src/features/theory-academy/types.ts": {
         "maxFanIn": 143,
@@ -223,9 +223,9 @@
         "date": "2026-12-17"
       },
       "src/shared/components/academy/index.ts": {
-        "maxFanIn": 28,
-        "reason": "2026-12-11 棘轮加锁时的既有值（历史复用增长，未逐次登记）",
-        "date": "2026-12-12"
+        "maxFanIn": 29,
+        "reason": "2026-12-23 错题复盘 CourseMistakeReview 新增复用学院共享组件 facade（AcademyPeek / AcademyQuizExplanation）",
+        "date": "2026-12-23"
       }
     }
   }

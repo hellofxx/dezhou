@@ -53,6 +53,8 @@ export default function CourseView() {
   const lessonAttemptRecord = useAcademyStore((s) => (lessonId ? s.lessonAttempts[lessonId] : undefined));
   const [phase, setPhase] = useState<Phase>('reading');
   const [quizScore, setQuizScore] = useState(0);
+  // 只保留本轮测验错题（不入库）；完成态用于结果页与纸条的复盘，重开即清空。
+  const [wrongQuestionIds, setWrongQuestionIds] = useState<string[]>([]);
   const [drillResult, setDrillResult] = useState<DrillResult | null>(null);
   const [doneSlipOpen, setDoneSlipOpen] = useState(false);
   // P3: 重开目标（restart('practice') 时让重挂载的 LessonContent 直达实战视图）
@@ -164,7 +166,7 @@ export default function CourseView() {
   // P2-01: 薄封装 — 统一调用 completeCourse 辅助函数
   const handleDrillComplete = useCallback(
     (result: DrillResult) => {
-      setDrillResult(result);
+      setDrillResult(result); setWrongQuestionIds([]);
       const score = result.total > 0 ? Math.round((result.correct / result.total) * 100) : 0;
       setQuizScore(score);
       if (lessonId) {
@@ -183,7 +185,7 @@ export default function CourseView() {
   // P2-01 + P0 学习闭环：课后测验结果（分数 / 实际题量 / 错题 id）经 completeCourse 落库
   const handleQuizComplete = useCallback(
     (result: LessonQuizResult) => {
-      setQuizScore(result.score);
+      setQuizScore(result.score); setWrongQuestionIds(result.wrongQuestionIds);
       if (lessonId) completeCourse({ lessonId, score: result.score, mode: 'quiz', lesson,
         wrongQuestionIds: result.wrongQuestionIds, correctCount: result.correct, totalQuestions: result.total });
       setPhase('done');
@@ -195,7 +197,7 @@ export default function CourseView() {
   // P3: 支持 target 参数 — 'practice' 时重挂载 LessonContent 直达实战（接受 drill 重开）
   const handleRestart = useCallback((target: 'units' | 'practice' = 'units') => {
     setPhase('reading');
-    setQuizScore(0);
+    setQuizScore(0); setWrongQuestionIds([]);
     setDrillResult(null);
     setDoneSlipOpen(false);
     setRestartTarget(target);
@@ -326,8 +328,9 @@ export default function CourseView() {
           <>
             <CourseDoneView
               isDrill={isDrill}
-              quizScore={quizScore}
-              drillResult={drillResult}
+              quizScore={quizScore} firstScore={lessonAttemptRecord?.firstScore ?? quizScore}
+              attemptCount={lessonAttemptRecord?.attempts ?? 1} drillResult={drillResult}
+              wrongQuestionIds={wrongQuestionIds} quizQuestions={lesson.quiz}
               nextLesson={nextLesson}
               relatedTracks={relatedTracks}
               completedLessons={completedLessons}
@@ -344,8 +347,9 @@ export default function CourseView() {
             <CourseDoneSlip
               open={doneSlipOpen}
               isDrill={isDrill}
-              quizScore={quizScore}
-              drillResult={drillResult}
+              quizScore={quizScore} firstScore={lessonAttemptRecord?.firstScore ?? quizScore}
+              attemptCount={lessonAttemptRecord?.attempts ?? 1} drillResult={drillResult}
+              wrongQuestionIds={wrongQuestionIds} quizQuestions={lesson.quiz}
               nextLesson={nextLesson}
               onNext={goNextLesson}
               onBack={() => navigate(back.to)}

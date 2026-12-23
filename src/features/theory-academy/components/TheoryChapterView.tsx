@@ -280,6 +280,8 @@ export default function TheoryChapterView() {
 {phase === 'done' ? (
           <TheoryChapterDone
             result={result}
+            firstScore={attempt?.firstScore}
+            attemptCount={attempt?.attempts}
             chapter={chapter}
             level={level}
             levelCompleted={levelCompleted}

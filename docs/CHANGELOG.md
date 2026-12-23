@@ -1,6 +1,6 @@
 # 变更日志（CHANGELOG）
 
-> 状态：Historical · 最后复核：2026-12-22
+> 状态：Historical · 最后复核：2026-12-23
 > 本文件归档德州扑克训练平台的版本演进，仅保留当月变更。
 > 跨月记录从 git 历史追溯；本地 `.archive/` 仅作备份，不入库、不作事实源。
 > PRD.md 与 TDD.md 仅保留当前规格，执行历史统一汇集于此。
@@ -8,6 +8,20 @@
 ---
 
 ## [Unreleased]
+
+### 2026-12-23 课后测验错题复盘：当轮错因可重做、可核对
+
+- **复盘闭环**：新增策略学院 `CourseMistakeReview`，只消费本轮 `LessonQuizResult.wrongQuestionIds` 与该课 `quiz`：按错题顺序去重并跳过未知 id，先给题号与题干，正确答案与解析默认折叠；展开走 `AcademyPeek` 与中性的 `AcademyQuizExplanation`，题目 / 选项 / 解析经 `resolveQuizQuestion` 使用当前界面语言（与作答时同一翻译源）。无有效错题不渲染。
+- **结果面与边界**：`CourseView` 暂存本轮错题并传入 `CourseDoneView` 与 `CourseDoneSlip`（`ResultSlip.detail`，和重考说明同处）；重学或 Drill 完成时清空上一轮。Drill 不展示复盘，无误写 store / persist，完成、首考 / 重考、掌握度、解锁、ELO、SRS 与主次 CTA 均不变。
+- **文案与测试**：zh/en `academy.courseView` 新增 6 个对称 key；新增 `CourseMistakeReview.test.tsx`、`CourseView.mistakeReview.test.tsx`，扩展两张 mastery 结果测试覆盖 Drill 排除。同步 PRD §5.16.17、TDD §5.8b §20 与 OpenSpec change `add-mistake-review`。
+
+### 2026-12-23 掌握度反馈校准：首次成绩、三态与动作层级
+
+- **结果反馈统一首次成绩口径**：新增 shared `utils/academyMasteryScale.ts` 承载 `ACADEMY_MASTERY_THRESHOLDS`（80 / 60）与 `getMasteryState` 三态；`strategy-academy/utils/academyMastery.ts` 只 re-export 旧阈值入口并保留汇总。`CourseDoneView` / `CourseDoneSlip` / `TheoryChapterDone` 按首次正式成绩显示「已掌握 / 通过，继续巩固 / 待复习，先补薄弱点」、提示与「掌握度：…」徽章，不再把学完写成已掌握；反馈只读，不改完成、解锁、ELO、SRS 或 persist。
+- **重考不改掌握度，下一课仍可点**：`attemptCount > 1` 并列本次与首考成绩并说明掌握度仍按首次正式成绩判定；未掌握时以重学本课 / 重新挑战小测为主 CTA，下一课 / 下一章降级为 outline 但仍可见可点，已掌握时下一课 / 下一章为主。Drill 不套掌握度阈值、不显示徽章，统一显示「训练完成！」。
+- **结果只有一套**：`LessonQuiz` 删除 70 分通过的第二结果屏与本地重试，答完最后一题经 `completionSentRef` 只触发一次 `onComplete`，由父层完成面板承担三态反馈；同步新增 / 更新中英 `academy.courseView` 与 `theory.chapterView` 文案。
+- **回归与文档**：新增 `CourseDoneView.mastery.test.tsx`、`CourseDoneSlip.mastery.test.tsx`，扩展 `TheoryChapterDone.test.tsx` 与 `NextChapterNav.test.tsx`，覆盖 80 / 79 / 60 / 59 边界、重考 60→100、主次 CTA、有 / 无下一课 / 下一章与 outline 可点击、Drill 低分中立；同步 PRD §5.16.10 · §5.16.16 · §5.27.5 · §5.27.12、TDD §16–17、根 AGENTS 契约、shared AGENTS 与 OpenSpec change `align-mastery-feedback`。
+- **验证**：4 个定向测试文件 36 条通过；`pnpm typecheck`、`pnpm lint` exit 0。
 
 ### 2026-12-22 课程学习路径审查整改：可访问性、证据与返回闭环
 

@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowLeft, Trophy, BookOpen, ClipboardCheck } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, CheckCircle2, ClipboardCheck, Trophy } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { FOCUS_RING } from '@/shared/components/ui/focusRing';
@@ -8,9 +8,14 @@ import { PracticeBridgeCard } from './PracticeBridgeCard';
 import { getChapterRelations } from '@/shared/utils/courseRelationGraph';
 import { NextChapterNav } from './NextChapterNav';
 import { Button } from '@/shared/components/ui/button';
+import { ACADEMY_MASTERY_THRESHOLDS, getMasteryState } from '@/shared/utils/academyMasteryScale';
 
 interface TheoryChapterDoneProps {
   result: { score: number; correct: number; total: number } | null;
+  /** 首次正式测验成绩（掌握度口径）；缺省回退本次成绩。 */
+  firstScore?: number;
+  /** 已完成测验次数；大于 1 时并列展示首考成绩。 */
+  attemptCount?: number;
   chapter: TheoryChapter;
   level: TheoryLevelInfo;
   levelCompleted: boolean;
@@ -30,6 +35,8 @@ interface TheoryChapterDoneProps {
  */
 export function TheoryChapterDone({
   result,
+  firstScore,
+  attemptCount = 1,
   chapter,
   level,
   levelCompleted,
@@ -41,6 +48,45 @@ export function TheoryChapterDone({
   backLabel,
 }: TheoryChapterDoneProps) {
   const { t } = useTranslation();
+  const masteryState = result ? getMasteryState(firstScore ?? result.score) : 'untested';
+  const isMastered = masteryState === 'mastered';
+  const isRetake = attemptCount > 1;
+  const OutcomeIcon =
+    masteryState === 'mastered' ? Trophy : masteryState === 'passing' ? CheckCircle2 : AlertTriangle;
+  const outcomeIconClass =
+    masteryState === 'mastered'
+      ? 'text-[var(--poker-success)]'
+      : masteryState === 'passing'
+        ? 'text-[var(--brass-bright)]'
+        : 'text-[var(--poker-terra-bright)]';
+  const outcomeTitle = isMastered
+    ? t('theory.chapterView.masteredResult', { defaultValue: '本章已掌握' })
+    : masteryState === 'passing'
+      ? t('theory.chapterView.passingResult', { defaultValue: '通过，继续巩固' })
+      : t('theory.chapterView.needsReviewResult', { defaultValue: '待复习，先补薄弱点' });
+  const masteryBadgeLabel = isMastered
+    ? t('theory.chapterView.masteryBadgeMastered', { defaultValue: '掌握度：已掌握' })
+    : masteryState === 'passing'
+      ? t('theory.chapterView.masteryBadgePassing', { defaultValue: '掌握度：通过' })
+      : t('theory.chapterView.masteryBadgeNeedsReview', { defaultValue: '掌握度：待复习' });
+  const thresholdArgs = {
+    mastered: ACADEMY_MASTERY_THRESHOLDS.mastered,
+    passing: ACADEMY_MASTERY_THRESHOLDS.passing,
+  };
+  const outcomeHint = isMastered
+    ? t('theory.chapterView.masteryHintMastered', {
+        defaultValue: '首次小测达到 {{mastered}} 分，已掌握本章核心。继续下一章吧。',
+        ...thresholdArgs,
+      })
+    : masteryState === 'passing'
+      ? t('theory.chapterView.masteryHintPassing', {
+          defaultValue: '首次小测达到通过线，但未到 {{mastered}} 分掌握线。回看错题解析，再挑战一次。',
+          ...thresholdArgs,
+        })
+      : t('theory.chapterView.masteryHintNeedsReview', {
+          defaultValue: '首次小测未到 {{passing}} 分通过线。先回看解析并重学本章，再重新挑战。',
+          ...thresholdArgs,
+        });
   // 章节粒度桥接与 Level 粒度共存时的去重：章节推荐若已被 Level 推荐覆盖且本级已全部完成，
   // 只保留更宽的 Level 卡，避免同一列表在同屏重复渲染两次
   const chapterRecommendations = chapter.practiceRecommendations;
@@ -56,17 +102,34 @@ export function TheoryChapterDone({
     <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="space-y-4">
       {/* 小测得分摘要 */}
       {result ? (
-        <div className="panel text-center py-6">
-          {result.score >= 70 ? (
-            <Trophy size={36} className="mx-auto mb-3 text-[var(--brass-bright)]" aria-hidden="true" />
-          ) : (
-            <BookOpen size={36} className="mx-auto mb-3 text-[var(--ivory-muted)]" aria-hidden="true" />
-          )}
-          <h2 className="font-display text-xl text-[var(--ivory)] mb-1">{t('theory.chapterView.chapterDone')}</h2>
+        <div className="panel text-center py-6" data-mastery-state={masteryState}>
+          <OutcomeIcon size={36} className={`mx-auto mb-3 ${outcomeIconClass}`} aria-hidden="true" />
+          <p className="mb-1 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--ivory-muted)]">
+            {masteryBadgeLabel}
+          </p>
+          <h2 className="font-display text-xl text-[var(--ivory)] mb-1">{outcomeTitle}</h2>
           <p className="text-sm text-[var(--ivory-dim)] mb-1">
             {t('theory.chapterView.answered', { correct: result.correct, total: result.total })}
           </p>
-          <p className="font-numeric text-3xl text-[var(--brass-bright)]">{t('theory.chapterView.score', { score: result.score })}</p>
+          <p className="font-numeric text-3xl text-[var(--brass-bright)]">
+            {t('theory.chapterView.thisAttemptScore', {
+              defaultValue: '本次得分 {{score}} 分',
+              score: result.score,
+            })}
+          </p>
+          <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[var(--ivory-dim)]">{outcomeHint}</p>
+          {isRetake ? (
+            <p className="mx-auto mt-2 max-w-xl text-xs leading-relaxed text-[var(--ivory-muted)]">
+              {t('theory.chapterView.firstQuizScore', {
+                defaultValue: '首考 {{score}} 分',
+                score: firstScore ?? result.score,
+              })}
+              {' · '}
+              {t('theory.chapterView.retakeMasteryNote', {
+                defaultValue: '重考只作练习；掌握度仍按首次正式小测成绩判定。',
+              })}
+            </p>
+          ) : null}
         </div>
       ) : null}
       {/* 章节粒度实践推荐（被 Level 推荐覆盖时不重复展示） */}
@@ -97,9 +160,14 @@ export function TheoryChapterDone({
           </Button>
         </div>
         <div className="flex flex-wrap items-center gap-3">
-          <Button variant="bare"
+          <Button
+            variant={isMastered ? 'bare' : 'default'}
             onClick={onRetry}
-            className={`inline-flex min-h-11 items-center justify-center gap-2 px-4 py-2 rounded-lg border border-[var(--walnut-border)] text-[var(--ivory-dim)] text-sm hover:text-[var(--ivory)] hover:border-[var(--brass)]/50 transition-colors ${FOCUS_RING}`}
+            className={
+              isMastered
+                ? `inline-flex min-h-11 items-center justify-center gap-2 px-4 py-2 rounded-lg border border-[var(--walnut-border)] text-[var(--ivory-dim)] text-sm hover:text-[var(--ivory)] hover:border-[var(--brass)]/50 transition-colors ${FOCUS_RING}`
+                : 'min-h-11'
+            }
           >
             {t('theory.retryQuiz')}
           </Button>
@@ -107,6 +175,7 @@ export function TheoryChapterDone({
             nextChapter={nextChapter}
             unlocked={nextChapterUnlocked}
             state={nextChapterState}
+            variant={isMastered ? 'default' : 'outline'}
           />
         </div>
       </div>

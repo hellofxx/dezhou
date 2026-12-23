@@ -1,7 +1,7 @@
 import { useState, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, RotateCcw, Trophy, BookOpen } from 'lucide-react';
+import { ArrowRight, BookOpen } from 'lucide-react';
 import { Button } from '@/shared/components/ui/button';
 import { AcademyQuizExplanation, AcademyQuizOption } from '@/shared/components/academy';
 import { cn } from '@/shared/utils/cn';
@@ -68,6 +68,8 @@ export function LessonQuiz({
   const [showExplanation, setShowExplanation] = useState(false);
   const [correctCount, setCorrectCount] = useState(0);
   const [finished, setFinished] = useState(false);
+  // 父层收到完成事件会切到结果态并卸载本组件；ref 防同一次结算被双击重复发送
+  const completionSentRef = useRef(false);
   // 答错题 id（供上层写题级 SRS）。用 ref：只在事件处理器内追加、不参与渲染
   const wrongQuestionIdsRef = useRef<string[]>([]);
 
@@ -110,52 +112,15 @@ export function LessonQuiz({
       setSelectedIndex(null);
       setShowExplanation(false);
     } else {
+      if (completionSentRef.current) return;
+      completionSentRef.current = true;
       setFinished(true);
       onComplete(buildResult(correctCount));
     }
   };
 
-  const handleRetry = () => {
-    setCurrentIndex(0);
-    setSelectedIndex(null);
-    setShowExplanation(false);
-    setCorrectCount(0);
-    wrongQuestionIdsRef.current = [];
-    setFinished(false);
-  };
-
-  if (finished) {
-    const score = buildResult(correctCount).score;
-    return (
-      <motion.div
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
-        className="text-center py-10"
-      >
-        {score >= 70 ? (
-          <Trophy size={44} className="mx-auto mb-4 text-[var(--brass-bright)]" aria-hidden="true" />
-        ) : (
-          <BookOpen size={44} className="mx-auto mb-4 text-[var(--ivory-muted)]" aria-hidden="true" />
-        )}
-        <h3 className="font-display text-2xl text-[var(--ivory)] mb-2">
-          {score >= 70 ? t('academy.quiz.passed') : t('academy.quiz.keepGoing')}
-        </h3>
-        <p className="text-[var(--ivory-dim)] mb-1">
-          {t('academy.quiz.answeredCount', { correct: correctCount, total: orderedQuestions.length })}
-        </p>
-        <p className="font-numeric text-3xl text-[var(--brass-bright)] mb-6">{t('academy.quiz.score', { score })}</p>
-        {score < 70 && (
-          <Button variant="bare"
-            onClick={handleRetry}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[var(--walnut-raised)] text-[var(--ivory)] hover:bg-[var(--walnut-raised)]/80 transition-colors text-sm"
-          >
-            <RotateCcw className="w-4 h-4" />
-            {t('academy.quiz.retry')}
-          </Button>
-        )}
-      </motion.div>
-    );
-  }
+  // 结算后由父层的单一结果视图接管（掌握度反馈按首次成绩，不在题面内再放一套结果页）
+  if (finished) return null;
 
   return (
     <div className="space-y-6">

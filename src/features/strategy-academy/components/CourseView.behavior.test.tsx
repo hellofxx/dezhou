@@ -77,8 +77,9 @@ async function answerQuiz(container: HTMLElement, lessonId: string, closeSlip = 
     fireEvent.click(screen.getByText(i < total ? '下一题' : '查看结果'));
   }
 
-  expect(screen.getByText('课程完成！')).toBeTruthy();
-  // 结果纸条默认打开；关闭后回执面板（推荐轨道/重学/下一课）才可交互
+  // 掌握度结果纸条默认打开；关闭后回执面板（推荐轨道/重学/下一课）才可交互
+  const dialog = screen.getByRole('dialog');
+  expect(within(dialog).getByText(/本次得分/)).toBeTruthy();
   if (closeSlip) fireEvent.click(screen.getByRole('button', { name: '关闭' }));
 }
 
@@ -183,7 +184,8 @@ describe('CourseView：完成页推荐与跳转', () => {
 
     // 跳转后新课时标题同时出现在页头与学习导轨
     await waitFor(() => expect(screen.getAllByText(nextTitle!).length).toBeGreaterThan(0));
-    expect(screen.queryByText('课程完成！')).toBeNull();
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(screen.queryByText('推荐下一步')).toBeNull();
   });
 
   it('结果纸条未关闭时点下一课：重置完成态并进入新课阅读态', { timeout: 20000 }, async () => {
@@ -198,8 +200,8 @@ describe('CourseView：完成页推荐与跳转', () => {
 
     await waitFor(() => expect(screen.getAllByText(nextTitle!).length).toBeGreaterThan(0));
     expect(screen.getByText('课程路线图')).toBeTruthy();
-    expect(screen.queryByText('课程完成！')).toBeNull();
-    expect(screen.queryByText('测验得分')).toBeNull();
+    expect(screen.queryByText('推荐下一步')).toBeNull();
+    expect(screen.queryByText('本次得分')).toBeNull();
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
@@ -227,7 +229,8 @@ describe('CourseView：完成页推荐与跳转', () => {
     // 「重新实战」直达实战视图（restart('practice') 经 initialView 传入 LessonContent）
     fireEvent.click(screen.getByText('重新实战'));
     expect(screen.getByText('返回小节')).toBeTruthy();
-    expect(screen.queryByText('课程完成！')).toBeNull();
+    expect(screen.queryByText('推荐下一步')).toBeNull();
+    expect(screen.queryByRole('dialog')).toBeNull();
   });
 
   it('「重学本课」回到阅读视图并清理 URL hash 残留', { timeout: 20000 }, async () => {
@@ -241,7 +244,8 @@ describe('CourseView：完成页推荐与跳转', () => {
     fireEvent.click(screen.getByText('重学本课'));
 
     expect(screen.getByText('课程路线图')).toBeTruthy();
-    expect(screen.queryByText('课程完成！')).toBeNull();
+    expect(screen.queryByText('推荐下一步')).toBeNull();
+    expect(screen.queryByRole('dialog')).toBeNull();
     expect(window.location.hash).toBe('');
   });
 });
