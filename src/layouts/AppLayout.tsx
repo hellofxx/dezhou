@@ -14,6 +14,7 @@ import {
   ProgressPersistErrorNotice,
 } from '@/features/progress/ui';
 import { useProgressState, progressCommands } from '@/features/progress/api';
+import ReviewResumeBanner, { readReviewResume } from './ReviewResumeBanner';
 import MobileNav from './MobileNav';
 import SidebarFooter from './SidebarFooter';
 import HeaderQuickActions from './HeaderQuickActions';
@@ -58,6 +59,7 @@ export default function AppLayout() {
   const [collapsed, setCollapsed] = useState(false);
   const [switching, setSwitching] = useState(false);
   const location = useLocation();
+  const resumeReview = readReviewResume(location.state);
   const outlet = useOutlet();
   const { t, i18n } = useTranslation();
   // 页面包裹层按 pathname 冻结元素身份：AnimatePresence 靠子元素身份判断进出场，每次渲染
@@ -272,6 +274,7 @@ export default function AppLayout() {
           tabIndex={-1}
           className="flex-1 overflow-auto p-4 md:p-6 pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-6 outline-none"
         >
+          {resumeReview && location.pathname !== '/' && <ReviewResumeBanner snapshot={resumeReview} />}
           {/* G1: 全局限宽——操作台/统计页随 main 收敛（L1 1400）；课程总览走 L2 展宽 1680（DESIGN.md §6.5）；阅读型页面正文由各模块 agent 单独 max-w-prose */}
           <div
             className={cn(

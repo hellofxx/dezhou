@@ -187,7 +187,7 @@ src/
 │       │   ├── achievement/      # AchievementWall / DailyChallenge / Leaderboard
 │       │   ├── gate/             # OnboardingGate / SessionLimitGuard / TiltWarning / DownswingAlert
 │       │   ├── settings/         # SettingsPage / MoodTracker
-│       │   ├── srs/              # SpacedRepetitionPanel / ReviewSession
+│       │   ├── srs/              # SpacedRepetitionPanel / ReviewSession / ReviewSummaryStat
 │       │   ├── celebration/      # MilestoneCelebrationHost / RankUpCelebration
 │       │   ├── training/         # DailyTrainingPlan / FeltArena
 │       │   └── replay/           # ProgressReplay / ProgressPage
@@ -1593,7 +1593,8 @@ UI 组件：`Dashboard` 段位徽章按钮、`WeaknessAnalysis` 五维雷达图�
 - 训练模块记录器（**仅在未达 correct 时**注册/推进题级复习项；答对不新建、不推进；`review` 行动的到期复习仍按答对升级 / 答错回退）：range-trainer `useQuizEngine.recordSrsForAnswer` / pot-odds `useOddsSrsRecorder` / gto-simulator `useGtoSrsRecorder` / theory-academy `TheoryChapterView` 经 `utils/theorySrs.ts`（见 §5.8b 第 10 条）；题目 ID 规范 `range:{position}:{hand}` / `odds:{questionId}` / `gto:{variant}:{players}p:{stack}bb:{spotOrStreetBoardPot}:{hand}` / `theory:{questionId}`；标准 6-max/100BB 翻前保留既有 `gto:{spot}:{hand}` id，避免存量复习项孤儿化，其余 GTO id 必须包含变体、人数、筹码、街道与板面
 - **复习项载荷的语言契约**：`label` 与 `metadata.front|back|options[].text` 存的是 **i18n key**（语言中立，随 localStorage 长期存活），渲染层 `t()` 解析；禁止写入任何语言的原文（英文环境会直接回显中文）。产品口径见 PRD §12.4.3
 - **来源包按需补加载**（与上一条配对，只做其一比原状更糟）：复习队列 / 复习会话渲染于 Dashboard 与 progress 路由，而 `i18n/moduleRegistry.ts` 为控制首屏体积刻意不把 theory / rangeTrainer / potOdds / gto 归入这些分组，冷启动直达首页时 `t(key)` 原样回显 key 字面量。故 `features/progress/components/srs/useEnsureReviewSourceI18n.ts` 按当前复习项的 `metadata.source` 收集来源模块并调 `preloadI18n`（幂等，注入后经 `config.ts` 的 `bindI18nStore: 'added'` 自动重渲染，无需本地 loading 态；`strategy` 的 academy UI chrome 属 CORE_MODULES 故不列出，但策略题级项仍按 canonical `/lesson/<lessonId>`（兼容旧 `/academy/lesson/...`）与 `academy.lesson(Quiz|Practice).*` key 解析 route 后加载对应 `academy-course` 内容包）。缓存语义遵循 §9.1 的「成功才入缓存、失败可重试、并发共享句柄」
-- **跳转路由解析**：`features/progress/utils/reviewRoute.ts` 的 `getReviewRoute(item)` 为纯函数（自 `SpacedRepetitionPanel` 内联 switch 提取以便单测）：`metadata.route` 以 `/` 开头时优先，其后按 `category` 映射；`theory` 缺 route 时回退 `/theory` 主页（禁止落到 default 拼出 `/academy/lesson/theory:...` 死链），default 落 `/lesson/<id>`，任何分支不得抛错（存量复习项可能没有 `metadata.route`）。消费方除列表外还有 `ReviewSession` 答错反馈（multiple-choice 与 self-eval，仅错误答案后出现，作答前 / 答对不出现）：点击先 `onOpenChange(false)` 再 `navigate(getReviewRoute(currentItem))`，不调用 `processReview` 或新增 SRS 写路径
+- **跳转路由解析**：`features/progress/utils/reviewRoute.ts` 的 `getReviewRoute(item)` 为纯函数（自 `SpacedRepetitionPanel` 内联 switch 提取以便单测）：`metadata.route` 以 `/` 开头时优先，其后按 `category` 映射；`theory` 缺 route 时回退 `/theory` 主页（禁止落到 default 拼出 `/academy/lesson/theory:...` 死链），default 落 `/lesson/<id>`，任何分支不得抛错（存量复习项可能没有 `metadata.route`）。消费方除列表外还有 `ReviewSession` 答错反馈（multiple-choice 与 self-eval，仅错误答案后出现，作答前 / 答对不出现）：点击经 `onReviewSource(route, snapshot)` 携带本轮快照并导航，不调用 `processReview` 或新增 SRS 写路径
+- **回源续航（2026-12）**：`shared/utils/reviewResume.ts` 定义只随 `location.state.reviewResume` 存活的本轮快照（按原顺序的 items、已答 answers[{itemId,isCorrect,timeTakenMs}]、currentIndex、selectedOption、showAnswer、elapsedMs）；`createReviewResumeSnapshot` 复制 items / answers，`readReviewResume(state)` 校验快照形状、索引范围与 answers 逐项对齐，空队列 / 越界 / 错位 id / 负时长或非有限数一律忽略。快照不写 store / persist，也不改变 SRS 调度。`ReviewSession` 新增 `resume`、`onReviewSource`、`onReviewComplete`：从快照恢复同一题、已答记录、选择 / 显示答案态与 elapsedMs，用 `openedRef` 防止完成时清导航态导致总结被重置；仍仅由原结算分支调用一次 `completeLearning({ action: 'review' })`。`useReviewSessionResume` 在首页接续：首次回源 push，从续轮首页再次回源 replace；关闭或完成清 `location.state`。来源页顶部的 `src/layouts/ReviewResumeBanner.tsx`（仅非 `/` 且有有效快照时显示，`common.reviewResume.*` 为 CORE_MODULES 文案）显示已答 / 总数，点击 `继续本轮复习` 以 replace 回 `/`，由 hook 自动打开同一轮，不丢已答题。
 - puzzle-trainer 不注册 SRS（2026-07-31 专批 C 定性，P1D-11）：题库短 id（如 `rfi-001`）仅为模块内部标识（全库唯一由 `data/puzzleBank.ids.test.ts` 守卫），不进入 SRS 键空间，无跨模块碰撞风险；若未来接入 SRS，在**注册处**拼接 `puzzle:{theme}:{questionId}` 作为 key，题库静态数据不改 id、存量 ReviewItem 零迁移。当前仅通过训练明细的 `topic` / `relatedLessonId` 向 progress 提供弱项信号，不写 SRS / ELO
 - QuickDrill 复习题回写闭环（专批 B，P1E-05）：快速训练混入的 `review-*` 复习题答完后，由 `strategy-academy/utils/quickDrillSrs.ts` 纯函数（`computeReviewWriteBacks`）按逐题作答明细（`PracticeResult.answers`，不入 persist）调用 `processReview` 并标记 `markReviewItemReviewedToday` 推进 ReviewItem，再逐项 `updateReviewItem` 回写 progress store（quality 映射同下表；非 review-* 忽略，复习项已清理静默跳过）
 
@@ -1615,7 +1616,7 @@ composeDailyMix<T extends { id: string }>(
 - 正确率 < 0.4 → 70%（`VERY_LOW_ACCURACY_REVIEW_RATIO`）
 - 今日复习队列为空 → 全部用新题
 
-UI 组件：`SpacedRepetitionPanel`（主 CTA + 进度条 + 统计）、`ReviewSession`（Dialog-based，三种渲染模式：multiple-choice / self-eval / minimal；答错后的逐题反馈显示 `review.wrongFeedback` 并按 `metadata.route` / `getReviewRoute` 提供 `review.reviewSource` 回源按钮）。
+UI 组件：`SpacedRepetitionPanel`（主 CTA + 进度条 + 统计）、`ReviewSession`（Dialog-based，三种渲染模式：multiple-choice / self-eval / minimal；答错后的逐题反馈显示 `review.wrongFeedback` 并按 `metadata.route` / `getReviewRoute` 提供 `review.reviewSource` 回源按钮；带 `resume` 时可恢复同题反馈）、`ReviewResumeBanner`（`src/layouts/ReviewResumeBanner.tsx`，来源页顶部续轮提示，点击带回快照回首页）、`ReviewSummaryStat`（复习总结统计格，拆分以保持 ReviewSession 行数预算）。
 
 **Emotion 情绪管理（Tilt 识别 / Session 止损 / 下风期检测）**
 

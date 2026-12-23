@@ -28,12 +28,24 @@ import {
 } from '@/shared/utils/spacedRepetition';
 import { useEnsureReviewSourceI18n } from './useEnsureReviewSourceI18n';
 import { getReviewRoute } from '../../utils/reviewRoute';
+import {
+  createReviewResumeSnapshot,
+  type ReviewAnswerRecord,
+  type ReviewResumeSnapshot,
+} from '@/shared/utils/reviewResume';
+import ReviewSummaryStat from './ReviewSummaryStat';
 
 interface ReviewSessionProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   /** 可选：外部预计算的今日待复习项；不传则组件内部从 store 实时读取 */
   initialItems?: ReviewItem[];
+  /** 回看来源前冻结的本轮会话；只经 location.state 往返，不写入 store */
+  resume?: ReviewResumeSnapshot | null;
+  /** 回看来源时保存快照并跳转（由首页统一接线）；缺省退回普通打开来源页 */
+  onReviewSource?: (route: string, snapshot: ReviewResumeSnapshot) => void;
+  /** 本轮已结算：首页据此清掉恢复快照（保持总结页打开）。 */
+  onReviewComplete?: () => void;
 }
 
 const CATEGORY_COLORS: Record<string, string> = {
@@ -55,13 +67,7 @@ const CATEGORY_LABELS: Record<string, string> = {
 /** SRS 快速作答阈值（5 秒内答对计"快速"质量分）；秒级单源见 shared FAST_ANSWER_SECONDS */
 const QUICK_ANSWER_MS = FAST_ANSWER_SECONDS * 1000;
 
-interface AnswerRecord {
-  itemId: string;
-  isCorrect: boolean;
-  timeTakenMs: number;
-}
-
-export default function ReviewSession({ open, onOpenChange, initialItems }: ReviewSessionProps) {
+export default function ReviewSession({ open, onOpenChange, initialItems, resume, onReviewSource, onReviewComplete }: ReviewSessionProps) {
   const { t } = useTranslation(); const navigate = useNavigate();
   const { recordLearningAnswer, completeLearning } = progressCommands;
   const reviewSessionId = useId();
@@ -72,7 +78,7 @@ export default function ReviewSession({ open, onOpenChange, initialItems }: Revi
     return getTodayReviewItems(storeReviewItems);
   }, [initialItems, storeReviewItems]);
   const liveItemsRef = useRef(liveItems);
-  const [todayItems, setTodayItems] = useState<readonly ReviewItem[]>(liveItems);
+  const [todayItems, setTodayItems] = useState<readonly ReviewItem[]>(resume?.items ?? liveItems);
   useEffect(() => {
     liveItemsRef.current = liveItems;
   }, [liveItems]);
@@ -81,36 +87,32 @@ export default function ReviewSession({ open, onOpenChange, initialItems }: Revi
   // → 按需补加载，注入后由 bindI18nStore:'added' 触发重渲染，t() 即命中译文
   useEnsureReviewSourceI18n(todayItems);
 
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [answers, setAnswers] = useState<AnswerRecord[]>([]);
-  const [showAnswer, setShowAnswer] = useState(false); // 自评模式：是否已显示答案
-  const [selectedOption, setSelectedOption] = useState<number | null>(null); // 多选题：当前选中
+  const [currentIndex, setCurrentIndex] = useState(resume?.currentIndex ?? 0);
+  const [answers, setAnswers] = useState<ReviewAnswerRecord[]>(resume?.answers ?? []);
+  const [showAnswer, setShowAnswer] = useState(resume?.showAnswer ?? false); // 自评模式：是否已显示答案
+  const [selectedOption, setSelectedOption] = useState<number | null>(resume?.selectedOption ?? null); // 多选题：当前选中
   const [isFinished, setIsFinished] = useState(false);
-  const sessionStartRef = useRef<number>(Date.now());
+  const sessionStartRef = useRef<number>(Date.now() - (resume?.elapsedMs ?? 0));
   const questionStartRef = useRef<number>(Date.now());
-  const sessionGenerationRef = useRef(0); const completedRef = useRef(false);
+  const sessionGenerationRef = useRef(0); const completedRef = useRef(false); const openedRef = useRef(false);
 
-  // 重置会话状态（每次打开时）
+  // 打开：优先恢复本轮快照；否则从今日队列开新轮。切题时的单题状态在 handleNext 中清，
+  // 不再由 currentIndex effect 覆盖恢复出来的反馈态。
   useEffect(() => {
-    if (open) {
-      setTodayItems(liveItemsRef.current);
-      setCurrentIndex(0);
-      setAnswers([]);
-      setShowAnswer(false);
-      setSelectedOption(null);
-      setIsFinished(false);
-      completedRef.current = false; sessionGenerationRef.current += 1;
-      sessionStartRef.current = Date.now();
-      questionStartRef.current = Date.now();
+    if (!open) { openedRef.current = false; return; }
+    if (openedRef.current) return;
+    openedRef.current = true;
+    if (resume) {
+      setTodayItems(resume.items); setCurrentIndex(resume.currentIndex); setAnswers(resume.answers);
+      setShowAnswer(resume.showAnswer); setSelectedOption(resume.selectedOption);
+      setIsFinished(false); completedRef.current = false; sessionGenerationRef.current += 1;
+      sessionStartRef.current = Date.now() - resume.elapsedMs; questionStartRef.current = Date.now();
+      return;
     }
-  }, [open]);
-
-  // 当题目切换时重置单题状态
-  useEffect(() => {
-    setShowAnswer(false);
-    setSelectedOption(null);
-    questionStartRef.current = Date.now();
-  }, [currentIndex]);
+    setTodayItems(liveItemsRef.current); setCurrentIndex(0); setAnswers([]); setShowAnswer(false);
+    setSelectedOption(null); setIsFinished(false); completedRef.current = false; sessionGenerationRef.current += 1;
+    sessionStartRef.current = Date.now(); questionStartRef.current = Date.now();
+  }, [open, resume]);
 
   const currentItem = todayItems[currentIndex];
   const totalCount = todayItems.length;
@@ -163,16 +165,26 @@ export default function ReviewSession({ open, onOpenChange, initialItems }: Revi
   const handleNext = useCallback(() => {
     if (answers.length >= totalCount) {
       if (completedRef.current) return;
-      completedRef.current = true; completeLearning({ action: 'review' }); setIsFinished(true);
+      completedRef.current = true; completeLearning({ action: 'review' }); setIsFinished(true); onReviewComplete?.();
     } else {
       setCurrentIndex((i) => i + 1);
+      setShowAnswer(false); setSelectedOption(null); questionStartRef.current = Date.now();
     }
-  }, [answers.length, totalCount, completeLearning]);
+  }, [answers.length, totalCount, completeLearning, onReviewComplete]);
 
   // 关闭 Dialog
   const handleClose = useCallback(() => {
     onOpenChange(false);
   }, [onOpenChange]);
+
+  const handleReviewSource = () => {
+    if (!currentItem) return;
+    const route = getReviewRoute(currentItem);
+    const snapshot = createReviewResumeSnapshot({ items: [...todayItems], answers, currentIndex, selectedOption, showAnswer,
+      elapsedMs: Math.max(0, Date.now() - sessionStartRef.current) });
+    if (onReviewSource) onReviewSource(route, snapshot);
+    else { onOpenChange(false); navigate(route); }
+  };
 
   // 渲染模式判定
   const renderMode: 'multiple-choice' | 'self-eval' | 'minimal' = (() => {
@@ -236,16 +248,16 @@ export default function ReviewSession({ open, onOpenChange, initialItems }: Revi
           </DialogHeader>
 
           <div className="grid grid-cols-3 gap-3 py-2">
-            <SummaryStat
+            <ReviewSummaryStat
               label={t('review.complete.total', { defaultValue: '总题数' })}
               value={`${answers.length}`}
             />
-            <SummaryStat
+            <ReviewSummaryStat
               label={t('review.complete.correct', { defaultValue: '答对' })}
               value={`${correctCount}`}
               accent="green"
             />
-            <SummaryStat
+            <ReviewSummaryStat
               label={t('review.complete.accuracy', { defaultValue: '正确率' })}
               value={`${accuracy.toFixed(0)}%`}
               accent="brass"
@@ -470,7 +482,7 @@ export default function ReviewSession({ open, onOpenChange, initialItems }: Revi
             </AnimatePresence>
             {answers[currentIndex]?.isCorrect === false && (
               <div className="space-y-2 rounded-md border border-[var(--brass)]/25 bg-[var(--brass)]/10 p-3"><p role="status" className="text-xs leading-relaxed text-[var(--ivory-muted)]">{t('review.wrongFeedback')}</p>
-                <Button variant="outline" onClick={() => { onOpenChange(false); if (currentItem) navigate(getReviewRoute(currentItem)); }} className="min-h-11 gap-2"><BookOpen className="w-4 h-4" />{t('review.reviewSource')}</Button>
+                <Button variant="outline" onClick={handleReviewSource} className="min-h-11 gap-2"><BookOpen className="w-4 h-4" />{t('review.reviewSource')}</Button>
               </div>)}
             {(hasAnswered || (showAnswer && answers.length > currentIndex)) && (
               <Button
@@ -487,29 +499,5 @@ export default function ReviewSession({ open, onOpenChange, initialItems }: Revi
         )}
       </DialogContent>
     </Dialog>
-  );
-}
-
-/** 总结页统计项 */
-function SummaryStat({
-  label,
-  value,
-  accent,
-}: {
-  label: string;
-  value: string;
-  accent?: 'green' | 'brass';
-}) {
-  const valueColor =
-    accent === 'green'
-      ? 'text-[var(--poker-success)]'
-      : accent === 'brass'
-        ? 'text-[var(--brass-bright)]'
-        : 'text-[var(--ivory)]';
-  return (
-    <div className="flex flex-col items-center gap-1 p-2 rounded-lg bg-[var(--walnut-raised)]/30 border border-[var(--walnut-border)]/40">
-      <div className="text-[11px] uppercase tracking-wider text-[var(--ivory-muted)]">{label}</div>
-      <div className={`font-numeric text-xl ${valueColor}`}>{value}</div>
-    </div>
   );
 }

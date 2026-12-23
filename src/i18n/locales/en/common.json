@@ -105,5 +105,10 @@
     "description": "An unexpected error occurred. Please try refreshing the page or clearing your browser cache.",
     "retry": "Retry",
     "reload": "Reload Page"
+  },
+  "reviewResume": {
+    "title": "Your review session is still in progress",
+    "description": "{{answered}} of {{total}} answered. After checking the source, pick up from the same question.",
+    "action": "Resume review"
   }
 }

@@ -22,7 +22,7 @@
 - 对外只暴露三层，其它一律视为内部实现：
   - `index.ts`：聚合入口（再导出 `api` / `api.types`，外加复习项工具、每日训练推荐、训练弱项派生、成就数据、QuickDrill 混合工具，以及课程枢纽使用的 `useAcademyLearningStages` / `useAcademyProgressSnapshot` / `useAcademyLessonAttemptsSnapshot` 只读 hook）
   - `api.ts` + `api.types.ts`：读写契约 —— `useProgressState(selector)` 只返回 `ProgressReadModel` 白名单字段（含运行态 `recordsLoaded`），`progressCommands` 只委托既有 action/协调器（业务规则仍在本模块）；`completeLearning` 是训练/课程完成唯一入口
-  - `ui.ts`：布局级展示件（`OnboardingGate` / `TiltWarning` / `MilestoneCelebrationHost` / `ProgressPersistErrorNotice`）
+  - `ui.ts`：布局级展示件（`OnboardingGate` / `TiltWarning` / `MilestoneCelebrationHost` / `ProgressPersistErrorNotice`）。回源续航快照的校验与构造在 `shared/utils/reviewResume.ts`，来源页条位于 `src/layouts/ReviewResumeBanner.tsx`；不扩充 progress 公共入口，不写 store / persist
   - `sessionLimit.ts`：训练页止损守卫（`SessionLimitGuard` / `useSessionLimitReached` / `useSessionLimitStatus`），独立入口避免被布局 eager 依赖拉入首屏
 - 跨模块禁止深引 `store` / `store.bootstrap` / `components/*` / `utils/*` / `types` / `data/*`；需要新能力时在上述入口增补导出。守卫：`src/guards/progressPublicApi.guard.test.ts`（装配例外仅 `src/main.tsx` 的 `store.bootstrap` 与 `src/app/routes.tsx` 的页面 lazy import）。
 - 新增 `ProgressReadModel` 字段或 `progressCommands` 命令即新增跨模块契约：先改 `api.types.ts`，再同步根 AGENTS.md 契约表与 TDD §5.5。

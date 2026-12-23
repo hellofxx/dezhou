@@ -14,6 +14,9 @@
 - **错题复习回源**：`ReviewSession` 在选择题与自评题答错后显示 `review.wrongFeedback`（role=`status`）与「回看来源」按钮；点击先关闭复习会话再按 `getReviewRoute(currentItem)` 跳到来源课时 / 章节。作答前与答对不显示入口；不调用 `processReview` 或记学习记录，不改调度、首考、掌握度、解锁、persist。
 - **双语文案与测试**：zh/en `review` 新增 `wrongFeedback` / `reviewSource`；`ReviewSession.test.tsx` 补 3 条用例并接入 `MemoryRouter`。定向 3 文件 26 条（含 wiring / reviewRoute）通过，`pnpm typecheck`、`pnpm lint`、`pnpm arch:check` exit 0；最终 `pnpm verify` 全量通过（含行数棘轮守卫），`pnpm build` exit 0。
 - **真实浏览器验收**：已过基础入门门禁的到期复习项在真实 Chrome 中点错选择题后显示反馈与「回看来源」，点击回到 `/lesson/l1-basics` 并停留，复习项与点击前一致；理论自评题显示答案时仍无入口，点「不记得」后出现并可回 `/theory/chapter/t1-combinatorics`；答对时无反馈 / 无入口。390×844 弹层无横向溢出（回看按钮 118×44），console / request failed 为 0。
+- **回源后续航**：新增 `reviewResume` 导航态快照（`ReviewResumeSnapshot` + `createReviewResumeSnapshot` / `readReviewResume` 校验），`ReviewSession` 恢复同题、已答记录、选择 / 显示答案态与已用时间；`useReviewSessionResume` 首次回源 push、续轮再次回源 replace，关闭或完成清导航态（完成仍只结算一次）。快照工具位于 `src/shared/utils/reviewResume.ts`（progress 与 AppLayout 共用），不扩充 progress 公共入口；`src/layouts/ReviewResumeBanner.tsx` 在来源页显示已答 / 总数与「继续本轮复习」。快照只随导航态存活，不写 store / persist、不改 SRS 调度。摘要统计拆为 `ReviewSummaryStat`，ReviewSession 保持行数上限。
+- **续航测试与校验**：新增 `reviewResume.test.ts`（4）、`ReviewResumeFlow.test.tsx`（3，push / replace、恢复同题反馈、完成与关闭清态）并扩 `ReviewSession.test.tsx`（+4）；迁入 shared / layouts 后定向 7 文件 41 条通过（含 progress 公共契约预算、progressPublicApi、shared 准入与行数守卫），`pnpm typecheck`、`pnpm lint`、`pnpm arch:check`、`pnpm docs:check` exit 0；最终 `pnpm verify` 593 文件 / 4592 测试全过、`pnpm build` exit 0。zh/en `common.reviewResume` 三键与 PRD §5.14.3、TDD 回源续航、progress / shared AGENTS 同批同步。
+- **真实浏览器验收**：真实 Chrome 从空存储经引导与 BasicsIntro 六步后，种子到期项：答错选择题 → 回看来源 `/lesson/l1-basics`（PUSH，1/2 banner）→ 继续（REPLACE，恢复同题、错答反馈与已答禁用态）→ 下一题不记得 → 再次回源（REPLACE，2/2）→ 继续 → 完成复习（总结）→ 确认并刷新不重开；另一路中途关闭后刷新亦不重开。390×844 错答弹层、来源页与恢复弹层 `scrollWidth===390`，继续按钮 332×44，console / pageerror 0，除 SPA 切换取消的 `net::ERR_ABORTED` 外无失败请求。
 
 ### 2026-12-23 理论章末小测错题复盘：两院共用复盘组件
 

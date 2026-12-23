@@ -105,5 +105,10 @@
     "description": "应用遇到了未预期的错误。请尝试刷新页面，或清除浏览器缓存后重试。",
     "retry": "重试",
     "reload": "刷新页面"
+  },
+  "reviewResume": {
+    "title": "本轮复习尚未结束",
+    "description": "已作答 {{answered}} / {{total}} 题。看过来源后，回到原题继续。",
+    "action": "继续本轮复习"
   }
 }

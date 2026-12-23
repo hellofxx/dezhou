@@ -1,7 +1,8 @@
-import { useMemo, useEffect, useCallback, useState } from 'react';
+import { useMemo, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Gamepad2 } from 'lucide-react';
 import { useProgress } from '../../hooks/useProgress';
+import { useReviewSessionResume } from '../../hooks/useReviewSessionResume';
 import { useProgressStore } from '../../store';
 import { useAcademyProgressSnapshot } from '../../hooks/useAcademyDataSource';
 import DailyTrainingPlan from '../training/DailyTrainingPlan';
@@ -44,8 +45,7 @@ export default function JourneyHome() {
   const eloRankUp = useProgressStore((s) => s.eloRankUp);
   const clearEloRankUp = useProgressStore((s) => s.clearEloRankUp);
 
-  const [reviewSessionOpen, setReviewSessionOpen] = useState(false);
-  const openReviewSession = useCallback(() => setReviewSessionOpen(true), []);
+  const { reviewSessionProps, openReviewSession } = useReviewSessionResume();
 
   // 每日重置跳过的推荐
   useEffect(() => {
@@ -132,11 +132,7 @@ export default function JourneyHome() {
 
       {/* Dialogs */}
       <RankUpCelebration rankUp={eloRankUp} onClose={clearEloRankUp} />
-      <ReviewSession
-        open={reviewSessionOpen}
-        onOpenChange={setReviewSessionOpen}
-        initialItems={todayReviewItems}
-      />
+      <ReviewSession {...reviewSessionProps} initialItems={todayReviewItems} />
     </div>
   );
 }

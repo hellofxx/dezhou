@@ -7,6 +7,7 @@ import { progressCommands } from '../../api';
 import { getTodayReviewItems, getTodayString, type ReviewItem } from '@/shared/utils/spacedRepetition';
 import { trainingEvents } from '@/features/progress/utils/completeLearning';
 import type { TrainingRecord } from '@/shared/types/training';
+import type { ReviewResumeSnapshot } from '@/shared/utils/reviewResume';
 
 /**
  * ReviewSession 复习会话（jsdom）。
@@ -384,5 +385,101 @@ describe('ReviewSession 答错回源', () => {
 
     expect(queryByText('回看来源')).toBeNull();
     expect(queryByText('没关系，这题会再次出现。先回看来源，把思路理顺。')).toBeNull();
+  });
+});
+
+describe('ReviewSession 回源后恢复本轮', () => {
+  it('恢复当前错题的已答与反馈，不能重复作答', () => {
+    const base = mcItem('resume-mc');
+    const items: ReviewItem[] = [{ ...base, metadata: { ...base.metadata, route: '/lesson/l1-basics' } }];
+    const resume: ReviewResumeSnapshot = {
+      items, answers: [{ itemId: 'resume-mc', isCorrect: false, timeTakenMs: 1200 }],
+      currentIndex: 0, selectedOption: 1, showAnswer: false, elapsedMs: 4200,
+    };
+    const record = vi.spyOn(progressCommands, 'recordLearningAnswer');
+    const { getByText, queryByText } = render(
+      <MemoryRouter initialEntries={['/review']}>
+        <ReviewSession open onOpenChange={vi.fn()} initialItems={items} resume={resume} />
+      </MemoryRouter>,
+    );
+
+    expect(getByText('没关系，这题会再次出现。先回看来源，把思路理顺。')).toBeTruthy();
+    expect(getByText('回看来源')).toBeTruthy();
+    expect(queryByText('完成复习')).not.toBeNull();
+    expect((getByText('弃牌').closest('button') as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.click(getByText('弃牌'));
+    expect(record).not.toHaveBeenCalled();
+  });
+
+  it('从已显示答案的自评题继续，下一题清空答案显示态', () => {
+    const first = selfEvalItem('resume-self-1');
+    const second = selfEvalItem('resume-self-2');
+    const items: ReviewItem[] = [first, { ...second, metadata: { front: '第二题题干', back: '第二题答案' } }];
+    const resume: ReviewResumeSnapshot = {
+      items, answers: [{ itemId: first.id, isCorrect: false, timeTakenMs: 1000 }],
+      currentIndex: 0, selectedOption: null, showAnswer: true, elapsedMs: 3000,
+    };
+    const { getByText, queryByText } = render(
+      <MemoryRouter initialEntries={['/review']}>
+        <ReviewSession open onOpenChange={vi.fn()} initialItems={items} resume={resume} />
+      </MemoryRouter>,
+    );
+
+    expect(getByText('面对开池再加注')).toBeTruthy();
+    expect(getByText('回看来源')).toBeTruthy();
+    fireEvent.click(getByText('下一题'));
+    expect(getByText('第二题题干')).toBeTruthy();
+    expect(getByText('显示答案')).toBeTruthy();
+    expect(queryByText('记得')).toBeNull();
+  });
+
+  it('回看来源时回传当前反馈态与本轮用时', () => {
+    const base = mcItem('resume-source');
+    const items: ReviewItem[] = [{ ...base, metadata: { ...base.metadata, route: '/lesson/l1-basics' } }];
+    const resume: ReviewResumeSnapshot = {
+      items, answers: [{ itemId: 'resume-source', isCorrect: false, timeTakenMs: 900 }],
+      currentIndex: 0, selectedOption: 1, showAnswer: false, elapsedMs: 5000,
+    };
+    const now = vi.spyOn(Date, 'now').mockReturnValue(100_000);
+    const onReviewSource = vi.fn();
+    const { getByText, getByTestId } = render(
+      <MemoryRouter initialEntries={['/review']}>
+        <ReviewSession open onOpenChange={vi.fn()} initialItems={items} resume={resume} onReviewSource={onReviewSource} />
+        <LocationProbe />
+      </MemoryRouter>,
+    );
+
+    now.mockReturnValue(107_000);
+    fireEvent.click(getByText('回看来源'));
+    expect(onReviewSource).toHaveBeenCalledWith('/lesson/l1-basics', expect.objectContaining({
+      items, answers: resume.answers, currentIndex: 0, selectedOption: 1, showAnswer: false, elapsedMs: 12000,
+    }));
+    expect(getByTestId('location').textContent).toBe('/review');
+  });
+
+  it('完成时通知首页清快照，快照属性消失也不重置总结页', () => {
+    const completeLearning = vi.spyOn(progressCommands, 'completeLearning');
+    const onReviewComplete = vi.fn();
+    const items: ReviewItem[] = [mcItem('resume-finish')];
+    const resume: ReviewResumeSnapshot = {
+      items, answers: [{ itemId: 'resume-finish', isCorrect: true, timeTakenMs: 100 }],
+      currentIndex: 0, selectedOption: 0, showAnswer: false, elapsedMs: 1000,
+    };
+    const view = render(
+      <MemoryRouter initialEntries={['/review']}>
+        <ReviewSession open onOpenChange={vi.fn()} initialItems={items} resume={resume} onReviewComplete={onReviewComplete} />
+      </MemoryRouter>,
+    );
+
+    fireEvent.click(view.getByText('完成复习'));
+    expect(completeLearning).toHaveBeenCalledTimes(1);
+    expect(onReviewComplete).toHaveBeenCalledTimes(1);
+    expect(view.getByText('今日复习已完成 ✓')).toBeTruthy();
+    view.rerender(
+      <MemoryRouter initialEntries={['/review']}>
+        <ReviewSession open onOpenChange={vi.fn()} initialItems={items} resume={null} onReviewComplete={onReviewComplete} />
+      </MemoryRouter>,
+    );
+    expect(view.getByText('今日复习已完成 ✓')).toBeTruthy();
   });
 });
