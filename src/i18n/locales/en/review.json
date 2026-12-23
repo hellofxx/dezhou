@@ -27,5 +27,7 @@
     "correct": "Correct",
     "accuracy": "Accuracy",
     "duration": "Took {{sec}} sec"
-  }
+  },
+  "wrongFeedback": "Not quite — this one will come back. Revisit the source and straighten out the idea.",
+  "reviewSource": "Review source"
 }

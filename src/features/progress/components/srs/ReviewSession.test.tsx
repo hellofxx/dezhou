@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
+import { MemoryRouter, useLocation } from 'react-router-dom';
 import ReviewSession from './ReviewSession';
 import { DEFAULT_STREAK_STATE, useProgressStore } from '../../store';
 import { progressCommands } from '../../api';
@@ -65,6 +66,10 @@ function minimalItem(id: string): ReviewItem {
   };
 }
 
+function LocationProbe() {
+  return <span data-testid="location">{useLocation().pathname}</span>;
+}
+
 function storedItem(id: string): ReviewItem | undefined {
   return useProgressStore.getState().reviewItems.find((item) => item.id === id);
 }
@@ -73,7 +78,10 @@ function renderSession(items: ReviewItem[]) {
   const onOpenChange = vi.fn();
   useProgressStore.setState({ reviewItems: items });
   const view = render(
-    <ReviewSession open onOpenChange={onOpenChange} initialItems={items} />,
+    <MemoryRouter initialEntries={['/review']}>
+      <ReviewSession open onOpenChange={onOpenChange} initialItems={items} />
+      <LocationProbe />
+    </MemoryRouter>,
   );
   return { ...view, onOpenChange };
 }
@@ -88,11 +96,13 @@ function LiveReviewHarness({
 }) {
   const reviewItems = useProgressStore((s) => s.reviewItems);
   return (
-    <ReviewSession
-      open={open}
-      onOpenChange={onOpenChange}
-      initialItems={getTodayReviewItems(reviewItems)}
-    />
+    <MemoryRouter initialEntries={['/review']}>
+      <ReviewSession
+        open={open}
+        onOpenChange={onOpenChange}
+        initialItems={getTodayReviewItems(reviewItems)}
+      />
+    </MemoryRouter>
   );
 }
 
@@ -248,7 +258,9 @@ describe('ReviewSession 会话快照', () => {
       streak: { ...DEFAULT_STREAK_STATE },
     });
     const { baseElement, getByText, queryByText } = render(
-      <ReviewSession open onOpenChange={vi.fn()} />,
+      <MemoryRouter initialEntries={['/review']}>
+        <ReviewSession open onOpenChange={vi.fn()} />
+      </MemoryRouter>,
     );
 
     fireEvent.click(getByText('加注'));
@@ -327,5 +339,50 @@ describe('ReviewSession 会话快照', () => {
     expect(view.baseElement.textContent).toContain('重开后的新题');
     expect(view.baseElement.textContent).toContain('1 / 1');
     expect(view.queryByText('完成复习')).toBeNull();
+  });
+});
+
+
+describe('ReviewSession 答错回源', () => {
+  it('多选题答错后提示会再出现，并可回看所属课时', () => {
+    const base = mcItem('source-mc');
+    const item: ReviewItem = { ...base, metadata: { ...base.metadata, route: '/lesson/l1-basics' } };
+    const { getByText, queryByText, getByTestId, onOpenChange } = renderSession([item]);
+
+    expect(queryByText('回看来源')).toBeNull();
+    fireEvent.click(getByText('弃牌'));
+
+    expect(getByText('没关系，这题会再次出现。先回看来源，把思路理顺。')).toBeTruthy();
+    fireEvent.click(getByText('回看来源'));
+
+    expect(onOpenChange).toHaveBeenCalledWith(false);
+    expect(getByTestId('location').textContent).toBe('/lesson/l1-basics');
+    expect(storedItem('source-mc')?.repetitions).toBe(0);
+  });
+
+  it('自评不记得后回看理论所属章节', () => {
+    const base = selfEvalItem('theory:source-q1');
+    const item: ReviewItem = {
+      ...base,
+      category: 'theory',
+      metadata: { ...base.metadata, route: '/theory/chapter/t1-combinatorics' },
+    };
+    const { getByText, queryByText, getByTestId } = renderSession([item]);
+
+    fireEvent.click(getByText('显示答案'));
+    expect(queryByText('回看来源')).toBeNull();
+    fireEvent.click(getByText('不记得'));
+    fireEvent.click(getByText('回看来源'));
+
+    expect(getByTestId('location').textContent).toBe('/theory/chapter/t1-combinatorics');
+  });
+
+  it('答对后不显示错题回源引导', () => {
+    const { getByText, queryByText } = renderSession([mcItem('source-correct')]);
+
+    fireEvent.click(getByText('加注'));
+
+    expect(queryByText('回看来源')).toBeNull();
+    expect(queryByText('没关系，这题会再次出现。先回看来源，把思路理顺。')).toBeNull();
   });
 });

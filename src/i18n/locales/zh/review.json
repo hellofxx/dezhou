@@ -27,5 +27,7 @@
     "correct": "答对",
     "accuracy": "正确率",
     "duration": "用时 {{sec}} 秒"
-  }
+  },
+  "wrongFeedback": "没关系，这题会再次出现。先回看来源，把思路理顺。",
+  "reviewSource": "回看来源"
 }

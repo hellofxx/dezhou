@@ -5,8 +5,9 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, useId } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { RefreshCw, CheckCircle2, XCircle, Eye, ArrowRight, Trophy } from 'lucide-react';
+import { RefreshCw, CheckCircle2, XCircle, Eye, ArrowRight, Trophy, BookOpen } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
@@ -26,6 +27,7 @@ import {
   markReviewItemReviewedToday,
 } from '@/shared/utils/spacedRepetition';
 import { useEnsureReviewSourceI18n } from './useEnsureReviewSourceI18n';
+import { getReviewRoute } from '../../utils/reviewRoute';
 
 interface ReviewSessionProps {
   open: boolean;
@@ -60,7 +62,7 @@ interface AnswerRecord {
 }
 
 export default function ReviewSession({ open, onOpenChange, initialItems }: ReviewSessionProps) {
-  const { t } = useTranslation();
+  const { t } = useTranslation(); const navigate = useNavigate();
   const { recordLearningAnswer, completeLearning } = progressCommands;
   const reviewSessionId = useId();
   const storeReviewItems = useProgressStore((s) => s.reviewItems);
@@ -466,7 +468,10 @@ export default function ReviewSession({ open, onOpenChange, initialItems }: Revi
                 </motion.div>
               )}
             </AnimatePresence>
-
+            {answers[currentIndex]?.isCorrect === false && (
+              <div className="space-y-2 rounded-md border border-[var(--brass)]/25 bg-[var(--brass)]/10 p-3"><p role="status" className="text-xs leading-relaxed text-[var(--ivory-muted)]">{t('review.wrongFeedback')}</p>
+                <Button variant="outline" onClick={() => { onOpenChange(false); if (currentItem) navigate(getReviewRoute(currentItem)); }} className="min-h-11 gap-2"><BookOpen className="w-4 h-4" />{t('review.reviewSource')}</Button>
+              </div>)}
             {(hasAnswered || (showAnswer && answers.length > currentIndex)) && (
               <Button
                 onClick={handleNext}

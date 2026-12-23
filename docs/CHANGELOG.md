@@ -1,6 +1,6 @@
 # 变更日志（CHANGELOG）
 
-> 状态：Historical · 最后复核：2026-12-23
+> 状态：Historical · 最后复核：2026-12-24
 > 本文件归档德州扑克训练平台的版本演进，仅保留当月变更。
 > 跨月记录从 git 历史追溯；本地 `.archive/` 仅作备份，不入库、不作事实源。
 > PRD.md 与 TDD.md 仅保留当前规格，执行历史统一汇集于此。
@@ -8,6 +8,12 @@
 ---
 
 ## [Unreleased]
+
+### 2026-12-24 到期复习答错可回看来源
+
+- **错题复习回源**：`ReviewSession` 在选择题与自评题答错后显示 `review.wrongFeedback`（role=`status`）与「回看来源」按钮；点击先关闭复习会话再按 `getReviewRoute(currentItem)` 跳到来源课时 / 章节。作答前与答对不显示入口；不调用 `processReview` 或记学习记录，不改调度、首考、掌握度、解锁、persist。
+- **双语文案与测试**：zh/en `review` 新增 `wrongFeedback` / `reviewSource`；`ReviewSession.test.tsx` 补 3 条用例并接入 `MemoryRouter`。定向 3 文件 26 条（含 wiring / reviewRoute）通过，`pnpm typecheck`、`pnpm lint`、`pnpm arch:check` exit 0；最终 `pnpm verify` 全量通过（含行数棘轮守卫），`pnpm build` exit 0。
+- **真实浏览器验收**：已过基础入门门禁的到期复习项在真实 Chrome 中点错选择题后显示反馈与「回看来源」，点击回到 `/lesson/l1-basics` 并停留，复习项与点击前一致；理论自评题显示答案时仍无入口，点「不记得」后出现并可回 `/theory/chapter/t1-combinatorics`；答对时无反馈 / 无入口。390×844 弹层无横向溢出（回看按钮 118×44），console / request failed 为 0。
 
 ### 2026-12-23 理论章末小测错题复盘：两院共用复盘组件
 
