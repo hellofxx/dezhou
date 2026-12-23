@@ -69,7 +69,7 @@ export default function TheoryChapterView() {
   // en 下先确保本 level 内容包就绪，再渲染正文/小测（zh 数据层原文即可用）
   const contentReady = useTheoryContentI18n(chapterId ? [chapterId] : []);
   const [phase, setPhase] = useState<'reading' | 'quiz' | 'done'>('reading');
-  const [result, setResult] = useState<{ score: number; correct: number; total: number } | null>(null);
+  const [result, setResult] = useState<{ score: number; correct: number; total: number; wrongQuestionIds: string[] } | null>(null);
   // 重测计数：作为 TheoryQuiz 的 key 强制重挂载，重置内部作答状态（测试效应：多次提取强化长期记忆）
   const [retryCount, setRetryCount] = useState(0);
   // 章节切换时在渲染期同步重置阶段状态（早于绘制），消除 useEffect 迟滞导致的
@@ -166,7 +166,7 @@ export default function TheoryChapterView() {
     // 此处不重复逐题计数 —— TheoryQuiz 已走 recordLearningAnswer。
     const reviewItems = buildTheoryReviewItems(chapter, wrongQuestionIds);
     recordChapterAttempt(chapter.id, score, totalQuestions, correctAnswers, reviewItems);
-    setResult({ score, correct: correctAnswers, total: totalQuestions });
+    setResult({ score, correct: correctAnswers, total: totalQuestions, wrongQuestionIds });
     setPhase('done');
   };
 
@@ -272,7 +272,7 @@ export default function TheoryChapterView() {
               key={retryCount}
               chapter={chapter}
               onComplete={handleQuizComplete}
-              onReview={() => setPhase('reading')}
+              onReview={() => { setResult(null); setPhase('reading'); }}
             />
           </div>
         ) : null}
@@ -280,6 +280,7 @@ export default function TheoryChapterView() {
 {phase === 'done' ? (
           <TheoryChapterDone
             result={result}
+            wrongQuestionIds={result?.wrongQuestionIds}
             firstScore={attempt?.firstScore}
             attemptCount={attempt?.attempts}
             chapter={chapter}
@@ -288,10 +289,7 @@ export default function TheoryChapterView() {
             nextChapter={nextChapter}
             nextChapterUnlocked={nextChapterUnlocked}
             nextChapterState={location.state}
-            onRetry={() => {
-              setRetryCount((c) => c + 1);
-              setPhase('quiz');
-            }}
+            onRetry={() => { setResult(null); setRetryCount((c) => c + 1); setPhase('quiz'); }}
             onBackToChapters={() => navigate(back.to)}
             backLabel={t(back.labelKey)}
           />

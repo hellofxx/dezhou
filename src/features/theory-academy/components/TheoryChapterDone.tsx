@@ -7,6 +7,7 @@ import type { TheoryChapter, TheoryChapterSummary, TheoryLevelInfo } from '../ty
 import { PracticeBridgeCard } from './PracticeBridgeCard';
 import { getChapterRelations } from '@/shared/utils/courseRelationGraph';
 import { NextChapterNav } from './NextChapterNav';
+import { TheoryMistakeReview } from './TheoryMistakeReview';
 import { Button } from '@/shared/components/ui/button';
 import { ACADEMY_MASTERY_THRESHOLDS, getMasteryState } from '@/shared/utils/academyMasteryScale';
 
@@ -16,6 +17,8 @@ interface TheoryChapterDoneProps {
   firstScore?: number;
   /** 已完成测验次数；大于 1 时并列展示首考成绩。 */
   attemptCount?: number;
+  /** 本轮章末小测的错题 id（仅完成态展示，重考 / 回读 / 切章后清空）。 */
+  wrongQuestionIds?: readonly string[];
   chapter: TheoryChapter;
   level: TheoryLevelInfo;
   levelCompleted: boolean;
@@ -35,6 +38,7 @@ interface TheoryChapterDoneProps {
  */
 export function TheoryChapterDone({
   result,
+  wrongQuestionIds,
   firstScore,
   attemptCount = 1,
   chapter,
@@ -131,6 +135,10 @@ export function TheoryChapterDone({
             </p>
           ) : null}
         </div>
+      ) : null}
+      {/* 本轮错题复盘：完成态内对照原题回看，只读本轮，不写持久化 */}
+      {result && wrongQuestionIds?.length ? (
+        <TheoryMistakeReview wrongQuestionIds={wrongQuestionIds} questions={chapter.quiz} />
       ) : null}
       {/* 章节粒度实践推荐（被 Level 推荐覆盖时不重复展示） */}
       {(chapterRecommendations || hasChapterRelations) && !chapterCoveredByLevel ? (

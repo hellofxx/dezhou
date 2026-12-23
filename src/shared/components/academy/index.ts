@@ -52,6 +52,10 @@ export type { AcademyQuizOptionProps, QuizOptionState } from './AcademyQuizOptio
 export { AcademyQuizExplanation } from './AcademyQuizExplanation';
 export type { AcademyQuizExplanationProps, QuizExplanationTone } from './AcademyQuizExplanation';
 
+// 错题复盘（理论章末小测 / 策略课后测验共用）：只读本轮错题，文案与解析器由两院薄包装注入
+export { AcademyMistakeReview } from './AcademyMistakeReview';
+export type { AcademyMistakeReviewLabels, AcademyMistakeReviewProps } from './AcademyMistakeReview';
+
 // 学习导轨（理论章节页 / 策略课时页共用；路由与文案由消费者注入）
 export { AcademyStudyRail } from './AcademyStudyRail';
 export type { AcademyStudyRailProps, AcademyStudyRailItem } from './AcademyStudyRail';

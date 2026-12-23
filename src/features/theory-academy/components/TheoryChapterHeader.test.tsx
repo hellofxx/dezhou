@@ -90,4 +90,17 @@ describe('TheoryChapterHeader 阅读工具行', () => {
     mount({ reportSlot: <button type="button">报错占位</button> });
     expect(screen.getByRole('button', { name: '报错占位' })).toBeTruthy();
   });
+
+  it('完成态的标题与时长/难度/最佳分在窄屏纵向排布，md 起恢复左右排布', () => {
+    mount({ chapterCompleted: true, bestScore: 100 });
+    const heading = screen.getByRole('heading', { name: chapter.title });
+    const titleColumn = heading.parentElement;
+    const row = titleColumn?.parentElement;
+    const meta = row?.lastElementChild;
+    expect(row?.className).toContain('flex-col');
+    expect(row?.className).toContain('md:flex-row');
+    expect(titleColumn?.className).toContain('md:flex-1');
+    expect(meta?.className).toContain('flex-wrap');
+    expect(screen.getByText(i18n.t('theory.chapterView.bestScore', { score: 100 }))).toBeTruthy();
+  });
 });

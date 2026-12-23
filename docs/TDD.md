@@ -1,6 +1,6 @@
 # 德州扑克训练平台 — 技术设计文档 (TDD)
 
-> 状态：Current · 最后复核：2026-12-23
+> 状态：Current · 最后复核：2026-12-24
 
 ## 1. 文档信息
 
@@ -249,7 +249,7 @@ src/
 │   │   ├── poker/                # 扑克领域组件（Card / CardBack / CardSVG / Chip / HandDisplay / PositionBadge / VariantGlyph / OpponentGlyph）
 │   │   ├── quiz/                 # QuizCard + quizCardModel（range-trainer / onboarding 专用）
 │   │   ├── feedback/             # 决策反馈与结果页（DecisionAnalysis / GradeIcon / MobileFeedbackSheet / RelatedLessonChip（onOpen 注入路由）/ TryAgainButton / EmptyState / LoadingState / ComparisonView / ResultSlip / ResultHeader / ResultActions）
-│   │   ├── academy/              # 学院共享组件（AcademyBridgeCard / AcademyMasteryCard / AcademyVariantRuleCard / AcademySearchShell / AcademyBookmarksPanel / AcademyNotesPanel / ContentIssueReportDialog / AcademyReadingPlane / FormulaDerivation / AcademyTakeawayCard / AcademyPeek / AcademyStickyCta）+ ContentBlocks + index.ts（唯一 facade）
+│   │   ├── academy/              # 学院共享组件（AcademyBridgeCard / AcademyMasteryCard / AcademyVariantRuleCard / AcademySearchShell / AcademyBookmarksPanel / AcademyNotesPanel / ContentIssueReportDialog / AcademyReadingPlane / FormulaDerivation / AcademyTakeawayCard / AcademyPeek / AcademyMistakeReview / AcademyStickyCta）+ ContentBlocks + index.ts（唯一 facade）
 │   │   ├── data-display/         # 数据展示（ProgressBar 为 ui/progress 薄包装 / ProgressRing 具名导出 / StatCard 含 xl/solid）
 │   │   ├── system/               # ErrorBoundary（全局错误兜底整页视图）
 │   │   └── layout/               # BackLink（返回入口统一）/ SectionLabel（section/panel 标题统一；TableRail 等应用外壳在 src/layouts/）
@@ -1367,8 +1367,7 @@ interface DailyRecommendation {
     - 守卫：路径完整性（路径 id 唯一、单路径成员不重复、成员都带对应 `pathTags`、标题与描述 key 双语齐备）+ 掌握度边界用例（79 / 80、59 / 60、无分、weakest 同分 tie-break）
     - **结果反馈（2026-12）**：`CourseDoneView` / `CourseDoneSlip` / `TheoryChapterDone` 均以 shared `getMasteryState(firstScore ?? 当前分)` 显示三态标题、图标 / tone、提示与「掌握度：…」徽章（只有无首考记录才回退本次）；`attemptCount > 1` 时并列本次与首考并写明掌握度仍按首次正式成绩，重考高分不改写掌握度。未掌握（passing / needsReview）时重学 / 重新挑战小测为主 CTA，下一课 / 下一章只是降级为 outline 且仍可点；已掌握时下一课 / 下一章为主。反馈只读，不改完成 / 解锁 / ELO / SRS / persist，也不能因完成态显示已掌握。Drill 不调用 `getMasteryState`、不显示掌握度徽章，标题为「训练完成！」。
     - **完成回执只在一处**：`LessonQuiz` 只负责答题并一次性调用 `onComplete`（`completionSentRef` + `if (finished) return null`），答完直接交父层 `CourseDoneView` / `CourseDoneSlip`；删除 `score >= 70` 的第二结果屏、本地 `handleRetry` 与其图标 / 文案，避免与首次成绩掌握度口径冲突。
-    - **本轮错题复盘（2026-12）**：`CourseView` 只在测验完成时把 `LessonQuizResult.wrongQuestionIds` 存入局部 state 并传给 `CourseDoneView` / `CourseDoneSlip`，`handleRestart` 与 `handleDrillComplete` 清空；不写入 store / persist。两结果面共用策略组件 `CourseMistakeReview`（`data-mistake-review`）：按 `wrongQuestionIds` 顺序去重、Map 匹配该课 `quiz` 并跳过未知 id，经 `resolveQuizQuestion(t, source)` 本地化题面与题解；`AcademyPeek` 默认折叠，展开用 `AcademyQuizExplanation tone="neutral"` 显示正确选项与解析；无有效错题返回 null。只有 `!isDrill` 且数组与题库非空时渲染，`CourseDoneSlip` 将其与重考说明一起放入既有 `ResultSlip.detail` 滚动区。复用 shared 折叠 / 标题 / 解析容器，不新增 shared、模态、路由或依赖；回归由 `CourseMistakeReview.test.tsx`、`CourseView.mistakeReview.test.tsx` 及结果面 mastery 测试锁定（当轮排序 / 去重 / 题目本地化、全对与 Drill 不显示、重学清空）。
-
+    - **本轮错题复盘（2026-12）**：两院完成态共用 shared 纯展示组件 `AcademyMistakeReview`（`labels` / `resolveQuestion` 均由消费者注入，不读 i18n / store）：策略 `CourseMistakeReview` 注入 `academy.courseView.mistakeReview*` 与 `resolveQuizQuestion`，理论 `TheoryMistakeReview` 注入 `theory.chapterView.mistakeReview*` 与 `resolveTheoryQuizQuestion`。按 `wrongQuestionIds` 顺序去重、Map 匹配本轮题库并跳过未知 id，经各自 resolver 还原本轮语言的题干、正确选项与解析；`AcademyPeek` 默认折叠，展开用 `AcademyQuizExplanation tone="neutral"` 显示正确答案与解析；无有效错题返回 null。`CourseView` 只在测验完成时保存 `LessonQuizResult.wrongQuestionIds` 并传给 `CourseDoneView` / `CourseDoneSlip`，重学 / Drill 完成 / 新测验清空；两个策略结果面仅 `!isDrill` 且有题时渲染，`CourseDoneSlip` 将其与重考说明同放在 `ResultSlip.detail` 滚动区。理论 `TheoryChapterView` 仅完成时保存本轮 id（并入本地 result state），重考、返回阅读与切换章节时 `setResult(null)` 清空，`TheoryChapterDone` 仅在 result 存在且有 id 时按 `chapter.quiz` 渲染 `TheoryMistakeReview`。不改掌握度 / 完成 / 解锁 / ELO / SRS / persist。回归由 `CourseMistakeReview.test.tsx`、`CourseView.mistakeReview.test.tsx`、两个结果面 mastery 测试、`TheoryMistakeReview.test.tsx`、`TheoryChapterDone.test.tsx` 与 `TheoryChapterView.srs.test.tsx` 锁定顺序 / 去重 / 双语 / 折叠、全对 / Drill / 无效 id 不显示、重学与重考清空并更新当轮错题。
 21. **新增守卫与持久化边界**：
     - `src/guards/sixMaxBenchmarkGuard.test.ts`：6-max 基准跨模块单源（见第 18 条）
     - 模块内 `theoryTitleKeys` 守卫：每个标准章节在 zh/en `theory.json` 均有非空 `chapterTitle` / `chapterSubtitle`，且 zh 与数据层 `title` / `subtitle` 逐字一致——`staticKeyGuard` 只覆盖静态字面量，动态拼接的目录 key 由它兜底
@@ -2519,7 +2518,7 @@ persist `version` 数值以各 store 代码中的 `persist` 配置为唯一事�
 
 #### 学院共享组件与纯函数
 
-- 单一事实源：`src/shared/components/academy/`（`AcademyBridgeCard` / `AcademyMasteryCard` / `AcademyVariantRuleCard` / `AcademySearchShell` / `AcademyBookmarksPanel` / `AcademyNotesPanel` / `ContentIssueReportDialog` / `AcademyReadingPlane` / `FormulaDerivation` / `AcademyTakeawayCard` / `AcademyPeek` / `AcademyStickyCta`）与 `src/shared/utils/academy*`（`academyQuizBank` / `academyQuizDraw` / `academySrs` / `academyMasteryScale`（阈值 / 三态单源） / `academyVariantRules` / `academyTakeaway`）；掌握度汇总 `academyMastery` 单消费位于 `strategy-academy/utils/`（re-export 旧阈值入口）。
+- 单一事实源：`src/shared/components/academy/`（`AcademyBridgeCard` / `AcademyMasteryCard` / `AcademyVariantRuleCard` / `AcademySearchShell` / `AcademyBookmarksPanel` / `AcademyNotesPanel` / `ContentIssueReportDialog` / `AcademyReadingPlane` / `FormulaDerivation` / `AcademyTakeawayCard` / `AcademyPeek / AcademyMistakeReview` / `AcademyStickyCta`）与 `src/shared/utils/academy*`（`academyQuizBank` / `academyQuizDraw` / `academySrs` / `academyMasteryScale`（阈值 / 三态单源） / `academyVariantRules` / `academyTakeaway`）；掌握度汇总 `academyMastery` 单消费位于 `strategy-academy/utils/`（re-export 旧阈值入口）。
 - 理论学院与策略学院只允许薄包装消费：路由拼接、数据适配、i18n 文案留在 feature 内；shared 组件只接收 props/callbacks，禁止 import 任何 feature。
 - 理论侧 `PracticeBridgeCard` / `TheorySearch*` / `theorySrs` / `applyStandardQuizBank` / `quizDraw` 与策略侧对应实现均改为薄包装；两院掌握度统一由课程枢纽 `CourseMasteryDualCard` 消费 `strategy-academy/utils/academyMastery.ts`，不再保留 `TheoryMasteryCard` / `theoryMastery`；掌握度阈值与三态由 `shared/utils/academyMasteryScale.ts` 供两院结果反馈共用。
 - **阅读页双栏骨架**：`AcademyReadingPlane` 只负责「主阅读列（上限 768px）+ xl 学习导轨」的布局与 sticky 行为，导轨内容与文案由理论 `TheoryChapterRail` / 策略 `CourseStudyRail` 注入；shared 不读 store、不拼路由。
@@ -2529,6 +2528,7 @@ persist `version` 数值以各 store 代码中的 `persist` 配置为唯一事�
   - `AcademyTakeawayCard`：章末要点卡，DOM 与两院原 `LessonTakeawayBlock` 逐字一致（`.lesson-takeaway` + brass 圆点列表）；自动装配走 `utils/academyTakeaway.assembleTakeawayItems`（objectives 在前 + key-point 按换行拆分在后，归一化去重、上限 6 条），显式 takeaway 与自动装配共用此卡，不双卡。
   - `AcademyPeek`：quiz 原文 peek 折叠壳（ui/Button quiet + aria-expanded/aria-controls，展开区限高滚动）；label 与 children 由 feature 注入，shared 不 import feature、不新增 shared i18n key。
   - `AcademyStickyCta`：移动端 sticky 底部 CTA 的**单 DOM 节点**响应式容器（`fixed … z-40`，低于 MobileNav z-50；`md:static` 还原内联右对齐），Button 由消费者作 children 传入，避免移动/桌面双渲染。
+- **结果错题复盘同源（2026-12）**：`AcademyMistakeReview` 只接 `wrongQuestionIds` / 本轮题库 / `resolveQuestion` / 已翻译 `labels`，不读 store 或 i18n；按本轮错题顺序去重、跳过未知 id，`AcademyPeek` 默认折叠并以 `AcademyQuizExplanation tone="neutral"` 显示正确选项与解析，无有效错题不渲染。策略 `CourseMistakeReview` 与理论 `TheoryMistakeReview` 为薄包装，分别以 `resolveQuizQuestion` / `resolveTheoryQuizQuestion` 和本院文案注入；仅完成态展示，理论在重考、返回阅读、切换章节时清空，不持久化，不改掌握度 / 解锁 / SRS。
 - 新增共享项须满足 shared ≥2 模块准入门槛，并同步 AGENTS.md 本表与 TDD §5.8 第 23 条。
 
 #### 五级反馈

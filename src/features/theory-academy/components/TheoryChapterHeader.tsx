@@ -87,14 +87,14 @@ export function TheoryChapterHeader({
             />
           </div>
         </div>
-        <div className="flex items-start justify-between gap-4">
-          <div className="min-w-0">
+        <div className="flex flex-col gap-2 md:flex-row md:items-start md:justify-between md:gap-4">
+          <div className="min-w-0 md:flex-1">
             <h2 className="font-display text-[22px] md:text-[26px] leading-tight text-[var(--ivory)] mb-1">
               {resolveChapterTitle(t, chapter)}
             </h2>
             <p className="text-sm text-[var(--ivory-dim)]">{resolveChapterSubtitle(t, chapter)}</p>
           </div>
-          <div className="flex items-center gap-3 text-xs text-[var(--ivory-muted)] shrink-0 pt-1">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--ivory-muted)] md:shrink-0 md:pt-1">
             <span className="inline-flex items-center gap-1">
               <Clock className="w-3.5 h-3.5" />
               {chapter.duration}

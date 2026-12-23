@@ -138,7 +138,7 @@
     },
     "src/shared/components/academy/index.ts": {
       "maxLines": 80,
-      "maxFanIn": 29,
+      "maxFanIn": 30,
       "maxFanOut": 18
     },
     "src/app/routes.tsx": {

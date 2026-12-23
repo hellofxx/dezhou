@@ -31,6 +31,7 @@ type MountOverrides = {
   result?: { score: number; correct: number; total: number };
   firstScore?: number;
   attemptCount?: number;
+  wrongQuestionIds?: readonly string[];
   nextChapter?: TheoryChapterSummary;
   nextChapterUnlocked?: boolean;
 };
@@ -51,6 +52,7 @@ async function mount(overrides: MountOverrides = {}) {
           {...(overrides.backLabel === undefined ? {} : { backLabel: overrides.backLabel })}
           {...(overrides.firstScore === undefined ? {} : { firstScore: overrides.firstScore })}
           {...(overrides.attemptCount === undefined ? {} : { attemptCount: overrides.attemptCount })}
+          {...(overrides.wrongQuestionIds === undefined ? {} : { wrongQuestionIds: overrides.wrongQuestionIds })}
         />
       </MemoryRouter>,
     );
@@ -179,5 +181,44 @@ describe('TheoryChapterDone 掌握度反馈', () => {
     });
     expect(buttons().some((b) => (b.textContent ?? '').includes('下一章'))).toBe(false);
     expect(container.textContent).toContain(NEXT_CHAPTER.title);
+  });
+});
+
+describe('TheoryChapterDone 本轮错题复盘', () => {
+  it('显示本轮错题，默认折叠，展开后给出正确答案与解析', async () => {
+    const wrong = chapter.quiz[0]!;
+    const correct = wrong.options[wrong.correctIndex];
+    if (!correct) throw new Error('correct option missing');
+    await mount({
+      result: { score: 60, correct: 3, total: 5 },
+      firstScore: 60,
+      wrongQuestionIds: [wrong.id],
+    });
+
+    const review = container.querySelector<HTMLElement>('[data-mistake-review]');
+    if (!review) throw new Error('mistake review missing');
+    expect(review.textContent).toContain('错题复盘');
+    expect(review.textContent).toContain(wrong.question);
+    expect(review.textContent).not.toContain('正确答案：');
+
+    const reveal = Array.from(review.querySelectorAll('button')).find((button) =>
+      (button.textContent ?? '').includes('查看第 1 题解析'),
+    );
+    expect(reveal?.getAttribute('aria-expanded')).toBe('false');
+    if (!reveal) throw new Error('review reveal button missing');
+    act(() => {
+      reveal.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    });
+    expect(reveal.getAttribute('aria-expanded')).toBe('true');
+    expect(review.textContent).toContain(`正确答案：${correct}`);
+    expect(review.textContent).toContain(wrong.explanation);
+  });
+
+  it('全对或本轮错题不在章节题库中时不渲染复盘', async () => {
+    await mount({ wrongQuestionIds: [] });
+    expect(container.querySelector('[data-mistake-review]')).toBeNull();
+
+    await mount({ wrongQuestionIds: ['missing-question'] });
+    expect(container.querySelector('[data-mistake-review]')).toBeNull();
   });
 });

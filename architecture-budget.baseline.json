@@ -223,8 +223,8 @@
         "date": "2026-12-17"
       },
       "src/shared/components/academy/index.ts": {
-        "maxFanIn": 29,
-        "reason": "2026-12-23 错题复盘 CourseMistakeReview 新增复用学院共享组件 facade（AcademyPeek / AcademyQuizExplanation）",
+        "maxFanIn": 30,
+        "reason": "2026-12-23 理论章末错题复盘：TheoryMistakeReview 新增复用学院共享 facade，AcademyMistakeReview 成为两院共用的只读复盘底座",
         "date": "2026-12-23"
       }
     }

@@ -175,4 +175,34 @@ describe('TheoryChapterView 章末错题入 SRS 队列', () => {
     expect(ids).toEqual([theoryReviewItemId(retryWrongId)]);
     expect(persistedReviewItemIds()).toEqual(ids);
   });
+
+  it('完成小测后在结果页展示本轮错题复盘；重考进入答题即清空，下一轮只展示新错题', async () => {
+    await mountView();
+    const firstWrongId = displayedQuestions(1)[0]!.id;
+    await clickByText(container, '进入章末小测');
+    await runQuiz(container, [firstWrongId], 1);
+
+    const firstReview = container.querySelector<HTMLElement>('[data-mistake-review]');
+    if (!firstReview) throw new Error('first-attempt mistake review missing');
+    const firstQuestion = chapter.quiz.find((question) => question.id === firstWrongId)!;
+    expect(firstReview.textContent).toContain('错题复盘');
+    expect(firstReview.textContent).toContain('共 1 道');
+    expect(firstReview.textContent).toContain(firstQuestion.question);
+    expect(firstReview.textContent).not.toContain('正确答案：');
+
+    await clickByText(container, '再测一次');
+    expect(container.querySelector('[data-mistake-review]')).toBeNull();
+
+    const secondDrawn = displayedQuestions(2);
+    const secondWrongId = secondDrawn.find((question) => question.id !== firstWrongId)!.id;
+    await runQuiz(container, [secondWrongId], 2);
+
+    const secondReview = container.querySelector<HTMLElement>('[data-mistake-review]');
+    if (!secondReview) throw new Error('second-attempt mistake review missing');
+    const secondQuestion = chapter.quiz.find((question) => question.id === secondWrongId)!;
+    const items = secondReview.querySelectorAll('li');
+    expect(items).toHaveLength(1);
+    expect(items[0]?.textContent).toContain(secondQuestion.question);
+    expect(secondReview.textContent).toContain('共 1 道');
+  });
 });

@@ -9,6 +9,13 @@
 
 ## [Unreleased]
 
+### 2026-12-23 理论章末小测错题复盘：两院共用复盘组件
+
+- **共享底座**：新增 `src/shared/components/academy/AcademyMistakeReview.tsx`（经学院 facade 导出）；只接收 `wrongQuestionIds` / 本轮题库 / resolver / 已翻译 labels，按错题顺序去重并跳过未知 id。先显示题号与题干，正确选项与解析经 `AcademyPeek` 默认折叠，用 `AcademyQuizExplanation tone="neutral"` 显示。策略 `CourseMistakeReview` 改薄包装并继续走 `resolveQuizQuestion`；理论 `TheoryMistakeReview` 走 `resolveTheoryQuizQuestion`；两院文案与解析各归各院，shared 不读 i18n / store。
+- **理论章闭环**：`TheoryChapterView` 仅完成时把本轮 `wrongQuestionIds` 并入本地 `result` 后传给 `TheoryChapterDone`（仅 result 存在且有 id 时按 `chapter.quiz` 显示复盘）；重考、返回阅读与切换章节时 `setResult(null)` 清空，只显示当轮错题。复盘只读，不改完成 / 解锁 / ELO / SRS / 掌握度或 persist，无有效错题不渲染。
+- **测试与规格**：zh/en `theory.chapterView` 新增 6 个对称 key；补 `TheoryMistakeReview`、`TheoryChapterDone`、`TheoryChapterView` 链路测试；同步 PRD §5.27.18、TDD 结果反馈与共享契约、根 / shared AGENTS 及 OpenSpec change `extend-mistake-review-to-theory`。
+- **窄屏章头可读性**：修复 `TheoryChapterHeader` 在 390px 下把完成态标题挤到约 50px 宽的问题；`<md` 标题列占满内容宽、时长 / 难度 / 最佳分下移可换行，`md+` 仍左右排布；补结构回归并在真实浏览器实测标题宽 358px、页面无横向溢出。
+
 ### 2026-12-23 课后测验错题复盘：当轮错因可重做、可核对
 
 - **复盘闭环**：新增策略学院 `CourseMistakeReview`，只消费本轮 `LessonQuizResult.wrongQuestionIds` 与该课 `quiz`：按错题顺序去重并跳过未知 id，先给题号与题干，正确答案与解析默认折叠；展开走 `AcademyPeek` 与中性的 `AcademyQuizExplanation`，题目 / 选项 / 解析经 `resolveQuizQuestion` 使用当前界面语言（与作答时同一翻译源）。无有效错题不渲染。
