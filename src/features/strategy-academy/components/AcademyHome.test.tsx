@@ -16,7 +16,12 @@ import { getLevelSummariesByVariant, getTotalLessonCount } from '../utils/academ
 
 function LocationProbe() {
   const location = useLocation();
-  return <div data-testid="location">{location.pathname}</div>;
+  return (
+    <>
+      <div data-testid="location">{location.pathname}</div>
+      <div data-testid="location-state">{JSON.stringify(location.state)}</div>
+    </>
+  );
 }
 
 function renderHome() {
@@ -218,5 +223,25 @@ describe('AcademyHome：学习工具与评估区入口', () => {
     expect(screen.queryByRole('link', { name: '级别认证' })).toBeNull();
 
     useAcademyStore.getState().switchVariant('standard');
+  });
+});
+
+describe('AcademyHome：基础入门保留来源', () => {
+  it('零状态 CTA 进入基础入门时携带 academy-map 来源', () => {
+    renderHome();
+    fireEvent.click(screen.getByRole('link', { name: /开始基础入门/ }));
+    expect(screen.getByTestId('location').textContent).toBe('/academy/basics');
+    expect(screen.getByTestId('location-state').textContent).toContain('academy-map');
+  });
+
+  it('学习工具的基础入门入口也携带 academy-map 来源', () => {
+    useAcademyStore.getState().completeBasics();
+    renderHome();
+    const basisTool = [...document.querySelectorAll<HTMLButtonElement>('.academy-tool-tile')]
+      .find((button) => button.textContent?.includes('基础入门'));
+    expect(basisTool).toBeTruthy();
+    fireEvent.click(basisTool!);
+    expect(screen.getByTestId('location').textContent).toBe('/academy/basics');
+    expect(screen.getByTestId('location-state').textContent).toContain('academy-map');
   });
 });

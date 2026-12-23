@@ -1,10 +1,11 @@
 import { act } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import BasicsIntro from './BasicsIntro';
 import { useAcademyStore } from '../store';
 import { BASICS_STEPS } from '../data/basicsContent';
+import { academyMapFrom, theoryMapFrom } from '@/shared/utils/courseBack';
 
 /**
  * 基础入门契约：
@@ -15,12 +16,18 @@ import { BASICS_STEPS } from '../data/basicsContent';
 
 const FIRST_LESSON_PROBE = 'lesson-l1-basics-probe';
 
-function renderBasics() {
+function LocationStateProbe() {
+  const location = useLocation();
+  return <output data-testid="basics-lesson-state">{JSON.stringify(location.state)}</output>;
+}
+
+function renderBasics(state?: unknown) {
+  const entry = state === undefined ? '/academy/basics' : { pathname: '/academy/basics', state };
   return render(
-    <MemoryRouter initialEntries={['/academy/basics']}>
+    <MemoryRouter initialEntries={[entry]}>
       <Routes>
         <Route path="/academy/basics" element={<BasicsIntro />} />
-        <Route path="/lesson/l1-basics" element={<div>{FIRST_LESSON_PROBE}</div>} />
+        <Route path="/lesson/l1-basics" element={<div>{FIRST_LESSON_PROBE}<LocationStateProbe /></div>} />
       </Routes>
     </MemoryRouter>,
   );
@@ -158,5 +165,28 @@ describe('BasicsIntro：阅读列宽与图标', () => {
     expect(text).not.toContain(String.fromCodePoint(0x1f3af));
     expect(text).not.toContain(String.fromCodePoint(0x2705));
     expect(container.querySelectorAll('svg').length).toBeGreaterThan(0);
+  });
+});
+
+describe('BasicsIntro：来源感知返回', () => {
+  it('实战地图来源时返回原地图，并在完成入门后把来源带到首课', () => {
+    vi.useFakeTimers();
+    const { container } = renderBasics(academyMapFrom());
+    expect(screen.getByRole('link', { name: '返回实战地图' }).getAttribute('href')).toBe('/academy');
+    fireEvent.click(stepDot(container, BASICS_STEPS.at(-1)!.title));
+    fireEvent.click(screen.getByText('完成入门'));
+    for (let i = 0; i < 4; i += 1) act(() => { vi.advanceTimersByTime(1000); });
+    expect(screen.getByText(FIRST_LESSON_PROBE)).toBeTruthy();
+    expect(screen.getByTestId('basics-lesson-state').textContent).toContain('academy-map');
+  });
+
+  it('理论地图来源时返回原理论地图', () => {
+    renderBasics(theoryMapFrom());
+    expect(screen.getByRole('link', { name: '返回理论地图' }).getAttribute('href')).toBe('/theory');
+  });
+
+  it('没有来源时沿用返回课程目录的兜底', () => {
+    renderBasics();
+    expect(screen.getByRole('link', { name: '返回课程目录' }).getAttribute('href')).toBe('/lesson');
   });
 });

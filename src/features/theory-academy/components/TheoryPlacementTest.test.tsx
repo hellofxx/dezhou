@@ -9,7 +9,7 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, useLocation } from 'react-router-dom';
 import i18n from '@/i18n/config';
 import { TheoryPlacementTest } from './TheoryPlacementTest';
 import { useTheoryStore } from '../store';
@@ -20,6 +20,11 @@ import { orderPlacementOptions } from '../utils/placement';
 const t = i18n.t.bind(i18n);
 
 /** 每题按出口函数重排后的展示选项（与组件同一条管线） */
+function PlacementLocationProbe() {
+  const location = useLocation();
+  return <output data-testid="placement-location-state">{JSON.stringify(location.state)}</output>;
+}
+
 function displayedOptions(questionId: string, correctIndex: number) {
   const texts = [0, 1, 2, 3].map((index) => t(placementOptionKey(questionId, index)));
   return orderPlacementOptions(questionId, texts, correctIndex);
@@ -66,6 +71,7 @@ function render() {
   return (
     <MemoryRouter>
       <TheoryPlacementTest />
+      <PlacementLocationProbe />
     </MemoryRouter>
   );
 }
@@ -107,7 +113,7 @@ describe('TheoryPlacementTest 结果落库', () => {
     expect(container.textContent).toContain(t('theory.placement.resultTitle'));
   });
 
-  it('全错 → 推荐 T1、无免修，并给出零基础先修清单与入门向导链接', () => {
+  it('全错 → 推荐 T1、无免修，并给出零基础先修清单与入门向导链接', async () => {
     act(() => {
       root.render(render());
     });
@@ -125,6 +131,8 @@ describe('TheoryPlacementTest 结果落库', () => {
       (anchor.textContent ?? '').includes(t('theory.placement.basicsCta')),
     );
     expect(basicsLink?.getAttribute('href')).toBe('/academy/basics');
+    await act(async () => { basicsLink!.click(); });
+    expect(container.querySelector('[data-testid="placement-location-state"]')?.textContent).toContain('theory-map');
   });
 
   it('重测取并集：先免修 T1–T3，后一次低分不收回已获得的免修', () => {

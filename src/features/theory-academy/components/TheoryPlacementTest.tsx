@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { theoryMapFrom } from '@/shared/utils/courseBack';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, Compass } from 'lucide-react';
 import { cn } from '@/shared/utils/cn';
@@ -151,6 +152,7 @@ export function TheoryPlacementTest({ onExit, className }: TheoryPlacementTestPr
             </div>
             <Link
               to={PLACEMENT_BASICS_ROUTE}
+              state={theoryMapFrom()}
               className={`inline-flex min-h-11 items-center gap-1.5 text-sm text-[var(--brass-text)] hover:text-[var(--brass-bright)] rounded ${FOCUS_RING}`}
             >
               {t('theory.placement.basicsCta')}

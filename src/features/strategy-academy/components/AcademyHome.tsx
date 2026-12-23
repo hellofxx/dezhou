@@ -184,7 +184,7 @@ function ZeroStateCard() {
       </p>
 
       <Button asChild className="mt-3 gap-2 min-h-11 px-5 py-2.5">
-        <Link to="/academy/basics">
+        <Link to="/academy/basics" state={academyMapFrom()}>
           <GraduationCap className="w-4 h-4" />
           {t('academy.zeroState.cta')}
         </Link>
@@ -284,7 +284,7 @@ function ToolsGrid({ basicsCompleted }: { basicsCompleted: boolean }) {
             <Button variant="bare"
               key={tool.title}
               type="button"
-              onClick={() => navigate(tool.to)}
+              onClick={() => navigate(tool.to, tool.to === '/academy/basics' ? { state: academyMapFrom() } : undefined)}
               className="academy-tool-tile"
               style={{ '--tool-accent': tool.accent } as CSSProperties}
             >

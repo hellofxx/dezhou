@@ -204,7 +204,7 @@ export default function LearningTracksView() {
                           onClick={() =>
                             hintLessonId
                               ? navigate(`/lesson/${hintLessonId}`, { state: academyMapFrom() })
-                              : navigate('/academy/basics')
+                              : navigate('/academy/basics', { state: academyMapFrom() })
                           }
                           className="ml-auto text-[var(--brass-bright)] underline underline-offset-2 whitespace-nowrap"
                         >

@@ -9,6 +9,12 @@
 
 ## [Unreleased]
 
+### 2026-12-24 基础入门往返保留课程来源
+
+- **基础入门来源链路**：从实战地图、理论地图、学习轨道进入 `/academy/basics` 的入口携带既有 `courseFrom`；`LessonRoute` 的 L1 未完成基础入门门禁重定向用 `Navigate state={location.state}` 透传，不被门禁截断。`BasicsIntro` 改由 `resolveCourseBack(location.state)` 解析返回目标与文案（`nav.backToAcademyMap` / `nav.backToTheoryMap` / `nav.backToCourseHub`），倒计时完成后进入 `/lesson/l1-basics` 继续传同一 `location.state`；无来源或非法来源仍兜底 `/lesson`。不改 store、persist、解锁、SRS、路由或依赖。
+- **测试与验证**：新增 `LessonRoute.test.tsx` 并扩展 `BasicsIntro`、`AcademyHome`、`TheoryHome.basicsGuide`、`TheoryPlacementTest`、`LearningTracksView` 回归（6 文件 45 条）；`pnpm typecheck`、`pnpm lint`、`pnpm arch:check`、`pnpm docs:check` exit 0；最终 `pnpm verify` 594 文件 / 4600 测试全过，`pnpm build` exit 0。PRD 5.16.15、TDD §17、OpenSpec `preserve-basics-entry-source` 同步。
+- **真实 Chrome**：零状态 `/academy` → 基础入门 → 返回 `/academy`；完成 BasicsIntro → `/lesson/l1-basics`（history 保留 `academy-map`，课程按钮「返回实战地图」）→ 返回 `/academy`；理论先修卡 → 基础入门显示「返回理论地图」→ 返回 `/theory`；把 `basicsProgress.completed=false` 后带来源直入 `/lesson/l1-basics`，被门禁重定向到 `/academy/basics` 后仍保留 `academy-map`；390×844 无横向溢出，返回链接 358×44，console / pageerror 0，除 SPA 切换取消的 `net::ERR_ABORTED` 外无失败请求。浏览器 15 项检查通过。
+
 ### 2026-12-24 到期复习答错可回看来源
 
 - **错题复习回源**：`ReviewSession` 在选择题与自评题答错后显示 `review.wrongFeedback`（role=`status`）与「回看来源」按钮；点击先关闭复习会话再按 `getReviewRoute(currentItem)` 跳到来源课时 / 章节。作答前与答对不显示入口；不调用 `processReview` 或记学习记录，不改调度、首考、掌握度、解锁、persist。

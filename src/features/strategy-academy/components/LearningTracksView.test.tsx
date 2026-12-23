@@ -29,7 +29,12 @@ afterAll(() => {
 
 function LocationProbe() {
   const location = useLocation();
-  return <div data-testid="location">{location.pathname}</div>;
+  return (
+    <>
+      <div data-testid="location">{location.pathname}</div>
+      <div data-testid="location-state">{JSON.stringify(location.state)}</div>
+    </>
+  );
 }
 
 function renderAt(path = '/academy/tracks') {
@@ -90,6 +95,22 @@ describe('LearningTracksView：轨道选择与进度', () => {
     renderAt();
     fireEvent.click(screen.getByText('去学习 →'));
     expect(screen.getByTestId('location').textContent).toBe('/lesson/l1-basics');
+    expect(screen.getByTestId('location-state').textContent).toContain('academy-map');
+  });
+
+  it('基础入门缺失时「去学习」进入基础入门并保留实战地图来源', () => {
+    useAcademyStore.setState({ basicsProgress: { ...useAcademyStore.getState().basicsProgress, completed: false } });
+    useAcademyStore.setState({ activeTrackId: LEARNING_TRACKS[0]!.id });
+    renderAt();
+    const hint = screen.getAllByText('需先完成基础入门')[0]!;
+    let card: HTMLElement | null = hint.parentElement;
+    while (card && !card.textContent?.includes('去学习 →')) card = card.parentElement;
+    const goLearn = [...(card?.querySelectorAll('button') ?? [])]
+      .find((button) => button.textContent?.includes('去学习 →'));
+    expect(goLearn).toBeTruthy();
+    fireEvent.click(goLearn!);
+    expect(screen.getByTestId('location').textContent).toBe('/academy/basics');
+    expect(screen.getByTestId('location-state').textContent).toContain('academy-map');
   });
 
   it('「继续学习」跳转轨道内下一门未完成课程', () => {
@@ -100,6 +121,7 @@ describe('LearningTracksView：轨道选择与进度', () => {
     expect(screen.getByTestId('location').textContent).toBe(
       `/lesson/${LEARNING_TRACKS[0]!.lessonIds[0]}`,
     );
+    expect(screen.getByTestId('location-state').textContent).toContain('academy-map');
   });
 
   it('完成轨道内全部课程后显示 100% 与完成标记', () => {

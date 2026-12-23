@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PageSkeleton } from '@/shared/components/feedback/LoadingState';
@@ -21,6 +21,7 @@ import { cn } from '@/shared/utils/cn';
 import { Button } from '@/shared/components/ui/button';
 import { BackLink } from '@/shared/components/layout/BackLink';
 import { transitionStandard } from '@/shared/utils/motion';
+import { resolveCourseBack } from '@/shared/utils/courseBack';
 import { useAcademyStore } from '../store';
 import { useAcademyCourseI18n } from '../hooks/useAcademyCourseI18n';
 import { BASICS_STEPS, GLOSSARY_TERMS } from '../data/basicsContent';
@@ -53,6 +54,8 @@ function StepIcon({ name, className }: { name: BasicsStepIcon; className?: strin
 
 export default function BasicsIntro() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const back = resolveCourseBack(location.state);
   const { t } = useTranslation();
   const { basicsProgress, updateBasicsStep, completeBasics } = useAcademyStore();
   const [currentStep, setCurrentStep] = useState(basicsProgress.currentStep);
@@ -90,12 +93,12 @@ export default function BasicsIntro() {
   useEffect(() => {
     if (!showCompletion) return;
     if (countdown <= 0) {
-      navigate('/lesson/l1-basics');
+      navigate('/lesson/l1-basics', { state: location.state });
       return;
     }
     const timer = setTimeout(() => setCountdown((c) => c - 1), 1000);
     return () => clearTimeout(timer);
-  }, [showCompletion, countdown, navigate]);
+  }, [showCompletion, countdown, navigate, location.state]);
 
   if (!contentReady) {
     return (
@@ -109,8 +112,8 @@ export default function BasicsIntro() {
     <div className="h-full overflow-auto">
       {/* 阅读列宽：正文收窄到 768px（约 65ch），页头/步骤条同列以保持层次 */}
       <div className="py-6 flex flex-col min-h-full w-full max-w-3xl mx-auto">
-        {/* 基础入门属课程主线：返回课程枢纽，完成后进入首课 */}
-        <BackLink to="/lesson" label={t('nav.backToCourseHub')} className="mb-4" />
+        {/* 保留进入来源：地图 / 轨道来的仍回原地图，缺失时课程目录兜底；完成后带上同一状态进入首课 */}
+        <BackLink to={back.to} label={t(back.labelKey)} className="mb-4" />
 
         {/* Header */}
         <motion.div

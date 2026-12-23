@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
+import { theoryMapFrom } from '@/shared/utils/courseBack';
 import { ArrowRight, BookOpenCheck, ChevronDown, ChevronRight, Flag, Flame, GraduationCap, Target } from 'lucide-react';
 import { transitionStandard } from '@/shared/utils/motion';
 import { cn } from '@/shared/utils/cn';
@@ -310,6 +311,7 @@ function BasicsPrerequisiteCard() {
       </SectionLabel>
       <Link
         to="/academy/basics"
+        state={theoryMapFrom()}
         className={`block rounded-lg border border-[var(--walnut-border)] bg-gradient-to-b from-[var(--walnut)] to-[var(--felt-deep)] p-3.5 hover:border-[var(--brass)]/50 transition-colors group ${FOCUS_RING}`}
       >
         <span className="flex items-start gap-2.5">

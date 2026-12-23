@@ -6,7 +6,7 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, useLocation } from 'react-router-dom';
 import { MotionGlobalConfig } from 'framer-motion';
 import i18n from '@/i18n/config';
 import { preloadI18n } from '@/i18n/preload';
@@ -32,9 +32,15 @@ async function mount() {
     root.render(
       <MemoryRouter initialEntries={['/theory']}>
         <TheoryHome />
+        <LocationProbe />
       </MemoryRouter>,
     );
   });
+}
+
+function LocationProbe() {
+  const location = useLocation();
+  return <output data-testid="theory-basics-location">{location.pathname}|{JSON.stringify(location.state)}</output>;
 }
 
 function basicsLink(): HTMLAnchorElement | null {
@@ -89,5 +95,18 @@ describe('TheoryHome 先修引导卡', () => {
     expect(link!.textContent).toContain('basics wizard');
     expect(link!.textContent).not.toContain('theory.basicsGuide');
     expect(HAN.test(link!.textContent ?? '')).toBe(false);
+  });
+});
+
+describe('TheoryHome 先修引导来源', () => {
+  it('从先修引导进入基础入门时携带理论地图来源', async () => {
+    seed([]);
+    await mount();
+    const link = basicsLink();
+    expect(link).not.toBeNull();
+    await act(async () => { link!.click(); });
+    const probe = container.querySelector('[data-testid="theory-basics-location"]');
+    expect(probe?.textContent).toContain('/academy/basics');
+    expect(probe?.textContent).toContain('theory-map');
   });
 });
