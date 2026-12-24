@@ -9,6 +9,12 @@
 
 ## [Unreleased]
 
+### 2026-12-24 概念图谱补齐最后三个理论章入口
+
+- **概念映射**：`concept-ev → t2-ev`（在 `concept-ev.relatedLessons` 补入 `l4-ev-thinking`，与该章标准关系相交）、`concept-cbet → t6-srp-postflop`（该章以持续下注为核心目标）、`concept-bluff → t6-bet-purpose`（该章讲价值、诈唬、保护与半诈唬）。标准概念图谱 15 个概念全部有显式同主题理论章入口；未覆盖状态仍保留给未来无证据的新增概念，不按名字硬配。
+- **守卫与体检**：更新 `conceptChapterLinks.test`、`ConceptGraphView.test`、真实仓库 `courseRelationAudit.script.test`；`concept-uncovered` 从 3 降为 0（warning 212→209，diagnostic 218→215，error 仍 0）。未改理论章节正文 / 题库 / 解锁 / 持久化。
+- **验证**：定向 3 文件 20 条通过，`pnpm verify` 594 文件 / 4600 测试全过，`pnpm build` exit 0；真实 Chrome 概念图谱渲染 15 个理论章按钮、0 个未覆盖提示，点击 `t2-ev` / `t6-srp-postflop` / `t6-bet-purpose` 均到达 `/theory/chapter/<id>` 且保留 `academy-map` 来源，console/pageerror 0、无非取消失败请求。同步 PRD 5.16.15、TDD 概念图谱命名对应与 OpenSpec `cover-concept-map-gaps`。
+
 ### 2026-12-24 基础入门往返保留课程来源
 
 - **基础入门来源链路**：从实战地图、理论地图、学习轨道进入 `/academy/basics` 的入口携带既有 `courseFrom`；`LessonRoute` 的 L1 未完成基础入门门禁重定向用 `Navigate state={location.state}` 透传，不被门禁截断。`BasicsIntro` 改由 `resolveCourseBack(location.state)` 解析返回目标与文案（`nav.backToAcademyMap` / `nav.backToTheoryMap` / `nav.backToCourseHub`），倒计时完成后进入 `/lesson/l1-basics` 继续传同一 `location.state`；无来源或非法来源仍兜底 `/lesson`。不改 store、persist、解锁、SRS、路由或依赖。

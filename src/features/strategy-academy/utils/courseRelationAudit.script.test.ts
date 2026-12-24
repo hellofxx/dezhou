@@ -138,10 +138,10 @@ describe('relation:audit CLI（真实仓库数据）', () => {
     }
 
     expect(full.diagnostics.length).toBeGreaterThan(0);
-    const locatorFields = ['chapterId', 'lessonId', 'conceptId'] as const;
-    for (const field of locatorFields) {
+    for (const field of ['chapterId', 'lessonId'] as const) {
       expect(full.diagnostics.some((diagnostic) => diagnostic[field] !== undefined)).toBe(true);
     }
+    expect(full.summary.byCode['concept-uncovered']).toBe(0);
     for (const diagnostic of full.diagnostics) {
       expect(COURSE_RELATION_AUDIT_CODES).toContain(diagnostic.code);
       expect(diagnostic.severity).toBe(COURSE_RELATION_AUDIT_SEVERITY[diagnostic.code]);
@@ -207,7 +207,7 @@ describe('relation:audit CLI（真实仓库数据）', () => {
     expect(run.stdout).toContain('variant=standard');
     expect(run.stdout).toContain('chapterId=');
     expect(run.stdout).toContain('lessonId=');
-    expect(run.stdout).toContain('conceptId=');
+    expect(run.stdout).not.toContain('conceptId=');
     expect(run.stdout).toContain('source: src/shared/data/courseRelations/standard.ts');
     for (const code of new Set(standard.diagnostics.map((diagnostic) => diagnostic.code))) {
       expect(run.stdout).toContain(`## ${code} ·`);

@@ -68,7 +68,8 @@ describe('conceptChapterLinks：概念命名空间 → 理论章对应', () => {
 
   it('每个概念都有明确的 linked / uncovered 状态，未映射概念不会被当作已覆盖', () => {
     const uncovered = getUncoveredConceptIds();
-    expect(uncovered.length).toBeGreaterThan(0);
+    expect(uncovered).toEqual([]);
+    expect(LINK_ENTRIES).toHaveLength(CONCEPT_NODES.length);
 
     for (const concept of CONCEPT_NODES) {
       const chapterId = getConceptChapterLink(concept.id);
@@ -98,16 +99,10 @@ describe('conceptChapterLinks：概念命名空间 → 理论章对应', () => {
     });
   });
 
-  it('无可相交证据的 EV 不链到存在的 t2-ev 章（禁止按名字硬配）', () => {
-    expect(STANDARD_CHAPTER_IDS.has('t2-ev')).toBe(true);
-    expect(getConceptChapterLink('concept-ev')).toBeUndefined();
-    const concept = CONCEPT_NODES.find((node) => node.id === 'concept-ev');
-    expect(concept).toBeDefined();
-    const relations = getChapterRelations('standard', 't2-ev');
-    expect(relations.status).toBe('ok');
-    const hasIntersection =
-      relations.status === 'ok' &&
-      relations.items.some((item) => concept?.relatedLessons.includes(item.lessonId) ?? false);
-    expect(hasIntersection).toBe(false);
+  it('补齐的三个概念各自链到有教学证据的同主题章', () => {
+    expect(getConceptChapterLink('concept-ev')).toBe('t2-ev');
+    expect(getConceptChapterLink('concept-cbet')).toBe('t6-srp-postflop');
+    expect(getConceptChapterLink('concept-bluff')).toBe('t6-bet-purpose');
+    expect(getUncoveredConceptIds()).toEqual([]);
   });
 });

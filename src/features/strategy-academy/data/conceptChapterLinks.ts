@@ -24,17 +24,17 @@ export const CONCEPT_CHAPTER_LINKS = Object.freeze({
   'concept-icm': 't9-icm',
   'concept-multiway': 't9-multiway',
   'concept-spr': 't6-geometric',
+  'concept-ev': 't2-ev',
+  'concept-cbet': 't6-srp-postflop',
+  'concept-bluff': 't6-bet-purpose',
 } as const satisfies ConceptChapterLinkMap);
 
 /**
- * 有意保持未覆盖的概念（不入表）；不要为凑覆盖数把它们连到主题不符的章：
- * - concept-ev：理论章 t2-ev 存在，但其关系锚点是 l1-leaks / l4-ev-thinking 等，
- *   与 concept.relatedLessons（l1-basics / l3-bet-sizing）无交集（旧 theoryAnchors 也无），
- *   缺相交证据，保留未覆盖并交给关系体检暴露。
- * - concept-cbet：理论目录没有「持续下注」主题章；t5-gto-concept / t6-bet-purpose /
- *   t6-srp-postflop 只在补充关系里带到 l3-cbet，不是该概念的对应章。
- * - concept-bluff：理论目录没有「诈唬」主题章；t9-alpha 等仅经补充关系带到
- *   l3-bluffing / l3-checkraise，主题对应不明确。
+ * 所有概念已按教学证据建立对应（2026-12-24 补齐）：
+ * concept-ev → t2-ev（关联课时补入 l4-ev-thinking，与该章标准关系相交）；
+ * concept-cbet → t6-srp-postflop（该章以持续下注为核心目标）。
+ * concept-bluff → t6-bet-purpose（该章包含诈唬目的与半诈唬）。
+ * 未来新增概念仍必须通过 conceptChapterLinks.test 的相交证据守卫。
  */
 
 export type ConceptTheoryCoverage =

@@ -117,10 +117,11 @@ describe('ConceptGraphView', () => {
     });
   });
 
-  it('每个映射都渲染理论入口；未覆盖概念只显示未覆盖提示且不链接', () => {
+  it('概念图谱全部映射都渲染理论入口，当前无未覆盖提示', () => {
     renderView();
     const mappedEntries = Object.entries(CONCEPT_CHAPTER_LINKS);
     const uncovered = getUncoveredConceptIds();
+    expect(uncovered).toEqual([]);
 
     for (const [conceptId, chapterId] of mappedEntries) {
       const chapterTitle = i18n.t(`theory.chapterTitle.${chapterId}`);
@@ -141,6 +142,6 @@ describe('ConceptGraphView', () => {
       expect(within(card).queryByRole('button', { name: /^对应理论章：/ })).toBeNull();
       expect(within(card).queryByRole('link')).toBeNull();
     }
-    expect(screen.getAllByText('理论章未覆盖')).toHaveLength(uncovered.length);
+    expect(screen.queryAllByText('理论章未覆盖')).toHaveLength(uncovered.length);
   });
 });

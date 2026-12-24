@@ -42,7 +42,7 @@ export const CONCEPT_NODES: ConceptNode[] = [
     id: 'concept-ev',
     name: '期望值（EV）',
     description: '长期重复某决策的平均收益，+EV 决策是盈利的核心',
-    relatedLessons: ['l1-basics', 'l3-bet-sizing'],
+    relatedLessons: ['l1-basics', 'l3-bet-sizing', 'l4-ev-thinking'],
     relatedModules: ['pot-odds', 'gto-simulator'],
     prerequisites: ['concept-pot-odds'],
     category: 'mathematical',
