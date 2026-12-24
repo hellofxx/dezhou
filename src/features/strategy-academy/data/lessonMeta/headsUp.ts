@@ -12,15 +12,15 @@ export const HEADS_UP_LESSON_META: Record<string, LessonMeta> = {
   // L3 翻后策略
   'l3hu-bn-aggression': {
     eloDimension: 'postflop',
-    theoryAnchors: ['t3hu-sb-strategy', 't3hu-position-reversal'],
+    theoryAnchors: ['t3hu-sb-strategy', 't3hu-position-reversal', 't6hu-barrel'],
   },
   'l3hu-sb-continuation': {
     eloDimension: 'postflop',
-    theoryAnchors: ['t6hu-sizing-optimal', 't6hu-equity-realization'],
+    theoryAnchors: ['t6hu-sizing-optimal', 't6hu-equity-realization', 't3hu-position-reversal', 't3hu-sb-strategy', 't5hu-frequency', 't5hu-postflop-equilibrium', 't6hu-barrel', 't6hu-bet-purpose'],
   },
   'l3hu-bb-defense': {
     eloDimension: 'preflop',
-    theoryAnchors: ['t3hu-bb-defense', 't4hu-preflop-structure'],
+    theoryAnchors: ['t3hu-bb-defense', 't4hu-preflop-structure', 't2hu-odds'],
   },
   // L4 进阶思维
   'l4hu-bn-opening': {
@@ -33,11 +33,11 @@ export const HEADS_UP_LESSON_META: Record<string, LessonMeta> = {
   },
   'l4hu-gto-basics': {
     eloDimension: 'math',
-    theoryAnchors: ['t5hu-gto-he', 't5hu-frequency'],
+    theoryAnchors: ['t5hu-gto-he', 't5hu-frequency', 't4hu-polarization', 't4hu-range-advantage', 't5hu-preflop-equilibrium'],
   },
   'l4hu-counter-strategies': {
     eloDimension: 'postflop',
-    theoryAnchors: ['t5hu-node-locking', 't7hu-exploit'],
+    theoryAnchors: ['t5hu-node-locking', 't7hu-exploit', 't2hu-risk', 't4hu-blocking', 't7hu-stats'],
   },
   // L5 职业素养
   'l5hu-focus': {
@@ -46,7 +46,7 @@ export const HEADS_UP_LESSON_META: Record<string, LessonMeta> = {
   },
   'l5hu-opponent-psychology': {
     eloDimension: 'handReading',
-    theoryAnchors: ['t7hu-hand-reading', 't8hu-reads'],
+    theoryAnchors: ['t7hu-hand-reading', 't8hu-reads', 't7hu-patterns'],
   },
   // L6 锦标赛
   'l6hu-tourney': {
@@ -56,11 +56,11 @@ export const HEADS_UP_LESSON_META: Record<string, LessonMeta> = {
   // L7 现金桌
   'l7hu-stakes': {
     eloDimension: 'postflop',
-    theoryAnchors: ['t9hu-mastery', 't9hu-unified'],
+    theoryAnchors: ['t9hu-mastery', 't9hu-unified', 't1hu-variance', 't8hu-session', 't9hu-mop'],
   },
   // L8 高级剥削
   'l8hu-exploitative': {
     eloDimension: 'handReading',
-    theoryAnchors: ['t7hu-exploit', 't7hu-stats'],
+    theoryAnchors: ['t7hu-exploit', 't7hu-stats', 't9hu-pro-study', 't9hu-unified'],
   },
 };

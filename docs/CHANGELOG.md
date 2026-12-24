@@ -9,6 +9,12 @@
 
 ## [Unreleased]
 
+### 2026-12-24 历史单向学习关系逐批复核修复（206→0）
+
+- **来源对齐**：以规范关系表（0 dangling / duplicate / missing-primary）为唯一依据，分四批复核 206 条 `legacy-one-way-*`：`legacy-one-way-chapter-only` 57 条（标准 37、单挑 20）补入 8 个 lessonMeta 文件的 `theoryAnchors`；`legacy-one-way-lesson-only` 149 条（标准 144、单挑 5）补入 standard / heads-up 的 `chapterPracticeMap`。206 条规范边的 `source` 统一为 `both`；不增删关系，不改 `type` / `tier` / `rationaleKey` / 访问性。
+- **守卫、白名单与快照**：`theoryIntegrity` 的 `EXPECTED_PRACTICE_LESSON_IDS` 扩为 Level + 章节统一白名单（31→92 个标准课时，合集等值断言）；`curriculumIntegrity` 的 `CROSS_MODULE_LESSON_IDS` 同步新登记 60 个标准课时；`theoryReferenceIntegrity` 的单挑 anchors 快照 24→44；`learningStages.theoryChapterIds` golden 随 `theoryAnchors` 新增显式更新（`scannedStageChapters` 91→105），重新生成 theory manifest 的 `contentLoaders.generated`。PRD 5.27.6、TDD 白名单 / 阶段说明同步；OpenSpec 新增 `reconcile-legacy-one-way-relations`。
+- **验证**：`pnpm verify` 594 文件 / 4600 测试全过；`pnpm build` exit 0；`relation:audit --json` 从 warning 212 / diagnostic 218 降至 warning 3 / info 6 / diagnostic 9（error 0），`legacy-one-way-*` 与 `concept-uncovered` 均为 0；剩余 3 条 `no-practice-exit` 为需真实变体内容的既有缺口。
+
 ### 2026-12-24 概念图谱补齐最后三个理论章入口
 
 - **概念映射**：`concept-ev → t2-ev`（在 `concept-ev.relatedLessons` 补入 `l4-ev-thinking`，与该章标准关系相交）、`concept-cbet → t6-srp-postflop`（该章以持续下注为核心目标）、`concept-bluff → t6-bet-purpose`（该章讲价值、诈唬、保护与半诈唬）。标准概念图谱 15 个概念全部有显式同主题理论章入口；未覆盖状态仍保留给未来无证据的新增概念，不按名字硬配。

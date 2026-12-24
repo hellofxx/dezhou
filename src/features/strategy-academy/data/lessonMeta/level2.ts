@@ -5,17 +5,17 @@ export const LEVEL_2_LESSON_META: Record<string, LessonMeta> = {
   // 内联 t2-pot-odds（加注尺度的价格含义）；范围基准补 t4-preflop-structure
   'l2-raise-sizing': {
     eloDimension: 'preflop',
-    theoryAnchors: ['t4-preflop-structure', 't2-pot-odds'],
+    theoryAnchors: ['t4-preflop-structure', 't2-pot-odds', 't1-sixmax-table', 't3-starting-hands', 't4-sixmax-ranges'],
   },
   // 内联 t4-combinatorics（3-bet 组合计数）
   'l2-3bet-basics': {
     eloDimension: 'preflop',
-    theoryAnchors: ['t4-combinatorics', 't4-preflop-structure'],
+    theoryAnchors: ['t4-combinatorics', 't4-preflop-structure', 't4-sixmax-ranges', 't6-3bet-pot'],
   },
   // 内联 t4-range-thinking
   'l2-4bet-strategy': {
     eloDimension: 'preflop',
-    theoryAnchors: ['t4-range-thinking', 't4-preflop-structure'],
+    theoryAnchors: ['t4-range-thinking', 't4-preflop-structure', 't6-3bet-pot'],
   },
   'l2-squeeze': {
     eloDimension: 'preflop',

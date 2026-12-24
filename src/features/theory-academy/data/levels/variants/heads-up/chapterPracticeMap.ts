@@ -25,7 +25,7 @@ export const CHAPTER_PRACTICE_RECOMMENDATIONS: Readonly<Record<string, PracticeR
   // T2 赔率与风险
   't2hu-odds': { lessons: [lesson('l3hu-bb-defense', 'BB 防守')] },
   't2hu-ev': { lessons: [lesson('l4hu-ev-adjustments', 'EV 调整')] },
-  't2hu-risk': { lessons: [lesson('l4hu-counter-strategies', '反制策略')] },
+  't2hu-risk': { lessons: [lesson('l4hu-counter-strategies', '反制策略'), lesson('l4hu-ev-adjustments', 'EV 调整')] },
 
   // T3 位置动态
   't3hu-sb-strategy': {
@@ -53,7 +53,7 @@ export const CHAPTER_PRACTICE_RECOMMENDATIONS: Readonly<Record<string, PracticeR
 
   // T7 对手剥削
   't7hu-patterns': { lessons: [lesson('l5hu-opponent-psychology', '对手心理')] },
-  't7hu-exploit': { lessons: [lesson('l8hu-exploitative', '单挑剥削打法')] },
+  't7hu-exploit': { lessons: [lesson('l8hu-exploitative', '单挑剥削打法'), lesson('l4hu-counter-strategies', '反制策略')] },
 
   // T8 心理战
   't8hu-pressure': { lessons: [lesson('l5hu-focus', '单挑专注力')] },
@@ -69,7 +69,7 @@ export const CHAPTER_PRACTICE_RECOMMENDATIONS: Readonly<Record<string, PracticeR
 
   // T5 博弈论补强
   't5hu-node-locking': { lessons: [lesson('l4hu-counter-strategies', '反制策略')] },
-  't5hu-preflop-equilibrium': { lessons: [lesson('l4hu-gto-basics', '单挑 GTO 基础')] },
+  't5hu-preflop-equilibrium': { lessons: [lesson('l4hu-gto-basics', '单挑 GTO 基础'), lesson('l4hu-bn-opening', '按钮位开局加注')] },
   't5hu-postflop-equilibrium': { lessons: [lesson('l3hu-sb-continuation', 'SB 持续下注')] },
 
   // T6 下注工程补强
@@ -77,7 +77,7 @@ export const CHAPTER_PRACTICE_RECOMMENDATIONS: Readonly<Record<string, PracticeR
   't6hu-equity-realization': { lessons: [lesson('l3hu-sb-continuation', 'SB 持续下注')] },
 
   // T7 对手分析补强
-  't7hu-stats': { lessons: [lesson('l4hu-counter-strategies', '反制策略')] },
+  't7hu-stats': { lessons: [lesson('l4hu-counter-strategies', '反制策略'), lesson('l8hu-exploitative', '单挑剥削打法')] },
   't7hu-hand-reading': { lessons: [lesson('l5hu-opponent-psychology', '对手心理')] },
 
   // T8 心理战补强
@@ -87,6 +87,6 @@ export const CHAPTER_PRACTICE_RECOMMENDATIONS: Readonly<Record<string, PracticeR
   // T9 理论大师补强
   't9hu-mop': { lessons: [lesson('l7hu-stakes', '单挑策略基础')] },
   't9hu-icm': { lessons: [lesson('l6hu-tourney', '单挑锦标赛')] },
-  't9hu-unified': { lessons: [lesson('l8hu-exploitative', '单挑剥削打法')] },
+  't9hu-unified': { lessons: [lesson('l8hu-exploitative', '单挑剥削打法'), lesson('l7hu-stakes', '单挑策略基础')] },
   't9hu-cash-vs-mtt': { lessons: [lesson('l6hu-tourney', '单挑锦标赛')] },
 };

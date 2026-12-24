@@ -15,22 +15,33 @@ const ELO_DIMENSIONS = new Set(['preflop', 'postflop', 'math', 'handReading', 'm
 const allChapters: TheoryChapter[] = THEORY_LEVELS.flatMap((level) => level.chapters);
 
 /**
- * Level 粒度实践推荐引用的策略学院课时 ID 白名单（跨模块引用登记面）。
+ * 理论学院实践推荐（Level 粒度 + 章节粒度）引用的策略学院课时 ID 白名单（跨模块引用登记面）。
  * 与 strategy-academy curriculumIntegrity.test.ts 的 CROSS_MODULE_LESSON_IDS 互为镜像：
- * 本文件防"引用未登记"，那边防"登记的 id 不存在"。章节粒度推荐只能复用本白名单。
- * 扩容须三处同步：某个 Level 的 practiceRecommendations、本清单、对面清单——漏一处即红。
- * 变体课时（l4hu-* / l1s-* 等）不得加入：变体课程不在 LEVELS 内，对面的存在性断言会失败。
+ * 本文件防"引用未登记"，那边防"登记的 id 不存在"。
+ * 2026-12-24 历史单向关系复核后，章节级推荐补齐与课时理论锚点的双向引用；白名单扩为全部标准实践引用。
+ * 变体课时（l4hu-* / l1sd-* 等）不得加入：变体课程不在 LEVELS 内，对面的存在性断言会失败。
  * local-* 为本土课，已由对面的"LOCAL_LESSONS 全部并入 LEVELS"断言保证可解析。
  */
 const EXPECTED_PRACTICE_LESSON_IDS = [
-  'l1-basics', 'l1-hand-selection', 'l1-position', 'l2-raise-sizing',
-  'l3-draws', 'l4-ev-thinking', 'l4-range-thinking', 'l4-range-construction',
-  'l4-blockers', 'l4-gto-basics', 'l4-mdf', 'l4-frequency-balance',
-  'l3-bet-sizing', 'l3-cbet', 'l4-overbet', 'l4-opponent-reading',
-  'l8-exploitative-adjustments', 'l5-tilt', 'l5-bankroll', 'l5-session-review',
-  'l6-icm', 'l6-bounty', 'l7-multiway', 'l7-rake', 'l8-pool-tendencies',
-  'l2-bb-defense', 'l2-3bet-basics', 'l2-4bet-strategy', 'l3-multistreet', 'l3-bluffing',
-  'local-ante',
+  'drill-hand-ranking', 'drill-l2-3bet', 'drill-l2-position-range', 'drill-l3-cbet', 'drill-l3-odds',
+  'drill-l4-ev', 'drill-l4-gto', 'drill-l4-range-id', 'drill-l4b-frequency', 'drill-l5-session',
+  'drill-l5-tilt', 'drill-l6-icm', 'drill-l6-pushfold', 'drill-l7-deepstack', 'drill-l7-multiway',
+  'drill-l8-exploit', 'drill-l8-pool', 'drill-outs', 'drill-position', 'drill-pot-odds',
+  'l1-bankroll', 'l1-basics', 'l1-hand-selection', 'l1-leaks', 'l1-position',
+  'l2-3bet-basics', 'l2-4bet-strategy', 'l2-bb-defense', 'l2-blind-war', 'l2-raise-sizing',
+  'l2-short-stack', 'l2-squeeze', 'l3-3bet-postflop', 'l3-bet-sizing', 'l3-bluffing',
+  'l3-cbet', 'l3-check-range', 'l3-checkraise', 'l3-draws', 'l3-float-probe',
+  'l3-multistreet', 'l3-texture', 'l4-blockers', 'l4-bluffcatching', 'l4-ev-real-cases',
+  'l4-ev-thinking', 'l4-frequency-balance', 'l4-game-tree', 'l4-gto-basics', 'l4-mdf',
+  'l4-mdf-real-cases', 'l4-opponent-reading', 'l4-overbet', 'l4-range-construction', 'l4-range-thinking',
+  'l5-bankroll', 'l5-data-driven', 'l5-game-selection', 'l5-online-vs-live', 'l5-session-review',
+  'l5-tilt', 'l5-tools', 'l6-bounty', 'l6-bubble', 'l6-finaltable',
+  'l6-icm', 'l6-pushfold', 'l7-deepstack', 'l7-multiway', 'l7-rake',
+  'l7-straddle', 'l7-table-selection', 'l8-exploitative-adjustments', 'l8-pool-tendencies', 'l8-population-analysis',
+  'local-ante', 'local-deep-implied-odds', 'local-deep-suited-connectors', 'local-exploit-calling-station', 'local-exploit-lag',
+  'local-exploit-maniac', 'local-exploit-nit', 'local-gto-vs-exploit', 'local-limp-intro', 'local-limp-isolate',
+  'local-limp-multiway', 'local-mental-session-management', 'local-mental-stop-loss', 'local-mental-tilt-recognition', 'local-straddle',
+  'local-when-to-deviate', 'opp-drill',
 ].sort();
 
 describe('theory integrity: ID 唯一性与前缀规范', () => {
@@ -169,24 +180,26 @@ describe('theory integrity: 实践推荐结构合法性', () => {
     expect(bad).toEqual([]);
   });
 
-  // 反向包含守卫（fail-loud 触发器）：实践推荐引用的课程 ID 集必须等于下方白名单。
+  // 反向包含守卫（fail-loud 触发器）：Level 与章节级实践推荐引用的课程 ID 合集必须等于下方白名单。
   // 任何新增/删除实践引用都会使本测试变红，提醒作者同步更新 strategy-academy
   // curriculumIntegrity.test.ts 的 CROSS_MODULE_LESSON_IDS（悬空引用的最终守卫），
   // 避免未来新增推荐后忘记登记导致 PracticeBridgeCard 无拦截的悬空跳转。
   // （因模块隔离，theory-academy 测试不能直接 import strategy-academy 数据，故用白名单镜像式守卫）
   it('实践推荐引用的课程 ID 集与白名单一致（变化时需同步 curriculumIntegrity 的 CROSS_MODULE_LESSON_IDS）', () => {
     const actual = [
-      ...new Set(
-        THEORY_LEVELS.flatMap((level) => level.practiceRecommendations.lessons.map((l) => l.id))
-      ),
+      ...new Set([
+        ...THEORY_LEVELS.flatMap((level) => level.practiceRecommendations.lessons.map((l) => l.id)),
+        ...allChapters.flatMap((chapter) =>
+          (chapter.practiceRecommendations?.lessons ?? []).map((lesson) => lesson.id)
+        ),
+      ]),
     ].sort();
     expect(actual).toEqual(EXPECTED_PRACTICE_LESSON_IDS);
   });
 
-  // 章节粒度桥接（chapterPracticeMap）刻意只复用 Level 白名单里的课时，不扩大跨模块引用面，
-  // 因此用子集断言而非等值：章节集合必然 ⊆ Level 集合，等值会在 Level 未覆盖某课时时误报。
+  // 历史单向关系复核后章节级推荐与课时理论锚点双向对齐；以统一白名单的子集断言 + 非空守卫。
   // 同时断言章节集合非空——防止聚合链（standard/index.ts 的 withChapterPractice）被误删后静默失效。
-  it('章节级实践推荐的课程 ID 必须是 Level 白名单的子集且非空', () => {
+  it('章节级实践推荐的课程 ID 必须在统一白名单内且非空', () => {
     const chapterLessonIds = [
       ...new Set(
         allChapters.flatMap((chapter) =>

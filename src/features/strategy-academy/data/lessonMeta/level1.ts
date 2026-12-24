@@ -9,7 +9,7 @@ import type { LessonMeta } from '../../types';
 export const LEVEL_1_LESSON_META: Record<string, LessonMeta> = {
   'l1-basics': { eloDimension: 'math', theoryAnchors: ['t1-combinatorics'] },
   // 内联 t3-position-value；座位结构补 t1-sixmax-table
-  'l1-position': { eloDimension: 'preflop', theoryAnchors: ['t3-position-value', 't1-sixmax-table'] },
+  'l1-position': { eloDimension: 'preflop', theoryAnchors: ['t3-position-value', 't1-sixmax-table', 't3-blind-battle'] },
   // 内联 t1-combinatorics；起手牌理论补 t3-starting-hands
   'l1-hand-selection': {
     eloDimension: 'preflop',
