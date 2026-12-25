@@ -50,16 +50,24 @@ function isReviewResumeSnapshot(value: unknown): value is ReviewResumeSnapshot {
     return false;
   }
   if (
+    answers.length < currentIndex ||
     answers.length > currentIndex + 1 ||
     !answers.every((answer, index) => isAnswerRecord(answer) && answer.itemId === items[index]?.id)
   ) {
     return false;
   }
-  if (
-    selectedOption !== null &&
-    (typeof selectedOption !== 'number' || !Number.isInteger(selectedOption) || selectedOption < 0)
-  ) {
-    return false;
+  if (selectedOption !== null) {
+    if (
+      typeof selectedOption !== 'number' ||
+      !Number.isInteger(selectedOption) ||
+      selectedOption < 0
+    ) {
+      return false;
+    }
+    const current = items[currentIndex];
+    const metadata = isRecord(current) && isRecord(current.metadata) ? current.metadata : undefined;
+    const options = metadata && Array.isArray(metadata.options) ? metadata.options : [];
+    if (selectedOption >= options.length || answers.length !== currentIndex + 1) return false;
   }
   return (
     typeof showAnswer === 'boolean' &&

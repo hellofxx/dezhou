@@ -7,6 +7,7 @@ import type { ReviewItem } from '@/shared/utils/spacedRepetition';
 import { getTheoryDataSource } from '@/shared/stores/theoryDataSourceRegistry';
 import { getTodayReviewItems } from '@/features/progress';
 import { isTheoryReviewItem } from '@/shared/utils/academySrs';
+import type { CourseAccessBranch } from '@/shared/types/academyDataSource';
 import { getAccessibleLessonIds } from '@/shared/utils/courseRelationAccess';
 import { summarizeMastery } from '../utils/academyMastery';
 import { findLessonSummaryById } from '../utils/academyMeta';
@@ -21,6 +22,7 @@ import type { AcademyProgress, LessonAttemptRecord } from '../types';
 export interface UseCourseHubModelInput {
   t: TFunction;
   stages: readonly AcademyLearningStage[];
+  accessBranches?: readonly CourseAccessBranch[];
   completedLessons: readonly string[];
   basicsCompleted: boolean;
   creditLevels: readonly string[];
@@ -36,6 +38,7 @@ export interface UseCourseHubModelInput {
 export function useCourseHubModel({
   t,
   stages,
+  accessBranches,
   completedLessons,
   basicsCompleted,
   creditLevels,
@@ -120,9 +123,9 @@ export function useCourseHubModel({
         stages,
         { basicsCompleted, completedLessons, creditLevels },
         activeVariant,
-        { debugUnlocked },
+        { debugUnlocked, branches: accessBranches },
       ),
-    [stages, basicsCompleted, completedLessons, creditLevels, activeVariant, debugUnlocked],
+    [stages, accessBranches, basicsCompleted, completedLessons, creditLevels, activeVariant, debugUnlocked],
   );
   const strategyScores = useMemo(() => {
     const ids = [...new Set(hubStages.flatMap((stage) => stage.lessonIds))].filter(

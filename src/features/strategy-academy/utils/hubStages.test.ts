@@ -170,6 +170,39 @@ describe('buildHubStages', () => {
     expect(stages[2]?.nextLessonId).toBe('c');
   });
 
+  it('免修按原始 Level 判定，越过基础门禁且高阶段不接受上游免修', () => {
+    const stages = buildHubStages({
+      stages: STAGES,
+      completedLessons: [],
+      completedChapters: [],
+      catalog: CATALOG,
+      variant: 'standard',
+      basicsCompleted: false,
+      theoryKnown: true,
+      creditLevels: ['l1', 'l4'],
+    });
+    expect(stages[0]).toMatchObject({ exempt: true, unlocked: true, current: false });
+    expect(stages[2]).toMatchObject({ exempt: true, unlocked: true, current: false });
+    expect(stages[3]?.unlocked).toBe(false);
+  });
+
+  it('阶段解锁使用原始课时先修，不把聚合阶段 id 当作免修凭证', () => {
+    const stages = buildHubStages({
+      stages: [
+        { ...stage('l3', 3, ['a'], ['t1-a']), prerequisiteStageIds: ['l1'] },
+      ],
+      completedLessons: [],
+      completedChapters: [],
+      catalog: CATALOG,
+      variant: 'standard',
+      basicsCompleted: true,
+      theoryKnown: true,
+      creditLevels: ['journey-stage-3'],
+    });
+    expect(stages[0]?.exempt).toBe(false);
+    expect(stages[0]?.unlocked).toBe(false);
+  });
+
   it('概念泳道按理论目录顺序排序并标记不可访问章', () => {
     const stages = buildHubStages({
       stages: [stage('l1', 1, ['a'], ['t2-b', 't1-a'])],

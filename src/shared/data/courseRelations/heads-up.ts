@@ -45,5 +45,7 @@ export const HEADS_UP_COURSE_RELATIONS: readonly CourseRelation[] = [
   {"variant":"heads-up","chapterId":"t7hu-stats","lessonId":"l4hu-counter-strategies","type":"extension","tier":"supplementary","rationaleKey":"relation.rationale.extension","source":"both"},
   {"variant":"heads-up","chapterId":"t8hu-session","lessonId":"l7hu-stakes","type":"extension","tier":"supplementary","rationaleKey":"relation.rationale.extension","source":"both"},
   {"variant":"heads-up","chapterId":"t9hu-mop","lessonId":"l7hu-stakes","type":"extension","tier":"supplementary","rationaleKey":"relation.rationale.extension","source":"both"},
-  {"variant":"heads-up","chapterId":"t9hu-unified","lessonId":"l8hu-exploitative","type":"extension","tier":"supplementary","rationaleKey":"relation.rationale.extension","source":"both"}
+  {"variant":"heads-up","chapterId":"t9hu-unified","lessonId":"l8hu-exploitative","type":"extension","tier":"supplementary","rationaleKey":"relation.rationale.extension","source":"both"},
+  {"variant":"heads-up","chapterId":"t1hu-probability","lessonId":"l4hu-bn-opening","type":"application","tier":"supplementary","rationaleKey":"relation.rationale.application","source":"both"},
+  {"variant":"heads-up","chapterId":"t1hu-outs","lessonId":"l4hu-ev-adjustments","type":"application","tier":"supplementary","rationaleKey":"relation.rationale.application","source":"both"}
 ];

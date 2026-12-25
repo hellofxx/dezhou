@@ -141,7 +141,7 @@ describe('lessonMeta.theoryAnchors → 理论学院章节 引用完整性', () =
     expect(Object.keys(getStandardLessonMetaMap()).length).toBeGreaterThanOrEqual(91);
     expect(standardAnchors.length).toBeGreaterThanOrEqual(91);
     expect(Object.keys(getHeadsUpLessonMetaMap()).length).toBe(12);
-    expect(headsUpAnchors.length).toBe(44);
+    expect(headsUpAnchors.length).toBe(46);
   });
 
   it('每条 theoryAnchors 都指向所属变体真实存在的理论章节（桥接卡不会把学员带到死链）', () => {

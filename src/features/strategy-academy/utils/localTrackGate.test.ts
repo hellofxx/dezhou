@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import { getCourseRelationReader } from '@/shared/data/courseRelations';
+import { getAccessibleLessonIds } from '@/shared/utils/courseRelationAccess';
 import { LOCAL_TRACK } from '../data/localTrack';
 import { getCoreLevelLessons, getLevelSummariesByVariant, getQuizCountForLevel } from './academyMeta';
+import { buildLearningStages } from './learningStages';
 import { isLocalLessonUnlocked, listLocalBranchLessonIds } from './localTrackGate';
 
 const standardLevels = getLevelSummariesByVariant('standard');
@@ -31,5 +34,46 @@ describe('本土独立分支与 L7 核心口径', () => {
     expect(isLocalLessonUnlocked('local-mental-tilt-recognition', [])).toBe(true);
     const completed = [...lessonsOfLevel('l1'), ...lessonsOfLevel('l2'), ...lessonsOfLevel('l3')];
     expect(isLocalLessonUnlocked('local-limp-intro', completed)).toBe(true);
+  });
+
+  it('真实学习段快照的本土分支进入理论关系卡共用的可访问集合', () => {
+    const snapshot = buildLearningStages(standardLevels);
+    const accessible = (completedLessons: string[], debugUnlocked = false) =>
+      getAccessibleLessonIds(
+        snapshot.stages,
+        { basicsCompleted: true, completedLessons },
+        'standard',
+        { debugUnlocked, branches: snapshot.accessBranches },
+      );
+    const prerequisites = ['l1', 'l2', 'l3'].flatMap((levelId) =>
+      getCoreLevelLessons(standardLevels.find((entry) => entry.id === levelId)!).map((lesson) => lesson.id),
+    );
+
+    const initial = accessible([]);
+    expect(initial.has('local-mental-tilt-recognition')).toBe(true);
+    expect(initial.has('local-deep-implied-odds')).toBe(false);
+
+    const relations = getCourseRelationReader('standard').list();
+    expect(
+      relations.some(
+        (relation) =>
+          relation.chapterId === 't8-mindset' &&
+          relation.lessonId === 'local-mental-tilt-recognition',
+      ),
+    ).toBe(true);
+    expect(
+      relations.some(
+        (relation) =>
+          relation.chapterId === 't2-implied-odds' &&
+          relation.lessonId === 'local-deep-implied-odds',
+      ),
+    ).toBe(true);
+
+    const afterPrerequisites = accessible(prerequisites);
+    expect(afterPrerequisites.has('local-deep-implied-odds')).toBe(true);
+    expect(LOCAL_TRACK.lessonIds.every((lessonId) => afterPrerequisites.has(lessonId))).toBe(true);
+
+    const debugUnlocked = accessible([], true);
+    expect(LOCAL_TRACK.lessonIds.every((lessonId) => debugUnlocked.has(lessonId))).toBe(true);
   });
 });

@@ -33,7 +33,7 @@ export const SHORT_DECK_LESSON_META: Record<string, LessonMeta> = {
   },
   'l4sd-nuts-equity': {
     eloDimension: 'math',
-    theoryAnchors: ['t1sd-combinatorics', 't2sd-potodds', 't4sd-equity', 't6sd-equity-realization'],
+    theoryAnchors: ['t1sd-combinatorics', 't2sd-potodds', 't4sd-equity', 't6sd-equity-realization', 't1sd-outs'],
   },
   'l4sd-blocker-bluff': {
     eloDimension: 'math',

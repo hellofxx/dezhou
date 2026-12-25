@@ -129,6 +129,43 @@ describe('courseRelationAccess', () => {
     ).toBe(true);
   });
 
+  it('高阶段不接受自身或上游免修旁路，显式前置也必须实际完成', () => {
+    expect(unlocked(L5, progress({ basicsCompleted: false, creditLevels: ['l4b'] }))).toBe(false);
+    expect(unlocked(L5, progress({ basicsCompleted: false, creditLevels: ['l5'] }))).toBe(false);
+    const gate: CourseAccessStage = {
+      id: 'l5-gate',
+      level: 5,
+      prerequisiteStageIds: ['l3'],
+      lessonIds: ['l5-gate-a'],
+    };
+    const withGate = [...STAGES, gate];
+    expect(unlocked(gate, progress({ basicsCompleted: false, creditLevels: ['l3'] }), {}, withGate)).toBe(false);
+    expect(unlocked(gate, progress({ basicsCompleted: false, creditLevels: ['l5-gate'] }), {}, withGate)).toBe(false);
+  });
+
+  it('独立分支只按自身先修或常开规则进入，并合并进当前变体可访问集合', () => {
+    const branch = {
+      id: 'local',
+      lessonIds: ['local-a', 'local-open'],
+      prerequisiteLessonIds: ['l1-a'],
+      alwaysAccessibleLessonIds: ['local-open'],
+    };
+    expect([...getAccessibleLessonIds([], progress(), 'standard', { branches: [branch] })]).toEqual([
+      'local-open',
+    ]);
+    expect([
+      ...getAccessibleLessonIds([], progress({ completedLessons: ['l1-a'] }), 'standard', {
+        branches: [branch],
+      }),
+    ]).toEqual(['local-a', 'local-open']);
+    expect([
+      ...getAccessibleLessonIds([], progress(), 'standard', {
+        branches: [branch],
+        debugUnlocked: true,
+      }),
+    ]).toEqual(['local-a', 'local-open']);
+  });
+
   it('课时级先修未完成时不可访问；满足后可访问，debugUnlocked 放行', () => {
     const staged: readonly CourseAccessStage[] = [
       { id: 's1', level: 1, lessonIds: ['l1-a', 'l1-b'], lessonPrerequisites: { 'l1-b': ['l1-a'] } },

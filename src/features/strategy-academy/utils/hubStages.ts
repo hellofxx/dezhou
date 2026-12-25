@@ -1,6 +1,7 @@
 import type { AcademyLearningStage } from '@/shared/types/academyDataSource';
 import type { TheoryChapterIndexEntry } from '@/shared/types/theoryDataSource';
 import { groupLearningStages, journeyGroupIndex } from '@/shared/utils/academyJourneyGroups';
+import { isCourseStageUnlockedByCompleted } from '@/shared/utils/courseRelationAccess';
 
 /** 四段固定文案（dashboard 属 core；顺序与 journeyGroupIndex 一致）。 */
 const STAGE_META = [
@@ -105,7 +106,6 @@ export function buildHubStages({
   const catalogOrder = new Map(catalog.map((entry, order) => [entry.chapterId, order]));
   const anchoredChapterIds = new Set(grouped.flatMap((stage) => stage.theoryChapterIds));
   const theoryUnavailable = variant === 'short-deck' && anchoredChapterIds.size === 0;
-  let previousSatisfied = true;
   let currentAssigned = false;
 
   return grouped.map((stage, order) => {
@@ -153,10 +153,22 @@ export function buildHubStages({
       }
     }
     const complete = totalLessons > 0 && doneLessons === totalLessons;
-    const unlocked = basicsCompleted && previousSatisfied;
+    const unlocked = members.some(
+      (entry) =>
+        isCourseStageUnlockedByCompleted(entry, stages, {
+          basicsCompleted,
+          completedLessons,
+          creditLevels,
+        }) &&
+        (basicsCompleted ||
+          isCourseStageUnlockedByCompleted(entry, stages, {
+            basicsCompleted: false,
+            completedLessons: [],
+            creditLevels,
+          })),
+    );
     const current = unlocked && !satisfied && !currentAssigned;
     if (current) currentAssigned = true;
-    previousSatisfied = satisfied;
     const allChapterIds = [...theoryChapterIds, ...basicsChapterIds, ...supplementalChapterIds];
     const lockedChapterIds = accessibleChapterIds
       ? allChapterIds.filter((id) => !accessibleChapterIds.has(id))

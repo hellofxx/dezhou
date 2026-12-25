@@ -9,6 +9,13 @@
 
 ## [Unreleased]
 
+### 2026-12-25 课程学习路径审查整改：门禁一致、出口补齐与续航校验
+
+- **可访问性同源**：`AcademyLearningStagesSnapshot.accessBranches` 以纯数据投影独立分支，策略快照生成、枢纽与理论页只读消费；本土门禁改由共享 `getAccessibleBranchLessonIds` 判定，保留情绪管理课常开与 debug 旁路，不再旁路其他本土课的核心前置。枢纽阶段改取共享 `isCourseStageUnlockedByCompleted` 的原始 Level 判定：L1–L4 定位免修仅可放宽自身及向前路径，L5+ 仍须实际完成；基础未完成时，实际完成也不能通过隐式前项放行。测试覆盖标准 / 短牌 / 单挑、定位免修、基础门禁与分支常开边界。
+- **枢纽与下一步**：`buildCourseGuidance` 的兜底阶段不再只检查 `unlocked && !complete`，还须有可访问、未完成、未免修实战，避免免修段或所有候选均不可访问时误开任务；概念收尾链保持原优先级。复习续航校验补上 `answers.length < currentIndex` 与当前题选项越界拒绝；有 `selectedOption` 时必须已有当前题答案，同时保留“刚进入下一题、`selectedOption=null`、已答题少于题号”的合法恢复态。
+- **补齐实践出口（诊断 9→6）**：短牌 `t1sd-outs → l4sd-nuts-equity`，单挑 `t1hu-probability → l4hu-bn-opening`、`t1hu-outs → l4hu-ev-adjustments`，均登记为同变体 `application` 补充关系，替换理论推荐中错挂到标准课的旧出口，并同步三课 `theoryAnchors`、规范关系源、生成清单与阶段 golden。`no-practice-exit` 3→0；关系审计 304 条，error / warning 均 0，余下 6 条 `single-anchor-no-extension` 信息诊断不阻塞且不伪造补充关系。
+- **验证与文档**：新增 / 更新共享门禁、枢纽阶段与导学、关系完整性、课程卡、复习续航回归；`pnpm verify` 全绿（594 文件 / 4606 测试）。PRD、TDD、根 `AGENTS.md` 同批同步本轮口径；未改课程正文、题库、持久化或用户历史进度。
+
 ### 2026-12-24 历史单向学习关系逐批复核修复（206→0）
 
 - **来源对齐**：以规范关系表（0 dangling / duplicate / missing-primary）为唯一依据，分四批复核 206 条 `legacy-one-way-*`：`legacy-one-way-chapter-only` 57 条（标准 37、单挑 20）补入 8 个 lessonMeta 文件的 `theoryAnchors`；`legacy-one-way-lesson-only` 149 条（标准 144、单挑 5）补入 standard / heads-up 的 `chapterPracticeMap`。206 条规范边的 `source` 统一为 `both`；不增删关系，不改 `type` / `tier` / `rationaleKey` / 访问性。

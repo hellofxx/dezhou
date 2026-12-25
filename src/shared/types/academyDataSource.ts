@@ -59,9 +59,21 @@ export interface AcademyLearningStage {
   theoryChapterIds: readonly string[];
 }
 
+/** 独立于核心 Level 序列的课程分支（如本土课），与核心阶段共用同一完成进度。 */
+export interface CourseAccessBranch {
+  id: string;
+  lessonIds: readonly string[];
+  /** 分支解锁需全部完成的课程；缺失的前置阶段会写入不可满足的占位 id */
+  prerequisiteLessonIds?: readonly string[];
+  /** 无条件可进入的课程（例如情绪管理入门），debug 模式也会放行全分支 */
+  alwaysAccessibleLessonIds?: readonly string[];
+}
+
 /** 当前变体的学习段快照（含顺序：按目录层 Level 序列排列） */
 export interface AcademyLearningStagesSnapshot {
   stages: readonly AcademyLearningStage[];
+  /** 与核心 Level 序列平行、拥有独立先修的课程分支；缺省表示当前变体没有分支 */
+  accessBranches?: readonly CourseAccessBranch[];
 }
 
 export interface AcademyDataSource {

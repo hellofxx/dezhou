@@ -25,11 +25,11 @@ export const HEADS_UP_LESSON_META: Record<string, LessonMeta> = {
   // L4 进阶思维
   'l4hu-bn-opening': {
     eloDimension: 'preflop',
-    theoryAnchors: ['t4hu-range-width', 't5hu-preflop-equilibrium'],
+    theoryAnchors: ['t4hu-range-width', 't5hu-preflop-equilibrium', 't1hu-probability'],
   },
   'l4hu-ev-adjustments': {
     eloDimension: 'math',
-    theoryAnchors: ['t2hu-ev', 't2hu-risk'],
+    theoryAnchors: ['t2hu-ev', 't2hu-risk', 't1hu-outs'],
   },
   'l4hu-gto-basics': {
     eloDimension: 'math',

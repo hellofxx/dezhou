@@ -41,7 +41,7 @@ export default function CourseHub() {
   const location = useLocation();
   const navigate = useNavigate();
   const isMapView = new URLSearchParams(location.search).get('view') === 'map' || STAGE_HASH.test(location.hash);
-  const { stages } = useAcademyLearningStages();
+  const { stages, accessBranches } = useAcademyLearningStages();
   const { completedLessons } = useAcademyProgressSnapshot();
   const basicsCompleted = useAcademyStore((s) => s.basicsProgress.completed);
   const placementCreditLevels = useAcademyStore((s) => s.placement?.creditLevels);
@@ -56,7 +56,7 @@ export default function CourseHub() {
   const debugUnlocked = useDebugModeStore((s) => s.unlockAll);
 
   const model = useCourseHubModel({
-    t, stages, completedLessons, basicsCompleted, creditLevels, activeVariant,
+    t, stages, accessBranches, completedLessons, basicsCompleted, creditLevels, activeVariant,
     lessonAttempts, academyProgress, reviewItems, theorySnapshot, debugUnlocked,
   });
   const { guidance } = model;

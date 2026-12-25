@@ -5,6 +5,7 @@ import type {
 import type { LevelSummary } from '../types';
 import { getCoreLevelLessons } from './academyMeta';
 import { getLessonMeta } from '../data/lessonMeta';
+import { buildLocalAccessBranch } from './localTrackGate';
 
 /**
  * 学院学习段（Level）快照投影（纯函数，progress 只读消费）。
@@ -43,5 +44,9 @@ export function toLearningStage(level: LevelSummary): AcademyLearningStage {
 export function buildLearningStages(
   levels: readonly LevelSummary[],
 ): AcademyLearningStagesSnapshot {
-  return { stages: levels.map(toLearningStage) };
+  const branch = buildLocalAccessBranch(levels);
+  return {
+    stages: levels.map(toLearningStage),
+    ...(branch ? { accessBranches: [branch] } : {}),
+  };
 }

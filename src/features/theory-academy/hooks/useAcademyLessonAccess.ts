@@ -17,7 +17,7 @@ export interface AcademyLessonAccess {
 }
 
 export function useAcademyLessonAccess(variant: PokerVariant): AcademyLessonAccess {
-  const { stages } = useAcademyLearningStages();
+  const { stages, accessBranches } = useAcademyLearningStages();
   const progress = useAcademyProgressSnapshot();
   const debugUnlocked = useDebugModeStore((state) => state.unlockAll);
 
@@ -33,12 +33,12 @@ export function useAcademyLessonAccess(variant: PokerVariant): AcademyLessonAcce
         creditLevels: progress.creditLevels ?? [],
       },
       variant,
-      { debugUnlocked },
+      { debugUnlocked, branches: accessBranches },
     );
     return {
       known: true,
       accessibleLessonIds,
       completedLessonIds: new Set(progress.completedLessons),
     };
-  }, [stages, progress, debugUnlocked, variant]);
+  }, [stages, accessBranches, progress, debugUnlocked, variant]);
 }

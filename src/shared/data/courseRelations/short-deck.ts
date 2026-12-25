@@ -39,5 +39,6 @@ export const SHORT_DECK_COURSE_RELATIONS: readonly CourseRelation[] = [
   {"variant":"short-deck","chapterId":"t7sd-hud","lessonId":"l8sd-exploit-i","type":"application","tier":"supplementary","rationaleKey":"relation.rationale.application","source":"both"},
   {"variant":"short-deck","chapterId":"t7sd-adjustment","lessonId":"l8sd-exploit-ii","type":"prerequisite","tier":"primary","rationaleKey":"relation.rationale.prerequisite","source":"both"},
   {"variant":"short-deck","chapterId":"t7sd-hud","lessonId":"l8sd-exploit-ii","type":"application","tier":"supplementary","rationaleKey":"relation.rationale.application","source":"both"},
-  {"variant":"short-deck","chapterId":"t9sd-case-study","lessonId":"l8sd-exploit-ii","type":"application","tier":"supplementary","rationaleKey":"relation.rationale.application","source":"both"}
+  {"variant":"short-deck","chapterId":"t9sd-case-study","lessonId":"l8sd-exploit-ii","type":"application","tier":"supplementary","rationaleKey":"relation.rationale.application","source":"both"},
+  {"variant":"short-deck","chapterId":"t1sd-outs","lessonId":"l4sd-nuts-equity","type":"application","tier":"supplementary","rationaleKey":"relation.rationale.application","source":"both"}
 ];

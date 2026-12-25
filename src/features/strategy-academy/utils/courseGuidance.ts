@@ -157,7 +157,15 @@ export function buildCourseGuidance({
     stageIndex: stage.index,
   });
 
-  const current = stages.find((stage) => stage.current) ?? stages.find((stage) => stage.unlocked && !stage.complete);
+  const hasAccessibleNextLesson = (stage: HubStage) =>
+    stage.unlocked &&
+    !stage.exempt &&
+    (stage.nonExemptLessonIds ?? stage.lessonIds).some(
+      (id) => accessibleLessons.has(id) && !completedLessonSet.has(id),
+    );
+  const current =
+    stages.find((stage) => stage.current) ??
+    stages.find((stage) => hasAccessibleNextLesson(stage));
   if (!current) {
     // 实战全部完成但仍有概念未读：继续收尾概念，再进入完成态。
     if (theoryReady) {

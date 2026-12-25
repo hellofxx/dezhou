@@ -157,19 +157,35 @@ describe('CourseStageCard 学习闭环呈现', () => {
   });
 
   it('理论章没有实践出口时保留普通章链接，不伪造实践出口', () => {
+    // 正确资料已无零出口章；用覆盖范围内不存在的合成章验证组件的空关系降级。
+    const chapterId = 't1sd-no-exit';
     const { container } = renderCard(
-      makeStage({ theoryChapterIds: ['t1sd-outs'], lessonIds: ['l1sd-basics'] }),
+      makeStage({ theoryChapterIds: [chapterId], lessonIds: ['l1sd-basics'] }),
       true,
-      { 't1sd-outs': '短牌 Outs 与赔率' },
+      { [chapterId]: '合成无出口章' },
       { 'l1sd-basics': '短牌入门' },
       'short-deck',
     );
     const theory = container.querySelector<HTMLElement>('[data-hub-lane="theory"]')!;
     expect([...theory.querySelectorAll<HTMLAnchorElement>('a[href^="/theory/chapter/"]')].map((link) => link.getAttribute('href'))).toEqual([
-      '/theory/chapter/t1sd-outs',
+      `/theory/chapter/${chapterId}`,
     ]);
     expect(theory.querySelector('a[href^="/lesson/"]')).toBeNull();
-    expect(theory.textContent).toContain('短牌 Outs 与赔率');
+    expect(theory.textContent).toContain('合成无出口章');
+  });
+
+  it('原短牌无出口章现在展示可访问的实践课链接', () => {
+    const { container } = renderCard(
+      makeStage({ theoryChapterIds: ['t1sd-outs'], lessonIds: ['l4sd-nuts-equity'] }),
+      true,
+      { 't1sd-outs': '短牌 Outs 与赔率' },
+      { 'l4sd-nuts-equity': '坚果与权益计算' },
+      'short-deck',
+    );
+    const theory = container.querySelector<HTMLElement>('[data-hub-lane="theory"]')!;
+    expect([...theory.querySelectorAll<HTMLAnchorElement>('a[href^="/lesson/"]')].map((link) => link.getAttribute('href'))).toEqual([
+      '/lesson/l4sd-nuts-equity',
+    ]);
   });
 
   it('关系资料未覆盖时显示统一不可用降级，不显示关系链接', () => {

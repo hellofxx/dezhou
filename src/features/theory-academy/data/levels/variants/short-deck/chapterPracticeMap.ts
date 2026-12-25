@@ -15,7 +15,7 @@ export const CHAPTER_PRACTICE_RECOMMENDATIONS: Readonly<Record<string, PracticeR
   't1sd-combinatorics': {
     lessons: [lesson('l4sd-nuts-equity', '坚果与权益计算'), lesson('l1-hand-selection', '起手牌选择')],
   },
-  't1sd-outs': { lessons: [lesson('l3-draws', '听牌处理')] },
+  't1sd-outs': { lessons: [lesson('l4sd-nuts-equity', '坚果与权益计算')] },
   't1sd-variance': { lessons: [lesson('l5sd-bankroll', '短牌资金管理')] },
 
   // T2 赔率体系

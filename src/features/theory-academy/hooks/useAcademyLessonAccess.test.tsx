@@ -1,18 +1,23 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, renderHook } from '@testing-library/react';
-import type { AcademyLearningStage, AcademyProgressSnapshot } from '@/shared/types/academyDataSource';
+import type {
+  AcademyLearningStage,
+  AcademyProgressSnapshot,
+  CourseAccessBranch,
+} from '@/shared/types/academyDataSource';
 import { useAcademyLessonAccess } from './useAcademyLessonAccess';
 
 /** 理论页可访问性 hook：真实 progress/debug 用可控快照替换，验证它只做投影且随快照更新。 */
 
 const control = vi.hoisted(() => ({
   stages: [] as AcademyLearningStage[],
+  branches: [] as CourseAccessBranch[],
   progress: { basicsCompleted: true, completedLessons: [] } as AcademyProgressSnapshot,
   debugUnlocked: false,
 }));
 
 vi.mock('@/features/progress', () => ({
-  useAcademyLearningStages: () => ({ stages: control.stages }),
+  useAcademyLearningStages: () => ({ stages: control.stages, accessBranches: control.branches }),
   useAcademyProgressSnapshot: () => control.progress,
 }));
 
@@ -47,6 +52,7 @@ function accessibleIds(result: { current: ReturnType<typeof useAcademyLessonAcce
 
 beforeEach(() => {
   control.stages = STAGES;
+  control.branches = [];
   control.progress = { basicsCompleted: true, completedLessons: [], creditLevels: [] };
   control.debugUnlocked = false;
 });
@@ -98,5 +104,21 @@ describe('useAcademyLessonAccess', () => {
     expect(accessibleIds(result)).toEqual(['l2-a']);
     expect(result.current.accessibleLessonIds?.has('l1sd-a')).toBe(false);
     expect(result.current.accessibleLessonIds?.has('l1hu-a')).toBe(false);
+  });
+
+  it('透传本土分支，常开课立即可进，先修完成后桥接目标进入理论关系卡', () => {
+    control.branches = [{
+      id: 'local',
+      lessonIds: ['local-open', 'local-gated'],
+      prerequisiteLessonIds: ['l1-a'],
+      alwaysAccessibleLessonIds: ['local-open'],
+    }];
+    const { result, rerender } = renderHook(() => useAcademyLessonAccess('standard'));
+    expect(result.current.accessibleLessonIds?.has('local-open')).toBe(true);
+    expect(result.current.accessibleLessonIds?.has('local-gated')).toBe(false);
+
+    control.progress = { basicsCompleted: true, completedLessons: ['l1-a'], creditLevels: [] };
+    rerender();
+    expect(result.current.accessibleLessonIds?.has('local-gated')).toBe(true);
   });
 });

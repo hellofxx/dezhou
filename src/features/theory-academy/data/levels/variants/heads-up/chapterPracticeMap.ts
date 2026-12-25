@@ -18,8 +18,8 @@ const lesson = (id: string, title: string) => ({ id, title });
 
 export const CHAPTER_PRACTICE_RECOMMENDATIONS: Readonly<Record<string, PracticeRecommendation>> = {
   // T1 概率与波动
-  't1hu-probability': { lessons: [lesson('l1-hand-selection', '起手牌选择')] },
-  't1hu-outs': { lessons: [lesson('l3-draws', '听牌处理')] },
+  't1hu-probability': { lessons: [lesson('l4hu-bn-opening', '按钮位开局加注')] },
+  't1hu-outs': { lessons: [lesson('l4hu-ev-adjustments', 'EV 调整')] },
   't1hu-variance': { lessons: [lesson('l7hu-stakes', '单挑策略基础')] },
 
   // T2 赔率与风险

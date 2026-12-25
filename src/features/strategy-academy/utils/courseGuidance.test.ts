@@ -255,6 +255,21 @@ describe('buildCourseGuidance 可访问性与弱项范围', () => {
     });
   });
 
+  it('current 落在全免修阶段而无可学任务时，顺延到后续可访问实战阶段', () => {
+    const stages = [
+      stage({ current: false, exempt: true, lessonIds: ['l1-basics'], nonExemptLessonIds: [] }),
+      stage({
+        id: 'journey-stage-2', index: 2, current: false, lessonIds: ['l2-feature'],
+        nonExemptLessonIds: ['l2-feature'], theoryChapterIds: [],
+      }),
+    ];
+    expect(
+      build({ stages, accessibleLessonIds: new Set(['l2-feature']) }),
+    ).toMatchObject({
+      kind: 'practice', targetId: 'l2-feature', reason: { kind: 'nextLesson' }, stageIndex: 2,
+    });
+  });
+
   it('下一实战只在非免修、可访问且未完成的课时中选取', () => {
     const stages = [stage({ lessonIds: ['l1-basics', 'l1-position'], theoryChapterIds: ['t3-position-value'], nextLessonId: 'l1-basics' })];
     expect(build({ stages, completedLessons: ['l1-basics'], completedChapters: ['t3-position-value'] })).toMatchObject({

@@ -1,10 +1,33 @@
+import type { CourseAccessBranch } from '@/shared/types/academyDataSource';
+import { getAccessibleBranchLessonIds } from '@/shared/utils/courseRelationAccess';
 import { LOCAL_TRACK } from '../data/localTrack';
 import {
-  findLevelSummaryById,
   getCoreLevelLessons,
   getLevelSummariesByVariant,
   isCoreLessonSummary,
 } from './academyMeta';
+
+/** 从学院目录投影本土分支访问条件，门禁与跨模块可访问性快照共用这一构造。 */
+export function buildLocalAccessBranch(
+  levels: readonly ReturnType<typeof getLevelSummariesByVariant>[number][] = getLevelSummariesByVariant('standard'),
+): CourseAccessBranch | undefined {
+  const lessonIds = levels
+    .flatMap((entry) => entry.lessons)
+    .filter((lesson) => !isCoreLessonSummary(lesson))
+    .map((lesson) => lesson.id);
+  if (lessonIds.length === 0) return undefined;
+  const prerequisiteLessonIds = (LOCAL_TRACK.prerequisiteLevelIds ?? []).flatMap((levelId) => {
+    const entry = levels.find((item) => (item.id ?? `l${item.level}`) === levelId);
+    if (!entry) return [`__missing-local-prerequisite__:${levelId}`];
+    return getCoreLevelLessons(entry).map((lesson) => lesson.id);
+  });
+  return {
+    id: LOCAL_TRACK.id,
+    lessonIds,
+    prerequisiteLessonIds,
+    alwaysAccessibleLessonIds: ['local-mental-tilt-recognition'],
+  };
+}
 
 /**
  * 本土独立分支门禁（单源）：L1–L3 核心课全部完成；local-mental-tilt-recognition 常开；
@@ -15,13 +38,13 @@ export function isLocalLessonUnlocked(
   completedLessons: readonly string[],
   debugUnlocked = false,
 ): boolean {
-  if (lessonId === 'local-mental-tilt-recognition') return true;
-  if (debugUnlocked) return true;
-  const completed = new Set(completedLessons);
-  return (LOCAL_TRACK.prerequisiteLevelIds ?? []).every((levelId) => {
-    const entry = findLevelSummaryById(levelId);
-    return !!entry && getCoreLevelLessons(entry).every((lesson) => completed.has(lesson.id));
-  });
+  const branch = buildLocalAccessBranch();
+  if (!branch) return false;
+  return getAccessibleBranchLessonIds(
+    [branch],
+    { basicsCompleted: true, completedLessons },
+    { debugUnlocked },
+  ).has(lessonId);
 }
 
 export interface LocalBranchSummary {
