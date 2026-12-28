@@ -8,7 +8,7 @@ import helpEn from '@/i18n/locales/en/help.json';
 
 const VALID_ICONS = new Set([
   'target', 'calculator', 'gamepad2', 'graduation-cap', 'library', 'zap',
-  'puzzle', 'clipboard-list', 'bar-chart3', 'book-open', 'settings',
+  'puzzle', 'clipboard-list', 'chart-column', 'book-open', 'settings',
 ]);
 
 const VALID_ACCENTS = new Set<HelpAccent>(['brass', 'info', 'success', 'frost', 'leather']);

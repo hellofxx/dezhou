@@ -66,7 +66,7 @@ export function AcademyVariantRuleCard({
     >
       <div className="flex items-center gap-2">
         <span className="shrink-0 text-[var(--brass-bright)]" aria-hidden="true">
-          {icon ?? <ScrollText className="w-4 h-4" />}
+          {icon ?? <ScrollText size={16} />}
         </span>
         <h3 className="font-display text-[16px] text-[var(--ivory)]">{title}</h3>
       </div>

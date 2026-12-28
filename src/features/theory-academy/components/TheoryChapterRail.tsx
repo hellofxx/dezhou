@@ -82,7 +82,7 @@ export function TheoryChapterRail({
           FOCUS_RING,
         )}
       >
-        <BookMarked className="h-3.5 w-3.5" aria-hidden="true" />
+        <BookMarked size={14} aria-hidden="true" />
         {t('theory.chapterView.glossaryEntry')}
       </Link>
       <Link
@@ -92,7 +92,7 @@ export function TheoryChapterRail({
           FOCUS_RING,
         )}
       >
-        <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+        <ArrowLeft size={14} aria-hidden="true" />
         {backLabel}
       </Link>
     </AcademyStudyRail>

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { Bookmark, BookmarkCheck, CheckCircle2, Clock, Target } from 'lucide-react';
+import { Bookmark, BookmarkCheck, CircleCheck, Clock, Target } from 'lucide-react';
 import { cn } from '@/shared/utils/cn';
 import { transitionStandard } from '@/shared/utils/motion';
 import { ProgressBar } from '@/shared/components/data-display/ProgressBar';
@@ -96,7 +96,7 @@ export function TheoryChapterHeader({
           </div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--ivory-muted)] md:shrink-0 md:pt-1">
             <span className="inline-flex items-center gap-1">
-              <Clock className="w-3.5 h-3.5" />
+              <Clock size={14} />
               {chapter.duration}
             </span>
             <span
@@ -117,7 +117,7 @@ export function TheoryChapterHeader({
             </span>
             {chapterCompleted && (
               <span className="inline-flex items-center gap-1 text-[var(--poker-success)]">
-                <CheckCircle2 className="w-3.5 h-3.5" />
+                <CircleCheck size={14} />
                 {t('theory.chapterView.completed')}
               </span>
             )}
@@ -147,9 +147,9 @@ export function TheoryChapterHeader({
                 )}
               >
                 {bookmarked ? (
-                  <BookmarkCheck className="w-4 h-4" aria-hidden="true" />
+                  <BookmarkCheck size={16} aria-hidden="true" />
                 ) : (
-                  <Bookmark className="w-4 h-4" aria-hidden="true" />
+                  <Bookmark size={16} aria-hidden="true" />
                 )}
                 {bookmarked ? t('theory.bookmarks.remove') : t('theory.bookmarks.add')}
               </Button>
@@ -167,7 +167,7 @@ export function TheoryChapterHeader({
       {chapter.objectives && chapter.objectives.length > 0 && (
         <div className="panel border-[var(--poker-frost)]/40 bg-[var(--poker-frost-bg)] max-w-3xl mx-auto">
           <h2 className="text-sm font-semibold text-[var(--poker-frost)] mb-2 flex items-center gap-2">
-            <Target className="w-4 h-4 shrink-0" />
+            <Target size={16} className="shrink-0" />
             {t('theory.objectives')}
           </h2>
           <ul className="space-y-1">

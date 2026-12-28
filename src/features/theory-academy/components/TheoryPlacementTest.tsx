@@ -100,7 +100,7 @@ export function TheoryPlacementTest({ onExit, className }: TheoryPlacementTestPr
     return (
       <div className={cn('panel space-y-4', className)}>
         <div className="flex items-center gap-2">
-          <Compass className="w-5 h-5 text-[var(--brass-bright)]" aria-hidden="true" />
+          <Compass size={20} className="text-[var(--brass-bright)]" aria-hidden="true" />
           <h2 className="font-display text-lg text-[var(--ivory)]">{t('theory.placement.resultTitle')}</h2>
         </div>
         <p className="font-numeric text-3xl text-[var(--brass-bright)]">
@@ -156,7 +156,7 @@ export function TheoryPlacementTest({ onExit, className }: TheoryPlacementTestPr
               className={`inline-flex min-h-11 items-center gap-1.5 text-sm text-[var(--brass-text)] hover:text-[var(--brass-bright)] rounded ${FOCUS_RING}`}
             >
               {t('theory.placement.basicsCta')}
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
         )}
@@ -258,7 +258,7 @@ export function TheoryPlacementTest({ onExit, className }: TheoryPlacementTestPr
               {currentIndex >= PLACEMENT_QUESTION_COUNT - 1
                 ? t('theory.placement.finish')
                 : t('theory.placement.next')}
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              <ArrowRight size={16} aria-hidden="true" />
             </Button>
           </div>
         )}
@@ -269,7 +269,7 @@ export function TheoryPlacementTest({ onExit, className }: TheoryPlacementTestPr
   return (
     <div className={cn('panel space-y-4', className)}>
       <div className="flex items-center gap-2">
-        <Compass className="w-5 h-5 text-[var(--brass-bright)]" aria-hidden="true" />
+        <Compass size={20} className="text-[var(--brass-bright)]" aria-hidden="true" />
         <h2 className="font-display text-lg text-[var(--ivory)]">{t('theory.placement.title')}</h2>
       </div>
       <p className="text-sm text-[var(--ivory-dim)]">{t('theory.placement.subtitle')}</p>
@@ -285,7 +285,7 @@ export function TheoryPlacementTest({ onExit, className }: TheoryPlacementTestPr
       <div className="flex flex-wrap items-center gap-3">
         <Button variant="default" onClick={start} className="min-h-11">
           {t('theory.placement.start')}
-          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          <ArrowRight size={16} aria-hidden="true" />
         </Button>
         {onExit && (
           <Button variant="bare"

@@ -25,12 +25,12 @@ export function LessonIntroCard({
   return (
     <div className="rounded-lg border border-[var(--walnut-border)] bg-[var(--walnut-raised)]/50 p-4 space-y-3">
       <h3 className="font-display text-[15px] text-[var(--ivory)] flex items-center gap-2">
-        <MapPin className="w-4 h-4 text-[var(--brass-bright)]" />
+        <MapPin size={16} className="text-[var(--brass-bright)]" />
         {t('academy.lessonUnit.introTitle')}
       </h3>
       <div className="flex flex-wrap gap-3 text-xs text-[var(--ivory-muted)]">
         <span className="flex items-center gap-1">
-          <Clock className="w-3.5 h-3.5" />
+          <Clock size={14} />
           {t('academy.lessonUnit.introDuration', { duration })}
         </span>
         <span className="flex items-center gap-1">
@@ -40,7 +40,7 @@ export function LessonIntroCard({
       {hasObjectives ? (
         <div data-testid="lesson-objectives">
           <h4 className="text-xs font-semibold text-[var(--brass-bright)] flex items-center gap-1.5 mb-1.5">
-            <Target className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <Target size={14} className="shrink-0" aria-hidden="true" />
             {t('academy.lessonUnit.objectivesTitle')}
           </h4>
           <ul className="space-y-1">

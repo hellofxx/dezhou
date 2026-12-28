@@ -112,7 +112,7 @@ function ThemeDrillSession({ theme }: { theme: PuzzleTheme }) {
             variant="button"
           />
           <h2 className="font-display text-base text-[var(--ivory)] tracking-wide flex items-center gap-2">
-            <ThemeIcon className="w-4 h-4 shrink-0 text-[var(--brass-bright)]" aria-hidden />
+            <ThemeIcon size={16} className="shrink-0 text-[var(--brass-bright)]" aria-hidden />
             {themeLabel}
           </h2>
           <div className="text-xs text-[var(--ivory-dim)] font-numeric">

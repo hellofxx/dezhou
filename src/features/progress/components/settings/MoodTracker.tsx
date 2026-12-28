@@ -45,19 +45,19 @@ export default function MoodTracker() {
     {
       value: 'good',
       label: t('mood.good', { defaultValue: '好' }),
-      icon: <Smile className="w-5 h-5" />,
+      icon: <Smile size={20} />,
       activeClass: 'border-[var(--success)] bg-[var(--success)]/15 text-[var(--success)] ring-1 ring-[var(--success)]/40',
     },
     {
       value: 'neutral',
       label: t('mood.neutral', { defaultValue: '一般' }),
-      icon: <Meh className="w-5 h-5" />,
+      icon: <Meh size={20} />,
       activeClass: 'border-[var(--brass-bright)] bg-[var(--brass-bright)]/15 text-[var(--brass-bright)] ring-1 ring-[var(--brass-bright)]/40',
     },
     {
       value: 'bad',
       label: t('mood.bad', { defaultValue: '差' }),
-      icon: <Frown className="w-5 h-5" />,
+      icon: <Frown size={20} />,
       activeClass: 'border-[var(--danger)] bg-[var(--danger)]/15 text-[var(--danger-text)] ring-1 ring-[var(--danger)]/40',
     },
   ], [t]);
@@ -71,7 +71,7 @@ export default function MoodTracker() {
       <Card className="bg-[var(--surface)] border-[var(--walnut-border)] rounded-md shadow-[var(--shadow-sm)]">
         <CardHeader className="pb-2">
           <CardTitle as="h2" className="text-sm font-medium text-[var(--ivory-muted)] flex items-center gap-2">
-            <Smile className="w-4 h-4" />
+            <Smile size={16} />
             {t('mood.title', { defaultValue: '今日情绪' })}
           </CardTitle>
         </CardHeader>

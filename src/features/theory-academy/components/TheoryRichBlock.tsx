@@ -66,7 +66,7 @@ function actionLabel(t: TFunction, action: TheoryRangeAction): string {
 function BlockHeading({ icon: Icon, label }: { icon: typeof Table2; label: string }) {
   return (
     <div className="flex items-center gap-2 mb-2">
-      <Icon className="w-4 h-4 text-[var(--brass-bright)] shrink-0" aria-hidden="true" />
+      <Icon size={16} className="text-[var(--brass-bright)] shrink-0" aria-hidden="true" />
       <span className="text-[11px] uppercase tracking-[0.18em] text-[var(--brass-text)] font-semibold">
         {label}
       </span>

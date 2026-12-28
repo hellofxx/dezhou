@@ -196,7 +196,7 @@ export function TheoryCheckpoint({ levelId, onExit, className }: TheoryCheckpoin
   if (!unlocked) {
     return (
       <div className={cn('panel space-y-3 text-center py-6', className)}>
-        <Lock className="mx-auto w-6 h-6 text-[var(--ivory-muted)]" aria-hidden="true" />
+        <Lock size={24} className="mx-auto text-[var(--ivory-muted)]" aria-hidden="true" />
         <h2 className="font-display text-base text-[var(--ivory)]">{t('theory.checkpoint.title')}</h2>
         <p className="text-xs text-[var(--ivory-muted)]">{t('theory.checkpoint.lockedHint')}</p>
       </div>
@@ -228,7 +228,7 @@ export function TheoryCheckpoint({ levelId, onExit, className }: TheoryCheckpoin
         className={cn('panel space-y-4', className)}
       >
         <div className="flex items-center gap-2">
-          <ClipboardCheck className="w-5 h-5 text-[var(--brass-bright)]" aria-hidden="true" />
+          <ClipboardCheck size={20} className="text-[var(--brass-bright)]" aria-hidden="true" />
           <h2 className="font-display text-lg text-[var(--ivory)]">{t('theory.checkpoint.resultTitle')}</h2>
         </div>
         <p className="font-numeric text-3xl text-[var(--brass-bright)]">
@@ -263,7 +263,7 @@ export function TheoryCheckpoint({ levelId, onExit, className }: TheoryCheckpoin
           <Button asChild variant="default" className="w-full gap-2">
             <Link to={`/academy/certification/${certificationLevel}`}>
               {t('theory.checkpoint.certificationCta')}
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </Button>
         )}
@@ -325,7 +325,7 @@ export function TheoryCheckpoint({ levelId, onExit, className }: TheoryCheckpoin
               {currentIndex < questions.length - 1
                 ? t('theory.quiz.next')
                 : t('theory.checkpoint.finish')}
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              <ArrowRight size={16} aria-hidden="true" />
             </Button>
           </div>
         )}
@@ -336,7 +336,7 @@ export function TheoryCheckpoint({ levelId, onExit, className }: TheoryCheckpoin
   return (
     <div className={cn('panel space-y-3', className)}>
       <div className="flex items-center gap-2">
-        <ClipboardCheck className="w-5 h-5 text-[var(--brass-bright)]" aria-hidden="true" />
+        <ClipboardCheck size={20} className="text-[var(--brass-bright)]" aria-hidden="true" />
         <h2 className="font-display text-base text-[var(--ivory)]">{t('theory.checkpoint.title')}</h2>
       </div>
       <p className="text-xs text-[var(--ivory-muted)]">{t('theory.checkpoint.subtitle')}</p>
@@ -348,7 +348,7 @@ export function TheoryCheckpoint({ levelId, onExit, className }: TheoryCheckpoin
       <div className="flex flex-wrap items-center gap-3">
         <Button variant="default" onClick={start} className="min-h-11">
           {t('theory.checkpoint.entry')}
-          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          <ArrowRight size={16} aria-hidden="true" />
         </Button>
         {onExit && (
           <Button variant="outline" onClick={onExit} className="min-h-11 gap-2">

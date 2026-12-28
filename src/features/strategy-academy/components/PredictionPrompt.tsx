@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { CheckCircle2, RotateCcw, Target, Lightbulb } from 'lucide-react';
+import { CircleCheck, RotateCcw, Target, Lightbulb } from 'lucide-react';
 import type { HandExample as HandExampleType } from '../types';
 import {
   calculateGrade,
@@ -125,7 +125,7 @@ export function PredictionPrompt({ example, answered, onAnswered }: PredictionPr
     return (
       <div className="rounded-lg border border-[var(--walnut-border)] bg-[var(--surface)]/60 p-4">
         <p className="text-sm font-medium text-[var(--ivory)] mb-3">
-          <Target className="inline-block w-4 h-4 mr-1 -mt-0.5 text-[var(--brass-bright)]" aria-hidden="true" />
+          <Target size={16} className="inline-block mr-1 -mt-0.5 text-[var(--brass-bright)]" aria-hidden="true" />
           {t('academy.checkpoint.predictPrompt')}
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -191,7 +191,7 @@ export function PredictionPrompt({ example, answered, onAnswered }: PredictionPr
             </span>
           )}
           <span className="flex items-center gap-1.5 text-sm font-semibold text-[var(--success)]">
-            <CheckCircle2 className="w-4 h-4" />
+            <CircleCheck size={16} />
             {t('academy.checkpoint.revealCorrect')}
           </span>
           <Button variant="bare"
@@ -199,7 +199,7 @@ export function PredictionPrompt({ example, answered, onAnswered }: PredictionPr
             onClick={handleRetry}
             className="ml-auto inline-flex items-center gap-1.5 text-xs text-[var(--ivory-muted)] hover:text-[var(--brass-bright)] transition-colors"
           >
-            <RotateCcw className="w-3.5 h-3.5" />
+            <RotateCcw size={14} />
             {t('academy.checkpoint.retry')}
           </Button>
         </div>
@@ -225,7 +225,7 @@ export function PredictionPrompt({ example, answered, onAnswered }: PredictionPr
       {example.opponent && (
         <div className="pt-3 border-t border-[var(--walnut-border)]">
           <p className="text-xs text-[var(--ivory-dim)]">
-            <Lightbulb className="inline-block w-3.5 h-3.5 mr-1 -mt-0.5 text-[var(--brass-text)]" aria-hidden="true" />
+            <Lightbulb size={14} className="inline-block mr-1 -mt-0.5 text-[var(--brass-text)]" aria-hidden="true" />
             {t('academy.checkpoint.opponentHint', { shortName: example.opponent.shortName, tip: example.opponent.exploitableBy[0] })}
           </p>
         </div>

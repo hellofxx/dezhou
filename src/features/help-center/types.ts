@@ -15,7 +15,7 @@ export interface HelpArticle {
   id: string;
   titleKey: string;
   introKey: string;
-  icon: 'target' | 'calculator' | 'gamepad2' | 'graduation-cap' | 'library' | 'zap' | 'puzzle' | 'clipboard-list' | 'bar-chart3' | 'book-open' | 'settings';
+  icon: 'target' | 'calculator' | 'gamepad2' | 'graduation-cap' | 'library' | 'zap' | 'puzzle' | 'clipboard-list' | 'chart-column' | 'book-open' | 'settings';
   accent: HelpAccent;
   sections: HelpSection[];
 }

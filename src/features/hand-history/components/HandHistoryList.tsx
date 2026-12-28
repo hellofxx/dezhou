@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useHandHistoryStore } from '../store';
 import { formatDate } from '../utils/handNotation';
 import { calculateHeroStats } from '../utils/handStats';
-import { Trash2, Upload, Search, BarChart3, List, AlertCircle, ClipboardList } from 'lucide-react';
+import { Trash2, Upload, Search, ChartColumn, List, CircleAlert, ClipboardList } from 'lucide-react';
 import { EmptyState } from '@/shared/components/feedback/EmptyState';
 import { ComponentSkeleton } from '@/shared/components/feedback/LoadingState';
 import { Button } from '@/shared/components/ui/button';
@@ -98,7 +98,7 @@ export default function HandHistoryList() {
       {/* IndexedDB 错误提示：dbError 存类型 key，渲染时翻译（语言切换自动刷新） */}
       {dbError && (
         <div className="mb-6 flex items-start gap-2 rounded-lg border border-[var(--clay)]/40 bg-[var(--clay)]/10 px-4 py-3 text-sm text-[var(--clay-text)]">
-          <AlertCircle size={16} className="shrink-0 mt-0.5" />
+          <CircleAlert size={16} className="shrink-0 mt-0.5" />
           <span>{t(`handHistory.dbError.${dbError}`)}</span>
         </div>
       )}
@@ -110,7 +110,7 @@ export default function HandHistoryList() {
           aria-pressed={activeTab === 'list'}
           className={`pill ${activeTab === 'list' ? 'active' : ''}`}
         >
-          <List size={13} className="inline mr-1" />
+          <List size={14} className="inline mr-1" />
           {t('handHistory.list.tabsHands')}
         </Button>
         <Button variant="bare"
@@ -118,7 +118,7 @@ export default function HandHistoryList() {
           aria-pressed={activeTab === 'stats'}
           className={`pill ${activeTab === 'stats' ? 'active' : ''}`}
         >
-          <BarChart3 size={13} className="inline mr-1" />
+          <ChartColumn size={14} className="inline mr-1" />
           {t('handHistory.list.tabsStats')}
         </Button>
       </div>
@@ -129,7 +129,7 @@ export default function HandHistoryList() {
           {hands.length < MIN_HANDS_FOR_STATS ? (
             <div className="flex flex-col items-center justify-center py-16 text-center">
               <div className="w-16 h-16 rounded-full bg-[var(--walnut-raised)]/40 flex items-center justify-center mb-4">
-                <BarChart3 size={24} className="text-[var(--ivory-muted)]" />
+                <ChartColumn size={24} className="text-[var(--ivory-muted)]" />
               </div>
               <p className="text-sm text-[var(--ivory-dim)] font-display mb-1">{t('handHistory.list.statsInsufficientTitle')}</p>
               <p className="text-xs text-[var(--ivory-muted)]">
@@ -193,7 +193,7 @@ export default function HandHistoryList() {
           {filteredHands.length === 0 ? (
             hands.length === 0 ? (
               <EmptyState
-                icon={<ClipboardList size={26} aria-hidden="true" />}
+                icon={<ClipboardList size={24} aria-hidden="true" />}
                 title={t('handHistory.list.emptyTitle')}
                 description={t('handHistory.list.emptyDesc')}
                 action={{ label: t('handHistory.list.emptyAction'), onClick: () => navigate('/hand-history/import') }}

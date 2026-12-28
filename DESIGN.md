@@ -272,7 +272,7 @@ components:
 
 # PokerLab · 设计语言文档
 
-> 状态：Current · 最后复核：2026-12-18 · 设计契约版本 v1.16.1
+> 状态：Current · 最后复核：2026-12-28 · 设计契约版本 v1.16.1
 > 品牌主题：**Private Card Room（私人牌室）**
 > 核心隐喻：胡桃木扶手、绒布绿呢、象牙牌面、黄铜点缀 — 复刻高端私人牌局的真实触感
 > 机器可读契约：文首 YAML frontmatter（DESIGN.md schema）是令牌与组件的机器入口；下列标准章节（Overview–Known Gaps）面向工具与代理，工程细则仍以 §1–§13 为唯一详述。
@@ -1101,8 +1101,10 @@ Hero 是首屏叙事锚点，但不允许把首屏压成一张巨大的装饰画
 
 ## 7. 图标与插画
 
-- **图标库**：Lucide Icons（1.5px stroke，线性）
-- **默认尺寸**：16×16（列表）/ 20×20（面板标题）/ 24×24（顶栏）
+- **图标库**：Lucide Icons（线性；全站描边由根部 `LucideProvider strokeWidth={1.5} color="currentColor"` 统一注入，组件自身不写 `strokeWidth`）
+- **默认尺寸**：16×16（默认/列表）/ 20×20（面板标题）/ 24×24（顶栏）；尺寸档仅用 `12 / 14 / 16 / 20 / 24`（微图标 / 紧凑 / 默认 / 面板 / 顶栏），插画 / 空态 / 品牌图用偶数 `28–80`
+- **尺寸写法**：Lucide 组件统一 `size={N}`；禁止在其 `className` 写 `w-*` / `h-*` / `size-*` 尺寸类（`className` 只留颜色、收缩、定位与动效），禁止在组件上写 `strokeWidth`
+- **规范名与语义词表**：只从 `lucide-react` 导入规范名（不导入旧别名）；跨模块语义映射集中在 `src/shared/constants/icons.ts`（导航 / 模块 / 状态 / 动作 / 学习 / 数据 / 牌桌），专用出口 `GradeIcon` / `RankIcon` / `OpponentGlyph` / `VariantGlyph` 保留；由 `src/guards/iconUsage.guard.test.ts` 守护；首屏壳层直接导入规范名，不从词表整表取图标（保护 modulepreload 预算）
 - **默认颜色**：`--poker-ivory-muted` → hover `--poker-ivory-dim` → active `--poker-brass`
 - **彩色图标例外**：语义状态图标跟随语义色；三导师头像按 §5.13 低饱和；知识图谱节点按 §5.12 三色环
 - **品牌 Logo**：♠（Lucide `spade`）32px 黄铜色+品牌名

@@ -103,7 +103,7 @@ export default function StreakRail() {
     <div className="streak-rail -mt-3.5 mb-3">
       {/* Left: streak count */}
       <div className="streak-rail-item">
-        <Flame className="h-3.5 w-3.5 text-[var(--brass-bright)]" />
+        <Flame size={14} className="text-[var(--brass-bright)]" />
         <span className="font-display text-[20px] text-[var(--brass-bright)] font-numeric leading-none">
           {streak.currentStreak}
         </span>

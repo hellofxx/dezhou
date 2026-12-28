@@ -1,6 +1,6 @@
 # 德州扑克训练平台 — 技术设计文档 (TDD)
 
-> 状态：Current · 最后复核：2026-12-25
+> 状态：Current · 最后复核：2026-12-28
 
 ## 1. 文档信息
 
@@ -8,7 +8,7 @@
 |------|------|
 | 文档版本 | 不单独维护；以文件头最后复核日期与 git 历史为准 |
 | 作者 | 开发团队 |
-| 最后复核 | 2026-12-25 |
+| 最后复核 | 2026-12-28 |
 | 状态 | Current；承接 PRD 职责分离回归（从 PRD 迁入 Streak/ELO/SRS/反馈补救/Drill 题库等技术实现细节） |
 
 > **文档职责**：本文件描述技术实现细节（How）。产品规格见 `PRD.md`，版本演进与执行历史见 `CHANGELOG.md`。
@@ -2511,6 +2511,7 @@ persist `version` 数值以各 store 代码中的 `persist` 配置为唯一事�
 - **复用阶梯 / 第三份规则**：已有 primitive/variant → 组合件 → feature-local 模板 → shared 组件 → 内联；同一 UI 模式出现第 3 份拷贝时必须抽模板或 shared variant，禁止继续复制。
 - **共享交互基础件**：shared 组件组合 `ui/Button` / `Input` / `Textarea` / `Dialog` / `Progress`，禁止裸交互控件（特化 allowlist 见 `src/guards/sharedPrimitiveUsage.guard.test.ts`）；焦点环走 `ui/focusRing.ts` 的 `FOCUS_RING` / `FOCUS_RING_VISIBLE`；section 标题走 `layout/SectionLabel`。
 - **Button 变体**：`default` / `secondary` 金属族；`quiet` / `link` 为结构变体。V1 已完成：`.btn-*` 入 `@layer components`、平铺主 CTA → 金属渐变、`ghost` / `outline` / `destructive` 统一收口；新增主 CTA 直接用 `Button variant="default"`，禁止再写平铺黄铜。
+- **图标体系**：Lucide 为唯一图标库；应用根部 `src/app/providers.tsx` 以 `LucideProvider strokeWidth={1.5} color="currentColor"` 统一描边，组件不写 `strokeWidth`。语义映射集中在 `src/shared/constants/icons.ts`（导航 / 模块 / 状态 / 动作 / 学习 / 数据 / 牌桌）；通用图标仍直接从 `lucide-react` 导入规范名，不建第二套 barrel；专用出口 `GradeIcon` / `RankIcon` / `OpponentGlyph` / `VariantGlyph` 保留。尺寸只用 `size={N}`：交互档 `12/14/16/20/24`、插画偶数 `28–80`，不在 Lucide 组件 `className` 写 `w-*` / `h-*` / `size-*`。守卫 `src/guards/iconUsage.guard.test.ts` 检查旧别名、裸 `strokeWidth`、className 尺寸与非法字面量；新增语义映射同步 `shared/constants/icons.ts` 与根 `AGENTS.md` 契约表。初始壳层（`src/layouts/AppLayout.tsx` / `MobileNav.tsx` / `HeaderQuickActions.tsx`）直接导入所需规范名，不从词表整表取图标，防止首屏 modulepreload 超 40 预算（`pnpm size:check` 校验）。
 - **重复字面量棘轮**：`src/guards/duplicateLiteralRatchet.guard.test.ts` 监控 focus ring / section label / 平铺主 CTA / stat box，只降不升；低于基线时同步下调常量。
 
 ### 跨模块复用契约

@@ -47,7 +47,7 @@ export default function StrategyBookmarksPage() {
               onClick={() => navigate('/academy')}
               className={`inline-flex min-h-11 items-center gap-1.5 rounded-md border border-[var(--walnut-border)] px-3 text-xs text-[var(--brass-bright)] transition-colors hover:bg-[var(--walnut-raised)]/60 ${FOCUS_RING}`}
             >
-              <BookmarkPlus className="w-3.5 h-3.5" aria-hidden="true" />
+              <BookmarkPlus size={14} aria-hidden="true" />
               {t('academy.bookmarks.browseLessons', { defaultValue: '去挑几课' })}
             </Button>
           ) : null}

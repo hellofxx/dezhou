@@ -54,7 +54,7 @@ export default function ProgressReplay() {
       <Card className="bg-[var(--felt)] border-[var(--walnut-border)]">
         <CardHeader className="pb-3">
           <CardTitle as="h2" className="font-display text-base text-[var(--ivory)] tracking-wide flex items-center gap-2">
-            <TrendingUp className="w-4 h-4 text-[var(--brass-bright)]" />
+            <TrendingUp size={16} className="text-[var(--brass-bright)]" />
             {t('dashboard.progressReplay.title')}
           </CardTitle>
         </CardHeader>
@@ -112,9 +112,9 @@ export default function ProgressReplay() {
                           ? 'text-[var(--danger-text)]'
                           : 'text-[var(--ivory-muted)]'
                     }`}>
-                      {isProgress && <ArrowUpRight className="w-3 h-3" />}
-                      {isRegression && <ArrowDownRight className="w-3 h-3" />}
-                      {isStable && <Minus className="w-3 h-3" />}
+                      {isProgress && <ArrowUpRight size={12} />}
+                      {isRegression && <ArrowDownRight size={12} />}
+                      {isStable && <Minus size={12} />}
                       <span className="font-numeric text-xs font-semibold">
                         {isProgress ? '+' : ''}{entry.improvement}
                       </span>

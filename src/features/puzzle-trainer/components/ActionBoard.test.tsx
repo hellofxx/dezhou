@@ -199,9 +199,10 @@ describe('ActionBoard 行动桌组件', () => {
       expect(icon, `${id} 未渲染动作图标`).not.toBeNull();
       expect(icon?.closest('[data-action-icon]')?.getAttribute('data-action-icon')).toBe(key);
       expect(icon?.getAttribute('class')).toContain(lucideClass);
-      // 图标为纯装饰：aria-hidden + 14px 尺寸类（与原 emoji 视觉相当）
+      // 图标为纯装饰：aria-hidden + 14px 尺寸（与原 emoji 视觉相当）
       expect(icon?.getAttribute('aria-hidden')).toBe('true');
-      expect(icon?.getAttribute('class')).toContain('w-3.5');
+      expect(icon?.getAttribute('width')).toBe('14');
+      expect(icon?.getAttribute('height')).toBe('14');
     }
 
     // Fold / Check 同属 passive 档（颜色相同、不暗示答案），靠图标区分具体动作

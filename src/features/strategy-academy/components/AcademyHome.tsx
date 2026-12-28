@@ -185,7 +185,7 @@ function ZeroStateCard() {
 
       <Button asChild className="mt-3 gap-2 min-h-11 px-5 py-2.5">
         <Link to="/academy/basics" state={academyMapFrom()}>
-          <GraduationCap className="w-4 h-4" />
+          <GraduationCap size={16} />
           {t('academy.zeroState.cta')}
         </Link>
       </Button>
@@ -200,56 +200,56 @@ function ToolsGrid({ basicsCompleted }: { basicsCompleted: boolean }) {
 
   const tools = [
     {
-      icon: <Zap className="w-4 h-4" />,
+      icon: <Zap size={16} />,
       title: t('academy.tools.quickDrill'),
       desc: t('academy.tools.quickDrillDesc'),
       to: '/quick',
       accent: 'var(--brass)',
     },
     {
-      icon: <Route className="w-4 h-4" />,
+      icon: <Route size={16} />,
       title: t('academy.tools.tracks'),
       desc: t('academy.tools.tracksDesc'),
       to: '/academy/tracks',
       accent: 'var(--brass)',
     },
     {
-      icon: <GraduationCap className="w-4 h-4" />,
+      icon: <GraduationCap size={16} />,
       title: t('academy.tools.basics'),
       desc: basicsCompleted ? t('academy.completed') : t('academy.tools.basicsDesc'),
       to: '/academy/basics',
       accent: 'var(--poker-success)',
     },
     {
-      icon: <Network className="w-4 h-4" />,
+      icon: <Network size={16} />,
       title: t('academy.tools.graph'),
       desc: t('academy.tools.graphDesc'),
       to: '/academy/concept-graph',
       accent: 'var(--poker-info)',
     },
     {
-      icon: <Search className="w-4 h-4" />,
+      icon: <Search size={16} />,
       title: t('academy.tools.search'),
       desc: t('academy.tools.searchDesc'),
       to: '/academy/search',
       accent: 'var(--brass)',
     },
     {
-      icon: <BookOpen className="w-4 h-4" />,
+      icon: <BookOpen size={16} />,
       title: t('academy.tools.glossary'),
       desc: t('academy.tools.glossaryDesc'),
       to: '/theory/glossary',
       accent: 'var(--poker-info)',
     },
     {
-      icon: <Bookmark className="w-4 h-4" />,
+      icon: <Bookmark size={16} />,
       title: t('academy.tools.bookmarks'),
       desc: t('academy.tools.bookmarksDesc'),
       to: '/academy/bookmarks',
       accent: 'var(--brass-bright)',
     },
     {
-      icon: <Library className="w-4 h-4" />,
+      icon: <Library size={16} />,
       title: t('academy.tools.bibliography'),
       desc: t('academy.tools.bibliographyDesc'),
       to: '/academy/bibliography',
@@ -273,8 +273,8 @@ function ToolsGrid({ basicsCompleted }: { basicsCompleted: boolean }) {
             FOCUS_RING,
           )}
         >
-          <ChevronDown
-            className="w-3.5 h-3.5 text-[var(--ivory-muted)] transition-transform group-open:rotate-180"
+          <ChevronDown size={14}
+            className="text-[var(--ivory-muted)] transition-transform group-open:rotate-180"
             aria-hidden="true"
           />
           <SectionLabel as="h2">{t('academy.tools.title')}</SectionLabel>
@@ -299,7 +299,7 @@ function ToolsGrid({ basicsCompleted }: { basicsCompleted: boolean }) {
                   {tool.desc}
                 </span>
               </span>
-              <ChevronRight className="w-3 h-3 text-[var(--ivory-muted)] shrink-0 ml-auto" />
+              <ChevronRight size={12} className="text-[var(--ivory-muted)] shrink-0 ml-auto" />
             </Button>
           ))}
         </div>

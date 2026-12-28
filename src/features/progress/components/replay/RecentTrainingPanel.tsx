@@ -71,7 +71,7 @@ export default function RecentTrainingPanel() {
     <section className="panel" aria-labelledby="recent-training-title">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
         <h2 id="recent-training-title" className="panel-title mb-0">
-          <History className="w-4 h-4" aria-hidden="true" />
+          <History size={16} aria-hidden="true" />
           {t('progress.recentTraining.title')}
         </h2>
         <div
@@ -113,7 +113,7 @@ export default function RecentTrainingPanel() {
             >
               <div className="flex items-center gap-2 min-w-0">
                 <span className="w-7 h-7 rounded bg-[var(--walnut-light)]/50 flex items-center justify-center shrink-0">
-                  <Target className="w-3.5 h-3.5 text-[var(--brass-bright)]" aria-hidden="true" />
+                  <Target size={14} className="text-[var(--brass-bright)]" aria-hidden="true" />
                 </span>
                 <span className="text-xs text-[var(--ivory)] truncate">
                   {moduleLabel(resolveDisplayModuleKey(record))}
@@ -133,7 +133,7 @@ export default function RecentTrainingPanel() {
       ) : (
         <EmptyState
           compact
-          icon={<Clock className="w-8 h-8" />}
+          icon={<Clock size={32} />}
           title={emptyTitle}
           description={emptyDescription}
           action={emptyAction}
@@ -144,7 +144,7 @@ export default function RecentTrainingPanel() {
         <Button variant="outline" size="sm" asChild>
           <Link to="/hand-history">
             {t('progress.recentTraining.viewAllReplays')}
-            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            <ArrowRight size={14} aria-hidden="true" />
           </Link>
         </Button>
       </div>

@@ -27,7 +27,6 @@ export function VariantGlyph({ variant, size = 16, className }: VariantGlyphProp
   return (
     <Icon
       size={size}
-      strokeWidth={1.75}
       className={cn('shrink-0', className)}
       aria-hidden="true"
     />

@@ -94,7 +94,7 @@ export function ContentIssueReportDialog({
           className,
         )}
       >
-        <Flag className="w-3.5 h-3.5" aria-hidden="true" />
+        <Flag size={14} aria-hidden="true" />
         {variant === 'inline' ? labels.reportIssue : null}
       </Button>
       <DialogContent className="bg-[var(--surface)] border-[var(--walnut-border)] max-w-lg">
@@ -146,7 +146,7 @@ export function ContentIssueReportDialog({
               className="inline-flex h-auto min-h-11 items-center justify-start gap-2 rounded-lg border border-[var(--walnut-border)] px-4 py-2 text-sm font-normal text-[var(--ivory-dim)] transition-colors hover:bg-transparent hover:text-[var(--ivory)] hover:border-[var(--brass)]/50"
             >
               <a href={mailtoHref}>
-                <Mail className="w-4 h-4" aria-hidden="true" />
+                <Mail size={16} aria-hidden="true" />
                 {labels.mailto}
               </a>
             </Button>

@@ -195,7 +195,7 @@ export default function LevelCheckpointPage() {
     const completion = getLevelCompletion(level, completedLessons);
     return (
       <div className="flex flex-col items-center justify-center h-full gap-4 px-6 text-center">
-        <Lock className="w-8 h-8 text-[var(--ivory-muted)]" aria-hidden="true" />
+        <Lock size={32} className="text-[var(--ivory-muted)]" aria-hidden="true" />
         <h2 className="font-display text-base text-[var(--ivory)]">
           {checkpointText(t, 'title', 'Level {{level}} 检查点', { level })}
         </h2>
@@ -262,7 +262,7 @@ export default function LevelCheckpointPage() {
     <div className="py-6">
       <div className="panel p-6 space-y-4">
         <div className="flex items-center gap-2">
-          <ClipboardCheck className="w-5 h-5 text-[var(--brass-bright)]" aria-hidden="true" />
+          <ClipboardCheck size={20} className="text-[var(--brass-bright)]" aria-hidden="true" />
           <h2 className="font-display text-lg text-[var(--ivory)]">
             {checkpointText(t, 'title', 'Level {{level}} 检查点', { level })}
           </h2>

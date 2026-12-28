@@ -1,6 +1,6 @@
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, ArrowRight, FileQuestion } from 'lucide-react';
+import { ArrowLeft, ArrowRight, FileQuestionMark } from 'lucide-react';
 import { BackLink } from '@/shared/components/layout/BackLink';
 import { Button } from '@/shared/components/ui/button';
 import { EmptyState } from '@/shared/components/feedback/EmptyState';
@@ -18,7 +18,7 @@ export default function HelpArticle() {
   if (!article) {
     return (
       <EmptyState
-        icon={<FileQuestion size={28} aria-hidden="true" />}
+        icon={<FileQuestionMark size={28} aria-hidden="true" />}
         title={t('help.article.notFound')}
         description={t('help.article.notFoundHint')}
         action={{ label: t('help.article.back'), onClick: () => navigate('/help') }}

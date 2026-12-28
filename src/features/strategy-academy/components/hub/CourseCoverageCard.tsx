@@ -34,8 +34,8 @@ export default function CourseCoverageCard({
         <summary
           className={`flex min-h-11 cursor-pointer list-none items-center gap-1 px-1 [&::-webkit-details-marker]:hidden ${FOCUS_RING}`}
         >
-          <ChevronDown
-            className="w-3.5 h-3.5 text-[var(--ivory-muted)] transition-transform group-open:rotate-180"
+          <ChevronDown size={14}
+            className="text-[var(--ivory-muted)] transition-transform group-open:rotate-180"
             aria-hidden="true"
           />
           <SectionLabel as="h2" id="course-hub-coverage-title">

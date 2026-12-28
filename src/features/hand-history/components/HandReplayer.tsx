@@ -120,7 +120,7 @@ export function HandReplayer() {
             className="min-h-11 min-w-11 flex items-center justify-center rounded-lg text-[var(--ivory-muted)] hover:text-[var(--ivory)] hover:bg-[var(--walnut-raised)]/60 transition-colors"
             title={t('handHistory.replay.prevStreet')}
           >
-            <ChevronsLeft size={18} />
+            <ChevronsLeft size={20} />
           </Button>
 
           {/* Prev action */}
@@ -130,7 +130,7 @@ export function HandReplayer() {
             className="min-h-11 min-w-11 flex items-center justify-center rounded-lg text-[var(--ivory-muted)] hover:text-[var(--ivory)] hover:bg-[var(--walnut-raised)]/60 transition-colors"
             title={t('handHistory.replay.prevAction')}
           >
-            <SkipBack size={18} />
+            <SkipBack size={20} />
           </Button>
 
           {/* Play/Pause */}
@@ -151,7 +151,7 @@ export function HandReplayer() {
             className="min-h-11 min-w-11 flex items-center justify-center rounded-lg text-[var(--ivory-muted)] hover:text-[var(--ivory)] hover:bg-[var(--walnut-raised)]/60 transition-colors"
             title={t('handHistory.replay.nextAction')}
           >
-            <SkipForward size={18} />
+            <SkipForward size={20} />
           </Button>
 
           {/* Next street */}
@@ -161,7 +161,7 @@ export function HandReplayer() {
             className="min-h-11 min-w-11 flex items-center justify-center rounded-lg text-[var(--ivory-muted)] hover:text-[var(--ivory)] hover:bg-[var(--walnut-raised)]/60 transition-colors"
             title={t('handHistory.replay.nextStreet')}
           >
-            <ChevronsRight size={18} />
+            <ChevronsRight size={20} />
           </Button>
 
           {/* Speed control */}

@@ -187,7 +187,7 @@ export function LessonQuiz({
               {/* 反馈闭环：仅答错时提供回到本课阅读态的门（答对不出现） */}
               {!isCorrect && onReview ? (
                 <Button variant="quiet" size="sm" onClick={onReview} className="mt-2">
-                  <BookOpen className="w-4 h-4" aria-hidden="true" />
+                  <BookOpen size={16} aria-hidden="true" />
                   {t('academy.quiz.reviewLesson')}
                 </Button>
               ) : null}
@@ -198,7 +198,7 @@ export function LessonQuiz({
             <div className="mt-5 flex justify-end">
               <Button variant="default" onClick={handleNext}>
                 {currentIndex < orderedQuestions.length - 1 ? t('academy.quiz.next') : t('academy.quiz.viewResult')}
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight size={16} />
               </Button>
             </div>
           )}

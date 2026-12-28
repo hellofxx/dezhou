@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { StatCard } from '@/shared/components/data-display/StatCard';
 import type { HeroStats } from '../utils/handStats';
-import { TrendingUp, AlertTriangle } from 'lucide-react';
+import { TrendingUp, TriangleAlert } from 'lucide-react';
 
 interface HandStatsPanelProps {
   stats: HeroStats;
@@ -148,7 +148,7 @@ export function HandStatsPanel({ stats }: HandStatsPanelProps) {
       {feedbacks.length > 0 && (
         <div className="space-y-2">
           <h3 className="text-xs font-display font-semibold text-[var(--ivory-dim)] tracking-wide flex items-center gap-1.5">
-            <TrendingUp size={13} />
+            <TrendingUp size={14} />
             {t('handHistory.stats.suggestion')}
           </h3>
           {feedbacks.map((fb, i) => (
@@ -156,7 +156,7 @@ export function HandStatsPanel({ stats }: HandStatsPanelProps) {
               key={i}
               className="flex items-start gap-2 p-2.5 rounded-lg bg-[var(--clay)]/10 border border-[var(--clay)]/20 text-xs text-[var(--ivory-dim)]"
             >
-              <AlertTriangle size={13} className="text-[var(--clay-text)] mt-0.5 shrink-0" />
+              <TriangleAlert size={14} className="text-[var(--clay-text)] mt-0.5 shrink-0" />
               <span>
                 {t('handHistory.stats.positionFeedback', {
                   position: fb.position,

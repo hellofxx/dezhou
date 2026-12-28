@@ -1,4 +1,4 @@
-import { FileQuestion } from 'lucide-react';
+import { FileQuestionMark } from 'lucide-react';
 import { EmptyState } from '@/shared/components/feedback/EmptyState';
 
 interface CourseNotFoundProps {
@@ -11,7 +11,7 @@ interface CourseNotFoundProps {
 export default function CourseNotFound({ message, hint, backLabel, onBack }: CourseNotFoundProps) {
   return (
     <EmptyState
-      icon={<FileQuestion size={28} aria-hidden="true" />}
+      icon={<FileQuestionMark size={28} aria-hidden="true" />}
       title={message}
       description={hint}
       action={{ label: backLabel, onClick: onBack }}

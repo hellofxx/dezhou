@@ -3,7 +3,7 @@
  * 根据用户数据生成个性化训练计划
  */
 
-import { BookOpen, BookOpenCheck, Bot, Calculator, ClipboardList, GraduationCap, RefreshCw, Target, type LucideIcon } from 'lucide-react';
+import { BookOpen, BookOpenCheck, Calculator, ClipboardList, Gamepad2, GraduationCap, RefreshCw, Target, type LucideIcon } from 'lucide-react';
 import type { ReviewItem } from '@/shared/utils/spacedRepetition';
 import { getTodayReviewItems } from '@/shared/utils/spacedRepetition';
 import { sanitizeReviewLabel } from './sanitizeReviewLabel';
@@ -316,7 +316,7 @@ export function getTypeIcon(type: DailyRecommendation['type']): LucideIcon {
     case 'pot-odds-quiz':
       return Calculator;
     case 'gto-practice':
-      return Bot;
+      return Gamepad2;
     case 'review':
       return RefreshCw;
     default:

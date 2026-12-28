@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { Copy, HelpCircle, Info } from 'lucide-react';
+import { Copy, CircleQuestionMark, Info } from 'lucide-react';
 import { Button } from '@/shared/components/ui/button';
 import { toast } from '@/shared/components/ui/toast';
 import { APP_VERSION, BUILD_INFO, formatBuildDiagnostics, formatBuildTime } from '@/shared/constants/app';
@@ -29,7 +29,7 @@ export function AboutSection() {
   return (
     <SettingsSection
       id="about"
-      icon={<Info className="h-4 w-4" />}
+      icon={<Info size={16} />}
       title={t('settings.about', { defaultValue: '关于' })}
       summary={`v${APP_VERSION}`}
     >
@@ -51,11 +51,11 @@ export function AboutSection() {
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Button variant="outline" size="sm" onClick={handleCopyDiagnostics} className="gap-1">
-            <Copy className="h-4 w-4" aria-hidden="true" />
+            <Copy size={16} aria-hidden="true" />
             {t('settings.aboutCopyDiagnostics')}
           </Button>
           <Button variant="outline" size="sm" onClick={() => navigate('/help')} className="gap-1">
-            <HelpCircle className="h-4 w-4" aria-hidden="true" />
+            <CircleQuestionMark size={16} aria-hidden="true" />
             {t('settings.helpCenter', { defaultValue: '帮助中心' })}
           </Button>
         </div>

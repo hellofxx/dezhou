@@ -9,7 +9,7 @@
 import { useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ShieldAlert, Home } from 'lucide-react';
+import { ShieldAlert, House } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Card, CardContent } from '@/shared/components/ui/card';
 import { Button } from '@/shared/components/ui/button';
@@ -90,7 +90,7 @@ export default function SessionLimitGuard() {
         <Card className="bg-[var(--surface)] border-[var(--walnut-border)] rounded-md shadow-[var(--shadow)]">
           <CardContent className="p-6 text-center space-y-4">
             <div className="mx-auto w-14 h-14 rounded-full bg-[var(--danger)]/15 flex items-center justify-center">
-              <ShieldAlert className="w-7 h-7 text-[var(--danger-text)]" />
+              <ShieldAlert size={28} className="text-[var(--danger-text)]" />
             </div>
             <div className="space-y-1.5">
               <h2 className="font-display text-xl text-[var(--ivory)]">
@@ -110,7 +110,7 @@ export default function SessionLimitGuard() {
                 onClick={() => navigate('/')}
                 className="gap-1.5"
               >
-                <Home className="w-4 h-4" />
+                <House size={16} />
                 {t('sessionLimit.backHome', { defaultValue: '返回 Dashboard' })}
               </Button>
             </div>

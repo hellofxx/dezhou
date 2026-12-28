@@ -166,7 +166,7 @@ export default function CourseHub() {
           <>
             <div className="flex flex-wrap items-center gap-3">
               <Button variant="secondary" onClick={backToTask} className="min-h-11" data-hub-action="back-to-task">
-                <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+                <ArrowLeft size={16} aria-hidden="true" />
                 {t('academy.courseHub.map.backToTask')}
               </Button>
               <p className="m-0 max-w-xl text-xs leading-relaxed text-[var(--ivory-muted)]">

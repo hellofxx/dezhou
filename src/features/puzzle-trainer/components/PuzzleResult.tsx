@@ -7,7 +7,7 @@
  */
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Home, RefreshCw, Target, TrendingUp, Trophy } from 'lucide-react';
+import { House, RefreshCw, Target, TrendingUp, Trophy } from 'lucide-react';
 import { ResultSlip } from '@/shared/components/feedback/ResultSlip';
 import { WrongAnswerList, type WrongAnswerEntry } from './PuzzleResultParts';
 import type { PuzzleResult } from '../types';
@@ -45,19 +45,19 @@ export function PuzzleResult({ result, isNewRecord, onRetry, onBackHome }: Puzzl
   const isRush = result.mode === 'rush';
   const metrics = [
     ...(isRush
-      ? [{ label: t('puzzle.result.score'), value: `${result.score}`, icon: <Trophy className="w-4 h-4" />, accent: 'brass' as const }]
+      ? [{ label: t('puzzle.result.score'), value: `${result.score}`, icon: <Trophy size={16} />, accent: 'brass' as const }]
       : []),
-    { label: t('puzzle.result.correctRate'), value: `${accuracyPercent}%`, icon: <Target className="w-4 h-4" />, accent: 'brass' as const },
-    { label: t('puzzle.result.correctCount'), value: `${result.correctCount}/${result.totalQuestions}`, icon: <Target className="w-4 h-4" />, accent: 'success' as const },
+    { label: t('puzzle.result.correctRate'), value: `${accuracyPercent}%`, icon: <Target size={16} />, accent: 'brass' as const },
+    { label: t('puzzle.result.correctCount'), value: `${result.correctCount}/${result.totalQuestions}`, icon: <Target size={16} />, accent: 'success' as const },
     {
       label: t('puzzle.result.duration'),
       value: isRush
         ? t('puzzle.result.minutes', { min: Math.floor(durationSec / 60), sec: durationSec % 60 })
         : `${durationSec}s`,
-      icon: <Target className="w-4 h-4" />,
+      icon: <Target size={16} />,
     },
     ...(!isRush
-      ? [{ label: t('puzzle.result.avgTime'), value: `${avgTimeSec}s`, icon: <TrendingUp className="w-4 h-4" /> }]
+      ? [{ label: t('puzzle.result.avgTime'), value: `${avgTimeSec}s`, icon: <TrendingUp size={16} /> }]
       : []),
   ];
 
@@ -70,7 +70,7 @@ export function PuzzleResult({ result, isNewRecord, onRetry, onBackHome }: Puzzl
       metrics={metrics}
       badges={
         isNewRecord
-          ? [{ label: t('puzzle.result.newRecord'), icon: <Trophy className="w-3.5 h-3.5" />, tone: 'brass' }]
+          ? [{ label: t('puzzle.result.newRecord'), icon: <Trophy size={14} />, tone: 'brass' }]
           : undefined
       }
       detail={wrongAnswers.length > 0 ? <WrongAnswerList entries={wrongAnswers} /> : undefined}
@@ -78,13 +78,13 @@ export function PuzzleResult({ result, isNewRecord, onRetry, onBackHome }: Puzzl
         {
           label: t('puzzle.result.retry'),
           onClick: onRetry,
-          icon: <RefreshCw className="w-4 h-4" />,
+          icon: <RefreshCw size={16} />,
           variant: 'primary',
         },
         {
           label: t('puzzle.result.backHome'),
           onClick: onBackHome,
-          icon: <Home className="w-4 h-4" />,
+          icon: <House size={16} />,
           variant: 'outline',
         },
       ]}

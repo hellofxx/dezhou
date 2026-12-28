@@ -63,7 +63,7 @@ export default function StrategyBibliographyPage() {
               className={`inline-flex min-h-11 items-center gap-1.5 rounded text-xs text-[var(--brass-text)] hover:text-[var(--brass-bright)] transition-colors ${FOCUS_RING}`}
             >
               {t('academy.bibliography.theoryLink')}
-              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+              <ExternalLink size={14} aria-hidden="true" />
             </Link>
           </div>
         </section>
@@ -95,8 +95,8 @@ export default function StrategyBibliographyPage() {
                     className="rounded-lg border border-[var(--walnut-border)] bg-[var(--felt-deep)]/50 p-3"
                   >
                     <div className="flex items-start gap-2">
-                      <BookMarked
-                        className="w-4 h-4 text-[var(--brass-bright)] shrink-0 mt-0.5"
+                      <BookMarked size={16}
+                        className="text-[var(--brass-bright)] shrink-0 mt-0.5"
                         aria-hidden="true"
                       />
                       <div className="min-w-0 flex-1">

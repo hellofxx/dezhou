@@ -1,7 +1,7 @@
 import { Fragment } from 'react';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { ArrowUpCircle, ArrowDownCircle, Minus } from 'lucide-react';
+import { CircleArrowUp, CircleArrowDown, Minus } from 'lucide-react';
 import { DIFFICULTY_THRESHOLDS } from '../../constants';
 import { transitionStandard } from '@/shared/utils/motion';
 
@@ -78,23 +78,23 @@ function getSuggestion(
   if (sessionsCount < 5) {
     return {
       text: t('progress.difficulty.needMore'),
-      icon: <Minus className="w-3 h-3 text-[var(--ivory-muted)]" />,
+      icon: <Minus size={12} className="text-[var(--ivory-muted)]" />,
     };
   }
   if (accuracy > DIFFICULTY_THRESHOLDS.advanced && sessionsCount > DIFFICULTY_THRESHOLDS.upgradeMinSessions) {
     return {
       text: t('progress.difficulty.upgrade'),
-      icon: <ArrowUpCircle className="w-3 h-3 text-[var(--sage-text)]" />,
+      icon: <CircleArrowUp size={12} className="text-[var(--sage-text)]" />,
     };
   }
   if (accuracy < DIFFICULTY_THRESHOLDS.downshift) {
     return {
       text: t('progress.difficulty.downshift'),
-      icon: <ArrowDownCircle className="w-3 h-3 text-[var(--brass-bright)]" />,
+      icon: <CircleArrowDown size={12} className="text-[var(--brass-bright)]" />,
     };
   }
   return {
     text: t('progress.difficulty.fits'),
-    icon: <Minus className="w-3 h-3 text-[var(--brass-text)]" />,
+    icon: <Minus size={12} className="text-[var(--brass-text)]" />,
   };
 }

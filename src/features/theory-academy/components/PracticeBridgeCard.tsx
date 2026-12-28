@@ -104,7 +104,7 @@ export function PracticeBridgeCard({
       subtitle={subtitle}
       items={items}
       cta={cta}
-      ctaIcon={<Route className="w-4 h-4" />}
+      ctaIcon={<Route size={16} />}
       itemAriaLabel={(item) => t('theory.bridge.gotoLesson', { title: item.label })}
       onNavigate={onNavigate}
     />

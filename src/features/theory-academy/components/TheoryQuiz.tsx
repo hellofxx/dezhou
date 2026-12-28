@@ -210,7 +210,7 @@ export function TheoryQuiz({ chapter, onComplete, onReview }: TheoryQuizProps) {
                   : 'text-[var(--ivory-muted)] hover:text-[var(--ivory)]'
               )}
             >
-              <Flag className="w-4 h-4" />
+              <Flag size={16} />
             </Button>
           </div>
           <h3 className="font-display text-base text-[var(--ivory)] mb-5 leading-snug">
@@ -258,7 +258,7 @@ export function TheoryQuiz({ chapter, onComplete, onReview }: TheoryQuizProps) {
               {!isCorrect && onReview ? (
                 <div className="mt-3">
                   <Button variant="quiet" size="sm" onClick={onReview}>
-                    <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
+                    <BookOpen size={14} aria-hidden="true" />
                     {t('theory.quiz.reviewChapter')}
                   </Button>
                 </div>
@@ -270,7 +270,7 @@ export function TheoryQuiz({ chapter, onComplete, onReview }: TheoryQuizProps) {
             <div className="mt-5 flex justify-end">
               <Button variant="default" onClick={handleNext} className="min-h-11">
                 {currentIndex < orderedQuestions.length - 1 ? t('theory.quiz.next') : t('theory.quiz.viewResult')}
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight size={16} />
               </Button>
             </div>
           )}

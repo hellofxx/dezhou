@@ -120,14 +120,14 @@ export default function DrillHub() {
                 >
                   <span className="drill-hub-head">
                     <span className="drill-hub-icon" data-accent={drill.accent} aria-hidden="true">
-                      <Icon className="w-6 h-6" />
+                      <Icon size={24} />
                     </span>
                     <span className="drill-hub-title">{t(drill.titleKey)}</span>
                   </span>
                   <span className="drill-hub-desc">{t(drill.descKey)}</span>
                   <span className="drill-hub-cta">
                     {t('rangeTrainer.drillHub.start')}
-                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    <ArrowRight size={14} aria-hidden="true" />
                   </span>
                 </Link>
               </li>
@@ -138,7 +138,7 @@ export default function DrillHub() {
         <section className="panel" aria-labelledby="drill-hub-weakness">
           <div className="flex flex-wrap items-start gap-3">
             <span className="drill-hub-icon" data-accent="brass" aria-hidden="true">
-              <TrendingDown className="w-5 h-5" />
+              <TrendingDown size={20} />
             </span>
             <div className="flex-1 min-w-[12rem]">
               <h3 id="drill-hub-weakness" className="panel-title mb-1">
@@ -157,7 +157,7 @@ export default function DrillHub() {
                 )}
               >
                 {t('rangeTrainer.drillHub.weakness.cta')}
-                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                <ArrowRight size={14} aria-hidden="true" />
               </Link>
             ) : null}
           </div>
@@ -171,9 +171,9 @@ export default function DrillHub() {
               FOCUS_RING,
             )}
           >
-            <ClipboardList className="w-4 h-4" aria-hidden="true" />
+            <ClipboardList size={16} aria-hidden="true" />
             {t('rangeTrainer.drillHub.review')}
-            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            <ArrowRight size={14} aria-hidden="true" />
           </Link>
         </div>
       </div>

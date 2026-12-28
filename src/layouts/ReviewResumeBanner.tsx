@@ -17,7 +17,7 @@ export default function ReviewResumeBanner({ snapshot }: { snapshot: ReviewResum
       className="mx-auto mb-4 flex w-full max-w-[1400px] flex-col gap-3 rounded-lg border border-[var(--brass)]/30 bg-[var(--brass)]/10 p-3 sm:flex-row sm:items-center"
     >
       <div className="flex min-w-0 flex-1 items-start gap-3">
-        <RotateCcw className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brass-bright)]" aria-hidden="true" />
+        <RotateCcw size={16} className="mt-0.5 shrink-0 text-[var(--brass-bright)]" aria-hidden="true" />
         <div className="min-w-0">
           <p className="text-sm font-medium text-[var(--ivory)]">{t('common.reviewResume.title')}</p>
           <p className="text-xs leading-relaxed text-[var(--ivory-muted)]">

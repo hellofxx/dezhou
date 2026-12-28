@@ -119,7 +119,7 @@ export default function JourneyHome() {
         <div className="mb-5">
           <div className="flex items-center justify-between mb-3">
             <div className="panel-title mb-0">
-              <Gamepad2 className="w-4 h-4" />
+              <Gamepad2 size={16} />
               {t('dashboard.trainingGrounds.title')}
             </div>
             <span className="text-[11px] text-[var(--ivory-muted)]">

@@ -79,7 +79,7 @@ const MdfComparisonTable: React.FC<MdfComparisonTableProps> = ({
                 </td>
                 <td className="py-3 px-4 text-sm">
                   <div className="flex items-start space-x-2">
-                    <TriangleAlert className="w-4 h-4 shrink-0 mt-1 text-[var(--brass-text)]" aria-hidden="true" />
+                    <TriangleAlert size={16} className="shrink-0 mt-1 text-[var(--brass-text)]" aria-hidden="true" />
                     <span className="text-[var(--warning)]">{t(row.wrongPoint)}</span>
                   </div>
                 </td>

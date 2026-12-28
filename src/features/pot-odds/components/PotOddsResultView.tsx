@@ -46,11 +46,11 @@ export function PotOddsResultView({
       tone="success"
       metrics={[
         { label: t('potOdds.quiz.accuracy'), value: `${accuracy}%`, accent: 'brass' },
-        { label: t('potOdds.quiz.avgTime'), value: `${avgTime}s`, icon: <Clock className="w-4 h-4" /> },
+        { label: t('potOdds.quiz.avgTime'), value: `${avgTime}s`, icon: <Clock size={16} /> },
         {
           label: t('potOdds.quiz.correctCount'),
           value: `${correctCount}/${totalQuestions}`,
-          icon: <Target className="w-4 h-4" />,
+          icon: <Target size={16} />,
           accent: 'success',
         },
       ]}
@@ -69,13 +69,13 @@ export function PotOddsResultView({
           label: t('potOdds.quiz.restart'),
           onClick: onRestart,
           variant: 'primary',
-          icon: <RotateCcw className="w-4 h-4" />,
+          icon: <RotateCcw size={16} />,
         },
         {
           label: t('potOdds.quiz.backToCalc'),
           onClick: onBack,
           variant: 'outline',
-          icon: <Calculator className="w-4 h-4" />,
+          icon: <Calculator size={16} />,
         },
       ]}
     />

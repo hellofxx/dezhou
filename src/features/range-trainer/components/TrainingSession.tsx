@@ -310,7 +310,7 @@ export function TrainingSession({
             onClick={handlePause}
             disabled={quizState.status !== 'running'}
           >
-            <Pause className="w-4 h-4" aria-hidden="true" />
+            <Pause size={16} aria-hidden="true" />
           </Button>
           {/* P1A-04 修复：X 不再 endQuiz（全量入账），改为打开暂停遮罩作为确认层，
               由遮罩内"退出训练"走 onExit → resetQuiz，不入账、不 emit、不计 streak */}
@@ -321,7 +321,7 @@ export function TrainingSession({
             onClick={handlePause}
             disabled={quizState.status !== 'running'}
           >
-            <X className="w-4 h-4" aria-hidden="true" />
+            <X size={16} aria-hidden="true" />
           </Button>
         </div>
       </div>

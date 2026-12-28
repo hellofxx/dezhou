@@ -70,7 +70,7 @@ export function ResultHeader({
       <div className="text-center space-y-2">
         <div className="flex items-center justify-center gap-2">
           {ToneIcon ? (
-            <ToneIcon className={cn('w-6 h-6 shrink-0', TONE_ICON_COLORS[tone])} aria-hidden="true" />
+            <ToneIcon size={24} className={cn('shrink-0', TONE_ICON_COLORS[tone])} aria-hidden="true" />
           ) : null}
           {headingLevel === 'h1' ? (
             <h1 className={cn('font-display text-[var(--ivory)] tracking-wide', HEADING_SIZE.h1)}>

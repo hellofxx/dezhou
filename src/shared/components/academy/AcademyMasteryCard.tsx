@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
-  AlertTriangle,
+  TriangleAlert,
   ArrowRight,
-  CheckCircle2,
+  CircleCheck,
   CircleDashed,
   Trophy,
   type LucideIcon,
@@ -56,11 +56,11 @@ const MASTERY_ROW_STYLE: Record<MasteryState, { icon: LucideIcon; tone: string }
     tone: 'bg-[var(--poker-success)]/12 text-[var(--poker-success)]',
   },
   passing: {
-    icon: CheckCircle2,
+    icon: CircleCheck,
     tone: 'bg-[var(--brass-bright)]/12 text-[var(--brass-bright)]',
   },
   needsReview: {
-    icon: AlertTriangle,
+    icon: TriangleAlert,
     tone: 'bg-[var(--poker-terra)]/15 text-[var(--poker-terra-bright)]',
   },
   untested: {
@@ -117,7 +117,7 @@ export function AcademyMasteryCard({
                   )}
                   aria-hidden="true"
                 >
-                  <Icon className="w-3.5 h-3.5" />
+                  <Icon size={14} />
                 </span>
                 <span className="min-w-0 flex-1 text-xs text-[var(--ivory-muted)]">
                   {labels[state]}
@@ -142,7 +142,7 @@ export function AcademyMasteryCard({
             className="inline-flex h-auto min-h-11 items-center gap-1.5 rounded-md px-0 py-0 text-xs font-semibold text-[var(--brass-bright)] [&_svg]:size-3.5 hover:underline"
           >
             <span className="min-w-0 truncate">{weakest.ctaLabel}</span>
-            <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <ArrowRight size={14} className="shrink-0" aria-hidden="true" />
           </Button>
         ) : null}
 

@@ -26,15 +26,15 @@ import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from '@/shar
 import { Button } from '@/shared/components/ui/button';
 import {
   ChevronLeft,
-  Home,
+  House,
   BookOpen,
   Target,
   Zap,
-  BarChart3,
+  ChartColumn,
   Globe,
   Flame,
   Spade,
-  HelpCircle,
+  CircleQuestionMark,
 } from 'lucide-react';
 
 interface NavItem {
@@ -91,12 +91,12 @@ export default function AppLayout() {
   // 设置改由顶栏齿轮承接（HeaderQuickActions），不再占侧栏一格
   const navItems = useMemo<NavItem[]>(
     () => [
-      { label: t('nav.path'), path: '/', icon: <Home size={18} /> },
-      { label: t('nav.course'), path: '/lesson', icon: <BookOpen size={18} /> },
-      { label: t('nav.drill'), path: '/drill', icon: <Target size={18} /> },
-      { label: t('nav.quick'), path: '/quick', icon: <Zap size={18} /> },
-      { label: t('nav.progressCenter'), path: '/progress', icon: <BarChart3 size={18} /> },
-      { label: t('nav.help'), path: '/help', icon: <HelpCircle size={18} /> },
+      { label: t('nav.path'), path: '/', icon: <House size={20} /> },
+      { label: t('nav.course'), path: '/lesson', icon: <BookOpen size={20} /> },
+      { label: t('nav.drill'), path: '/drill', icon: <Target size={20} /> },
+      { label: t('nav.quick'), path: '/quick', icon: <Zap size={20} /> },
+      { label: t('nav.progressCenter'), path: '/progress', icon: <ChartColumn size={20} /> },
+      { label: t('nav.help'), path: '/help', icon: <CircleQuestionMark size={20} /> },
     ],
     [t],
   );
@@ -245,7 +245,7 @@ export default function AppLayout() {
           </div>
           {currentStreak > 0 && (
             <div className="inline-flex items-center gap-1.5 px-3 py-1.5 mr-2 rounded-md bg-[var(--brass-glow)] border border-[var(--brass-cell-1)]">
-              <Flame className="w-4 h-4 text-[var(--brass-text)]" />
+              <Flame size={16} className="text-[var(--brass-text)]" />
               <span className="text-sm font-semibold text-[var(--brass-bright)] font-numeric">{currentStreak}</span>
             </div>
           )}

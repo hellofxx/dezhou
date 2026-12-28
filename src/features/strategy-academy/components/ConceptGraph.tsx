@@ -154,7 +154,7 @@ const GraphNodeItem = React.memo(function GraphNodeItem({
       {/* 未解锁：SVG 内以 foreignObject 承载 Lucide 锁标，避免 emoji 字体渲染差异 */}
       {status === 'locked' && (
         <foreignObject x={node.x + LAYOUT.nodeWidth - 22} y={node.y + 3} width={16} height={16} pointerEvents="none">
-          <Lock className="h-3.5 w-3.5 text-[var(--ivory-dim)]" aria-hidden="true" />
+          <Lock size={14} className="text-[var(--ivory-dim)]" aria-hidden="true" />
         </foreignObject>
       )}
 
@@ -351,7 +351,7 @@ export function ConceptGraph({ onNodeClick }: ConceptGraphProps) {
                 <span className="text-xs font-semibold text-[var(--ivory)]">
                   L{levelInfo.level} · {resolveLevelTitle(t, levelInfo)}
                 </span>
-                {!unlocked && <Lock className="w-3 h-3 text-[var(--ivory-dim)]" aria-hidden="true" />}
+                {!unlocked && <Lock size={12} className="text-[var(--ivory-dim)]" aria-hidden="true" />}
               </div>
               <div className="space-y-1.5">
                 {lessons.map((lesson) => {

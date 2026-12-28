@@ -60,7 +60,7 @@ export default function TodayTrainingFocus({ weakness, hasRecords }: TodayTraini
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div className="flex items-start gap-3 min-w-0">
           <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[var(--brass)]/30 bg-[var(--brass)]/10 text-[var(--brass-text)]">
-            <Target className="h-5 w-5" aria-hidden="true" />
+            <Target size={20} aria-hidden="true" />
           </div>
           <div className="min-w-0">
             <h2 id="today-training-focus-title" className="font-display text-[19px] leading-tight text-[var(--ivory)]">
@@ -79,7 +79,7 @@ export default function TodayTrainingFocus({ weakness, hasRecords }: TodayTraini
           <Button size="sm" asChild className="min-h-11">
             <Link to={primaryHref}>
               {primaryLabel}
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </Button>
         </div>

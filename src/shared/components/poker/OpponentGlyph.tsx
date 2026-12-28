@@ -7,7 +7,7 @@
  */
 import {
   Flame,
-  HelpCircle,
+  CircleQuestionMark,
   Phone,
   Snowflake,
   Tag,
@@ -23,7 +23,7 @@ const OPPONENT_ICON_COMPONENTS: Record<OpponentIconId, LucideIcon> = {
   snowflake: Snowflake,
   zap: Zap,
   phone: Phone,
-  help: HelpCircle,
+  help: CircleQuestionMark,
 };
 
 interface OpponentGlyphProps {
@@ -38,7 +38,6 @@ export function OpponentGlyph({ iconId, size = 16, className }: OpponentGlyphPro
   return (
     <Icon
       size={size}
-      strokeWidth={1.75}
       className={cn('shrink-0', className)}
       aria-hidden="true"
     />

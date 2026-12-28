@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Award, Clock, Home, RotateCcw, Sparkles, Target, Trophy } from 'lucide-react';
+import { Award, Clock, House, RotateCcw, Sparkles, Target, Trophy } from 'lucide-react';
 import { ResultSlip, type ResultSlipBadge } from '@/shared/components/feedback/ResultSlip';
 import type { PracticeResult } from '../types';
 
@@ -35,7 +35,7 @@ export default function QuickDrillResultSlip({
   if (isNewRecord) {
     badges.push({
       label: t('quickDrill.newRecord', { defaultValue: '快速训练新纪录！' }),
-      icon: <Trophy className="w-3.5 h-3.5" />,
+      icon: <Trophy size={14} />,
     });
   }
   if (reviewCount > 0) {
@@ -44,14 +44,14 @@ export default function QuickDrillResultSlip({
         defaultValue: '本次包含 {{count}} 道复习题',
         count: reviewCount,
       }),
-      icon: <Sparkles className="w-3.5 h-3.5" />,
+      icon: <Sparkles size={14} />,
       tone: 'info',
     });
   }
   if (isAllCorrect) {
     badges.push({
       label: t('quickDrill.result.allCorrectBonus', { defaultValue: '全对 +20 XP 奖励' }),
-      icon: <Award className="w-3.5 h-3.5" />,
+      icon: <Award size={14} />,
     });
   }
   if (freezeRewarded) {
@@ -60,13 +60,13 @@ export default function QuickDrillResultSlip({
         defaultValue: '连续 {{count}} 天快速训练奖励 1 张冻结卡！',
         count: quickDrillStreak > 0 ? quickDrillStreak : 7,
       }),
-      icon: <Award className="w-3.5 h-3.5" />,
+      icon: <Award size={14} />,
       tone: 'success',
     });
   }
   badges.push({
     label: t('quickDrill.result.streakRecorded', { defaultValue: '已计入连续训练 ✓' }),
-    icon: <Award className="w-3.5 h-3.5" />,
+    icon: <Award size={14} />,
     tone: 'success',
   });
 
@@ -85,9 +85,9 @@ export default function QuickDrillResultSlip({
       subtitle={subtitle}
       tone={accuracy >= 90 ? 'success' : accuracy >= 70 ? 'neutral' : 'warning'}
       metrics={[
-        { label: t('quickDrill.result.accuracy', { defaultValue: '正确率' }), value: `${accuracy}%`, icon: <Target className="w-4 h-4" />, accent: 'brass' },
-        { label: t('quickDrill.result.time', { defaultValue: '平均用时' }), value: `${result.averageTime.toFixed(1)}s`, icon: <Clock className="w-4 h-4" /> },
-        { label: t('quickDrill.result.xp', { defaultValue: 'XP 获得' }), value: `+${earnedXp}`, icon: <Award className="w-4 h-4" />, accent: 'success' },
+        { label: t('quickDrill.result.accuracy', { defaultValue: '正确率' }), value: `${accuracy}%`, icon: <Target size={16} />, accent: 'brass' },
+        { label: t('quickDrill.result.time', { defaultValue: '平均用时' }), value: `${result.averageTime.toFixed(1)}s`, icon: <Clock size={16} /> },
+        { label: t('quickDrill.result.xp', { defaultValue: 'XP 获得' }), value: `+${earnedXp}`, icon: <Award size={16} />, accent: 'success' },
       ]}
       badges={badges}
       actions={[
@@ -95,13 +95,13 @@ export default function QuickDrillResultSlip({
           label: t('quickDrill.again', { defaultValue: '再来一轮' }),
           onClick: onRetry,
           variant: 'primary',
-          icon: <RotateCcw className="w-4 h-4" />,
+          icon: <RotateCcw size={16} />,
         },
         {
           label: t('quickDrill.backHome', { defaultValue: '返回首页' }),
           onClick: onClose,
           variant: 'outline',
-          icon: <Home className="w-4 h-4" />,
+          icon: <House size={16} />,
         },
       ]}
     />

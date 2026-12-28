@@ -203,9 +203,9 @@ function ReadingStats({
   const levels = getLevelSummariesByVariant(activeVariant);
 
   const stats = [
-    { icon: <BookOpenCheck className="w-3.5 h-3.5" />, label: t('theory.stats.avgScoreLabel'), value: t('theory.stats.avgScoreValue', { score: avgScore }) },
-    { icon: <Target className="w-3.5 h-3.5" />, label: t('theory.stats.chaptersReadLabel'), value: `${completedCount}/${totalChapters}` },
-    { icon: <Flame className="w-3.5 h-3.5" />, label: t('theory.stats.levelsCompletedLabel'), value: `${levelsDoneCount}/${levels.length}` },
+    { icon: <BookOpenCheck size={14} />, label: t('theory.stats.avgScoreLabel'), value: t('theory.stats.avgScoreValue', { score: avgScore }) },
+    { icon: <Target size={14} />, label: t('theory.stats.chaptersReadLabel'), value: `${completedCount}/${totalChapters}` },
+    { icon: <Flame size={14} />, label: t('theory.stats.levelsCompletedLabel'), value: `${levelsDoneCount}/${levels.length}` },
   ];
 
   return (
@@ -224,8 +224,8 @@ function ReadingStats({
             FOCUS_RING,
           )}
         >
-          <ChevronDown
-            className="w-3.5 h-3.5 text-[var(--ivory-muted)] transition-transform group-open:rotate-180"
+          <ChevronDown size={14}
+            className="text-[var(--ivory-muted)] transition-transform group-open:rotate-180"
             aria-hidden="true"
           />
           <SectionLabel as="h2">{t('theory.stats.title')}</SectionLabel>
@@ -246,7 +246,7 @@ function ReadingStats({
             className={`group/flagged flex min-h-11 items-center gap-3 pt-2 mt-0.5 border-t border-[var(--walnut-border)]/60 rounded-md hover:bg-[var(--felt-raised)]/40 transition-colors ${FOCUS_RING}`}
           >
             <span className="w-7 h-7 rounded-md bg-[var(--poker-terra)]/15 flex items-center justify-center text-[var(--poker-terra-bright)] shrink-0">
-              <Flag className={cn('w-3.5 h-3.5', flaggedCount === 0 && 'opacity-50')} />
+              <Flag size={14} className={flaggedCount === 0 ? 'opacity-50' : undefined} />
             </span>
             <span className="flex-1 text-xs text-[var(--ivory-muted)] group-hover/flagged:text-[var(--ivory)] transition-colors">
               {t('theory.stats.flaggedLabel')}
@@ -254,7 +254,7 @@ function ReadingStats({
             <span className="font-numeric text-sm text-[var(--ivory)]">
               {flaggedCount > 0 ? flaggedCount : t('theory.stats.flaggedNone')}
             </span>
-            <ChevronRight className="w-3.5 h-3.5 text-[var(--ivory-dim)] group-hover/flagged:text-[var(--brass-bright)] transition-colors shrink-0" />
+            <ChevronRight size={14} className="text-[var(--ivory-dim)] group-hover/flagged:text-[var(--brass-bright)] transition-colors shrink-0" />
           </Link>
         </div>
       </details>
@@ -285,7 +285,7 @@ function PracticeBridge() {
         <p className="text-xs text-[var(--ivory)] leading-relaxed">{t('theory.bridge.subtitle')}</p>
         <span className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--brass-bright)] group-hover:gap-2.5 transition-all">
           {t('theory.bridge.cta')}
-          <ArrowRight className="w-3.5 h-3.5" />
+          <ArrowRight size={14} />
         </span>
       </Button>
     </motion.section>
@@ -315,12 +315,12 @@ function BasicsPrerequisiteCard() {
         className={`block rounded-lg border border-[var(--walnut-border)] bg-gradient-to-b from-[var(--walnut)] to-[var(--felt-deep)] p-3.5 hover:border-[var(--brass)]/50 transition-colors group ${FOCUS_RING}`}
       >
         <span className="flex items-start gap-2.5">
-          <GraduationCap className="w-4 h-4 text-[var(--brass-bright)] shrink-0 mt-0.5" />
+          <GraduationCap size={16} className="text-[var(--brass-bright)] shrink-0 mt-0.5" />
           <span className="flex-1 text-xs text-[var(--ivory)] leading-relaxed">{t('theory.basicsGuide.body')}</span>
         </span>
         <span className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--brass-bright)] group-hover:gap-2.5 transition-all">
           {t('theory.basicsGuide.cta')}
-          <ArrowRight className="w-3.5 h-3.5" />
+          <ArrowRight size={14} />
         </span>
       </Link>
     </motion.section>

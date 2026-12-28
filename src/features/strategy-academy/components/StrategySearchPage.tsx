@@ -164,7 +164,7 @@ export default function StrategySearchPage() {
               aria-live="polite"
               className="mt-3 inline-flex items-center gap-1.5 text-xs text-[var(--ivory-muted)]"
             >
-              <Search className="h-3.5 w-3.5" aria-hidden="true" />
+              <Search size={14} aria-hidden="true" />
               {t('academy.search.loadingFullText')}
             </p>
           ) : null}
@@ -182,7 +182,7 @@ export default function StrategySearchPage() {
                 onClick={() => setRetryToken((token) => token + 1)}
                 className={`inline-flex min-h-9 items-center gap-1.5 rounded-md border border-[var(--walnut-border)] px-2.5 text-xs text-[var(--ivory-dim)] transition-colors hover:text-[var(--brass-bright)] ${FOCUS_RING}`}
               >
-                <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+                <RefreshCw size={14} aria-hidden="true" />
                 {t('academy.search.retryFullText')}
               </Button>
             </div>

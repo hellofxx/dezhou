@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { BackLink } from '@/shared/components/layout/BackLink';
 import { Button } from '@/shared/components/ui/button';
-import { Award, CheckCircle2, XCircle, Lock } from 'lucide-react';
+import { Award, CircleCheck, CircleX, Lock } from 'lucide-react';
 import type { CertificationState } from '../types';
 import { formatRemainingTime } from '../utils/certificationStatus';
 
@@ -63,7 +63,7 @@ export function CertificationIntroView({
 
           <div className="flex items-center gap-4 mb-6">
             <div className="w-14 h-14 rounded-lg bg-[var(--brass-bright)]/10 flex items-center justify-center">
-              <Award className="w-7 h-7 text-[var(--brass-bright)]" />
+              <Award size={28} className="text-[var(--brass-bright)]" />
             </div>
             <div>
               <h2 className="font-display text-2xl text-[var(--ivory)]">
@@ -97,7 +97,7 @@ export function CertificationIntroView({
             )}
             {(state.status === 'valid' || state.status === 'expiring') && (
               <div className="flex items-center gap-2 text-xs text-[var(--poker-success)]">
-                <CheckCircle2 className="w-3.5 h-3.5" />
+                <CircleCheck size={14} />
                 {t('academy.levelCertification.validUntil', {
                   date: validDate,
                   days: state.daysLeft ?? 0,
@@ -107,7 +107,7 @@ export function CertificationIntroView({
             )}
             {state.status === 'expired' && (
               <div className="flex items-center gap-2 text-xs text-[var(--warning)]">
-                <XCircle className="w-3.5 h-3.5" />
+                <CircleX size={14} />
                 {t('academy.levelCertification.expired', {
                   date: validDate,
                   defaultValue: '认证已过期（原有效期至 {{date}}），可立即续期',
@@ -116,7 +116,7 @@ export function CertificationIntroView({
             )}
             {state.status === 'cooldown' && (
               <div className="flex items-center gap-2 text-xs text-[var(--warning)]">
-                <Lock className="w-3.5 h-3.5" />
+                <Lock size={14} />
                 {t('academy.levelCertification.cooldown', {
                   time: formatRemainingTime((state.nextAttemptAt ?? now) - now),
                   defaultValue: '冷却中：需等待 {{time}} 后才能再次参加（失败后 24 小时冷却）',

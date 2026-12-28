@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Card, CardContent } from '@/shared/components/ui/card';
 import { Button } from '@/shared/components/ui/button';
-import { RefreshCw, ArrowRight, CheckCircle2, BookOpen, GraduationCap, PlayCircle } from 'lucide-react';
+import { RefreshCw, ArrowRight, CircleCheck, BookOpen, GraduationCap, CirclePlay } from 'lucide-react';
 import type { ReviewItem } from '@/shared/utils/spacedRepetition';
 import { getDaysSinceLastReview, getReviewStats } from '@/shared/utils/spacedRepetition';
 import { getReviewRoute } from '../../utils/reviewRoute';
@@ -57,7 +57,7 @@ export default function SpacedRepetitionPanel({
     <Card className="home-panel-surface bg-[var(--felt)] border-[var(--walnut-border)] h-full">
       <CardContent className="p-4 flex flex-col h-full">
         <div className="flex items-center gap-2 mb-3">
-          <RefreshCw className="w-5 h-5 text-[var(--brass-bright)]" />
+          <RefreshCw size={20} className="text-[var(--brass-bright)]" />
           <h2 className="font-display text-base text-[var(--ivory)] tracking-wide">
             {t('dashboard.training.srs')}
           </h2>
@@ -68,7 +68,7 @@ export default function SpacedRepetitionPanel({
           )}
           {allDone && totalDueToday > 0 && (
             <span className="ml-1 px-2 py-0.5 text-xs font-medium rounded-full bg-[var(--poker-success)]/20 text-[var(--poker-success)] flex items-center gap-1">
-              <CheckCircle2 className="w-3 h-3" />
+              <CircleCheck size={12} />
               {t('spacedRepetition.allDone', { defaultValue: '已完成' })}
             </span>
           )}
@@ -102,7 +102,7 @@ export default function SpacedRepetitionPanel({
             onClick={onStartReview}
             className="w-full mb-3 font-display font-semibold"
           >
-            <PlayCircle className="w-4 h-4 mr-1.5" />
+            <CirclePlay size={16} className="mr-1.5" />
             {t('spacedRepetition.startReview', {
               defaultValue: '开始复习',
               count: todayItems.length,
@@ -116,7 +116,7 @@ export default function SpacedRepetitionPanel({
         {/* 全部完成提示：仅当今日确实有待复习项且已全部完成时显示 */}
         {allDone && totalDueToday > 0 && (
           <div className="py-4 text-center mb-3">
-            <CheckCircle2 className="w-8 h-8 text-[var(--poker-success)] mx-auto mb-2" />
+            <CircleCheck size={32} className="text-[var(--poker-success)] mx-auto mb-2" />
             <p className="text-sm text-[var(--ivory-dim)]">
               {t('spacedRepetition.allDoneMessage', {
                 defaultValue: '今日复习已完成，继续保持节奏！',
@@ -128,7 +128,7 @@ export default function SpacedRepetitionPanel({
         {/* 暂无复习项提示：新用户或所有项都在学习周期中 */}
         {allDone && totalDueToday === 0 && (
           <div className="py-4 text-center mb-3">
-            <CheckCircle2 className="w-8 h-8 text-[var(--ivory-muted)] mx-auto mb-2" />
+            <CircleCheck size={32} className="text-[var(--ivory-muted)] mx-auto mb-2" />
             <p className="text-sm text-[var(--ivory-dim)]">
               {t('spacedRepetition.emptyToday', {
                 defaultValue: '今天没有待复习的内容，答错的题会自动加入复习队列',
@@ -147,7 +147,7 @@ export default function SpacedRepetitionPanel({
                   key={item.id}
                   className="flex items-center gap-3 p-2.5 rounded-lg bg-[var(--walnut-raised)]/30 border border-[var(--walnut-border)]/40"
                 >
-                  <BookOpen className="w-4 h-4 text-[var(--brass-bright)] shrink-0" />
+                  <BookOpen size={16} className="text-[var(--brass-bright)] shrink-0" />
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
                       <span className="text-sm text-[var(--ivory)] truncate">
@@ -177,7 +177,7 @@ export default function SpacedRepetitionPanel({
                     className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-[var(--brass)]/20 text-[var(--brass-bright)] text-xs font-medium hover:bg-[var(--brass)]/30 transition-colors"
                   >
                     {t('spacedRepetition.review', { defaultValue: '复习' })}
-                    <ArrowRight className="w-3 h-3" />
+                    <ArrowRight size={12} />
                   </Button>
                 </div>
               );
@@ -196,7 +196,7 @@ export default function SpacedRepetitionPanel({
         {/* 复习统计 */}
         <div className="flex items-center justify-between pt-3 border-t border-[var(--walnut-border)]/40 mt-auto">
           <div className="flex items-center gap-1.5 text-xs text-[var(--ivory-muted)]">
-            <GraduationCap className="w-3.5 h-3.5" />
+            <GraduationCap size={14} />
             <span>{t('spacedRepetition.totalItems', { defaultValue: '总知识点' })}</span>
             <span className="font-numeric text-[var(--ivory)]">{stats.total}</span>
           </div>

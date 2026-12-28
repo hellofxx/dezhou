@@ -45,7 +45,7 @@ export function OddsCalculator() {
         <CardHeader className="flex flex-row items-center justify-between pb-2">
           <CardTitle className="text-base">{t('potOdds.calculator.paramsTitle')}</CardTitle>
           <Button variant="ghost" size="icon" onClick={resetOdds} aria-label={t('common.ui.reset')} className="h-11 w-11 text-[var(--ivory-dim)]">
-            <RotateCcw className="w-4 h-4" />
+            <RotateCcw size={16} />
           </Button>
         </CardHeader>
         <CardContent className="space-y-5 pt-0">
@@ -152,7 +152,7 @@ export function OddsCalculator() {
               onClick={() => setShowImplied(!showImplied)}
               className="flex items-center gap-1 max-md:min-h-11 text-sm text-[var(--ivory-dim)] hover:text-[var(--ivory-muted)] transition-colors"
             >
-              {showImplied ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+              {showImplied ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
               {t('potOdds.calculator.impliedOdds')}
             </Button>
             {showImplied && (

@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 // UI-01: 动效单源 — 统一使用 motion.ts 预设，禁止内联 duration/ease 字面量
 import { transitionFast } from '@/shared/utils/motion';
 import { useTranslation } from 'react-i18next';
-import { CheckCircle, XCircle } from 'lucide-react';
+import { CircleCheckBig, CircleX } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/components/ui/card';
 import { formatPercentage } from '@/shared/utils/formatters';
 
@@ -94,7 +94,7 @@ export function OddsDisplay({ potOdds, requiredEquity, estimatedEquity, isProfit
         <CardContent className="p-4 flex items-center gap-3">
           {isProfitable ? (
             <>
-              <CheckCircle className="w-8 h-8 text-[var(--success)] shrink-0" />
+              <CircleCheckBig size={32} className="text-[var(--success)] shrink-0" />
               <div>
                 <p className="font-semibold text-[var(--success)]">{t('potOdds.oddsDisplay.callTitle')}</p>
                 <p className="text-sm text-[var(--ivory-muted)]">
@@ -107,7 +107,7 @@ export function OddsDisplay({ potOdds, requiredEquity, estimatedEquity, isProfit
             </>
           ) : (
             <>
-              <XCircle className="w-8 h-8 text-[var(--danger-text)] shrink-0" />
+              <CircleX size={32} className="text-[var(--danger-text)] shrink-0" />
               <div>
                 <p className="font-semibold text-[var(--danger-text)]">{t('potOdds.oddsDisplay.foldTitle')}</p>
                 <p className="text-sm text-[var(--ivory-muted)]">

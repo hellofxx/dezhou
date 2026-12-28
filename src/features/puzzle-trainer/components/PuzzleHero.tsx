@@ -10,7 +10,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 // UI-01: 动效单源 — 统一使用 motion.ts 预设，禁止内联 duration/ease 字面量
 import { transitionSlow } from '@/shared/utils/motion';
-import { CalendarDays, CheckCircle2 } from 'lucide-react';
+import { CalendarDays, CircleCheck } from 'lucide-react';
 import { getDailyKey } from '../data/dailyPuzzles';
 
 interface PuzzleHeroProps {
@@ -33,7 +33,7 @@ export default function PuzzleHero({ dailyCompleted, dailyAccuracy }: PuzzleHero
           <p className="puzzle-hero-sub">{t('puzzle.home.subtitle')}</p>
           <div className="puzzle-hero-actions">
             <Link to="/puzzle/daily" className="puzzle-hero-cta">
-              <CalendarDays className="w-4 h-4" />
+              <CalendarDays size={16} />
               {dailyCompleted
                 ? t('puzzle.home.hero.reviewDaily')
                 : t('puzzle.home.hero.startDaily')}
@@ -48,7 +48,7 @@ export default function PuzzleHero({ dailyCompleted, dailyAccuracy }: PuzzleHero
               animate={{ opacity: 1, y: 0 }}
               className="puzzle-hero-done"
             >
-              <CheckCircle2 className="w-3.5 h-3.5" />
+              <CircleCheck size={14} />
               {t('puzzle.home.hero.doneLabel')}
               {typeof dailyAccuracy === 'number' && (
                 <span className="font-numeric">

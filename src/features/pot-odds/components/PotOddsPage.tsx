@@ -34,7 +34,7 @@ export default function PotOddsPage() {
         </div>
         <Button asChild>
           <Link to="/pot-odds/quiz">
-            <Play className="w-4 h-4" aria-hidden="true" />
+            <Play size={16} aria-hidden="true" />
             {t('potOdds.quiz.start')}
           </Link>
         </Button>

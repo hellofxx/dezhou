@@ -107,8 +107,8 @@ export function TheoryGlossary({
       </div>
 
       <div className="relative">
-        <Search
-          className="w-4 h-4 text-[var(--ivory-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+        <Search size={16}
+          className="text-[var(--ivory-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
           aria-hidden="true"
         />
         <Input
@@ -156,7 +156,7 @@ export function TheoryGlossary({
               className="rounded-lg border border-[var(--walnut-border)] bg-[var(--felt-deep)]/50 p-3"
             >
               <div className="flex items-start gap-2">
-                <Tags className="w-4 h-4 text-[var(--brass-bright)] shrink-0 mt-0.5" aria-hidden="true" />
+                <Tags size={16} className="text-[var(--brass-bright)] shrink-0 mt-0.5" aria-hidden="true" />
                 <div className="min-w-0 flex-1">
                   <p className="text-sm text-[var(--ivory)] leading-snug">{item.name}</p>
                   {item.aliases.length > 0 && (
@@ -179,7 +179,7 @@ export function TheoryGlossary({
                           state={theoryMapFrom()}
                           className={`inline-flex items-center gap-1 text-[11px] text-[var(--brass-bright)] hover:underline rounded max-md:min-h-11 ${FOCUS_RING}`}
                         >
-                          <BookOpen className="w-2.5 h-2.5" aria-hidden="true" />
+                          <BookOpen size={12} aria-hidden="true" />
                           {resolveChapterTitle(t, chapter)}
                         </Link>
                       ))}

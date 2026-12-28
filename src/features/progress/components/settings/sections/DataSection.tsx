@@ -38,7 +38,7 @@ export function DataSection() {
   return (
     <SettingsSection
       id="data"
-      icon={<Database className="h-4 w-4" />}
+      icon={<Database size={16} />}
       title={t('settings.data', { defaultValue: '数据管理' })}
       hint={t('settings.dataHint', { defaultValue: '导出、导入或清除训练数据' })}
       summary={t('settings.recordCount', {
@@ -75,11 +75,11 @@ export function DataSection() {
           disabled={busy}
           className="gap-1"
         >
-          <Download className="h-4 w-4" aria-hidden="true" />
+          <Download size={16} aria-hidden="true" />
           {t('settings.exportData', { defaultValue: '导出数据' })}
         </Button>
         <Button variant="outline" size="sm" onClick={requestImport} disabled={busy} className="gap-1">
-          <Upload className="h-4 w-4" aria-hidden="true" />
+          <Upload size={16} aria-hidden="true" />
           {t('settings.importData', { defaultValue: '导入数据' })}
         </Button>
         <Button
@@ -88,7 +88,7 @@ export function DataSection() {
           onClick={() => setClearDialogOpen(true)}
           className="gap-1 border-[var(--danger)]/30 text-[var(--danger-text)] hover:bg-[var(--danger-bg)] hover:text-[var(--danger-text)]"
         >
-          <Trash2 className="h-4 w-4" aria-hidden="true" />
+          <Trash2 size={16} aria-hidden="true" />
           {t('settings.clearRecords', { defaultValue: '清除训练记录' })}
         </Button>
       </div>

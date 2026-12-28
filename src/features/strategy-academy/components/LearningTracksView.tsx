@@ -7,7 +7,7 @@ import { academyMapFrom } from '@/shared/utils/courseBack';
 import { motion } from 'framer-motion';
 // UI-01: 动效单源 — 统一使用 motion.ts 预设，禁止内联 duration/ease 字面量
 import { transitionSlow, transitionStandard } from '@/shared/utils/motion';
-import { ArrowRight, Users, Clock, CheckCircle2, AlertCircle, Lock } from 'lucide-react';
+import { ArrowRight, Users, Clock, CircleCheck, CircleAlert, Lock } from 'lucide-react';
 import { LEARNING_TRACKS, isTrackPrerequisiteMet } from '../data/learningTracks';
 import { resolveTrackNextLesson } from '../utils/trackMeta';
 import {
@@ -190,7 +190,7 @@ export default function LearningTracksView() {
                         </span>
                       )}
                       {progressPercent === 100 && (
-                        <CheckCircle2 className="w-4 h-4 text-[var(--poker-success)]" />
+                        <CircleCheck size={16} className="text-[var(--poker-success)]" />
                       )}
                     </div>
                     <p className="text-xs text-[var(--ivory-muted)] mb-3">{resolveTrackDescription(t, track)}</p>
@@ -198,7 +198,7 @@ export default function LearningTracksView() {
                     {/* P1E-03: 前置条件 / 门禁遮挡提示（附跳转链接） */}
                     {hintText && (
                       <div className="flex items-center gap-1.5 mb-3 text-xs text-[var(--brass-bright)]/90 bg-[var(--poker-warning-bg)] rounded px-2.5 py-1.5">
-                        <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                        <CircleAlert size={14} className="shrink-0" />
                         <span>{hintText}</span>
                         <Button variant="bare"
                           onClick={() =>
@@ -216,11 +216,11 @@ export default function LearningTracksView() {
                     {/* Meta info */}
                     <div className="flex items-center gap-3 text-[11px] text-[var(--ivory-dim)] mb-3">
                       <span className="inline-flex items-center gap-1">
-                        <Users className="w-3 h-3" />
+                        <Users size={12} />
                         {resolveTrackAudience(t, track)}
                       </span>
                       <span className="inline-flex items-center gap-1">
-                        <Clock className="w-3 h-3" />
+                        <Clock size={12} />
                         {resolveTrackDuration(t, track)}
                       </span>
                     </div>
@@ -255,7 +255,7 @@ export default function LearningTracksView() {
                                   <span className="min-w-0 truncate">
                                     {resolveLessonTitle(t, lesson)}
                                   </span>
-                                  <ArrowRight className="w-3 h-3 shrink-0" />
+                                  <ArrowRight size={12} className="shrink-0" />
                                 </Button>
                               </li>
                             ))}
@@ -277,7 +277,7 @@ export default function LearningTracksView() {
                         disabled={!prereqMet}
                         className="h-auto gap-1 px-3 py-1.5 text-xs"
                       >
-                        {!prereqMet && <Lock className="inline w-3 h-3" />}
+                        {!prereqMet && <Lock size={12} className="inline" />}
                         {isActive ? t('academy.tracks.deselectTrack') : t('academy.tracks.selectTrack')}
                       </Button>
                       {trackNextLesson && (
@@ -293,7 +293,7 @@ export default function LearningTracksView() {
                           {isLeakFix
                             ? t('academy.tracks.startRecommendation')
                             : t('academy.tracks.continueLearning')}
-                          <ArrowRight className="w-3 h-3" />
+                          <ArrowRight size={12} />
                         </Button>
                       )}
                     </div>

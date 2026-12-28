@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 import { Card, CardContent } from '@/shared/components/ui/card';
 import { Button } from '@/shared/components/ui/button';
 import { FOCUS_RING } from '@/shared/components/ui/focusRing';
-import { Trophy, Flame, ArrowRight, CheckCircle2, Circle, Puzzle } from 'lucide-react';
+import { Trophy, Flame, ArrowRight, CircleCheck, Circle, Puzzle } from 'lucide-react';
 import { useProgress } from '../../hooks/useProgress';
 import { useProgressStore } from '../../store';
 import type { TrainingRecord } from '../../types';
@@ -120,12 +120,12 @@ export default function DailyChallenge() {
     <Card className="bg-[var(--felt)] border-[var(--walnut-border)] h-full">
       <CardContent className="p-4 flex flex-col h-full">
         <div className="flex items-center gap-2 mb-3">
-          <Trophy className="w-5 h-5 text-[var(--brass-bright)]" />
+          <Trophy size={20} className="text-[var(--brass-bright)]" />
           <h2 className="font-display text-base text-[var(--ivory)] tracking-wide">
             {t('dailyChallenge.title')}
           </h2>
           <div className="ml-auto flex items-center gap-1 text-xs text-[var(--brass-bright)]">
-            <Flame className="w-3.5 h-3.5" />
+            <Flame size={14} />
             <span className="font-numeric">{currentStreak}</span>
             <span className="text-[var(--ivory-muted)]">{t('dailyChallenge.consecutiveDays')}</span>
           </div>
@@ -134,9 +134,9 @@ export default function DailyChallenge() {
         <div className="flex flex-col gap-3 flex-1">
           <div className="flex items-start gap-2">
             {todayCompleted ? (
-              <CheckCircle2 className="w-5 h-5 text-[var(--brass-bright)] shrink-0 mt-0.5" />
+              <CircleCheck size={20} className="text-[var(--brass-bright)] shrink-0 mt-0.5" />
             ) : (
-              <Circle className="w-5 h-5 text-[var(--ivory-muted)] shrink-0 mt-0.5" />
+              <Circle size={20} className="text-[var(--ivory-muted)] shrink-0 mt-0.5" />
             )}
             <div className="flex-1">
               <p className="text-sm text-[var(--ivory)]">
@@ -157,7 +157,7 @@ export default function DailyChallenge() {
             <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
               <Button onClick={() => navigate(targetPath)} className="w-full min-h-11 gap-2">
                 {t('dailyChallenge.startChallenge')}
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight size={16} />
               </Button>
             </motion.div>
           )}
@@ -168,16 +168,16 @@ export default function DailyChallenge() {
             className={`w-full min-h-11 flex items-center gap-2 pt-3 border-t border-[var(--walnut-border)]/60 text-left group mt-auto ${FOCUS_RING}`}
           >
             {puzzleDone ? (
-              <CheckCircle2 className="w-5 h-5 text-[var(--brass-bright)] shrink-0" />
+              <CircleCheck size={20} className="text-[var(--brass-bright)] shrink-0" />
             ) : (
-              <Circle className="w-5 h-5 text-[var(--ivory-muted)] shrink-0" />
+              <Circle size={20} className="text-[var(--ivory-muted)] shrink-0" />
             )}
-            <Puzzle className="w-4 h-4 text-[var(--ivory-dim)] shrink-0" />
+            <Puzzle size={16} className="text-[var(--ivory-dim)] shrink-0" />
             <span className="flex-1 text-sm text-[var(--ivory)]">{t('dailyChallenge.dailyPuzzle')}</span>
             <span className={`text-xs font-medium ${puzzleDone ? 'text-[var(--brass-bright)]' : 'text-[var(--ivory-muted)]'}`}>
               {puzzleDone ? t('dailyChallenge.completed') : t('dailyChallenge.notCompleted')}
             </span>
-            <ArrowRight className="w-4 h-4 text-[var(--ivory-muted)] group-hover:text-[var(--brass-bright)] transition-colors" />
+            <ArrowRight size={16} className="text-[var(--ivory-muted)] group-hover:text-[var(--brass-bright)] transition-colors" />
           </Button>
         </div>
       </CardContent>

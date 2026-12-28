@@ -51,7 +51,7 @@ export default function ConceptGraphView() {
 
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 rounded-lg bg-[var(--brass-bright)]/10 flex items-center justify-center">
-                <Brain className="w-6 h-6 text-[var(--brass-bright)]" />
+                <Brain size={24} className="text-[var(--brass-bright)]" />
               </div>
               <div>
                 <h2 className="font-display text-2xl text-[var(--ivory)]">{t('academy.conceptGraph.title')}</h2>
@@ -72,21 +72,21 @@ export default function ConceptGraphView() {
         >
           <div className="rounded-lg bg-[var(--walnut-raised)] border border-[var(--walnut-border)] p-4 text-center">
             <div className="flex items-center justify-center gap-1.5 mb-1">
-              <BookOpen className="w-4 h-4 text-[var(--poker-success)]" />
+              <BookOpen size={16} className="text-[var(--poker-success)]" />
               <span className="font-numeric text-2xl text-[var(--poker-success)]">{completedCount}</span>
             </div>
             <p className="text-xs text-[var(--ivory-muted)]">{t('academy.conceptGraph.learned')}</p>
           </div>
           <div className="rounded-lg bg-[var(--walnut-raised)] border border-[var(--walnut-border)] p-4 text-center">
             <div className="flex items-center justify-center gap-1.5 mb-1">
-              <Lock className="w-4 h-4 text-[var(--ivory-dim)]" />
+              <Lock size={16} className="text-[var(--ivory-dim)]" />
               <span className="font-numeric text-2xl text-[var(--ivory-dim)]">{remainingCount}</span>
             </div>
             <p className="text-xs text-[var(--ivory-muted)]">{t('academy.conceptGraph.notLearned')}</p>
           </div>
           <div className="rounded-lg bg-[var(--walnut-raised)] border border-[var(--walnut-border)] p-4 text-center">
             <div className="flex items-center justify-center gap-1.5 mb-1">
-              <Brain className="w-4 h-4 text-[var(--brass-bright)]" />
+              <Brain size={16} className="text-[var(--brass-bright)]" />
               <span className="font-numeric text-2xl text-[var(--brass-bright)]">{totalLessons}</span>
             </div>
             <p className="text-xs text-[var(--ivory-muted)]">{t('academy.conceptGraph.totalCourses')}</p>
@@ -121,7 +121,7 @@ export default function ConceptGraphView() {
           className="panel p-4 md:p-6"
         >
           <div className="flex items-center gap-2 mb-4">
-            <Link2 className="w-4 h-4 text-[var(--brass-bright)]" />
+            <Link2 size={16} className="text-[var(--brass-bright)]" />
             <h2 className="font-display text-[16px] text-[var(--ivory)]">{t('academy.conceptGraph.coreConcepts')}</h2>
           </div>
           <p className="text-xs text-[var(--ivory-muted)] mb-4">

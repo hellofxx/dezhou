@@ -32,7 +32,7 @@ export default function GoalSettingStep() {
 
   return (
     <div className="flex flex-col items-center justify-center min-h-full px-6 py-10 max-w-2xl mx-auto">
-      <Target size={34} strokeWidth={1.5} className="mb-3 text-[var(--brass-bright)]" aria-hidden="true" />
+      <Target size={32} className="mb-3 text-[var(--brass-bright)]" aria-hidden="true" />
       <h2 className="font-display text-2xl md:text-3xl text-[var(--ivory)] text-center mb-2">
         {t('onboarding.goal.title')}
       </h2>
@@ -55,7 +55,7 @@ export default function GoalSettingStep() {
               )}
             >
               <Clock
-                size={22}
+                size={24}
                 className={cn(
                   'mb-2',
                   isSelected ? 'text-[var(--brass-bright)]' : 'text-[var(--ivory-dim)]',

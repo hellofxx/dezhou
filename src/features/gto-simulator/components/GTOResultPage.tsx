@@ -1,7 +1,7 @@
 import { useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
-import { Target, Clock, TrendingDown, AlertTriangle } from 'lucide-react';
+import { Target, Clock, TrendingDown, TriangleAlert } from 'lucide-react';
 import { useGTOSimulatorStore } from '../store';
 import { StrategyMatrix } from './StrategyMatrix';
 import { resolveSpotKey, getStrategiesForSpot } from '../utils/spotKey';
@@ -62,10 +62,10 @@ export default function GTOResultPage() {
       accuracy={lastResult.accuracy}
       accuracyMetricLabel={calibrated ? undefined : t('gto.result.referenceRateLabel')}
       stats={[
-        { icon: <Target className="w-4 h-4" />, label: t('gto.result.statTotalScenarios'), value: `${lastResult.scenarios}` },
+        { icon: <Target size={16} />, label: t('gto.result.statTotalScenarios'), value: `${lastResult.scenarios}` },
         { icon: <span className="text-[var(--paper-success)] text-sm font-bold">✓</span>, label: t(calibrated ? 'gto.result.statOptimal' : 'gto.result.statReferenceMatched'), value: `${lastResult.optimalDecisions}` },
         { icon: <span className="text-[var(--paper-danger)] text-sm font-bold">✗</span>, label: t(calibrated ? 'gto.result.statNonOptimal' : 'gto.result.statReferenceDeviated'), value: `${lastResult.scenarios - lastResult.optimalDecisions}` },
-        { icon: <Clock className="w-4 h-4" />, label: t('gto.result.statAvgTime'), value: `${avgTimePerDecision}s` },
+        { icon: <Clock size={16} />, label: t('gto.result.statAvgTime'), value: `${avgTimePerDecision}s` },
       ]}
       onRetry={() => navigate('/gto-simulator')}
       onBack={() => navigate('/gto-simulator')}
@@ -88,7 +88,7 @@ export default function GTOResultPage() {
           transition={{ duration: MOTION_DURATION.fast, delay: 0.8 }}
           className="flex items-center justify-center gap-2 p-3 rounded-md bg-[var(--felt)] border border-[var(--walnut-border)]"
         >
-          <TrendingDown className="w-4 h-4 text-[var(--brass-bright)]" />
+          <TrendingDown size={16} className="text-[var(--brass-bright)]" />
           <span className="text-sm text-[var(--ivory-dim)]">{t('gto.result.evLossRate')}</span>
           <span className="font-bold font-numeric text-[var(--brass-bright)]">{lastResult.evLossBB100.toFixed(1)} BB/100</span>
         </motion.div>
@@ -104,7 +104,7 @@ export default function GTOResultPage() {
           <Card className="bg-[var(--felt)] border-[var(--walnut-border)]">
             <CardHeader className="pb-2">
               <CardTitle className="font-display text-base text-[var(--ivory)] flex items-center gap-2 tracking-wide">
-                <AlertTriangle className="w-4 h-4 text-[var(--brass-bright)]" />
+                <TriangleAlert size={16} className="text-[var(--brass-bright)]" />
                 {t('gto.result.worstSpots')}
               </CardTitle>
             </CardHeader>

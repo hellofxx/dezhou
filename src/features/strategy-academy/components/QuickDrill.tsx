@@ -350,7 +350,7 @@ export default function QuickDrill() {
             />
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-lg bg-[var(--brass)]/10 flex items-center justify-center">
-                <Zap className="w-6 h-6 text-[var(--brass-text)]" />
+                <Zap size={24} className="text-[var(--brass-text)]" />
               </div>
               <div>
                 <h2 className="font-display text-2xl text-[var(--ivory)]">
@@ -417,7 +417,7 @@ export default function QuickDrill() {
           {/* Weak areas info */}
           {!isQuickMode && weakAreas.length > 0 && (
             <div className="flex items-start gap-2 text-xs text-[var(--ivory-muted)]">
-              <Target className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[var(--brass-text)]" />
+              <Target size={14} className="shrink-0 mt-0.5 text-[var(--brass-text)]" />
               <span>{t('quickDrill.weakAreasHint', { defaultValue: '将优先从你的薄弱领域抽取题目' })}</span>
             </div>
           )}
@@ -425,7 +425,7 @@ export default function QuickDrill() {
           {/* 训练弱项回流：仅展示当前难度有可用题目的课程 */}
           {focusLesson ? (
             <div className="flex items-start gap-2 text-xs text-[var(--ivory-muted)]">
-              <Target className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[var(--brass-text)]" />
+              <Target size={14} className="shrink-0 mt-0.5 text-[var(--brass-text)]" />
               <span>
                 {t('quickDrill.recommendation.focusLesson', {
                   defaultValue: '优先复习你在扑克谜题中暴露的弱项：{{lessonTitle}}',
@@ -440,7 +440,7 @@ export default function QuickDrill() {
           {/* P0-5: 快速模式下显示 mode 信息 */}
           {isQuickMode && (
             <div className="flex items-start gap-2 text-xs text-[var(--ivory-muted)]">
-              <Target className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[var(--brass-text)]" />
+              <Target size={14} className="shrink-0 mt-0.5 text-[var(--brass-text)]" />
               <span>
                 {t('quickDrill.modeHint', {
                   defaultValue: '当前模式：{{mode}}，已完成今日训练将自动计入连续天数',
@@ -453,7 +453,7 @@ export default function QuickDrill() {
           {/* P1-4.2: 快速模式下显示复习题混合提示 */}
           {isQuickMode && todayReviewItems.length > 0 && (
             <div className="flex items-start gap-2 text-xs text-[var(--info)]">
-              <Sparkles className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+              <Sparkles size={14} className="shrink-0 mt-0.5" />
               <span>
                 {t('quickDrill.reviewQueueHint', {
                   defaultValue: '今日有 {{count}} 道待复习题，将自动混合 30% 进入本次训练',

@@ -25,8 +25,8 @@ export function RushStatusBar({
           Array.from({ length: 3 }).map((_, i) => (
             <Heart
               key={i}
+              size={16}
               className={cn(
-                'w-4 h-4',
                 i < lives
                   ? 'fill-[var(--clay)] text-[var(--clay-text)]'
                   : 'text-[var(--walnut-border)]'
@@ -37,7 +37,7 @@ export function RushStatusBar({
       {/* 连对数 */}
       {typeof streak === 'number' && streak > 0 && (
         <div className="flex items-center gap-1 text-[var(--brass-bright)]">
-          <Flame className="w-4 h-4" />
+          <Flame size={16} />
           <span className="font-numeric">{streak}</span>
         </div>
       )}
@@ -48,7 +48,7 @@ export function RushStatusBar({
           animate={{ opacity: 1, y: 0 }}
           className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[var(--brass-bright)]/20 text-[var(--brass-bright)] font-display text-xs"
         >
-          <Zap className="w-3 h-3" />+{Math.floor(bonusFeedback / 1000)}s
+          <Zap size={12} />+{Math.floor(bonusFeedback / 1000)}s
         </motion.span>
       ) : null}
     </div>

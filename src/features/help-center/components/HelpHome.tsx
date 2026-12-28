@@ -107,7 +107,7 @@ export default function HelpHome() {
       <div id="help-results" className="space-y-7">
         {hasQuery && matchCount === 0 ? (
           <EmptyState
-            icon={<SearchX size={26} aria-hidden="true" />}
+            icon={<SearchX size={24} aria-hidden="true" />}
             title={t('help.search.noResultsTitle')}
             description={t('help.search.noResultsDescription')}
             action={{ label: t('help.search.clear'), onClick: () => setQuery('') }}
@@ -119,7 +119,7 @@ export default function HelpHome() {
           <section ref={quickStartRef} className="panel help-anchor" id="help-quickstart" tabIndex={-1} aria-labelledby="help-quickstart-title">
             <SectionHead
               id="help-quickstart-title"
-              icon={<Zap size={15} aria-hidden="true" />}
+              icon={<Zap size={16} aria-hidden="true" />}
               title={t('help.quickStart.title')}
               subtitle={t('help.quickStart.subtitle')}
               count={hasQuery ? `${filteredSteps.length}/${QUICK_START_STEPS.length}` : undefined}
@@ -132,7 +132,7 @@ export default function HelpHome() {
           <section ref={articlesRef} className="help-anchor" id="help-articles" tabIndex={-1} aria-labelledby="help-articles-title">
             <SectionHead
               id="help-articles-title"
-              icon={<BookOpen size={15} aria-hidden="true" />}
+              icon={<BookOpen size={16} aria-hidden="true" />}
               title={t('help.articles.title')}
               subtitle={t('help.articles.subtitle')}
               count={hasQuery ? `${filteredArticles.length}/${HELP_ARTICLES.length}` : undefined}
@@ -149,7 +149,7 @@ export default function HelpHome() {
           <section className="help-anchor" id="help-concepts" tabIndex={-1} aria-labelledby="help-concepts-title">
             <SectionHead
               id="help-concepts-title"
-              icon={<Layers size={15} aria-hidden="true" />}
+              icon={<Layers size={16} aria-hidden="true" />}
               title={t('help.concepts.title')}
               subtitle={t('help.concepts.subtitle')}
               count={hasQuery ? `${filteredConcepts.length}/${CONCEPT_CARDS.length}` : undefined}
@@ -166,7 +166,7 @@ export default function HelpHome() {
           <section ref={faqRef} className="help-anchor" id="help-faq" tabIndex={-1} aria-labelledby="help-faq-title">
             <SectionHead
               id="help-faq-title"
-              icon={<MessageCircle size={15} aria-hidden="true" />}
+              icon={<MessageCircle size={16} aria-hidden="true" />}
               title={t('help.faq.title')}
               subtitle={t('help.faq.subtitle')}
               count={hasQuery ? `${filteredFaq.length}/${FAQ_ITEMS.length}` : undefined}

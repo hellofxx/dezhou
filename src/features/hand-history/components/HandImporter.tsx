@@ -5,7 +5,7 @@ import { detectFormat } from '../parsers/common';
 import type { ImportResult } from '../types';
 import { parseHands } from '../utils/parseHands';
 import type { HandImportWorkerRequest, HandImportWorkerResponse } from '../workers/handImportWorker';
-import { Upload, FileText, Check, AlertCircle, AlertTriangle, Loader2 } from 'lucide-react';
+import { Upload, FileText, Check, CircleAlert, TriangleAlert, LoaderCircle } from 'lucide-react';
 import { Button } from '@/shared/components/ui/button';
 import { Input } from '@/shared/components/ui/input';
 import { Textarea } from '@/shared/components/ui/textarea';
@@ -228,7 +228,7 @@ export function HandImporter() {
         disabled={!text.trim() || importing}
         className="gap-2 font-display"
       >
-        {importing ? <Loader2 size={16} className="animate-spin" /> : <Upload size={16} />}
+        {importing ? <LoaderCircle size={16} className="animate-spin" /> : <Upload size={16} />}
         {t('handHistory.importer.import')}
       </Button>
 
@@ -243,7 +243,7 @@ export function HandImporter() {
               </div>
               {result.warnings?.map((w, i) => (
                 <div key={i} className="flex items-center gap-2 text-xs text-[var(--brass-bright)]">
-                  <AlertTriangle size={13} />
+                  <TriangleAlert size={14} />
                   <span>{t(w.key, w.params)}</span>
                 </div>
               ))}
@@ -252,7 +252,7 @@ export function HandImporter() {
             <div className="space-y-1">
               {result.errors.map((err, i) => (
                 <div key={i} className="flex items-center gap-2 text-sm text-[var(--clay-text)]">
-                  <AlertCircle size={16} />
+                  <CircleAlert size={16} />
                   <span>{t(err.key, err.params)}</span>
                 </div>
               ))}

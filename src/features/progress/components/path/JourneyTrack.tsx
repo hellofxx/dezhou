@@ -6,7 +6,7 @@ import {
   Lock,
   Check,
   ChevronRight,
-  PlayCircle,
+  CirclePlay,
   Sprout,
   TrendingUp,
   Target,
@@ -110,7 +110,7 @@ export default function JourneyTrack() {
     <section className="panel journey-panel mb-5" aria-labelledby="journey-track-title">
       <div className="flex items-center justify-between gap-3 mb-4">
         <h2 id="journey-track-title" className="panel-title mb-0">
-          <Route className="w-4 h-4" aria-hidden="true" />
+          <Route size={16} aria-hidden="true" />
           {t('dashboard.path.title')}
         </h2>
         <div className="flex items-center gap-3">
@@ -127,7 +127,7 @@ export default function JourneyTrack() {
       {nextAction !== null && (
         <div className="next-lesson">
           <span className="nl-icon" aria-hidden="true">
-            <PlayCircle className="w-4 h-4" />
+            <CirclePlay size={16} />
           </span>
           <div className="flex-1 min-w-0">
             <h3 className="nl-title">{nextAction.title}</h3>
@@ -206,7 +206,7 @@ function StageCard({
         className="stage-ring"
         center={
           <span className="stage-glyph" aria-hidden="true">
-            {unlocked ? <Glyph className="w-5 h-5" /> : <Lock className="w-4 h-4" />}
+            {unlocked ? <Glyph size={20} /> : <Lock size={16} />}
           </span>
         }
       />
@@ -233,11 +233,11 @@ function StageCard({
               .join(' ');
             const label = lessonLabel(lessonId);
             const stateIcon = !unlocked ? (
-              <Lock className="w-3 h-3" aria-hidden="true" />
+              <Lock size={12} aria-hidden="true" />
             ) : isDone ? (
-              <Check className="w-3 h-3" aria-hidden="true" />
+              <Check size={12} aria-hidden="true" />
             ) : (
-              <ChevronRight className="w-3 h-3" aria-hidden="true" />
+              <ChevronRight size={12} aria-hidden="true" />
             );
             const content = (
               <>

@@ -7,7 +7,7 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
-import { RotateCcw, Home } from 'lucide-react';
+import { RotateCcw, House } from 'lucide-react';
 import { ResultSlip } from '@/shared/components/feedback/ResultSlip';
 import type { ResultTone } from '@/shared/components/feedback/ResultHeader';
 import { MOTION_DURATION, MOTION_EASE } from '@/shared/utils/motion';
@@ -130,8 +130,8 @@ export function ResultSummary({
       }))}
       detail={children}
       actions={[
-        { label: resolvedRetryLabel, onClick: onRetry, icon: <RotateCcw />, variant: 'primary' },
-        { label: resolvedBackLabel, onClick: onBack, icon: <Home />, variant: 'secondary' },
+        { label: resolvedRetryLabel, onClick: onRetry, icon: <RotateCcw size={16} />, variant: 'primary' },
+        { label: resolvedBackLabel, onClick: onBack, icon: <House size={16} />, variant: 'secondary' },
       ]}
     />
   );

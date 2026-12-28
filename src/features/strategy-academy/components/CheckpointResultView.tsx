@@ -49,7 +49,7 @@ export function CheckpointResultView({
         className="panel p-8"
       >
         <div className="flex items-center gap-2 mb-4">
-          <ClipboardCheck className="w-5 h-5 text-[var(--brass-bright)]" aria-hidden="true" />
+          <ClipboardCheck size={20} className="text-[var(--brass-bright)]" aria-hidden="true" />
           <h2 className="font-display text-xl text-[var(--ivory)]">
             {checkpointText(t, 'resultTitle', 'Level {{level}} 检查点结果', { level })}
           </h2>
@@ -117,7 +117,7 @@ export function CheckpointResultView({
 
         <div className="flex flex-wrap items-center gap-3">
           <Button variant="default" onClick={onRetry} className="min-h-11">
-            <RotateCcw className="w-4 h-4" aria-hidden="true" />
+            <RotateCcw size={16} aria-hidden="true" />
             {checkpointText(t, 'retry', '再检查一次')}
           </Button>
           <Button variant="bare"
@@ -125,7 +125,7 @@ export function CheckpointResultView({
             className={`inline-flex min-h-11 items-center gap-2 px-4 py-2 rounded-lg border border-[var(--walnut-border)] text-sm text-[var(--ivory-dim)] hover:text-[var(--ivory)] hover:border-[var(--brass)]/50 transition-colors ${FOCUS_RING}`}
           >
             {checkpointText(t, 'backToAcademy', '返回实战地图')}
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            <ArrowRight size={16} aria-hidden="true" />
           </Button>
         </div>
       </motion.div>

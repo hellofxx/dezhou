@@ -93,7 +93,7 @@ export function MobileFeedbackSheet({
             aria-label={closeLabel}
             className="absolute right-2 top-2 grid h-11 w-11 place-items-center rounded-sm text-[var(--paper-ink-dim)] transition-colors hover:bg-[var(--paper-raised)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--paper-brass)]"
           >
-            <X className="h-4 w-4" aria-hidden="true" />
+            <X size={16} aria-hidden="true" />
           </DialogPrimitive.Close>
 
           {/* 内容区域 */}

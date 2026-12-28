@@ -7,7 +7,7 @@
 
 import { useState, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { CheckCircle2, XCircle } from 'lucide-react';
+import { CircleCheck, CircleX } from 'lucide-react';
 import { cn } from '@/shared/utils/cn';
 import { OPPONENT_DRILL_QUESTIONS, getOpponentProfile } from '../../data/opponentProfiles';
 import { OpponentGlyph } from '@/shared/components/poker/OpponentGlyph';
@@ -193,16 +193,16 @@ export default function OpponentDrill({ onComplete, onExit }: DrillProps) {
             <div className="flex items-center gap-3 mb-2">
               <span className="inline-flex items-center gap-1 text-xs font-bold">
                 {typeCorrect
-                  ? <CheckCircle2 className="w-4 h-4 text-[var(--success)]" />
-                  : <XCircle className="w-4 h-4 text-[var(--danger-text)]" />}
+                  ? <CircleCheck size={16} className="text-[var(--success)]" />
+                  : <CircleX size={16} className="text-[var(--danger-text)]" />}
                 <span className={typeCorrect ? 'text-[var(--success)]' : 'text-[var(--danger-text)]'}>
                   {t('drills.opponent.typeLabel')}
                 </span>
               </span>
               <span className="inline-flex items-center gap-1 text-xs font-bold">
                 {strategyCorrect
-                  ? <CheckCircle2 className="w-4 h-4 text-[var(--success)]" />
-                  : <XCircle className="w-4 h-4 text-[var(--danger-text)]" />}
+                  ? <CircleCheck size={16} className="text-[var(--success)]" />
+                  : <CircleX size={16} className="text-[var(--danger-text)]" />}
                 <span className={strategyCorrect ? 'text-[var(--success)]' : 'text-[var(--danger-text)]'}>
                   {t('drills.opponent.strategyLabel')}
                 </span>

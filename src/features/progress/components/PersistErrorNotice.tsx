@@ -23,7 +23,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import { AlertTriangle, Download, Settings, X } from 'lucide-react';
+import { TriangleAlert, Download, Settings, X } from 'lucide-react';
 import { Button } from '@/shared/components/ui/button';
 import { APP_VERSION, BUILD_INFO } from '@/shared/constants/app';
 import { useProgressStore } from '../store';
@@ -161,7 +161,7 @@ export default function PersistErrorNotice() {
       className="fixed inset-x-0 z-[95] max-h-[45vh] overflow-y-auto border-y border-[var(--danger)]/40 bg-[var(--surface)]/95 px-3 py-2.5 shadow-lg backdrop-blur-sm max-md:bottom-[76px] md:bottom-auto md:top-0 md:px-4"
     >
       <div className="mx-auto flex w-full max-w-[1400px] flex-wrap items-start gap-x-3 gap-y-2">
-        <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[var(--danger)]" aria-hidden="true" />
+        <TriangleAlert size={20} className="mt-0.5 shrink-0 text-[var(--danger)]" aria-hidden="true" />
         <ul className="min-w-0 flex-1 space-y-1.5">
           {notices.map((notice) => (
             <li key={notice.source} className="text-sm text-[var(--ivory)]">
@@ -182,11 +182,11 @@ export default function PersistErrorNotice() {
             </Button>
           )}
           <Button variant="outline" size="sm" onClick={handleDownload}>
-            <Download className="h-4 w-4" aria-hidden="true" />
+            <Download size={16} aria-hidden="true" />
             {t('common.persistence.download.label')}
           </Button>
           <Button variant="outline" size="sm" onClick={() => navigate('/settings')}>
-            <Settings className="h-4 w-4" aria-hidden="true" />
+            <Settings size={16} aria-hidden="true" />
             {t('common.persistence.openSettings')}
           </Button>
           <Button
@@ -195,7 +195,7 @@ export default function PersistErrorNotice() {
             aria-label={t('common.persistence.dismiss')}
             onClick={() => setDismissedAt(failureAt)}
           >
-            <X className="h-4 w-4" aria-hidden="true" />
+            <X size={16} aria-hidden="true" />
           </Button>
         </div>
       </div>

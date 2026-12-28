@@ -1,6 +1,6 @@
 # 变更日志（CHANGELOG）
 
-> 状态：Historical · 最后复核：2026-12-24
+> 状态：Historical · 最后复核：2026-12-28
 > 本文件归档德州扑克训练平台的版本演进，仅保留当月变更。
 > 跨月记录从 git 历史追溯；本地 `.archive/` 仅作备份，不入库、不作事实源。
 > PRD.md 与 TDD.md 仅保留当前规格，执行历史统一汇集于此。
@@ -8,6 +8,12 @@
 ---
 
 ## [Unreleased]
+
+### 2026-12-28 图标体系统一：Lucide 规范名、尺寸档与语义常量
+
+- **配置与命名**：`src/app/providers.tsx` 挂载 `LucideProvider strokeWidth={1.5} color="currentColor"`；移除 `GradeIcon` / `RankIcon` / `OpponentGlyph` / `VariantGlyph` 的 1.75 描边覆盖；14 个 Lucide 旧别名在 58 个文件中改为规范名（如 `Home → House`、`AlertTriangle → TriangleAlert`），help-center 图标 key `bar-chart3 → chart-column`。
+- **尺寸与词表**：Lucide 图标统一用 `size={N}`（交互档 12/14/16/20/24，插画偶数 28–80），不在 `className` 写 `w-*`/`h-*`/`size-*`；新增 `src/shared/constants/icons.ts`（导航 / 模块 / 状态 / 动作 / 学习 / 数据 / 牌桌），`ModuleEntryCard` / `ModuleGrid` 从词表取图标，首屏壳层 `MobileNav` / `HeaderQuickActions` 保持直接导入规范名（避免整表把图标依赖拉入首屏 modulepreload）；`dailyTrainingPlan` 的 GTO 图标 `Bot → Gamepad2`，`TryAgainButton` 的重做图标 `RefreshCw → RotateCcw`。
+- **守卫与文档**：新增 `src/guards/iconUsage.guard.test.ts` 并登记 `src/guards/README.md`；同步 `DESIGN.md` §7、`docs/TDD.md` §16、根 `AGENTS.md` 契约表与 `src/shared/AGENTS.md`。
 
 ### 2026-12-25 课程学习路径审查整改：门禁一致、出口补齐与续航校验
 

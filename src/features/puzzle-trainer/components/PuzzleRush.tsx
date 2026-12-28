@@ -123,7 +123,7 @@ export default function PuzzleRush() {
                 : 'bg-[var(--walnut)]/60 text-[var(--brass-bright)] border border-[var(--walnut-border)]'
             )}
           >
-            <Clock className="w-4 h-4" />
+            <Clock size={16} />
             {timeDisplay}
           </motion.div>
         </div>

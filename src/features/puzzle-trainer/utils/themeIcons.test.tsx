@@ -38,17 +38,17 @@ describe('主题图标映射', () => {
     expect(new Set(names).size).toBe(names.length);
   });
 
-  it('图标渲染为 24 基座 svg，可被尺寸类缩放且 aria-hidden（纯装饰）', () => {
+  it('图标渲染为 24 基座 svg，按 size 缩放且 aria-hidden（纯装饰）', () => {
     const Icon = getThemeIcon('bluff');
     act(() => {
-      root.render(<Icon className="w-4 h-4" aria-hidden />);
+      root.render(<Icon size={16} aria-hidden />);
     });
 
     const svg = container.querySelector('svg');
     expect(svg).not.toBeNull();
     expect(svg?.getAttribute('viewBox')).toBe('0 0 24 24');
     expect(svg?.getAttribute('aria-hidden')).toBe('true');
-    expect(svg?.getAttribute('class')).toContain('w-4');
+    expect(svg?.getAttribute('width')).toBe('16');
     expect(svg?.getAttribute('class')).toContain('lucide-drama');
     // 图标不带文本内容，语义由相邻主题名承载
     expect(svg?.textContent).toBe('');

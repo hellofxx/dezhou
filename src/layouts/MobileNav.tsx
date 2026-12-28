@@ -8,8 +8,8 @@
 
 import { NavLink, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { BookOpen, ChartColumn, House, Target, Zap } from 'lucide-react';
 import { cn } from '@/shared/utils/cn';
-import { Home, BookOpen, Target, Zap, BarChart3 } from 'lucide-react';
 import { isCourseSectionPath } from './navSections';
 
 /** 底栏项共用样式：图标 + 截断文字，44px 命中区；标签 11px（功能性微文字下限，DESIGN.md §3.3） */
@@ -29,11 +29,11 @@ export default function MobileNav() {
   const courseActive = isCourseSectionPath(location.pathname);
 
   const entries: MobileNavEntry[] = [
-    { label: t('nav.path'), path: '/', icon: <Home size={20} /> },
+    { label: t('nav.path'), path: '/', icon: <House size={20} /> },
     { label: t('nav.course'), path: '/lesson', icon: <BookOpen size={20} /> },
     { label: t('nav.drill'), path: '/drill', icon: <Target size={20} /> },
     { label: t('nav.quick'), path: '/quick', icon: <Zap size={20} /> },
-    { label: t('nav.progressCenter'), path: '/progress', icon: <BarChart3 size={20} /> },
+    { label: t('nav.progressCenter'), path: '/progress', icon: <ChartColumn size={20} /> },
   ];
 
   return (

@@ -47,7 +47,7 @@ export function VariantEloOverview() {
                 aria-pressed={isActive}
               >
                 <div className="flex items-center gap-2 mb-1">
-                  <VariantGlyph variant={variant} size={18} />
+                  <VariantGlyph variant={variant} size={20} />
                   <span className="text-sm font-medium text-[var(--ivory)]">
                     {t(`variant.name.${variant}`)}
                   </span>

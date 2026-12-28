@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Compass, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, Compass, CircleCheck } from 'lucide-react';
 import { useId } from 'react';
 import { Button } from '@/shared/components/ui/button';
 import { hubFrom } from '@/shared/utils/courseBack';
@@ -86,14 +86,14 @@ export default function CourseGuidanceCard({ guidance, onOpenMap, relationNotice
                   {t(`academy.courseHub.guidance.cta.${guidance.kind}`, {
                     defaultValue: t('academy.courseHub.guidance.cta.default'),
                   })}
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  <ArrowRight size={16} aria-hidden="true" />
                 </Link>
               </Button>
             </div>
           </>
         ) : (
           <div className="mt-2 flex items-start gap-3">
-            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[var(--brass-text)]" aria-hidden="true" />
+            <CircleCheck size={20} className="mt-0.5 shrink-0 text-[var(--brass-text)]" aria-hidden="true" />
             <div className="min-w-0">
               <p className="m-0 text-sm leading-relaxed text-[var(--ivory-dim)]">
                 {t(`academy.courseHub.guidance.terminal.${guidance.kind}`)}
@@ -110,7 +110,7 @@ export default function CourseGuidanceCard({ guidance, onOpenMap, relationNotice
         )}
         <div className="mt-4">
           <Button variant="bare" onClick={onOpenMap} className="min-h-11" data-hub-action="open-map">
-            <Compass className="w-4 h-4" aria-hidden="true" />
+            <Compass size={16} aria-hidden="true" />
             {t('academy.courseHub.guidance.openMap')}
           </Button>
         </div>

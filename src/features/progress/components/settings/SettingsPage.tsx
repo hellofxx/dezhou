@@ -33,7 +33,7 @@ export default function SettingsPage() {
           <div className="flex items-end justify-between gap-4">
             <div className="min-w-0">
               <h2 className="settings-hero-title">
-                <Settings className="h-5 w-5 shrink-0 md:h-6 md:w-6" aria-hidden="true" />
+                <Settings size={20} className="shrink-0" aria-hidden="true" />
                 {t('settings.title', { defaultValue: '设置' })}
               </h2>
               <p className="settings-hero-sub">

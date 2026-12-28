@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, CheckCircle2, Lock } from 'lucide-react';
+import { ArrowRight, CircleCheck, Lock } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { transitionStandard } from '@/shared/utils/motion';
 import { cn } from '@/shared/utils/cn';
@@ -106,7 +106,7 @@ export function TheoryLearningPaths() {
 
               {card.state === 'done' ? (
                 <span className="inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-[var(--poker-success)]">
-                  <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
+                  <CircleCheck size={14} aria-hidden="true" />
                   {t('theory.paths.done')}
                 </span>
               ) : card.state === 'open' && card.nextChapterId ? (
@@ -120,11 +120,11 @@ export function TheoryLearningPaths() {
                   )}
                 >
                   {card.done === 0 ? t('theory.paths.start') : t('theory.paths.continue')}
-                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  <ArrowRight size={14} aria-hidden="true" />
                 </Link>
               ) : (
                 <span className="inline-flex min-h-11 items-center gap-1.5 text-xs text-[var(--ivory-dim)]">
-                  <Lock className="w-3.5 h-3.5" aria-hidden="true" />
+                  <Lock size={14} aria-hidden="true" />
                   {t('theory.paths.locked')}
                 </span>
               )}

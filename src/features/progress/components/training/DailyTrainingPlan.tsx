@@ -27,7 +27,7 @@ export default function DailyTrainingPlan({ recommendations, onDismiss }: DailyT
     <Card className="home-panel-surface bg-[var(--felt)] border-[var(--walnut-border)]">
       <CardContent className="p-4">
         <div className="flex items-center gap-2 mb-4">
-          <ClipboardList className="w-5 h-5 text-[var(--brass-bright)]" />
+          <ClipboardList size={20} className="text-[var(--brass-bright)]" />
           <h2 className="font-display text-base text-[var(--ivory)] tracking-wide">
             {t('dashboard.dataPlan.title')}
           </h2>
@@ -38,7 +38,7 @@ export default function DailyTrainingPlan({ recommendations, onDismiss }: DailyT
 
         {recommendations.length === 0 ? (
           <div className="py-8 text-center">
-            <PartyPopper className="w-10 h-10 text-[var(--brass-bright)] mx-auto mb-3" />
+            <PartyPopper size={40} className="text-[var(--brass-bright)] mx-auto mb-3" />
             <p className="text-[var(--ivory)] text-sm mb-2">{t('dashboard.dataPlan.allDone')}</p>
             <Button variant="bare"
               onClick={() => navigate(MODULE_PRACTICE_ROUTES['range-trainer'])}
@@ -90,7 +90,7 @@ export default function DailyTrainingPlan({ recommendations, onDismiss }: DailyT
                           className="inline-flex items-center justify-center gap-1 max-md:min-h-11 max-md:min-w-11 text-xs font-medium text-[var(--brass-bright)] hover:text-[var(--brass-text)] transition-colors"
                         >
                           {t('dashboard.dataPlan.start')}
-                          <ArrowRight className="w-3 h-3" />
+                          <ArrowRight size={12} />
                         </Button>
                         <Button variant="bare"
                           onClick={() => onDismiss(rec.id)}

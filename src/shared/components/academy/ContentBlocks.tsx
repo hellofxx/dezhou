@@ -25,7 +25,7 @@ export function LabeledBlock({
 }) {
   return (
     <div className={`rounded-lg ${wrapClass} p-4 flex items-start gap-3`}>
-      <Icon className={`w-5 h-5 shrink-0 mt-0.5 ${iconClass}`} />
+      <Icon size={20} className={`shrink-0 mt-0.5 ${iconClass}`} />
       <div className="min-w-0 flex-1">
         <p className={`text-xs font-semibold mb-1.5 ${labelClass}`}>{label}</p>
         <p className="content-copy">{content}</p>

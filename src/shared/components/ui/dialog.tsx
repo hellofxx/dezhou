@@ -59,7 +59,7 @@ const DialogContent = React.forwardRef<
             FOCUS_RING
           )}
         >
-          <X className="h-4 w-4" />
+          <X size={16} />
           <span className="sr-only">{closeLabel}</span>
         </DialogPrimitive.Close>
       </DialogPrimitive.Content>

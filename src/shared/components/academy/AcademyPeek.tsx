@@ -31,7 +31,7 @@ export function AcademyPeek({ label, children, defaultOpen = false }: AcademyPee
         className="w-full justify-between"
       >
         <span className="text-[13px]">{label}</span>
-        {open ? <ChevronUp aria-hidden="true" /> : <ChevronDown aria-hidden="true" />}
+        {open ? <ChevronUp size={16} aria-hidden="true" /> : <ChevronDown size={16} aria-hidden="true" />}
       </Button>
       {open ? (
         <div id={panelId} className="max-h-80 overflow-y-auto scrollbar-thin px-4 pb-4 space-y-4">

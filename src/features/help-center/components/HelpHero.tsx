@@ -49,7 +49,7 @@ export default function HelpHero({ onRuleClick }: HelpHeroProps) {
             <Button asChild className="help-hero-cta">
               <a href={`#${QUICK_START_RULE.targetId}`} onClick={(event) => handleAnchorClick(event, QUICK_START_RULE.anchor)}>
                 {t('help.hero.cta')}
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                <ArrowRight size={16} aria-hidden="true" />
               </a>
             </Button>
             <span className="help-hero-meta">

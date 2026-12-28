@@ -114,8 +114,8 @@ export default function PlacementTestStep() {
               )}
             >
               <span className="text-sm text-[var(--ivory)]">{t(option.text)}</span>
-              {showCorrect && <Check size={18} className="text-[var(--sage-text)] shrink-0" />}
-              {showWrong && <X size={18} className="text-[var(--clay-text)] shrink-0" />}
+              {showCorrect && <Check size={20} className="text-[var(--sage-text)] shrink-0" />}
+              {showWrong && <X size={20} className="text-[var(--clay-text)] shrink-0" />}
             </Button>
           );
         })}

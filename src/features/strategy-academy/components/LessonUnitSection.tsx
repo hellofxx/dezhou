@@ -66,7 +66,7 @@ export function LessonUnitSection({
             <span className="shrink-0 font-sans text-xs font-normal text-[var(--ivory-muted)]">
               {t('academy.lessonUnit.expandSection')}
             </span>
-            <ChevronDown className="h-4 w-4 shrink-0 text-[var(--ivory-muted)]" aria-hidden="true" />
+            <ChevronDown size={16} className="shrink-0 text-[var(--ivory-muted)]" aria-hidden="true" />
           </Button>
         </h3>
       </section>

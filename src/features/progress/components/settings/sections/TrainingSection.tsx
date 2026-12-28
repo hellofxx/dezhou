@@ -52,7 +52,7 @@ export function TrainingSection() {
   return (
     <SettingsSection
       id="training"
-      icon={<SlidersHorizontal className="h-4 w-4" />}
+      icon={<SlidersHorizontal size={16} />}
       title={t('settings.training', { defaultValue: '训练偏好' })}
       hint={t('settings.trainingHint', { defaultValue: '音效、计时与题量' })}
       summary={`${timeSummary} · ${settings.defaultQuestionCount} ${questionUnit}${limitSummary}`}
@@ -61,9 +61,9 @@ export function TrainingSection() {
         label={t('settings.soundLabel', { defaultValue: '音效' })}
         description={t('settings.soundHint', { defaultValue: '训练时播放音效' })}
         icon={settings.soundEnabled ? (
-          <Volume2 className="h-4 w-4 text-[var(--success)]" />
+          <Volume2 size={16} className="text-[var(--success)]" />
         ) : (
-          <VolumeX className="h-4 w-4" />
+          <VolumeX size={16} />
         )}
       >
         <SwitchToggle
@@ -76,7 +76,7 @@ export function TrainingSection() {
       <SettingRow
         label={t('settings.quizTimeLabel', { defaultValue: '默认测验时间' })}
         description={t('settings.quizTimeHint', { defaultValue: '每题的默认限时' })}
-        icon={<Clock className="h-4 w-4" />}
+        icon={<Clock size={16} />}
       >
         <SegmentedControl
           value={String(settings.defaultQuizTime)}
@@ -89,7 +89,7 @@ export function TrainingSection() {
       <SettingRow
         label={t('settings.questionCountLabel', { defaultValue: '默认题目数量' })}
         description={t('settings.questionCountHint', { defaultValue: '每次测验的默认题数' })}
-        icon={<Hash className="h-4 w-4" />}
+        icon={<Hash size={16} />}
       >
         <SegmentedControl
           value={String(settings.defaultQuestionCount)}
@@ -102,7 +102,7 @@ export function TrainingSection() {
       <SettingRow
         label={t('sessionLimit.settingLabel', { defaultValue: '每日题量上限' })}
         description={t('sessionLimit.settingHint', { defaultValue: '达到上限后将禁止继续训练，0 = 无限' })}
-        icon={<ShieldAlert className="h-4 w-4" />}
+        icon={<ShieldAlert size={16} />}
       >
         <SegmentedControl
           value={String(dailyQuestionLimit)}

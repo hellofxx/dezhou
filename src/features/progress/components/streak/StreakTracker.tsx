@@ -77,8 +77,8 @@ export default function StreakTracker({ currentStreak, longestStreak, calendarDa
 
   // 火焰样式：正常 gold；晚间未训练变陶土红闪烁
   const flameClass = isEndingSoon
-    ? 'w-5 h-5 text-[var(--danger-text)] animate-pulse'
-    : 'w-5 h-5 text-[var(--brass-bright)]';
+    ? 'text-[var(--danger-text)] animate-pulse'
+    : 'text-[var(--brass-bright)]';
   const streakNumClass = isEndingSoon
     ? 'text-3xl font-bold font-numeric text-[var(--danger-text)] animate-pulse'
     : 'text-3xl font-bold font-numeric text-[var(--brass-bright)]';
@@ -100,7 +100,7 @@ export default function StreakTracker({ currentStreak, longestStreak, calendarDa
           <div className="flex items-center justify-between text-xs">
             <div className="flex items-center gap-3">
               <div className="flex items-center gap-1.5 text-[var(--ivory-muted)]">
-                <Snowflake className="w-3.5 h-3.5 text-[var(--info)]" />
+                <Snowflake size={14} className="text-[var(--info)]" />
                 <span>
                   {t('streak.freeze.label')}{' '}
                   <span className="font-numeric text-[var(--ivory)] font-semibold">
@@ -110,7 +110,7 @@ export default function StreakTracker({ currentStreak, longestStreak, calendarDa
               </div>
               {/* 碎片进度指示器 */}
               <div className="flex items-center gap-1.5">
-                <Puzzle className="w-3 h-3 text-[var(--ivory-muted)]" aria-hidden="true" />
+                <Puzzle size={12} className="text-[var(--ivory-muted)]" aria-hidden="true" />
                 <span className="font-numeric text-[var(--ivory)] text-[11px]">
                   {freezeCardFragments}/5
                 </span>
@@ -130,7 +130,7 @@ export default function StreakTracker({ currentStreak, longestStreak, calendarDa
             </div>
             {isEarnBack && (
               <div className="flex items-center gap-1 text-[var(--brass-bright)] font-medium">
-                <Zap className="w-3 h-3" aria-hidden="true" />
+                <Zap size={12} aria-hidden="true" />
                 <span>{t('streak.earnBack.windowHint')}</span>
               </div>
             )}
@@ -145,7 +145,7 @@ export default function StreakTracker({ currentStreak, longestStreak, calendarDa
                 exit={{ opacity: 0, scale: 0.8 }}
                 className="text-center text-xs text-[var(--brass-bright)] font-semibold py-1"
               >
-                <Sparkles className="inline-block w-3 h-3 mr-1" aria-hidden="true" />
+                <Sparkles size={12} className="inline-block mr-1" aria-hidden="true" />
                 {t('streak.fragment.synthesized')}
               </motion.div>
             )}
@@ -162,7 +162,7 @@ export default function StreakTracker({ currentStreak, longestStreak, calendarDa
           <div className="flex items-center justify-around">
             <div className="text-center">
               <div className="flex items-center justify-center gap-1">
-                <Flame className={flameClass} />
+                <Flame size={20} className={flameClass} />
                 <span className={streakNumClass}>
                   {currentStreak}
                 </span>
@@ -172,7 +172,7 @@ export default function StreakTracker({ currentStreak, longestStreak, calendarDa
             <div className="w-px h-10 bg-[var(--walnut-border)]" />
             <div className="text-center">
               <div className="flex items-center justify-center gap-1">
-                <Trophy className="w-5 h-5 text-[var(--brass-bright)]" />
+                <Trophy size={20} className="text-[var(--brass-bright)]" />
                 <span className="text-3xl font-bold font-numeric text-[var(--brass-bright)]">
                   {longestStreak}
                 </span>

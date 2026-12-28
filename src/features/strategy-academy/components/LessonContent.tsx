@@ -235,13 +235,13 @@ export function LessonContent({ lesson, onComplete, onPracticeComplete, initialV
           {takeawayCard}
         </div>
         <div className="mt-4 flex items-center gap-2 text-xs text-[var(--ivory-muted)]">
-          <BookOpen className="w-3.5 h-3.5" />
+          <BookOpen size={14} />
           {t('academy.lessonUnit.theoryOnly')}
         </div>
         <AcademyStickyCta>
           <Button variant="default" onClick={onComplete}>
             {t('academy.lessonUnit.completeLesson')}
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight size={16} />
           </Button>
         </AcademyStickyCta>
       </motion.div>
@@ -290,7 +290,7 @@ export function LessonContent({ lesson, onComplete, onPracticeComplete, initialV
         <AcademyStickyCta>
           <Button variant="default" className="min-h-11" onClick={handleNext}>
             {nextCtaLabel}
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight size={16} />
           </Button>
         </AcademyStickyCta>
       </div>

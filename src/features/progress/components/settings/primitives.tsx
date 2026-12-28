@@ -77,9 +77,10 @@ export function SettingsSection({
             )}
           </span>
           <ChevronDown
+            size={16}
             aria-hidden="true"
             className={cn(
-              'h-4 w-4 shrink-0 text-[var(--ivory-muted)] transition-transform duration-300',
+              'shrink-0 text-[var(--ivory-muted)] transition-transform duration-300',
               open && 'rotate-180',
             )}
           />

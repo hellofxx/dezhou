@@ -99,10 +99,10 @@ export function TheoryCalcDrill({ chapterId }: { chapterId: string }) {
       className="panel space-y-4"
     >
       <div className="flex flex-wrap items-center gap-2">
-        <Calculator className="w-4 h-4 text-[var(--brass-bright)]" />
+        <Calculator size={16} className="text-[var(--brass-bright)]" />
         <h2 className="font-display text-[16px] text-[var(--ivory)]">{t('theory.drill.title')}</h2>
         <span className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-[var(--walnut-border)] px-2.5 py-1 text-[11px] text-[var(--ivory-dim)]">
-          <ShieldCheck className="w-3 h-3" />
+          <ShieldCheck size={12} />
           {t('theory.drill.disclaimer')}
         </span>
       </div>
@@ -166,7 +166,7 @@ export function TheoryCalcDrill({ chapterId }: { chapterId: string }) {
                     onClick={() => handleReroll(index)}
                     className={`inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-[var(--walnut-border)] px-3 py-2 text-sm text-[var(--ivory-dim)] hover:border-[var(--brass)]/50 hover:text-[var(--ivory)] transition-colors ${FOCUS_RING}`}
                   >
-                    <RotateCw className="w-3.5 h-3.5" />
+                    <RotateCw size={14} />
                     {t('theory.drill.nextProblem')}
                   </Button>
                 </div>

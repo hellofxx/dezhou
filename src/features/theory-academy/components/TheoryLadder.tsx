@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ChevronDown, Lock, CheckCircle2, ClipboardCheck, Swords, Award } from 'lucide-react';
+import { ChevronDown, Lock, CircleCheck, ClipboardCheck, Swords, Award } from 'lucide-react';
 import { transitionStandard } from '@/shared/utils/motion';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/shared/utils/cn';
@@ -163,11 +163,11 @@ export function TheoryLadder({
               <div className="level-node flex flex-col items-center">
                 <span className="level-node-badge" aria-hidden="true">
                   {allCompleted ? (
-                    <CheckCircle2 className="w-4 h-4" />
+                    <CircleCheck size={16} />
                   ) : unlocked ? (
                     <span className="font-numeric text-[11px]">T{level.level}</span>
                   ) : (
-                    <Lock className="w-3.5 h-3.5" />
+                    <Lock size={14} />
                   )}
                 </span>
                 {isActive && (
@@ -213,13 +213,13 @@ export function TheoryLadder({
                         </span>
                         {credited && (
                           <span className="inline-flex items-center gap-1 rounded-full border border-[var(--poker-info)]/40 bg-[var(--poker-info)]/12 px-1.5 py-0.5 text-[11px] font-semibold text-[var(--poker-info)]">
-                            <Award className="w-2.5 h-2.5" aria-hidden="true" />
+                            <Award size={12} aria-hidden="true" />
                             {t('theory.level.creditedBadge')}
                           </span>
                         )}
                         {allCompleted && (
                           <span className="inline-flex items-center gap-1 text-[11px] text-[var(--poker-success)]">
-                            <CheckCircle2 className="w-3 h-3" />
+                            <CircleCheck size={12} />
                             {t('theory.chapters')} · {t('theory.ladder.chapterDone', { done: completedInLevel, total: totalInLevel })}
                           </span>
                         )}
@@ -255,8 +255,9 @@ export function TheoryLadder({
 
                     {unlocked && (
                       <ChevronDown
+                        size={16}
                         className={cn(
-                          'w-4 h-4 text-[var(--ivory-muted)] mt-1 shrink-0 transition-transform duration-200',
+                          'text-[var(--ivory-muted)] mt-1 shrink-0 transition-transform duration-200',
                           expanded && 'rotate-180 text-[var(--brass-bright)]'
                         )}
                       />
@@ -305,7 +306,7 @@ export function TheoryLadder({
                         state={theoryMapFrom()}
                         className={`mt-3 inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-[var(--poker-info)] hover:underline rounded ${FOCUS_RING}`}
                       >
-                        <ClipboardCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                        <ClipboardCheck size={14} aria-hidden="true" />
                         {t('theory.level.checkpointEntry')}
                         {checkpoint && (
                           <span className="font-numeric text-[11px] text-[var(--ivory-muted)]">
@@ -321,7 +322,7 @@ export function TheoryLadder({
                         onClick={() => navigate(practiceTarget, { state: theoryMapFrom() })}
                         className="mt-3 ml-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--brass-bright)] hover:underline"
                       >
-                        <Swords className="w-3.5 h-3.5" />
+                        <Swords size={14} />
                         {t('theory.ladder.applyPractice')}
                       </Button>
                     )}

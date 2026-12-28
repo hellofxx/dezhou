@@ -28,7 +28,7 @@ src/shared/
 │  ├─ data-display/  # ProgressBar（ui/progress 薄包装）/ ProgressRing / StatCard
 │  ├─ system/        # ErrorBoundary（全局错误兜底整页视图）
 │  └─ layout/        # BackLink（返回入口统一）/ SectionLabel（section/panel 标题统一）
-├─ constants/        # app / headsUpRules / mentorStyles / poker
+├─ constants/        # app / headsUpRules / icons / mentorStyles / poker
 ├─ data/             # opponentProfiles（对手画像，gto-simulator / strategy-academy 消费）
 ├─ hooks/            # useIsMobile / useRovingGridNav
 ├─ stores/           # debugMode（调试解锁）/ achievementRegistry /

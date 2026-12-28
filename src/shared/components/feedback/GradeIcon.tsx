@@ -41,7 +41,6 @@ export function GradeIcon({ grade, size = 20, className }: GradeIconProps) {
   return (
     <Icon
       size={size}
-      strokeWidth={1.75}
       className={cn('shrink-0', config.textColor, className)}
       aria-hidden="true"
     />

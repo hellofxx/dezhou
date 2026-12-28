@@ -81,9 +81,9 @@ export default function Leaderboard() {
   ];
 
   const getRankIcon = (rank: number) => {
-    if (rank === 1) return <Trophy className="w-4 h-4 text-[var(--brass-bright)]" />;
-    if (rank === 2) return <Medal className="w-4 h-4 text-[var(--ivory-dim)]" />;
-    if (rank === 3) return <Award className="w-4 h-4 text-[var(--brass-text)]" />;
+    if (rank === 1) return <Trophy size={16} className="text-[var(--brass-bright)]" />;
+    if (rank === 2) return <Medal size={16} className="text-[var(--ivory-dim)]" />;
+    if (rank === 3) return <Award size={16} className="text-[var(--brass-text)]" />;
     return <span className="text-xs text-[var(--ivory-muted)] w-4 text-center font-numeric">{rank}</span>;
   };
 
@@ -109,7 +109,7 @@ export default function Leaderboard() {
     <section className="panel min-h-80" aria-label={t('leaderboard.title')}>
       <EmptyState
         headingLevel={2}
-        icon={<Trophy className="w-8 h-8" />}
+        icon={<Trophy size={32} />}
         title={t('leaderboard.empty.title')}
         description={t('leaderboard.empty.description')}
         action={{
@@ -129,7 +129,7 @@ export default function Leaderboard() {
             {t('leaderboard.title')}
           </h2>
           <p className="mt-1 flex items-start gap-1.5 text-xs text-[var(--ivory-dim)]">
-            <Info className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+            <Info size={14} className="shrink-0 mt-0.5" />
             <span>{t('leaderboard.demoNotice')}</span>
           </p>
         </motion.div>

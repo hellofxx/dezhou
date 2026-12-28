@@ -1,34 +1,21 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import {
-  ArrowRight,
-  Target,
-  Calculator,
-  Gamepad2,
-  GraduationCap,
-  Library,
-  Zap,
-  Puzzle,
-  ClipboardList,
-  BarChart3,
-  BookOpen,
-  Settings,
-  type LucideIcon,
-} from 'lucide-react';
+import { Library, type LucideIcon } from 'lucide-react';
+import { ACTION_ICONS, MODULE_ICONS, NAV_ICONS } from '@/shared/constants/icons';
 import type { HelpArticle } from '../types';
 
 const ICON_MAP: Record<HelpArticle['icon'], LucideIcon> = {
-  'target': Target,
-  'calculator': Calculator,
-  'gamepad2': Gamepad2,
-  'graduation-cap': GraduationCap,
+  'target': MODULE_ICONS.range,
+  'calculator': MODULE_ICONS.odds,
+  'gamepad2': MODULE_ICONS.gto,
+  'graduation-cap': MODULE_ICONS.academy,
   'library': Library,
-  'zap': Zap,
-  'puzzle': Puzzle,
-  'clipboard-list': ClipboardList,
-  'bar-chart3': BarChart3,
-  'book-open': BookOpen,
-  'settings': Settings,
+  'zap': NAV_ICONS.quick,
+  'puzzle': MODULE_ICONS.puzzle,
+  'clipboard-list': MODULE_ICONS.handHistory,
+  'chart-column': NAV_ICONS.progress,
+  'book-open': NAV_ICONS.course,
+  'settings': NAV_ICONS.settings,
 };
 
 interface Props {
@@ -56,7 +43,7 @@ export default function ModuleEntryCard({ article }: Props) {
           {t(`help.${article.introKey}`)}
         </span>
       </span>
-      <ArrowRight className="w-3.5 h-3.5 text-[var(--ivory-muted)]" aria-hidden="true" />
+      <ACTION_ICONS.next size={14} className="text-[var(--ivory-muted)]" aria-hidden="true" />
     </Link>
   );
 }

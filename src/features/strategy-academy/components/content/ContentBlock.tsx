@@ -1,4 +1,4 @@
-import { AlertTriangle, KeyRound, Lightbulb } from 'lucide-react';
+import { TriangleAlert, KeyRound, Lightbulb } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { LessonSection } from '../../types';
 import { AsciiMonoText } from './FormulaBlock';
@@ -50,7 +50,7 @@ export function ContentBlock({ section, contentKey, headingLevel = 3 }: ContentB
     case 'highlight':
       return (
         <div className="rounded-lg border border-[var(--warning)]/30 bg-[var(--warning)]/10 p-4 flex items-start gap-3">
-          <AlertTriangle className="w-5 h-5 text-[var(--warning)] shrink-0 mt-0.5" />
+          <TriangleAlert size={20} className="text-[var(--warning)] shrink-0 mt-0.5" />
           <p className="content-copy">
             {resolvedContent}
           </p>

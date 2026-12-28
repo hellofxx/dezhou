@@ -82,9 +82,9 @@ export default function RelationBridgeDisclosure({
             className="inline-flex min-h-11 items-center gap-1.5 px-3 text-sm text-[var(--brass-text)]"
           >
             {expanded ? (
-              <ChevronUp className="h-4 w-4" aria-hidden="true" />
+              <ChevronUp size={16} aria-hidden="true" />
             ) : (
-              <ChevronDown className="h-4 w-4" aria-hidden="true" />
+              <ChevronDown size={16} aria-hidden="true" />
             )}
             <span>{t(expanded ? 'academy.relation.hideLinks' : 'academy.relation.showLinks')}</span>
           </Button>

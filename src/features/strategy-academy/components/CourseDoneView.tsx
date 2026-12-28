@@ -4,7 +4,7 @@
  * P2-01: 从 CourseView 抽取，用于收敛 done 阶段 JSX（约 84 行）。
  * 包含：成绩展示 + 来源感知返回/下一课按钮 + 理论推导回链 + 推荐下一步轨道卡列表。
  */
-import { AlertTriangle, CheckCircle2, Home, ArrowRight, RotateCcw, Trophy, Zap } from 'lucide-react';
+import { TriangleAlert, CircleCheck, House, ArrowRight, RotateCcw, Trophy, Zap } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/shared/components/ui/button';
 import { ACADEMY_MASTERY_THRESHOLDS, getMasteryState } from '@/shared/utils/academyMasteryScale';
@@ -82,12 +82,12 @@ export default function CourseDoneView({
   const isMastered = masteryState === 'mastered';
   const isRetake = attemptCount > 1;
   const OutcomeIcon = isDrill
-    ? CheckCircle2
+    ? CircleCheck
     : masteryState === 'mastered'
       ? Trophy
       : masteryState === 'passing'
-        ? CheckCircle2
-        : AlertTriangle;
+        ? CircleCheck
+        : TriangleAlert;
   const outcomeIconClass =
     masteryState === 'mastered'
       ? 'text-[var(--poker-success)]'
@@ -173,7 +173,8 @@ export default function CourseDoneView({
         {...(isDrill ? {} : { 'data-mastery-state': masteryState })}
       >
         <OutcomeIcon
-          className={`w-14 h-14 mx-auto mb-4 ${isDrill ? 'text-[var(--success)]' : outcomeIconClass}`}
+          size={48}
+          className={`mx-auto mb-4 ${isDrill ? 'text-[var(--success)]' : outcomeIconClass}`}
           aria-hidden="true"
         />
         {isDrill ? null : (
@@ -244,7 +245,7 @@ export default function CourseDoneView({
             onClick={onBack}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[var(--walnut-raised)] text-[var(--ivory)] hover:bg-[var(--walnut-raised)]/80 transition-colors text-sm"
           >
-            <Home className="w-4 h-4" />
+            <House size={16} />
             {backLabel}
           </Button>
           {hasPractice && (
@@ -252,7 +253,7 @@ export default function CourseDoneView({
               onClick={() => onRestart('practice')}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-[var(--brass-bright)]/50 text-[var(--brass-bright)] hover:bg-[var(--brass-bright)]/10 transition-colors text-sm"
             >
-              <Zap className="w-4 h-4" />
+              <Zap size={16} />
               {t('academy.courseView.restartPractice', { defaultValue: '重新实战' })}
             </Button>
           )}
@@ -265,7 +266,7 @@ export default function CourseDoneView({
                 : 'min-h-11'
             }
           >
-            <RotateCcw className="w-4 h-4" />
+            <RotateCcw size={16} />
             {t('academy.courseView.restartLesson', { defaultValue: '重学本课' })}
           </Button>
           {nextLesson && (
@@ -280,7 +281,7 @@ export default function CourseDoneView({
                   title: nextLesson.title,
                 })}
               </span>
-              <ArrowRight className="w-4 h-4 shrink-0" />
+              <ArrowRight size={16} className="shrink-0" />
             </Button>
           )}
         </div>
@@ -319,7 +320,7 @@ export default function CourseDoneView({
       {relatedTracks.length > 0 && (
         <div className="mt-8">
           <h3 className="font-display text-base text-[var(--ivory)] mb-4 flex items-center gap-2">
-            <ArrowRight className="w-4 h-4 text-[var(--brass-bright)]" />
+            <ArrowRight size={16} className="text-[var(--brass-bright)]" />
             {t('academy.courseView.recommendedNext', { defaultValue: '推荐下一步' })}
           </h3>
           <div className="grid gap-3">
@@ -360,7 +361,7 @@ export default function CourseDoneView({
                         </span>
                       </div>
                     </div>
-                    <ArrowRight className="w-4 h-4 text-[var(--ivory-muted)] group-hover:text-[var(--brass-bright)] transition-colors shrink-0 mt-1" />
+                    <ArrowRight size={16} className="text-[var(--ivory-muted)] group-hover:text-[var(--brass-bright)] transition-colors shrink-0 mt-1" />
                   </div>
                 </Button>
               );

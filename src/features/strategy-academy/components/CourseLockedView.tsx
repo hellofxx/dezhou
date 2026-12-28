@@ -1,6 +1,6 @@
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Lock, Home, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { Lock, House, ArrowRight, CircleCheck } from 'lucide-react';
 import { LEVEL_SUMMARIES as LEVELS } from '../utils/academyMeta';
 import { resolveLevelTitle } from '../utils/titleKeys';
 import { Button } from '@/shared/components/ui/button';
@@ -64,7 +64,7 @@ export function CourseLockedView({
 
   return (
     <div className="flex flex-col items-center justify-center h-full gap-4 px-6 py-12">
-      <Lock className="w-10 h-10 text-[var(--ivory-muted)]" />
+      <Lock size={40} className="text-[var(--ivory-muted)]" />
       <div className="text-center space-y-4">
         <p className="text-[var(--ivory)] font-display text-lg">
           {t('academy.courseView.lockedTitle', { defaultValue: '该课程尚未解锁' })}
@@ -113,7 +113,7 @@ export function CourseLockedView({
                       </div>
                       {isAllCompleted ? (
                         <span className="inline-flex items-center gap-1 text-xs text-[var(--success)] shrink-0">
-                          <CheckCircle2 className="w-3.5 h-3.5" />
+                          <CircleCheck size={14} />
                           {t('academy.courseView.completed', { defaultValue: '已完成' })}
                         </span>
                       ) : firstIncomplete ? (
@@ -123,7 +123,7 @@ export function CourseLockedView({
                           className="gap-1 shrink-0 px-3 py-1.5 text-xs"
                         >
                           {t('academy.courseView.goComplete', { defaultValue: '去完成' })}
-                          <ArrowRight className="w-3 h-3" />
+                          <ArrowRight size={12} />
                         </Button>
                       ) : null}
                     </div>
@@ -158,7 +158,7 @@ export function CourseLockedView({
                       className="gap-1 shrink-0 px-3 py-1.5 text-xs"
                     >
                       {t('academy.courseView.goComplete', { defaultValue: '去完成' })}
-                      <ArrowRight className="w-3 h-3" />
+                      <ArrowRight size={12} />
                     </Button>
                   </div>
                 )}
@@ -182,7 +182,7 @@ export function CourseLockedView({
                 <span className="text-xs text-[var(--ivory)] group-hover:text-[var(--brass-bright)] transition-colors">
                   {id}
                 </span>
-                <ArrowRight className="w-3.5 h-3.5 text-[var(--ivory-muted)] group-hover:text-[var(--brass-bright)] transition-colors ml-auto shrink-0" />
+                <ArrowRight size={14} className="text-[var(--ivory-muted)] group-hover:text-[var(--brass-bright)] transition-colors ml-auto shrink-0" />
               </Button>
             ))}
           </div>
@@ -193,7 +193,7 @@ export function CourseLockedView({
         onClick={onBack ?? (() => navigate('/academy'))}
         className="mt-2 min-h-11 gap-2 px-5 py-2"
       >
-        <Home className="w-4 h-4" />
+        <House size={16} />
         {backLabel ?? t('academy.courseView.backToAcademy', { defaultValue: '返回实战地图' })}
       </Button>
     </div>

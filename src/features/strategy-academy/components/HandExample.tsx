@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 // UI-01: 动效单源 — 统一使用 motion.ts 预设，禁止内联 duration/ease 字面量
 import { transitionStandard } from '@/shared/utils/motion';
 import { useTranslation } from 'react-i18next';
-import { CheckCircle2, XCircle, Lightbulb } from 'lucide-react';
+import { CircleCheck, CircleX, Lightbulb } from 'lucide-react';
 import type { HandExample as HandExampleType } from '../types';
 import { PokerCard } from '@/shared/components/poker/Card';
 import { PositionBadge } from '@/shared/components/poker/PositionBadge';
@@ -77,7 +77,7 @@ export function HandExampleComponent({
             className="w-10 h-10 rounded-full flex items-center justify-center text-lg shrink-0"
             style={{ backgroundColor: `color-mix(in srgb, ${resolvedOpponent.color} 13%, transparent)`, border: `2px solid ${resolvedOpponent.color}` }}
           >
-            <OpponentGlyph iconId={resolvedOpponent.iconId} size={18} />
+            <OpponentGlyph iconId={resolvedOpponent.iconId} size={20} />
           </div>
           <div className="flex-1 min-w-0">
             <div className="text-sm font-medium text-[var(--ivory)]">
@@ -204,7 +204,7 @@ export function HandExampleComponent({
         {/* Correct Decision */}
         <div className="rounded-lg border-l-4 border-[var(--success)] bg-[var(--success)]/5 p-4 overflow-hidden break-words">
           <div className="flex items-center gap-2 mb-3">
-            <CheckCircle2 className="w-4 h-4 text-[var(--success)]" />
+            <CircleCheck size={16} className="text-[var(--success)]" />
             <span className="text-sm font-semibold text-[var(--success)]">{t('academy.content.handExample.correctDecision')}</span>
           </div>
           <p className="text-sm font-bold text-[var(--ivory)] mb-2">
@@ -228,7 +228,7 @@ export function HandExampleComponent({
         {/* Common Mistake */}
         <div className="rounded-lg border-l-4 border-[var(--danger)] bg-[var(--danger)]/5 p-4 overflow-hidden break-words">
           <div className="flex items-center gap-2 mb-3">
-            <XCircle className="w-4 h-4 text-[var(--danger-text)]" />
+            <CircleX size={16} className="text-[var(--danger-text)]" />
             <span className="text-sm font-semibold text-[var(--danger-text)]">{t('academy.content.handExample.commonMistake')}</span>
           </div>
           <p className="text-sm font-bold text-[var(--ivory)] mb-2">
@@ -247,7 +247,7 @@ export function HandExampleComponent({
       {resolvedOpponent && (
         <div className="mt-1 pt-3 border-t border-[var(--walnut-border)]">
           <p className="text-xs text-[var(--ivory-dim)]">
-            <Lightbulb className="inline-block w-3.5 h-3.5 mr-1 -mt-0.5 text-[var(--brass-text)]" aria-hidden="true" />
+            <Lightbulb size={14} className="inline-block mr-1 -mt-0.5 text-[var(--brass-text)]" aria-hidden="true" />
             {t('academy.checkpoint.opponentHint', { shortName: resolvedOpponent.shortName, tip: resolvedOpponent.exploitableBy[0] })}
           </p>
         </div>

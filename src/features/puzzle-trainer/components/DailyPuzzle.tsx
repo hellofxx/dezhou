@@ -14,7 +14,7 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { BackLink } from '@/shared/components/layout/BackLink';
 import { motion } from 'framer-motion';
-import { CheckCircle2, Hash } from 'lucide-react';
+import { CircleCheck, Hash } from 'lucide-react';
 import { Progress } from '@/shared/components/ui/progress';
 import { PuzzleCard } from './PuzzleCard';
 import { PuzzleResult } from './PuzzleResult';
@@ -108,7 +108,7 @@ export default function DailyPuzzle() {
                 animate={{ opacity: 1, scale: 1 }}
                 className="daily-chip daily-chip--done"
               >
-                <CheckCircle2 className="w-3.5 h-3.5" />
+                <CircleCheck size={14} />
                 {t('puzzle.daily.alreadyCompletedShort')}
               </motion.span>
             )}
@@ -118,7 +118,7 @@ export default function DailyPuzzle() {
         {/* 进度条 + 连续答错降级提示 */}
         <div className="space-y-2">
           <div className="flex items-center gap-2 text-xs">
-            <Hash className="w-3.5 h-3.5 text-[var(--brass-bright)]" />
+            <Hash size={14} className="text-[var(--brass-bright)]" />
             <span className="font-numeric text-[var(--ivory-muted)]">
               {t('puzzle.card.progress', {
                 current: engine.state.currentIndex + 1,

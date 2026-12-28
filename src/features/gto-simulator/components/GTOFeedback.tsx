@@ -188,7 +188,7 @@ export function GTOFeedback({
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full"
             style={{ backgroundColor: `color-mix(in srgb, ${opponent.color} 19%, transparent)` }}
           >
-            <OpponentGlyph iconId={opponent.iconId} size={18} className="text-[var(--brass)]" />
+            <OpponentGlyph iconId={opponent.iconId} size={20} className="text-[var(--brass)]" />
           </span>
           <div className="flex-1">
             <span className="text-xs font-display font-semibold text-[var(--ivory)]">

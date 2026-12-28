@@ -7,7 +7,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, useId } from 'react'
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { RefreshCw, CheckCircle2, XCircle, Eye, ArrowRight, Trophy, BookOpen } from 'lucide-react';
+import { RefreshCw, CircleCheck, CircleX, Eye, ArrowRight, Trophy, BookOpen } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
@@ -208,7 +208,7 @@ export default function ReviewSession({ open, onOpenChange, initialItems, resume
         <DialogContent className="bg-[var(--felt)] border-[var(--walnut-border)] text-[var(--ivory)]">
           <DialogHeader>
             <DialogTitle className="text-[var(--ivory)] flex items-center gap-2">
-              <CheckCircle2 className="w-5 h-5 text-[var(--poker-success)]" />
+              <CircleCheck size={20} className="text-[var(--poker-success)]" />
               {t('review.empty.title', { defaultValue: '今日复习已完成 ✓' })}
             </DialogTitle>
             <DialogDescription className="text-[var(--ivory-muted)]">
@@ -237,7 +237,7 @@ export default function ReviewSession({ open, onOpenChange, initialItems, resume
         <DialogContent className="bg-[var(--felt)] border-[var(--walnut-border)] text-[var(--ivory)]">
           <DialogHeader>
             <DialogTitle className="text-[var(--ivory)] flex items-center gap-2 justify-center">
-              <Trophy className="w-6 h-6 text-[var(--brass-bright)]" />
+              <Trophy size={24} className="text-[var(--brass-bright)]" />
               {t('review.complete.title', { defaultValue: '今日复习已完成 ✓' })}
             </DialogTitle>
             <DialogDescription className="text-[var(--ivory-muted)] text-center">
@@ -289,7 +289,7 @@ export default function ReviewSession({ open, onOpenChange, initialItems, resume
       <DialogContent className="bg-[var(--felt)] border-[var(--walnut-border)] text-[var(--ivory)] max-w-lg">
         <DialogHeader>
           <DialogTitle className="text-[var(--ivory)] flex items-center gap-2">
-            <RefreshCw className="w-5 h-5 text-[var(--brass-bright)]" />
+            <RefreshCw size={20} className="text-[var(--brass-bright)]" />
             {t('review.title', { defaultValue: '今日复习' })}
             <span className="ml-1 px-2 py-0.5 text-xs font-medium rounded-full bg-[var(--brass)]/20 text-[var(--brass-bright)]">
               {currentIndex + 1} / {totalCount}
@@ -374,10 +374,10 @@ export default function ReviewSession({ open, onOpenChange, initialItems, resume
                       >
                         <span className="text-[var(--ivory)]">{t(opt.text ?? '', currentItem.metadata?.params ?? {})}</span>
                         {showFeedback && isCorrectOpt && (
-                          <CheckCircle2 className="w-4 h-4 text-[var(--poker-success)] shrink-0" />
+                          <CircleCheck size={16} className="text-[var(--poker-success)] shrink-0" />
                         )}
                         {showFeedback && isSelected && !isCorrectOpt && (
-                          <XCircle className="w-4 h-4 text-[var(--danger-text)] shrink-0" />
+                          <CircleX size={16} className="text-[var(--danger-text)] shrink-0" />
                         )}
                       </Button>
                     );
@@ -414,7 +414,7 @@ export default function ReviewSession({ open, onOpenChange, initialItems, resume
                       onClick={() => setShowAnswer(true)}
                       className="w-full px-3 py-2.5 rounded-md border border-[var(--walnut-border)] bg-[var(--walnut-raised)]/40 hover:bg-[var(--walnut-raised)]/70 text-sm text-[var(--ivory)] flex items-center justify-center gap-2 transition-all"
                     >
-                      <Eye className="w-4 h-4 text-[var(--brass-bright)]" />
+                      <Eye size={16} className="text-[var(--brass-bright)]" />
                       {t('review.showAnswer', { defaultValue: '显示答案' })}
                     </Button>
                   )}
@@ -426,14 +426,14 @@ export default function ReviewSession({ open, onOpenChange, initialItems, resume
                         onClick={() => handleSelfEval(false)}
                         className="px-3 py-2.5 rounded-md border border-[var(--poker-danger)]/40 bg-[var(--poker-danger-bg)] hover:bg-[var(--poker-danger)]/20 text-sm text-[var(--danger-text)] font-medium transition-all"
                       >
-                        <XCircle className="w-4 h-4 inline mr-1" />
+                        <CircleX size={16} className="inline mr-1" />
                         {t('review.forgot', { defaultValue: '不记得' })}
                       </Button>
                       <Button variant="bare"
                         onClick={() => handleSelfEval(true)}
                         className="px-3 py-2.5 rounded-md border border-[var(--poker-success)]/40 bg-[var(--poker-success-bg)] hover:bg-[var(--poker-success)]/20 text-sm text-[var(--poker-success)] font-medium transition-all"
                       >
-                        <CheckCircle2 className="w-4 h-4 inline mr-1" />
+                        <CircleCheck size={16} className="inline mr-1" />
                         {t('review.remembered', { defaultValue: '记得' })}
                       </Button>
                     </div>
@@ -458,7 +458,7 @@ export default function ReviewSession({ open, onOpenChange, initialItems, resume
                       onClick={() => setShowAnswer(true)}
                       className="w-full px-3 py-2.5 rounded-md border border-[var(--walnut-border)] bg-[var(--walnut-raised)]/40 hover:bg-[var(--walnut-raised)]/70 text-sm text-[var(--ivory)] flex items-center justify-center gap-2"
                     >
-                      <Eye className="w-4 h-4 text-[var(--brass-bright)]" />
+                      <Eye size={16} className="text-[var(--brass-bright)]" />
                       {t('review.showAnswer', { defaultValue: '显示答案' })}
                     </Button>
                   ) : (
@@ -482,7 +482,7 @@ export default function ReviewSession({ open, onOpenChange, initialItems, resume
             </AnimatePresence>
             {answers[currentIndex]?.isCorrect === false && (
               <div className="space-y-2 rounded-md border border-[var(--brass)]/25 bg-[var(--brass)]/10 p-3"><p role="status" className="text-xs leading-relaxed text-[var(--ivory-muted)]">{t('review.wrongFeedback')}</p>
-                <Button variant="outline" onClick={handleReviewSource} className="min-h-11 gap-2"><BookOpen className="w-4 h-4" />{t('review.reviewSource')}</Button>
+                <Button variant="outline" onClick={handleReviewSource} className="min-h-11 gap-2"><BookOpen size={16} />{t('review.reviewSource')}</Button>
               </div>)}
             {(hasAnswered || (showAnswer && answers.length > currentIndex)) && (
               <Button
@@ -492,7 +492,7 @@ export default function ReviewSession({ open, onOpenChange, initialItems, resume
                 {answers.length >= totalCount
                   ? t('review.finish', { defaultValue: '完成复习' })
                   : t('review.next', { defaultValue: '下一题' })}
-                <ArrowRight className="w-4 h-4 ml-1" />
+                <ArrowRight size={16} className="ml-1" />
               </Button>
             )}
           </div>

@@ -32,7 +32,7 @@ export default function CourseHubCatalog() {
                 FOCUS_RING,
               )}
             >
-              <Icon className="w-4 h-4 text-[var(--brass-text)]" aria-hidden="true" />
+              <Icon size={16} className="text-[var(--brass-text)]" aria-hidden="true" />
               {t(item.key)}
             </Link>
           );

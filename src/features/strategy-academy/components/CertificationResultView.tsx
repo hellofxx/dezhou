@@ -49,9 +49,9 @@ export function CertificationResultView({
         className="panel p-8 text-center"
       >
         {passed ? (
-          <Trophy size={52} className="mx-auto mb-4 text-[var(--brass-bright)]" aria-hidden="true" />
+          <Trophy size={48} className="mx-auto mb-4 text-[var(--brass-bright)]" aria-hidden="true" />
         ) : (
-          <BookOpen size={52} className="mx-auto mb-4 text-[var(--ivory-muted)]" aria-hidden="true" />
+          <BookOpen size={48} className="mx-auto mb-4 text-[var(--ivory-muted)]" aria-hidden="true" />
         )}
         <h2 className="font-display text-2xl text-[var(--ivory)] mb-2">
           {passed
@@ -110,7 +110,7 @@ export function CertificationResultView({
                     onClick={() => onOpenAnchor(anchor)}
                     className="inline-flex items-center gap-1.5 text-xs text-[var(--brass-bright)] hover:underline"
                   >
-                    <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                    <ArrowRight size={12} aria-hidden="true" />
                     {t('academy.levelCertification.theoryAnchorLink', {
                       id: anchor,
                       defaultValue: '理论章节 {{id}}',
@@ -131,7 +131,7 @@ export function CertificationResultView({
           </Button>
           {canRetry && (
             <Button variant="default" onClick={onRetry}>
-              <RotateCcw className="w-4 h-4" />
+              <RotateCcw size={16} />
               {t('academy.levelCertification.retry')}
             </Button>
           )}

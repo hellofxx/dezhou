@@ -41,9 +41,9 @@ export function LessonBookmarkButton({ lessonId, className }: LessonBookmarkButt
       )}
     >
       {bookmarked ? (
-        <BookmarkCheck className="w-4 h-4" aria-hidden="true" />
+        <BookmarkCheck size={16} aria-hidden="true" />
       ) : (
-        <Bookmark className="w-4 h-4" aria-hidden="true" />
+        <Bookmark size={16} aria-hidden="true" />
       )}
     </Button>
   );

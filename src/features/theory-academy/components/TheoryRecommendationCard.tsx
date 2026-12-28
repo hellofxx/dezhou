@@ -47,7 +47,7 @@ export function TheoryRecommendationCard({
       </SectionLabel>
       <div className="panel space-y-2">
         <div className="flex items-start gap-2">
-          <Compass className="w-4 h-4 text-[var(--brass-bright)] shrink-0 mt-0.5" aria-hidden="true" />
+          <Compass size={16} className="text-[var(--brass-bright)] shrink-0 mt-0.5" aria-hidden="true" />
           <div className="min-w-0">
             <p className="text-xs text-[var(--ivory)] leading-snug">
               {resolveChapterTitle(t, chapter)}
@@ -71,7 +71,7 @@ export function TheoryRecommendationCard({
           )}
         >
           {t('theory.recommendation.cta')}
-          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+          <ArrowRight size={14} aria-hidden="true" />
         </Link>
         <p className="text-[11px] text-[var(--ivory-dim)]">{resolveChapterSubtitle(t, chapter)}</p>
       </div>

@@ -44,7 +44,7 @@ export default function CourseLocalBranchCard({ summary }: { summary: LocalBranc
             </Link>
           ) : (
             <span className="inline-flex items-center gap-1 text-xs text-[var(--ivory-muted)]">
-              <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+              <Lock size={14} aria-hidden="true" />
               {t('academy.courseHub.localBranch.locked')}
             </span>
           )}

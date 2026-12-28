@@ -69,9 +69,9 @@ export function PuzzleCardFeedback({
         ) : (
           <>
             {record.isCorrect ? (
-              <CircleCheck className="w-4 h-4 text-[var(--success)]" aria-hidden />
+              <CircleCheck size={16} className="text-[var(--success)]" aria-hidden />
             ) : (
-              <CircleX className="w-4 h-4 text-[var(--clay-text)]" aria-hidden />
+              <CircleX size={16} className="text-[var(--clay-text)]" aria-hidden />
             )}
             <span
               className={cn(

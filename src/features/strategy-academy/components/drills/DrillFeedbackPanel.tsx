@@ -9,7 +9,7 @@
 // 归属：单模块（strategy-academy drills）消费，按 P3/P12 留在 feature 内，不进 shared。
 
 import type { ReactNode } from 'react';
-import { ArrowRight, CheckCircle2, XCircle } from 'lucide-react';
+import { ArrowRight, CircleCheck, CircleX } from 'lucide-react';
 import { Button } from '@/shared/components/ui/button';
 import { cn } from '@/shared/utils/cn';
 
@@ -55,14 +55,14 @@ export function DrillFeedbackPanel({
         <div className="flex items-center gap-2 mb-2">
           {isCorrect ? (
             <>
-              <CheckCircle2 className="w-4 h-4 text-[var(--success)]" aria-hidden="true" />
+              <CircleCheck size={16} className="text-[var(--success)]" aria-hidden="true" />
               {correctLabel ? (
                 <span className="text-sm font-bold text-[var(--success)]">{correctLabel}</span>
               ) : null}
             </>
           ) : (
             <>
-              <XCircle className="w-4 h-4 text-[var(--danger-text)]" aria-hidden="true" />
+              <CircleX size={16} className="text-[var(--danger-text)]" aria-hidden="true" />
               {wrongLabel ? (
                 <span className="text-sm font-bold text-[var(--danger-text)]">{wrongLabel}</span>
               ) : null}
@@ -78,7 +78,7 @@ export function DrillFeedbackPanel({
       <div className="flex justify-end mt-3">
         <Button variant="default" onClick={onNext}>
           {nextLabel}
-          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          <ArrowRight size={16} aria-hidden="true" />
         </Button>
       </div>
     </div>

@@ -139,7 +139,7 @@ export default function ActionBoard({
             <span className="flex items-center gap-2">
               {ActionIcon ? (
                 <span className="inline-flex" data-action-icon={actionIcon?.key}>
-                  <ActionIcon className="action-tile-icon w-3.5 h-3.5 shrink-0" aria-hidden />
+                  <ActionIcon size={14} className="action-tile-icon shrink-0" aria-hidden />
                 </span>
               ) : null}
               <span className="action-tile-gauge" aria-hidden>
@@ -155,12 +155,12 @@ export default function ActionBoard({
             {/* 揭示态标记：正确选项对号 ✓、选错的选项叉号 ✗ */}
             {showCorrect && (
               <span className="action-tile-mark" aria-hidden>
-                <Check className="w-3.5 h-3.5" />
+                <Check size={14} />
               </span>
             )}
             {showResult && !opt.isCorrect && (
               <span className="action-tile-mark action-tile-mark--wrong" aria-hidden>
-                <X className="w-3.5 h-3.5" />
+                <X size={14} />
               </span>
             )}
           </Button>

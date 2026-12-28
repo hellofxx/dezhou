@@ -45,7 +45,7 @@ export function EVCalculator() {
         <CardHeader className="flex flex-row items-center justify-between pb-2">
           <CardTitle className="text-base">{t('potOdds.ev.title')}</CardTitle>
           <Button variant="ghost" size="icon" onClick={resetEV} aria-label={t('common.ui.reset')} className="h-11 w-11 text-[var(--ivory-dim)]">
-            <RotateCcw className="w-4 h-4" />
+            <RotateCcw size={16} />
           </Button>
         </CardHeader>
         <CardContent className="space-y-5 pt-0">

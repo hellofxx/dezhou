@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BackLink } from '@/shared/components/layout/BackLink';
-import { Clock, HelpCircle, Zap } from 'lucide-react';
+import { Clock, CircleQuestionMark, Zap } from 'lucide-react';
 import type { Lesson, LevelSummary } from '../types';
 import {
   resolveLevelTitle,
@@ -122,17 +122,17 @@ export function CourseHeader({
         </div>
         <div className="flex items-center gap-3 text-xs text-[var(--ivory-muted)] shrink-0 pt-1">
           <span className="flex items-center gap-1">
-            <Clock className="w-3.5 h-3.5" />
+            <Clock size={14} />
             {lesson.duration}
           </span>
           {isDrill ? (
             <span className="flex items-center gap-1 text-[var(--brass-bright)]">
-              <Zap className="w-3.5 h-3.5" />
+              <Zap size={14} />
               Drill
             </span>
           ) : (
             <span className="flex items-center gap-1">
-              <HelpCircle className="w-3.5 h-3.5" />
+              <CircleQuestionMark size={14} />
               {t('academy.courseView.quizCount', {
                 defaultValue: '{{count}} 题',
                 count: lesson.quiz.length,

@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, Lock, Sparkles } from 'lucide-react';
+import { ArrowRight, CircleCheck, Lock, Sparkles } from 'lucide-react';
 import { transitionStandard } from '@/shared/utils/motion';
 import { SectionLabel } from '@/shared/components/layout/SectionLabel';
 import { FOCUS_RING } from '@/shared/components/ui/focusRing';
@@ -58,7 +58,7 @@ export function TheorySupplementalCard({
       <div className="panel space-y-2.5">
         <div className="flex items-start gap-2.5">
           <span className="w-7 h-7 rounded-md bg-[var(--walnut-raised)] flex items-center justify-center text-[var(--brass-bright)] shrink-0">
-            <Sparkles className="w-3.5 h-3.5" />
+            <Sparkles size={14} />
           </span>
           <p className="flex-1 text-xs text-[var(--ivory-muted)] leading-relaxed">
             {t('theory.supplemental.subtitle')}
@@ -79,7 +79,7 @@ export function TheorySupplementalCard({
 
         {allDone ? (
           <p className="inline-flex items-center gap-1.5 text-xs text-[var(--poker-success)]">
-            <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
+            <CircleCheck size={14} aria-hidden="true" />
             {t('theory.supplemental.allDone')}
           </p>
         ) : next ? (
@@ -89,11 +89,11 @@ export function TheorySupplementalCard({
             className={`inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-[var(--brass-bright)] hover:gap-2.5 transition-all rounded-sm ${FOCUS_RING}`}
           >
             {t('theory.supplemental.cta')}
-            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            <ArrowRight size={14} aria-hidden="true" />
           </Link>
         ) : (
           <p className="inline-flex items-center gap-1.5 text-xs text-[var(--ivory-dim)]">
-            <Lock className="w-3.5 h-3.5" aria-hidden="true" />
+            <Lock size={14} aria-hidden="true" />
             {t('theory.supplemental.lockedHint')}
           </p>
         )}

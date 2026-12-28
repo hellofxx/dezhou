@@ -51,7 +51,7 @@ export function GameStreakSection() {
   return (
     <SettingsSection
       id="game-streak"
-      icon={<Gamepad2 className="h-4 w-4" />}
+      icon={<Gamepad2 size={16} />}
       title={t('variant.title', { defaultValue: '游戏变体' })}
       hint={t('variant.switchHint')}
       summary={`${variantName} · ${t('streak.freeze.settingLabel', { defaultValue: '冻结卡' })} ×${streakFreezes}`}
@@ -64,7 +64,7 @@ export function GameStreakSection() {
           defaultValue: '今天没空训练？用 1 张冻结卡为今天请假，保住连续训练（每日限 1 张），当前剩余 {{count}} 张',
           count: streakFreezes,
         })}
-        icon={<Snowflake className="h-4 w-4 text-[var(--info)]" />}
+        icon={<Snowflake size={16} className="text-[var(--info)]" />}
       >
         <AnimatePresence>
           {freezeStatus && (
@@ -93,7 +93,7 @@ export function GameStreakSection() {
           disabled={freezeDisabled}
           className="gap-1"
         >
-          <Snowflake className="h-4 w-4" aria-hidden="true" />
+          <Snowflake size={16} aria-hidden="true" />
           {t('streak.freeze.useNow', { defaultValue: '使用冻结卡' })}
         </Button>
       </SettingRow>

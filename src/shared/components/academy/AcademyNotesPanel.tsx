@@ -64,7 +64,7 @@ export function AcademyNotesPanel({
   return (
     <section aria-label={labels.title} className={cn('panel space-y-2.5', className)}>
       <div className="flex items-center gap-2">
-        <NotebookPen className="w-4 h-4 text-[var(--brass-bright)] shrink-0" aria-hidden="true" />
+        <NotebookPen size={16} className="text-[var(--brass-bright)] shrink-0" aria-hidden="true" />
         <SectionLabel as="h2">{labels.title}</SectionLabel>
       </div>
 
@@ -91,7 +91,7 @@ export function AcademyNotesPanel({
               aria-label={labels.clear}
               className="inline-flex h-auto min-h-11 items-center justify-start gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-normal text-[var(--ivory-dim)] [&_svg]:size-3.5 hover:text-[var(--ivory)] hover:bg-[var(--walnut-raised)]/60 transition-colors"
             >
-              <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+              <Trash2 size={14} aria-hidden="true" />
               {labels.clear}
             </Button>
           ) : null}
@@ -102,7 +102,7 @@ export function AcademyNotesPanel({
             disabled={!canSave}
             className="inline-flex h-auto min-h-11 items-center justify-start gap-1.5 rounded-md px-3 py-1.5 text-xs [&_svg]:size-3.5 disabled:opacity-40 disabled:cursor-not-allowed"
           >
-            <Save className="w-3.5 h-3.5" aria-hidden="true" />
+            <Save size={14} aria-hidden="true" />
             {labels.save}
           </Button>
         </div>

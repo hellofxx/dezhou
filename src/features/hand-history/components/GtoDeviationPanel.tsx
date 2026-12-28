@@ -8,7 +8,7 @@ import {
   type DeviationResult,
   type DeviationSummary,
 } from '../utils/gtoDeviation';
-import { Target, TrendingDown, CheckCircle2, AlertTriangle, XCircle, Loader2 } from 'lucide-react';
+import { Target, TrendingDown, CircleCheck, TriangleAlert, CircleX, LoaderCircle } from 'lucide-react';
 
 interface GtoDeviationPanelProps {
   hand: HandHistory;
@@ -19,12 +19,12 @@ interface GtoDeviationPanelProps {
 // color/icon 保留本地（.grade-* 组件类与本地 lucide 图标显示需求不同）。
 import { GRADE_DISPLAY_CONFIG } from '@/shared/types/decisionFeedback';
 
-const GRADE_CONFIG: Record<string, { labelKey: string; color: string; icon: typeof CheckCircle2 }> = {
-  best:          { labelKey: GRADE_DISPLAY_CONFIG.best.titleKey,       color: 'text-[var(--sage-text)]',         icon: CheckCircle2 },
-  correct:       { labelKey: GRADE_DISPLAY_CONFIG.correct.titleKey,    color: 'text-[var(--sage-text)]',         icon: CheckCircle2 },
-  inaccuracy:    { labelKey: GRADE_DISPLAY_CONFIG.inaccuracy.titleKey, color: 'text-[var(--brass-bright)]', icon: AlertTriangle },
-  wrong:         { labelKey: GRADE_DISPLAY_CONFIG.wrong.titleKey,      color: 'text-[var(--clay-text)]',         icon: AlertTriangle },
-  blunder:       { labelKey: GRADE_DISPLAY_CONFIG.blunder.titleKey,    color: 'text-[var(--danger-text)]', icon: XCircle },
+const GRADE_CONFIG: Record<string, { labelKey: string; color: string; icon: typeof CircleCheck }> = {
+  best:          { labelKey: GRADE_DISPLAY_CONFIG.best.titleKey,       color: 'text-[var(--sage-text)]',         icon: CircleCheck },
+  correct:       { labelKey: GRADE_DISPLAY_CONFIG.correct.titleKey,    color: 'text-[var(--sage-text)]',         icon: CircleCheck },
+  inaccuracy:    { labelKey: GRADE_DISPLAY_CONFIG.inaccuracy.titleKey, color: 'text-[var(--brass-bright)]', icon: TriangleAlert },
+  wrong:         { labelKey: GRADE_DISPLAY_CONFIG.wrong.titleKey,      color: 'text-[var(--clay-text)]',         icon: TriangleAlert },
+  blunder:       { labelKey: GRADE_DISPLAY_CONFIG.blunder.titleKey,    color: 'text-[var(--danger-text)]', icon: CircleX },
 };
 
 const DEFAULT_GRADE = GRADE_CONFIG.best!;
@@ -83,7 +83,7 @@ export function GtoDeviationPanel({ hand, heroName }: GtoDeviationPanelProps) {
     return (
       <div className="p-3 rounded-xl border border-[var(--walnut-border)] bg-[var(--walnut-raised)]/20">
         <div className="flex items-center gap-2 text-xs text-[var(--ivory-muted)]">
-          <Loader2 size={13} className="animate-spin" />
+          <LoaderCircle size={14} className="animate-spin" />
           <span>
             {progress.total > 0
               ? t('handHistory.deviation.loadingWithProgress', { completed: progress.completed, total: progress.total })
@@ -136,7 +136,7 @@ export function GtoDeviationPanel({ hand, heroName }: GtoDeviationPanelProps) {
           role="status"
           className="flex items-start gap-2 px-2.5 py-2 rounded-lg bg-[var(--clay)]/8 border border-[var(--clay)]/20 text-xs text-[var(--ivory-dim)]"
         >
-          <AlertTriangle size={13} className="text-[var(--clay-text)] shrink-0" />
+          <TriangleAlert size={14} className="text-[var(--clay-text)] shrink-0" />
           <div className="space-y-1">
             <p className="font-semibold">{t('handHistory.deviation.unavailable.title')}</p>
             <p className="text-[var(--ivory-muted)]">{t('handHistory.deviation.unavailable.description')}</p>
@@ -156,7 +156,7 @@ export function GtoDeviationPanel({ hand, heroName }: GtoDeviationPanelProps) {
           {result.deviations.map((d, i) => {
             const available = d.available === true;
             const cfg = GRADE_CONFIG[d.grade] ?? DEFAULT_GRADE;
-            const Icon = available ? cfg.icon : AlertTriangle;
+            const Icon = available ? cfg.icon : TriangleAlert;
             const color = available ? cfg.color : 'text-[var(--ivory-muted)]';
             return (
               <div
@@ -190,7 +190,7 @@ export function GtoDeviationPanel({ hand, heroName }: GtoDeviationPanelProps) {
       {/* Overall assessment（仅可用决策且确有损失时） */}
       {hasAvailable && averageEvLoss > 0 && (
         <div className="flex items-center gap-2 px-2.5 py-2 rounded-lg bg-[var(--clay)]/8 border border-[var(--clay)]/20 text-xs text-[var(--ivory-dim)]">
-          <TrendingDown size={13} className="text-[var(--clay-text)] shrink-0" />
+          <TrendingDown size={14} className="text-[var(--clay-text)] shrink-0" />
           <span>
             {t('handHistory.deviation.avgLossPerHand', { evLoss: averageEvLoss })}
             {worstDecision && t('handHistory.deviation.worstOnStreet', { street: worstDecision.street })}

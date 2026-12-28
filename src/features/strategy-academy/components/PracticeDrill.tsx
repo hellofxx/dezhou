@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Trans, useTranslation } from 'react-i18next';
 import { t } from 'i18next';
-import { XCircle, ArrowRight, Zap, Keyboard } from 'lucide-react';
+import { CircleX, ArrowRight, Zap, Keyboard } from 'lucide-react';
 import type { PracticeDrill as PracticeDrillType, PracticeQuestion, PracticeOption, PracticeResult, PracticeAnswerDetail, QuestionDifficulty } from '../types';
 import { PokerCard } from '@/shared/components/poker/Card';
 import { PositionBadge } from '@/shared/components/poker/PositionBadge';
@@ -495,7 +495,7 @@ export function PracticeDrillComponent({ drill, lessonId, mode = 'normal', onCom
             exit={{ opacity: 0, y: -20 }}
             className="flex items-center gap-2 rounded-lg bg-[var(--walnut-raised)] border border-[var(--ivory-dim)]/20 px-4 py-2.5 text-xs text-[var(--ivory-muted)]"
           >
-            <Keyboard className="w-4 h-4 shrink-0" />
+            <Keyboard size={16} className="shrink-0" />
             <span>
               <Trans
                 i18nKey="academy.drill.shortcuts"
@@ -560,7 +560,7 @@ export function PracticeDrillComponent({ drill, lessonId, mode = 'normal', onCom
             {/* 压力模式标记 */}
             {isPressure && (
               <span className="inline-flex items-center gap-1 text-xs text-[var(--danger-text)] font-bold shrink-0">
-                <Zap className="w-3 h-3" /> {t('academy.drill.pressure')}
+                <Zap size={12} /> {t('academy.drill.pressure')}
               </span>
             )}
           </>
@@ -802,7 +802,7 @@ export function PracticeDrillComponent({ drill, lessonId, mode = 'normal', onCom
                 {/* P1E-13: 超时路径仅展示"系统代选"，本题计为答错（即使代选项正确）；不显示五级（超时无真实决策） */}
                 {isTimedOut ? (
                   <>
-                    <XCircle className="w-4 h-4 text-[var(--danger-text)] shrink-0" />
+                    <CircleX size={16} className="text-[var(--danger-text)] shrink-0" />
                     <span className="text-sm font-bold text-[var(--danger-text)]">
                       {t('academy.drill.timeoutPick', { action: selectedOption.action })}
                     </span>
@@ -886,7 +886,7 @@ export function PracticeDrillComponent({ drill, lessonId, mode = 'normal', onCom
               <Button variant="default" onClick={handleNext}>
                 {currentIndex + 1 >= totalQuestions ? t('academy.drill.viewScore') : t('academy.drill.nextQuestion')}
                 <span className="text-xs opacity-60">{t('academy.drill.spaceHint')}</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight size={16} />
               </Button>
             </div>
           </motion.div>

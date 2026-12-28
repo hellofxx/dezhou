@@ -31,7 +31,7 @@ export function LessonReviewMeta({ lessonId, sectionIndex, className }: LessonRe
       )}
     >
       <span className="inline-flex items-center gap-1.5">
-        <CalendarCheck className="h-3.5 w-3.5 text-[var(--brass-text)]" aria-hidden="true" />
+        <CalendarCheck size={14} className="text-[var(--brass-text)]" aria-hidden="true" />
         {t('academy.contentMeta.lastReviewed', { date: meta.lastReviewed })}
       </span>
       <StrategyContentIssueReport lessonId={lessonId} sectionIndex={sectionIndex} />

@@ -7,6 +7,7 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
+import { LucideProvider } from 'lucide-react';
 import { GradeIcon } from './GradeIcon';
 import {
   GRADE_DISPLAY_CONFIG,
@@ -59,13 +60,21 @@ describe('GradeIcon', () => {
     expect(element!.getAttribute('aria-label')).toBeNull();
   });
 
-  it('默认 20px、可覆盖尺寸，描边固定 1.75', () => {
-    render(<GradeIcon grade="best" />);
+  it('默认 20px、可覆盖尺寸，描边交由全局 LucideProvider 统一为 1.5', () => {
+    render(
+      <LucideProvider strokeWidth={1.5} color="currentColor">
+        <GradeIcon grade="best" />
+      </LucideProvider>,
+    );
     expect(svg()!.getAttribute('width')).toBe('20');
     expect(svg()!.getAttribute('height')).toBe('20');
-    expect(svg()!.getAttribute('stroke-width')).toBe('1.75');
+    expect(svg()!.getAttribute('stroke-width')).toBe('1.5');
 
-    render(<GradeIcon grade="best" size={32} />);
+    render(
+      <LucideProvider strokeWidth={1.5} color="currentColor">
+        <GradeIcon grade="best" size={32} />
+      </LucideProvider>,
+    );
     expect(svg()!.getAttribute('width')).toBe('32');
     expect(svg()!.getAttribute('height')).toBe('32');
   });

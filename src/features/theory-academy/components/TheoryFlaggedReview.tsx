@@ -63,7 +63,7 @@ export default function TheoryFlaggedReview() {
           aria-label={t('theory.flagged.backAria')}
           className={`inline-flex min-h-11 items-center gap-1.5 px-2 rounded text-xs text-[var(--ivory-muted)] hover:text-[var(--ivory)] transition-colors ${FOCUS_RING}`}
         >
-          <ArrowLeft className="w-3.5 h-3.5" />
+          <ArrowLeft size={14} />
           {t('nav.backToTheoryMap')}
         </Button>
 
@@ -86,7 +86,7 @@ export default function TheoryFlaggedReview() {
           </div>
         ) : entries.length === 0 ? (
           <EmptyState
-            icon={<Flag className="w-6 h-6" />}
+            icon={<Flag size={24} />}
             title={t('theory.flagged.emptyTitle')}
             description={t('theory.flagged.emptyDescription')}
             action={{ label: t('theory.flagged.emptyCta'), onClick: () => navigate('/theory') }}
@@ -144,7 +144,7 @@ function FlaggedRow({
           className={`inline-flex min-h-11 items-center gap-1.5 px-3 rounded-lg border border-[var(--walnut-border)] text-xs font-semibold text-[var(--brass-bright)] hover:border-[var(--brass)]/50 hover:bg-[var(--felt-raised)]/40 transition-colors ${FOCUS_RING}`}
         >
           {t('theory.flagged.gotoChapter')}
-          <ArrowRight className="w-3.5 h-3.5" />
+          <ArrowRight size={14} />
         </Link>
         <Button variant="bare"
           onClick={() => onUnflag(entry.questionId)}
@@ -156,7 +156,7 @@ function FlaggedRow({
             FOCUS_RING,
           )}
         >
-          <FlagOff className="w-3.5 h-3.5" />
+          <FlagOff size={14} />
           {t('theory.flagged.unflag')}
         </Button>
       </div>
@@ -175,7 +175,7 @@ function SrsStatus({ entry }: { entry: FlaggedReviewEntry }) {
   return (
     <p className="inline-flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[var(--poker-frost)]">
       <span className="inline-flex items-center gap-1.5">
-        <CalendarClock className="w-3.5 h-3.5 shrink-0" />
+        <CalendarClock size={14} className="shrink-0" />
         {t('theory.flagged.srsInQueue')}
       </span>
       {entry.lastReviewedAt !== undefined ? (

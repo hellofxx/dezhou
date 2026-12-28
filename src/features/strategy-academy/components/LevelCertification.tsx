@@ -112,7 +112,7 @@ export default function LevelCertification() {
   if (variantLocked || lessonsLocked) {
     return (
       <div className="flex flex-col items-center justify-center h-full gap-4 px-6 text-center">
-        <Lock className="w-8 h-8 text-[var(--ivory-muted)]" aria-hidden="true" />
+        <Lock size={32} className="text-[var(--ivory-muted)]" aria-hidden="true" />
         <p className="text-sm text-[var(--ivory-dim)] max-w-md">
           {variantLocked
             ? t('academy.levelCertification.variantLocked', {
@@ -291,7 +291,7 @@ export default function LevelCertification() {
               {currentIndex < allQuestions.length - 1
                 ? t('academy.quiz.next')
                 : t('academy.quiz.viewResult')}
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight size={16} />
             </Button>
           </div>
         )}

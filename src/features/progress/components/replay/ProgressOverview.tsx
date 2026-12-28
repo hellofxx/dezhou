@@ -152,7 +152,7 @@ export default function ProgressOverview({
           >
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-lg bg-[var(--brass)]/10 flex items-center justify-center shrink-0">
-                <Target className="w-5 h-5 text-[var(--brass-text)]" aria-hidden="true" />
+                <Target size={20} className="text-[var(--brass-text)]" aria-hidden="true" />
               </div>
               <div className="flex-1 min-w-0">
                 <div className="text-sm font-semibold text-[var(--ivory)]">
@@ -162,7 +162,7 @@ export default function ProgressOverview({
                   {t('progress.moduleEntry.rangeDesc')}
                 </div>
               </div>
-              <ArrowRight className="w-4 h-4 text-[var(--ivory-dim)]" aria-hidden="true" />
+              <ArrowRight size={16} className="text-[var(--ivory-dim)]" aria-hidden="true" />
             </div>
           </Button>
           <Button variant="bare"
@@ -172,7 +172,7 @@ export default function ProgressOverview({
           >
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-lg bg-[var(--ivory-dim)]/10 flex items-center justify-center shrink-0">
-                <Gamepad2 className="w-5 h-5 text-[var(--ivory-muted)]" aria-hidden="true" />
+                <Gamepad2 size={20} className="text-[var(--ivory-muted)]" aria-hidden="true" />
               </div>
               <div className="flex-1 min-w-0">
                 <div className="text-sm font-semibold text-[var(--ivory)]">
@@ -182,7 +182,7 @@ export default function ProgressOverview({
                   {t('progress.moduleEntry.gtoDesc')}
                 </div>
               </div>
-              <ArrowRight className="w-4 h-4 text-[var(--ivory-dim)]" aria-hidden="true" />
+              <ArrowRight size={16} className="text-[var(--ivory-dim)]" aria-hidden="true" />
             </div>
           </Button>
         </div>
@@ -217,7 +217,7 @@ export default function ProgressOverview({
             <span className="font-numeric text-sm text-[var(--brass-bright)]">
               {unlockedAchievements.length}/{ACHIEVEMENTS.length}
             </span>
-            <ArrowRight className="w-4 h-4 text-[var(--ivory-muted)]" aria-hidden="true" />
+            <ArrowRight size={16} className="text-[var(--ivory-muted)]" aria-hidden="true" />
           </div>
         </Button>
       </div>

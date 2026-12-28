@@ -16,7 +16,7 @@ export default function WelcomeStep() {
 
   return (
     <div className="flex flex-col items-center justify-center min-h-full px-6 py-10 max-w-3xl mx-auto">
-      <Spade size={44} strokeWidth={1.5} className="mb-4 text-[var(--brass-bright)]" aria-hidden="true" />
+      <Spade size={48} className="mb-4 text-[var(--brass-bright)]" aria-hidden="true" />
       <h2 className="font-display text-3xl md:text-4xl text-[var(--ivory)] text-center mb-3">
         {t('onboarding.welcome.valueProp')}
       </h2>

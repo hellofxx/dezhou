@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { AlertTriangle, ArrowLeft, CheckCircle2, ClipboardCheck, Trophy } from 'lucide-react';
+import { TriangleAlert, ArrowLeft, CircleCheck, ClipboardCheck, Trophy } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { FOCUS_RING } from '@/shared/components/ui/focusRing';
@@ -56,7 +56,7 @@ export function TheoryChapterDone({
   const isMastered = masteryState === 'mastered';
   const isRetake = attemptCount > 1;
   const OutcomeIcon =
-    masteryState === 'mastered' ? Trophy : masteryState === 'passing' ? CheckCircle2 : AlertTriangle;
+    masteryState === 'mastered' ? Trophy : masteryState === 'passing' ? CircleCheck : TriangleAlert;
   const outcomeIconClass =
     masteryState === 'mastered'
       ? 'text-[var(--poker-success)]'
@@ -163,7 +163,7 @@ export function TheoryChapterDone({
             onClick={onBackToChapters}
             className={`inline-flex min-h-11 items-center justify-center sm:justify-start gap-2 px-4 py-2 rounded-lg bg-[var(--walnut-raised)] text-[var(--ivory)] text-sm hover:bg-[var(--walnut-raised)]/80 transition-colors ${FOCUS_RING}`}
           >
-            <ArrowLeft className="w-4 h-4" />
+            <ArrowLeft size={16} />
             {backLabel ?? t('theory.chapterView.backToChapters')}
           </Button>
         </div>
@@ -194,7 +194,7 @@ export function TheoryChapterDone({
             to={`/theory/checkpoint/${level.id}`}
             className={`inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-[var(--poker-info)] hover:underline rounded ${FOCUS_RING}`}
           >
-            <ClipboardCheck className="w-3.5 h-3.5" aria-hidden="true" />
+            <ClipboardCheck size={14} aria-hidden="true" />
             {t('theory.level.checkpointEntry')}
           </Link>
         </div>

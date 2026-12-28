@@ -47,7 +47,7 @@ export default function PlacementResultView({
     >
       <div className="flex items-center gap-3">
         <div className="w-11 h-11 rounded-lg bg-[var(--brass)]/10 flex items-center justify-center shrink-0">
-          <Compass className="w-5 h-5 text-[var(--brass-text)]" />
+          <Compass size={20} className="text-[var(--brass-text)]" />
         </div>
         <div>
           <h2 className="font-display text-xl text-[var(--ivory)]">
@@ -108,7 +108,7 @@ export default function PlacementResultView({
 
       <div className="rounded-lg border border-[var(--brass)]/30 bg-[var(--walnut-raised)] p-4 space-y-2 text-xs text-[var(--ivory-muted)]">
         <p className="flex items-start gap-1.5">
-          <ShieldCheck className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[var(--brass-text)]" />
+          <ShieldCheck size={14} className="shrink-0 mt-0.5 text-[var(--brass-text)]" />
           <span>
             {t('academy.placement.page.result.creditNoteDesc', {
               defaultValue:
@@ -117,7 +117,7 @@ export default function PlacementResultView({
           </span>
         </p>
         <p className="flex items-start gap-1.5">
-          <Lock className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[var(--brass-text)]" />
+          <Lock size={14} className="shrink-0 mt-0.5 text-[var(--brass-text)]" />
           <span>
             {t('academy.placement.page.result.noL5', {
               defaultValue: 'L5 及以上不参与免修，仍需实际完成对应课时。',
@@ -125,7 +125,7 @@ export default function PlacementResultView({
           </span>
         </p>
         <p className="flex items-start gap-1.5">
-          <Info className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[var(--brass-text)]" />
+          <Info size={14} className="shrink-0 mt-0.5 text-[var(--brass-text)]" />
           <span>
             {t('academy.placement.page.result.retestHint', {
               defaultValue: '重测只取更高结果，不会降级。',
@@ -136,7 +136,7 @@ export default function PlacementResultView({
 
       <div className="flex flex-wrap items-center gap-3">
         <Button variant="secondary" onClick={onRetest} className="min-h-11 gap-2">
-          <RotateCcw className="w-4 h-4" />
+          <RotateCcw size={16} />
           {t('academy.placement.page.retest', { defaultValue: '重新测评' })}
         </Button>
         <Button type="button" onClick={onBack} className="min-h-11 gap-2">

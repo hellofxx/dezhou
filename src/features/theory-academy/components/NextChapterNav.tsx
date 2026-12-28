@@ -36,7 +36,7 @@ export function NextChapterNav({
   if (!unlocked) {
     return (
       <span className="inline-flex min-h-11 items-center gap-1.5 px-4 py-2.5 text-xs text-[var(--ivory-muted)]">
-        <Lock className="w-3.5 h-3.5 shrink-0" />
+        <Lock size={14} className="shrink-0" />
         {t('theory.bridge.lockedHint', { title: resolveChapterTitle(t, nextChapter) })}
       </span>
     );
@@ -49,7 +49,7 @@ export function NextChapterNav({
       className="min-h-11 whitespace-normal"
     >
       {t('theory.bridge.nextChapterLabel', { title: resolveChapterTitle(t, nextChapter) })}
-      <ArrowRight className="w-4 h-4" />
+      <ArrowRight size={16} />
     </Button>
   );
 }

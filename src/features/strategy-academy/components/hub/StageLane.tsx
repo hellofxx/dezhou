@@ -96,7 +96,7 @@ function PracticeRelations({
                     className="inline-flex min-h-11 items-center gap-1 text-[11px] text-[var(--ivory-muted)]"
                   >
                     {title}
-                    <Lock className="h-3 w-3 shrink-0" aria-hidden="true" />
+                    <Lock size={12} className="shrink-0" aria-hidden="true" />
                     <span className="sr-only">{t('academy.relation.unlockHint')}</span>
                   </span>
                 ) : (
@@ -166,7 +166,7 @@ function ChapterExits({
                 className="inline-flex min-h-11 items-center gap-1 text-[11px] text-[var(--ivory-muted)]"
               >
                 {title}
-                <Lock className="h-3 w-3 shrink-0" aria-hidden="true" />
+                <Lock size={12} className="shrink-0" aria-hidden="true" />
                 <span className="sr-only">{t('academy.relation.unlockHint')}</span>
               </span>
             ) : (
@@ -246,7 +246,7 @@ export default function StageLane({
                   >
                     <span className="inline-flex min-w-0 max-w-full items-center gap-1.5">
                       <span className="truncate">{labels[id] ?? id}</span>
-                      <Lock className="h-3 w-3 shrink-0" aria-hidden="true" />
+                      <Lock size={12} className="shrink-0" aria-hidden="true" />
                       <span className="sr-only">{lockedText}</span>
                     </span>
                   </span>
@@ -308,7 +308,7 @@ export default function StageLane({
               className={cn('mt-2 inline-flex min-h-11 min-w-11 items-center justify-center gap-1 px-2 text-xs text-[var(--ivory-muted)] hover:text-[var(--brass-bright)]', FOCUS_RING)}
             >
               {expanded ? t('academy.courseHub.lanes.collapse') : t('academy.courseHub.lanes.viewAll')}
-              <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', expanded && 'rotate-180')} aria-hidden="true" />
+              <ChevronDown size={14} className={cn('transition-transform', expanded && 'rotate-180')} aria-hidden="true" />
             </Button>
           ) : null}
         </>

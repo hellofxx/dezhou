@@ -57,7 +57,7 @@ export function TheoryStudyTools() {
             onClick={() => setMode(toolMode)}
             className={`inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-[var(--walnut-border)] bg-[var(--walnut-raised)]/50 px-3 text-xs text-[var(--ivory-dim)] hover:text-[var(--ivory)] hover:border-[var(--brass)]/50 transition-colors ${FOCUS_RING}`}
           >
-            <Icon className="w-3.5 h-3.5 text-[var(--brass-bright)]" aria-hidden="true" />
+            <Icon size={14} className="text-[var(--brass-bright)]" aria-hidden="true" />
             {label}
           </Button>
         ))}

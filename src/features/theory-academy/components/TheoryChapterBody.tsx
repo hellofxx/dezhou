@@ -116,7 +116,7 @@ export function TheoryChapterBody({
               <span className="min-w-0 flex-1 truncate font-display text-sm text-[var(--ivory-dim)]">
                 {t(theoryContentKey(chapter.id, head.rawIndex), { defaultValue: head.section.content })}
               </span>
-              <ChevronDown className="h-4 w-4 shrink-0 text-[var(--ivory-muted)]" aria-hidden="true" />
+              <ChevronDown size={16} className="shrink-0 text-[var(--ivory-muted)]" aria-hidden="true" />
             </Button>
           );
         })}
@@ -129,7 +129,7 @@ export function TheoryChapterBody({
               onClick={() => setRevealedCount((count) => Math.min(count + 1, groups.length))}
             >
               {t('theory.chapterView.continueNext')}
-              <ArrowRight className="h-3.5 w-3.5" />
+              <ArrowRight size={14} />
             </Button>
             <Button variant="quiet" size="sm" className="min-h-11" onClick={() => setRevealedCount(groups.length)}>
               {t('theory.chapterView.expandAll')}
@@ -153,7 +153,7 @@ export function TheoryChapterBody({
             onClick={onBackToChapters}
             className={`inline-flex min-h-11 items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[var(--walnut-raised)] text-[var(--ivory)] text-sm hover:bg-[var(--walnut-raised)]/80 transition-colors ${FOCUS_RING}`}
           >
-            <ArrowLeft className="w-4 h-4" />
+            <ArrowLeft size={16} />
             {backLabel ?? t('theory.chapterView.backToChapters')}
           </Button>
           <div className="flex flex-wrap items-center gap-3">
@@ -176,7 +176,7 @@ export function TheoryChapterBody({
           <AcademyStickyCta>
             <Button variant="default" onClick={onStartQuiz} className="min-h-11 w-full md:w-auto">
               {t('theory.chapterView.startQuiz')}
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight size={16} />
             </Button>
           </AcademyStickyCta>
         </div>

@@ -20,9 +20,9 @@ export function AppearanceSection() {
     system: t('settings.themeSystem', { defaultValue: '跟随系统' }),
   };
   const themeOptions: SegmentOption<Theme>[] = [
-    { value: 'dark', label: <><Moon className="h-3.5 w-3.5" aria-hidden="true" />{themeLabels.dark}</> },
-    { value: 'light', label: <><Sun className="h-3.5 w-3.5" aria-hidden="true" />{themeLabels.light}</> },
-    { value: 'system', label: <><Monitor className="h-3.5 w-3.5" aria-hidden="true" />{themeLabels.system}</> },
+    { value: 'dark', label: <><Moon size={14} aria-hidden="true" />{themeLabels.dark}</> },
+    { value: 'light', label: <><Sun size={14} aria-hidden="true" />{themeLabels.light}</> },
+    { value: 'system', label: <><Monitor size={14} aria-hidden="true" />{themeLabels.system}</> },
   ];
   const languageLabels: Record<Language, string> = {
     zh: t('settings.languageZh', { defaultValue: '中文' }),
@@ -39,7 +39,7 @@ export function AppearanceSection() {
     <SettingsSection
       id="appearance"
       defaultOpen
-      icon={<Palette className="h-4 w-4" />}
+      icon={<Palette size={16} />}
       title={t('settings.appearance', { defaultValue: '外观' })}
       hint={t('settings.appearanceHint', { defaultValue: '主题与界面语言' })}
       summary={`${themeLabels[settings.theme]} · ${languageName}`}
@@ -59,7 +59,7 @@ export function AppearanceSection() {
       <SettingRow
         label={t('settings.languageLabel', { defaultValue: '语言' })}
         description={t('settings.languageHint', { defaultValue: '界面语言，切换后立即生效' })}
-        icon={<Languages className="h-4 w-4" />}
+        icon={<Languages size={16} />}
       >
         <SegmentedControl
           value={settings.language}

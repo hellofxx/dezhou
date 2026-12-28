@@ -47,8 +47,8 @@ export function AcademySearchShell({
   return (
     <section aria-label={accessibleName} className="space-y-4">
       <div className="relative">
-        <Search
-          className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--ivory-muted)]"
+        <Search size={16}
+          className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--ivory-muted)]"
           aria-hidden="true"
         />
         <Input
@@ -82,8 +82,8 @@ export function AcademySearchShell({
                   {resultAriaLabel ? (
                     <span className="sr-only">{resultAriaLabel(item)} · </span>
                   ) : null}
-                  <BookOpen
-                    className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--brass-bright)]"
+                  <BookOpen size={14}
+                    className="mt-0.5 shrink-0 text-[var(--brass-bright)]"
                     aria-hidden="true"
                   />
                   <span className="min-w-0">
@@ -104,7 +104,7 @@ export function AcademySearchShell({
       {showEmptyState ? (
         <div role="status" className="space-y-1">
           <p className="inline-flex items-center gap-1.5 text-xs text-[var(--ivory-dim)]">
-            <FileSearch className="h-3.5 w-3.5" aria-hidden="true" />
+            <FileSearch size={14} aria-hidden="true" />
             {emptyTitle}
           </p>
           {emptyHint ? (

@@ -9,7 +9,7 @@
 
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { HelpCircle, Settings } from 'lucide-react';
+import { CircleQuestionMark, Settings } from 'lucide-react';
 import { cn } from '@/shared/utils/cn';
 import { Button } from '@/shared/components/ui/button';
 
@@ -39,7 +39,7 @@ export default function HeaderQuickActions() {
 
   const actions: HeaderAction[] = [
     { key: 'settings', label: t('nav.settings'), path: '/settings', icon: <Settings size={16} />, visibility: 'always' },
-    { key: 'help', label: t('nav.help'), path: '/help', icon: <HelpCircle size={16} />, visibility: 'mobile' },
+    { key: 'help', label: t('nav.help'), path: '/help', icon: <CircleQuestionMark size={16} />, visibility: 'mobile' },
   ];
 
   return (

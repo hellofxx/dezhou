@@ -10,7 +10,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/shared/components/ui/select';
-import { HelpCircle, Zap, Clock, Hash, Lock } from 'lucide-react';
+import { CircleQuestionMark, Zap, Clock, Hash, Lock } from 'lucide-react';
 import { useProgressState } from '@/features/progress/api';
 import { useDebugModeStore } from '@/shared/stores/debugMode';
 import { getPositionsForPlayerCount } from '@/shared/types/position';
@@ -124,7 +124,7 @@ export function QuizConfig({
       <Card className="w-full max-w-md bg-[var(--surface)] border-[var(--surface-raised)]">
         <CardHeader className="text-center">
           <div className="mx-auto mb-2 w-12 h-12 rounded-xl bg-[var(--brass)]/10 flex items-center justify-center">
-            <HelpCircle className="w-6 h-6 text-[var(--brass-text)]" />
+            <CircleQuestionMark size={24} className="text-[var(--brass-text)]" />
           </div>
           <CardTitle className="text-xl">{t('rangeTrainer.config.title')}</CardTitle>
           <CardDescription>
@@ -133,7 +133,7 @@ export function QuizConfig({
         </CardHeader>
         <CardContent className="space-y-5">
           {/* 位置选择（P1A-05：锁定位置禁用 + 阈值提示） */}
-          <ConfigField icon={<Zap className="w-4 h-4" />} label={t('rangeTrainer.config.position')} value={position} onChange={(v) => onPositionChange(v as Position)}>
+          <ConfigField icon={<Zap size={16} />} label={t('rangeTrainer.config.position')} value={position} onChange={(v) => onPositionChange(v as Position)}>
             {positionOptions.map((pos) => {
               const unlocked = isUnlocked(pos);
               const threshold = POSITION_UNLOCK_THRESHOLDS[pos];
@@ -146,7 +146,7 @@ export function QuizConfig({
                   title={unlocked ? pos : lockHint}
                 >
                   <span className="inline-flex items-center gap-1.5">
-                    {!unlocked && <Lock className="w-3 h-3" />}
+                    {!unlocked && <Lock size={12} />}
                     {pos}
                     {!unlocked && (
                       <span className="text-xs opacity-70">{lockHint}</span>
@@ -158,7 +158,7 @@ export function QuizConfig({
           </ConfigField>
 
           {/* 动作类型（P1A-01/P1A-10：仅列出当前位置实际存在题库的动作） */}
-          <ConfigField icon={<Zap className="w-4 h-4" />} label={t('rangeTrainer.config.actionType')} value={actionType} onChange={onActionTypeChange}>
+          <ConfigField icon={<Zap size={16} />} label={t('rangeTrainer.config.actionType')} value={actionType} onChange={onActionTypeChange}>
             {actionOptions.map((at) => (
               <SelectItem key={at.value} value={at.value}>
                 {at.label}
@@ -166,7 +166,7 @@ export function QuizConfig({
             ))}
           </ConfigField>
 
-          <ConfigField icon={<Clock className="w-4 h-4" />} label={t('rangeTrainer.config.timeLimit')} value={String(timeLimit)} onChange={(v) => onTimeLimitChange(Number(v))}>
+          <ConfigField icon={<Clock size={16} />} label={t('rangeTrainer.config.timeLimit')} value={String(timeLimit)} onChange={(v) => onTimeLimitChange(Number(v))}>
             {TIME_OPTIONS.map((opt) => (
               <SelectItem key={opt.value} value={opt.value}>
                 {opt.value === '0' ? t('rangeTrainer.config.timeUnlimited') : t('rangeTrainer.config.timeSeconds', { count: Number(opt.value) })}
@@ -174,7 +174,7 @@ export function QuizConfig({
             ))}
           </ConfigField>
 
-          <ConfigField icon={<Hash className="w-4 h-4" />} label={t('rangeTrainer.config.questionCount')} value={String(questionCount)} onChange={(v) => onQuestionCountChange(Number(v))}>
+          <ConfigField icon={<Hash size={16} />} label={t('rangeTrainer.config.questionCount')} value={String(questionCount)} onChange={(v) => onQuestionCountChange(Number(v))}>
             {QUESTION_COUNT_OPTIONS.map((opt) => (
               <SelectItem key={opt.value} value={opt.value}>
                 {t('rangeTrainer.config.questionUnit', { count: Number(opt.value) })}

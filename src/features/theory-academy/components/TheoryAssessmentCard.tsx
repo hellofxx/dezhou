@@ -41,22 +41,22 @@ export function TheoryAssessmentCard({ levelId }: TheoryAssessmentCardProps) {
       <div className="panel divide-y divide-[var(--walnut-border)]/60">
         <Link to={PLACEMENT_ROUTE} className={ROW_CLASS}>
           <span className="w-7 h-7 rounded-md bg-[var(--walnut-raised)] flex items-center justify-center text-[var(--brass-bright)] shrink-0">
-            <Compass className="w-3.5 h-3.5" aria-hidden="true" />
+            <Compass size={14} aria-hidden="true" />
           </span>
           <span className="flex-1">{t('nav.theoryPlacement')}</span>
-          <ChevronRight
-            className="w-3.5 h-3.5 text-[var(--ivory-dim)] group-hover:text-[var(--brass-bright)] transition-colors shrink-0"
+          <ChevronRight size={14}
+            className="text-[var(--ivory-dim)] group-hover:text-[var(--brass-bright)] transition-colors shrink-0"
             aria-hidden="true"
           />
         </Link>
         {levelId ? (
           <Link to={`/theory/checkpoint/${levelId}`} className={ROW_CLASS}>
             <span className="w-7 h-7 rounded-md bg-[var(--walnut-raised)] flex items-center justify-center text-[var(--brass-bright)] shrink-0">
-              <ClipboardCheck className="w-3.5 h-3.5" aria-hidden="true" />
+              <ClipboardCheck size={14} aria-hidden="true" />
             </span>
             <span className="flex-1">{t('nav.theoryCheckpoint')}</span>
-            <ChevronRight
-              className="w-3.5 h-3.5 text-[var(--ivory-dim)] group-hover:text-[var(--brass-bright)] transition-colors shrink-0"
+            <ChevronRight size={14}
+              className="text-[var(--ivory-dim)] group-hover:text-[var(--brass-bright)] transition-colors shrink-0"
               aria-hidden="true"
             />
           </Link>

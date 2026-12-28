@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { MotionConfig } from 'framer-motion';
+import { LucideProvider } from 'lucide-react';
 import i18n from '@/i18n/config';
 import { progressCommands } from '@/features/progress/api';
 
@@ -26,5 +27,12 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
   // globals.css 的 prefers-reduced-motion 兜底只压 CSS transition/animation，
   // 压不住 framer-motion 写入的 inline transform，需在此声明式接管
-  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
+  // 图标描边全局单源：DESIGN.md §7 规定 1.5px（Lucide 默认 2px，经 Provider 统一覆盖）
+  return (
+    <LucideProvider strokeWidth={1.5} color="currentColor">
+      <MotionConfig reducedMotion="user">
+        {children}
+      </MotionConfig>
+    </LucideProvider>
+  );
 }

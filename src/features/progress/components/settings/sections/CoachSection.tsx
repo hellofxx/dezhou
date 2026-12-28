@@ -21,7 +21,7 @@ export function CoachSection() {
   return (
     <SettingsSection
       id="coach"
-      icon={<GraduationCap className="h-4 w-4" />}
+      icon={<GraduationCap size={16} />}
       title={t('mentor.settings.title')}
       hint={t('mentor.settings.hint')}
       summary={summary}

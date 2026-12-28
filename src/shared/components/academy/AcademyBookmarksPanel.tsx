@@ -62,7 +62,7 @@ export function AcademyBookmarksPanel({
         className="panel"
       >
         <div className="flex items-center gap-2 mb-2">
-          <BookmarkCheck className="w-3.5 h-3.5 text-[var(--brass-bright)]" aria-hidden="true" />
+          <BookmarkCheck size={14} className="text-[var(--brass-bright)]" aria-hidden="true" />
           <SectionLabel as="h2" count={count}>
             {labels.title}
           </SectionLabel>
@@ -79,8 +79,8 @@ export function AcademyBookmarksPanel({
                   onClick={() => onNavigate(item.route)}
                   className="inline-flex h-auto min-h-11 max-w-[240px] items-center justify-start gap-1.5 rounded-full border border-[var(--walnut-border)] bg-[var(--walnut-raised)]/60 px-3 py-0 text-xs font-normal text-[var(--ivory)] [&_svg]:size-3 transition-colors hover:border-[var(--brass)]/50 hover:bg-[var(--walnut-raised)]/60"
                 >
-                  <Bookmark
-                    className="w-3 h-3 text-[var(--brass-bright)] shrink-0"
+                  <Bookmark size={12}
+                    className="text-[var(--brass-bright)] shrink-0"
                     aria-hidden="true"
                   />
                   <span className="truncate">{item.title}</span>
@@ -96,7 +96,7 @@ export function AcademyBookmarksPanel({
   return (
     <section aria-label={accessibleName} className="panel space-y-2">
       <div className="flex items-center gap-2">
-        <BookmarkCheck className="w-4 h-4 text-[var(--brass-bright)] shrink-0" aria-hidden="true" />
+        <BookmarkCheck size={16} className="text-[var(--brass-bright)] shrink-0" aria-hidden="true" />
         <SectionLabel as="h2" count={count}>
           {labels.title}
         </SectionLabel>
@@ -114,13 +114,13 @@ export function AcademyBookmarksPanel({
                 onClick={() => onNavigate(item.route)}
                 className="flex h-auto min-h-11 flex-1 min-w-0 items-center justify-start gap-2 rounded-md px-1.5 py-0 text-left text-xs font-normal text-[var(--ivory-dim)] [&_svg]:size-3.5 hover:bg-[var(--felt-raised)]/40 hover:text-[var(--ivory)] transition-colors"
               >
-                <Bookmark
-                  className="w-3.5 h-3.5 text-[var(--brass-bright)] shrink-0"
+                <Bookmark size={14}
+                  className="text-[var(--brass-bright)] shrink-0"
                   aria-hidden="true"
                 />
                 <span className="truncate">{item.title}</span>
-                <ChevronRight
-                  className="w-3.5 h-3.5 ml-auto shrink-0 text-[var(--ivory-dim)]"
+                <ChevronRight size={14}
+                  className="ml-auto shrink-0 text-[var(--ivory-dim)]"
                   aria-hidden="true"
                 />
               </Button>
@@ -135,7 +135,7 @@ export function AcademyBookmarksPanel({
                     'text-[var(--ivory-muted)] hover:bg-transparent hover:text-[var(--poker-terra-bright)] transition-colors',
                   )}
                 >
-                  <BookmarkX className="w-4 h-4" aria-hidden="true" />
+                  <BookmarkX size={16} aria-hidden="true" />
                 </Button>
               ) : null}
             </li>

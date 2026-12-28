@@ -29,7 +29,7 @@ export function DiagramBlock({ section, contentKey }: SectionBlockProps) {
   return (
     <div className="rounded-lg bg-[var(--felt-deep)] border border-[var(--walnut-border)] p-4">
       <div className="flex items-start gap-3">
-        <Table2 className="w-5 h-5 text-[var(--brass-bright)] shrink-0 mt-0.5" />
+        <Table2 size={20} className="text-[var(--brass-bright)] shrink-0 mt-0.5" />
         <div className="min-w-0 flex-1">
           {hasTable ? (
             <div className="overflow-x-auto">
@@ -82,7 +82,7 @@ export function HandExampleBlock({ section, contentKey }: SectionBlockProps) {
   const text = content || scenario || t('academy.content.handExampleFallback');
   return (
     <div className="rounded-lg bg-[var(--felt-deep)] border border-[var(--walnut-border)] p-4 flex items-start gap-3">
-      <Hand className="w-5 h-5 text-[var(--brass-bright)] shrink-0 mt-0.5" />
+      <Hand size={20} className="text-[var(--brass-bright)] shrink-0 mt-0.5" />
       <p className="content-copy">{text}</p>
     </div>
   );

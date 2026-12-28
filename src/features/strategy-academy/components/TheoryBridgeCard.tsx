@@ -62,7 +62,7 @@ export function TheoryBridgeCard({
     <AcademyBridgeCard
       title={title ?? t('academy.theoryBridge.title')}
       subtitle={emptyMessage ? `${baseSubtitle} ${emptyMessage}` : baseSubtitle}
-      icon={<BookOpen className="w-4 h-4" />}
+      icon={<BookOpen size={16} />}
       items={resolvedItems}
       onNavigate={onNavigate}
     />

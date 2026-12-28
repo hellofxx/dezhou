@@ -84,7 +84,7 @@ export function RangeSelector({
                 )}
                 onClick={() => !disabled && onPositionChange(pos)}
               >
-                {!unlocked && !hasPreset && <Lock className="w-3 h-3 mr-1" />}
+                {!unlocked && !hasPreset && <Lock size={12} className="mr-1" />}
                 {pos}
               </Button>
             );

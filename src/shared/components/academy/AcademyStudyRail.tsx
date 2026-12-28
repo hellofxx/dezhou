@@ -8,7 +8,7 @@
  */
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { CheckCircle2 } from 'lucide-react';
+import { CircleCheck } from 'lucide-react';
 import { cn } from '@/shared/utils/cn';
 import { FOCUS_RING } from '@/shared/components/ui/focusRing';
 import { ProgressBar } from '@/shared/components/data-display/ProgressBar';
@@ -89,7 +89,7 @@ export function AcademyStudyRail({
               >
                 <span className="w-4 shrink-0 text-center" aria-hidden="true">
                   {item.done ? (
-                    <CheckCircle2 className="mx-auto h-3.5 w-3.5 text-[var(--poker-success)]" />
+                    <CircleCheck size={14} className="mx-auto text-[var(--poker-success)]" />
                   ) : (
                     <span className="font-numeric text-[11px]">{item.orderLabel}</span>
                   )}

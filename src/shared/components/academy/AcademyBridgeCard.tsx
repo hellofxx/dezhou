@@ -63,7 +63,7 @@ export function AcademyBridgeCard({
     >
       <div className="flex items-center gap-2">
         <span className="shrink-0 text-[var(--brass-bright)]" aria-hidden="true">
-          {icon ?? <Swords className="w-4 h-4" />}
+          {icon ?? <Swords size={16} />}
         </span>
         <h3 className="font-display text-[16px] text-[var(--ivory)]">{title}</h3>
       </div>
@@ -107,7 +107,7 @@ export function AcademyBridgeCard({
                       <span className="mt-1 block text-xs leading-relaxed">{item.disabledReason}</span>
                     ) : null}
                   </span>
-                  <Lock className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                  <Lock size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
                 </div>
               ) : (
                 <Button
@@ -124,8 +124,8 @@ export function AcademyBridgeCard({
                     </span>
                   ) : null}
                   <span className="flex min-w-0 flex-1 items-start gap-1.5">{content}</span>
-                  <ChevronRight
-                    className="mt-0.5 w-4 h-4 shrink-0 text-[var(--ivory-muted)]"
+                  <ChevronRight size={16}
+                    className="mt-0.5 shrink-0 text-[var(--ivory-muted)]"
                     aria-hidden="true"
                   />
                 </Button>
@@ -147,7 +147,7 @@ export function AcademyBridgeCard({
           )}
         >
           <span className="shrink-0" aria-hidden="true">
-            {ctaIcon ?? <ArrowRight className="w-4 h-4" />}
+            {ctaIcon ?? <ArrowRight size={16} />}
           </span>
           <span className="min-w-0 truncate">{cta.label}</span>
         </Button>

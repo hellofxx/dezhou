@@ -194,8 +194,8 @@ export default function PlacementTestPage() {
                     className={`flex items-center justify-between gap-2 w-full min-h-11 px-4 py-2.5 rounded-lg border text-left text-sm text-[var(--ivory)] transition-colors ${stateClass}`}
                   >
                     <span>{option}</span>
-                    {revealed && isAnswer ? <Check className="w-4 h-4 shrink-0 text-[var(--success)]" /> : null}
-                    {revealed && !isAnswer && isPicked ? <X className="w-4 h-4 shrink-0 text-[var(--danger-text)]" /> : null}
+                    {revealed && isAnswer ? <Check size={16} className="shrink-0 text-[var(--success)]" /> : null}
+                    {revealed && !isAnswer && isPicked ? <X size={16} className="shrink-0 text-[var(--danger-text)]" /> : null}
                   </Button>
                 </li>
               );
@@ -248,7 +248,7 @@ export default function PlacementTestPage() {
       >
         <div className="flex items-center gap-3">
           <div className="w-12 h-12 rounded-lg bg-[var(--brass)]/10 flex items-center justify-center shrink-0">
-            <Compass className="w-6 h-6 text-[var(--brass-text)]" />
+            <Compass size={24} className="text-[var(--brass-text)]" />
           </div>
           <div>
             <h2 className="font-display text-2xl text-[var(--ivory)]">

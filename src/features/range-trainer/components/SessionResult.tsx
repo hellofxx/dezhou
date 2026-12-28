@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import type { TrainingResult } from '@/shared/types/common';
 import { ResultSlip } from '@/shared/components/feedback/ResultSlip';
 import type { ResultTone } from '@/shared/components/feedback/ResultHeader';
-import { AlertTriangle, Check, Clock, Home, RotateCcw, Target, X } from 'lucide-react';
+import { TriangleAlert, Check, Clock, House, RotateCcw, Target, X } from 'lucide-react';
 
 interface SessionResultProps {
   result: TrainingResult;
@@ -76,21 +76,21 @@ export function SessionResult({ result, onRetry, onBackToHome }: SessionResultPr
       tone={tone}
       ring={<AccuracyRing percent={accuracyPercent} color={color} />}
       metrics={[
-        { label: t('rangeTrainer.result.total'), value: `${result.totalQuestions}`, icon: <Target className="w-4 h-4" /> },
-        { label: t('rangeTrainer.result.correct'), value: `${result.correctAnswers}`, icon: <Check className="w-4 h-4" />, accent: 'success' },
+        { label: t('rangeTrainer.result.total'), value: `${result.totalQuestions}`, icon: <Target size={16} /> },
+        { label: t('rangeTrainer.result.correct'), value: `${result.correctAnswers}`, icon: <Check size={16} />, accent: 'success' },
         {
           label: t('rangeTrainer.result.wrong'),
           value: `${result.totalQuestions - result.correctAnswers}`,
-          icon: <X className="w-4 h-4" />,
+          icon: <X size={16} />,
         },
-        { label: t('rangeTrainer.result.avgTime'), value: `${avgTimeSec}s`, icon: <Clock className="w-4 h-4" /> },
+        { label: t('rangeTrainer.result.avgTime'), value: `${avgTimeSec}s`, icon: <Clock size={16} /> },
       ]}
       detail={
         <div className="space-y-3">
           {weakHands.length > 0 ? (
             <section className="rounded-lg border border-[var(--paper-rule)] bg-[var(--paper-raised)] p-4">
               <h3 className="m-0 mb-2 flex items-center gap-2 font-display text-[15px] text-[var(--ivory)]">
-                <AlertTriangle className="h-4 w-4 text-[var(--brass-text)]" aria-hidden="true" />
+                <TriangleAlert size={16} className="text-[var(--brass-text)]" aria-hidden="true" />
                 {t('rangeTrainer.result.weakHands')}
               </h3>
               <div className="flex flex-wrap gap-2">
@@ -143,8 +143,8 @@ export function SessionResult({ result, onRetry, onBackToHome }: SessionResultPr
         </div>
       }
       actions={[
-        { label: t('rangeTrainer.result.retry'), onClick: onRetry, variant: 'primary', icon: <RotateCcw className="w-4 h-4" /> },
-        { label: t('rangeTrainer.result.backHome'), onClick: onBackToHome, variant: 'outline', icon: <Home className="w-4 h-4" /> },
+        { label: t('rangeTrainer.result.retry'), onClick: onRetry, variant: 'primary', icon: <RotateCcw size={16} /> },
+        { label: t('rangeTrainer.result.backHome'), onClick: onBackToHome, variant: 'outline', icon: <House size={16} /> },
       ]}
     />
   );

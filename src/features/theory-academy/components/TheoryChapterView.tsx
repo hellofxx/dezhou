@@ -199,7 +199,7 @@ export default function TheoryChapterView() {
           aria-label={t(back.labelKey)}
           className={`inline-flex min-h-11 items-center gap-1.5 px-2 rounded text-xs text-[var(--ivory-muted)] hover:text-[var(--ivory)] transition-colors ${FOCUS_RING}`}
         >
-          <ArrowLeft className="w-3.5 h-3.5" />
+          <ArrowLeft size={14} />
           {t(back.labelKey)} · {level.icon} {resolveTheoryLevelTitle(t, level)}
         </Button>
 
@@ -245,7 +245,7 @@ export default function TheoryChapterView() {
                   to={`/theory/checkpoint/${level.id}`}
                   className={`inline-flex min-h-11 items-center gap-1.5 text-[var(--poker-info)] hover:underline rounded ${FOCUS_RING}`}
                 >
-                  <ClipboardCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                  <ClipboardCheck size={14} aria-hidden="true" />
                   {t('theory.level.checkpointEntry')}
                 </Link>
               ) : null}
@@ -254,7 +254,7 @@ export default function TheoryChapterView() {
                   to="/theory/placement"
                   className={`inline-flex min-h-11 items-center gap-1.5 text-[var(--ivory-muted)] hover:text-[var(--ivory)] hover:underline rounded ${FOCUS_RING}`}
                 >
-                  <Compass className="w-3.5 h-3.5" aria-hidden="true" />
+                  <Compass size={14} aria-hidden="true" />
                   {t('theory.placement.title')}
                 </Link>
               ) : null}

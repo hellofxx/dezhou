@@ -123,7 +123,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
     id: 'progress',
     titleKey: 'articles.progress.title',
     introKey: 'articles.progress.intro',
-    icon: 'bar-chart3',
+    icon: 'chart-column',
     accent: 'info',
     sections: [
       { type: 'paragraph', key: 'articles.progress.s0' },

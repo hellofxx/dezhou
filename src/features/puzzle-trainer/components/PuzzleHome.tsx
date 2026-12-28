@@ -37,7 +37,7 @@ export default function PuzzleHome() {
   const firstTheme = PUZZLE_THEMES[0];
   const themeDrillBody = (
     <>
-      <span className="puzzle-mode-icon"><Library className="w-5 h-5" /></span>
+      <span className="puzzle-mode-icon"><Library size={20} /></span>
       <div className="puzzle-name">{t('puzzle.themeDrillTitle')}</div>
       <div className="puzzle-desc flex-1">{t('puzzle.themeDrillDesc')}</div>
       <div className="puzzle-meta">
@@ -72,14 +72,14 @@ export default function PuzzleHome() {
                 to="/puzzle/rush?duration=3"
                 className="flex flex-1 flex-col after:absolute after:inset-0"
               >
-                <span className="puzzle-mode-icon"><Zap className="w-5 h-5" /></span>
+                <span className="puzzle-mode-icon"><Zap size={20} /></span>
                 <div className="puzzle-name">{t('puzzle.rushTitle')}</div>
                 <div className="puzzle-desc flex-1">{t('puzzle.rushDesc')}</div>
               </Link>
               <div className="puzzle-meta">
                 {rushBest && (
                   <span>
-                    <Trophy className="w-3 h-3" aria-hidden />
+                    <Trophy size={12} aria-hidden />
                     {t('puzzle.home.bestRecord', { score: rushBest.bestScore })}
                   </span>
                 )}
@@ -107,7 +107,7 @@ export default function PuzzleHome() {
               className={`puzzle-card h-full flex flex-col ${isTodayCompleted ? '' : 'daily'}`}
               data-badge={t('puzzle.home.todayBadge')}
             >
-              <span className="puzzle-mode-icon"><CalendarDays className="w-5 h-5" /></span>
+              <span className="puzzle-mode-icon"><CalendarDays size={20} /></span>
               <div className="puzzle-name">{t('puzzle.dailyTitle')}</div>
               <div className="puzzle-desc flex-1">{t('puzzle.dailyDesc')}</div>
               <div className="puzzle-meta">
@@ -115,7 +115,7 @@ export default function PuzzleHome() {
                 {isTodayCompleted && <span className="text-[var(--poker-success)]">✓</span>}
                 {dailyBest && (
                   <span>
-                    <Target className="w-3 h-3" aria-hidden />
+                    <Target size={12} aria-hidden />
                     {Math.round(dailyBest.bestAccuracy * 100)}%
                   </span>
                 )}
@@ -184,7 +184,8 @@ export default function PuzzleHome() {
                       >
                         <div className="flex items-start gap-2 mb-2">
                           <ThemeIcon
-                            className="size-4.5 shrink-0 mt-0.5 text-[var(--brass-bright)]"
+                            size={20}
+                            className="shrink-0 mt-0.5 text-[var(--brass-bright)]"
                             aria-hidden
                           />
                           <div className="flex-1 min-w-0">
@@ -206,7 +207,7 @@ export default function PuzzleHome() {
                         </div>
                         {best && (
                           <div className="theme-score mt-1 text-[11px] flex items-center gap-1">
-                            <ChevronRight className="w-3 h-3" />
+                            <ChevronRight size={12} />
                             {t('puzzle.home.bestAccuracyShort', { percent: Math.round(best.bestAccuracy * 100) })}
                           </div>
                         )}

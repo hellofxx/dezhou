@@ -1,17 +1,8 @@
 import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import {
-  Target,
-  Calculator,
-  Gamepad2,
-  GraduationCap,
-  Puzzle,
-  ClipboardList,
-  ArrowRight,
-  Pin,
-} from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
+import { ArrowRight, Pin, type LucideIcon } from 'lucide-react';
+import { MODULE_ICONS } from '@/shared/constants/icons';
 import { useProgressStore } from '../../store';
 import type { DailyRecommendation } from '../../utils/dailyTrainingPlan';
 import { resolveRecommendationText } from '../../utils/recommendationText';
@@ -34,7 +25,7 @@ const MODULES: ModuleEntry[] = [
   {
     id: 'range-trainer',
     route: MODULE_PRACTICE_ROUTES['range-trainer'],
-    icon: Target,
+    icon: MODULE_ICONS.range,
     labelKey: 'nav.rangeTrainer',
     descKey: 'dashboard.trainingGrounds.rangeDesc',
     textureClass: 'module-texture-range',
@@ -43,7 +34,7 @@ const MODULES: ModuleEntry[] = [
   {
     id: 'pot-odds',
     route: MODULE_PRACTICE_ROUTES['pot-odds'],
-    icon: Calculator,
+    icon: MODULE_ICONS.odds,
     labelKey: 'nav.potOdds',
     descKey: 'dashboard.trainingGrounds.oddsDesc',
     textureClass: 'module-texture-pot-odds',
@@ -52,7 +43,7 @@ const MODULES: ModuleEntry[] = [
   {
     id: 'gto-simulator',
     route: MODULE_PRACTICE_ROUTES['gto-simulator'],
-    icon: Gamepad2,
+    icon: MODULE_ICONS.gto,
     labelKey: 'nav.gtoSimulator',
     descKey: 'dashboard.trainingGrounds.gtoDesc',
     textureClass: 'module-texture-gto',
@@ -61,7 +52,7 @@ const MODULES: ModuleEntry[] = [
   {
     id: 'strategy-academy',
     route: '/lesson',
-    icon: GraduationCap,
+    icon: MODULE_ICONS.academy,
     labelKey: 'nav.course',
     descKey: 'dashboard.trainingGrounds.academyDesc',
     textureClass: 'module-texture-strategy',
@@ -70,7 +61,7 @@ const MODULES: ModuleEntry[] = [
   {
     id: 'puzzle-trainer',
     route: MODULE_PRACTICE_ROUTES['puzzle-trainer'],
-    icon: Puzzle,
+    icon: MODULE_ICONS.puzzle,
     labelKey: 'nav.puzzle',
     descKey: 'dashboard.trainingGrounds.puzzleDesc',
     textureClass: 'module-texture-puzzle',
@@ -79,7 +70,7 @@ const MODULES: ModuleEntry[] = [
   {
     id: 'hand-history',
     route: '/hand-history',
-    icon: ClipboardList,
+    icon: MODULE_ICONS.handHistory,
     labelKey: 'nav.handHistory',
     descKey: 'dashboard.trainingGrounds.reviewDesc',
     textureClass: 'module-texture-hand-history',
@@ -145,7 +136,7 @@ export default function ModuleGrid() {
             >
               {/* §13.5.1 微纹理图标方块 */}
               <div className={`module-icon ${m.textureClass}`}>
-                <Icon className="w-5 h-5" style={{ color: m.iconColor }} />
+                <Icon size={20} style={{ color: m.iconColor }} />
               </div>
               <div className="flex-1 min-w-0 text-left">
                 <div className="text-[13px] font-semibold text-[var(--ivory)]">{t(m.labelKey)}</div>
@@ -153,7 +144,7 @@ export default function ModuleGrid() {
                   {t(m.descKey)}
                 </div>
               </div>
-              <ArrowRight className="w-3.5 h-3.5 text-[var(--ivory-muted)]" />
+              <ArrowRight size={14} className="text-[var(--ivory-muted)]" />
 
               {/* §13.5.2 最近训练标记（右下角；从未训练不显示） */}
               {lastLabel !== null && (
@@ -173,7 +164,7 @@ export default function ModuleGrid() {
                 isFocused ? 'text-[var(--brass-text)]' : 'text-[var(--ivory-muted)] hover:text-[var(--ivory)]'
               }`}
             >
-              <Pin className="w-3.5 h-3.5" aria-hidden="true" />
+              <Pin size={14} aria-hidden="true" />
             </Button>
           </div>
         );
@@ -224,7 +215,7 @@ export function NewbiePathCard({
         className="mt-4 inline-flex items-center gap-2 rounded-md border border-[var(--brass-dark)] bg-gradient-to-b from-[var(--brass-bright)] to-[var(--brass)] px-4 py-2 text-xs font-semibold text-[var(--stable-ink)] transition-all hover:brightness-110"
       >
         {t('dashboard.progressive.newbieCta')}
-        <ArrowRight className="w-3.5 h-3.5" />
+        <ArrowRight size={14} />
       </Button>
     </div>
   );

@@ -32,18 +32,18 @@ export default function AcademyAssessmentCard({ level }: AcademyAssessmentCardPr
           {
             to: `/academy/checkpoint/${level}`,
             label: t('academy.checkpointHome.title'),
-            icon: <ClipboardCheck className="h-4 w-4" />,
+            icon: <ClipboardCheck size={16} />,
           },
           {
             to: `/academy/certification/${level}`,
             label: t('nav.academyCertification'),
-            icon: <ShieldCheck className="h-4 w-4" />,
+            icon: <ShieldCheck size={16} />,
           },
         ]),
     {
       to: '/academy/placement',
       label: t('nav.academyPlacement'),
-      icon: <Compass className="h-4 w-4" />,
+      icon: <Compass size={16} />,
     },
   ];
 

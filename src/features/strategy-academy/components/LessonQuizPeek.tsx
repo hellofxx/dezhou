@@ -31,7 +31,7 @@ export function LessonQuizPeek({ lesson }: { lesson: Lesson }) {
           FOCUS_RING,
         )}
       >
-        <BookMarked className="h-3.5 w-3.5" aria-hidden="true" />
+        <BookMarked size={14} aria-hidden="true" />
         {t('academy.courseView.glossaryEntry')}
       </Link>
     </div>

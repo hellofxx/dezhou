@@ -40,7 +40,7 @@ export function TheoryReferenceBlock({ section, contentKey }: TheoryReferenceBlo
   return (
     <div className="rounded-lg border border-[var(--info)]/30 bg-[var(--info)]/10 p-4">
       <div className="flex items-start gap-3">
-        <ExternalLink className="w-5 h-5 text-[var(--info)] shrink-0 mt-0.5" />
+        <ExternalLink size={20} className="text-[var(--info)] shrink-0 mt-0.5" />
         <div className="min-w-0 flex-1">
           <div className="mb-1.5">
             {href ? (
@@ -50,7 +50,7 @@ export function TheoryReferenceBlock({ section, contentKey }: TheoryReferenceBlo
                 className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--info)] underline decoration-dotted underline-offset-4 hover:text-[var(--ivory)] transition-colors"
               >
                 {t('academy.content.theoryReference')}
-                <ExternalLink className="w-3 h-3" />
+                <ExternalLink size={12} />
               </Link>
             ) : (
               <p className="text-xs font-semibold text-[var(--info)]">{t('academy.content.theoryReference')}</p>

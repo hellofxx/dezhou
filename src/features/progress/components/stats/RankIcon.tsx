@@ -32,7 +32,6 @@ export function RankIcon({ name, size = 16, className }: RankIconProps) {
   return (
     <Icon
       size={size}
-      strokeWidth={1.75}
       className={cn('shrink-0', className)}
       aria-hidden="true"
     />

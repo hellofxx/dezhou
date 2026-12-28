@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { BookMarked, Clock, HelpCircle } from 'lucide-react';
+import { BookMarked, Clock, CircleQuestionMark } from 'lucide-react';
 import { cn } from '@/shared/utils/cn';
 import { FOCUS_RING } from '@/shared/components/ui/focusRing';
 import { AcademyStudyRail } from '@/shared/components/academy';
@@ -61,11 +61,11 @@ export function CourseStudyRail({ lesson, levelEntry, completedLessons }: Course
     >
       <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[var(--walnut-border)]/60 pt-2 text-[11px] text-[var(--ivory-muted)]">
         <span className="inline-flex items-center gap-1 font-numeric">
-          <Clock className="h-3 w-3" aria-hidden="true" />
+          <Clock size={12} aria-hidden="true" />
           {lesson.duration}
         </span>
         <span className="inline-flex items-center gap-1">
-          <HelpCircle className="h-3 w-3" aria-hidden="true" />
+          <CircleQuestionMark size={12} aria-hidden="true" />
           {t('academy.courseView.quizCount', { count: lesson.quiz.length })}
         </span>
       </div>
@@ -79,7 +79,7 @@ export function CourseStudyRail({ lesson, levelEntry, completedLessons }: Course
           FOCUS_RING,
         )}
       >
-        <BookMarked className="h-3.5 w-3.5 shrink-0 text-[var(--brass-text)]" aria-hidden="true" />
+        <BookMarked size={14} className="shrink-0 text-[var(--brass-text)]" aria-hidden="true" />
         {t('academy.courseView.glossaryEntry')}
       </Link>
     </AcademyStudyRail>

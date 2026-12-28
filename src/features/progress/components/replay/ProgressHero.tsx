@@ -28,7 +28,7 @@ export default function ProgressHero({ summary }: ProgressHeroProps) {
       <div className="rp-body">
         <div className="rp-plaque">
           {hasEloData ? (
-            <span className="rp-plaque-icon" aria-hidden><RankIcon name={rank.name} size={22} /></span>
+            <span className="rp-plaque-icon" aria-hidden><RankIcon name={rank.name} size={24} /></span>
           ) : null}
           <span className="rp-plaque-name">
             {hasEloData ? t(`progress.rank.${rank.name}.name`) : t('progress.variant.uncalibrated')}
@@ -38,24 +38,24 @@ export default function ProgressHero({ summary }: ProgressHeroProps) {
         </div>
         <div className="rp-metrics">
           <RpMetric
-            icon={<Target className="w-4 h-4" />}
+            icon={<Target size={16} />}
             label={t('progress.hero.totalSessions')}
             value={String(summary.totalSessions)}
           />
           <RpMetric
             accent
-            icon={<Gauge className="w-4 h-4" />}
+            icon={<Gauge size={16} />}
             label={t('progress.hero.accuracy')}
             value={hasTrainingData ? `${(summary.overallAccuracy * 100).toFixed(1)}%` : '—'}
           />
           <RpMetric
             accent
-            icon={<Flame className="w-4 h-4" />}
+            icon={<Flame size={16} />}
             label={t('progress.hero.streak')}
             value={String(summary.currentStreak)}
           />
           <RpMetric
-            icon={<Timer className="w-4 h-4" />}
+            icon={<Timer size={16} />}
             label={t('progress.hero.avgTime')}
             value={hasTrainingData ? `${(summary.averageTime / 1000).toFixed(1)}s` : '—'}
           />

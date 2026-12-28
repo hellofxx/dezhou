@@ -6,7 +6,7 @@ import { Button } from '@/shared/components/ui/button';
 import { motion, AnimatePresence } from 'framer-motion';
 // UI-01: 动效单源 — 统一使用 motion.ts 预设，禁止内联 duration/ease 字面量
 import { transitionSlow, transitionStandard } from '@/shared/utils/motion';
-import { CheckCircle2, XCircle, ArrowRight, Spade } from 'lucide-react';
+import { CircleCheck, CircleX, ArrowRight, Spade } from 'lucide-react';
 import { cn } from '@/shared/utils/cn';
 import type { TrainingResult, QuestionResult } from '@/shared/types/common';
 import type { PotOddsQuizQuestion, PotOddsQuizOption } from '../types';
@@ -366,8 +366,8 @@ export default function PotOddsQuizPage() {
                         showWrong ? 'border-[var(--danger)] text-[var(--danger-text)]' :
                         'border-[var(--ivory-dim)]/40 text-[var(--ivory-muted)]'
                       )}>
-                        {showCorrect ? <CheckCircle2 className="w-4 h-4" /> :
-                         showWrong ? <XCircle className="w-4 h-4" /> :
+                        {showCorrect ? <CircleCheck size={16} /> :
+                         showWrong ? <CircleX size={16} /> :
                          String.fromCharCode(65 + i)}
                       </span>
                       <span className="font-medium">{t(option.text)}</span>
@@ -389,7 +389,7 @@ export default function PotOddsQuizPage() {
                     </Button>
                     <Button variant="default" onClick={handleNext}>
                       {nextActionLabel}
-                      <ArrowRight className="w-4 h-4" />
+                      <ArrowRight size={16} />
                     </Button>
                   </>
                 ) : null}
@@ -426,12 +426,12 @@ export default function PotOddsQuizPage() {
               <div className="flex items-center gap-2 mb-2">
                 {selectedOption.isCorrect ? (
                   <>
-                    <CheckCircle2 className="w-4 h-4 text-[var(--success)]" />
+                    <CircleCheck size={16} className="text-[var(--success)]" />
                     <span className="text-sm font-bold text-[var(--success)]">{t('potOdds.quiz.correct')}</span>
                   </>
                 ) : (
                   <>
-                    <XCircle className="w-4 h-4 text-[var(--danger-text)]" />
+                    <CircleX size={16} className="text-[var(--danger-text)]" />
                     <span className="text-sm font-bold text-[var(--danger-text)]">{t('potOdds.quiz.incorrect')}</span>
                     {correctOption && (
                       <span className="text-xs text-[var(--ivory-muted)] ml-2">
@@ -501,7 +501,7 @@ export default function PotOddsQuizPage() {
             <div className="flex justify-end">
               <Button variant="default" onClick={handleNext}>
                 {nextActionLabel}
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight size={16} />
               </Button>
             </div>
           </motion.div>

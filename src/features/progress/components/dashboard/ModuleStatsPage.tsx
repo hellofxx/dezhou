@@ -16,7 +16,7 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/components/ui/card';
 import { StatCard } from '@/shared/components/data-display/StatCard';
 import { ComponentSkeleton } from '@/shared/components/feedback/LoadingState';
-import { Target, Clock, BarChart3 } from 'lucide-react';
+import { Target, Clock, ChartColumn } from 'lucide-react';
 import { useProgressStore } from '../../store';
 import { aggregateByDay } from '../../utils/statsAggregator';
 import { getWeakHands } from '../../utils/statsAggregator';
@@ -101,7 +101,7 @@ export default function ModuleStatsPage({ moduleName, displayName }: ModuleStats
         {/* Stat cards */}
         <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
           <StatCard
-            icon={<Target className="w-4 h-4 text-[var(--brass-text)]" />}
+            icon={<Target size={16} className="text-[var(--brass-text)]" />}
             label={t('progress.moduleStats.totalSessions')}
             value={`${stats.sessions}`}
             accent="gold"
@@ -110,7 +110,7 @@ export default function ModuleStatsPage({ moduleName, displayName }: ModuleStats
             surface="flat"
           />
           <StatCard
-            icon={<BarChart3 className="w-4 h-4 text-[var(--info)]" />}
+            icon={<ChartColumn size={16} className="text-[var(--info)]" />}
             label={t('progress.moduleStats.accuracy')}
             value={stats.accuracy === null ? '—' : `${(stats.accuracy * 100).toFixed(1)}%`}
             accent="gold"
@@ -119,7 +119,7 @@ export default function ModuleStatsPage({ moduleName, displayName }: ModuleStats
             surface="flat"
           />
           <StatCard
-            icon={<Clock className="w-4 h-4 text-[var(--info)]" />}
+            icon={<Clock size={16} className="text-[var(--info)]" />}
             label={t('progress.moduleStats.avgTime')}
             value={stats.averageTime === null ? '—' : `${(stats.averageTime / 1000).toFixed(1)}s`}
             accent="gold"

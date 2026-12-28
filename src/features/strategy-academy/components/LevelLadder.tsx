@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ChevronDown, Lock, CheckCircle2, Award, PlayCircle, Clock, Flag, Hourglass } from 'lucide-react';
+import { ChevronDown, Lock, CircleCheck, Award, CirclePlay, Clock, Flag, Hourglass } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/shared/utils/cn';
 import { academyMapFrom } from '@/shared/utils/courseBack';
@@ -133,13 +133,13 @@ export function LevelLadder({ levels, completedLessons, isUnlocked, startLevelId
               <div className="level-node flex flex-col items-center">
                 <span className="level-node-badge" aria-hidden="true">
                   {allCompleted ? (
-                    <CheckCircle2 className="w-4 h-4" />
+                    <CircleCheck size={16} />
                   ) : isStart ? (
-                    <Flag className="w-3.5 h-3.5" />
+                    <Flag size={14} />
                   ) : unlocked ? (
                     <span className="font-numeric text-[11px]">{level.level}</span>
                   ) : (
-                    <Lock className="w-3.5 h-3.5" />
+                    <Lock size={14} />
                   )}
                 </span>
                 {isActive && (
@@ -185,7 +185,7 @@ export function LevelLadder({ levels, completedLessons, isUnlocked, startLevelId
                         )}
                         {allCompleted && (
                           <span className="inline-flex items-center gap-1 text-[11px] text-[var(--poker-success)]">
-                            <CheckCircle2 className="w-3 h-3" />
+                            <CircleCheck size={12} />
                             {t('academy.path.allComplete')}
                           </span>
                         )}
@@ -218,8 +218,9 @@ export function LevelLadder({ levels, completedLessons, isUnlocked, startLevelId
 
                     {unlocked && (
                       <ChevronDown
+                        size={16}
                         className={cn(
-                          'w-4 h-4 text-[var(--ivory-muted)] mt-1 shrink-0 transition-transform duration-200',
+                          'text-[var(--ivory-muted)] mt-1 shrink-0 transition-transform duration-200',
                           expanded && 'rotate-180 text-[var(--brass-bright)]'
                         )}
                       />
@@ -251,9 +252,9 @@ export function LevelLadder({ levels, completedLessons, isUnlocked, startLevelId
                               <span className="sr-only">{stateLabel} · </span>
                               <span className="lesson-chip-icon" aria-hidden="true">
                                 {done ? (
-                                  <CheckCircle2 className="w-3 h-3" />
+                                  <CircleCheck size={12} />
                                 ) : isNext ? (
-                                  <PlayCircle className="w-3 h-3" />
+                                  <CirclePlay size={12} />
                                 ) : (
                                   <CircleDot className="w-3 h-3" />
                                 )}
@@ -262,7 +263,7 @@ export function LevelLadder({ levels, completedLessons, isUnlocked, startLevelId
                                 <span className="block truncate">{resolveLessonTitle(t, lesson)}</span>
                               </span>
                               <span className="flex items-center gap-1 text-[11px] font-numeric opacity-70 shrink-0">
-                                <Clock className="w-2.5 h-2.5" />
+                                <Clock size={12} />
                                 {lesson.duration.replace(/ ?(min|分钟)$/, '')}
                               </span>
                             </Button>
@@ -277,7 +278,7 @@ export function LevelLadder({ levels, completedLessons, isUnlocked, startLevelId
                         onClick={() => navigate(`/academy/certification/${level.level}`)}
                         className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--brass-bright)] hover:underline"
                       >
-                        <Award className="w-3.5 h-3.5" />
+                        <Award size={14} />
                         {t('academy.path.certification')}
                       </Button>
                     )}
@@ -288,7 +289,7 @@ export function LevelLadder({ levels, completedLessons, isUnlocked, startLevelId
                         onClick={() => navigate(`/academy/certification/${level.level}`)}
                         className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--warning)] hover:underline"
                       >
-                        <Award className="w-3.5 h-3.5" />
+                        <Award size={14} />
                         {t('academy.levelCard.certExpired', {
                           level: level.level,
                           defaultValue: '认证已过期 · 续期 Level {{level}}',
@@ -298,7 +299,7 @@ export function LevelLadder({ levels, completedLessons, isUnlocked, startLevelId
 
                     {allCompleted && certState.status === 'cooldown' && (
                       <span className="mt-3 inline-flex items-center gap-1.5 text-xs text-[var(--ivory-muted)]">
-                        <Hourglass className="w-3.5 h-3.5" />
+                        <Hourglass size={14} />
                         {t('academy.levelCard.certCooldown', {
                           time: formatRemainingTime(
                             (certState.nextAttemptAt ?? Date.now()) - Date.now()
@@ -311,7 +312,7 @@ export function LevelLadder({ levels, completedLessons, isUnlocked, startLevelId
                     {allCompleted &&
                       (certState.status === 'valid' || certState.status === 'expiring') && (
                         <span className="mt-3 inline-flex items-center gap-1.5 text-xs text-[var(--poker-success)]">
-                          <CheckCircle2 className="w-3.5 h-3.5" />
+                          <CircleCheck size={14} />
                           {t('academy.levelCard.certifiedUntil', {
                             date: new Date(certState.validUntil ?? Date.now()).toLocaleDateString(),
                             defaultValue: '认证有效至 {{date}}',

@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/shared/components/ui/button';
 import { BackLink } from '@/shared/components/layout/BackLink';
-import { BookOpen, HelpCircle } from 'lucide-react';
+import { BookOpen, CircleQuestionMark } from 'lucide-react';
 import { RangeGrid } from './RangeGrid';
 import { RangeSelector } from './RangeSelector';
 import { RangeInfo } from './RangeInfo';
@@ -110,7 +110,7 @@ export default function RangeTrainerHome() {
               size="sm"
               onClick={() => navigate('/range-trainer/learn')}
             >
-              <BookOpen className="w-4 h-4 mr-1" />
+              <BookOpen size={16} className="mr-1" />
               {t('rangeTrainer.learn')}
             </Button>
             <Button
@@ -118,7 +118,7 @@ export default function RangeTrainerHome() {
               size="sm"
               onClick={() => navigate('/range-trainer/quiz')}
             >
-              <HelpCircle className="w-4 h-4 mr-1" />
+              <CircleQuestionMark size={16} className="mr-1" />
               {t('rangeTrainer.quiz')}
             </Button>
           </div>

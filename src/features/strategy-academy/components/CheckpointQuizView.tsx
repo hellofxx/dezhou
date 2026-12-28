@@ -117,7 +117,7 @@ export function CheckpointQuizView({
               {isLast
                 ? checkpointText(t, 'finish', '查看结果')
                 : t('academy.quiz.next')}
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              <ArrowRight size={16} aria-hidden="true" />
             </Button>
           </div>
         )}

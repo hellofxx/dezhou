@@ -62,7 +62,7 @@ export default function CourseStageCard({
         <span className="truncate">{chapterLabels[id] ?? id}</span>
         {locked ? (
           <>
-            <Lock className="h-3 w-3 shrink-0" aria-hidden="true" />
+            <Lock size={12} className="shrink-0" aria-hidden="true" />
             <span className="sr-only">{t('academy.courseHub.lanes.lockedConcept')}</span>
           </>
         ) : null}
@@ -125,7 +125,7 @@ export default function CourseStageCard({
           >
             <StageRing
               lane={t('academy.courseHub.lanes.theory')}
-              icon={<BookOpen className="h-3 w-3" />}
+              icon={<BookOpen size={12} />}
               done={stage.doneChapters}
               total={stage.totalChapters}
               known={stage.theoryKnown}
@@ -133,7 +133,7 @@ export default function CourseStageCard({
             />
             <StageRing
               lane={t('academy.courseHub.lanes.practice')}
-              icon={<Target className="h-3 w-3" />}
+              icon={<Target size={12} />}
               done={stage.doneLessons}
               total={stage.totalLessons}
               known
@@ -148,7 +148,7 @@ export default function CourseStageCard({
           variant={variant}
           title={t('academy.courseHub.lanes.theory')}
           step="01"
-          icon={<BookOpen className="w-3.5 h-3.5" />}
+          icon={<BookOpen size={14} />}
           ids={stage.theoryChapterIds}
           doneIds={doneChapters}
           chapterLabels={chapterLabels}
@@ -166,7 +166,7 @@ export default function CourseStageCard({
           variant={variant}
           title={t('academy.courseHub.lanes.practice')}
           step="02"
-          icon={<Target className="w-3.5 h-3.5" />}
+          icon={<Target size={14} />}
           ids={stage.lessonIds}
           doneIds={doneLessons}
           chapterLabels={chapterLabels}
@@ -195,10 +195,10 @@ export default function CourseStageCard({
             <span className="font-numeric text-[var(--brass-text)]" aria-hidden="true">
               03
             </span>
-            <ShieldCheck className="h-3.5 w-3.5 text-[var(--brass-text)]" aria-hidden="true" />
+            <ShieldCheck size={14} className="text-[var(--brass-text)]" aria-hidden="true" />
             {t('academy.courseHub.loop.check')}
             <span className="text-[var(--ivory-dim)]">· {t('academy.courseHub.loop.checkHint')}</span>
-            <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <ChevronRight size={14} aria-hidden="true" />
           </Link>
         </div>
       ) : null}

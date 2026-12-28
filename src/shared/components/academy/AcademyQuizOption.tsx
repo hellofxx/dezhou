@@ -8,7 +8,7 @@
  * 零 i18n / 零 router：label、letter、ariaLabel 与 onSelect 由消费者注入。
  * 字母圈可选（理论检查点 / 定级测试不传即不渲染）。
  */
-import { CheckCircle2, XCircle } from 'lucide-react';
+import { CircleCheck, CircleX } from 'lucide-react';
 import { FOCUS_RING } from '@/shared/components/ui/focusRing';
 import { cn } from '@/shared/utils/cn';
 
@@ -65,9 +65,9 @@ export function AcademyQuizOption({
         ) : null}
         <span className="flex-1">{label}</span>
         {state === 'correct' ? (
-          <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+          <CircleCheck size={16} className="shrink-0" aria-hidden="true" />
         ) : null}
-        {state === 'wrong' ? <XCircle className="w-4 h-4 shrink-0" aria-hidden="true" /> : null}
+        {state === 'wrong' ? <CircleX size={16} className="shrink-0" aria-hidden="true" /> : null}
       </span>
     </button>
   );

@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { AlertTriangle, ArrowRight, CheckCircle2, Home, RotateCcw, Target, Trophy } from 'lucide-react';
+import { TriangleAlert, ArrowRight, CircleCheck, House, RotateCcw, Target, Trophy } from 'lucide-react';
 import { ResultSlip, type ResultSlipBadge, type ResultSlipMetric } from '@/shared/components/feedback/ResultSlip';
 import type { ResultAction } from '@/shared/components/feedback/ResultActions';
 import { ACADEMY_MASTERY_THRESHOLDS, getMasteryState } from '@/shared/utils/academyMasteryScale';
@@ -77,18 +77,18 @@ export default function CourseDoneSlip({
     ? {
         label: t('academy.courseView.masteryBadgeMastered', { defaultValue: '掌握度：已掌握' }),
         tone: 'success',
-        icon: <Trophy className="h-3.5 w-3.5" />,
+        icon: <Trophy size={14} />,
       }
     : masteryState === 'passing'
       ? {
           label: t('academy.courseView.masteryBadgePassing', { defaultValue: '掌握度：通过' }),
           tone: 'brass',
-          icon: <CheckCircle2 className="h-3.5 w-3.5" />,
+          icon: <CircleCheck size={14} />,
         }
       : {
           label: t('academy.courseView.masteryBadgeNeedsReview', { defaultValue: '掌握度：待复习' }),
           tone: 'warning',
-          icon: <AlertTriangle className="h-3.5 w-3.5" />,
+          icon: <TriangleAlert size={14} />,
         };
 
   const title = isDrill ? t('academy.courseView.drillComplete', { defaultValue: '训练完成！' }) : outcomeTitle;
@@ -99,7 +99,7 @@ export default function CourseDoneSlip({
     : outcomeHint;
 
   const drillMetrics: ResultSlipMetric[] = [
-    { label: t('academy.courseView.drillScore', { defaultValue: '训练成绩' }), value: `${drillResult?.correct ?? 0}/${drillResult?.total ?? 0}`, icon: <Target className="w-4 h-4" />, accent: 'brass' },
+    { label: t('academy.courseView.drillScore', { defaultValue: '训练成绩' }), value: `${drillResult?.correct ?? 0}/${drillResult?.total ?? 0}`, icon: <Target size={16} />, accent: 'brass' },
     { label: t('academy.courseView.accuracy', { defaultValue: '正确率' }), value: `${quizScore}%`, accent: 'success' },
     { label: t('academy.courseView.timeSpent', { defaultValue: '用时' }), value: `${((drillResult?.timeTaken ?? 0) / 1000).toFixed(1)}s` },
   ];
@@ -107,7 +107,7 @@ export default function CourseDoneSlip({
     {
       label: t('academy.courseView.quizScoreLabel', { defaultValue: '本次得分' }),
       value: `${quizScore}`,
-      icon: <Target className="w-4 h-4" />,
+      icon: <Target size={16} />,
       accent: isMastered ? 'success' : 'brass',
     },
   ];
@@ -127,37 +127,37 @@ export default function CourseDoneSlip({
         label: t('academy.courseView.nextLesson', { defaultValue: '下一课：{{title}}', title: nextLesson.title }),
         onClick: onNext,
         variant: 'primary',
-        icon: <ArrowRight className="w-4 h-4" />,
+        icon: <ArrowRight size={16} />,
       });
     }
     actions.push({
       label: t('academy.courseView.restartLesson', { defaultValue: '重学本课' }),
       onClick: onRestart,
       variant: 'secondary',
-      icon: <RotateCcw className="w-4 h-4" />,
+      icon: <RotateCcw size={16} />,
     });
     actions.push({
       label: backLabel,
       onClick: onBack,
       variant: nextLesson ? 'outline' : 'primary',
-      icon: <Home className="w-4 h-4" />,
+      icon: <House size={16} />,
     });
   } else {
     actions.push({
       label: t('academy.courseView.restartLesson', { defaultValue: '重学本课' }),
       onClick: onRestart,
       variant: 'primary',
-      icon: <RotateCcw className="w-4 h-4" />,
+      icon: <RotateCcw size={16} />,
     });
     if (nextLesson) {
       actions.push({
         label: t('academy.courseView.nextLesson', { defaultValue: '下一课：{{title}}', title: nextLesson.title }),
         onClick: onNext,
         variant: 'outline',
-        icon: <ArrowRight className="w-4 h-4" />,
+        icon: <ArrowRight size={16} />,
       });
     }
-    actions.push({ label: backLabel, onClick: onBack, variant: 'outline', icon: <Home className="w-4 h-4" /> });
+    actions.push({ label: backLabel, onClick: onBack, variant: 'outline', icon: <House size={16} /> });
   }
 
   const hasMistakeReview = !isDrill && Boolean(wrongQuestionIds?.length && quizQuestions?.length);

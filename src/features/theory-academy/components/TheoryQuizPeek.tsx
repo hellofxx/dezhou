@@ -34,7 +34,7 @@ export function TheoryQuizPeek({ chapter }: { chapter: TheoryChapter }) {
         to="/theory/glossary"
         className={`inline-flex min-h-11 items-center gap-1.5 text-xs text-[var(--brass-bright)] hover:underline rounded ${FOCUS_RING}`}
       >
-        <BookMarked className="h-3.5 w-3.5" aria-hidden="true" />
+        <BookMarked size={14} aria-hidden="true" />
         {t('theory.chapterView.glossaryEntry')}
       </Link>
     </div>

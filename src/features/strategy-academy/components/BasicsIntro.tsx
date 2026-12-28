@@ -7,7 +7,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Search,
-  CheckCircle2,
+  CircleCheck,
   Lightbulb,
   Target,
   Layers,
@@ -47,9 +47,9 @@ const STEP_ICONS: Record<BasicsStepIcon, LucideIcon> = {
   glossary: BookOpen,
 };
 
-function StepIcon({ name, className }: { name: BasicsStepIcon; className?: string }) {
+function StepIcon({ name, size, className }: { name: BasicsStepIcon; size: number; className?: string }) {
   const Icon = STEP_ICONS[name] ?? Lightbulb;
-  return <Icon className={className} aria-hidden="true" />;
+  return <Icon size={size} className={className} aria-hidden="true" />;
 }
 
 export default function BasicsIntro() {
@@ -158,7 +158,7 @@ export default function BasicsIntro() {
                     : 'text-[var(--ivory-muted)] hover:text-[var(--ivory-dim)]'
               )}
             >
-              <StepIcon name={s.icon} className="w-3.5 h-3.5 shrink-0" />
+              <StepIcon name={s.icon} size={14} className="shrink-0" />
               <span className="hidden md:inline">{resolveBasicsStepTitle(t, s)}</span>
             </Button>
           ))}
@@ -176,7 +176,7 @@ export default function BasicsIntro() {
           >
             <div className="panel p-5 md:p-6">
               <div className="flex items-center gap-2 mb-4">
-                <StepIcon name={step.icon} className="w-5 h-5 shrink-0 text-[var(--brass-bright)]" />
+                <StepIcon name={step.icon} size={20} className="shrink-0 text-[var(--brass-bright)]" />
                 <h2 className="font-display text-lg text-[var(--ivory)]">{resolveBasicsStepTitle(t, step)}</h2>
               </div>
 
@@ -212,7 +212,7 @@ export default function BasicsIntro() {
           >
             {isLastStep ? t('academy.basicsIntro.finish') : t('academy.basicsIntro.next')}
             {!isLastStep && <ChevronRight size={16} />}
-            {isLastStep && <CheckCircle2 size={16} />}
+            {isLastStep && <CircleCheck size={16} />}
           </Button>
         </div>
       </div>
@@ -235,8 +235,8 @@ export default function BasicsIntro() {
               transition={{ type: 'spring', damping: 15, stiffness: 300 }}
               className="text-center"
             >
-              <CheckCircle2
-                className="w-14 h-14 mx-auto mb-4 text-[var(--poker-success)]"
+              <CircleCheck size={48}
+                className="mx-auto mb-4 text-[var(--poker-success)]"
                 aria-hidden="true"
               />
               <h2 className="font-display text-2xl text-[var(--ivory)] mb-2">
@@ -273,8 +273,8 @@ function SectionRenderer({ section, contentKey }: { section: LessonSection; cont
     case 'key-point':
       return (
         <div className="flex items-start gap-2 rounded-md border border-[var(--brass-bright)]/30 bg-[var(--brass-bright)]/5 px-4 py-3 text-sm text-[var(--ivory)]">
-          <Lightbulb
-            className="w-4 h-4 mt-0.5 shrink-0 text-[var(--brass-bright)]"
+          <Lightbulb size={16}
+            className="mt-0.5 shrink-0 text-[var(--brass-bright)]"
             aria-hidden="true"
           />
           <span>{content}</span>
@@ -295,7 +295,7 @@ function SectionRenderer({ section, contentKey }: { section: LessonSection; cont
     case 'pro-tip':
       return (
         <div className="flex items-start gap-2 rounded-md bg-[var(--poker-success-bg)] border border-[var(--poker-success)]/30 px-4 py-3 text-sm text-[var(--poker-success)]/90">
-          <Target className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
+          <Target size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
           <span>{content}</span>
         </div>
       );

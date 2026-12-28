@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Bookmark, BookmarkCheck, BookOpen, CheckCircle2, Clock, PlayCircle } from 'lucide-react';
+import { Bookmark, BookmarkCheck, BookOpen, CircleCheck, Clock, CirclePlay } from 'lucide-react';
 import { cn } from '@/shared/utils/cn';
 import { FOCUS_RING } from '@/shared/components/ui/focusRing';
 import type { TheoryChapterSummary } from '../types';
@@ -53,11 +53,11 @@ export function TheoryChapterChip({
         <span className="sr-only">{stateLabel} · </span>
         <span className="lesson-chip-icon" aria-hidden="true">
           {completed ? (
-            <CheckCircle2 className="w-3 h-3" />
+            <CircleCheck size={12} />
           ) : isNext ? (
-            <PlayCircle className="w-3 h-3" />
+            <CirclePlay size={12} />
           ) : (
-            <BookOpen className="w-3 h-3" />
+            <BookOpen size={12} />
           )}
         </span>
         <span className="flex-1 min-w-0">
@@ -65,8 +65,8 @@ export function TheoryChapterChip({
         </span>
         <span className="flex items-center gap-1.5 shrink-0">
           {bookmarked && (
-            <Bookmark
-              className="w-3 h-3 text-[var(--brass-bright)]"
+            <Bookmark size={12}
+              className="text-[var(--brass-bright)]"
               aria-hidden="true"
             />
           )}
@@ -88,7 +88,7 @@ export function TheoryChapterChip({
             </span>
           )}
           <span className="text-[11px] font-numeric text-[var(--ivory-muted)] inline-flex items-center gap-1 shrink-0">
-            <Clock className="w-2.5 h-2.5" aria-hidden="true" />
+            <Clock size={12} aria-hidden="true" />
             {chapter.duration.replace(/ ?(min|分钟)$/, '')}
           </span>
         </span>
@@ -108,9 +108,9 @@ export function TheoryChapterChip({
           )}
         >
           {bookmarked ? (
-            <BookmarkCheck className="w-3.5 h-3.5" aria-hidden="true" />
+            <BookmarkCheck size={14} aria-hidden="true" />
           ) : (
-            <Bookmark className="w-3.5 h-3.5" aria-hidden="true" />
+            <Bookmark size={14} aria-hidden="true" />
           )}
         </Button>
       )}

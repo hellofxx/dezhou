@@ -72,7 +72,7 @@ export function DrillResultView({
 
   const content = (
     <>
-      <Trophy className="w-14 h-14 text-[var(--brass-bright)] mx-auto mb-4" aria-hidden="true" />
+      <Trophy size={48} className="text-[var(--brass-bright)] mx-auto mb-4" aria-hidden="true" />
       <h3
         className={cn(
           'font-display text-2xl text-[var(--ivory)]',
@@ -104,7 +104,7 @@ export function DrillResultView({
             value={timeText}
             label={
               <span className="inline-flex items-center justify-center gap-1">
-                <Clock className="w-3 h-3" aria-hidden="true" />
+                <Clock size={12} aria-hidden="true" />
                 {t(timeLabelKey)}
               </span>
             }
@@ -119,7 +119,7 @@ export function DrillResultView({
             value={`${correct}/${total}`}
             label={
               <span className="inline-flex items-center justify-center gap-1">
-                <Target className="w-3 h-3" aria-hidden="true" />
+                <Target size={12} aria-hidden="true" />
                 {t(correctLabelKey)}
               </span>
             }
@@ -133,7 +133,7 @@ export function DrillResultView({
       {ctaLabelKey && onFinish ? (
         <Button variant="default" onClick={onFinish}>
           {t(ctaLabelKey)}
-          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          <ArrowRight size={16} aria-hidden="true" />
         </Button>
       ) : null}
     </>

@@ -53,8 +53,8 @@ export function TheoryBibliography({ entries }: TheoryBibliographyProps) {
                 className="rounded-lg border border-[var(--walnut-border)] bg-[var(--felt-deep)]/50 p-3"
               >
                 <div className="flex items-start gap-2">
-                  <BookMarked
-                    className="w-4 h-4 text-[var(--brass-bright)] shrink-0 mt-0.5"
+                  <BookMarked size={16}
+                    className="text-[var(--brass-bright)] shrink-0 mt-0.5"
                     aria-hidden="true"
                   />
                   <div className="min-w-0 flex-1">
@@ -90,7 +90,7 @@ export function TheoryBibliography({ entries }: TheoryBibliographyProps) {
                             className={`inline-flex items-center gap-1 text-[11px] text-[var(--brass-bright)] hover:underline rounded ${FOCUS_RING}`}
                           >
                             {resolveChapterTitle(t, chapter)}
-                            <ExternalLink className="w-2.5 h-2.5" aria-hidden="true" />
+                            <ExternalLink size={12} aria-hidden="true" />
                           </Link>
                         ))}
                       </div>

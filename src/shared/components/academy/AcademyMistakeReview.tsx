@@ -68,7 +68,7 @@ export function AcademyMistakeReview({
       <SectionLabel
         as="h3"
         id={headingId}
-        icon={<BookOpen className="h-3.5 w-3.5" aria-hidden="true" />}
+        icon={<BookOpen size={14} aria-hidden="true" />}
         count={labels.countLabel(mistakes.length)}
       >
         {labels.title}

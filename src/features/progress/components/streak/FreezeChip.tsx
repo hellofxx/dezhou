@@ -19,7 +19,7 @@ export default function FreezeChip({ count = 0, size = 28, showCount = false, cl
   const { t } = useTranslation();
   return (
     <span className={cn('freeze-chip', className)} style={{ width: size, height: size }} aria-label={`${t('streak.freeze.label')} x${count}`}>
-      <Snowflake size={size * 0.55} strokeWidth={2} aria-hidden="true" />
+      <Snowflake size={size * 0.55} aria-hidden="true" />
       {showCount && <span className="freeze-chip-count">x{count}</span>}
     </span>
   );

@@ -65,14 +65,14 @@ export default function CourseHubHeader({
           ) : null}
           <div className="mt-3 flex flex-wrap gap-2 text-xs">
             <span className="inline-flex items-center gap-1.5 rounded-sm border border-[var(--walnut-border)] bg-[var(--walnut-raised)]/50 px-2.5 py-1 text-[var(--ivory-dim)]">
-              <BookOpen className="w-3.5 h-3.5 text-[var(--brass-text)]" aria-hidden="true" />
+              <BookOpen size={14} className="text-[var(--brass-text)]" aria-hidden="true" />
               {t('academy.courseHub.lanes.theory')}
               <span className="font-numeric text-[var(--ivory)]">
                 {theoryKnown ? `${summary.doneChapters}/${summary.totalChapters}` : '—'}
               </span>
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-sm border border-[var(--walnut-border)] bg-[var(--walnut-raised)]/50 px-2.5 py-1 text-[var(--ivory-dim)]">
-              <Target className="w-3.5 h-3.5 text-[var(--brass-text)]" aria-hidden="true" />
+              <Target size={14} className="text-[var(--brass-text)]" aria-hidden="true" />
               {t('academy.courseHub.lanes.practice')}
               <span className="font-numeric text-[var(--ivory)]">
                 {summary.doneLessons}/{summary.totalLessons}

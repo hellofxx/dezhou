@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Bug, Lock, Unlock } from 'lucide-react';
+import { Bug, Lock, LockOpen } from 'lucide-react';
 import { Button } from '@/shared/components/ui/button';
 import { Input } from '@/shared/components/ui/input';
 import { useDebugModeStore } from '@/shared/stores/debugMode';
@@ -24,7 +24,7 @@ export function DeveloperSection() {
   return (
     <SettingsSection
       id="developer"
-      icon={<Bug className="h-4 w-4" />}
+      icon={<Bug size={16} />}
       title={t('settings.developer', { defaultValue: '开发者选项' })}
       hint={t('settings.developerHint', { defaultValue: '调试解锁全部功能' })}
       summary={debugUnlockAll ? t('settings.debugOn', { defaultValue: '已解锁' }) : undefined}
@@ -32,11 +32,11 @@ export function DeveloperSection() {
       {debugUnlockAll ? (
         <>
           <div className="flex items-center gap-2 rounded-lg bg-[var(--brass-glow)] px-3 py-2 text-sm text-[var(--brass-text)]">
-            <Unlock className="h-4 w-4" aria-hidden="true" />
+            <LockOpen size={16} aria-hidden="true" />
             {t('settings.debugUnlocked', { defaultValue: '调试解锁已开启 · 全部功能已解锁' })}
           </div>
           <Button variant="outline" size="sm" onClick={deactivateDebug} className="gap-1">
-            <Lock className="h-4 w-4" aria-hidden="true" />
+            <Lock size={16} aria-hidden="true" />
             {t('settings.closeDebugUnlock', { defaultValue: '关闭调试解锁' })}
           </Button>
         </>
@@ -68,7 +68,7 @@ export function DeveloperSection() {
               disabled={!debugCodeInput.trim()}
               className="gap-1"
             >
-              <Unlock className="h-4 w-4" aria-hidden="true" />
+              <LockOpen size={16} aria-hidden="true" />
               {t('settings.activate', { defaultValue: '激活' })}
             </Button>
           </div>

@@ -38,7 +38,7 @@ export default function DownswingAlert() {
         <CardContent className="p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div className="flex items-start gap-3">
               <div className="shrink-0 w-10 h-10 rounded-full bg-[var(--warning)]/20 flex items-center justify-center">
-                <TrendingDown className="w-5 h-5 text-[var(--warning)]" />
+                <TrendingDown size={20} className="text-[var(--warning)]" />
               </div>
               <div className="flex-1 min-w-0">
                 <h3 className="font-display text-base text-[var(--ivory)]">
@@ -52,9 +52,9 @@ export default function DownswingAlert() {
                 {last3.length === 3 && (
                   <div className="flex items-center gap-2 mt-2 text-xs font-numeric text-[var(--ivory-dim)]">
                     <span>{formatPct(last3[0]!.accuracy)}</span>
-                    <ArrowRight className="w-3 h-3" />
+                    <ArrowRight size={12} />
                     <span>{formatPct(last3[1]!.accuracy)}</span>
-                    <ArrowRight className="w-3 h-3" />
+                    <ArrowRight size={12} />
                     <span className="text-[var(--warning)]">{formatPct(last3[2]!.accuracy)}</span>
                   </div>
                 )}
@@ -67,7 +67,7 @@ export default function DownswingAlert() {
               size="sm"
             >
               {t('downswing.viewLesson', { defaultValue: '查看应对指南' })}
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight size={14} />
             </Button>
           </div>
         </CardContent>
