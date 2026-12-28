@@ -71,6 +71,7 @@ describe('TheoryHome 先修引导卡', () => {
     expect(link!.textContent).toContain(i18n.t('theory.basicsGuide.cta'));
     const headings = Array.from(container.querySelectorAll('h2'));
     expect(headings.some((h) => (h.textContent ?? '').includes(i18n.t('theory.basicsGuide.title')))).toBe(true);
+    expect(i18n.t('theory.basicsGuide.title')).not.toContain('先修');
     // 推荐章节是侧栏首要学习 CTA；基础入门只作为其后的可选支持入口
     const recommendation = container.querySelector(
       `section[aria-label="${i18n.t('theory.recommendation.title')}"]`,
@@ -106,6 +107,7 @@ describe('TheoryHome 先修引导卡', () => {
     const link = basicsLink();
     expect(link, 'en 下先修卡仍应出现').not.toBeNull();
     expect(link!.textContent).toContain('basics wizard');
+    expect(i18n.t('theory.basicsGuide.title')).toMatch(/optional/i);
     expect(link!.textContent).not.toContain('theory.basicsGuide');
     expect(HAN.test(link!.textContent ?? '')).toBe(false);
   });
