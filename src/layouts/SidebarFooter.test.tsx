@@ -40,6 +40,10 @@ describe('SidebarFooter', () => {
     // 同行布局：用户名容器可收缩让宽，语言按钮不收缩
     expect(name.parentElement?.className).toContain('min-w-0');
     expect(button.className).toContain('shrink-0');
+    // 版本/构建时间行在浅色木纹侧栏上需达到 AA，使用更深的次级文字 token
+    const version = screen.getByText(/^v\d/);
+    expect(version.parentElement?.className).toContain('text-[var(--ivory-dim)]');
+    expect(version.parentElement?.className).not.toContain('text-[var(--ivory-muted)]');
 
     fireEvent.click(button);
     expect(onToggleLanguage).toHaveBeenCalledTimes(1);

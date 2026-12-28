@@ -48,7 +48,7 @@ export default function SidebarFooter({
               <Globe size={14} className={cn('transition-transform', switching && 'animate-spin')} aria-hidden="true" />
             </Button>
           </div>
-          <div className="mt-1.5 flex flex-wrap items-center gap-x-2 text-[11px] text-[var(--ivory-muted)] font-numeric">
+          <div className="mt-1.5 flex flex-wrap items-center gap-x-2 text-[11px] text-[var(--ivory-dim)] font-numeric">
             <span>v{APP_VERSION}</span>
             {updatedAt && (
               <>
