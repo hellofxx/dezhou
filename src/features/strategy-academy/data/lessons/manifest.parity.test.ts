@@ -62,7 +62,7 @@ const VARIANT_LEVEL_OVERRIDES: Record<number, Partial<LevelSummary>> = {
     id: 'l4b',
     title: '进阶思维 · 范围、EV 与 GTO',
     description: '范围、EV 与 GTO 博弈的整合',
-    icon: '🧠',
+    icon: 'brain',
     unlockRequirement: '完成 Level 3 所有课程',
   },
 };

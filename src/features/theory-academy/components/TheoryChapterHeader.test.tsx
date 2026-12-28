@@ -36,7 +36,7 @@ const level: TheoryLevelInfo = {
   tier: 'basic',
   title: '概率论基础',
   description: '组合计数',
-  icon: '🎲',
+  icon: 'dice',
   chapters: [chapter],
   unlockRequirement: '无',
   practiceRecommendations: { lessons: [] },

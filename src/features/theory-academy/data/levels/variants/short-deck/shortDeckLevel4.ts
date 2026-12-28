@@ -10,7 +10,7 @@ export const SHORT_DECK_LEVEL_4: TheoryLevelInfo = {
   tier: 'intermediate',
   title: '短牌范围构建',
   description: '构建适应短牌特性的范围结构',
-  icon: '♦️',
+  icon: 'diamond',
   variant,
   unlockRequirement: '完成 T3SD 全部章节',
   practiceRecommendations: {

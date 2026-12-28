@@ -1,6 +1,6 @@
 /**
  * TheoryHome 先修引导卡冒烟（jsdom）。
- * 覆盖：无进度时出现且链向策略学院入门向导、已有进度时不再打扰、en 下渲染英文而非中文/键面。
+ * 覆盖：推荐卡优先于可选的先修入口、先修入口弱化为文本链接且链向策略学院入门向导、已有进度时不再打扰、en 下渲染英文而非中文/键面。
  * 未覆盖（无法在 jsdom 断言）：真实浏览器路由可达性、<768px 布局、卡片视觉质感。
  */
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
@@ -71,6 +71,19 @@ describe('TheoryHome 先修引导卡', () => {
     expect(link!.textContent).toContain(i18n.t('theory.basicsGuide.cta'));
     const headings = Array.from(container.querySelectorAll('h2'));
     expect(headings.some((h) => (h.textContent ?? '').includes(i18n.t('theory.basicsGuide.title')))).toBe(true);
+    // 推荐章节是侧栏首要学习 CTA；基础入门只作为其后的可选支持入口
+    const recommendation = container.querySelector(
+      `section[aria-label="${i18n.t('theory.recommendation.title')}"]`,
+    );
+    expect(recommendation, '标准变体无进度时应展示推荐章节卡').not.toBeNull();
+    expect(
+      recommendation!.compareDocumentPosition(link!) & Node.DOCUMENT_POSITION_FOLLOWING,
+      '推荐章节卡应排在先修入口之前',
+    ).toBeTruthy();
+    // 先修入口不再使用主 CTA 渐变卡与大箭头，仅保留低调文本链接
+    expect(link!.className).not.toContain('bg-gradient-to-b');
+    expect(link!.className).toContain('underline');
+    expect(link!.querySelector('svg')).toBeNull();
     // 地图根返回与先修卡共存：顶部返回课程枢纽
     const hubBack = container.querySelector('a[href="/lesson"]');
     expect(hubBack, '地图根应提供返回课程枢纽入口').not.toBeNull();

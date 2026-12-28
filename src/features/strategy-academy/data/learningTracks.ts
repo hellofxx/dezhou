@@ -9,7 +9,7 @@ export const LEARNING_TRACKS: LearningTrack[] = [
     id: 'track-beginner',
     name: '零基础快速入门',
     description: '从未接触过德州扑克？从这里开始，用最短时间掌握核心规则与基本打法',
-    icon: '🌱',
+    icon: 'sprout',
     targetAudience: '完全零基础的新玩家',
     estimatedDuration: '2-3 小时',
     lessonIds: [
@@ -32,7 +32,7 @@ export const LEARNING_TRACKS: LearningTrack[] = [
     id: 'track-cash-game',
     name: '现金桌稳定盈利',
     description: '系统学习现金桌从翻前到翻后的完整策略，掌握在微额和低额级别持续盈利的技能',
-    icon: '💰',
+    icon: 'coins',
     targetAudience: '想在线上/线下现金桌盈利的玩家',
     estimatedDuration: '15-20 小时',
     lessonIds: [
@@ -66,7 +66,7 @@ export const LEARNING_TRACKS: LearningTrack[] = [
     id: 'track-tournament',
     name: '锦标赛速成',
     description: '掌握 MTT/SNG 的核心策略，学习 ICM、Push/Fold 和泡沫期打法',
-    icon: '🏆',
+    icon: 'trophy',
     targetAudience: '想参加线上/线下锦标赛的玩家',
     estimatedDuration: '10-12 小时',
     lessonIds: [
@@ -91,7 +91,7 @@ export const LEARNING_TRACKS: LearningTrack[] = [
     id: 'track-gto',
     name: 'GTO 思维训练',
     description: '深入理解博弈论最优策略，学习频率控制、节点锁定和范围构建',
-    icon: '🧠',
+    icon: 'brain',
     targetAudience: '有基础但想提升理论深度的进阶玩家',
     estimatedDuration: '12-15 小时',
     lessonIds: [
@@ -116,7 +116,7 @@ export const LEARNING_TRACKS: LearningTrack[] = [
     id: 'track-leak-fix',
     name: '实战弱点修补',
     description: '基于你的能力评估，针对性训练最薄弱的环节。完成评估后将动态推荐课程',
-    icon: '🔧',
+    icon: 'wrench',
     targetAudience: '有经验但遇到瓶颈的玩家',
     estimatedDuration: '动态调整',
     lessonIds: [], // 动态根据能力评估填充
@@ -132,7 +132,7 @@ export const LEARNING_TRACKS: LearningTrack[] = [
     id: 'track-theory-bridge',
     name: '理论到实践',
     description: '完成理论学院对应 Level 后，按理论支柱顺序将知识转化为实战决策能力',
-    icon: '📖',
+    icon: 'book',
     targetAudience: '在理论学院完成了系统学习、需要落地实践的玩家',
     estimatedDuration: '10-15 小时',
     lessonIds: [

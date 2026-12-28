@@ -10,7 +10,7 @@ export const HEADS_UP_LEVEL_3: TheoryLevelInfo = {
   tier: 'basic',
   title: '单挑位置与起手牌',
   description: '精通 SB/BB 位置的差异策略',
-  icon: '👤',
+  icon: 'userRound',
   variant,
   unlockRequirement: '完成 T2HU 全部章节',
   practiceRecommendations: {

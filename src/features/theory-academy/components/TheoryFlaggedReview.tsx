@@ -22,6 +22,7 @@ import {
   type FlaggedReviewEntry,
 } from '../utils/flaggedReviewModel';
 import { Button } from '@/shared/components/ui/button';
+import { COURSE_ICONS } from '@/shared/constants/icons';
 
 /**
  * 疑难标记复习清单页（/theory/review）：
@@ -121,12 +122,13 @@ function FlaggedRow({
 }) {
   const { t } = useTranslation();
   const questionText = resolveFlaggedQuestionText(t, entry);
+  const LevelIcon = COURSE_ICONS[entry.level.icon];
 
   return (
     <article className="panel space-y-2.5">
       <div className="flex flex-wrap items-center gap-2 text-[11px]">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--walnut-raised)] px-2.5 py-0.5 font-medium text-[var(--brass-bright)]">
-          {entry.level.icon} T{entry.level.level} · {resolveTheoryLevelTitle(t, entry.level)}
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--walnut-raised)] px-2.5 py-0.5 font-medium text-[var(--brass-text)]">
+          <LevelIcon size={14} aria-hidden="true" /> T{entry.level.level} · {resolveTheoryLevelTitle(t, entry.level)}
         </span>
         <span className="text-[var(--ivory-dim)]">{resolveChapterTitle(t, entry.chapter)}</span>
         {/* 清单跨变体，而 T1-T9 编号在三变体各自独立，故显式标注变体避免混淆 */}

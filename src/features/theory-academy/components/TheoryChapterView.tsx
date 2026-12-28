@@ -30,6 +30,7 @@ import { getChapterLastReviewed } from './theoryOptionalSources';
 import { resolveTheoryLevelTitle } from '../utils/titleKeys';
 import { buildTheoryReviewItems } from '../utils/theorySrs';
 import { Button } from '@/shared/components/ui/button';
+import { COURSE_ICONS } from '@/shared/constants/icons';
 
 /**
  * 理论章节页：URL 直达门禁（所属 Level 未解锁则重定向回主页）+ 讲解 + 章末小测。
@@ -154,6 +155,7 @@ export default function TheoryChapterView() {
   const bestScore = quizScores[chapter.id];
   const attempt = chapterAttempts?.[chapter.id];
   const lastReviewed = getChapterLastReviewed(chapter.id);
+  const LevelIcon = COURSE_ICONS[level.icon];
 
   const handleQuizComplete = (
     score: number,
@@ -200,7 +202,7 @@ export default function TheoryChapterView() {
           className={`inline-flex min-h-11 items-center gap-1.5 px-2 rounded text-xs text-[var(--ivory-muted)] hover:text-[var(--ivory)] transition-colors ${FOCUS_RING}`}
         >
           <ArrowLeft size={14} />
-          {t(back.labelKey)} · {level.icon} {resolveTheoryLevelTitle(t, level)}
+          {t(back.labelKey)} · <LevelIcon size={14} aria-hidden="true" /> {resolveTheoryLevelTitle(t, level)}
         </Button>
 
         {isTransitioning || !contentReady ? (

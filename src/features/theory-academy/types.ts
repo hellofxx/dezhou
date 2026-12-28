@@ -1,5 +1,6 @@
 import type { EloDimension, PokerVariant } from '@/shared/types/elo';
 import type { VariantRuleInfo } from '@/shared/types/variantRules';
+import type { CourseIconName } from '@/shared/constants/icons';
 
 export type { VariantRuleInfo };
 
@@ -163,7 +164,7 @@ export interface TheoryLevelSummary {
   tier: TheoryTier;
   title: string;
   description: string;
-  icon: string;
+  icon: CourseIconName;
   chapters: TheoryChapterSummary[];
   unlockRequirement: string;
   /** 完成本 Level 后的实践推荐（策略学院课程/轨道） */

@@ -6,6 +6,7 @@ import { FOCUS_RING } from '@/shared/components/ui/focusRing';
 import { AcademyStudyRail } from '@/shared/components/academy';
 import type { Lesson, LevelSummary } from '../types';
 import { resolveLessonTitle, resolveLevelTitle } from '../utils/titleKeys';
+import { COURSE_ICONS } from '@/shared/constants/icons';
 
 interface CourseStudyRailProps {
   lesson: Lesson;
@@ -20,6 +21,7 @@ interface CourseStudyRailProps {
  */
 export function CourseStudyRail({ lesson, levelEntry, completedLessons }: CourseStudyRailProps) {
   const { t } = useTranslation();
+  const LevelIcon = COURSE_ICONS[levelEntry.icon];
   // 导轨切换课时沿用当前来源 state，返回目标与文案保持不变（§17 R1）
   const location = useLocation();
   const currentIndex = levelEntry.lessons.findIndex((item) => item.id === lesson.id);
@@ -35,7 +37,7 @@ export function CourseStudyRail({ lesson, levelEntry, completedLessons }: Course
     <AcademyStudyRail
       headerLeading={
         <>
-          <span aria-hidden="true">{levelEntry.icon}</span>
+          <LevelIcon size={16} aria-hidden="true" />
           <span className="font-numeric">L{levelEntry.level}</span>
         </>
       }

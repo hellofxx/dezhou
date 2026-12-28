@@ -26,6 +26,7 @@ import { useAcademyStore } from '../store';
 import { useDebugModeStore } from '@/shared/stores/debugMode';
 import { useProgressState } from '@/features/progress/api';
 import { ProgressBar } from '@/shared/components/data-display/ProgressBar';
+import { COURSE_ICONS } from '@/shared/constants/icons';
 
 export default function LearningTracksView() {
   const { t } = useTranslation();
@@ -80,6 +81,7 @@ export default function LearningTracksView() {
         <div className="grid gap-4 xl:grid-cols-2 xl:items-start">
           {LEARNING_TRACKS.map((track, index) => {
             const isActive = activeTrackId === track.id;
+            const TrackIcon = COURSE_ICONS[track.icon];
             const completedInTrack = track.lessonIds.filter((id) =>
               progress.completedLessons.includes(id)
             ).length;
@@ -172,7 +174,7 @@ export default function LearningTracksView() {
                     className="w-12 h-12 rounded-lg flex items-center justify-center text-2xl shrink-0"
                     style={{ backgroundColor: `color-mix(in srgb, ${track.color} 8%, transparent)` }}
                   >
-                    {track.icon}
+                    <TrackIcon size={24} aria-hidden="true" />
                   </div>
 
                   {/* Content */}

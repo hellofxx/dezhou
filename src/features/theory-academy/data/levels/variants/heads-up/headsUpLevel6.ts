@@ -10,7 +10,7 @@ export const HEADS_UP_LEVEL_6: TheoryLevelInfo = {
   tier: 'intermediate',
   title: '单挑下注工程',
   description: '设计最优下注尺度与街间协调',
-  icon: '👤',
+  icon: 'userRound',
   variant,
   unlockRequirement: '完成 T5HU 全部章节',
   practiceRecommendations: {

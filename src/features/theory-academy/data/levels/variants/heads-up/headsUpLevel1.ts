@@ -10,7 +10,7 @@ export const HEADS_UP_LEVEL_1: TheoryLevelInfo = {
   tier: 'basic',
   title: '单挑概率基础',
   description: '理解单挑中的独特概率分布',
-  icon: '👤',
+  icon: 'userRound',
   variant,
   unlockRequirement: '无前置要求',
   practiceRecommendations: {

@@ -61,10 +61,10 @@ export function PokerCard({
   return (
     <motion.div
       className={cn(
-        'relative cursor-pointer select-none rounded-md',
+        'relative select-none rounded-md',
         highlighted && 'shadow-[var(--shadow-brass)]',
         interactive &&
-          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brass)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--felt-deep)]',
+          'cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brass)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--felt-deep)]',
         className,
       )}
       style={{
@@ -75,8 +75,7 @@ export function PokerCard({
       }}
       onClick={onClick}
       role={interactive ? 'button' : undefined}
-      // 显式给 -1：framer-motion 检测到 whileTap 时会自动补 tabIndex=0，
-      // 会让纯展示牌（手牌 / 公共牌）成为无名称的键盘 Tab 停靠点。
+      // 显式给 -1：静态牌退出 Tab 顺序；仅交互牌进入 Tab 顺序并可被键盘触发。
       tabIndex={interactive ? 0 : -1}
       onKeyDown={interactive ? handleKeyDown : undefined}
       aria-label={interactive ? ariaLabel : undefined}
@@ -87,8 +86,9 @@ export function PokerCard({
         duration: MOTION_DURATION.slow,
         ease: MOTION_EASE.spring,
       }}
-      whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.97 }}
+      // 仅可交互牌有 hover / tap 缩放暗示，纯展示牌保持静态。
+      whileHover={interactive ? { scale: 1.05 } : undefined}
+      whileTap={interactive ? { scale: 0.97 } : undefined}
     >
       <motion.div
         className="absolute inset-0"

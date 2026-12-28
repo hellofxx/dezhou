@@ -10,7 +10,7 @@ export const SHORT_DECK_LEVEL_5: TheoryLevelInfo = {
   tier: 'intermediate',
   title: '短牌博弈平衡',
   description: '应用 GTO 思想于短牌场景',
-  icon: '♦️',
+  icon: 'diamond',
   variant,
   unlockRequirement: '完成 T4SD 全部章节',
   practiceRecommendations: {

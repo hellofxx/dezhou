@@ -8,7 +8,7 @@ export const STANDARD_LEVEL_SUMMARIES: LevelSummary[] = [
     "id": "l1",
     "title": "基础入门",
     "description": "掌握德州扑克的基本规则和核心概念",
-    "icon": "🌱",
+    "icon": "sprout",
     "unlockRequirement": "无",
     "lessons": [
       {"id":"l1-basics","level":1,"order":1,"title":"德州扑克规则与牌型","subtitle":"从零基础开始，理解游戏的基本运作","duration":"8 min","variant":"standard","hasPractice":true,"quizCount":8},
@@ -27,7 +27,7 @@ export const STANDARD_LEVEL_SUMMARIES: LevelSummary[] = [
     "id": "l2",
     "title": "翻前策略",
     "description": "掌握翻牌前的关键决策",
-    "icon": "📈",
+    "icon": "trendingUp",
     "unlockRequirement": "完成 Level 1 所有课程",
     "lessons": [
       {"id":"l2-raise-sizing","level":2,"order":1,"title":"加注大小","subtitle":"学习标准的翻前加注策略","duration":"6 min","variant":"standard","hasPractice":true,"quizCount":10},
@@ -46,7 +46,7 @@ export const STANDARD_LEVEL_SUMMARIES: LevelSummary[] = [
     "id": "l3",
     "title": "翻后策略",
     "description": "学习翻牌后的核心技术",
-    "icon": "🎯",
+    "icon": "target",
     "unlockRequirement": "完成 Level 2 所有课程",
     "lessons": [
       {"id":"l3-cbet","level":3,"order":1,"title":"持续下注（C-Bet）","subtitle":"翻前加注者的翻后第一武器","duration":"7 min","variant":"standard","hasPractice":true,"quizCount":10},
@@ -68,7 +68,7 @@ export const STANDARD_LEVEL_SUMMARIES: LevelSummary[] = [
     "id": "l4a",
     "title": "进阶思维 · 范围与EV",
     "description": "培养范围阅读、EV计算和对手分析的能力",
-    "icon": "🧠",
+    "icon": "brain",
     "unlockRequirement": "完成 Level 3 所有课程",
     "lessons": [
       {"id":"l4-range-thinking","level":4,"order":1,"title":"范围思维","subtitle":"从\"对手有什么牌\"到\"对手的范围是什么\"","duration":"10 min","variant":"standard","hasPractice":true,"quizCount":10},
@@ -85,7 +85,7 @@ export const STANDARD_LEVEL_SUMMARIES: LevelSummary[] = [
     "id": "l4b",
     "title": "进阶思维 · GTO与博弈论",
     "description": "掌握GTO理论、博弈树和频率平衡的核心概念",
-    "icon": "🎲",
+    "icon": "dice",
     "unlockRequirement": "完成 进阶思维·范围与EV 所有课程",
     "lessons": [
       {"id":"l4-gto-basics","level":4,"order":1,"title":"GTO 基础入门","subtitle":"理解博弈论最优策略的核心思想","duration":"12 min","variant":"standard","hasPractice":true,"quizCount":10},
@@ -105,7 +105,7 @@ export const STANDARD_LEVEL_SUMMARIES: LevelSummary[] = [
     "id": "l5",
     "title": "职业素养",
     "description": "养成职业牌手的核心素质",
-    "icon": "🏆",
+    "icon": "trophy",
     "unlockRequirement": "完成 Level 4 所有课程",
     "lessons": [
       {"id":"l5-bankroll","level":5,"order":1,"title":"资金管理","subtitle":"没有资金管理，技术再好也会破产","duration":"7 min","variant":"standard","hasPractice":true,"quizCount":10},
@@ -124,7 +124,7 @@ export const STANDARD_LEVEL_SUMMARIES: LevelSummary[] = [
     "id": "l6",
     "title": "锦标赛策略",
     "description": "掌握 MTT/SNG 的核心策略：ICM、Push/Fold、泡沫期打法",
-    "icon": "🎖️",
+    "icon": "medal",
     "unlockRequirement": "完成 Level 5 所有课程",
     "lessons": [
       {"id":"l6-icm","level":6,"order":1,"title":"ICM 基础","subtitle":"理解锦标赛中筹码的真实价值","duration":"12 min","variant":"standard","hasPractice":true,"quizCount":10},
@@ -141,7 +141,7 @@ export const STANDARD_LEVEL_SUMMARIES: LevelSummary[] = [
     "id": "l7",
     "title": "现金桌专项",
     "description": "掌握现金桌独有的策略要素：深筹码、多人底池、Straddle",
-    "icon": "💰",
+    "icon": "coins",
     "unlockRequirement": "完成 Level 3（翻后策略）和 Level 5（职业素养）所有课程",
     "prerequisiteLevelIds": ["l3","l5"],
     "lessons": [
@@ -176,7 +176,7 @@ export const STANDARD_LEVEL_SUMMARIES: LevelSummary[] = [
     "id": "l8",
     "title": "高级剥削策略",
     "description": "掌握针对特定玩家池和对手类型的剥削调整策略",
-    "icon": "🔬",
+    "icon": "microscope",
     "unlockRequirement": "完成 Level 4B（GTO与博弈论）所有课程",
     "prerequisiteLevelIds": ["l4b"],
     "lessons": [

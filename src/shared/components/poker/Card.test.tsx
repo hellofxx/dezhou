@@ -39,9 +39,12 @@ describe('PokerCard', () => {
     render(<PokerCard card={ACE_HEARTS} />);
 
     expect(face().getAttribute('role')).toBeNull();
-    // framer-motion 在存在 whileTap 时会补 tabIndex=0，纯展示牌必须显式退出 Tab 顺序
+    // 纯展示牌必须显式退出 Tab 顺序（tabIndex=-1）
     expect(face().getAttribute('tabindex')).toBe('-1');
     expect(face().getAttribute('aria-label')).toBeNull();
+    // 纯展示牌不带手型光标（也不应有无条件 hover / tap 缩放暗示）
+    expect(face().className).not.toContain('cursor-pointer');
+    expect(face().style.cursor).not.toBe('pointer');
     // 牌面 SVG 仍提供自身名称（红桃A）
     expect(container.querySelector('svg[role="img"]')?.getAttribute('aria-label')).toBe('红桃A');
   });
@@ -53,6 +56,8 @@ describe('PokerCard', () => {
     expect(face().getAttribute('role')).toBe('button');
     expect(face().getAttribute('tabindex')).toBe('0');
     expect(face().getAttribute('aria-label')).toBe('红桃A');
+    // 可交互牌保留手型光标与交互暗示
+    expect(face().className).toContain('cursor-pointer');
 
     act(() => {
       face().click();

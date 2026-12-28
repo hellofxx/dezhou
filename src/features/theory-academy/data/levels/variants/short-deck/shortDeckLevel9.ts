@@ -10,7 +10,7 @@ export const SHORT_DECK_LEVEL_9: TheoryLevelInfo = {
   tier: 'advanced',
   title: '短牌理论大师',
   description: '整合所有理论构建完整短牌体系',
-  icon: '♦️',
+  icon: 'diamond',
   variant,
   unlockRequirement: '完成 T8SD 全部章节',
   practiceRecommendations: {

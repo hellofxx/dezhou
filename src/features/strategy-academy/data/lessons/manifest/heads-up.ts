@@ -8,7 +8,7 @@ export const HEADS_UP_LEVEL_SUMMARIES: LevelSummary[] = [
     "id": "l3",
     "title": "翻后策略",
     "description": "学习翻牌后的核心技术",
-    "icon": "🎯",
+    "icon": "target",
     "unlockRequirement": "完成 Level 2 所有课程",
     "lessons": [
       {"id":"l3hu-bn-aggression","level":3,"order":1,"title":"按钮位激进度","subtitle":"单挑按钮位的频率优势与翻后持续施压","duration":"8 min","variant":"heads-up","hasPractice":true,"quizCount":10},
@@ -21,7 +21,7 @@ export const HEADS_UP_LEVEL_SUMMARIES: LevelSummary[] = [
     "id": "l4b",
     "title": "进阶思维 · 范围、EV 与 GTO",
     "description": "范围、EV 与 GTO 博弈的整合",
-    "icon": "🧠",
+    "icon": "brain",
     "unlockRequirement": "完成 Level 3 所有课程",
     "lessons": [
       {"id":"l4hu-bn-opening","level":4,"order":1,"title":"按钮位开局加注","subtitle":"单挑按钮位接近 100% 的开局频率与尺度调整","duration":"8 min","variant":"heads-up","hasPractice":true,"quizCount":10},
@@ -35,7 +35,7 @@ export const HEADS_UP_LEVEL_SUMMARIES: LevelSummary[] = [
     "id": "l5",
     "title": "职业素养",
     "description": "养成职业牌手的核心素质",
-    "icon": "🏆",
+    "icon": "trophy",
     "unlockRequirement": "完成 Level 4 所有课程",
     "lessons": [
       {"id":"l5hu-focus","level":5,"order":1,"title":"单挑专注力","subtitle":"单挑高速决策节奏下的专注、状态管理与疲劳控制","duration":"7 min","variant":"heads-up","hasPractice":true,"quizCount":10},
@@ -47,7 +47,7 @@ export const HEADS_UP_LEVEL_SUMMARIES: LevelSummary[] = [
     "id": "l6",
     "title": "锦标赛策略",
     "description": "掌握 MTT/SNG 的核心策略：ICM、Push/Fold、泡沫期打法",
-    "icon": "🎖️",
+    "icon": "medal",
     "unlockRequirement": "完成 Level 5 所有课程",
     "lessons": [
       {"id":"l6hu-tourney","level":6,"order":1,"title":"单挑锦标赛","subtitle":"单挑 SNG / MTT 决赛桌的筹码节奏、ICM 与盲注攻防","duration":"8 min","variant":"heads-up","hasPractice":true,"quizCount":10},
@@ -58,7 +58,7 @@ export const HEADS_UP_LEVEL_SUMMARIES: LevelSummary[] = [
     "id": "l7",
     "title": "现金桌专项",
     "description": "掌握现金桌独有的策略要素：深筹码、多人底池、Straddle",
-    "icon": "💰",
+    "icon": "coins",
     "unlockRequirement": "完成 Level 3（翻后策略）和 Level 5（职业素养）所有课程",
     "prerequisiteLevelIds": ["l3","l5"],
     "lessons": [
@@ -70,7 +70,7 @@ export const HEADS_UP_LEVEL_SUMMARIES: LevelSummary[] = [
     "id": "l8",
     "title": "高级剥削策略",
     "description": "掌握针对特定玩家池和对手类型的剥削调整策略",
-    "icon": "🔬",
+    "icon": "microscope",
     "unlockRequirement": "完成 Level 4B（GTO与博弈论）所有课程",
     "prerequisiteLevelIds": ["l4b"],
     "lessons": [

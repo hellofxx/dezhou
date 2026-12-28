@@ -1,5 +1,6 @@
 import type { PokerVariant } from '@/shared/types/elo';
 import type { AcademyQuizQuestion } from '@/shared/types/academy';
+import type { CourseIconName } from '@/shared/constants/icons';
 
 // 题目难度级别
 export type QuestionDifficulty = 'beginner' | 'intermediate' | 'advanced';
@@ -251,7 +252,7 @@ export interface LevelSummary {
   level: CourseLevel;
   title: string;
   description: string;
-  icon: string;
+  icon: CourseIconName;
   lessons: LessonSummary[];
   unlockRequirement: string;
   /** 前置 Level ID 列表，需全部完成才能解锁本 Level */
@@ -318,7 +319,7 @@ export interface LearningTrack {
   id: string;
   name: string;
   description: string;
-  icon: string;
+  icon: CourseIconName;
   targetAudience: string;
   estimatedDuration: string;
   lessonIds: string[];            // 按顺序引用现有课程ID

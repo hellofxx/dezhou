@@ -56,6 +56,26 @@ describe('CourseGuidanceCard 唯一学习任务', () => {
     expect(container.textContent).not.toContain('undefined');
   });
 
+  it('任务卡根节点限宽到阅读列（w-full max-w-3xl）并保留内部最小宽度，完整地图 bare 按钮图标与文字同行且 44px', () => {
+    const { container } = renderCard(guidance({}));
+    const section = container.querySelector('section[data-hub-guidance]')!;
+    expect(section.className).toContain('w-full');
+    expect(section.className).toContain('max-w-3xl');
+    const inner = Array.from(section.children).find((child) => child.tagName === 'DIV') as HTMLElement;
+    expect(inner.className).toContain('min-w-0');
+    expect(inner.className).toContain('pl-2');
+
+    const openMap = container.querySelector('[data-hub-action="open-map"]')!;
+    expect(openMap.tagName).toBe('BUTTON');
+    for (const cls of ['inline-flex', 'items-center', 'gap-2', 'min-h-11']) {
+      expect(openMap.className).toContain(cls);
+    }
+    // 图标是按钮的直接子节点，与文案位于同一个行内 flex 容器；不存在把图标单独成行的块级包装
+    expect(openMap.children).toHaveLength(1);
+    expect(openMap.querySelector(':scope > svg')).not.toBeNull();
+    expect(openMap.textContent).toContain('查看完整课程地图');
+  });
+
   it('主 CTA 携带来源任务卡（不带阶段序号，返回回任务视图而非展开地图），完成 / 复习类型使用同一 reason 的数值', () => {
     const review = guidance({
       kind: 'review', id: 'hub-review-theory', route: '/theory/review',

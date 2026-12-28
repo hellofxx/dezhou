@@ -10,7 +10,7 @@ export const HEADS_UP_LEVEL_4: TheoryLevelInfo = {
   tier: 'intermediate',
   title: '单挑范围构建',
   description: '建立双位置的宽广与紧密范围',
-  icon: '👤',
+  icon: 'userRound',
   variant,
   unlockRequirement: '完成 T3HU 全部章节',
   practiceRecommendations: {

@@ -19,6 +19,7 @@ import RelationBridgeDisclosure from './RelationBridgeDisclosure';
 import CourseMistakeReview from './CourseMistakeReview';
 import type { DrillResult } from './drills/types';
 import type { LearningTrack, QuizQuestion } from '../types';
+import { COURSE_ICONS } from '@/shared/constants/icons';
 
 /** 调用方未接线路由时的占位回调：区块可见但点击不跳转（CourseView 应传入自己的 navigate） */
 const NOOP_NAVIGATE = () => {};
@@ -329,6 +330,7 @@ export default function CourseDoneView({
                 completedLessons.includes(id)
               ).length;
               const totalIn = track.lessonIds.length;
+              const TrackIcon = COURSE_ICONS[track.icon];
               return (
                 <Button variant="bare"
                   key={track!.id}
@@ -336,7 +338,7 @@ export default function CourseDoneView({
                   className="panel p-4 text-left hover:border-[var(--brass-bright)]/50 transition-colors group"
                 >
                   <div className="flex items-start gap-3">
-                    <span className="text-2xl shrink-0">{track!.icon}</span>
+                    <span className="text-2xl shrink-0"><TrackIcon size={24} aria-hidden="true" /></span>
                     <div className="flex-1 min-w-0">
                       <p className="font-display text-sm text-[var(--ivory)] group-hover:text-[var(--brass-bright)] transition-colors">
                         {resolveTrackName(t, track!)}

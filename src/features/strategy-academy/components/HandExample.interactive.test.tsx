@@ -258,6 +258,16 @@ describe('HandExampleComponent 互动/静态模式', () => {
     expect(container.textContent).toContain('正确决策');
     expect(container.textContent).toContain('常见错误');
     expect(container.textContent).toContain('EV: -8.0 BB/100');
+    // 静态示例牌没有任何可交互 / 可点击暗示
+    const cards = Array.from(container.querySelectorAll<HTMLElement>('.select-none.rounded-md'));
+    expect(cards.length).toBeGreaterThan(0);
+    for (const card of cards) {
+      expect(card.className).not.toContain('cursor-pointer');
+      expect(card.getAttribute('role')).toBeNull();
+      expect(card.getAttribute('tabindex')).toBe('-1');
+      expect(card.getAttribute('aria-label')).toBeNull();
+    }
+    expect(container.querySelectorAll('[role="button"]')).toHaveLength(0);
   });
 
   it('静态模式点击课程内无交互按钮（无预测按钮）', () => {
@@ -265,5 +275,6 @@ describe('HandExampleComponent 互动/静态模式', () => {
       root.render(<HandExampleComponent example={makeExample()} index={0} />);
     });
     expect(container.querySelectorAll('button')).toHaveLength(0);
+    expect(container.querySelectorAll('[role="button"]')).toHaveLength(0);
   });
 });

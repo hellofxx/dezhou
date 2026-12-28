@@ -12,7 +12,7 @@ export const HEADS_UP_LEVEL_8: TheoryLevelInfo = {
   tier: 'advanced',
   title: '单挑心理战',
   description: '在高压一对一环境中保持心理优势',
-  icon: '👤',
+  icon: 'userRound',
   variant,
   unlockRequirement: '完成 T7HU 全部章节',
   practiceRecommendations: {

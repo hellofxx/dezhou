@@ -8,7 +8,7 @@ export const SHORT_DECK_LEVEL_SUMMARIES: LevelSummary[] = [
     "id": "l3",
     "title": "翻后策略",
     "description": "学习翻牌后的核心技术",
-    "icon": "🎯",
+    "icon": "target",
     "unlockRequirement": "完成 Level 2 所有课程",
     "lessons": [
       {"id":"l3sd-intro","level":3,"order":0,"title":"短牌德州入门 (6+ Hold'em)","subtitle":"掌握36张牌组的规则变化和策略调整","duration":"12 min","variant":"short-deck","hasPractice":true,"quizCount":5},
@@ -22,7 +22,7 @@ export const SHORT_DECK_LEVEL_SUMMARIES: LevelSummary[] = [
     "id": "l4b",
     "title": "进阶思维 · 范围、EV 与 GTO",
     "description": "范围、EV 与 GTO 博弈的整合",
-    "icon": "🧠",
+    "icon": "brain",
     "unlockRequirement": "完成 Level 3 所有课程",
     "lessons": [
       {"id":"l4sd-preflop-ranges","level":4,"order":1,"title":"短牌翻前范围","subtitle":"36 张牌环境下的起手牌价值重排与开局范围构建","duration":"9 min","variant":"short-deck","hasPractice":true,"quizCount":5},
@@ -37,7 +37,7 @@ export const SHORT_DECK_LEVEL_SUMMARIES: LevelSummary[] = [
     "id": "l5",
     "title": "职业素养",
     "description": "养成职业牌手的核心素质",
-    "icon": "🏆",
+    "icon": "trophy",
     "unlockRequirement": "完成 Level 4 所有课程",
     "lessons": [
       {"id":"l5sd-bankroll","level":5,"order":1,"title":"短牌资金管理","subtitle":"高波动短牌局的风险控制、资金规则与升/降级纪律","duration":"7 min","variant":"short-deck","hasPractice":true,"quizCount":5},
@@ -49,7 +49,7 @@ export const SHORT_DECK_LEVEL_SUMMARIES: LevelSummary[] = [
     "id": "l6",
     "title": "锦标赛策略",
     "description": "掌握 MTT/SNG 的核心策略：ICM、Push/Fold、泡沫期打法",
-    "icon": "🎖️",
+    "icon": "medal",
     "unlockRequirement": "完成 Level 5 所有课程",
     "lessons": [
       {"id":"l6sd-tourney-i","level":6,"order":1,"title":"短牌锦标赛（一）","subtitle":"短牌 MTT 的筹码节奏、翻前攻防与生存策略","duration":"8 min","variant":"short-deck","hasPractice":true,"quizCount":5},
@@ -61,7 +61,7 @@ export const SHORT_DECK_LEVEL_SUMMARIES: LevelSummary[] = [
     "id": "l7",
     "title": "现金桌专项",
     "description": "掌握现金桌独有的策略要素：深筹码、多人底池、Straddle",
-    "icon": "💰",
+    "icon": "coins",
     "unlockRequirement": "完成 Level 3（翻后策略）和 Level 5（职业素养）所有课程",
     "prerequisiteLevelIds": ["l3","l5"],
     "lessons": [
@@ -74,7 +74,7 @@ export const SHORT_DECK_LEVEL_SUMMARIES: LevelSummary[] = [
     "id": "l8",
     "title": "高级剥削策略",
     "description": "掌握针对特定玩家池和对手类型的剥削调整策略",
-    "icon": "🔬",
+    "icon": "microscope",
     "unlockRequirement": "完成 Level 4B（GTO与博弈论）所有课程",
     "prerequisiteLevelIds": ["l4b"],
     "lessons": [

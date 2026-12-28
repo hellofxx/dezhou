@@ -753,6 +753,7 @@
     "completionTitle": "基础入门完成！",
     "completionRedirect": "即将跳转到第一课... {{countdown}}s",
     "searchPlaceholder": "搜索术语（中英文）...",
+    "searchLabel": "搜索术语",
     "noTermsFound": "未找到匹配的术语",
     "categoryBasic": "基础",
     "categoryHand": "手牌",

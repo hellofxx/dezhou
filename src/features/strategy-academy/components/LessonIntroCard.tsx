@@ -39,7 +39,7 @@ export function LessonIntroCard({
       </div>
       {hasObjectives ? (
         <div data-testid="lesson-objectives">
-          <h4 className="text-xs font-semibold text-[var(--brass-bright)] flex items-center gap-1.5 mb-1.5">
+          <h4 className="text-xs font-semibold text-[var(--brass-text)] flex items-center gap-1.5 mb-1.5">
             <Target size={14} className="shrink-0" aria-hidden="true" />
             {t('academy.lessonUnit.objectivesTitle')}
           </h4>
@@ -60,7 +60,7 @@ export function LessonIntroCard({
         {units.map((unit, i) => (
           <span
             key={unit.id}
-            className="inline-flex items-center justify-center w-6 h-6 rounded-full text-[11px] font-semibold bg-[var(--walnut-border)] text-[var(--ivory-muted)]"
+            className="inline-flex items-center justify-center w-6 h-6 rounded-full text-[11px] font-semibold bg-[var(--walnut-border)] text-[var(--ivory-dim)]"
           >
             {i + 1}
           </span>

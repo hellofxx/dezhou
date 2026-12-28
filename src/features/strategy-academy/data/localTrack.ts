@@ -10,7 +10,7 @@ export const LOCAL_TRACK: LearningTrack = {
   id: 'track-local-cn',
   name: '本土低级别盈利路径',
   description: '针对国内常见Limp局/Straddle/深筹/跟注站的实战策略',
-  icon: '🇨🇳',
+  icon: 'mapPin',
   targetAudience: '活跃在国内低级别局的玩家',
   estimatedDuration: '8-10小时',
   color: 'var(--poker-terra-bright)',

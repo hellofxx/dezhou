@@ -10,7 +10,7 @@ export const SHORT_DECK_LEVEL_2: TheoryLevelInfo = {
   tier: 'basic',
   title: '赔率与期望值',
   description: '短牌情境下的赔率计算与决策',
-  icon: '♦️',
+  icon: 'diamond',
   variant,
   unlockRequirement: '完成 T1SD 全部章节',
   practiceRecommendations: {

@@ -59,6 +59,11 @@ describe('AcademyNotesPanel', () => {
     expect(screen.getByText('6 / 2000')).toBeTruthy();
     expect(textarea().getAttribute('maxlength')).toBe('2000');
     expect(textarea().getAttribute('placeholder')).toBe(labels.placeholder);
+    expect(screen.getByRole('textbox', { name: labels.title })).toBe(textarea());
+    expect(textarea().getAttribute('aria-label')).toBe(labels.title);
+    const describedBy = textarea().getAttribute('aria-describedby');
+    expect(describedBy).toBeTruthy();
+    expect(document.getElementById(describedBy!)?.textContent).toBe('6 / 2000');
   });
 
   it('输入超过上限时先截断再回调 onChange', () => {

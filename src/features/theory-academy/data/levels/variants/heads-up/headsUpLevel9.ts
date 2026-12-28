@@ -14,7 +14,7 @@ export const HEADS_UP_LEVEL_9: TheoryLevelInfo = {
   tier: 'advanced',
   title: '单挑理论大师',
   description: '整合所有技能成为单挑专家',
-  icon: '👤',
+  icon: 'userRound',
   variant,
   unlockRequirement: '完成 T8HU 全部章节',
   practiceRecommendations: {

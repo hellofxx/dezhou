@@ -20,6 +20,7 @@ import {
   resolveLessonTitle,
 } from '../utils/titleKeys';
 import { Button } from '@/shared/components/ui/button';
+import { COURSE_ICONS } from '@/shared/constants/icons';
 
 interface LevelLadderProps {
   levels: LevelSummary[];
@@ -101,6 +102,7 @@ export function LevelLadder({ levels, completedLessons, isUnlocked, startLevelId
         {levels.map((level, index) => {
           const id = level.id ?? String(level.level);
           const unlocked = isUnlocked(id);
+          const LevelIcon = COURSE_ICONS[level.icon];
           const completedInEntry = level.lessons.filter((l) => completedLessons.includes(l.id)).length;
           const totalInEntry = level.lessons.length;
           const progress = totalInEntry > 0 ? Math.round((completedInEntry / totalInEntry) * 100) : 0;
@@ -171,7 +173,7 @@ export function LevelLadder({ levels, completedLessons, isUnlocked, startLevelId
                       )}
                       aria-hidden="true"
                     >
-                      {level.icon}
+                      <LevelIcon size={20} aria-hidden="true" />
                     </span>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-0.5">

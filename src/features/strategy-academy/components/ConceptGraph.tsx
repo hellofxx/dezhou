@@ -1,5 +1,4 @@
-import { useState, useMemo, useCallback, useRef, useEffect } from 'react';
-import React from 'react';
+import React, { useState, useMemo, useCallback, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
 // UI-01: 动效单源 — 统一使用 motion.ts 预设，禁止内联 duration/ease 字面量
 import { transitionStandard } from '@/shared/utils/motion';
@@ -9,12 +8,12 @@ import { LEVEL_SUMMARIES as LEVELS } from '../utils/academyMeta';
 import { isLocalLessonUnlocked as isLocalLessonGateUnlocked } from '../utils/localTrackGate';
 import { LOCAL_TRACK } from '../data/localTrack';
 import { useDebugModeStore } from '@/shared/stores/debugMode';
-import { useRovingGridNav } from '@/shared/hooks/useRovingGridNav';
-import type { RovingGridItemProps } from '@/shared/hooks/useRovingGridNav';
+import { useRovingGridNav, type RovingGridItemProps } from '@/shared/hooks/useRovingGridNav';
 import { ProgressRing } from '@/shared/components/data-display/ProgressRing';
 import { resolveLevelTitle, resolveLessonTitle, lessonTitleKey, levelTitleKey } from '../utils/titleKeys';
 import { buildGraph, LAYOUT, truncateLabel, type GraphNode } from '../utils/conceptGraphModel';
 import { Button } from '@/shared/components/ui/button';
+import { COURSE_ICONS } from '@/shared/constants/icons';
 
 interface ConceptGraphProps {
   onNodeClick: (lessonId: string) => void;
@@ -344,10 +343,11 @@ export function ConceptGraph({ onNodeClick }: ConceptGraphProps) {
         {LEVELS.map((levelInfo) => {
           const lessons = [...levelInfo.lessons].toSorted((a, b) => a.order - b.order);
           const unlocked = isLevelEntryUnlocked(levelInfo.id ?? String(levelInfo.level), 'standard');
+          const LevelIcon = COURSE_ICONS[levelInfo.icon];
           return (
             <div key={levelInfo.id ?? levelInfo.level} className="rounded-lg border border-[var(--walnut-border)] bg-[var(--walnut-raised)] p-3">
               <div className="flex items-center gap-2 mb-2">
-                <span className="text-sm">{levelInfo.icon}</span>
+                <span className="text-sm"><LevelIcon size={16} aria-hidden="true" /></span>
                 <span className="text-xs font-semibold text-[var(--ivory)]">
                   L{levelInfo.level} · {resolveLevelTitle(t, levelInfo)}
                 </span>

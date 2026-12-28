@@ -10,7 +10,7 @@ export const HEADS_UP_LEVEL_2: TheoryLevelInfo = {
   tier: 'basic',
   title: '单挑赔率策略',
   description: '掌握单挑情境下的数学决策',
-  icon: '👤',
+  icon: 'userRound',
   variant,
   unlockRequirement: '完成 T1HU 全部章节',
   practiceRecommendations: {

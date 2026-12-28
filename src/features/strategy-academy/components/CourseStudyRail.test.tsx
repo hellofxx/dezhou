@@ -38,7 +38,7 @@ const levelEntry: LevelSummary = {
   level: 1,
   title: '入门地基',
   description: '规则与位置',
-  icon: '🎯',
+  icon: 'target',
   lessons,
   unlockRequirement: '无',
 };

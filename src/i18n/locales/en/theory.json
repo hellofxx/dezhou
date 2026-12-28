@@ -428,8 +428,8 @@
   },
   "basicsGuide": {
     "title": "Prerequisite: Absolute Basics",
-    "body": "Theory Academy opens with combinatorics. If you still want to confirm hand rankings, position names, betting actions and terminology, spend a few minutes on the Strategy Academy basics wizard first — it does not count toward theory progress, but it makes every chapter after T1 easier.",
-    "cta": "Do the basics wizard first"
+    "body": "Optional supplement: Theory Academy opens with combinatorics. If you want to confirm hand rankings, position names, betting actions and terminology, you can preview the Strategy Academy basics wizard before starting — it does not count toward theory progress, but it can make later chapters easier.",
+    "cta": "Preview the basics wizard (optional)"
   },
   "drill": {
     "title": "Do the Math",

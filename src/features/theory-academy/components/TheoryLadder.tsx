@@ -8,6 +8,7 @@ import { cn } from '@/shared/utils/cn';
 import { SectionLabel } from '@/shared/components/layout/SectionLabel';
 import { FOCUS_RING } from '@/shared/components/ui/focusRing';
 import { theoryMapFrom } from '@/shared/utils/courseBack';
+import { COURSE_ICONS } from '@/shared/constants/icons';
 import type { TheoryLevelSummary, TheoryTier } from '../types';
 import { loadTheoryLevelById } from '../data/levels/loaders';
 import {
@@ -122,6 +123,7 @@ export function TheoryLadder({
       <div className="level-ladder space-y-1">
         {levels.map((level, index) => {
           const unlocked = isUnlocked(level.id);
+          const LevelIcon = COURSE_ICONS[level.icon];
           // Level 进度口径 = 核心章（增补章完成不改变 N/N 文案与进度条）
           const coreChapters = getCoreChaptersOfLevel(level);
           const supplementalChapters = getSupplementalChaptersOfLevel(level);
@@ -199,7 +201,7 @@ export function TheoryLadder({
                       )}
                       aria-hidden="true"
                     >
-                      {level.icon}
+                      <LevelIcon size={20} aria-hidden="true" />
                     </span>
                     <div className="flex-1 min-w-0">
                       <div className="flex flex-wrap items-center gap-2 mb-0.5">

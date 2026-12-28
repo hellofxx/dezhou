@@ -23,7 +23,7 @@ const fullTextLevel: TheoryLevelInfo = {
   tier: 'basic',
   title: '概率论基础',
   description: '',
-  icon: '🎲',
+  icon: 'dice',
   unlockRequirement: '无',
   practiceRecommendations: { lessons: [] },
   variant: 'standard',

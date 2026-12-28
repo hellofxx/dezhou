@@ -25,7 +25,7 @@ function makeLevel(
     level: level as LevelSummary['level'],
     title: `${id} 标题`,
     description: `${id} 描述`,
-    icon: '🌱',
+    icon: 'sprout',
     unlockRequirement: `${id} 解锁条件`,
     lessons: lessonIds.map((lessonId, index) => ({
       id: lessonId,

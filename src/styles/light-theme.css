@@ -55,7 +55,7 @@ html[data-theme="light"] {
   --clay-text: #a8442f;       /* felt 5.14:1 / felt-raised 5.50:1 */
   --danger-text: #a63f30;     /* felt 5.38:1 / felt-raised 5.76:1 */
   --sage-text: #2f6b3a;       /* felt 5.53:1 / felt-raised 5.92:1 */
-  --brass-text: #7d5c22;      /* felt 5.30:1 / felt-raised 5.67:1（原 --brass 3.43:1） */
+  --brass-text: #75531d;      /* felt 6.13:1 / felt-raised 6.58:1 / walnut 5.80:1 / walnut-raised 5.12:1（原 --brass 3.43:1） */
 
   /* 纸张色板 light 差异 —— 仅调底/边/黄铜；ink 与四个语义色不翻转（§2.6） */
   --progress-track: #d9cdb1;

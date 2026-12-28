@@ -10,7 +10,7 @@ export const SHORT_DECK_LEVEL_7: TheoryLevelInfo = {
   tier: 'advanced',
   title: '短牌对手阅读',
   description: '识别并利用短牌玩家的常见错误',
-  icon: '♦️',
+  icon: 'diamond',
   variant,
   unlockRequirement: '完成 T6SD 全部章节',
   practiceRecommendations: {

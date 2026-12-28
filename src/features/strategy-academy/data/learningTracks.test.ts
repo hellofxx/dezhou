@@ -9,7 +9,7 @@ describe('P1E-02: isTrackPrerequisiteMet — 课程完成口径', () => {
     id: 'test-no-prereq',
     name: 'Test Track',
     description: '',
-    icon: '🧪',
+    icon: 'sprout',
     targetAudience: '',
     estimatedDuration: '',
     lessonIds: [],

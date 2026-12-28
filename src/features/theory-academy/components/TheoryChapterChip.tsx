@@ -61,7 +61,7 @@ export function TheoryChapterChip({
           )}
         </span>
         <span className="flex-1 min-w-0">
-          <span className="block truncate">{title}</span>
+          <span className="block break-words leading-snug" title={title}>{title}</span>
         </span>
         <span className="flex items-center gap-1.5 shrink-0">
           {bookmarked && (

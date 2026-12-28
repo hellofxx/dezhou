@@ -10,7 +10,7 @@ export const SHORT_DECK_LEVEL_6: TheoryLevelInfo = {
   tier: 'intermediate',
   title: '短牌下注策略',
   description: '设计短牌有效下注尺度',
-  icon: '♦️',
+  icon: 'diamond',
   variant,
   unlockRequirement: '完成 T5SD 全部章节',
   practiceRecommendations: {

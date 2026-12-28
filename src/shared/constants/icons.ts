@@ -8,14 +8,15 @@
 import {
   Armchair, ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Award,
   BookMarked, BookOpen, BookOpenCheck, Bookmark, BookmarkCheck, BookmarkX,
-  Calculator, ChartColumn, ChevronDown, ChevronUp, CircleAlert, CircleCheck,
-  CircleDashed, CirclePlay, CircleQuestionMark, CircleX, ClipboardCheck,
-  ClipboardList, Club, Coins, Compass, Database, Diamond, Download, ExternalLink,
-  Flag, Flame, Gamepad2, Gauge, GraduationCap, HandCoins, Heart, History,
-  House, Info, Layers, Lightbulb, LoaderCircle, Lock, LockOpen, Medal, Network,
-  NotebookPen, Puzzle, RefreshCw, RotateCcw, Route, Settings, Snowflake, Spade,
-  Swords, Table2, Target, Trash2, TrendingDown, TrendingUp, TriangleAlert,
-  Trophy, Upload, X, Zap,
+  Brain, Calculator, ChartColumn, ChessKnight, ChevronDown, ChevronUp, CircleAlert,
+  CircleCheck, CircleDashed, CirclePlay, CircleQuestionMark, CircleX, ClipboardCheck,
+  ClipboardList, Club, Coins, Compass, Database, Diamond, Dices, Download,
+  ExternalLink, Flag, Flame, Gamepad2, Gauge, Gem, GraduationCap, HandCoins, Heart,
+  History, House, Info, Landmark, Layers, Lightbulb, LoaderCircle, Lock, LockOpen,
+  Map, MapPin, Medal, Microscope, Network, NotebookPen, Puzzle, RefreshCw,
+  RotateCcw, Route, Scale, Search, Settings, Snowflake, Spade, Sprout, Swords,
+  Table2, Target, Trash2, TrendingDown, TrendingUp, TriangleAlert, Trophy,
+  Upload, UserRound, Wrench, X, Zap,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -115,3 +116,31 @@ export const POKER_ICONS = {
   handCoins: HandCoins,
   position: Armchair,
 } as const satisfies Record<string, LucideIcon>;
+
+/** 课程级别与学习轨道（理论 / 实战两院共用语义键） */
+export const COURSE_ICONS = {
+  sprout: Sprout,
+  coins: Coins,
+  trophy: Trophy,
+  brain: Brain,
+  wrench: Wrench,
+  book: BookOpen,
+  mapPin: MapPin,
+  trendingUp: TrendingUp,
+  target: Target,
+  dice: Dices,
+  medal: Medal,
+  microscope: Microscope,
+  scale: Scale,
+  compass: Compass,
+  map: Map,
+  chessKnight: ChessKnight,
+  gem: Gem,
+  search: Search,
+  landmark: Landmark,
+  userRound: UserRound,
+  diamond: Diamond,
+} as const satisfies Record<string, LucideIcon>;
+
+/** 课程图标语义键（`COURSE_ICONS` 的键域） */
+export type CourseIconName = keyof typeof COURSE_ICONS;

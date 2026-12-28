@@ -51,7 +51,7 @@ function makeLevel(): TheoryLevelInfo {
     tier: 'basic',
     title: '概率论基础',
     description: '',
-    icon: '',
+    icon: 'dice',
     unlockRequirement: '',
     variant: 'standard',
     practiceRecommendations: { lessons: [] },

@@ -67,7 +67,7 @@ function mkLevel(
     tier: 'basic',
     title: `T${levelNo} 标题`,
     description: `T${levelNo} 描述`,
-    icon: '🎲',
+    icon: 'dice',
     chapters,
     unlockRequirement: '完成前一级所有章节',
     practiceRecommendations: recommendation,

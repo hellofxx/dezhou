@@ -149,6 +149,8 @@ export default function BasicsIntro() {
             <Button variant="bare"
               key={s.id}
               onClick={() => { setCurrentStep(i); updateBasicsStep(i); }}
+              aria-label={resolveBasicsStepTitle(t, s)}
+              aria-current={i === currentStep ? 'step' : undefined}
               className={cn(
                 'flex items-center justify-center gap-1 px-2 py-1 rounded text-[11px] transition-colors max-md:min-h-11 max-md:min-w-11',
                 i === currentStep
@@ -330,11 +332,12 @@ function GlossaryGrid() {
     <div className="mt-6 border-t border-[var(--walnut-border)] pt-5">
       {/* Search */}
       <div className="relative mb-4">
-        <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--ivory-muted)]" />
+        <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--ivory-muted)]" aria-hidden="true" />
         <Input
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
+          aria-label={t('academy.basicsIntro.searchLabel')}
           placeholder={t('academy.basicsIntro.searchPlaceholder')}
           className="w-full pl-9 pr-4 py-2 rounded-md bg-[var(--felt-deep)]/60 border border-[var(--walnut-border)] text-sm text-[var(--ivory)] placeholder:text-[var(--ivory-muted)] focus:outline-none focus:border-[var(--brass-bright)]/50 transition-colors"
         />

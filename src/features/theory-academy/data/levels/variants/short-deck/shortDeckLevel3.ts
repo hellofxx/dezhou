@@ -10,7 +10,7 @@ export const SHORT_DECK_LEVEL_3: TheoryLevelInfo = {
   tier: 'basic',
   title: '短牌起手牌策略',
   description: '理解短牌起手牌强度重排与位置价值',
-  icon: '♦️',
+  icon: 'diamond',
   variant,
   unlockRequirement: '完成 T2SD 全部章节',
   practiceRecommendations: {

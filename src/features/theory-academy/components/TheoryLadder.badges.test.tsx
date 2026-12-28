@@ -43,7 +43,7 @@ function mkLevel(levelNo: TheoryLevelNumber, chapters: TheoryChapterSummary[]): 
     tier: 'basic',
     title: `T${levelNo} 标题`,
     description: `T${levelNo} 描述`,
-    icon: '🎲',
+    icon: 'dice',
     chapters,
     unlockRequirement: '无',
     practiceRecommendations: { lessons: [] },

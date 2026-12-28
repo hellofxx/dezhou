@@ -270,9 +270,11 @@
 }
 .level-you-here {
   margin-top: 6px;
-  font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  width: 100%; max-width: 36px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
   color: var(--brass-bright);
-  white-space: nowrap;
+  white-space: normal; text-align: center; line-height: 1.25;
+  overflow-wrap: anywhere; word-break: break-word;
 }
 
 /* 行主体 */
@@ -301,7 +303,7 @@
 /* 展开的课程 chips */
 .lesson-chip-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 8px;
 }
 .lesson-chip {

@@ -15,6 +15,7 @@ import {
 } from '../utils/titleKeys';
 import { resolveTheoryObjectives } from '../utils/contentKeys';
 import { Button } from '@/shared/components/ui/button';
+import { COURSE_ICONS } from '@/shared/constants/icons';
 
 interface TheoryChapterHeaderProps {
   chapter: TheoryChapter;
@@ -57,6 +58,7 @@ export function TheoryChapterHeader({
       ? Math.round((completedInLevel / level.chapters.length) * 100)
       : 0;
   const difficulty = getChapterDifficulty(chapter.level);
+  const LevelIcon = COURSE_ICONS[level.icon];
 
   return (
     <>
@@ -67,8 +69,8 @@ export function TheoryChapterHeader({
         className="mb-6"
       >
         <div className="flex flex-wrap items-center gap-3 mb-3">
-          <span className="course-level inline-flex items-center gap-1.5 rounded-full bg-[var(--walnut-raised)] px-3 py-1 text-xs font-medium text-[var(--brass-bright)]">
-            {level.icon} T{level.level} · {resolveTheoryLevelTitle(t, level)}
+          <span className="course-level inline-flex items-center gap-1.5 rounded-full bg-[var(--walnut-raised)] px-3 py-1 text-xs font-medium text-[var(--brass-text)]">
+            <LevelIcon size={14} aria-hidden="true" /> T{level.level} · {resolveTheoryLevelTitle(t, level)}
           </span>
           <span className="font-numeric text-xs text-[var(--ivory-muted)]">
             {t('theory.chapterView.chapterOf', {

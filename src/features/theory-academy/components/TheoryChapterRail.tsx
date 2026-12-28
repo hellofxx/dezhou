@@ -6,6 +6,7 @@ import { FOCUS_RING } from '@/shared/components/ui/focusRing';
 import { AcademyStudyRail } from '@/shared/components/academy';
 import type { TheoryLevelInfo } from '../types';
 import { resolveChapterTitle, resolveTheoryLevelTitle } from '../utils/titleKeys';
+import { COURSE_ICONS } from '@/shared/constants/icons';
 
 interface TheoryChapterRailProps {
   level: TheoryLevelInfo;
@@ -31,6 +32,7 @@ export function TheoryChapterRail({
   backLabel,
 }: TheoryChapterRailProps) {
   const { t } = useTranslation();
+  const LevelIcon = COURSE_ICONS[level.icon];
   // 导轨切换章节沿用当前来源 state，返回目标与文案保持不变（§17 R1）
   const location = useLocation();
   const current = level.chapters.find((chapter) => chapter.id === currentChapterId);
@@ -44,7 +46,7 @@ export function TheoryChapterRail({
     <AcademyStudyRail
       headerLeading={
         <>
-          <span aria-hidden="true">{level.icon}</span>
+          <LevelIcon size={16} aria-hidden="true" />
           <span className="font-numeric">T{level.level}</span>
         </>
       }

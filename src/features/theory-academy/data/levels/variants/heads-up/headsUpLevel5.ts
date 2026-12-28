@@ -10,7 +10,7 @@ export const HEADS_UP_LEVEL_5: TheoryLevelInfo = {
   tier: 'intermediate',
   title: '单挑 GTO 基础',
   description: '应用博弈论于单挑场景',
-  icon: '👤',
+  icon: 'userRound',
   variant,
   unlockRequirement: '完成 T4HU 全部章节',
   practiceRecommendations: {

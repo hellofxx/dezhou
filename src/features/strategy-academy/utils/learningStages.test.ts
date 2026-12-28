@@ -23,7 +23,7 @@ function level(overrides: Partial<LevelSummary> & Pick<LevelSummary, 'level'>): 
   return {
     title: '基础入门',
     description: '从零开始',
-    icon: 'flag',
+    icon: 'sprout',
     unlockRequirement: '完成新手引导',
     lessons: [lesson('l1-a', 1), lesson('l1-b', 2)],
     ...overrides,
@@ -58,7 +58,7 @@ describe('toLearningStage', () => {
         level: 1,
         title: '标题',
         description: '描述',
-        icon: 'flag',
+        icon: 'sprout',
         unlockRequirement: '解锁要求',
         lessons: [lesson('l1-c', 3), lesson('l1-a', 1)],
       }),
@@ -66,7 +66,7 @@ describe('toLearningStage', () => {
     expect(stage.lessonIds).toEqual(['l1-c', 'l1-a']);
     expect(stage.title).toBe('标题');
     expect(stage.description).toBe('描述');
-    expect(stage.icon).toBe('flag');
+    expect(stage.icon).toBe('sprout');
     expect(stage.unlockRequirement).toBe('解锁要求');
   });
 

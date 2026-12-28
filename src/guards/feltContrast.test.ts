@@ -17,6 +17,8 @@ import { readCssSources } from '../test-utils/cssSources';
  * - 纸条：--paper-danger / --paper-success / --paper-brass / --paper-ink-muted 于 --paper
  *   ≥ 4.5:1，且 .dealer-slip 必须把四个文本语义 token 重锚到对应 paper 深阶
  * - light 主题：四个文本 token 于 light --paper / --paper-raised ≥ 4.5:1
+ * - light 浅木面：--ivory-muted / --brass-text 于 --walnut / --walnut-raised ≥ 4.5:1，
+ *   --ivory-dim 于 --walnut-border ≥ 4.5:1
  */
 
 const MIN_CONTRAST = 4.5;
@@ -328,5 +330,18 @@ describe('felt 对比度：light 主题（html[data-theme="light"]）', () => {
       const label = `--ivory-muted 于 light ${surface}`;
       expectContrast(resolveToken(LIGHT_TOKENS, '--ivory-muted'), background, label);
     });
+    it(`--brass-text 于 light ${surface} ≥ ${MIN_CONTRAST}:1`, () => {
+      const label = `--brass-text 于 light ${surface}`;
+      expectContrast(resolveToken(LIGHT_TOKENS, '--brass-text'), background, label);
+    });
   }
+
+  it(`--ivory-dim 于 light --walnut-border ≥ ${MIN_CONTRAST}:1`, () => {
+    const label = '--ivory-dim 于 light --walnut-border';
+    expectContrast(
+      resolveToken(LIGHT_TOKENS, '--ivory-dim'),
+      resolveToken(LIGHT_TOKENS, '--walnut-border'),
+      label,
+    );
+  });
 });

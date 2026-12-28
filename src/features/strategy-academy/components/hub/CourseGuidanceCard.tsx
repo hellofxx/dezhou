@@ -35,7 +35,7 @@ export default function CourseGuidanceCard({ guidance, onOpenMap, relationNotice
   const linkState = hubFrom();
   return (
     <section
-      className="panel relative overflow-hidden"
+      className="panel relative w-full max-w-3xl overflow-hidden"
       aria-labelledby={titleId}
       data-hub-guidance={guidance.kind}
       data-hub-target={guidance.targetId ?? guidance.id}
@@ -109,7 +109,12 @@ export default function CourseGuidanceCard({ guidance, onOpenMap, relationNotice
           </div>
         )}
         <div className="mt-4">
-          <Button variant="bare" onClick={onOpenMap} className="min-h-11" data-hub-action="open-map">
+          <Button
+            variant="bare"
+            onClick={onOpenMap}
+            className="inline-flex min-h-11 items-center gap-2 rounded-sm px-1 text-sm font-semibold text-[var(--ivory-dim)] transition-colors hover:text-[var(--brass-bright)]"
+            data-hub-action="open-map"
+          >
             <Compass size={16} aria-hidden="true" />
             {t('academy.courseHub.guidance.openMap')}
           </Button>

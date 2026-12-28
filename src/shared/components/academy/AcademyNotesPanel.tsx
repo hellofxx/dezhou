@@ -73,6 +73,7 @@ export function AcademyNotesPanel({
         onChange={(event) => onChange(event.target.value.slice(0, maxLength))}
         maxLength={maxLength}
         rows={4}
+        aria-label={labels.title}
         aria-describedby={countId}
         placeholder={labels.placeholder}
         className="w-full min-h-24 bg-[var(--walnut-raised)]/40 border border-[var(--walnut-border)] rounded-lg p-2.5 text-sm text-[var(--ivory)] placeholder:text-[var(--ivory-muted)] resize-y"

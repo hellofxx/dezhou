@@ -73,6 +73,23 @@ describe('BasicsIntro：步骤导航', () => {
     expect(container.textContent).toContain(`Step 4 / ${BASICS_STEPS.length}`);
     expect(useAcademyStore.getState().basicsProgress.currentStep).toBe(3);
   });
+
+  it('步骤按钮始终有可访问名，当前步标记 aria-current="step"', () => {
+    renderBasics();
+
+    for (const step of BASICS_STEPS) {
+      const button = screen.getByRole('button', { name: step.title });
+      expect(button.getAttribute('aria-label')).toBe(step.title);
+    }
+    expect(screen.getByRole('button', { name: BASICS_STEPS[0]!.title }).getAttribute('aria-current')).toBe('step');
+    for (const step of BASICS_STEPS.slice(1)) {
+      expect(screen.getByRole('button', { name: step.title }).getAttribute('aria-current')).toBeNull();
+    }
+
+    fireEvent.click(screen.getByRole('button', { name: BASICS_STEPS[2]!.title }));
+    expect(screen.getByRole('button', { name: BASICS_STEPS[2]!.title }).getAttribute('aria-current')).toBe('step');
+    expect(screen.getByRole('button', { name: BASICS_STEPS[0]!.title }).getAttribute('aria-current')).toBeNull();
+  });
 });
 
 describe('BasicsIntro：词汇表', () => {
@@ -83,6 +100,8 @@ describe('BasicsIntro：词汇表', () => {
     // AnimatePresence mode="wait"：等待上一步退出动画完成
     const search = await screen.findByPlaceholderText('搜索术语（中英文）...');
     expect(search).toBeTruthy();
+    expect(screen.getByRole('textbox', { name: '搜索术语' }).getAttribute('aria-label')).toBe('搜索术语');
+    expect(search.getAttribute('placeholder')).toBe('搜索术语（中英文）...');
     expect(screen.getByText('基础')).toBeTruthy();
     expect(screen.getByText('手牌')).toBeTruthy();
     expect(screen.getByText('行动')).toBeTruthy();

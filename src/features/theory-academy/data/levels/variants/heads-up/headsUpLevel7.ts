@@ -10,7 +10,7 @@ export const HEADS_UP_LEVEL_7: TheoryLevelInfo = {
   tier: 'advanced',
   title: '单挑对手剥削',
   description: '识别并利用对手的 exploitable 倾向',
-  icon: '👤',
+  icon: 'userRound',
   variant,
   unlockRequirement: '完成 T6HU 全部章节',
   practiceRecommendations: {

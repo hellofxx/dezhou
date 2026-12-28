@@ -5,6 +5,7 @@ import { LEVEL_SUMMARIES as LEVELS } from '../utils/academyMeta';
 import { resolveLevelTitle } from '../utils/titleKeys';
 import { Button } from '@/shared/components/ui/button';
 import type { Lesson, LessonSummary } from '../types';
+import { COURSE_ICONS } from '@/shared/constants/icons';
 
 interface CourseLockedViewProps {
   lesson: Lesson;
@@ -37,6 +38,8 @@ export function CourseLockedView({
   // 无显式前置时回退到前一个条目标题（如 l4b → "进阶思维·范围与EV"）
   const levelEntry = LEVELS.find((l) => l.lessons.some((x) => x.id === lesson.id));
   const entryIdx = levelEntry ? LEVELS.indexOf(levelEntry) : -1;
+  const prevLevel = entryIdx > 0 ? LEVELS[entryIdx - 1] : undefined;
+  const PrevLevelIcon = prevLevel ? COURSE_ICONS[prevLevel.icon] : null;
   const fallbackTitle = levelEntry && entryIdx > 0 ? LEVELS[entryIdx - 1]?.title : undefined;
   const requiredLevelText =
     prereqLevelIds.length > 0
@@ -83,6 +86,7 @@ export function CourseLockedView({
               ? prereqLevelIds.map((levelId) => {
                   const entry = LEVELS.find((l) => l.id === levelId);
                   if (!entry) return null;
+                  const LevelIcon = COURSE_ICONS[entry.icon];
                   const { completed, total, percent } = getLevelEntryCompletion(levelId);
                   const isAllCompleted = completed >= total;
                   const firstIncomplete = findFirstIncompleteLesson(levelId);
@@ -92,7 +96,7 @@ export function CourseLockedView({
                       key={levelId}
                       className="flex items-center gap-3 rounded-lg bg-[var(--walnut-raised)] border border-[var(--walnut-border)] px-4 py-3 text-left"
                     >
-                      <span className="text-xl shrink-0">{entry.icon}</span>
+                      <span className="text-xl shrink-0"><LevelIcon size={20} aria-hidden="true" /></span>
                       <div className="flex-1 min-w-0">
                         <p className="text-sm text-[var(--ivory)] font-display">
                           {resolveLevelTitle(t, entry)}
@@ -131,7 +135,9 @@ export function CourseLockedView({
                 })
               : levelEntry && entryIdx > 0 && (
                   <div className="flex items-center gap-3 rounded-lg bg-[var(--walnut-raised)] border border-[var(--walnut-border)] px-4 py-3 text-left">
-                    <span className="text-xl shrink-0">{LEVELS[entryIdx - 1]?.icon}</span>
+                    <span className="text-xl shrink-0">
+                      {PrevLevelIcon ? <PrevLevelIcon size={20} aria-hidden="true" /> : null}
+                    </span>
                     <div className="flex-1 min-w-0">
                       <p className="text-sm text-[var(--ivory)] font-display">
                         {requiredLevelText}

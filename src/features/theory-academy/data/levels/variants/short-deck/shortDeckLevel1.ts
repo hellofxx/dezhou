@@ -10,7 +10,7 @@ export const SHORT_DECK_LEVEL_1: TheoryLevelInfo = {
   tier: 'basic',
   title: '短牌概率基础',
   description: '掌握短牌独特的概率计算与 outs 估算',
-  icon: '♦️',
+  icon: 'diamond',
   variant,
   unlockRequirement: '无前置要求',
   practiceRecommendations: {

@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
 import { theoryMapFrom } from '@/shared/utils/courseBack';
-import { ArrowRight, BookOpenCheck, ChevronDown, ChevronRight, Flag, Flame, GraduationCap, Target } from 'lucide-react';
+import { ArrowRight, BookOpenCheck, ChevronDown, ChevronRight, Flag, Flame, Target } from 'lucide-react';
 import { transitionStandard } from '@/shared/utils/motion';
 import { cn } from '@/shared/utils/cn';
 import { SectionLabel } from '@/shared/components/layout/SectionLabel';
@@ -150,7 +150,8 @@ export default function TheoryHome() {
           </motion.div>
 
           <aside aria-label={t('theory.railAria')} className="space-y-4 lg:sticky lg:top-2">
-            {completedCount === 0 && <BasicsPrerequisiteCard />}
+            <TheoryRecommendationCard recommendation={recommendation} />
+            {completedCount === 0 ? <BasicsPrerequisiteCard /> : null}
             <ReadingStats
               completedCount={completedCount}
               totalChapters={totalChapters}
@@ -160,10 +161,7 @@ export default function TheoryHome() {
               activeVariant={activeVariant}
             />
             {activeVariant === 'standard' && (
-              <>
-                <TheoryRecommendationCard recommendation={recommendation} />
-                <TheoryAssessmentCard levelId={activeLevel?.id ?? null} />
-              </>
+              <TheoryAssessmentCard levelId={activeLevel?.id ?? null} />
             )}
             {activeVariant === 'standard' && (
               <TheorySupplementalCard
@@ -309,20 +307,16 @@ function BasicsPrerequisiteCard() {
       <SectionLabel as="h2" className="mb-2.5 px-1">
         {t('theory.basicsGuide.title')}
       </SectionLabel>
-      <Link
-        to="/academy/basics"
-        state={theoryMapFrom()}
-        className={`block rounded-lg border border-[var(--walnut-border)] bg-gradient-to-b from-[var(--walnut)] to-[var(--felt-deep)] p-3.5 hover:border-[var(--brass)]/50 transition-colors group ${FOCUS_RING}`}
-      >
-        <span className="flex items-start gap-2.5">
-          <GraduationCap size={16} className="text-[var(--brass-bright)] shrink-0 mt-0.5" />
-          <span className="flex-1 text-xs text-[var(--ivory)] leading-relaxed">{t('theory.basicsGuide.body')}</span>
-        </span>
-        <span className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--brass-bright)] group-hover:gap-2.5 transition-all">
+      <div className="rounded-lg border border-[var(--walnut-border)]/70 p-3.5">
+        <p className="text-xs text-[var(--ivory-muted)] leading-relaxed">{t('theory.basicsGuide.body')}</p>
+        <Link
+          to="/academy/basics"
+          state={theoryMapFrom()}
+          className={`mt-2 inline-flex min-h-11 items-center rounded text-xs font-medium text-[var(--ivory-dim)] underline decoration-[var(--walnut-border)] underline-offset-4 hover:text-[var(--brass-bright)] transition-colors ${FOCUS_RING}`}
+        >
           {t('theory.basicsGuide.cta')}
-          <ArrowRight size={14} />
-        </span>
-      </Link>
+        </Link>
+      </div>
     </motion.section>
   );
 }

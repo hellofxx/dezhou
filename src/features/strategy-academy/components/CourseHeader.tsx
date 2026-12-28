@@ -10,6 +10,7 @@ import {
 } from '../utils/titleKeys';
 import { LessonBookmarkButton } from './LessonBookmarkButton';
 import { ProgressBar } from '@/shared/components/data-display/ProgressBar';
+import { COURSE_ICONS } from '@/shared/constants/icons';
 
 interface CourseHeaderProps {
   lesson: Lesson;
@@ -46,6 +47,7 @@ export function CourseHeader({
   toolbarSlot,
 }: CourseHeaderProps) {
   const { t } = useTranslation();
+  const LevelIcon = levelEntry ? COURSE_ICONS[levelEntry.icon] : null;
 
   return (
     <div className="mb-6">
@@ -57,8 +59,8 @@ export function CourseHeader({
       />
       {levelEntry ? (
         <div className="flex items-center gap-3 mb-4">
-          <span className="course-level inline-flex items-center gap-1.5 rounded-full bg-[var(--walnut-raised)] px-3 py-1 text-xs font-medium text-[var(--brass-bright)]">
-            {levelEntry.icon} L{levelEntry.level} · {resolveLevelTitle(t, levelEntry)}
+          <span className="course-level inline-flex items-center gap-1.5 rounded-full bg-[var(--walnut-raised)] px-3 py-1 text-xs font-medium text-[var(--brass-text)]">
+            {LevelIcon ? <LevelIcon size={14} aria-hidden="true" /> : null} L{levelEntry.level} · {resolveLevelTitle(t, levelEntry)}
           </span>
           <span className="font-numeric text-xs text-[var(--ivory-muted)]">
             {t('academy.courseView.lessonOf', {
@@ -89,7 +91,7 @@ export function CourseHeader({
         </div>
       ) : isLocalLesson ? (
         <div className="flex items-center gap-3 mb-4">
-          <span className="course-level inline-flex items-center gap-1.5 rounded-full bg-[var(--walnut-raised)] px-3 py-1 text-xs font-medium text-[var(--brass-bright)] whitespace-nowrap">
+          <span className="course-level inline-flex items-center gap-1.5 rounded-full bg-[var(--walnut-raised)] px-3 py-1 text-xs font-medium text-[var(--brass-text)] whitespace-nowrap">
             {t('academy.courseView.localLessonBadge', { defaultValue: '本土课 · L7 扩展' })}
           </span>
           <span className="font-numeric text-xs text-[var(--ivory-muted)]">

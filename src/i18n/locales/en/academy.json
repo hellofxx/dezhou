@@ -753,6 +753,7 @@
     "completionTitle": "Basics Complete!",
     "completionRedirect": "Redirecting to the first lesson... {{countdown}}s",
     "searchPlaceholder": "Search terms (EN/CN)...",
+    "searchLabel": "Search terms",
     "noTermsFound": "No matching terms found",
     "categoryBasic": "Basics",
     "categoryHand": "Hands",

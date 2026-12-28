@@ -10,7 +10,7 @@ export const SHORT_DECK_LEVEL_8: TheoryLevelInfo = {
   tier: 'advanced',
   title: '短牌心理管理',
   description: '应对短牌的高波动情绪挑战',
-  icon: '♦️',
+  icon: 'diamond',
   variant,
   unlockRequirement: '完成 T7SD 全部章节',
   practiceRecommendations: {

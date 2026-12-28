@@ -32,18 +32,20 @@ export default function SidebarFooter({
               {t('nav.playerDefault').charAt(0)}
             </div>
             <div className="flex-1 min-w-0">
-              <div className="text-sm font-medium text-[var(--ivory)] truncate">{t('nav.playerDefault')}</div>
+              <div className="text-sm font-medium text-[var(--ivory)] truncate" title={t('nav.playerDefault')}>
+                {t('nav.playerDefault')}
+              </div>
             </div>
             <Button
               variant="bare"
               type="button"
               onClick={onToggleLanguage}
               disabled={switching}
-              className="flex items-center gap-1 min-h-11 min-w-11 px-3 py-1 rounded-sm text-xs text-[var(--ivory-dim)] hover:text-[var(--brass-bright)] hover:bg-[var(--walnut-light)] transition-colors disabled:opacity-50"
+              className="inline-flex items-center justify-center shrink-0 min-h-11 min-w-11 rounded-sm text-[var(--ivory-dim)] hover:text-[var(--brass-bright)] hover:bg-[var(--walnut-light)] transition-colors disabled:opacity-50"
               aria-label={`${t('nav.toggleLanguage')} ${i18n.language === 'zh' ? 'EN' : '中'}`}
+              title={`${t('nav.toggleLanguage')} ${i18n.language === 'zh' ? 'EN' : '中'}`}
             >
               <Globe size={14} className={cn('transition-transform', switching && 'animate-spin')} aria-hidden="true" />
-              <span className="font-numeric">{i18n.language === 'zh' ? 'EN' : '中'}</span>
             </Button>
           </div>
           <div className="mt-1.5 flex flex-wrap items-center gap-x-2 text-[11px] text-[var(--ivory-muted)] font-numeric">
