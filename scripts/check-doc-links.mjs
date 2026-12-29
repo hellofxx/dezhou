@@ -384,7 +384,7 @@ function lastCommitDate(file) {
   }
 }
 
-function checkFreshness(files, warnings) {
+function checkFreshness(files, errors) {
   for (const file of files) {
     if (isHistorical(file) || !isGovernedDoc(file)) continue;
     const header = readText(file).split(/\r?\n/).slice(0, 8).join('\n');
@@ -393,7 +393,7 @@ function checkFreshness(files, warnings) {
     const committed = lastCommitDate(file);
     if (!committed) continue;
     if (match[1] < committed) {
-      warnings.push(`${file}: 文档头日期 ${match[1]} 早于最后提交 ${committed}，请复核后更新`);
+      errors.push(`${file}: 文档头日期 ${match[1]} 早于最后提交 ${committed}，请复核后更新`);
     }
   }
 }
@@ -430,7 +430,7 @@ function main() {
   const inlinePathCount = checkInlinePaths(files, errors);
   checkPnpmScripts(files, errors);
   const anchorCount = checkAnchors(files, errors, warnings);
-  checkFreshness(files, warnings);
+  checkFreshness(files, errors);
   checkOrphans(files, warnings);
 
   if (warnings.length > 0) {

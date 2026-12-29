@@ -1,6 +1,6 @@
 # 德州扑克训练平台（Poker Training Platform）产品需求文档（PRD）
 
-> 状态：Current · 最后复核：2026-12-25
+> 状态：Current · 最后复核：2026-12-29
 
 ## 文档信息
 
