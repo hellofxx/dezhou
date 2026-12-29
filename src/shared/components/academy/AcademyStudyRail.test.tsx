@@ -71,4 +71,27 @@ describe('AcademyStudyRail', () => {
 
     expect(screen.getByRole('link', { name: /第一课/ }).getAttribute('href')).toBe('/lesson/a');
   });
+
+  it('锁定条目渲染非链接说明（可读原因 / aria-disabled / min-h-11），不渲染链接或按钮', () => {
+    renderRail([
+      {
+        id: 'c',
+        to: '/lesson/c',
+        orderLabel: '03',
+        title: '第三课',
+        done: false,
+        isCurrent: false,
+        locked: true,
+        lockedLabel: '需先完成前置课程学习',
+      },
+    ]);
+
+    expect(screen.queryByRole('link')).toBeNull();
+    expect(screen.queryByRole('button')).toBeNull();
+    const locked = screen.getByRole('note', { name: '第三课 · 需先完成前置课程学习' });
+    expect(locked.getAttribute('aria-disabled')).toBe('true');
+    expect(locked.getAttribute('title')).toBe('需先完成前置课程学习');
+    expect(locked.className).toContain('min-h-11');
+    expect(locked.textContent).toContain('第三课');
+  });
 });

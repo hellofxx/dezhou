@@ -11,6 +11,11 @@ export function theoryChapterRoute(chapterId: string): string {
 export interface TheoryBridgeCardProps {
   /** 理论锚点：理论学院章节 id（事实源 `data/lessonMeta/*`） */
   anchors?: string[];
+  /**
+   * 当前可访问的理论章节 id 集（来自理论数据源 `isChapterAccessible` 的只读投影）；
+   * 提供时不在集合内的兼容锚点渲染为非按钮说明（缺省视为全部可访问）。
+   */
+  accessibleChapterIds?: readonly string[];
   /** 已带关系类型、理由与可访问性状态的桥接项（新关系消费方传入；缺省时按 anchors 生成兼容旧入口） */
   items?: AcademyBridgeItem[];
   /** 关系为空/不可用/未建立主关联时的说明，追加在副标题后 */
@@ -33,6 +38,7 @@ export interface TheoryBridgeCardProps {
  */
 export function TheoryBridgeCard({
   anchors,
+  accessibleChapterIds,
   items,
   emptyMessage,
   onNavigate,
@@ -44,13 +50,19 @@ export function TheoryBridgeCard({
   const resolvedAnchors = anchors ?? [];
   if (resolvedAnchors.length === 0 && !items && !emptyMessage) return null;
 
+  const accessibleSet = accessibleChapterIds ? new Set(accessibleChapterIds) : null;
+  const lockedReason = t('academy.theoryBridge.chapterLocked', {
+    defaultValue: '该章尚未解锁',
+  });
   const compatItems: AcademyBridgeItem[] = resolvedAnchors.map((chapterId) => {
     const key = `theory.chapterTitle.${chapterId}`;
     const resolved = t(key);
+    const locked = accessibleSet !== null && !accessibleSet.has(chapterId);
     return {
       id: chapterId,
       label: resolved === key ? chapterId : resolved,
       route: theoryChapterRoute(chapterId),
+      ...(locked ? { disabled: true, disabledReason: lockedReason } : {}),
     };
   });
 

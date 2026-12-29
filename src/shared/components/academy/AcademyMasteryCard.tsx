@@ -23,11 +23,11 @@ export interface AcademyMasteryLabels {
 }
 
 export interface AcademyMasteryWeakest {
-  /** 最弱项显示名（只作可访问名补充，不占版面） */
+  /** 最弱项显示名（可见 CTA 与可访问名都带上，便于直接认出目标课/章） */
   label: string;
   /** 跳转路由（由各院适配器拼好） */
   route: string;
-  /** CTA 可见文案 */
+  /** CTA 动作文案（可不含 label，组件会补齐；已含 label 时不重复拼接） */
   ctaLabel: string;
   /** 最弱项成绩明细（首次 / 最近 / 最佳；只读展示） */
   detail?: string;
@@ -87,6 +87,12 @@ export function AcademyMasteryCard({
   ariaLabel,
 }: AcademyMasteryCardProps) {
   const prefersReducedMotion = useReducedMotion();
+  // 可见 CTA 必须带目标名；调用方若已拼好名称（旧 CourseMasteryDualCard 已拼），避免重复。
+  const weakestCtaText = weakest
+    ? weakest.ctaLabel.includes(weakest.label)
+      ? weakest.ctaLabel
+      : `${weakest.ctaLabel} · ${weakest.label}`
+    : '';
 
   return (
     <motion.section
@@ -138,10 +144,10 @@ export function AcademyMasteryCard({
             type="button"
             variant="link"
             onClick={() => weakest.onNavigate(weakest.route)}
-            aria-label={`${weakest.ctaLabel} · ${weakest.label}`}
+            aria-label={weakestCtaText}
             className="inline-flex h-auto min-h-11 items-center gap-1.5 rounded-md px-0 py-0 text-xs font-semibold text-[var(--brass-bright)] [&_svg]:size-3.5 hover:underline"
           >
-            <span className="min-w-0 truncate">{weakest.ctaLabel}</span>
+            <span className="min-w-0 truncate">{weakestCtaText}</span>
             <ArrowRight size={14} className="shrink-0" aria-hidden="true" />
           </Button>
         ) : null}

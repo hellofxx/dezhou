@@ -2,7 +2,6 @@ import { expect, test } from '@playwright/test';
 import { guardBrowserErrors } from './fixtures/browserErrors';
 import {
   APP_ROOT,
-  BACK_TO_COURSE_HUB,
   expectPageHeading,
   navigateFromSidebar,
   skipOnboarding,
@@ -38,7 +37,7 @@ test('课程侧栏进入枢纽：新用户只看到单一基础入门任务，�
   guard.assertClean();
 });
 
-test('枢纽 → 章节 → 返回课程目录：回到主线并回位阶段锚点', async ({ page }) => {
+test('枢纽 → 章节 → 返回原课程阶段：回到主线并回位阶段锚点', async ({ page }) => {
   const guard = guardBrowserErrors(page);
   await skipOnboarding(page);
 
@@ -56,8 +55,8 @@ test('枢纽 → 章节 → 返回课程目录：回到主线并回位阶段锚�
   await conceptChip.click();
   await expect(page).toHaveURL(/\/dezhou\/theory\/chapter\/[^?#]+$/);
 
-  // 执行页返回：来源感知 → 课程主线 + #hub-stage-N 锚点回位
-  await page.getByRole('button', { name: BACK_TO_COURSE_HUB }).first().click();
+  // 执行页返回：来源感知 → 课程主线 + #hub-stage-N 锚点回位（地图入口的阶段返回文案）
+  await page.getByRole('button', { name: '返回原课程阶段' }).first().click();
   await expect(page).toHaveURL(new RegExp(`/dezhou/lesson#hub-stage-${stageIndex}$`));
   await expectPageHeading(page, '课程');
   await expect(page.getByRole('main').getByRole('heading', { level: 2, name: '阶段路径' })).toBeVisible();

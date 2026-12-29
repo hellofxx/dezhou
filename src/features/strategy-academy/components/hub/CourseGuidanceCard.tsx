@@ -14,6 +14,8 @@ interface CourseGuidanceCardProps {
   relationNotice?: 'unavailable' | 'unlinked';
 }
 
+type Translate = (key: string, options?: Record<string, unknown>) => string;
+
 function completionKeyOf(kind: CourseGuidance['completionKind']): string | undefined {
   if (kind === 'basics') return 'academy.courseHub.guidance.completion.basics';
   if (kind === 'review') return 'academy.courseHub.guidance.completion.review';
@@ -22,9 +24,60 @@ function completionKeyOf(kind: CourseGuidance['completionKind']): string | undef
   return undefined;
 }
 
+function lessonTitle(t: Translate, lessonId: string): string {
+  return t(`academy.lessonTitle.${lessonId}`, {
+    defaultValue: findLessonSummaryById(lessonId)?.title ?? lessonId,
+  });
+}
+
+function chapterTitle(t: Translate, chapterId: string): string {
+  return t(`theory.chapterTitle.${chapterId}`, { defaultValue: chapterId });
+}
+
+/** h2 直接说明“做什么 + 目标名”，不再另起一行 text-lg 重复目标。 */
+function headingText(t: Translate, guidance: CourseGuidance): string {
+  const chapter = guidance.chapterId ? chapterTitle(t, guidance.chapterId) : '';
+  const lesson = guidance.targetId ? lessonTitle(t, guidance.targetId) : '';
+  const fallbacks: Record<CourseGuidance['kind'], string> = {
+    basics: '基础入门',
+    review: '复习今日到期题',
+    concept: `先读这一章：${chapter}`,
+    practice: `课时：${lesson}`,
+    done: '路线学习任务已完成',
+    blocked: '暂无可推荐任务',
+  };
+  return t(`academy.courseHub.guidance.heading.${guidance.kind}`, {
+    chapter,
+    lesson,
+    defaultValue: fallbacks[guidance.kind],
+  });
+}
+
+/** 完成标准按 completionKind + 目标名动态生成（章节/课时带目标名）；基础与复习复用既有通用文案。 */
+function completionText(t: Translate, guidance: CourseGuidance): string | undefined {
+  const baseKey = completionKeyOf(guidance.completionKind);
+  if (!baseKey) return undefined;
+  if (guidance.completionKind === 'chapter' && guidance.chapterId) {
+    const chapter = chapterTitle(t, guidance.chapterId);
+    return t('academy.courseHub.guidance.completion.chapterNamed', {
+      chapter,
+      defaultValue: `读完《${chapter}》并完成章末小测。`,
+    });
+  }
+  if (guidance.completionKind === 'lesson' && guidance.targetId) {
+    const lesson = lessonTitle(t, guidance.targetId);
+    return t('academy.courseHub.guidance.completion.lessonNamed', {
+      lesson,
+      defaultValue: `读完《${lesson}》并完成课后小测。`,
+    });
+  }
+  return t(baseKey);
+}
+
 /**
  * 课程首页唯一学习任务卡。只渲染一个指向 guidance.route 的主 CTA；
  * 目标、依据与完成标准都来自同一个 CourseGuidance，不另算推荐。
+ * 完整地图入口是共享 Button（主行动态 quiet / 终态 secondary），不再用 bare 文字。
  */
 export default function CourseGuidanceCard({ guidance, onOpenMap, relationNotice }: CourseGuidanceCardProps) {
   const { t } = useTranslation();
@@ -35,16 +88,30 @@ export default function CourseGuidanceCard({ guidance, onOpenMap, relationNotice
   const linkState = hubFrom();
   const asideStep = guidance.kind === 'basics'
     ? 'basics'
-    : guidance.kind === 'concept' || (guidance.kind === 'review' && reason.kind === 'reviewTheory')
+    : guidance.kind === 'concept'
+      || (guidance.kind === 'review' && reason.kind === 'review' && reason.theoryCount > 0 && reason.genericCount === 0)
       ? 'concept'
       : guidance.kind === 'practice' || guidance.kind === 'review'
         ? 'practice'
         : undefined;
   const asideItems = [
-    { key: 'basics', label: t('academy.courseHub.guidance.target.basics') },
+    { key: 'basics', label: t('academy.courseHub.guidance.heading.basics') },
     { key: 'concept', label: t('academy.courseHub.lanes.theory') },
     { key: 'practice', label: t('academy.courseHub.lanes.practice') },
   ] as const;
+  const heading = headingText(t, guidance);
+  const completion = hasAction ? completionText(t, guidance) : undefined;
+  const mapButton = (
+    <Button
+      variant={hasAction ? 'quiet' : 'secondary'}
+      onClick={onOpenMap}
+      className="min-h-11"
+      data-hub-action="open-map"
+    >
+      <Compass size={16} aria-hidden="true" />
+      {t('academy.courseHub.guidance.openMap')}
+    </Button>
+  );
   return (
     <section
       className="panel relative w-full max-w-3xl overflow-hidden"
@@ -62,35 +129,23 @@ export default function CourseGuidanceCard({ guidance, onOpenMap, relationNotice
           {t('academy.courseHub.guidance.eyebrow')}
         </p>
         <h2 id={titleId} className="panel-title mb-1 mt-1">
-          {t('academy.courseHub.guidance.title')}
+          {heading}
         </h2>
         {hasAction ? (
           <>
-            <p className="m-0 text-lg font-medium leading-snug text-[var(--ivory)]">
-              {t(`academy.courseHub.guidance.target.${guidance.kind}`, {
-                chapter: guidance.chapterId
-                  ? t(`theory.chapterTitle.${guidance.chapterId}`, { defaultValue: guidance.chapterId })
-                  : '',
-                lesson: guidance.targetId
-                  ? t(`academy.lessonTitle.${guidance.targetId}`, {
-                      defaultValue: findLessonSummaryById(guidance.targetId)?.title ?? guidance.targetId,
-                    })
-                  : '',
-              })}
-            </p>
             <p className="mt-2 text-sm leading-relaxed text-[var(--ivory-dim)]">
-              {reasonText(t, reason, guidance)}
+              {reasonText(t, reason)}
             </p>
             {relationNotice ? (
               <p className="mt-1 text-xs text-[var(--ivory-muted)]" data-hub-relation-notice>
                 {t(relationNotice === 'unavailable' ? 'academy.relation.unavailable' : 'academy.relation.unlinked')}
               </p>
             ) : null}
-            {completionKeyOf(guidance.completionKind) ? (
+            {completion ? (
               <p className="mt-2 text-xs text-[var(--ivory-muted)]">
                 <span className="text-[var(--ivory-dim)]">{t('academy.courseHub.guidance.completion.label')}</span>
                 {' '}
-                {t(completionKeyOf(guidance.completionKind)!)}
+                {completion}
               </p>
             ) : null}
             <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -102,36 +157,27 @@ export default function CourseGuidanceCard({ guidance, onOpenMap, relationNotice
                   <ArrowRight size={16} aria-hidden="true" />
                 </Link>
               </Button>
+              {mapButton}
             </div>
           </>
         ) : (
-          <div className="mt-2 flex items-start gap-3">
-            <CircleCheck size={20} className="mt-0.5 shrink-0 text-[var(--brass-text)]" aria-hidden="true" />
-            <div className="min-w-0">
-              <p className="m-0 text-sm leading-relaxed text-[var(--ivory-dim)]">
+          <>
+            <div className="mt-2 flex items-start gap-3">
+              <CircleCheck size={20} className="mt-0.5 shrink-0 text-[var(--brass-text)]" aria-hidden="true" />
+              <p className="m-0 min-w-0 text-sm leading-relaxed text-[var(--ivory-dim)]">
                 {t(`academy.courseHub.guidance.terminal.${guidance.kind}`)}
               </p>
-              <div className="mt-4 flex flex-wrap items-center gap-2">
-                <Button asChild variant="secondary" className="min-h-11">
-                  <Link to={guidance.route} data-hub-action="all-courses">
-                    {t(guidance.kind === 'blocked' ? 'academy.courseHub.map.academy' : 'academy.courseHub.guidance.openAllCourses')}
-                  </Link>
-                </Button>
-              </div>
             </div>
-          </div>
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              <Button asChild className="min-h-11">
+                <Link to={guidance.route} data-hub-action="all-courses">
+                  {t(guidance.kind === 'blocked' ? 'academy.courseHub.map.academy' : 'academy.courseHub.guidance.openAllCourses')}
+                </Link>
+              </Button>
+              {mapButton}
+            </div>
+          </>
         )}
-        <div className="mt-4">
-          <Button
-            variant="bare"
-            onClick={onOpenMap}
-            className="inline-flex min-h-11 items-center gap-2 rounded-sm px-1 text-sm font-semibold text-[var(--ivory-dim)] transition-colors hover:text-[var(--brass-bright)]"
-            data-hub-action="open-map"
-          >
-            <Compass size={16} aria-hidden="true" />
-            {t('academy.courseHub.guidance.openMap')}
-          </Button>
-        </div>
         </div>
         <aside
           aria-label={t('academy.courseHub.guidance.asideTitle')}
@@ -163,38 +209,22 @@ export default function CourseGuidanceCard({ guidance, onOpenMap, relationNotice
   );
 }
 
-type Translate = (key: string, options?: Record<string, unknown>) => string;
-
 /** 推荐理由只消费 guidance.reason；数字与阈值来自同一对象。 */
-function reasonText(t: Translate, reason: CourseGuidanceReason, guidance: CourseGuidance): string {
-  const chapterId = guidance.chapterId;
-  const chapter = chapterId
-    ? t(`theory.chapterTitle.${chapterId}`, { defaultValue: chapterId })
-    : '';
-  const lessonId = guidance.targetId;
-  const lesson = lessonId
-    ? t(`academy.lessonTitle.${lessonId}`, { defaultValue: findLessonSummaryById(lessonId)?.title ?? lessonId })
-    : '';
+function reasonText(t: Translate, reason: CourseGuidanceReason): string {
   switch (reason.kind) {
     case 'basics': return t('academy.courseHub.guidance.reason.basics');
-    case 'reviewTheory': return t('academy.courseHub.guidance.reason.reviewTheory', { count: reason.count ?? 0 });
-    case 'reviewGeneric': return t('academy.courseHub.guidance.reason.reviewGeneric', { count: reason.count ?? 0 });
-    case 'weakConcept':
-      return typeof reason.score === 'number' && Number.isFinite(reason.score)
-        ? t('academy.courseHub.guidance.reason.weakConcept', { chapter, score: reason.score, threshold: reason.threshold })
-        : t('academy.courseHub.guidance.reason.weakConceptNoScore', { chapter });
-    case 'weakLesson':
-      return typeof reason.score === 'number' && Number.isFinite(reason.score)
-        ? t('academy.courseHub.guidance.reason.weakLesson', { lesson, score: reason.score, threshold: reason.threshold })
-        : t('academy.courseHub.guidance.reason.weakLessonNoScore', { lesson });
+    case 'review':
+      return t('academy.courseHub.guidance.reason.review', {
+        theoryCount: reason.theoryCount,
+        genericCount: reason.genericCount,
+        defaultValue: `今天有 ${reason.theoryCount} 道理论复习、${reason.genericCount} 道通用复习到期。先清完这些到期题，再继续新课。`,
+      });
     case 'nextLesson': return t('academy.courseHub.guidance.reason.nextLesson');
     case 'nextConcept': return t('academy.courseHub.guidance.reason.nextConcept');
     case 'preparePractice':
       return t('academy.courseHub.guidance.reason.preparePractice', {
-        chapter: t(`theory.chapterTitle.${reason.chapterId}`, { defaultValue: reason.chapterId }),
-        lesson: t(`academy.lessonTitle.${reason.lessonId}`, {
-          defaultValue: findLessonSummaryById(reason.lessonId)?.title ?? reason.lessonId,
-        }),
+        chapter: chapterTitle(t, reason.chapterId),
+        lesson: lessonTitle(t, reason.lessonId),
       });
     case 'allDone': return t('academy.courseHub.guidance.reason.allDone');
     case 'blocked': return t('academy.courseHub.guidance.reason.blocked');

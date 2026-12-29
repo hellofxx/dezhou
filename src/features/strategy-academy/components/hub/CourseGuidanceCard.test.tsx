@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { MemoryRouter, useLocation } from 'react-router-dom';
+import i18n from '@/i18n/config';
 import CourseGuidanceCard from './CourseGuidanceCard';
 import { resolveCourseBack } from '@/shared/utils/courseBack';
 import type { CourseGuidance } from '../../utils/courseGuidance';
@@ -30,34 +31,54 @@ function renderCard(item: CourseGuidance, onOpenMap = vi.fn(), relationNotice?: 
   return { ...view, onOpenMap };
 }
 
+function lessonTitle(lessonId: string): string {
+  return i18n.t(`academy.lessonTitle.${lessonId}`, {
+    defaultValue: findLessonSummaryById(lessonId)?.title ?? lessonId,
+  });
+}
+
+function chapterTitle(chapterId: string): string {
+  return i18n.t(`theory.chapterTitle.${chapterId}`, { defaultValue: chapterId });
+}
+
 function LocationProbe() {
   const location = useLocation();
   return <div data-testid="location">{JSON.stringify({ path: location.pathname, state: location.state })}</div>;
 }
 
 describe('CourseGuidanceCard 唯一学习任务', () => {
-  it('下一实战显示目标课名、理由与完成标准，只渲染一个主 CTA，没有第二个学习动作', () => {
+  it('h2 直接是含目标课名的标题，不再用普通 text-lg p 重复目标名；只渲染一个主 CTA', () => {
     const item = guidance({ reason: { kind: 'nextLesson' } });
     const { container } = renderCard(item);
-    const lessonTitle = findLessonSummaryById('l1-basics')?.title ?? 'l1-basics';
+    const expectedLesson = lessonTitle('l1-basics');
     expect(container.querySelector('[data-hub-guidance="practice"]')).toBeTruthy();
-    expect(container.textContent).toContain(lessonTitle);
+    const headings = [...container.querySelectorAll('h2')];
+    expect(headings).toHaveLength(1);
+    expect(headings[0]!.textContent).toContain('课时：');
+    expect(headings[0]!.textContent).toContain(expectedLesson);
+    expect(headings[0]!.textContent).not.toBe('下一步');
+    expect(container.querySelectorAll('p.text-lg')).toHaveLength(0);
+    expect(container.textContent).toContain(expectedLesson);
     expect(container.textContent).toContain('开始下一节实战课');
     expect(container.textContent).toContain('怎样算完成这一小步');
-    expect(container.textContent).toContain('读完本课并完成课后小测。');
+    expect(container.textContent).toContain(`读完《${expectedLesson}》并完成课后小测。`);
     const next = [...container.querySelectorAll('a[data-hub-action="next"]')];
     expect(next).toHaveLength(1);
     expect(next[0]!.getAttribute('href')).toBe('/lesson/l1-basics');
+    expect(next[0]!.className).toContain('btn-brass');
     expect(container.querySelector('[data-hub-action="secondary"]')).toBeNull();
     expect(container.querySelectorAll('a')).toHaveLength(1);
     expect(container.querySelectorAll('button')).toHaveLength(1);
-    expect(container.querySelector('button')!.getAttribute('data-hub-action')).toBe('open-map');
+    const openMap = container.querySelector('button[data-hub-action="open-map"]')!;
+    expect(openMap.className).toContain('btn-quiet');
+    expect(openMap.className).toContain('min-h-11');
     expect([...container.querySelectorAll('a')].map((link) => link.getAttribute('href'))).toEqual(['/lesson/l1-basics']);
     expect(container.textContent).not.toContain('undefined');
   });
 
-  it('任务卡根节点限宽到阅读列（w-full max-w-3xl）并保留内部最小宽度，完整地图 bare 按钮图标与文字同行且 44px', () => {
-    const { container } = renderCard(guidance({}));
+  it('任务卡根节点限宽到阅读列（w-full max-w-3xl）并保留内部最小宽度，完整地图为共享 Button（44px、图标与文字同行）', () => {
+    const onOpenMap = vi.fn();
+    const { container } = renderCard(guidance({}), onOpenMap);
     const section = container.querySelector('section[data-hub-guidance]')!;
     expect(section.className).toContain('w-full');
     expect(section.className).toContain('max-w-3xl');
@@ -67,25 +88,31 @@ describe('CourseGuidanceCard 唯一学习任务', () => {
 
     const openMap = container.querySelector('[data-hub-action="open-map"]')!;
     expect(openMap.tagName).toBe('BUTTON');
-    for (const cls of ['inline-flex', 'items-center', 'gap-2', 'min-h-11']) {
+    for (const cls of ['inline-flex', 'items-center', 'gap-2', 'min-h-11', 'btn-quiet']) {
       expect(openMap.className).toContain(cls);
     }
     // 图标是按钮的直接子节点，与文案位于同一个行内 flex 容器；不存在把图标单独成行的块级包装
     expect(openMap.children).toHaveLength(1);
     expect(openMap.querySelector(':scope > svg')).not.toBeNull();
     expect(openMap.textContent).toContain('查看完整课程地图');
+    // 不再自带 bare 文字的局部皮肤：外观全部来自共享 Button 的 quiet 变体
+    expect(openMap.className).not.toContain('hover:text-[var(--brass-bright)]');
+    expect(openMap.className).not.toContain('text-[var(--ivory-dim)]');
+    fireEvent.click(openMap);
+    expect(onOpenMap).toHaveBeenCalledTimes(1);
   });
 
-  it('主 CTA 携带来源任务卡（不带阶段序号，返回回任务视图而非展开地图），完成 / 复习类型使用同一 reason 的数值', () => {
+  it('主 CTA 携带来源任务卡（不带阶段序号，返回回任务视图而非展开地图），合并复习使用同一 reason 的两个数值', () => {
     const review = guidance({
-      kind: 'review', id: 'hub-review-theory', route: '/theory/review',
-      reason: { kind: 'reviewTheory', count: 7 }, completionKind: 'review', stageIndex: undefined, targetId: undefined,
+      kind: 'review', id: 'hub-review-all', route: '/?review=all',
+      reason: { kind: 'review', theoryCount: 7, genericCount: 2 }, completionKind: 'review', stageIndex: undefined, targetId: undefined,
     });
     const { container } = renderCard(review);
-    expect(container.textContent).toContain('7');
-    expect(container.textContent).toContain('今天有 7 道理论复习到期');
+    expect(container.querySelector('h2')!.textContent).toContain('复习今日到期题');
+    expect(container.textContent).toContain('今天有 7 道理论复习、2 道通用复习到期。');
+    expect(container.querySelector('[data-hub-action="next"]')!.getAttribute('href')).toBe('/?review=all');
     expect(container.querySelector('[data-hub-action="next"]')!.textContent).toContain('开始复习');
-    expect(container.textContent).toContain('做完本轮到期复习。');
+    expect(container.textContent).toMatch(/做完本轮.*到期复习/);
     cleanup();
 
     const stateView = render(
@@ -119,64 +146,38 @@ describe('CourseGuidanceCard 唯一学习任务', () => {
     expect(resolveCourseBack(parsed.state)).toEqual({ to: '/lesson', labelKey: 'nav.backToCourseHub' });
   });
 
-  it('弱概念 / 弱实战显示真实首考成绩与阈值；0 分也不能当成没有成绩', () => {
-    const weakConcept = guidance({
-      kind: 'concept', id: 'hub-concept-weak-t1-combinatorics', route: '/theory/chapter/t1-combinatorics',
-      reason: { kind: 'weakConcept', score: 0, threshold: 60 }, completionKind: 'chapter',
-      chapterId: 't1-combinatorics', targetId: 't1-combinatorics', stageIndex: 1,
-    });
-    const view = renderCard(weakConcept);
-    expect(view.container.textContent).toContain('组合计数与起手牌概率');
-    expect(view.container.textContent).not.toContain('{{chapter}}');
-    expect(view.container.textContent).toContain('首次成绩是 0 分');
-    expect(view.container.textContent).toContain('60 分');
-    expect(view.container.querySelector('[data-hub-action="next"]')!.getAttribute('href')).toBe('/theory/chapter/t1-combinatorics');
-    cleanup();
-
-    const weakLesson = guidance({
-      id: 'hub-weak-lesson-l1-basics', route: '/lesson/l1-basics',
-      reason: { kind: 'weakLesson', score: 35, threshold: 60 }, completionKind: 'lesson',
-    });
-    const second = renderCard(weakLesson);
-    expect(second.container.textContent).not.toContain('{{lesson}}');
-    expect(second.container.textContent).toContain(findLessonSummaryById('l1-basics')?.title ?? 'l1-basics');
-    expect(second.container.textContent).toContain('首次成绩是 35 分');
-    expect(second.container.textContent).toContain('60 分');
-    cleanup();
-
-    const noScore = renderCard(guidance({
-      id: 'hub-weak-lesson-l1-basics', reason: { kind: 'weakLesson', threshold: 60 },
-    }));
-    expect(noScore.container.textContent).toContain('还需要再练一次');
-    expect(noScore.container.textContent).not.toContain('undefined');
-    expect(noScore.container.textContent).not.toContain('NaN');
-    expect(noScore.container.textContent).not.toContain('低于 60');
-    expect(noScore.container.textContent).not.toContain('{{');
-  });
-
-  it('先读建议与未读章理由使用同一主章与目标课，不出现薄弱诊断', () => {
-    const lessonTitle = findLessonSummaryById('l1-basics')?.title ?? 'l1-basics';
+  it('先读建议 h2 含先读动作与章节名，完成标准含目标章名，不出现薄弱诊断', () => {
+    const expectedLesson = lessonTitle('l1-basics');
+    const expectedChapter = chapterTitle('t1-combinatorics');
     const item = guidance({
       kind: 'concept', id: 'hub-prepare-t1-combinatorics', route: '/theory/chapter/t1-combinatorics',
       reason: { kind: 'preparePractice', chapterId: 't1-combinatorics', lessonId: 'l1-basics' },
       completionKind: 'chapter', chapterId: 't1-combinatorics', targetId: 't1-combinatorics',
     });
     const { container } = renderCard(item);
-    expect(container.textContent).toContain('先读这一章');
-    expect(container.textContent).toContain(lessonTitle);
-    expect(container.textContent).toContain('读完本章并完成章末小测。');
+    const heading = container.querySelector('h2')!.textContent ?? '';
+    expect(heading).toContain('先读这一章');
+    expect(heading).toContain(expectedChapter);
+    expect(container.textContent).toContain(expectedLesson);
+    expect(container.textContent).toContain(`读完《${expectedChapter}》并完成章末小测。`);
     expect(container.textContent).not.toContain('薄弱');
+    expect(container.querySelectorAll('p.text-lg')).toHaveLength(0);
     expect(container.querySelectorAll('[data-hub-action="next"]')).toHaveLength(1);
   });
 
-  it('下一章、通用复习与基础入门各有对应理由与单个 CTA', () => {
-    const cases: [CourseGuidance, string][] = [
-      [guidance({ kind: 'basics', id: 'hub-basics', route: '/academy/basics', reason: { kind: 'basics' }, completionKind: 'basics', stageIndex: undefined, targetId: undefined }), '开始基础入门'],
-      [guidance({ kind: 'review', id: 'hub-review-generic', route: '/', reason: { kind: 'reviewGeneric', count: 3 }, completionKind: 'review', stageIndex: undefined, targetId: undefined }), '开始复习'],
-      [guidance({ kind: 'concept', id: 'hub-concept-next-t1-combinatorics', route: '/theory/chapter/t1-combinatorics', reason: { kind: 'nextConcept' }, completionKind: 'chapter', chapterId: 't1-combinatorics', targetId: 't1-combinatorics' }), '学这一章'],
+  it('下一章、通用复习与基础入门各有对应目标标题与单个 CTA', () => {
+    const expectedChapter = chapterTitle('t1-combinatorics');
+    const cases: [CourseGuidance, string, string][] = [
+      [guidance({ kind: 'basics', id: 'hub-basics', route: '/academy/basics', reason: { kind: 'basics' }, completionKind: 'basics', stageIndex: undefined, targetId: undefined }), '基础入门', '开始基础入门'],
+      [guidance({ kind: 'review', id: 'hub-review-all', route: '/?review=all', reason: { kind: 'review', theoryCount: 0, genericCount: 3 }, completionKind: 'review', stageIndex: undefined, targetId: undefined }), '复习今日到期题', '开始复习'],
+      [guidance({ kind: 'concept', id: 'hub-concept-next-t1-combinatorics', route: '/theory/chapter/t1-combinatorics', reason: { kind: 'nextConcept' }, completionKind: 'chapter', chapterId: 't1-combinatorics', targetId: 't1-combinatorics' }), expectedChapter, '学这一章'],
     ];
-    for (const [item, cta] of cases) {
+    for (const [item, heading, cta] of cases) {
       const view = renderCard(item);
+      const title = view.container.querySelector('h2')!.textContent ?? '';
+      expect(title).not.toBe('下一步');
+      expect(title).toContain(heading);
+      expect(view.container.querySelectorAll('p.text-lg')).toHaveLength(0);
       expect(view.container.querySelectorAll('[data-hub-action="next"]')).toHaveLength(1);
       expect(view.container.querySelector('[data-hub-action="next"]')!.textContent).toContain(cta);
       expect(view.container.textContent).not.toContain('undefined');
@@ -184,32 +185,47 @@ describe('CourseGuidanceCard 唯一学习任务', () => {
     }
   });
 
-  it('全部完成时如实说明，不给假的学习 CTA，仍给学习轨道与完整地图出口', () => {
+  it('全部完成时如实说明，一枚主按钮（学习轨道）加一枚次级地图按钮', () => {
     const onOpenMap = vi.fn();
     const { container } = renderCard(guidance({
       kind: 'done', id: 'hub-done', route: '/academy/tracks', reason: { kind: 'allDone' },
       completionKind: 'none', stageIndex: undefined, targetId: undefined,
     }), onOpenMap);
     expect(container.querySelector('[data-hub-guidance="done"]')).toBeTruthy();
+    expect(container.querySelector('h2')!.textContent).toContain('路线学习任务已完成');
     expect(container.querySelector('[data-hub-action="next"]')).toBeNull();
     expect(container.textContent).toContain('当前路线的学习任务已经完成');
     const terminal = container.querySelector('[data-hub-action="all-courses"]')!;
+    expect(terminal.tagName).toBe('A');
     expect(terminal.getAttribute('href')).toBe('/academy/tracks');
     expect(terminal.textContent).toContain('查看学习轨道');
-    fireEvent.click(container.querySelector('[data-hub-action="open-map"]')!);
+    expect(terminal.className).toContain('btn-brass');
+    const openMap = container.querySelector('[data-hub-action="open-map"]')!;
+    expect(openMap.tagName).toBe('BUTTON');
+    expect(openMap.className).toContain('btn-metal');
+    expect(openMap.className).toContain('min-h-11');
+    expect(container.querySelectorAll('a')).toHaveLength(1);
+    expect(container.querySelectorAll('button')).toHaveLength(1);
+    fireEvent.click(openMap);
     expect(onOpenMap).toHaveBeenCalledTimes(1);
-    expect(container.querySelector('[data-hub-action="open-map"]')!.className).toContain('min-h-11');
   });
 
-  it('阶段数据不可推荐时说明原因并给地图出口，不出现下一 CTA', () => {
+  it('阶段数据不可推荐时说明原因并给主行动（实战地图）与次级地图按钮，不出现下一 CTA', () => {
     const { container } = renderCard(guidance({
       kind: 'blocked', id: 'hub-blocked', route: '/academy', reason: { kind: 'blocked' },
       completionKind: 'none', stageIndex: undefined, targetId: undefined,
     }));
     expect(container.querySelector('[data-hub-guidance="blocked"]')).toBeTruthy();
+    expect(container.querySelector('h2')!.textContent).toContain('暂无可推荐任务');
     expect(container.querySelector('[data-hub-action="next"]')).toBeNull();
     expect(container.textContent).toContain('暂时没有可推荐的学习任务');
-    expect(container.querySelector('[data-hub-action="all-courses"]')!.getAttribute('href')).toBe('/academy');
+    const allCourses = container.querySelector('[data-hub-action="all-courses"]')!;
+    expect(allCourses.getAttribute('href')).toBe('/academy');
+    expect(allCourses.className).toContain('btn-brass');
+    const openMap = container.querySelector('[data-hub-action="open-map"]')!;
+    expect(openMap.className).toContain('btn-metal');
+    expect(container.querySelectorAll('a')).toHaveLength(1);
+    expect(container.querySelectorAll('button')).toHaveLength(1);
   });
 
   it('关系资料缺失时只在同一张卡上提示，不产生第二个学习动作', () => {
@@ -220,5 +236,28 @@ describe('CourseGuidanceCard 唯一学习任务', () => {
     const unavailable = renderCard(guidance({}), undefined, 'unavailable');
     expect(unavailable.container.querySelector('[data-hub-relation-notice]')!.textContent).toContain('学习关联资料暂不可用');
     expect(unavailable.container.querySelectorAll('[data-hub-action="next"]')).toHaveLength(1);
+  });
+
+  it('xl 本步定位侧栏保留主分支布局，并按合并后的任务阶段高亮（仅理论到期高亮概念，混合复习高亮实战）', () => {
+    const cases: [Partial<CourseGuidance>, string][] = [
+      [{ kind: 'basics', id: 'hub-basics', route: '/academy/basics', reason: { kind: 'basics' }, completionKind: 'basics', stageIndex: undefined, targetId: undefined }, i18n.t('academy.courseHub.guidance.heading.basics')],
+      [{ kind: 'review', id: 'hub-review-theory', route: '/?review=theory', reason: { kind: 'review', theoryCount: 4, genericCount: 0 }, completionKind: 'review', stageIndex: undefined, targetId: undefined }, i18n.t('academy.courseHub.lanes.theory')],
+      [{ kind: 'review', id: 'hub-review-all', route: '/?review=all', reason: { kind: 'review', theoryCount: 4, genericCount: 2 }, completionKind: 'review', stageIndex: undefined, targetId: undefined }, i18n.t('academy.courseHub.lanes.practice')],
+      [{ reason: { kind: 'nextLesson' } }, i18n.t('academy.courseHub.lanes.practice')],
+    ];
+    for (const [patch, expected] of cases) {
+      const { container } = renderCard(guidance(patch));
+      const aside = container.querySelector('aside[aria-label="本步定位"]')!;
+      expect(aside.className).toContain('xl:flex');
+      expect(aside.textContent).toContain('按唯一推荐推进，完整课程地图可按需展开。');
+      const items = [...aside.querySelectorAll('li')];
+      expect(items.map((item) => item.textContent)).toEqual([
+        i18n.t('academy.courseHub.guidance.heading.basics'),
+        i18n.t('academy.courseHub.lanes.theory'),
+        i18n.t('academy.courseHub.lanes.practice'),
+      ]);
+      expect(items.filter((item) => item.className.includes('border-[var(--brass)]/40')).map((item) => item.textContent)).toEqual([expected]);
+      cleanup();
+    }
   });
 });

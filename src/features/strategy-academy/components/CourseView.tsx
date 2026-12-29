@@ -7,7 +7,7 @@ import { AcademyReadingPlane } from '@/shared/components/academy';
 // UI-01: 动效单源 — 统一使用 motion.ts 预设，禁止内联 duration/ease 字面量
 import { transitionStandard } from '@/shared/utils/motion';
 // B1-1: 来源感知返回单源（无 state / 非法 state 兜底课程主线 /lesson）
-import { resolveCourseBack } from '@/shared/utils/courseBack';
+import { academyMapFrom, resolveCourseBack, stateForBackTarget } from '@/shared/utils/courseBack';
 import { useAcademy } from '../hooks/useAcademy';
 import { useAcademyCourseI18n } from '../hooks/useAcademyCourseI18n';
 import { useAcademyLessonsForLesson } from '../hooks/useAcademyLessons';
@@ -18,9 +18,9 @@ import {
   findLessonSummaryById, findLevelSummaryByLessonId,
   getLessonProgressSummary, getNextLessonSummary, isLocalBranchLessonId,
 } from '../utils/academyMeta';
-import { isLocalLessonUnlocked } from '../utils/localTrackGate';
 import { LOCAL_TRACK } from '../data/localTrack';
 import { LEARNING_TRACKS } from '../data/learningTracks';
+import { useLessonAccess } from '../hooks/useLessonAccess';
 import { LessonContent } from './LessonContent';
 import type { LessonQuizResult } from './LessonQuiz';
 import { CourseQuizSection } from './CourseQuizSection';
@@ -35,7 +35,6 @@ import CourseConceptRail from './CourseConceptRail';
 import { StrategyNotesPanel } from './StrategyNotesPanel';
 import { LessonReviewMeta } from './LessonReviewMeta';
 import type { DrillResult } from './drills/types';
-import { useDebugModeStore } from '@/shared/stores/debugMode';
 import type { PracticeResult, LearningTrack } from '../types';
 
 type Phase = 'reading' | 'quiz' | 'done';
@@ -73,38 +72,20 @@ export default function CourseView() {
   const progress = lessonId ? getLessonProgressSummary(lessonId) : { percent: 0, current: 0, total: 0 };
   const isDrill = lesson?.type === 'drill';
 
-  // P4 修复（4.1-P1-1）+ 审计 1.1/2.1：按 lesson 所属 LevelInfo 条目判门禁，防止通过 URL 绕过，同时消除
-  // l4a/l4b 同为 level:4 导致的 4B 解锁旁路。注：local-mental-tilt-recognition 是 DownswingAlert 目标课，未解锁也可访问
-  const isLevelUnlocked = useAcademyStore((s) => s.isLevelUnlocked);
-  const isLevelEntryUnlocked = useAcademyStore((s) => s.isLevelEntryUnlocked);
+  // 门禁统一走共享可访问性快照：信用免修、课时先修、本土分支常开课与调试旁路同源（不再逐项拼装条件）
+  const variant = lesson?.variant ?? lessonSummary?.variant ?? 'standard';
+  const { accessibleLessonIds, isLevelUnlocked: isLessonLevelUnlocked } = useLessonAccess(variant);
   const completedLessons = useAcademyStore((s) => s.progress.completedLessons);
-  // 调试解锁：解除本土课与课程级门禁（URL 直达）
-  const debugUnlock = useDebugModeStore((s) => s.unlockAll);
+  const creditLevels = useAcademyStore((s) => s.placement?.creditLevels);
+  const basicsCompleted = useAcademyStore((s) => s.basicsProgress.completed);
 
-  // lesson 所属的 Level 条目（本土课已并入 l7，但门禁下方单独处理）
+  // lesson 所属的 Level 条目（本土课已并入 l7，但锁定页仍按所属条目展示前置）
   const levelEntry = lessonId ? findLevelSummaryByLessonId(lessonId) : undefined;
   const isLocalLesson = lessonId ? isLocalBranchLessonId(lessonId) : false;
   const localPrereqIds = LOCAL_TRACK.prerequisiteLevelIds ?? [];
 
-  // 本土课门禁（单源 localTrackGate）：按 LOCAL_TRACK 前置放行，不继承 l7 的 l3+l5 硬门禁
-  const isLessonLevelUnlocked = !lesson
-    ? true
-    : debugUnlock
-      ? true
-      : isLocalLesson
-        ? isLocalLessonUnlocked(lessonId ?? '', completedLessons, debugUnlock)
-        : levelEntry?.id
-          ? isLevelEntryUnlocked(levelEntry.id, lesson.variant ?? 'standard')
-          : isLevelUnlocked(lesson.level);
-
-  // P4 修复（4.1-P2-1）：检查细粒度 prerequisite（如果课程声明了 prerequisites 字段）
-  const isPrerequisiteMet = debugUnlock
-    ? true
-    : lesson?.prerequisites?.every((id) => completedLessons.includes(id)) ?? true;
-
-  const isLocked = lesson
-    && lesson.id !== 'local-mental-tilt-recognition'
-    && (!isLessonLevelUnlocked || !isPrerequisiteMet);
+  const isLessonEntryUnlocked = !lesson ? true : isLessonLevelUnlocked(lesson.id);
+  const isLocked = lesson ? !accessibleLessonIds.has(lesson.id) : false;
 
   // hash 直达小节：首次挂载/路由变化时滚动到对应单元；lessonId 切换时额外调用强制刷新
   const scrollToAnchor = useCallback((id: string) => {
@@ -179,8 +160,8 @@ export default function CourseView() {
   );
 
   const handleDrillExit = useCallback(() => {
-    navigate(back.to);
-  }, [navigate, back.to]);
+    navigate(back.to, { state: stateForBackTarget(back) });
+  }, [navigate, back]);
 
   // P2-01 + P0 学习闭环：课后测验结果（分数 / 实际题量 / 错题 id）经 completeCourse 落库
   const handleQuizComplete = useCallback(
@@ -207,15 +188,22 @@ export default function CourseView() {
     }
   }, []);
 
+  // 未达标结果页主 CTA：直接回到课后测验重练，清空上一轮得分/错题并关闭回执纸条
+  const handleRetryQuiz = useCallback(() => {
+    setPhase('quiz');
+    setQuizScore(0); setWrongQuestionIds([]);
+    setDoneSlipOpen(false);
+  }, []);
+
   // 所有 hooks 之后再分派状态：异步加载中不能提前 return，否则 hook 数量在加载前后不一致
   if (loadedLessons === null) return <div className="py-6"><PageSkeleton /></div>;
   if (!lessonSummary || !lesson) {
-    return <CourseNotFound message={t('academy.courseView.notFound')} hint={t('academy.courseView.notFoundHint')} backLabel={t(back.labelKey)} onBack={() => navigate(back.to)} />;
+    return <CourseNotFound message={t('academy.courseView.notFound')} hint={t('academy.courseView.notFoundHint')} backLabel={t(back.labelKey)} onBack={() => navigate(back.to, { state: stateForBackTarget(back) })} />;
   }
 
   // P4 修复（4.1-P1-1 + 4.1-P2-1）+ 审计 1.1：未解锁的课程显示锁定提示（按所属条目取前置）
   if (isLocked) {
-    const levelLocked = !isLessonLevelUnlocked;
+    const levelLocked = !isLessonEntryUnlocked;
     // 本土课显示 LOCAL_TRACK 前置；其余按所属 LevelInfo 条目的 prerequisiteLevelIds
     const prereqIds = isLocalLesson ? localPrereqIds : (levelEntry?.prerequisiteLevelIds ?? []);
     const missingPrereqs = lesson.prerequisites?.filter((id) => !completedLessons.includes(id)) ?? [];
@@ -227,7 +215,10 @@ export default function CourseView() {
         prereqLevelIds={prereqIds}
         missingPrereqLessonIds={missingPrereqs}
         completedLessons={completedLessons}
-        onBack={() => navigate(back.to)}
+        variant={variant}
+        creditLevels={creditLevels ?? []}
+        basicsCompleted={basicsCompleted}
+        onBack={() => navigate(back.to, { state: stateForBackTarget(back) })}
         backLabel={t(back.labelKey)}
       />
     );
@@ -235,7 +226,7 @@ export default function CourseView() {
 
   if (!contentReady) return <div className="py-6"><PageSkeleton /></div>;
 
-  const nextLesson = getNextLessonSummary(lesson.id);
+  const nextLesson = getNextLessonSummary(lesson.id, accessibleLessonIds);
 
   // 主完成页与结果纸条共用：重置完成态后进入下一课，避免同一 CourseView 实例沿用旧 phase。
   const goNextLesson = () => {
@@ -268,7 +259,7 @@ export default function CourseView() {
       isDrill={isDrill}
       progress={progress}
       completedLessons={completedLessons}
-      onBack={() => navigate(back.to)}
+      onBack={() => navigate(back.to, { state: stateForBackTarget(back) })}
       backLabel={t(back.labelKey)}
       toolbarSlot={<LessonReviewMeta lessonId={lesson.id} />}
     />
@@ -325,8 +316,22 @@ export default function CourseView() {
           />
         )}
 
-        {phase === 'done' && (
-          <>
+        {phase === 'done' && (doneSlipOpen ? (
+          <CourseDoneSlip
+            open
+            isDrill={isDrill}
+            quizScore={quizScore} firstScore={lessonAttemptRecord?.firstScore ?? quizScore}
+            attemptCount={lessonAttemptRecord?.attempts ?? 1} drillResult={drillResult}
+            wrongQuestionIds={wrongQuestionIds} quizQuestions={lesson.quiz}
+            nextLesson={nextLesson}
+            onNext={goNextLesson}
+            onBack={() => navigate(back.to, { state: stateForBackTarget(back) })}
+            backLabel={t(back.labelKey)}
+            onRestart={() => handleRestart('units')}
+            onRetryQuiz={handleRetryQuiz}
+            onClose={() => setDoneSlipOpen(false)}
+          />
+        ) : (
             <CourseDoneView
               isDrill={isDrill}
               quizScore={quizScore} firstScore={lessonAttemptRecord?.firstScore ?? quizScore}
@@ -338,28 +343,15 @@ export default function CourseView() {
               hasPractice={!!lesson.practice}
               lessonId={lesson.id}
               variant={lesson.variant ?? 'standard'}
-              onNavigateTheory={(route) => navigate(route, { state: location.state })}
-              onBack={() => navigate(back.to)}
+              onNavigateTheory={(route) => navigate(route, { state: academyMapFrom() })}
+              onBack={() => navigate(back.to, { state: stateForBackTarget(back) })}
               backLabel={t(back.labelKey)}
               onNext={goNextLesson}
               onRestart={handleRestart}
-              onNavigateToTrack={(trackId) => navigate(`/academy/tracks?track=${trackId}`)}
+              onRetryQuiz={handleRetryQuiz}
+              onNavigateToTrack={(trackId) => navigate(`/academy/tracks?track=${trackId}`, { state: academyMapFrom() })}
             />
-            <CourseDoneSlip
-              open={doneSlipOpen}
-              isDrill={isDrill}
-              quizScore={quizScore} firstScore={lessonAttemptRecord?.firstScore ?? quizScore}
-              attemptCount={lessonAttemptRecord?.attempts ?? 1} drillResult={drillResult}
-              wrongQuestionIds={wrongQuestionIds} quizQuestions={lesson.quiz}
-              nextLesson={nextLesson}
-              onNext={goNextLesson}
-              onBack={() => navigate(back.to)}
-              backLabel={t(back.labelKey)}
-              onRestart={() => handleRestart('units')}
-              onClose={() => setDoneSlipOpen(false)}
-            />
-          </>
-        )}
+        ))}
       </motion.div>
   );
 
@@ -380,6 +372,7 @@ export default function CourseView() {
                 lesson={lesson}
                 levelEntry={levelEntry}
                 completedLessons={completedLessons}
+                accessibleLessonIds={accessibleLessonIds}
               />
             </div>
           }

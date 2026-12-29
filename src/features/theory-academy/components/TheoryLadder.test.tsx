@@ -15,8 +15,8 @@ import { TheoryLadder, findActiveTheoryLevelId } from './TheoryLadder';
  * 理论进阶阶梯契约（jsdom）。
  * - 锁定等级：头部禁用、显示解锁要求、不展开章节
  * - 解锁等级：核心章进度条、活跃等级自动展开并标「你在这里」
- * - 章节 chip：四态标签（已读/下一章/未解锁/可选）、小测分三档徽章、点击进章节页
- * - 头部点击落点：首个未完成核心章 → 未完成增补章 → 核心首章
+ * - 章节 chip：状态标签（已读/下一章/未读/可选）、首考分三档徽章、点击进章节页；可访问未读章不落 locked
+ * - 头部点击只做展开/折叠，不承担跳章双义
  * - 全完成：实践推荐 CTA 优先轨道，其次首个推荐课时，无推荐则不渲染
  * - findActiveTheoryLevelId：首个解锁且仍有未读核心章的等级（增补章不参与）
  *
@@ -103,7 +103,7 @@ function LocationProbe() {
 function renderLadder(
   levels: TheoryLevelSummary[],
   completedChapters: string[],
-  quizScores: Record<string, number> = {},
+  firstScores: Record<string, number> = {},
   isUnlocked: (levelId: string) => boolean = () => true,
 ) {
   return render(
@@ -111,7 +111,7 @@ function renderLadder(
       <TheoryLadder
         levels={levels}
         completedChapters={completedChapters}
-        quizScores={quizScores}
+        firstScores={firstScores}
         isUnlocked={isUnlocked}
       />
       <Routes>
@@ -182,29 +182,34 @@ describe('TheoryLadder 锁定与解锁', () => {
     expect(bars.length, '缺少 1/3 进度条').toBe(1);
   });
 
-  it('章节 chip 四态标签与阅读时长', () => {
+  it('章节 chip 状态标签与阅读时长，可访问未读章不落 locked', () => {
     const { container } = renderLadder([lv1], ['lad-c1']);
     const states = i18n.t('theory.ladder.chapterStates', { returnObjects: true }) as Record<
       string,
       string
     >;
+    const unread = i18n.t('theory.ladder.chapterStates.unread', { defaultValue: '未读' });
 
     const labels = chips(container).map((chip) => chip.textContent ?? '');
-    for (const [index, stateKey, title] of [
-      [0, 'done', 'lad-c1 标题'],
-      [1, 'current', 'lad-c2 标题'],
-      [2, 'locked', 'lad-c3 标题'],
-      [3, 'optional', 'lad-s1 标题'],
+    for (const [index, stateLabel, title] of [
+      [0, states['done']!, 'lad-c1 标题'],
+      [1, states['current']!, 'lad-c2 标题'],
+      [2, unread, 'lad-c3 标题'],
+      [3, unread, 'lad-s1 标题'],
     ] as const) {
-      expect(labels[index]).toContain(`${states[stateKey]} · ${title}`);
+      expect(labels[index]).toContain(`${stateLabel} · ${title}`);
+      expect(chips(container)[index]!.getAttribute('aria-label')).toBe(`${stateLabel} · ${title}`);
     }
+    // 可访问的未读章（c3 / 增补章）不得用「未解锁」误导
+    expect(chips(container)[2]!.getAttribute('aria-label')).not.toContain(states['locked']!);
+    expect(chips(container)[3]!.getAttribute('aria-label')).not.toContain(states['locked']!);
     // 增补章未读时带「可选」徽章，时长去掉单位后缀
     expect(chips(container)[3]!.textContent).toContain(states['optional']);
     expect(chips(container)[0]!.textContent).toContain('12');
     expect(chips(container)[0]!.textContent).not.toContain('min');
   });
 
-  it('已读章节按小测分渲染三档徽章，点击 chip 进入章节页', () => {
+  it('已读章节按首考分渲染三档徽章，点击 chip 进入章节页', () => {
     const { container } = renderLadder([lv1], ['lad-c1', 'lad-c2', 'lad-c3'], {
       'lad-c1': 90,
       'lad-c2': 70,
@@ -218,7 +223,9 @@ describe('TheoryLadder 锁定与解锁', () => {
     expect(badges[0]!.className).toContain('pass');
     expect(badges[1]!.className).toContain('mid');
     expect(badges[2]!.className).toContain('low');
-    expect(badges[0]!.textContent).toContain(i18n.t('theory.ladder.quizScore', { score: 90 }));
+    expect(badges[0]!.textContent).toContain(`${i18n.t('theory.mastery.mastered')} 90`);
+    expect(badges[1]!.textContent).toContain(`${i18n.t('theory.mastery.passing')} 70`);
+    expect(badges[2]!.textContent).toContain(`${i18n.t('theory.mastery.needsReview')} 50`);
 
     fireEvent.click(chips(container)[0]!);
     expect(location()).toBe('/theory/chapter/lad-c1');
@@ -228,25 +235,30 @@ describe('TheoryLadder 锁定与解锁', () => {
 });
 
 describe('TheoryLadder 头部点击落点', () => {
-  it('已展开且有未读核心章时进入首个未读核心章', () => {
+  it('已展开时点击行头只折叠，不跳转任何章节路由', () => {
     const { container } = renderLadder([lv1], ['lad-c1']);
+    expect(chips(container)).toHaveLength(4);
     fireEvent.click(heads(container)[0]!);
-    expect(location()).toBe('/theory/chapter/lad-c2');
+    expect(chips(container)).toHaveLength(0);
+    expect(location()).toBe('/theory');
+    fireEvent.click(heads(container)[0]!);
+    expect(chips(container)).toHaveLength(4);
+    expect(location()).toBe('/theory');
   });
 
-  it('核心章读完后回退到未读增补章，全部读完则回核心首章', () => {
+  it('核心章读完或全部读完时行头仍只展开/折叠，不自动进入任何章', () => {
     const { container } = renderLadder([lv1], ['lad-c1', 'lad-c2', 'lad-c3']);
-    // 核心章读完 → 不再是活跃等级 → 首次点击仅展开，再次点击才跳转
     fireEvent.click(heads(container)[0]!);
     expect(location()).toBe('/theory');
     fireEvent.click(heads(container)[0]!);
-    expect(location()).toBe('/theory/chapter/lad-s1');
+    expect(chips(container)).toHaveLength(0);
+    expect(location()).toBe('/theory');
     cleanup();
 
     const second = renderLadder([lv1], ['lad-c1', 'lad-c2', 'lad-c3', 'lad-s1']);
     fireEvent.click(heads(second.container)[0]!);
     fireEvent.click(heads(second.container)[0]!);
-    expect(location()).toBe('/theory/chapter/lad-c1');
+    expect(location()).toBe('/theory');
   });
 
   it('折叠的解锁等级点击头部只展开，且同时只展开一个等级', () => {

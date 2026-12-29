@@ -1,10 +1,12 @@
 import type { PokerVariant } from '@/shared/types/elo';
+import { resolveNextLessonId } from '@/shared/utils/courseNext';
 import type { LevelSummary } from '../types';
 import {
   getLevelSummariesByVariant,
   isLevelEntryCredited,
   isLevelEntryUnlockedByCompleted,
 } from './academyMeta';
+import { buildLearningStages } from './learningStages';
 
 export interface NextAccessibleLessonInput {
   variant: PokerVariant;
@@ -23,10 +25,8 @@ export interface NextAccessibleLesson {
 }
 
 /**
- * 课程“下一步”唯一解析（门禁感知 + 免修感知）：
- * - 基础入门未完成时不返回课时（由入口引导到 /academy/basics，debug 旁路除外）；
- * - 跳过已免修条目与未解锁条目（用 isLevelEntryUnlockedByCompleted 单源判定）；
- * - 返回首个可进入条目中首个未完成课时（含 Drill，口径同级别完成判定）。
+ * 课程“下一步”薄适配器：步进委托 shared resolveNextLessonId（门禁 + 免修感知的唯一实现）；
+ * 本函数只负责把目录层 Level 摘要投影为学习段并回填课时元信息。
  */
 export function findNextAccessibleLesson({
   variant,
@@ -35,23 +35,24 @@ export function findNextAccessibleLesson({
   basicsCompleted = false,
   debugUnlocked = false,
 }: NextAccessibleLessonInput): NextAccessibleLesson | null {
-  if (!basicsCompleted && !debugUnlocked) return null;
-  const completed = new Set(completedLessons);
   const levels = getLevelSummariesByVariant(variant);
+  const { stages } = buildLearningStages(levels);
+  const nextId = resolveNextLessonId({
+    stages,
+    variant,
+    completedLessons,
+    creditLevels,
+    basicsCompleted,
+    debugUnlocked,
+  });
+  if (!nextId) return null;
   for (const entry of levels) {
-    if (isLevelEntryCredited(entry, creditLevels)) continue;
-    if (
-      !debugUnlocked &&
-      !isLevelEntryUnlockedByCompleted(entry, basicsCompleted, completedLessons, creditLevels, levels)
-    ) {
-      continue;
-    }
-    const next = entry.lessons.find((lesson) => !completed.has(lesson.id));
-    if (next) {
+    const lesson = entry.lessons.find((item) => item.id === nextId);
+    if (lesson) {
       return {
-        id: next.id,
-        title: next.title,
-        level: next.level,
+        id: lesson.id,
+        title: lesson.title,
+        level: lesson.level,
         levelEntryId: entry.id ?? String(entry.level),
       };
     }

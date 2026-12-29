@@ -52,16 +52,24 @@ function renderCard() {
 afterEach(cleanup);
 
 describe('CourseStageCard 基础必读', () => {
-  it('基础章常驻展示，不进入折叠的补充阅读', () => {
+  it('基础章收起在独立的默认折叠区，不与补充阅读混用', () => {
     const { container } = renderCard();
     const basicsLink = container.querySelector('a[href="/theory/chapter/t1sd-outs"]');
     const supplementalLink = container.querySelector(
       'a[href="/theory/chapter/t4sd-range-advantage"]',
     );
+    const basicsDetails = basicsLink?.closest('details');
+    const supplementalDetails = supplementalLink?.closest('details');
 
     expect(screen.getByText('基础必读')).toBeTruthy();
     expect(basicsLink).toBeTruthy();
-    expect(basicsLink?.closest('details')).toBeNull();
-    expect(supplementalLink?.closest('details')).toBeTruthy();
+    expect(basicsDetails).toBeTruthy();
+    expect(basicsDetails?.hasAttribute('data-stage-basics')).toBe(true);
+    expect((basicsDetails as HTMLDetailsElement).open).toBe(false);
+    expect(basicsDetails?.querySelector('summary')?.textContent).toContain('基础必读');
+    expect(basicsDetails?.querySelector('summary')?.textContent).toContain('1');
+    expect(supplementalDetails).toBeTruthy();
+    expect(supplementalDetails).not.toBe(basicsDetails);
+    expect((supplementalDetails as HTMLDetailsElement).open).toBe(false);
   });
 });

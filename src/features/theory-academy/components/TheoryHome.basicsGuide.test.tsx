@@ -1,9 +1,10 @@
 /**
  * TheoryHome 先修引导卡冒烟（jsdom）。
- * 覆盖：推荐卡优先于可选的先修入口、先修入口弱化为文本链接且链向策略学院入门向导、已有进度时不再打扰、en 下渲染英文而非中文/键面。
+ * 覆盖：先修卡按真实 basicsCompleted 显隐（未完成入门且无理论进度才出现）、推荐卡优先于可选的先修入口、
+ * 先修入口弱化为文本链接且链向策略学院入门向导、en 下渲染英文而非中文/键面。
  * 未覆盖（无法在 jsdom 断言）：真实浏览器路由可达性、<768px 布局、卡片视觉质感。
  */
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { MemoryRouter, useLocation } from 'react-router-dom';
@@ -15,6 +16,19 @@ import { THEORY_LEVELS } from '../data/levels';
 import TheoryHome from './TheoryHome';
 
 MotionGlobalConfig.skipAnimations = true;
+
+const snapshot = vi.hoisted(() => ({ basicsCompleted: false }));
+vi.mock('@/features/progress', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/features/progress')>();
+  return {
+    ...actual,
+    useAcademyProgressSnapshot: () => ({
+      completedLessons: [],
+      creditLevels: [],
+      basicsCompleted: snapshot.basicsCompleted,
+    }),
+  };
+});
 
 const HAN = /[㐀-鿿]/;
 const firstChapter = THEORY_LEVELS[0]!.chapters[0]!;
@@ -51,6 +65,7 @@ beforeEach(() => {
   container = document.createElement('div');
   document.body.appendChild(container);
   root = createRoot(container);
+  snapshot.basicsCompleted = false;
   void i18n.changeLanguage('zh');
 });
 
@@ -62,7 +77,8 @@ afterEach(() => {
 });
 
 describe('TheoryHome 先修引导卡', () => {
-  it('当前变体尚无已完成章节时出现，并链到策略学院入门向导', async () => {
+  it('基础入门未完成（basicsCompleted=false）且当前变体尚无已完成章节时出现，并链到策略学院入门向导', async () => {
+    snapshot.basicsCompleted = false;
     seed([]);
     await mount();
 
@@ -89,6 +105,14 @@ describe('TheoryHome 先修引导卡', () => {
     const hubBack = container.querySelector('a[href="/lesson"]');
     expect(hubBack, '地图根应提供返回课程枢纽入口').not.toBeNull();
     expect(hubBack!.textContent).toContain(i18n.t('nav.backToCourseHub'));
+  });
+
+  it('基础入门已完成（basicsCompleted=true）时即使理论无进度也不出现', async () => {
+    snapshot.basicsCompleted = true;
+    seed([]);
+    await mount();
+
+    expect(basicsLink()).toBeNull();
   });
 
   it('已有章节进度后不再打扰', async () => {

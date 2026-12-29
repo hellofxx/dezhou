@@ -83,6 +83,7 @@
     "notFound": "Course not found",
     "notFoundHint": "This lesson may have been reorganised or the link is broken. Return to the course hub to keep learning.",
     "backToAcademy": "Back to practice map",
+    "exempt": "Exempted",
     "lessonOf": "Lesson {{current}}/{{total}}",
     "localLessonBadge": "Local Lesson · L7 Extension",
     "lessonOrder": "Lesson {{order}}",
@@ -104,7 +105,7 @@
     "mistakeReviewReveal": "Show explanation for question {{index}}",
     "mistakeReviewCorrectAnswer": "Correct answer: {{answer}}",
     "masteryHintMastered": "Your first quiz reached {{mastered}}, so this lesson is mastered. Continue to the next lesson and put it to work.",
-    "masteryHintPassing": "Your first quiz passed, but is below the {{mastered}}-point mastery line. Review the explanations, then go through the lesson again.",
+    "masteryHintPassing": "Your first quiz reached the {{passing}}-point passing line but is below the {{mastered}}-point mastery line. Review the explanations and revisit the lesson; retakes are practice only and mastery stays based on your first attempt.",
     "masteryHintNeedsReview": "Your first quiz is below the {{passing}}-point passing line. Review the explanations, revisit the lesson, and practice again.",
     "masteryBadgeMastered": "Mastery: mastered",
     "masteryBadgePassing": "Mastery: passing",
@@ -118,6 +119,7 @@
     "pathComplete": "You have completed this stage",
     "restartLesson": "Restart Lesson",
     "restartPractice": "Restart Practice",
+    "retryQuiz": "Retake Quiz",
     "nextLesson": "Next Lesson: {{title}}",
     "recommendedNext": "Recommended Next",
     "trackInfo": "{{count}} lessons · {{duration}}",
@@ -174,7 +176,7 @@
     },
     "basics": {
       "title": "Required Basics",
-      "hint": "Foundational chapters, always visible; read them before starting this stage's practice"
+      "hint": "Foundational chapters; read them before starting this stage's practice"
     },
     "supplemental": {
       "title": "Supplemental reading"
@@ -191,6 +193,7 @@
     "status": {
       "locked": "Locked",
       "current": "In progress",
+      "unlocked": "Unlocked",
       "done": "Done",
       "exempt": "Exempted"
     },
@@ -210,21 +213,17 @@
     },
     "guidance": {
       "eyebrow": "What to learn now",
-      "title": "Next step",
-      "target": {
+      "heading": {
         "basics": "Basics",
-        "review": "Due reviews",
-        "concept": "{{chapter}}",
-        "practice": "{{lesson}}"
+        "review": "Review today's due questions",
+        "concept": "Read this chapter first: {{chapter}}",
+        "practice": "Lesson: {{lesson}}",
+        "done": "Route learning tasks complete",
+        "blocked": "No recommended task right now"
       },
       "reason": {
         "basics": "Start with a few basics lessons to build the foundation and unlock the course path.",
-        "reviewTheory": "{{count}} theory reviews are due today. Consolidate them before starting new content.",
-        "reviewGeneric": "{{count}} reviews are due today. Review them before starting new content.",
-        "weakConcept": "The first score for {{chapter}} was {{score}}, below the {{threshold}} mastery line. Re-read this chapter to strengthen what needs the most work.",
-        "weakConceptNoScore": "{{chapter}} could use another review. Re-read the chapter and revisit its key ideas.",
-        "weakLesson": "The first score for {{lesson}} was {{score}}, below the {{threshold}} mastery line. Practise it again and review the questions that went wrong.",
-        "weakLessonNoScore": "{{lesson}} could use another run. Revisit the reasoning and try again.",
+        "review": "{{theoryCount}} theory reviews and {{genericCount}} general reviews are due today. Finish these first, then continue with new content.",
         "nextLesson": "Start the next practice lesson. Read the explanation, do the exercise, then finish the lesson quiz.",
         "nextConcept": "Continue with this chapter to clarify the concept before returning to practice.",
         "preparePractice": "Read this chapter to prepare for the next practice lesson, {{lesson}}. Understanding the idea first makes each decision easier to follow.",
@@ -234,9 +233,11 @@
       "completion": {
         "label": "How to count this step as done",
         "basics": "Finish Basics.",
-        "review": "Complete this round of due reviews.",
+        "review": "Complete this round of due reviews (theory and general).",
         "chapter": "Read the chapter and finish its end-of-chapter quiz.",
-        "lesson": "Read the lesson and finish its quiz."
+        "lesson": "Read the lesson and finish its quiz.",
+        "chapterNamed": "Read {{chapter}} and finish its end-of-chapter quiz.",
+        "lessonNamed": "Read {{lesson}} and finish its lesson quiz."
       },
       "cta": {
         "basics": "Start Basics",
@@ -268,7 +269,8 @@
   },
   "theoryBridge": {
     "title": "View the theory",
-    "subtitle": "The derivations behind this lesson live in these Theory Academy chapters"
+    "subtitle": "The derivations behind this lesson live in these Theory Academy chapters",
+    "chapterLocked": "This chapter is locked"
   },
   "lessonUnit": {
     "introTitle": "Lesson Roadmap",
@@ -318,7 +320,7 @@
   },
   "resume": {
     "eyebrow": "Continue your study",
-    "allDoneEyebrow": "All lessons mastered",
+    "allLessonsDoneEyebrow": "All lessons completed",
     "freshEyebrow": "Start your poker journey",
     "freshHeadline": "Begin with the basics — rules, hands & positions",
     "freshSub": "No experience needed — about 8 minutes to build core concepts",
@@ -879,6 +881,8 @@
     "untested": "Untested",
     "total": "Total lessons",
     "weakestCta": "Review weakest lesson",
+    "weakestCtaChapter": "Review weakest chapter",
+    "totalCoreChapters": "Core chapters",
     "scoreDetail": "First {{first}} · Latest {{latest}} · Best {{best}}"
   },
   "search": {

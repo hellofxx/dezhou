@@ -6,13 +6,19 @@
  * - 学习导轨不含返回入口（返回由页头来源感知提供）
  */
 import { afterEach, describe, expect, it } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { MemoryRouter, useLocation } from 'react-router-dom';
 import i18n from '@/i18n/config';
+import { theoryMapFrom } from '@/shared/utils/courseBack';
 import type { Lesson, LevelSummary } from '../types';
 import { CourseStudyRail } from './CourseStudyRail';
 
 afterEach(cleanup);
+
+function LocationProbe() {
+  const location = useLocation();
+  return <div data-testid="location-state">{JSON.stringify(location.state)}</div>;
+}
 
 function makeLesson(order: number, id: string, title: string): Lesson {
   return {
@@ -43,14 +49,20 @@ const levelEntry: LevelSummary = {
   unlockRequirement: '无',
 };
 
-function mount(lesson: Lesson, completedLessons: string[] = []) {
+function mount(
+  lesson: Lesson,
+  completedLessons: string[] = [],
+  accessibleLessonIds?: ReadonlySet<string>,
+) {
   return render(
     <MemoryRouter>
       <CourseStudyRail
         lesson={lesson}
         levelEntry={levelEntry}
         completedLessons={completedLessons}
+        accessibleLessonIds={accessibleLessonIds}
       />
+      <LocationProbe />
     </MemoryRouter>,
   );
 }
@@ -77,5 +89,30 @@ describe('CourseStudyRail', () => {
     expect(
       screen.getByText(i18n.t('academy.courseView.quizCount', { count: lessons[1]!.quiz.length })),
     ).toBeTruthy();
+  });
+
+  it('词汇表链接携带理论地图来源 state', () => {
+    mount(lessons[1]!);
+    const glossary = screen.getByRole('link', { name: i18n.t('academy.courseView.glossaryEntry') });
+    expect(glossary.getAttribute('href')).toBe('/theory/glossary');
+    fireEvent.click(glossary);
+    expect(JSON.parse(screen.getByTestId('location-state').textContent ?? 'null')).toEqual(
+      theoryMapFrom(),
+    );
+  });
+
+  it('不可进入的课时渲染非链接锁定说明，可进入课时仍为链接', () => {
+    mount(lessons[1]!, [], new Set(['l1-rules', 'l1-positions']));
+
+    expect(screen.queryByRole('link', { name: /下注尺度/ })).toBeNull();
+    const locked = screen.getByRole('note', {
+      name: `${lessons[2]!.title} · ${i18n.t('academy.courseHub.lanes.lockedPractice')}`,
+    });
+    expect(locked.getAttribute('aria-disabled')).toBe('true');
+    expect(locked.className).toContain('min-h-11');
+    expect(locked.textContent).toContain(lessons[2]!.title);
+    expect(screen.getByRole('link', { name: /位置基础/ }).getAttribute('href')).toBe(
+      '/lesson/l1-positions',
+    );
   });
 });

@@ -32,6 +32,7 @@ export function TheoryLearningPaths() {
   const activeVariant = useTheoryStore((s) => s.progress.activeVariant);
   const completedChapters = useTheoryStore((s) => s.progress.completedChapters);
   const legacyUnlockedLevels = useTheoryStore((s) => s.progress.legacyUnlockedLevels ?? []);
+  const creditLevels = useTheoryStore((s) => s.progress.placement?.creditLevels);
   const debugUnlock = useDebugModeStore((s) => s.unlockAll);
 
   // 路径成员全部来自标准变体的章节（含 6-max 增补章），其他变体切换为骨架内容，不展示
@@ -41,7 +42,10 @@ export function TheoryLearningPaths() {
   const isChapterUnlocked = (chapterId: string): boolean => {
     const level = findLevelSummaryByChapterId(chapterId);
     if (!level) return false;
-    return debugUnlock || isLevelUnlockedByCompleted(level.id, completedChapters, [], legacyUnlockedLevels);
+    return (
+      debugUnlock
+      || isLevelUnlockedByCompleted(level.id, completedChapters, creditLevels ?? [], legacyUnlockedLevels)
+    );
   };
 
   const cards: PathCardState[] = THEORY_PATHS.map((path) => {

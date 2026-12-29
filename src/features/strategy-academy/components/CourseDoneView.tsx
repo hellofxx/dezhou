@@ -4,7 +4,8 @@
  * P2-01: 从 CourseView 抽取，用于收敛 done 阶段 JSX（约 84 行）。
  * 包含：成绩展示 + 来源感知返回/下一课按钮 + 理论推导回链 + 推荐下一步轨道卡列表。
  */
-import { TriangleAlert, CircleCheck, House, ArrowRight, RotateCcw, Trophy, Zap } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { TriangleAlert, CircleCheck, ArrowLeft, ArrowRight, RotateCcw, Trophy, Zap } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/shared/components/ui/button';
 import { ACADEMY_MASTERY_THRESHOLDS, getMasteryState } from '@/shared/utils/academyMasteryScale';
@@ -23,6 +24,15 @@ import { COURSE_ICONS } from '@/shared/constants/icons';
 
 /** 调用方未接线路由时的占位回调：区块可见但点击不跳转（CourseView 应传入自己的 navigate） */
 const NOOP_NAVIGATE = () => {};
+
+interface DoneActionButton {
+  key: string;
+  label: string;
+  icon: ReactNode;
+  iconAfter?: boolean;
+  onClick: () => void;
+  variant: 'default' | 'secondary' | 'outline';
+}
 
 export interface CourseDoneViewProps {
   isDrill: boolean;
@@ -51,6 +61,8 @@ export interface CourseDoneViewProps {
   /** 返回入口文案（来源感知，由 CourseView 经 resolveCourseBack 提供） */
   backLabel: string;
   onNext: () => void;
+  /** 直接重练小测（CourseView 传入 handleRetryQuiz：清空本轮成绩/错题/回执并进入 quiz）；缺省时不渲染重练按钮 */
+  onRetryQuiz?: () => void;
   onRestart: (target?: 'units' | 'practice') => void;
   onNavigateToTrack: (trackId: string) => void;
 }
@@ -74,6 +86,7 @@ export default function CourseDoneView({
   onBack,
   backLabel,
   onNext,
+  onRetryQuiz,
   onRestart,
   onNavigateToTrack,
 }: CourseDoneViewProps) {
@@ -82,6 +95,12 @@ export default function CourseDoneView({
   const masteryState = isDrill ? 'untested' : getMasteryState(firstScore ?? quizScore);
   const isMastered = masteryState === 'mastered';
   const isRetake = attemptCount > 1;
+  const retryQuizLabel = t('academy.courseView.retryQuiz', { defaultValue: '重练小测' });
+  const showRetryQuiz = !isDrill && Boolean(onRetryQuiz);
+  const nextIsPrimary = !isDrill && masteryState !== 'needsReview' && Boolean(nextLesson);
+  const retryIsPrimary = showRetryQuiz && (masteryState === 'needsReview' || !nextIsPrimary);
+  const restartIsPrimary = isDrill || (!nextIsPrimary && !retryIsPrimary);
+  const restartVariant = restartIsPrimary ? 'default' : masteryState === 'passing' && !isDrill ? 'outline' : 'secondary';
   const OutcomeIcon = isDrill
     ? CircleCheck
     : masteryState === 'mastered'
@@ -167,6 +186,17 @@ export default function CourseDoneView({
   const showCheckpointNote = Boolean(checkpointLevelId && checkpointChapterAccessible && !checkpointUnlocked);
   const hasRelationBridge = Boolean(lessonId && (relationItems.length > 0 || relationNotice));
   const hasLegacyBridge = !lessonId && anchors.length > 0;
+  const actionButtons: DoneActionButton[] = [];
+  if (showRetryQuiz && onRetryQuiz) {
+    actionButtons.push({ key: 'retry', label: retryQuizLabel, icon: <RotateCcw size={16} />, onClick: onRetryQuiz, variant: retryIsPrimary ? 'default' : masteryState === 'mastered' ? 'outline' : 'secondary' });
+  }
+  if (nextLesson) {
+    actionButtons.push({ key: 'next', label: t('academy.courseView.nextLesson', { defaultValue: '下一课：{{title}}', title: nextLesson.title }), icon: <ArrowRight size={16} />, iconAfter: true, onClick: onNext, variant: nextIsPrimary ? 'default' : 'outline' });
+  }
+  actionButtons.push({ key: 'restart', label: t('academy.courseView.restartLesson', { defaultValue: '重学本课' }), icon: <RotateCcw size={16} />, onClick: () => onRestart('units'), variant: restartVariant });
+  // 三档 CTA 视觉顺序：唯一主 CTA（default）→ 次级（secondary）→ 描边（outline）
+  const variantOrder = { default: 0, secondary: 1, outline: 2 } as const;
+  actionButtons.sort((a, b) => variantOrder[a.variant] - variantOrder[b.variant]);
   return (
     <>
       <div
@@ -205,7 +235,6 @@ export default function CourseDoneView({
             </p>
           </>
         ) : (
-          <>
             <div className="mb-8 space-y-1">
               <p className="text-[var(--ivory-dim)]">
                 {t('academy.courseView.quizScoreLabel', { defaultValue: '本次得分' })}
@@ -232,7 +261,6 @@ export default function CourseDoneView({
                 </p>
               ) : null}
             </div>
-          </>
         )}
         {!isDrill && wrongQuestionIds && quizQuestions ? (
           <CourseMistakeReview
@@ -242,49 +270,22 @@ export default function CourseDoneView({
           />
         ) : null}
         <div className="flex items-center justify-center gap-3 flex-wrap">
-          <Button variant="bare"
-            onClick={onBack}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[var(--walnut-raised)] text-[var(--ivory)] hover:bg-[var(--walnut-raised)]/80 transition-colors text-sm"
-          >
-            <House size={16} />
+          <Button variant="bare" onClick={onBack} className="inline-flex min-h-11 items-center gap-2 px-5 rounded-lg bg-[var(--walnut-raised)] text-[var(--ivory)] hover:bg-[var(--walnut-raised)]/80 transition-colors text-sm">
+            <ArrowLeft size={16} aria-hidden="true" />
             {backLabel}
           </Button>
           {hasPractice && (
-            <Button variant="bare"
-              onClick={() => onRestart('practice')}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-[var(--brass-bright)]/50 text-[var(--brass-bright)] hover:bg-[var(--brass-bright)]/10 transition-colors text-sm"
-            >
+          <Button variant="bare" onClick={() => onRestart('practice')} className="inline-flex min-h-11 items-center gap-2 px-5 rounded-lg border border-[var(--brass-bright)]/50 text-[var(--brass-bright)] hover:bg-[var(--brass-bright)]/10 transition-colors text-sm">
               <Zap size={16} />
               {t('academy.courseView.restartPractice', { defaultValue: '重新实战' })}
             </Button>
           )}
-          <Button
-            variant={isMastered ? 'bare' : 'default'}
-            onClick={() => onRestart('units')}
-            className={
-              isMastered
-                ? 'inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[var(--walnut-raised)] text-[var(--ivory-muted)] hover:text-[var(--ivory)] hover:bg-[var(--walnut-raised)]/80 transition-colors text-sm'
-                : 'min-h-11'
-            }
-          >
-            <RotateCcw size={16} />
-            {t('academy.courseView.restartLesson', { defaultValue: '重学本课' })}
-          </Button>
-          {nextLesson && (
-            <Button
-              variant={isMastered ? 'default' : 'outline'}
-              onClick={onNext}
-              className="max-w-full min-h-11"
-            >
-              <span className="truncate min-w-0 max-w-[10rem] sm:max-w-[14rem]">
-                {t('academy.courseView.nextLesson', {
-                  defaultValue: '下一课：{{title}}',
-                  title: nextLesson.title,
-                })}
-              </span>
-              <ArrowRight size={16} className="shrink-0" />
+          {actionButtons.map((action) => (
+            <Button key={action.key} variant={action.variant} onClick={action.onClick}
+              className={`min-h-11 max-w-full ${action.key === 'next' ? 'whitespace-normal' : ''}`}>
+              {!action.iconAfter && action.icon}{action.label}{action.iconAfter && action.icon}
             </Button>
-          )}
+          ))}
         </div>
       </div>
 

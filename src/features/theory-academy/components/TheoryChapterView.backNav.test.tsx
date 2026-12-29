@@ -121,13 +121,13 @@ describe('TheoryChapterView 来源感知返回', () => {
     expect(probeText()).toBe('/academy');
   });
 
-  it('hub + stageIndex：带阶段锚点回课程枢纽', async () => {
+  it('hub + stageIndex：带阶段锚点回原课程阶段', async () => {
     markChapterCompleted();
     await mount(hubFrom(3));
-    expect(backButtonTexts().some((text) => text.includes(i18n.t('nav.backToCourseHub')))).toBe(
-      true,
-    );
-    await click(buttonByAriaLabel(i18n.t('nav.backToCourseHub')));
+    expect(
+      backButtonTexts().some((text) => text.includes(i18n.t('nav.backToStageInCourseHub'))),
+    ).toBe(true);
+    await click(buttonByAriaLabel(i18n.t('nav.backToStageInCourseHub')));
     expect(probeText()).toBe('/lesson#hub-stage-3');
   });
 });

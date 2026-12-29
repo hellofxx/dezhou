@@ -344,9 +344,11 @@
       "done": "已读",
       "current": "下一章",
       "locked": "未解锁",
-      "optional": "可选"
+      "optional": "可选",
+      "unread": "未读"
     },
     "quizScore": "小测 {{score}} 分",
+    "firstScoreBadge": "{{state}} {{score}}",
     "chapterList": "章节列表",
     "applyPractice": "去实践应用",
     "supplementalProgress": "6-max 补强 {{done}}/{{total}}（可选，不影响解锁）"
@@ -513,7 +515,7 @@
     "masteryBadgePassing": "掌握度：通过",
     "masteryBadgeNeedsReview": "掌握度：待复习",
     "masteryHintMastered": "首次小测达到 {{mastered}} 分，已掌握本章核心。继续下一章吧。",
-    "masteryHintPassing": "首次小测达到通过线，但未到 {{mastered}} 分掌握线。回看错题解析，再挑战一次。",
+    "masteryHintPassing": "首次小测达到 {{passing}} 分通过线，但未到 {{mastered}} 分掌握线。回看解析并重学本章；重考只作练习，掌握度仍按首次成绩。",
     "masteryHintNeedsReview": "首次小测未到 {{passing}} 分通过线。先回看解析并重学本章，再重新挑战。",
     "thisAttemptScore": "本次得分 {{score}} 分",
     "firstQuizScore": "首考 {{score}} 分",

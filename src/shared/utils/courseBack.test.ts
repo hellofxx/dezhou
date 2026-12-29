@@ -5,6 +5,7 @@ import {
   hubFrom,
   resolveCourseBack,
   practiceBridgeFrom,
+  stateForBackTarget,
   theoryMapFrom,
 } from './courseBack';
 
@@ -23,7 +24,7 @@ describe('resolveCourseBack：来源感知返回', () => {
   it('hub 来源带阶段锚点，缺省序号回主线根', () => {
     expect(resolveCourseBack(hubFrom(3))).toEqual({
       to: '/lesson#hub-stage-3',
-      labelKey: 'nav.backToCourseHub',
+      labelKey: 'nav.backToStageInCourseHub',
     });
     expect(resolveCourseBack(hubFrom())).toEqual({
       to: '/lesson',
@@ -53,6 +54,14 @@ describe('resolveCourseBack：来源感知返回', () => {
     expect(practiceBridgeFrom('t1-combinatorics')).toEqual({
       courseFrom: { source: 'hub', returnTo: '/theory/chapter/t1-combinatorics' },
     });
+  });
+
+  it('返回落点的来源 state 合法且与落点一致', () => {
+    expect(stateForBackTarget(resolveCourseBack(hubFrom(3)))).toEqual(hubFrom(3));
+    expect(stateForBackTarget(resolveCourseBack(hubFrom()))).toEqual(hubFrom());
+    expect(stateForBackTarget(resolveCourseBack(theoryMapFrom()))).toEqual(theoryMapFrom());
+    expect(stateForBackTarget(resolveCourseBack(academyMapFrom()))).toEqual(academyMapFrom());
+    expect(stateForBackTarget(resolveCourseBack(practiceBridgeFrom('t1-variance')))).toEqual(theoryMapFrom());
   });
 });
 

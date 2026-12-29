@@ -83,6 +83,7 @@
     "notFound": "课程未找到",
     "notFoundHint": "该课时可能已调整或链接有误，返回课程目录继续学习。",
     "backToAcademy": "返回实战地图",
+    "exempt": "已免修",
     "lessonOf": "第 {{current}}/{{total}} 课",
     "localLessonBadge": "本土课 · L7 扩展",
     "lessonOrder": "第 {{order}} 课",
@@ -104,7 +105,7 @@
     "mistakeReviewReveal": "查看第 {{index}} 题解析",
     "mistakeReviewCorrectAnswer": "正确答案：{{answer}}",
     "masteryHintMastered": "首次测验达到 {{mastered}} 分，已掌握本课核心。继续下一课，把知识用起来。",
-    "masteryHintPassing": "首次测验达到通过线，但未到 {{mastered}} 分掌握线。回看错题解析，再重学一次。",
+    "masteryHintPassing": "首次测验达到 {{passing}} 分通过线，但未到 {{mastered}} 分掌握线。回看错题解析并重学本课；重考只作练习，掌握度仍按首次成绩。",
     "masteryHintNeedsReview": "首次测验未到 {{passing}} 分通过线。先回看错题解析、重学本课，再重练一次。",
     "masteryBadgeMastered": "掌握度：已掌握",
     "masteryBadgePassing": "掌握度：通过",
@@ -118,6 +119,7 @@
     "pathComplete": "这一段学习已完成",
     "restartLesson": "重学本课",
     "restartPractice": "重新实战",
+    "retryQuiz": "重练小测",
     "nextLesson": "下一课：{{title}}",
     "recommendedNext": "推荐下一步",
     "trackInfo": "{{count}} 节课 · {{duration}}",
@@ -174,7 +176,7 @@
     },
     "basics": {
       "title": "基础必读",
-      "hint": "前置基础章节，常驻显示；建议在进入本段实战前先读"
+      "hint": "前置基础章节，建议在进入本段实战前先读"
     },
     "supplemental": {
       "title": "补充阅读"
@@ -191,6 +193,7 @@
     "status": {
       "locked": "锁定",
       "current": "进行中",
+      "unlocked": "已解锁未开始",
       "done": "已完成",
       "exempt": "已免修"
     },
@@ -210,21 +213,17 @@
     },
     "guidance": {
       "eyebrow": "现在学什么",
-      "title": "下一步",
-      "target": {
+      "heading": {
         "basics": "基础入门",
-        "review": "到期复习",
-        "concept": "{{chapter}}",
-        "practice": "{{lesson}}"
+        "review": "复习今日到期题",
+        "concept": "先读这一章：{{chapter}}",
+        "practice": "课时：{{lesson}}",
+        "done": "路线学习任务已完成",
+        "blocked": "暂无可推荐任务"
       },
       "reason": {
         "basics": "先用几节入门课补齐基础，之后的课程路径会自动解锁。",
-        "reviewTheory": "今天有 {{count}} 道理论复习到期。先巩固这些内容，再继续新课。",
-        "reviewGeneric": "今天有 {{count}} 道复习到期。先回顾一遍，再继续新课。",
-        "weakConcept": "「{{chapter}}」的首次成绩是 {{score}} 分，低于 {{threshold}} 分的掌握线。重读这一章，补上最需要巩固的地方。",
-        "weakConceptNoScore": "「{{chapter}}」还需要再巩固。先重读这一章，梳理关键概念。",
-        "weakLesson": "「{{lesson}}」的首次成绩是 {{score}} 分，低于 {{threshold}} 分的掌握线。再练一次并回看错题，会更容易接上后面的内容。",
-        "weakLessonNoScore": "「{{lesson}}」还需要再练一次。回看这一步的思路，再试一遍。",
+        "review": "今天有 {{theoryCount}} 道理论复习、{{genericCount}} 道通用复习到期。先清完这些到期题，再继续新课。",
         "nextLesson": "开始下一节实战课。读讲解、做练习，再完成课后小测。",
         "nextConcept": "接着读这一章，把概念弄清楚后再回到实战。",
         "preparePractice": "先读这一章，为下一节实战《{{lesson}}》做准备。了解原理后再去练，会更容易看懂每一步。",
@@ -234,9 +233,11 @@
       "completion": {
         "label": "怎样算完成这一小步",
         "basics": "完成基础入门。",
-        "review": "做完本轮到期复习。",
+        "review": "做完本轮到期复习（理论 + 通用）。",
         "chapter": "读完本章并完成章末小测。",
-        "lesson": "读完本课并完成课后小测。"
+        "lesson": "读完本课并完成课后小测。",
+        "chapterNamed": "读完《{{chapter}}》并完成章末小测。",
+        "lessonNamed": "读完《{{lesson}}》并完成课后小测。"
       },
       "cta": {
         "basics": "开始基础入门",
@@ -268,7 +269,8 @@
   },
   "theoryBridge": {
     "title": "查看理论推导",
-    "subtitle": "本课的推导过程见理论学院对应章节"
+    "subtitle": "本课的推导过程见理论学院对应章节",
+    "chapterLocked": "该章尚未解锁"
   },
   "lessonUnit": {
     "introTitle": "课程路线图",
@@ -318,7 +320,7 @@
   },
   "resume": {
     "eyebrow": "继续你的牌局学习",
-    "allDoneEyebrow": "所有课程已掌握",
+    "allLessonsDoneEyebrow": "所有课程已学完",
     "freshEyebrow": "开始你的德扑之旅",
     "freshHeadline": "从基础入门开始，掌握牌局基本功",
     "freshSub": "无需经验，约 8 分钟建立核心认知",
@@ -879,6 +881,8 @@
     "untested": "未测",
     "total": "总课时",
     "weakestCta": "复习最弱一课",
+    "weakestCtaChapter": "复习最弱一章",
+    "totalCoreChapters": "核心章",
     "scoreDetail": "首次 {{first}} · 最近 {{latest}} · 最佳 {{best}}"
   },
   "search": {

@@ -1,7 +1,7 @@
 import type { AcademyLearningStage } from '@/shared/types/academyDataSource';
 import type { TheoryChapterIndexEntry } from '@/shared/types/theoryDataSource';
 import { groupLearningStages, journeyGroupIndex } from '@/shared/utils/academyJourneyGroups';
-import { isCourseStageUnlockedByCompleted } from '@/shared/utils/courseRelationAccess';
+import { isCourseStageUnlockedByCompleted, isStageCredited } from '@/shared/utils/courseRelationAccess';
 
 /** 四段固定文案（dashboard 属 core；顺序与 journeyGroupIndex 一致）。 */
 const STAGE_META = [
@@ -76,6 +76,11 @@ export interface BuildHubStagesInput {
   creditLevels?: readonly string[];
   /** 理论门禁可访问章集合；缺省视为全部可访问（仅无数据源方法时兜底） */
   accessibleChapterIds?: ReadonlySet<string>;
+  /**
+   * 优先展示锚点：仅当该段在 unlocked && !satisfied 候选集合内时作为 current；
+   * 未命中时回退到默认首个候选段（不影响 nextLessonId 等其它口径）。
+   */
+  preferredStageId?: string;
 }
 
 /** 把策略 Level 快照 + 理论目录投影成四段双泳道数据。 */
@@ -89,11 +94,11 @@ export function buildHubStages({
   theoryKnown,
   creditLevels = [],
   accessibleChapterIds,
+  preferredStageId,
 }: BuildHubStagesInput): HubStage[] {
   const grouped = groupLearningStages(stages);
   const completedLessonSet = new Set(completedLessons);
   const completedChapterSet = new Set(completedChapters);
-  const credit = new Set(creditLevels);
   const memberByGroup = new Map<number, AcademyLearningStage[]>();
   for (const entry of stages) {
     const group = journeyGroupIndex(entry.level);
@@ -102,13 +107,11 @@ export function buildHubStages({
     memberByGroup.set(group, members);
   }
   const isCredited = (entry: AcademyLearningStage): boolean =>
-    entry.level <= 4 && credit.has(entry.id);
+    isStageCredited(entry, creditLevels);
   const catalogOrder = new Map(catalog.map((entry, order) => [entry.chapterId, order]));
   const anchoredChapterIds = new Set(grouped.flatMap((stage) => stage.theoryChapterIds));
   const theoryUnavailable = variant === 'short-deck' && anchoredChapterIds.size === 0;
-  let currentAssigned = false;
-
-  return grouped.map((stage, order) => {
+  const stagesWithEligibility = grouped.map((stage, order) => {
     const index = stageIndex(stage.id, order + 1);
     const stageIdx = index - 1;
     const members = memberByGroup.get(journeyGroupIndex(stage.level)) ?? [];
@@ -132,8 +135,9 @@ export function buildHubStages({
       .filter((entry) => entry.tier !== 'basic')
       .map((entry) => entry.chapterId);
 
-    const doneLessons = stage.lessonIds.filter((id) => completedLessonSet.has(id)).length;
-    const totalLessons = stage.lessonIds.length;
+    // 课时进度分子/分母对称排除免修课：免修只放宽访问，不计完成也不抬高分母。
+    const doneLessons = nonExemptLessonIds.filter((id) => completedLessonSet.has(id)).length;
+    const totalLessons = nonExemptLessonIds.length;
     const doneChapters = theoryChapterIds.filter((id) => completedChapterSet.has(id)).length;
     const totalChapters = theoryChapterIds.length;
     const satisfied =
@@ -167,8 +171,7 @@ export function buildHubStages({
             creditLevels,
           })),
     );
-    const current = unlocked && !satisfied && !currentAssigned;
-    if (current) currentAssigned = true;
+    const eligible = unlocked && !satisfied;
     const allChapterIds = [...theoryChapterIds, ...basicsChapterIds, ...supplementalChapterIds];
     const lockedChapterIds = accessibleChapterIds
       ? allChapterIds.filter((id) => !accessibleChapterIds.has(id))
@@ -190,15 +193,23 @@ export function buildHubStages({
       doneChapters,
       totalChapters,
       unlocked,
-      current,
       complete,
       exempt,
       nextLessonId,
       lockedChapterIds,
       theoryKnown,
       theoryUnavailable,
+      eligible,
     };
   });
+  const currentStageId =
+    preferredStageId && stagesWithEligibility.some((stage) => stage.eligible && stage.id === preferredStageId)
+      ? preferredStageId
+      : stagesWithEligibility.find((stage) => stage.eligible)?.id;
+  return stagesWithEligibility.map(({ eligible, ...stage }) => ({
+    ...stage,
+    current: eligible && stage.id === currentStageId,
+  }));
 }
 
 export interface HubProgressSummary {
@@ -206,6 +217,8 @@ export interface HubProgressSummary {
   totalLessons: number;
   doneChapters: number;
   totalChapters: number;
+  /** 分母中被排除的免修课时数（与 doneLessons/totalLessons 对称口径配套） */
+  exemptCount: number;
 }
 
 /** 阶段汇总：课时按段求和；概念取各段去重并集（同一章跨段锚定不重复计数）。 */
@@ -215,10 +228,12 @@ export function summarizeHubProgress(
 ): HubProgressSummary {
   let doneLessons = 0;
   let totalLessons = 0;
+  let exemptCount = 0;
   const chapterIds = new Set<string>();
   for (const stage of stages) {
     doneLessons += stage.doneLessons;
     totalLessons += stage.totalLessons;
+    exemptCount += stage.lessonIds.length - stage.nonExemptLessonIds.length;
     for (const id of stage.theoryChapterIds) chapterIds.add(id);
   }
   let doneChapters = 0;
@@ -230,5 +245,6 @@ export function summarizeHubProgress(
     totalLessons,
     doneChapters,
     totalChapters: chapterIds.size,
+    exemptCount,
   };
 }

@@ -94,13 +94,13 @@ describe('TheoryHome 地图根返回与桥接来源', () => {
     expect(back.getAttribute('href')).toBe('/lesson');
   });
 
-  it('实践桥接跳转实战地图时不携带来源 state（地图根按 R3 只回课程主线）', () => {
+  it('实践桥接跳转课程主线的学习任务视图，并携带枢纽来源 state', () => {
     mount();
     fireEvent.click(
       screen.getByRole('button', { name: new RegExp(i18n.t('theory.bridge.cta')) }),
     );
-    expect(screen.getByTestId('location').textContent).toBe('/academy');
-    expect(screen.getByTestId('location-state').textContent).toBe('none');
+    expect(screen.getByTestId('location').textContent).toBe('/lesson');
+    expect(screen.getByTestId('location-state').textContent).toBe('hub');
   });
 });
 
@@ -176,5 +176,33 @@ describe('TheoryHome 反向桥接推荐卡', () => {
     expect(screen.getByText(i18n.t('theory.recommendation.reason.fallback'))).toBeTruthy();
     const links = screen.getAllByRole('link', { name: new RegExp(i18n.t('theory.recommendation.cta')) });
     expect(links[0]!.getAttribute('href')).toBe('/theory/chapter/t1-combinatorics');
+  });
+});
+
+describe('TheoryHome 首考分徽章口径', () => {
+  it('章节徽章只认首考分：最佳 90 / 首考 55 时显示待复习 55 而非通过 90', () => {
+    reset({
+      activeVariant: 'standard',
+      completedChapters: ['t1-combinatorics'],
+      quizScores: { 't1-combinatorics': 90 },
+      chapterAttempts: {
+        't1-combinatorics': {
+          attempts: 2,
+          firstScore: 55,
+          firstCorrect: 5,
+          firstTotal: 10,
+          bestScore: 90,
+          lastScore: 90,
+          lastAt: 1,
+        },
+      },
+    });
+    const { container } = mount();
+    const badge = container.querySelector<HTMLElement>('.quiz-score-badge');
+    expect(badge, '已读章节应渲染首考分徽章').not.toBeNull();
+    expect(badge!.textContent).toBe(`${i18n.t('theory.mastery.needsReview')} 55`);
+    expect(badge!.className).toContain('low');
+    expect(badge!.className).not.toContain('pass');
+    expect(container.textContent).not.toContain(`${i18n.t('theory.mastery.mastered')} 90`);
   });
 });

@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { TriangleAlert, ArrowRight, CircleCheck, House, RotateCcw, Target, Trophy } from 'lucide-react';
+import { TriangleAlert, ArrowLeft, ArrowRight, CircleCheck, RotateCcw, Target, Trophy } from 'lucide-react';
 import { ResultSlip, type ResultSlipBadge, type ResultSlipMetric } from '@/shared/components/feedback/ResultSlip';
 import type { ResultAction } from '@/shared/components/feedback/ResultActions';
 import { ACADEMY_MASTERY_THRESHOLDS, getMasteryState } from '@/shared/utils/academyMasteryScale';
@@ -22,6 +22,8 @@ interface CourseDoneSlipProps {
   drillResult: DrillResult | null;
   nextLesson: { id: string; title: string } | undefined;
   onNext: () => void;
+  /** 直接重练小测（CourseView 传入 handleRetryQuiz：清空本轮成绩/错题/回执并进入 quiz）；缺省时不渲染重练按钮 */
+  onRetryQuiz?: () => void;
   onBack: () => void;
   /** 返回入口文案（来源感知，由 CourseView 经 resolveCourseBack 提供） */
   backLabel: string;
@@ -29,7 +31,7 @@ interface CourseDoneSlipProps {
   onClose: () => void;
 }
 
-/** 课程完成纸条：回执面板保留在背后，关闭即揭示。 */
+/** 课程完成纸条：打开时取代完成页渲染，关闭后由完成页承接。 */
 export default function CourseDoneSlip({
   open,
   isDrill,
@@ -41,6 +43,7 @@ export default function CourseDoneSlip({
   drillResult,
   nextLesson,
   onNext,
+  onRetryQuiz,
   onBack,
   backLabel,
   onRestart,
@@ -121,13 +124,14 @@ export default function CourseDoneSlip({
   const metrics = isDrill && drillResult ? drillMetrics : quizMetrics;
 
   const actions: ResultAction[] = [];
-  if (isDrill || isMastered) {
+  if (isDrill) {
     if (nextLesson) {
       actions.push({
         label: t('academy.courseView.nextLesson', { defaultValue: '下一课：{{title}}', title: nextLesson.title }),
         onClick: onNext,
         variant: 'primary',
         icon: <ArrowRight size={16} />,
+        className: 'whitespace-normal max-w-full',
       });
     }
     actions.push({
@@ -140,26 +144,40 @@ export default function CourseDoneSlip({
       label: backLabel,
       onClick: onBack,
       variant: nextLesson ? 'outline' : 'primary',
-      icon: <House size={16} />,
+      icon: <ArrowLeft size={16} aria-hidden="true" />,
     });
   } else {
-    actions.push({
-      label: t('academy.courseView.restartLesson', { defaultValue: '重学本课' }),
-      onClick: onRestart,
-      variant: 'primary',
-      icon: <RotateCcw size={16} />,
-    });
+    const nextPrimary = Boolean(nextLesson) && masteryState !== 'needsReview';
+    const retryShown = Boolean(onRetryQuiz);
+    const retryPrimary = retryShown && (masteryState === 'needsReview' || !nextPrimary);
+    if (retryShown && onRetryQuiz) {
+      actions.push({
+        label: t('academy.courseView.retryQuiz', { defaultValue: '重练小测' }),
+        onClick: onRetryQuiz,
+        variant: retryPrimary ? 'primary' : masteryState === 'mastered' ? 'outline' : 'secondary',
+        icon: <RotateCcw size={16} />,
+      });
+    }
     if (nextLesson) {
       actions.push({
         label: t('academy.courseView.nextLesson', { defaultValue: '下一课：{{title}}', title: nextLesson.title }),
         onClick: onNext,
-        variant: 'outline',
+        variant: nextPrimary ? 'primary' : 'outline',
         icon: <ArrowRight size={16} />,
+        className: 'whitespace-normal max-w-full',
       });
     }
-    actions.push({ label: backLabel, onClick: onBack, variant: 'outline', icon: <House size={16} /> });
+    actions.push({
+      label: t('academy.courseView.restartLesson', { defaultValue: '重学本课' }),
+      onClick: onRestart,
+      variant: !nextPrimary && !retryPrimary ? 'primary' : masteryState === 'passing' ? 'outline' : 'secondary',
+      icon: <RotateCcw size={16} />,
+    });
+  actions.push({ label: backLabel, onClick: onBack, variant: 'outline', icon: <ArrowLeft size={16} aria-hidden="true" /> });
   }
-
+  // 三档 CTA 视觉顺序：唯一主 CTA（primary）→ 次级（secondary）→ 描边（outline）
+  const variantOrder = { primary: 0, secondary: 1, outline: 2 } as const;
+  actions.sort((a, b) => variantOrder[a.variant ?? 'primary'] - variantOrder[b.variant ?? 'primary']);
   const hasMistakeReview = !isDrill && Boolean(wrongQuestionIds?.length && quizQuestions?.length);
   const showDetail = !isDrill && (isRetake || hasMistakeReview);
 

@@ -5,6 +5,23 @@ import i18n from '@/i18n/config';
 import AcademyHome from './AcademyHome';
 import { useAcademyStore } from '../store';
 import { getLevelSummariesByVariant, getTotalLessonCount } from '../utils/academyMeta';
+import { getLessonMeta } from '../data/lessonMeta';
+import { registerTheoryDataSource } from '@/shared/stores/theoryDataSourceRegistry';
+import type { TheoryDataSource } from '@/shared/types/theoryDataSource';
+
+// 理论可访问性只读投影：真实运行时由 theory bootstrap 注册，测试用可变假源驱动 isChapterAccessible
+let inaccessibleChapterId: string | null = null;
+const stableTheorySnapshot = {
+  completedChapters: [],
+  chapterAttempts: {},
+  quizScores: {},
+} as const;
+const fakeTheorySource: TheoryDataSource = {
+  findNextChapter: () => null,
+  getLearningSnapshot: () => stableTheorySnapshot,
+  isChapterAccessible: (chapterId) => chapterId !== inaccessibleChapterId,
+};
+registerTheoryDataSource(fakeTheorySource);
 
 /**
  * 学院首页组合冒烟：
@@ -37,6 +54,7 @@ afterEach(() => {
   cleanup();
   useAcademyStore.getState().resetProgress();
   useAcademyStore.getState().switchVariant('standard');
+  inaccessibleChapterId = null;
 });
 
 describe('AcademyHome：零状态渐进披露', () => {
@@ -242,6 +260,69 @@ describe('AcademyHome：基础入门保留来源', () => {
     expect(basisTool).toBeTruthy();
     fireEvent.click(basisTool!);
     expect(screen.getByTestId('location').textContent).toBe('/academy/basics');
+    expect(screen.getByTestId('location-state').textContent).toContain('academy-map');
+  });
+});
+
+describe('AcademyHome：免修纳入已完成 Level 与理论可访问性', () => {
+  it('L1–L4 免修纳入 completedLevels，检查点/认证锚定最新免修 Level', () => {
+    useAcademyStore.getState().recordPlacement({
+      recommendedLevelId: 'l4',
+      creditLevels: ['l1', 'l2', 'l3'],
+      correct: 5,
+      total: 5,
+    });
+    renderHome();
+
+    expect(
+      screen.getByRole('link', { name: '级别检查点' }).getAttribute('href'),
+    ).toBe('/academy/checkpoint/3');
+    expect(
+      screen.getByRole('link', { name: '级别认证' }).getAttribute('href'),
+    ).toBe('/academy/certification/3');
+  });
+
+  it('L5+ 不在免修范围：creditLevels 不推进检查点锚点', () => {
+    useAcademyStore.getState().completeBasics();
+    useAcademyStore.getState().recordPlacement({
+      recommendedLevelId: 'l5',
+      creditLevels: ['l5'],
+      correct: 5,
+      total: 5,
+    });
+    renderHome();
+
+    expect(
+      screen.getByRole('link', { name: '级别检查点' }).getAttribute('href'),
+    ).toBe('/academy/checkpoint/1');
+    expect(
+      screen.getByRole('link', { name: '级别认证' }).getAttribute('href'),
+    ).toBe('/academy/certification/1');
+  });
+
+  it('理论桥接卡按数据源可访问性过滤锁定章，可访问章仍带来源跳转', () => {
+    useAcademyStore.getState().completeBasics();
+    const level1 = getLevelSummariesByVariant('standard')[0];
+    const anchors = [
+      ...new Set(
+        (level1?.lessons ?? []).flatMap((lesson) => getLessonMeta(lesson.id).theoryAnchors),
+      ),
+    ].slice(0, 3);
+    expect(anchors.length).toBeGreaterThanOrEqual(2);
+    const [lockedAnchor = '', openAnchor = ''] = anchors;
+    inaccessibleChapterId = lockedAnchor;
+    renderHome();
+
+    expect(screen.getByText('查看理论推导')).toBeTruthy();
+    const lockedTitle = i18n.t(`theory.chapterTitle.${lockedAnchor}`);
+    expect(screen.queryByRole('button', { name: lockedTitle })).toBeNull();
+    const note = screen.getByRole('note');
+    expect(note.getAttribute('aria-disabled')).toBe('true');
+    expect(note.textContent).toContain('该章尚未解锁');
+
+    const openTitle = i18n.t(`theory.chapterTitle.${openAnchor}`);
+    fireEvent.click(screen.getByRole('button', { name: openTitle }));
+    expect(screen.getByTestId('location').textContent).toBe(`/theory/chapter/${openAnchor}`);
     expect(screen.getByTestId('location-state').textContent).toContain('academy-map');
   });
 });

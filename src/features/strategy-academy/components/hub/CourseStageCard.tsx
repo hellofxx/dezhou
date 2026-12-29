@@ -57,13 +57,15 @@ export default function CourseStageCard({
     : undefined;
   const chapterChip = (id: string) => {
     const locked = lockedChapterIds.has(id);
+    const hintId = `hub-stage-${stage.index}-chapter-lock-${id}`;
+    const lockedLabel = t('academy.courseHub.lanes.lockedConcept');
     const content = (
       <>
-        <span className="truncate">{chapterLabels[id] ?? id}</span>
+        <span className="line-clamp-2 break-words text-left">{chapterLabels[id] ?? id}</span>
         {locked ? (
           <>
             <Lock size={12} className="shrink-0" aria-hidden="true" />
-            <span className="sr-only">{t('academy.courseHub.lanes.lockedConcept')}</span>
+            <span id={hintId} className="sr-only">{lockedLabel}</span>
           </>
         ) : null}
       </>
@@ -73,8 +75,9 @@ export default function CourseStageCard({
         key={id}
         role="note"
         aria-disabled="true"
-        title={t('academy.courseHub.lanes.lockedConcept')}
-        className={cn(chipClass(false), 'cursor-not-allowed border-dashed opacity-60')}
+        title={lockedLabel}
+        aria-describedby={hintId}
+        className={cn(chipClass(false), 'cursor-not-allowed border-dashed saturate-50')}
       >
         {content}
       </span>
@@ -116,7 +119,9 @@ export default function CourseStageCard({
                 ? t('academy.courseHub.status.done')
                 : stage.current
                   ? t('academy.courseHub.status.current')
-                  : t('academy.courseHub.status.locked')}
+                  : stage.unlocked
+                    ? t('academy.courseHub.status.unlocked', { defaultValue: '已解锁未开始' })
+                    : t('academy.courseHub.status.locked')}
           </span>
           <div
             className="flex items-center gap-2"
@@ -174,7 +179,7 @@ export default function CourseStageCard({
           emptyText={t('academy.courseHub.lanes.emptyPractice')}
           unavailable={false}
           known
-          nextId={nextLessonId}
+          nextLessonId={nextLessonId}
           drillIds={drillLessonIds}
           stageIndex={stage.index}
           lockedIds={lockedLessonIds}
@@ -204,22 +209,22 @@ export default function CourseStageCard({
       ) : null}
 
       {stage.basicsChapterIds.length > 0 ? (
-        <div className="mt-3 border-t border-[var(--walnut-border)]/50 pt-2">
-          <h4 className="m-0 flex items-center gap-1 text-xs font-semibold text-[var(--ivory-muted)]">
+        <details className="mt-3 border-t border-[var(--walnut-border)]/50 pt-2" data-stage-basics>
+          <summary className={cn('flex min-h-11 cursor-pointer items-center gap-1 text-xs font-semibold text-[var(--ivory-muted)] hover:text-[var(--brass-bright)]', FOCUS_RING)}>
             {t('academy.courseHub.basics.title')}
             <span className="font-numeric">({stage.basicsChapterIds.length})</span>
-          </h4>
+          </summary>
           <p className="mt-1 mb-0 text-[11px] leading-relaxed text-[var(--ivory-muted)]">
             {t('academy.courseHub.basics.hint')}
           </p>
           <div className="mt-2 flex flex-wrap gap-2">
             {stage.basicsChapterIds.map((id) => chapterChip(id))}
           </div>
-        </div>
+        </details>
       ) : null}
 
       {stage.supplementalChapterIds.length > 0 ? (
-        <details className="mt-3 border-t border-[var(--walnut-border)]/50 pt-2">
+        <details className="mt-3 border-t border-[var(--walnut-border)]/50 pt-2" data-stage-supplemental>
           <summary className={cn('flex min-h-11 cursor-pointer items-center gap-1 text-xs text-[var(--ivory-muted)] hover:text-[var(--brass-bright)]', FOCUS_RING)}>
             {t('academy.courseHub.supplemental.title')}
             <span className="font-numeric">({stage.supplementalChapterIds.length})</span>

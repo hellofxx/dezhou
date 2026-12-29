@@ -6,13 +6,19 @@
  * - 底部「返回」目标与文案由父组件注入（backTo / backLabel），不再硬编码 /theory
  */
 import { afterEach, describe, expect, it } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { MemoryRouter, useLocation } from 'react-router-dom';
 import i18n from '@/i18n/config';
+import { theoryMapFrom } from '@/shared/utils/courseBack';
 import type { TheoryChapter, TheoryLevelInfo } from '../types';
 import { TheoryChapterRail } from './TheoryChapterRail';
 
 afterEach(cleanup);
+
+function LocationProbe() {
+  const location = useLocation();
+  return <div data-testid="location-state">{JSON.stringify(location.state)}</div>;
+}
 
 function makeChapter(order: number, id: string, title: string, supplemental = false): TheoryChapter {
   return {
@@ -65,6 +71,7 @@ function mount(
         backTo={backTo}
         backLabel={backLabel}
       />
+      <LocationProbe />
     </MemoryRouter>,
   );
 }
@@ -98,9 +105,27 @@ describe('TheoryChapterRail', () => {
     expect(backToMap.getAttribute('href')).toBe('/theory');
   });
 
-  it('进度条按本级完成章节计算并可被读屏定位', () => {
+  it('进度条按本级核心章完成计算（排除增补章）并可被读屏定位', () => {
     mount('t1-outs', ['t1-combinatorics', 't1-outs']);
     const progress = screen.getByRole('progressbar', { name: i18n.t('theory.chapterView.railTitle') });
-    expect(progress.getAttribute('aria-valuenow')).toBe('50');
+    // 核心章 3 章已完成 2 章 = 67%；增补章 t1-extra 不计入分母
+    expect(progress.getAttribute('aria-valuenow')).toBe('67');
+    cleanup();
+
+    // 只完成增补章不推进核心进度
+    mount('t1-outs', ['t1-extra']);
+    expect(
+      screen.getByRole('progressbar', { name: i18n.t('theory.chapterView.railTitle') }).getAttribute('aria-valuenow'),
+    ).toBe('0');
+  });
+
+  it('词汇表链接携带理论地图来源 state', () => {
+    mount('t1-outs');
+    const glossary = screen.getByRole('link', { name: i18n.t('theory.chapterView.glossaryEntry') });
+    expect(glossary.getAttribute('href')).toBe('/theory/glossary');
+    fireEvent.click(glossary);
+    expect(JSON.parse(screen.getByTestId('location-state').textContent ?? 'null')).toEqual(
+      theoryMapFrom(),
+    );
   });
 });

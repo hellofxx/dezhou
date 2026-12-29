@@ -127,6 +127,7 @@ describe('CourseHub 默认任务视图', () => {
     expect(screen.queryByText('理论 · 实战覆盖')).toBeNull();
     expect(container.querySelector('a[href="/academy"]')).toBeTruthy();
     expect(container.querySelector('a[href="/theory"]')).toBeTruthy();
+    expect(container.querySelectorAll('.btn-brass')).toHaveLength(1);
     expect(container.querySelector('a[href="/academy/basics"]')).toBeNull();
     expect(container.querySelector('main, [data-hub-action="open-map"]')).toBeTruthy();
     expect(container.querySelector('[data-hub-action="open-map"]')!.textContent).toContain('查看完整课程地图');
@@ -249,6 +250,7 @@ describe('CourseHub 按需完整地图', () => {
     expect(container.querySelector('#hub-stage-4')).toBeTruthy();
     expect(container.querySelector('a[href="/theory/chapter/t1-combinatorics"]')).toBeTruthy();
     expect(container.querySelector('a[href="/lesson/l1-basics"]')).toBeTruthy();
+    expect(container.querySelector('[data-hub-lane="practice"] a[aria-current="step"]')?.getAttribute('href')).toBe('/lesson/l1-basics');
     expect(container.querySelector('a[href="/academy"]')).toBeTruthy();
     expect(container.querySelector('a[href="/theory"]')).toBeTruthy();
     expect(screen.getByRole('heading', { name: '理论 · 实战覆盖' })).toBeTruthy();

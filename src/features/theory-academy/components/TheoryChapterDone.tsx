@@ -101,6 +101,32 @@ export function TheoryChapterDone({
     chapterRecommendations.lessons.every((lesson) =>
       level.practiceRecommendations.lessons.some((item) => item.id === lesson.id),
     );
+  // 三档 CTA：<60 重考为主；60–79 下一章为主、重考次级；≥80 下一章为主、重考降为描边。
+  // 下一章未解锁/不存在时，通过档改为重考为主，避免没有主 CTA。
+  const nextAvailable = Boolean(nextChapter) && nextChapterUnlocked;
+  const retryIsPrimary =
+    masteryState === 'needsReview' ||
+    masteryState === 'untested' ||
+    (masteryState === 'passing' && !nextAvailable);
+  const retryVariant = isMastered ? 'bare' : retryIsPrimary ? 'default' : 'secondary';
+  const nextVariant = isMastered || masteryState === 'passing' ? 'default' : 'outline';
+  const retryButtonClass = isMastered
+    ? `inline-flex min-h-11 items-center justify-center gap-2 px-4 py-2 rounded-lg border border-[var(--walnut-border)] text-[var(--ivory-dim)] text-sm hover:text-[var(--ivory)] hover:border-[var(--brass)]/50 transition-colors ${FOCUS_RING}`
+    : 'min-h-11';
+  const nextNav = (
+    <NextChapterNav
+      nextChapter={nextChapter}
+      unlocked={nextChapterUnlocked}
+      state={nextChapterState}
+      variant={nextVariant}
+    />
+  );
+  const retryButton = (
+    <Button variant={retryVariant} onClick={onRetry} className={retryButtonClass}>
+      {t('theory.retryQuiz')}
+    </Button>
+  );
+  const nextFirst = isMastered || masteryState === 'passing';
 
   return (
     <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="space-y-4">
@@ -168,23 +194,9 @@ export function TheoryChapterDone({
           </Button>
         </div>
         <div className="flex flex-wrap items-center gap-3">
-          <Button
-            variant={isMastered ? 'bare' : 'default'}
-            onClick={onRetry}
-            className={
-              isMastered
-                ? `inline-flex min-h-11 items-center justify-center gap-2 px-4 py-2 rounded-lg border border-[var(--walnut-border)] text-[var(--ivory-dim)] text-sm hover:text-[var(--ivory)] hover:border-[var(--brass)]/50 transition-colors ${FOCUS_RING}`
-                : 'min-h-11'
-            }
-          >
-            {t('theory.retryQuiz')}
-          </Button>
-          <NextChapterNav
-            nextChapter={nextChapter}
-            unlocked={nextChapterUnlocked}
-            state={nextChapterState}
-            variant={isMastered ? 'default' : 'outline'}
-          />
+          {nextFirst ? nextNav : null}
+          {retryButton}
+          {nextFirst ? null : nextNav}
         </div>
       </div>
       {/* 检查点入口：本级核心章读完后可自查（不解锁下一级、不发证） */}

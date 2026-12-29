@@ -4,6 +4,7 @@ import { Lock } from 'lucide-react';
 import { ProgressBar } from '@/shared/components/data-display/ProgressBar';
 import { FOCUS_RING } from '@/shared/components/ui/focusRing';
 import { SectionLabel } from '@/shared/components/layout/SectionLabel';
+import { academyMapFrom, hubFrom } from '@/shared/utils/courseBack';
 import type { LocalBranchSummary } from '../../utils/localTrackGate';
 
 /** 枢纽本土低级别盈利路径独立分支卡（不计入四段 / L7 核心完成度） */
@@ -31,6 +32,7 @@ export default function CourseLocalBranchCard({ summary }: { summary: LocalBranc
           {summary.unlocked && summary.nextLessonId ? (
             <Link
               to={`/lesson/${summary.nextLessonId}`}
+              state={hubFrom()}
               className={`inline-flex min-h-11 items-center rounded-md border border-[var(--brass)]/50 bg-[var(--brass-glow)] px-3 text-xs font-semibold text-[var(--ivory)] transition-colors hover:border-[var(--brass)] ${FOCUS_RING}`}
             >
               {t('academy.courseHub.localBranch.cta')}
@@ -38,7 +40,8 @@ export default function CourseLocalBranchCard({ summary }: { summary: LocalBranc
           ) : summary.unlocked ? (
             <Link
               to="/academy/tracks?track=track-local-cn"
-              className={`text-xs text-[var(--brass-text)] underline underline-offset-2 ${FOCUS_RING}`}
+              state={academyMapFrom()}
+              className={`inline-flex min-h-11 items-center text-xs text-[var(--brass-text)] underline underline-offset-2 ${FOCUS_RING}`}
             >
               {t('academy.courseHub.localBranch.allDone')}
             </Link>
