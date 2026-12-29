@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
-import { theoryMapFrom } from '@/shared/utils/courseBack';
+import { hubFrom, theoryMapFrom } from '@/shared/utils/courseBack';
 import { ArrowRight, BookOpenCheck, ChevronDown, ChevronRight, Flag, Flame, Target } from 'lucide-react';
 import { transitionStandard } from '@/shared/utils/motion';
 import { cn } from '@/shared/utils/cn';
@@ -283,7 +283,7 @@ function PracticeBridge() {
       </SectionLabel>
       <Button variant="bare"
         type="button"
-        onClick={() => navigate('/academy')}
+        onClick={() => navigate('/lesson', { state: hubFrom() })}
         className="w-full text-left rounded-lg border border-[var(--walnut-border)] bg-gradient-to-b from-[var(--walnut)] to-[var(--felt-deep)] p-3.5 hover:border-[var(--brass)]/50 transition-colors group"
       >
         <p className="text-xs text-[var(--ivory)] leading-relaxed">{t('theory.bridge.subtitle')}</p>

@@ -2,6 +2,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { BookMarked, Clock, CircleQuestionMark } from 'lucide-react';
 import { cn } from '@/shared/utils/cn';
+import { theoryMapFrom } from '@/shared/utils/courseBack';
 import { FOCUS_RING } from '@/shared/components/ui/focusRing';
 import { AcademyStudyRail } from '@/shared/components/academy';
 import type { Lesson, LevelSummary } from '../types';
@@ -75,6 +76,7 @@ export function CourseStudyRail({ lesson, levelEntry, completedLessons }: Course
       {/* 词汇表桥：跨院路由先例 AcademyHome 工具区（/theory/glossary） */}
       <Link
         to="/theory/glossary"
+        state={theoryMapFrom()}
         className={cn(
           'mt-3 flex min-h-11 items-center gap-2 rounded-md px-2 py-2 text-xs transition-colors',
           'text-[var(--ivory-dim)] hover:bg-[var(--walnut-light)]/40 hover:text-[var(--ivory)]',

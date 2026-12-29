@@ -128,7 +128,69 @@ describe('buildHubStages', () => {
       totalLessons: 4,
       doneChapters: 1,
       totalChapters: 4,
+      exemptCount: 0,
     });
+  });
+
+  it('免修课的进度分子分母对称排除：分段与汇总都不抬高分母，并计 exemptCount', () => {
+    const stages = buildHubStages({
+      stages: STAGES,
+      completedLessons: ['a', 'c'],
+      completedChapters: [],
+      catalog: CATALOG,
+      variant: 'standard',
+      basicsCompleted: true,
+      theoryKnown: true,
+      creditLevels: ['l1', 'l2'],
+    });
+    expect(stages[0]).toMatchObject({
+      exempt: true,
+      doneLessons: 0,
+      totalLessons: 0,
+      complete: false,
+      nonExemptLessonIds: [],
+    });
+    expect(stages[1]).toMatchObject({ exempt: true, doneLessons: 0, totalLessons: 0 });
+    expect(stages[2]).toMatchObject({ doneLessons: 1, totalLessons: 1, complete: true });
+    expect(summarizeHubProgress(stages, new Set())).toEqual({
+      doneLessons: 1,
+      totalLessons: 2,
+      doneChapters: 0,
+      totalChapters: 4,
+      exemptCount: 2,
+    });
+  });
+
+  it('preferredStageId 仅在可进入未满足段内优先作 current，未命中回退默认首段', () => {
+    const stagesInput = [
+      stage('l1', 1, ['a'], ['t1-a']),
+      stage('l2', 2, ['b'], ['t2-a']),
+      stage('l3', 3, ['x'], []),
+      { ...stage('l4', 4, ['c'], ['t4-a']), prerequisiteStageIds: ['l2'] },
+    ];
+    const build = (preferredStageId?: string) =>
+      buildHubStages({
+        stages: stagesInput,
+        completedLessons: ['a', 'b'],
+        completedChapters: [],
+        catalog: CATALOG,
+        variant: 'standard',
+        basicsCompleted: true,
+        theoryKnown: true,
+        preferredStageId,
+      });
+
+    expect(build().filter((item) => item.current).map((item) => item.id)).toEqual(['journey-stage-2']);
+    expect(build('journey-stage-3').filter((item) => item.current).map((item) => item.id)).toEqual([
+      'journey-stage-3',
+    ]);
+    // 已满足段 journey-stage-1 与未知 id 都不是合法锚点，回退默认首候选段。
+    expect(build('journey-stage-1').filter((item) => item.current).map((item) => item.id)).toEqual([
+      'journey-stage-2',
+    ]);
+    expect(build('journey-stage-99').filter((item) => item.current).map((item) => item.id)).toEqual([
+      'journey-stage-2',
+    ]);
   });
 
   it('跨段重复锚点章在汇总中只计一次', () => {

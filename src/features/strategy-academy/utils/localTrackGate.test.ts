@@ -4,7 +4,11 @@ import { getAccessibleLessonIds } from '@/shared/utils/courseRelationAccess';
 import { LOCAL_TRACK } from '../data/localTrack';
 import { getCoreLevelLessons, getLevelSummariesByVariant, getQuizCountForLevel } from './academyMeta';
 import { buildLearningStages } from './learningStages';
-import { isLocalLessonUnlocked, listLocalBranchLessonIds } from './localTrackGate';
+import {
+  buildLocalBranchSummary,
+  isLocalLessonUnlocked,
+  listLocalBranchLessonIds,
+} from './localTrackGate';
 
 const standardLevels = getLevelSummariesByVariant('standard');
 const lessonsOfLevel = (id: string): string[] =>
@@ -34,6 +38,28 @@ describe('本土独立分支与 L7 核心口径', () => {
     expect(isLocalLessonUnlocked('local-mental-tilt-recognition', [])).toBe(true);
     const completed = [...lessonsOfLevel('l1'), ...lessonsOfLevel('l2'), ...lessonsOfLevel('l3')];
     expect(isLocalLessonUnlocked('local-limp-intro', completed)).toBe(true);
+  });
+
+  it('本土摘要与门禁按变体取 levels：标准变体常开课可进入，非标准变体无分支保持锁定', () => {
+    const standard = buildLocalBranchSummary({ completedLessons: [] });
+    expect(standard.unlocked).toBe(true);
+    expect(standard.nextLessonId).toBe('local-mental-tilt-recognition');
+    expect(isLocalLessonUnlocked('local-mental-tilt-recognition', [], false, 'standard')).toBe(true);
+    expect(isLocalLessonUnlocked('local-mental-tilt-recognition', [], false, 'short-deck')).toBe(false);
+    expect(isLocalLessonUnlocked('local-mental-tilt-recognition', [], false, 'heads-up')).toBe(false);
+
+    const prerequisites = ['l1', 'l2', 'l3'].flatMap((levelId) =>
+      getCoreLevelLessons(standardLevels.find((entry) => entry.id === levelId)!).map((lesson) => lesson.id),
+    );
+    const shortDeck = buildLocalBranchSummary({ completedLessons: prerequisites, variant: 'short-deck' });
+    expect(shortDeck.unlocked).toBe(false);
+    expect(shortDeck.nextLessonId).toBeUndefined();
+    expect(buildLocalBranchSummary({ completedLessons: prerequisites, variant: 'heads-up' }).unlocked).toBe(false);
+    expect(isLocalLessonUnlocked('local-limp-intro', prerequisites, false, 'short-deck')).toBe(false);
+
+    const standardReady = buildLocalBranchSummary({ completedLessons: prerequisites, variant: 'standard' });
+    expect(standardReady.unlocked).toBe(true);
+    expect(standardReady.nextLessonId).toBe('local-limp-intro');
   });
 
   it('真实学习段快照的本土分支进入理论关系卡共用的可访问集合', () => {

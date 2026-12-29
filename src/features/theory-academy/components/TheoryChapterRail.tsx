@@ -2,6 +2,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft, BookMarked } from 'lucide-react';
 import { cn } from '@/shared/utils/cn';
+import { theoryMapFrom } from '@/shared/utils/courseBack';
 import { FOCUS_RING } from '@/shared/components/ui/focusRing';
 import { AcademyStudyRail } from '@/shared/components/academy';
 import type { TheoryLevelInfo } from '../types';
@@ -79,6 +80,7 @@ export function TheoryChapterRail({
       {/* 词汇表桥（Fix 4）：阅读中遇到生词的第二入口 */}
       <Link
         to="/theory/glossary"
+        state={theoryMapFrom()}
         className={cn(
           'mt-3 flex min-h-11 items-center gap-1.5 border-t border-[var(--walnut-border)]/60 px-2 pt-2 text-xs text-[var(--ivory-muted)] transition-colors hover:text-[var(--ivory)]',
           FOCUS_RING,

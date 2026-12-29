@@ -7,7 +7,7 @@ import { AcademyReadingPlane } from '@/shared/components/academy';
 // UI-01: 动效单源 — 统一使用 motion.ts 预设，禁止内联 duration/ease 字面量
 import { transitionStandard } from '@/shared/utils/motion';
 // B1-1: 来源感知返回单源（无 state / 非法 state 兜底课程主线 /lesson）
-import { resolveCourseBack } from '@/shared/utils/courseBack';
+import { academyMapFrom, resolveCourseBack } from '@/shared/utils/courseBack';
 import { useAcademy } from '../hooks/useAcademy';
 import { useAcademyCourseI18n } from '../hooks/useAcademyCourseI18n';
 import { useAcademyLessonsForLesson } from '../hooks/useAcademyLessons';
@@ -328,7 +328,7 @@ export default function CourseView() {
               hasPractice={!!lesson.practice}
               lessonId={lesson.id}
               variant={lesson.variant ?? 'standard'}
-              onNavigateTheory={(route) => navigate(route, { state: location.state })}
+              onNavigateTheory={(route) => navigate(route, { state: academyMapFrom() })}
               onBack={() => navigate(back.to)}
               backLabel={t(back.labelKey)}
               onNext={goNextLesson}
