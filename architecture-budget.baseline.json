@@ -193,9 +193,9 @@
         "date": "2026-12-17"
       },
       "src/shared/components/ui/button.tsx": {
-        "maxFanIn": 141,
-        "reason": "2026-12-14 特性层裸控件清零：88 个 feature 文件统一接入 Button（bare 变体保留局部视觉）",
-        "date": "2026-12-14"
+        "maxFanIn": 142,
+        "reason": "2026-12-14 特性层裸控件清零：88 个 feature 文件统一接入 Button（bare 变体保留局部视觉）；2026-12-29 首页直达复习提示抽出 JourneyReviewSession 组件复用 Button 渲染关闭动作",
+        "date": "2026-12-29"
       },
       "src/features/progress/api.ts": {
         "maxFanIn": 39,

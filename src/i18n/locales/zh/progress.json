@@ -254,5 +254,13 @@
     "coverageValue": "{{tagged}} / {{total}} 条明细",
     "noCoverage": "暂无可统计明细",
     "empty": "完成一组训练后，这里会显示正确率变化与弱项。"
+  },
+  "directReview": {
+    "emptyTitle": "今日暂无可复习的题目",
+    "emptySubtitle": {
+      "theory": "今天没有到期的理论复习题，本次不会打开空复习。",
+      "generic": "今天没有到期的通用复习题，本次不会打开空复习。",
+      "all": "今天没有到期的复习题，本次不会打开空复习。"
+    }
   }
 }

@@ -8,6 +8,7 @@ import { DEFAULT_EMOTION_STATE } from '../../types';
 import type { TrainingRecord } from '../../types';
 import { toLocalDateKey } from '@/shared/utils/toLocalDateKey';
 import { getTodayString } from '@/shared/utils/spacedRepetition';
+import type { ReviewItem } from '@/shared/utils/spacedRepetition';
 
 /**
  * 学习路径首页（jsdom）。
@@ -117,9 +118,11 @@ function seedStore(records: TrainingRecord[], overrides: Record<string, unknown>
   });
 }
 
-function renderHome() {
+type HomeEntry = string | { pathname: string; search?: string; state?: unknown };
+
+function renderHome(initialEntries: HomeEntry[] = ['/']) {
   return render(
-    <MemoryRouter initialEntries={['/']}>
+    <MemoryRouter initialEntries={initialEntries}>
       <JourneyHome />
       <LocationProbe />
     </MemoryRouter>,
@@ -344,5 +347,126 @@ describe('JourneyHome 段位庆祝', () => {
 
     fireEvent.click(getByText('继续训练'));
     expect(useProgressStore.getState().eloRankUp).toBeNull();
+  });
+});
+
+const THEORY_DUE: ReviewItem = {
+  id: 't1',
+  label: '理论题',
+  category: 'theory',
+  easeFactor: 2.5,
+  interval: 1,
+  repetitions: 0,
+  nextReviewDate: '2020-01-01',
+  metadata: { front: '理论题面', back: '理论答案' },
+};
+
+const GENERIC_DUE: ReviewItem = {
+  id: 'g1',
+  label: '通用题',
+  category: 'range',
+  easeFactor: 2.5,
+  interval: 1,
+  repetitions: 0,
+  nextReviewDate: '2020-01-01',
+  metadata: { front: '通用题面', back: '通用答案' },
+};
+
+const RESUME_DUE: ReviewItem = {
+  id: 'resume-1',
+  label: '回源题',
+  category: 'range',
+  easeFactor: 2.5,
+  interval: 1,
+  repetitions: 0,
+  nextReviewDate: '2020-01-01',
+  metadata: { front: '回源题面', back: '回源答案' },
+};
+
+const RESUME_STATE = {
+  reviewResume: {
+    items: [RESUME_DUE],
+    answers: [],
+    currentIndex: 0,
+    selectedOption: null,
+    showAnswer: false,
+    elapsedMs: 1200,
+  },
+};
+
+describe('JourneyHome 直达复习令牌', () => {
+  it('/?review=theory 自动打开复习且只出理论到期题，URL 清掉 query', () => {
+    seedStore([], { reviewItems: [THEORY_DUE, GENERIC_DUE] });
+
+    const { container } = renderHome(['/?review=theory']);
+    const dialog = screen.getByRole('dialog');
+
+    expect(dialog.textContent).toContain('理论题面');
+    expect(dialog.textContent).toContain('1 / 1');
+    expect(dialog.textContent).not.toContain('通用题面');
+    expect(container.querySelector('[data-probe]')?.textContent).toBe('/');
+  });
+
+  it('/?review=generic 只出通用到期题', () => {
+    seedStore([], { reviewItems: [THEORY_DUE, GENERIC_DUE] });
+
+    renderHome(['/?review=generic']);
+    const dialog = screen.getByRole('dialog');
+
+    expect(dialog.textContent).toContain('通用题面');
+    expect(dialog.textContent).toContain('1 / 1');
+    expect(dialog.textContent).not.toContain('理论题面');
+  });
+
+  it('/?review=all 不过滤，两类到期题都进入会话', () => {
+    seedStore([], { reviewItems: [THEORY_DUE, GENERIC_DUE] });
+
+    renderHome(['/?review=all']);
+    const dialog = screen.getByRole('dialog');
+
+    expect(dialog.textContent).toContain('1 / 2');
+    expect(dialog.textContent).toContain('通用题面');
+  });
+
+  it('scope 有值但到期题为空时不弹空复习窗，改为显示可关闭提示', () => {
+    seedStore([], { reviewItems: [GENERIC_DUE] });
+
+    const { container } = renderHome(['/?review=theory']);
+
+    expect(container.querySelector('[data-probe]')?.textContent).toBe('/');
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(screen.queryByText('今日复习已完成 ✓')).toBeNull();
+    expect(screen.getByText('今日暂无可复习的题目')).not.toBeNull();
+    expect(screen.getByText('今天没有到期的理论复习题，本次不会打开空复习。')).not.toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: '关闭' }));
+    expect(screen.queryByText('今日暂无可复习的题目')).toBeNull();
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('关闭直达复习会话后不再重开，也不残留空到期提示', () => {
+    seedStore([], { reviewItems: [THEORY_DUE] });
+
+    renderHome(['/?review=theory']);
+    expect(screen.getByRole('dialog').textContent).toContain('理论题面');
+
+    fireEvent.click(screen.getByRole('button', { name: '关闭' }));
+
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(screen.queryByText('今日暂无可复习的题目')).toBeNull();
+  });
+
+  it('携带有效 reviewResume 回源时续航优先，直达令牌不抢弹 scope 会话', () => {
+    seedStore([], { reviewItems: [THEORY_DUE, GENERIC_DUE] });
+
+    const { container } = renderHome([
+      { pathname: '/', search: '?review=theory', state: RESUME_STATE },
+    ]);
+    const dialog = screen.getByRole('dialog');
+
+    expect(dialog.textContent).toContain('回源题面');
+    expect(dialog.textContent).toContain('1 / 1');
+    expect(dialog.textContent).not.toContain('理论题面');
+    expect(container.querySelector('[data-probe]')?.textContent).toBe('/');
   });
 });

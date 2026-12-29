@@ -1,4 +1,4 @@
-import { useMemo, useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Gamepad2 } from 'lucide-react';
 import { useProgress } from '../../hooks/useProgress';
@@ -7,7 +7,7 @@ import { useProgressStore } from '../../store';
 import { useAcademyProgressSnapshot } from '../../hooks/useAcademyDataSource';
 import DailyTrainingPlan from '../training/DailyTrainingPlan';
 import SpacedRepetitionPanel from '../srs/SpacedRepetitionPanel';
-import ReviewSession from '../srs/ReviewSession';
+import JourneyReviewSession from './JourneyReviewSession';
 import { useEnsureReviewSourceI18n } from '../srs/useEnsureReviewSourceI18n';
 import ModuleGrid from '../dashboard/ModuleGrid';
 import { generateCrossModuleDailyPlan } from '../../utils/dailyTrainingPlan';
@@ -57,7 +57,6 @@ export default function JourneyHome() {
 
   // 今日待复习项
   const todayReviewItems = useMemo(() => getTodayReviewItems(reviewItems), [reviewItems]);
-
   // PRD §12.4.3 配对要求：复习态存的是 i18n key，渲染前须确保来源包就绪。
   useEnsureReviewSourceI18n(todayReviewItems);
 
@@ -132,7 +131,7 @@ export default function JourneyHome() {
 
       {/* Dialogs */}
       <RankUpCelebration rankUp={eloRankUp} onClose={clearEloRankUp} />
-      <ReviewSession {...reviewSessionProps} initialItems={todayReviewItems} />
+      <JourneyReviewSession todayReviewItems={todayReviewItems} sessionProps={reviewSessionProps} />
     </div>
   );
 }

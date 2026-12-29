@@ -254,5 +254,13 @@
     "coverageValue": "{{tagged}} / {{total}} details",
     "noCoverage": "No details to count yet",
     "empty": "Complete a training session to see accuracy change and weak areas here."
+  },
+  "directReview": {
+    "emptyTitle": "No questions to review right now",
+    "emptySubtitle": {
+      "theory": "No theory review questions are due today, so no empty review will be opened.",
+      "generic": "No general review questions are due today, so no empty review will be opened.",
+      "all": "No review questions are due today, so no empty review will be opened."
+    }
   }
 }

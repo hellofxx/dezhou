@@ -1,6 +1,6 @@
 # 德州扑克训练平台 — 技术设计文档 (TDD)
 
-> 状态：Current · 最后复核：2026-12-28
+> 状态：Current · 最后复核：2026-12-29
 
 ## 1. 文档信息
 
@@ -8,7 +8,7 @@
 |------|------|
 | 文档版本 | 不单独维护；以文件头最后复核日期与 git 历史为准 |
 | 作者 | 开发团队 |
-| 最后复核 | 2026-12-28 |
+| 最后复核 | 2026-12-29 |
 | 状态 | Current；承接 PRD 职责分离回归（从 PRD 迁入 Streak/ELO/SRS/反馈补救/Drill 题库等技术实现细节） |
 
 > **文档职责**：本文件描述技术实现细节（How）。产品规格见 `PRD.md`，版本演进与执行历史见 `CHANGELOG.md`。
@@ -2620,6 +2620,7 @@ persist `version` 数值以各 store 代码中的 `persist` 配置为唯一事�
 - 写合并：`runInProgressPersistBatch` 在 `recordLearningAnswerTask` / `completeLearningTask` 内把同一同步动作的多次 persist set 合并为结束时的最后一次同步 flush，异常也 flush；单次直接 set 行为不变。
 - 分源持久化状态：`persistenceStatus.ts`（`localStorage` / `records` / `cleanup`，运行态不进 persist，代次防迟到成功覆盖新失败）由 `ProgressPersistErrorNotice` 消费，两个壳层各挂一次；重试只重写存储，不重复 emit / 评分，删除与清空会取消在途写入防复活。
 - 迁移保护：legacy records 由 `store.bootstrap` 幂等迁入 IndexedDB，延迟加载用 `epoch` 屏障 + `removedIds` 过滤，清空不会被旧快照回填。
+- 复习直达令牌（2026-12）：课程枢纽 / 每日计划以 `/?review=all|theory|generic` 发起一次性直达复习；`features/progress/hooks/useDirectReviewOpen.ts` 在 `useState` 惰性初始化读取并记忆 `{ open, scope }`，随后以 `setSearchParams(..., { replace: true, state: location.state })` 移除 review query（必须透传 `location.state`，否则 `reviewResume` 快照会被抹掉），URL 干净、刷新不误弹；同路由（`/` 不随 query 重挂载）再次导航到 `/?review=scope` 时由监听 `location.search` 的 effect 重新消费令牌；带有效 `location.state.reviewResume` 回源时快照续航优先、不抢弹直达会话；`JourneyHome` 以 `isTheoryReviewItem` 按 scope 过滤 `initialItems`（theory 仅理论到期题、generic 仅通用到期题、all 不过滤），scope 有值但 0 到期题时不弹空窗而显示 `role="status"` 可关闭提示（`progress.directReview.*`）；关闭会话（含完成总结页确认）后 `dismiss()` 释放令牌，query 已清除；`ReviewSession` 对 `initialItems` 执行 `if (initialItems) return initialItems;`——显式空数组不得回退 store 全量队列，仅 `initialItems === undefined` 时冻结 store 队列。
 
 #### 调试解锁
 
@@ -2739,6 +2740,7 @@ graph TD
 - **理论经 registry**：策略与中枢侧只经 `shared/stores/theoryDataSourceRegistry` 读理论快照 / 目录，禁止 `progress` import 理论模块。
 - **persist 不变**：课程 IA 只读与路由语义调整，不改两院 store 的 schema / version / migrate。
 - **进度只经公共入口**：课程区读进度走 progress 公共入口（`api` / `ui` / 只读快照 hook），禁止深引模块内部。
+- **复习直达入口（/?review=all|theory|generic，一次性启动令牌）**：每日计划 / 课程引导只用 query 表达意图，不写 store / persist；`/`（`JourneyHome`）经 `useDirectReviewOpen` 消费令牌后立即以 replace 移除 query 并把 `scope` 记入 React state，刷新不重弹；同路由再次导航重新消费；带 `location.state.reviewResume` 回源续航时令牌让位、不抢弹；关闭 / 完成后不留 query / state；`initialItems` 按 scope 以 `isTheoryReviewItem` 过滤（theory 仅理论，generic 仅通用，all 全部），空集不弹空复习窗而显示可关闭提示（`progress.directReview.*`）；`ReviewSession` 的 `initialItems=[]` 不得回退全量 store 队列。
 
 ---
 

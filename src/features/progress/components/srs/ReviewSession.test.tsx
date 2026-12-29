@@ -126,6 +126,23 @@ describe('ReviewSession 空态', () => {
     fireEvent.click(getByText('确认'));
     expect(onOpenChange).toHaveBeenCalledWith(false);
   });
+
+  it('显式空 initialItems 不回退 store 全量队列，仍展示空态', () => {
+    const storeItem = mcItem('store-fallback');
+    useProgressStore.setState({ reviewItems: [storeItem] });
+    const onOpenChange = vi.fn();
+
+    const { baseElement } = render(
+      <MemoryRouter initialEntries={['/review']}>
+        <ReviewSession open onOpenChange={onOpenChange} initialItems={[]} />
+      </MemoryRouter>,
+    );
+
+    // 前提：store 里确有今日到期题（旧逻辑 initialItems.length > 0 会回退到这里）
+    expect(getTodayReviewItems([storeItem])).toHaveLength(1);
+    expect(baseElement.textContent).toContain('今日复习已完成 ✓');
+    expect(baseElement.textContent).not.toContain('BTN 面对 UTG 开池，AKs 该如何行动？');
+  });
 });
 
 describe('ReviewSession 多选题模式', () => {

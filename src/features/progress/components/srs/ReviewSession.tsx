@@ -74,7 +74,7 @@ export default function ReviewSession({ open, onOpenChange, initialItems, resume
   const storeReviewItems = useProgressStore((s) => s.reviewItems);
 
   const liveItems = useMemo(() => {
-    if (initialItems && initialItems.length > 0) return initialItems;
+    if (initialItems) return initialItems;
     return getTodayReviewItems(storeReviewItems);
   }, [initialItems, storeReviewItems]);
   const liveItemsRef = useRef(liveItems);
