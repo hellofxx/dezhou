@@ -142,10 +142,45 @@ describe('TheoryChapterDone 掌握度反馈', () => {
     expect(text).not.toContain('本章已掌握');
   });
 
-  it('通过时重考为主 CTA，下一章 outline 降级但保持可点击', async () => {
+  it.each([60, 79])('通过（首考 %i 分）时下一章为主 CTA，重考金属次级并保持可点击', async (score) => {
     await mount({
-      result: { score: 79, correct: 4, total: 5 },
-      firstScore: 79,
+      result: { score, correct: 4, total: 5 },
+      firstScore: score,
+      nextChapter: NEXT_CHAPTER,
+      nextChapterUnlocked: true,
+    });
+    const retry = buttons().find((b) => (b.textContent ?? '').includes(i18n.t('theory.retryQuiz')));
+    const next = buttons().find((b) => (b.textContent ?? '').includes('下一章'));
+    expect(next).toBeDefined();
+    expect(next?.disabled).toBe(false);
+    expect(next?.className).toContain('btn-brass');
+    expect(retry).toBeDefined();
+    expect(retry?.disabled).toBe(false);
+    expect(retry?.className).toContain('btn-metal');
+    expect(retry?.className).not.toContain('btn-brass');
+    const labels = buttons().map((item) => item.textContent ?? '');
+    expect(labels.findIndex((text) => text.includes('下一章'))).toBeLessThan(
+      labels.findIndex((text) => text.includes(i18n.t('theory.retryQuiz'))),
+    );
+  });
+
+  it('通过但下一章未解锁时，重考升为主 CTA 且不伪造下一章按钮', async () => {
+    await mount({
+      result: { score: 70, correct: 4, total: 5 },
+      firstScore: 70,
+      nextChapter: NEXT_CHAPTER,
+      nextChapterUnlocked: false,
+    });
+    const retry = buttons().find((b) => (b.textContent ?? '').includes(i18n.t('theory.retryQuiz')));
+    expect(retry?.className).toContain('btn-brass');
+    expect(buttons().some((b) => (b.textContent ?? '').includes('下一章'))).toBe(false);
+    expect(container.textContent).toContain(NEXT_CHAPTER.title);
+  });
+
+  it('待复习（首考 59 分）时重考为主 CTA，下一章 outline 降级但仍可点击', async () => {
+    await mount({
+      result: { score: 59, correct: 3, total: 5 },
+      firstScore: 59,
       nextChapter: NEXT_CHAPTER,
       nextChapterUnlocked: true,
     });
@@ -156,6 +191,10 @@ describe('TheoryChapterDone 掌握度反馈', () => {
     expect(next?.disabled).toBe(false);
     expect(next?.className).not.toContain('btn-brass');
     expect(next?.className).toContain('border');
+    const labels = buttons().map((item) => item.textContent ?? '');
+    expect(labels.findIndex((text) => text.includes(i18n.t('theory.retryQuiz')))).toBeLessThan(
+      labels.findIndex((text) => text.includes('下一章')),
+    );
   });
 
   it('已掌握时下一章为主 CTA，重考降级', async () => {
@@ -169,6 +208,7 @@ describe('TheoryChapterDone 掌握度反馈', () => {
     const next = buttons().find((b) => (b.textContent ?? '').includes('下一章'));
     expect(next?.className).toContain('btn-brass');
     expect(retry?.className).not.toContain('btn-brass');
+    expect(retry?.className).not.toContain('btn-metal');
     expect(retry?.disabled).toBe(false);
   });
 
