@@ -46,6 +46,7 @@ export default function JourneyReviewSession({ todayReviewItems, sessionProps }:
     setDirectSessionOpen(scopedReviewItemsRef.current.length > 0);
   }, [directRequested]);
   const directEmptyHint = directRequested && !directSessionOpen && scopedReviewItems.length === 0;
+  const directSessionActive = directRequested && directSessionOpen;
 
   // 会话关闭（含完成总结页确认）后释放直达令牌；重新打开不由令牌驱动。
   const { onOpenChange: onResumeOpenChange } = sessionProps;
@@ -71,7 +72,7 @@ export default function JourneyReviewSession({ todayReviewItems, sessionProps }:
 
   return (
     <>
-      {directEmptyHint && (
+      {directEmptyHint && !sessionProps.open && (
         <div
           role="status"
           className="home-panel-surface flex items-center justify-between gap-3 rounded-md border border-[var(--walnut-border)] bg-[var(--felt)] px-4 py-3 mb-5"
@@ -89,9 +90,9 @@ export default function JourneyReviewSession({ todayReviewItems, sessionProps }:
       )}
       <ReviewSession
         {...sessionProps}
-        open={sessionProps.open || (directRequested && directSessionOpen)}
+        open={sessionProps.open || directSessionActive}
         onOpenChange={handleReviewOpenChange}
-        initialItems={scopedReviewItems}
+        initialItems={directSessionActive ? scopedReviewItems : undefined}
       />
     </>
   );

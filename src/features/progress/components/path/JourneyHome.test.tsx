@@ -444,6 +444,21 @@ describe('JourneyHome 直达复习令牌', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
+  it('理论 scope 空提示不污染普通开始复习：仍可打开通用到期题会话', () => {
+    seedStore([], { reviewItems: [GENERIC_DUE] });
+
+    renderHome(['/?review=theory']);
+    expect(screen.getByText('今日暂无可复习的题目')).not.toBeNull();
+    expect(screen.queryByRole('dialog')).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: /开始复习/ }));
+    const dialog = screen.getByRole('dialog');
+    expect(dialog.textContent).toContain('通用题面');
+    expect(dialog.textContent).toContain('1 / 1');
+    expect(dialog.textContent).not.toContain('理论题面');
+    expect(screen.queryByText('今日暂无可复习的题目')).toBeNull();
+  });
+
   it('关闭直达复习会话后不再重开，也不残留空到期提示', () => {
     seedStore([], { reviewItems: [THEORY_DUE] });
 

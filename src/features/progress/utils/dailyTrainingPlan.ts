@@ -9,6 +9,7 @@ import { getTodayReviewItems } from '@/shared/utils/spacedRepetition';
 import { sanitizeReviewLabel } from './sanitizeReviewLabel';
 import type { TrainingRecord } from '../types';
 import { getAcademyDataSource } from '@/shared/stores/academyDataSourceRegistry';
+import { isDebugUnlockActive } from '@/shared/stores/debugMode';
 import type { AcademyLessonMeta } from '@/shared/types/academyDataSource';
 import { resolveNextLessonId } from '@/shared/utils/courseNext';
 import { buildTheoryChapterRecommendation, buildTheoryReviewRecommendation, findNextTheoryChapter } from './theoryPlanRecommendations';
@@ -94,7 +95,7 @@ function findNextLesson(
   const source = getAcademyDataSource();
   if (!source) return null;
   const { stages, accessBranches } = source.getLearningStagesSnapshot();
-  const id = resolveNextLessonId({ stages, variant: source.getActiveVariant?.() ?? 'standard', completedLessons, branches: accessBranches, creditLevels: options?.creditLevels ?? [], basicsCompleted: options?.basicsCompleted ?? true });
+  const id = resolveNextLessonId({ stages, variant: source.getActiveVariant?.() ?? 'standard', completedLessons, branches: accessBranches, creditLevels: options?.creditLevels ?? [], basicsCompleted: options?.basicsCompleted ?? true, debugUnlocked: isDebugUnlockActive() });
   if (!id) return null;
   const meta = source.getLessonMeta(id);
   return { id, title: meta?.title ?? id, level: meta?.level ?? stages.find((stage) => stage.lessonIds.includes(id))?.level ?? 1 };

@@ -7,6 +7,7 @@ import type { ReviewItem } from '@/shared/utils/spacedRepetition';
 import { registerTheoryDataSource } from '@/shared/stores/theoryDataSourceRegistry';
 import type { TheoryChapterMeta, TheoryDataSource } from '@/shared/types/theoryDataSource';
 import { registerAcademyDataSource } from '@/shared/stores/academyDataSourceRegistry';
+import { useDebugModeStore } from '@/shared/stores/debugMode';
 import type { AcademyDataSource, AcademyLearningStagesSnapshot } from '@/shared/types/academyDataSource';
 
 /**
@@ -241,5 +242,15 @@ describe('理论卡 · 5 卡上限', () => {
     });
     expect(done).toBeNull();
     expect(findAcademyLesson(generateCrossModuleDailyPlan(allDone, [], [], 0))).toBeUndefined();
+  });
+
+  it('调试解锁开启时基础入门未完成仍出学院下一课卡（debug 旁路）', () => {
+    useDebugModeStore.getState().activateWithCode('1337');
+    try {
+      const card = findAcademyLesson(generateCrossModuleDailyPlan([], [], [], 0, { basicsCompleted: false }));
+      expect(card?.id).toBe('lesson-l1-basics');
+    } finally {
+      useDebugModeStore.getState().deactivate();
+    }
   });
 });
