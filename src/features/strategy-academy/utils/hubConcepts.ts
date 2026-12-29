@@ -28,25 +28,6 @@ export function buildConceptScores(
   return scores;
 }
 
-/** 段内最弱概念：首次分 < passing；未测不算弱项；同分保留 chapterIds 顺序靠前者。 */
-export function selectWeakConceptInStage(
-  chapterIds: readonly string[],
-  scores: Readonly<Record<string, number | undefined>>,
-  thresholds: MasteryThresholds = ACADEMY_MASTERY_THRESHOLDS,
-): string | undefined {
-  let weakest: string | undefined;
-  let weakestScore = Number.POSITIVE_INFINITY;
-  for (const id of chapterIds) {
-    const score = scores[id];
-    if (typeof score !== 'number' || score >= thresholds.passing) continue;
-    if (score < weakestScore) {
-      weakest = id;
-      weakestScore = score;
-    }
-  }
-  return weakest;
-}
-
 /** 段内下一未读概念（保持 chapterIds 顺序）。 */
 export function selectNextConceptInStage(
   chapterIds: readonly string[],

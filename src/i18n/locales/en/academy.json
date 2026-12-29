@@ -219,12 +219,7 @@
       },
       "reason": {
         "basics": "Start with a few basics lessons to build the foundation and unlock the course path.",
-        "reviewTheory": "{{count}} theory reviews are due today. Consolidate them before starting new content.",
-        "reviewGeneric": "{{count}} reviews are due today. Review them before starting new content.",
-        "weakConcept": "The first score for {{chapter}} was {{score}}, below the {{threshold}} mastery line. Re-read this chapter to strengthen what needs the most work.",
-        "weakConceptNoScore": "{{chapter}} could use another review. Re-read the chapter and revisit its key ideas.",
-        "weakLesson": "The first score for {{lesson}} was {{score}}, below the {{threshold}} mastery line. Practise it again and review the questions that went wrong.",
-        "weakLessonNoScore": "{{lesson}} could use another run. Revisit the reasoning and try again.",
+        "review": "{{theoryCount}} theory reviews and {{genericCount}} general reviews are due today. Finish these first, then continue with new content.",
         "nextLesson": "Start the next practice lesson. Read the explanation, do the exercise, then finish the lesson quiz.",
         "nextConcept": "Continue with this chapter to clarify the concept before returning to practice.",
         "preparePractice": "Read this chapter to prepare for the next practice lesson, {{lesson}}. Understanding the idea first makes each decision easier to follow.",
@@ -234,7 +229,7 @@
       "completion": {
         "label": "How to count this step as done",
         "basics": "Finish Basics.",
-        "review": "Complete this round of due reviews.",
+        "review": "Complete this round of due reviews (theory and general).",
         "chapter": "Read the chapter and finish its end-of-chapter quiz.",
         "lesson": "Read the lesson and finish its quiz."
       },

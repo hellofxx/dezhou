@@ -1,27 +1,17 @@
 /** 课程阶段可访问性的共享纯函数：strategy store 与 theory 推荐/完成页共用同一公式。 */
 import type { CourseAccessBranch } from '@/shared/types/academyDataSource';
 import type { PokerVariant } from '@/shared/types/elo';
+import type {
+  CourseAccessOptions,
+  CourseAccessProgress,
+  CourseAccessStage,
+} from '@/shared/types/courseRelationAccess';
 
-export interface CourseAccessStage {
-  id: string;
-  level: number;
-  prerequisiteStageIds?: readonly string[];
-  /** 课时级前置（lessonId → 需先完成的 lessonId 列表）；缺省视为无课时先修 */
-  lessonPrerequisites?: Readonly<Record<string, readonly string[]>>;
-  lessonIds: readonly string[];
-}
-
-export interface CourseAccessProgress {
-  basicsCompleted: boolean;
-  completedLessons: readonly string[];
-  creditLevels?: readonly string[];
-}
-
-export interface CourseAccessOptions {
-  debugUnlocked?: boolean;
-  /** 当前变体快照携带的独立分支；由数据源投影，不在 shared 读取学院目录 */
-  branches?: readonly CourseAccessBranch[];
-}
+export type {
+  CourseAccessOptions,
+  CourseAccessProgress,
+  CourseAccessStage,
+} from '@/shared/types/courseRelationAccess';
 
 /** 与既有 academyMeta.inferVariantFromLessonId 同口径（此处为 shared 底层实现）。 */
 export function inferLessonVariantFromId(lessonId: string): PokerVariant {

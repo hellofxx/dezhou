@@ -219,12 +219,7 @@
       },
       "reason": {
         "basics": "先用几节入门课补齐基础，之后的课程路径会自动解锁。",
-        "reviewTheory": "今天有 {{count}} 道理论复习到期。先巩固这些内容，再继续新课。",
-        "reviewGeneric": "今天有 {{count}} 道复习到期。先回顾一遍，再继续新课。",
-        "weakConcept": "「{{chapter}}」的首次成绩是 {{score}} 分，低于 {{threshold}} 分的掌握线。重读这一章，补上最需要巩固的地方。",
-        "weakConceptNoScore": "「{{chapter}}」还需要再巩固。先重读这一章，梳理关键概念。",
-        "weakLesson": "「{{lesson}}」的首次成绩是 {{score}} 分，低于 {{threshold}} 分的掌握线。再练一次并回看错题，会更容易接上后面的内容。",
-        "weakLessonNoScore": "「{{lesson}}」还需要再练一次。回看这一步的思路，再试一遍。",
+        "review": "今天有 {{theoryCount}} 道理论复习、{{genericCount}} 道通用复习到期。先清完这些到期题，再继续新课。",
         "nextLesson": "开始下一节实战课。读讲解、做练习，再完成课后小测。",
         "nextConcept": "接着读这一章，把概念弄清楚后再回到实战。",
         "preparePractice": "先读这一章，为下一节实战《{{lesson}}》做准备。了解原理后再去练，会更容易看懂每一步。",
@@ -234,7 +229,7 @@
       "completion": {
         "label": "怎样算完成这一小步",
         "basics": "完成基础入门。",
-        "review": "做完本轮到期复习。",
+        "review": "做完本轮到期复习（理论 + 通用）。",
         "chapter": "读完本章并完成章末小测。",
         "lesson": "读完本课并完成课后小测。"
       },

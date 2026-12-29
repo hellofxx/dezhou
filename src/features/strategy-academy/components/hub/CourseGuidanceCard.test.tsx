@@ -76,16 +76,16 @@ describe('CourseGuidanceCard 唯一学习任务', () => {
     expect(openMap.textContent).toContain('查看完整课程地图');
   });
 
-  it('主 CTA 携带来源任务卡（不带阶段序号，返回回任务视图而非展开地图），完成 / 复习类型使用同一 reason 的数值', () => {
+  it('主 CTA 携带来源任务卡（不带阶段序号，返回回任务视图而非展开地图），合并复习使用同一 reason 的两个数值', () => {
     const review = guidance({
-      kind: 'review', id: 'hub-review-theory', route: '/theory/review',
-      reason: { kind: 'reviewTheory', count: 7 }, completionKind: 'review', stageIndex: undefined, targetId: undefined,
+      kind: 'review', id: 'hub-review-all', route: '/?review=all',
+      reason: { kind: 'review', theoryCount: 7, genericCount: 2 }, completionKind: 'review', stageIndex: undefined, targetId: undefined,
     });
     const { container } = renderCard(review);
-    expect(container.textContent).toContain('7');
-    expect(container.textContent).toContain('今天有 7 道理论复习到期');
+    expect(container.textContent).toContain('今天有 7 道理论复习、2 道通用复习到期。');
+    expect(container.querySelector('[data-hub-action="next"]')!.getAttribute('href')).toBe('/?review=all');
     expect(container.querySelector('[data-hub-action="next"]')!.textContent).toContain('开始复习');
-    expect(container.textContent).toContain('做完本轮到期复习。');
+    expect(container.textContent).toMatch(/做完本轮.*到期复习/);
     cleanup();
 
     const stateView = render(
@@ -119,41 +119,6 @@ describe('CourseGuidanceCard 唯一学习任务', () => {
     expect(resolveCourseBack(parsed.state)).toEqual({ to: '/lesson', labelKey: 'nav.backToCourseHub' });
   });
 
-  it('弱概念 / 弱实战显示真实首考成绩与阈值；0 分也不能当成没有成绩', () => {
-    const weakConcept = guidance({
-      kind: 'concept', id: 'hub-concept-weak-t1-combinatorics', route: '/theory/chapter/t1-combinatorics',
-      reason: { kind: 'weakConcept', score: 0, threshold: 60 }, completionKind: 'chapter',
-      chapterId: 't1-combinatorics', targetId: 't1-combinatorics', stageIndex: 1,
-    });
-    const view = renderCard(weakConcept);
-    expect(view.container.textContent).toContain('组合计数与起手牌概率');
-    expect(view.container.textContent).not.toContain('{{chapter}}');
-    expect(view.container.textContent).toContain('首次成绩是 0 分');
-    expect(view.container.textContent).toContain('60 分');
-    expect(view.container.querySelector('[data-hub-action="next"]')!.getAttribute('href')).toBe('/theory/chapter/t1-combinatorics');
-    cleanup();
-
-    const weakLesson = guidance({
-      id: 'hub-weak-lesson-l1-basics', route: '/lesson/l1-basics',
-      reason: { kind: 'weakLesson', score: 35, threshold: 60 }, completionKind: 'lesson',
-    });
-    const second = renderCard(weakLesson);
-    expect(second.container.textContent).not.toContain('{{lesson}}');
-    expect(second.container.textContent).toContain(findLessonSummaryById('l1-basics')?.title ?? 'l1-basics');
-    expect(second.container.textContent).toContain('首次成绩是 35 分');
-    expect(second.container.textContent).toContain('60 分');
-    cleanup();
-
-    const noScore = renderCard(guidance({
-      id: 'hub-weak-lesson-l1-basics', reason: { kind: 'weakLesson', threshold: 60 },
-    }));
-    expect(noScore.container.textContent).toContain('还需要再练一次');
-    expect(noScore.container.textContent).not.toContain('undefined');
-    expect(noScore.container.textContent).not.toContain('NaN');
-    expect(noScore.container.textContent).not.toContain('低于 60');
-    expect(noScore.container.textContent).not.toContain('{{');
-  });
-
   it('先读建议与未读章理由使用同一主章与目标课，不出现薄弱诊断', () => {
     const lessonTitle = findLessonSummaryById('l1-basics')?.title ?? 'l1-basics';
     const item = guidance({
@@ -172,7 +137,7 @@ describe('CourseGuidanceCard 唯一学习任务', () => {
   it('下一章、通用复习与基础入门各有对应理由与单个 CTA', () => {
     const cases: [CourseGuidance, string][] = [
       [guidance({ kind: 'basics', id: 'hub-basics', route: '/academy/basics', reason: { kind: 'basics' }, completionKind: 'basics', stageIndex: undefined, targetId: undefined }), '开始基础入门'],
-      [guidance({ kind: 'review', id: 'hub-review-generic', route: '/', reason: { kind: 'reviewGeneric', count: 3 }, completionKind: 'review', stageIndex: undefined, targetId: undefined }), '开始复习'],
+      [guidance({ kind: 'review', id: 'hub-review-all', route: '/?review=all', reason: { kind: 'review', theoryCount: 0, genericCount: 3 }, completionKind: 'review', stageIndex: undefined, targetId: undefined }), '开始复习'],
       [guidance({ kind: 'concept', id: 'hub-concept-next-t1-combinatorics', route: '/theory/chapter/t1-combinatorics', reason: { kind: 'nextConcept' }, completionKind: 'chapter', chapterId: 't1-combinatorics', targetId: 't1-combinatorics' }), '学这一章'],
     ];
     for (const [item, cta] of cases) {

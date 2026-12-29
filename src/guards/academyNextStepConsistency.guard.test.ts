@@ -16,7 +16,6 @@ import { buildCourseGuidance } from '@/features/strategy-academy/utils/courseGui
 import { resolveTrackNextLesson } from '@/features/strategy-academy/utils/trackMeta';
 import { getLessonRelations, selectPrimaryAnchor } from '@/shared/utils/courseRelationGraph';
 import { getAccessibleLessonIds } from '@/shared/utils/courseRelationAccess';
-import { ACADEMY_MASTERY_THRESHOLDS } from '@/features/strategy-academy/utils/academyMastery';
 import type { LessonAttemptRecord } from '@/features/strategy-academy/types';
 import {
   getCoreChaptersOfLevel,
@@ -73,7 +72,7 @@ interface GuardState {
   creditLevels?: string[];
   lessonAttempts?: Record<string, LessonAttemptRecord>;
   quizScores?: Record<string, number>;
-  conceptScores?: Record<string, number>;
+  completedUnits?: Readonly<Record<string, number | readonly unknown[] | undefined>>;
 }
 
 function attemptRecord(firstScore: number): LessonAttemptRecord {
@@ -105,14 +104,14 @@ const STATE_CASES: GuardState[] = [
   { basicsCompleted: true, completedLessons: ['l1-basics'] },
   // L2 部分完成：l2-3bet-basics 未完成时，依赖它的 l2-4bet-strategy / l2-squeeze 仍不可访问。
   { basicsCompleted: true, completedLessons: [...completedForLevelIds(['l1']), 'l2-raise-sizing'] },
-  // 已有 lessonAttempts（低首考）但未完成：合法落到 weakLesson，而非 preparePractice。
+  // 已有 lessonAttempts（低首考）但未完成：属于练习证据，直接 practice nextLesson，而非 preparePractice。
   { basicsCompleted: true, completedLessons: [], lessonAttempts: { 'l1-basics': attemptRecord(40) } },
-  // 只有 quizScores 记录未完成：同样属于练习证据。
-  { basicsCompleted: true, completedLessons: [], quizScores: { 'l1-basics': 40 } },
-  // 已完成但首考低分：不再被 weakLesson 重复推荐（交给复习承接）。
+  // 只有 practice 小测分记录未完成：同样属于练习证据。
+  { basicsCompleted: true, completedLessons: [], quizScores: { 'practice-l1-basics': 40 } },
+  // 已完成但首考低分：仍按已完成跳过，不再重复推荐（交给复习承接）。
   { basicsCompleted: true, completedLessons: ['l1-basics'], lessonAttempts: { 'l1-basics': attemptRecord(30) } },
-  // 已完成概念章即使低分也不再 weakConcept；未完成时可 weakConcept。
-  { basicsCompleted: true, completedLessons: [], conceptScores: { 't1-combinatorics': 30 } },
+  // 已完成单元数同样属于练习证据（数组按长度、数字按有限正值计）。
+  { basicsCompleted: true, completedLessons: [], completedUnits: { 'l1-basics': 2 } },
   // 下一课已有练习证据：即使存在可访问未完成 prerequisite 主章，也直接 practice nextLesson。
   { basicsCompleted: true, completedLessons: ['l1-basics'], lessonAttempts: { 'l1-position': attemptRecord(80) } },
 ];
@@ -145,8 +144,6 @@ describe('课程下一步与枢纽一致性守卫', () => {
     const stages = buildLearningStages(standardLevels).stages;
     const seen = {
       preparePractice: 0,
-      weakLesson: 0,
-      weakConcept: 0,
       nextConcept: 0,
       evidenceNextLesson: 0,
     };
@@ -183,20 +180,12 @@ describe('课程下一步与枢纽一致性守卫', () => {
 
         const lessonAttempts = state.lessonAttempts ?? {};
         const quizScores = state.quizScores ?? {};
-        const conceptScores = state.conceptScores ?? {};
-        const lessonScores: Record<string, number | undefined> = {};
-        for (const stage of stages) {
-          for (const id of stage.lessonIds) {
-            lessonScores[id] = lessonAttempts[id]?.firstScore ?? quizScores[id];
-          }
-        }
+        const completedUnits = state.completedUnits ?? {};
         const guidanceInput = {
           stages: hubStages,
           variant: 'standard' as const,
           completedLessons: state.completedLessons,
           completedChapters,
-          conceptScores,
-          lessonScores,
           dueReviewCounts: { theory: 0, generic: 0 },
           theoryReady: true,
           basicsCompleted: state.basicsCompleted,
@@ -204,6 +193,7 @@ describe('课程下一步与枢纽一致性守卫', () => {
           accessibleLessonIds,
           lessonAttempts,
           quizScores,
+          completedUnits,
         };
         const action = buildCourseGuidance(guidanceInput);
         // 确定性：同一份快照重复读取必须得到完全相同的任务。
@@ -231,15 +221,16 @@ describe('课程下一步与枢纽一致性守卫', () => {
           expect(accessibleLessonIds.has(action.targetId)).toBe(true);
           expect(state.completedLessons).not.toContain(action.targetId);
           expect(hubStages.some((stage) => stage.nonExemptLessonIds.includes(action.targetId!))).toBe(true);
-          if (action.reason.kind === 'weakLesson') {
-            expect(lessonScores[action.targetId]).toBeLessThan(ACADEMY_MASTERY_THRESHOLDS.passing);
-            seen.weakLesson += 1;
-          }
           if (action.reason.kind === 'nextLesson') {
+            const units = completedUnits[action.targetId];
+            const unitCount = Array.isArray(units)
+              ? units.length
+              : typeof units === 'number' && Number.isFinite(units) && units > 0 ? units : 0;
             const hasEvidence =
               state.completedLessons.includes(action.targetId) ||
               lessonAttempts[action.targetId] !== undefined ||
-              quizScores[action.targetId] !== undefined;
+              quizScores[`practice-${action.targetId}`] !== undefined ||
+              unitCount > 0;
             const read = getLessonRelations('standard', action.targetId);
             const primary = read.status === 'ok' ? selectPrimaryAnchor(read.items) : undefined;
             const hasOpenPrereqAnchor =
@@ -251,14 +242,6 @@ describe('课程下一步与枢纽一致性守卫', () => {
             }
             if (hasEvidence) seen.evidenceNextLesson += 1;
           }
-        }
-        if (action.reason.kind === 'weakConcept') {
-          expect(action.targetId).toBeDefined();
-          if (action.targetId) {
-            expect(completedChapters).not.toContain(action.targetId);
-            expect(accessible.has(action.targetId)).toBe(true);
-          }
-          seen.weakConcept += 1;
         }
         if (action.reason.kind === 'nextConcept') {
           expect(action.targetId).toBeDefined();
@@ -279,15 +262,14 @@ describe('课程下一步与枢纽一致性守卫', () => {
           expect(state.completedLessons).not.toContain(lessonId);
           expect(accessibleLessonIds.has(lessonId)).toBe(true);
           expect(lessonAttempts[lessonId]).toBeUndefined();
-          expect(quizScores[lessonId]).toBeUndefined();
+          expect(quizScores[`practice-${lessonId}`]).toBeUndefined();
+          expect(completedUnits[lessonId]).toBeUndefined();
           expect(action.route).toBe(`/theory/chapter/${chapterId}`);
           seen.preparePractice += 1;
         }
       }
     }
     expect(seen.preparePractice).toBeGreaterThan(0);
-    expect(seen.weakLesson).toBeGreaterThan(0);
-    expect(seen.weakConcept).toBeGreaterThan(0);
     expect(seen.nextConcept).toBeGreaterThan(0);
     expect(seen.evidenceNextLesson).toBeGreaterThan(0);
   });

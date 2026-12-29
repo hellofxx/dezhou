@@ -27,6 +27,8 @@ export default function CourseMasteryDualCard({ strategy, theory }: CourseMaster
     untested: t('academy.mastery.untested'),
     total: t('academy.mastery.total'),
   };
+  /** 可见 CTA 文案必须带课名/章名（课名不只放 aria-label）；弱项链接仅为次级巩固入口。 */
+  const weakestCta = (label: string): string => `${t('academy.mastery.weakestCta')} · ${label}`;
   const scoreDetail = (scores?: { first?: number; latest?: number; best?: number }): string | undefined => {
     if (!scores || typeof scores.first !== 'number') return undefined;
     return t('academy.mastery.scoreDetail', {
@@ -48,7 +50,7 @@ export default function CourseMasteryDualCard({ strategy, theory }: CourseMaster
             ? {
                 label: strategy.weakestTitle ?? strategy.weakestId,
                 route: `/lesson/${strategy.weakestId}`,
-                ctaLabel: t('academy.mastery.weakestCta'),
+                ctaLabel: weakestCta(strategy.weakestTitle ?? strategy.weakestId),
                 detail: scoreDetail(strategy.weakestScores),
                 onNavigate: navigate,
               }
@@ -66,7 +68,7 @@ export default function CourseMasteryDualCard({ strategy, theory }: CourseMaster
               ? {
                   label: theory.weakestTitle ?? theory.weakestId,
                   route: `/theory/chapter/${theory.weakestId}`,
-                  ctaLabel: t('academy.mastery.weakestCta'),
+                  ctaLabel: weakestCta(theory.weakestTitle ?? theory.weakestId),
                   detail: scoreDetail(theory.weakestScores),
                   onNavigate: navigate,
                 }

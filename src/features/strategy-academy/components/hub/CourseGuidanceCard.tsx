@@ -66,7 +66,7 @@ export default function CourseGuidanceCard({ guidance, onOpenMap, relationNotice
               })}
             </p>
             <p className="mt-2 text-sm leading-relaxed text-[var(--ivory-dim)]">
-              {reasonText(t, reason, guidance)}
+              {reasonText(t, reason)}
             </p>
             {relationNotice ? (
               <p className="mt-1 text-xs text-[var(--ivory-muted)]" data-hub-relation-notice>
@@ -127,27 +127,15 @@ export default function CourseGuidanceCard({ guidance, onOpenMap, relationNotice
 type Translate = (key: string, options?: Record<string, unknown>) => string;
 
 /** 推荐理由只消费 guidance.reason；数字与阈值来自同一对象。 */
-function reasonText(t: Translate, reason: CourseGuidanceReason, guidance: CourseGuidance): string {
-  const chapterId = guidance.chapterId;
-  const chapter = chapterId
-    ? t(`theory.chapterTitle.${chapterId}`, { defaultValue: chapterId })
-    : '';
-  const lessonId = guidance.targetId;
-  const lesson = lessonId
-    ? t(`academy.lessonTitle.${lessonId}`, { defaultValue: findLessonSummaryById(lessonId)?.title ?? lessonId })
-    : '';
+function reasonText(t: Translate, reason: CourseGuidanceReason): string {
   switch (reason.kind) {
     case 'basics': return t('academy.courseHub.guidance.reason.basics');
-    case 'reviewTheory': return t('academy.courseHub.guidance.reason.reviewTheory', { count: reason.count ?? 0 });
-    case 'reviewGeneric': return t('academy.courseHub.guidance.reason.reviewGeneric', { count: reason.count ?? 0 });
-    case 'weakConcept':
-      return typeof reason.score === 'number' && Number.isFinite(reason.score)
-        ? t('academy.courseHub.guidance.reason.weakConcept', { chapter, score: reason.score, threshold: reason.threshold })
-        : t('academy.courseHub.guidance.reason.weakConceptNoScore', { chapter });
-    case 'weakLesson':
-      return typeof reason.score === 'number' && Number.isFinite(reason.score)
-        ? t('academy.courseHub.guidance.reason.weakLesson', { lesson, score: reason.score, threshold: reason.threshold })
-        : t('academy.courseHub.guidance.reason.weakLessonNoScore', { lesson });
+    case 'review':
+      return t('academy.courseHub.guidance.reason.review', {
+        theoryCount: reason.theoryCount,
+        genericCount: reason.genericCount,
+        defaultValue: `今天有 ${reason.theoryCount} 道理论复习、${reason.genericCount} 道通用复习到期。先清完这些到期题，再继续新课。`,
+      });
     case 'nextLesson': return t('academy.courseHub.guidance.reason.nextLesson');
     case 'nextConcept': return t('academy.courseHub.guidance.reason.nextConcept');
     case 'preparePractice':

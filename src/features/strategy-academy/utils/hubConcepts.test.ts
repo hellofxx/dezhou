@@ -3,20 +3,10 @@ import type { TheoryLearningSnapshot } from '@/shared/types/theoryDataSource';
 import {
   buildConceptScores,
   selectNextConceptInStage,
-  selectWeakConceptInStage,
   stageConceptCounts,
 } from './hubConcepts';
 
 describe('hubConcepts', () => {
-  it('弱项只取已测且低于 passing 的最低分，同分保留顺序', () => {
-    expect(selectWeakConceptInStage([], {})).toBeUndefined();
-    expect(selectWeakConceptInStage(['a', 'b'], {})).toBeUndefined();
-    expect(selectWeakConceptInStage(['a', 'b'], { a: 45, b: 90 })).toBe('a');
-    expect(selectWeakConceptInStage(['a', 'b'], { a: 45, b: 30 })).toBe('b');
-    expect(selectWeakConceptInStage(['a', 'b'], { a: 45, b: 45 })).toBe('a');
-    expect(selectWeakConceptInStage(['a'], { a: 60 })).toBeUndefined();
-  });
-
   it('下一概念跳过已读章节', () => {
     expect(selectNextConceptInStage(['a', 'b'], [])).toBe('a');
     expect(selectNextConceptInStage(['a', 'b'], ['a'])).toBe('b');

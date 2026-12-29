@@ -12,8 +12,8 @@ import { getTheoryDataSource } from '@/shared/stores/theoryDataSourceRegistry';
 import type { TheoryChapterMeta } from '@/shared/types/theoryDataSource';
 import type { TheoryChapterRecommendation, TheoryReviewRecommendation } from './dailyTrainingPlan';
 
-/** 理论复习页路由（理论 SRS 项专用；通用复习卡跳学院页 /academy，理论题不得复用） */
-export const THEORY_REVIEW_ROUTE = '/theory/review';
+/** 理论复习直达令牌（理论 SRS 项专用；通用复习卡走 /?review=generic，理论题不得复用） */
+export const THEORY_REVIEW_ROUTE = '/?review=theory';
 
 /** 目录层时长缺失（estimatedMinutes = 0）时的兜底阅读时长 */
 const FALLBACK_CHAPTER_MINUTES = 10;

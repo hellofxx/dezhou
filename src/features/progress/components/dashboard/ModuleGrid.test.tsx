@@ -26,7 +26,8 @@ import type { ReviewItem } from '@/shared/utils/spacedRepetition';
 
 function LocationProbe() {
   const location = useLocation();
-  return <div data-probe>{location.pathname}</div>;
+  // 直达复习等推荐路由携带 query 令牌（/?review=generic），探针必须连 search 一起比较
+  return <div data-probe>{location.pathname}{location.search}</div>;
 }
 
 /**

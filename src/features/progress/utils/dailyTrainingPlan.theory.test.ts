@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { generateCrossModuleDailyPlan } from './dailyTrainingPlan';
-import type { DailyRecommendation, ReviewRecommendation, TheoryReviewRecommendation } from './dailyTrainingPlan';
+import type { AcademyLessonRecommendation, DailyRecommendation, ReviewRecommendation, TheoryReviewRecommendation } from './dailyTrainingPlan';
+import { resolveNextLessonId } from '@/shared/utils/courseNext';
 import { createReviewItem, toLocalDateString } from '@/shared/utils/spacedRepetition';
 import type { ReviewItem } from '@/shared/utils/spacedRepetition';
 import { registerTheoryDataSource } from '@/shared/stores/theoryDataSourceRegistry';
@@ -12,7 +13,7 @@ import type { AcademyDataSource, AcademyLearningStagesSnapshot } from '@/shared/
  * 理论学院卡片（theory-review / theory-chapter）接入每日训练计划的守卫。
  *
  * 结论先行：
- * - 到期理论复习项必须从通用 review 卡剔除，独立成 theory-review 卡（路由 /theory/review），
+ * - 到期理论复习项必须从通用 review 卡剔除，独立成 theory-review 卡（路由 /?review=theory），
  *   否则同一批理论题会被两张卡重复推荐，且通用卡把理论题带到 /academy 死路。
  * - 下一章卡（theory-chapter）只在「今日无理论复习」时出现，元数据全部来自
  *   theoryDataSourceRegistry（progress 禁止 import theory-academy）。
@@ -20,8 +21,24 @@ import type { AcademyDataSource, AcademyLearningStagesSnapshot } from '@/shared/
  *   第一组断言冷启动（未注册）行为，之后的组才注册夹具。
  */
 
-/** 学习段快照夹具：契约要求稳定引用，故模块级常量复用 */
-const EMPTY_STAGES: AcademyLearningStagesSnapshot = { stages: [] };
+/** 学习段快照夹具：契约要求稳定引用，故模块级常量复用（与 shared resolveNextLessonId 交叉断言） */
+const ACADEMY_STAGES: AcademyLearningStagesSnapshot = {
+  stages: [
+    {
+      id: 'l1', level: 1, title: '基础入门', description: '', icon: 'sprout', unlockRequirement: '',
+      prerequisiteStageIds: [], lessonIds: ['l1-basics', 'l1-position'], theoryChapterIds: [],
+    },
+    {
+      id: 'l2', level: 2, title: '翻前策略', description: '', icon: 'trendingUp', unlockRequirement: '',
+      prerequisiteStageIds: ['l1'], lessonIds: ['l2-raise-sizing'], theoryChapterIds: [],
+    },
+  ],
+};
+
+const LESSON_META: Record<string, { id: string; title: string; level: number }> = {
+  'l1-basics': { id: 'l1-basics', title: '基础课', level: 1 },
+  'l2-raise-sizing': { id: 'l2-raise-sizing', title: '翻前课', level: 2 },
+};
 
 const CHAPTER: TheoryChapterMeta = {
   chapterId: 'fixture-chapter-a',
@@ -102,10 +119,10 @@ describe('理论卡 · 数据源注册后', () => {
     registerTheoryDataSource(theorySource());
   });
 
-  it('到期理论复习项独立成卡：路由 /theory/review、reason=theoryReview、估算时长按条数累计', () => {
+  it('到期理论复习项独立成卡：路由 /?review=theory、reason=theoryReview、估算时长按条数累计', () => {
     const plan = generateCrossModuleDailyPlan([], [], ['q1', 'q2', 'q3'].map(theoryItem), 0);
     const theoryReview = findTheoryReview(plan);
-    expect(theoryReview?.route).toBe('/theory/review');
+    expect(theoryReview?.route).toBe('/?review=theory');
     expect(theoryReview?.reason).toBe('theoryReview');
     expect(theoryReview?.estimatedTime).toBe('9 min');
     expect(theoryReview?.priority).toBe('high');
@@ -119,7 +136,7 @@ describe('理论卡 · 数据源注册后', () => {
 
     const generic = findReview(plan);
     expect(generic?.titleParams).toEqual({ count: 2 });
-    expect(generic?.route).toBe('/lesson');
+    expect(generic?.route).toBe('/?review=generic');
     expect(generic?.itemLabels).toEqual(['Lesson g1', 'Lesson g2']);
 
     const theory = findTheoryReview(plan);
@@ -149,12 +166,13 @@ describe('理论卡 · 数据源注册后', () => {
 describe('理论卡 · 5 卡上限', () => {
   beforeAll(() => {
     // 学院课程源仅在「上限」组注册，避免污染前面的用例
+    // 下一课解析已委托 shared resolveNextLessonId：findNextLesson 不再被 progress 消费
     const academySource: AcademyDataSource = {
-      findNextLesson: () => ({ id: 'fixture-lesson', title: '基础课', level: 1 }),
-      getLessonMeta: () => undefined,
+      findNextLesson: () => null,
+      getLessonMeta: (id) => LESSON_META[id],
       getAcademyProgressSnapshot: () => ({ completedLessons: [] }),
       getLessonAttemptsSnapshot: () => ({}),
-      getLearningStagesSnapshot: () => EMPTY_STAGES,
+      getLearningStagesSnapshot: () => ACADEMY_STAGES,
       subscribe: () => () => {},
     };
     registerAcademyDataSource(academySource);
@@ -167,5 +185,61 @@ describe('理论卡 · 5 卡上限', () => {
     expect(byType(plan, 'theory-review')).toHaveLength(1);
     // 排序后高优先级在前
     expect(plan[0]?.priority).toBe('high');
+  });
+
+  const findAcademyLesson = (plan: DailyRecommendation[]): AcademyLessonRecommendation | undefined =>
+    plan.find((rec): rec is AcademyLessonRecommendation => rec.type === 'academy-lesson');
+
+  it('学院下一课卡与共享 resolveNextLessonId 交叉断言：未完成时两处解析同一 lessonId', () => {
+    const expected = resolveNextLessonId({
+      stages: ACADEMY_STAGES.stages, variant: 'standard', completedLessons: [], creditLevels: [], basicsCompleted: true,
+    });
+    expect(expected).toBe('l1-basics');
+    const card = findAcademyLesson(generateCrossModuleDailyPlan([], [], [], 0));
+    expect(card?.id).toBe(`lesson-${expected}`);
+    expect(card?.route).toBe(`/lesson/${expected}`);
+    expect(card?.title).toBe(`academy.lessonTitle.${expected}`);
+    expect(card?.titleParams).toEqual({ title: '基础课' });
+    expect(card?.descParams).toEqual({ level: 1 });
+    expect(card?.reason).toBe('nextLesson');
+  });
+
+  it('完成当前课后两处同步步进到下一课', () => {
+    const completed = ['l1-basics'];
+    const expected = resolveNextLessonId({
+      stages: ACADEMY_STAGES.stages, variant: 'standard', completedLessons: completed, creditLevels: [], basicsCompleted: true,
+    });
+    expect(expected).toBe('l1-position');
+    const card = findAcademyLesson(generateCrossModuleDailyPlan(completed, [], [], 0));
+    expect(card?.id).toBe('lesson-l1-position');
+    expect(card?.route).toBe('/lesson/l1-position');
+  });
+
+  it('免修 L1 后两处同步跳往 L2，并回填元数据 level', () => {
+    const gate = { creditLevels: ['l1'], basicsCompleted: true };
+    const expected = resolveNextLessonId({
+      stages: ACADEMY_STAGES.stages, variant: 'standard', completedLessons: [], creditLevels: gate.creditLevels, basicsCompleted: gate.basicsCompleted,
+    });
+    expect(expected).toBe('l2-raise-sizing');
+    const card = findAcademyLesson(generateCrossModuleDailyPlan([], [], [], 0, gate));
+    expect(card?.id).toBe('lesson-l2-raise-sizing');
+    expect(card?.route).toBe('/lesson/l2-raise-sizing');
+    expect(card?.titleParams).toEqual({ title: '翻前课' });
+    expect(card?.descParams).toEqual({ level: 2 });
+  });
+
+  it('基础入门未完成或全部完成时两处一致不出学院下一课卡', () => {
+    const locked = resolveNextLessonId({
+      stages: ACADEMY_STAGES.stages, variant: 'standard', completedLessons: [], creditLevels: [], basicsCompleted: false,
+    });
+    expect(locked).toBeNull();
+    expect(findAcademyLesson(generateCrossModuleDailyPlan([], [], [], 0, { basicsCompleted: false }))).toBeUndefined();
+
+    const allDone = ['l1-basics', 'l1-position', 'l2-raise-sizing'];
+    const done = resolveNextLessonId({
+      stages: ACADEMY_STAGES.stages, variant: 'standard', completedLessons: allDone, creditLevels: [], basicsCompleted: true,
+    });
+    expect(done).toBeNull();
+    expect(findAcademyLesson(generateCrossModuleDailyPlan(allDone, [], [], 0))).toBeUndefined();
   });
 });

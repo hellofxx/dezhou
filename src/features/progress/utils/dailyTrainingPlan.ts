@@ -10,6 +10,7 @@ import { sanitizeReviewLabel } from './sanitizeReviewLabel';
 import type { TrainingRecord } from '../types';
 import { getAcademyDataSource } from '@/shared/stores/academyDataSourceRegistry';
 import type { AcademyLessonMeta } from '@/shared/types/academyDataSource';
+import { resolveNextLessonId } from '@/shared/utils/courseNext';
 import { buildTheoryChapterRecommendation, buildTheoryReviewRecommendation, findNextTheoryChapter } from './theoryPlanRecommendations';
 import { isTheoryReviewItem } from '@/shared/utils/academySrs';
 import { MODULE_PRACTICE_ROUTES } from './moduleRoutes';
@@ -43,11 +44,7 @@ export interface ReviewRecommendation extends BaseRecommendation {
   itemLabels: string[];
 }
 
-/**
- * 今日到期理论复习推荐（理论 SRS 项独立成卡）。
- * 与通用 review 卡互斥切分：理论项归本卡（路由 /theory/review），
- * 通用 review 卡只保留非理论项（路由 /academy），避免同一批题被两张卡重复推荐。
- */
+/** 今日到期理论复习推荐（理论 SRS 项独立成卡；与通用 review 卡互斥切分，避免同一批题被两张卡重复推荐）。 */
 export interface TheoryReviewRecommendation extends BaseRecommendation {
   type: 'theory-review';
   descParams: { count: number };
@@ -89,14 +86,18 @@ export type DailyRecommendation =
   | QuizPracticeRecommendation
   | GtoPracticeRecommendation;
 
-/**
- * 找到下一个未完成的课程（经学院数据源查询，依赖倒置）
- */
+/** 找到下一个未完成的课程（经学院数据源取快照，步进委托 shared resolveNextLessonId） */
 function findNextLesson(
   completedLessons: readonly string[],
   options?: { creditLevels?: readonly string[]; basicsCompleted?: boolean },
 ): AcademyLessonMeta | null {
-  return getAcademyDataSource()?.findNextLesson(completedLessons, options) ?? null;
+  const source = getAcademyDataSource();
+  if (!source) return null;
+  const { stages, accessBranches } = source.getLearningStagesSnapshot();
+  const id = resolveNextLessonId({ stages, variant: source.getActiveVariant?.() ?? 'standard', completedLessons, branches: accessBranches, creditLevels: options?.creditLevels ?? [], basicsCompleted: options?.basicsCompleted ?? true });
+  if (!id) return null;
+  const meta = source.getLessonMeta(id);
+  return { id, title: meta?.title ?? id, level: meta?.level ?? stages.find((stage) => stage.lessonIds.includes(id))?.level ?? 1 };
 }
 
 /**
@@ -107,8 +108,7 @@ function findNextLesson(
  * 由 srs 组件按需补加载（useEnsureReviewSourceI18n）。若在生成端翻译，冷启动首帧会把
  * key 字面量固化进 memo，包注入后也不会重算。故这里只透传 label，翻译留给渲染端逐条 t()。
  *
- * 理论卡（theory-review / theory-chapter）的章节元数据来自 theoryDataSourceRegistry；
- * 数据源晚注册（懒加载）时首次调用取不到，由 useTheoryPlanRevision 的版本号触发重算补齐。
+ * 理论卡（theory-review / theory-chapter）元数据来自 theoryDataSourceRegistry；数据源晚注册时由 useTheoryPlanRevision 版本号触发重算补齐。
  */
 export function generateCrossModuleDailyPlan(
   completedLessons: readonly string[],
@@ -147,8 +147,8 @@ export function generateCrossModuleDailyPlan(
         : { items: reviewLabels.join('、') },
       // 逐条 label（多为 i18n key）：渲染端 t() 后再拼接，见 ReviewRecommendation.itemLabels
       itemLabels: reviewLabels,
-      // 通用复习卡只承载非理论项 → 课程主线；理论项见下方 theory-review 卡（/theory/review）
-      route: '/lesson',
+      // 通用复习卡只承载非理论项 → 直达复习会话通用档；理论项见下方 theory-review 卡（/?review=theory）
+      route: '/?review=generic',
       priority: 'high',
       estimatedTime: `${Math.min(genericReviews.length * 3, 15)} min`,
       reason: 'review',
