@@ -9,6 +9,8 @@ import { getTodayReviewItems } from '@/features/progress';
 import { isTheoryReviewItem } from '@/shared/utils/academySrs';
 import type { CourseAccessBranch } from '@/shared/types/academyDataSource';
 import { getAccessibleLessonIds } from '@/shared/utils/courseRelationAccess';
+import { resolveNextLessonId } from '@/shared/utils/courseNext';
+import { journeyGroupIndex } from '@/shared/utils/academyJourneyGroups';
 import { ACADEMY_MASTERY_THRESHOLDS, summarizeMastery } from '../utils/academyMastery';
 import { pickWeakestByLatest } from '../utils/courseHubScores';
 import { findLessonSummaryById } from '../utils/academyMeta';
@@ -53,9 +55,26 @@ export function useCourseHubModel({
   const theoryKnown = theorySnapshot !== undefined;
   const completedChapters = theorySnapshot?.completedChapters ?? [];
   const localBranch = useMemo(
-    () => buildLocalBranchSummary({ completedLessons, debugUnlocked }),
-    [completedLessons, debugUnlocked],
+    () => buildLocalBranchSummary({ completedLessons, debugUnlocked, variant: activeVariant }),
+    [completedLessons, debugUnlocked, activeVariant],
   );
+  const nextLessonId = useMemo(
+    () =>
+      resolveNextLessonId({
+        stages,
+        variant: activeVariant,
+        completedLessons,
+        creditLevels,
+        basicsCompleted,
+        debugUnlocked,
+        branches: accessBranches,
+      }),
+    [stages, accessBranches, basicsCompleted, completedLessons, creditLevels, activeVariant, debugUnlocked],
+  );
+  const preferredStageId = useMemo(() => {
+    const owner = stages.find((stage) => nextLessonId !== null && stage.lessonIds.includes(nextLessonId));
+    return owner ? `journey-stage-${journeyGroupIndex(owner.level) + 1}` : undefined;
+  }, [stages, nextLessonId]);
   const catalog = useMemo(
     () => getTheoryDataSource()?.getChapterCatalog?.(activeVariant) ?? [],
     [activeVariant, theorySnapshot],
@@ -81,6 +100,7 @@ export function useCourseHubModel({
         theoryKnown,
         creditLevels,
         accessibleChapterIds,
+        preferredStageId,
       }),
     [
       stages,
@@ -92,6 +112,7 @@ export function useCourseHubModel({
       theoryKnown,
       creditLevels,
       accessibleChapterIds,
+      preferredStageId,
     ],
   );
   const completedLessonSet = useMemo(() => new Set(completedLessons), [completedLessons]);
@@ -269,6 +290,8 @@ export function useCourseHubModel({
   }, [hubStages, activeVariant]);
   return {
     localBranch,
+    nextLessonId,
+    preferredStageId,
     summary,
     currentStage,
     hubStages,

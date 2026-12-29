@@ -176,7 +176,7 @@
     },
     "basics": {
       "title": "Required Basics",
-      "hint": "Foundational chapters, always visible; read them before starting this stage's practice"
+      "hint": "Foundational chapters; read them before starting this stage's practice"
     },
     "supplemental": {
       "title": "Supplemental reading"
@@ -193,6 +193,7 @@
     "status": {
       "locked": "Locked",
       "current": "In progress",
+      "unlocked": "Unlocked",
       "done": "Done",
       "exempt": "Exempted"
     },

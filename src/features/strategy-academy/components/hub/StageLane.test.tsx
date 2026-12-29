@@ -29,13 +29,14 @@ function LaneLocationProbe() {
 interface LaneOptions {
   mode: 'theory' | 'practice';
   ids: string[];
+  doneIds?: ReadonlySet<string>;
   variant?: PokerVariant;
   chapterLabels?: Record<string, string>;
   lessonLabels?: Record<string, string>;
   accessibleChapterIds?: ReadonlySet<string>;
   accessibleLessonIds?: ReadonlySet<string>;
   lockedIds?: ReadonlySet<string>;
-  nextId?: string;
+  nextLessonId?: string;
 }
 
 function mountLane(options: LaneOptions) {
@@ -53,7 +54,7 @@ function mountLane(options: LaneOptions) {
           step="01"
           icon={<span aria-hidden="true" />}
           ids={options.ids}
-          doneIds={new Set()}
+          doneIds={options.doneIds ?? new Set()}
           chapterLabels={options.chapterLabels ?? {}}
           lessonLabels={options.lessonLabels ?? {}}
           emptyText="暂无可学内容"
@@ -63,7 +64,7 @@ function mountLane(options: LaneOptions) {
           lockedIds={options.lockedIds}
           accessibleChapterIds={options.accessibleChapterIds}
           accessibleLessonIds={options.accessibleLessonIds}
-          nextId={options.nextId}
+          nextLessonId={options.nextLessonId}
         />
       </MemoryRouter>,
     );
@@ -99,6 +100,10 @@ describe('StageLane 关系出口遵守可访问性', () => {
     const notes = [...lane.querySelectorAll('[role="note"][aria-disabled="true"]')];
     expect(notes.length).toBe(2);
     expect(notes.every((note) => note.getAttribute('title') === i18n.t('academy.relation.unlockHint'))).toBe(true);
+    expect(notes.every((note) => {
+      const describedBy = note.getAttribute('aria-describedby');
+      return Boolean(describedBy) && (container!.querySelector(`#${describedBy}`)?.textContent ?? '').includes(i18n.t('academy.relation.unlockHint'));
+    })).toBe(true);
     expect(lane.textContent).toContain('德州扑克规则与牌型');
     expect(lane.textContent).not.toContain('读完后可练');
   });
@@ -206,7 +211,7 @@ describe('StageLane 关系出口遵守可访问性', () => {
       mode: 'theory',
       ids: ['t1-combinatorics'],
       accessibleLessonIds: new Set(['l1-basics']),
-      nextId: 't1-combinatorics',
+      nextLessonId: 't1-combinatorics',
     });
     const lane = container!.querySelector('[data-hub-lane]')!;
     const chip = lane.querySelector<HTMLElement>('[data-node-status]');
@@ -218,5 +223,106 @@ describe('StageLane 关系出口遵守可访问性', () => {
     expect(link!.getAttribute('aria-current')).toBe('step');
     // 章节入口自身不携带假锁定说明（role=note 仅可能来自关系出口）
     expect(link!.closest('[role="note"][aria-disabled="true"]')).toBeNull();
+  });
+});
+
+describe('StageLane 泳道降噪与顺序稳定', () => {
+  it('保持目录顺序，不把未完成项重排到前面', async () => {
+    await preloadI18n(['academy', 'theory'], 'zh');
+    mountLane({
+      mode: 'practice',
+      ids: ['l1-basics', 'unknown-lesson', 'l1-hand-selection'],
+      lessonLabels: { 'l1-basics': '规则与牌型', 'unknown-lesson': '未登记课', 'l1-hand-selection': '起手牌选择' },
+      doneIds: new Set(['l1-basics']),
+    });
+    const lane = container!.querySelector('[data-hub-lane]')!;
+    expect([...lane.querySelectorAll('a[href^="/lesson/"]')].map((link) => link.getAttribute('href'))).toEqual([
+      '/lesson/l1-basics',
+      '/lesson/unknown-lesson',
+    ]);
+    fireEvent.click(lane.querySelector('button[aria-expanded="false"]')!);
+    expect([...lane.querySelectorAll('a[href^="/lesson/"]')].map((link) => link.getAttribute('href'))).toEqual([
+      '/lesson/l1-basics',
+      '/lesson/unknown-lesson',
+      '/lesson/l1-hand-selection',
+    ]);
+  });
+
+  it('chip 视觉样式落在链接本身，外层仅定位容器，未读不降透明度', async () => {
+    await preloadI18n(['academy', 'theory'], 'zh');
+    mountLane({
+      mode: 'theory',
+      ids: ['t1-combinatorics'],
+      accessibleLessonIds: new Set(['l1-basics']),
+      nextLessonId: 't1-combinatorics',
+    });
+    const lane = container!.querySelector('[data-hub-lane]')!;
+    const wrapper = lane.querySelector<HTMLElement>('[data-node-status="unread"]')!;
+    expect(wrapper.tagName).toBe('DIV');
+    expect(wrapper.className).not.toMatch(/\b(border|rounded-md)\b/);
+    expect(lane.innerHTML).not.toContain('opacity-60');
+    const link = wrapper.querySelector<HTMLAnchorElement>('a[href="/theory/chapter/t1-combinatorics"]')!;
+    expect(link.className).toContain('border');
+    expect(link.className).toContain('min-h-11');
+    expect(link.className).not.toContain('opacity');
+    expect(link.innerHTML).not.toContain('truncate');
+    expect(link.className + link.innerHTML).toContain('line-clamp-2');
+  });
+
+  it('锁定 chip 非链接，使用 saturate-50 并以 aria-describedby 关联可读锁定原因', async () => {
+    await preloadI18n(['academy', 'theory'], 'zh');
+    mountLane({
+      mode: 'practice',
+      ids: ['l1-basics'],
+      lessonLabels: { 'l1-basics': '规则与牌型' },
+      lockedIds: new Set(['l1-basics']),
+    });
+    const lane = container!.querySelector('[data-hub-lane]')!;
+    expect(lane.querySelector('a[href="/lesson/l1-basics"]')).toBeNull();
+    const locked = lane.querySelector<HTMLElement>('[data-node-status="locked"]')!;
+    expect(locked.tagName).toBe('SPAN');
+    expect(locked.getAttribute('role')).toBe('note');
+    expect(locked.getAttribute('aria-disabled')).toBe('true');
+    expect(locked.className).toContain('saturate-50');
+    expect(locked.className).not.toContain('opacity-60');
+    const describedBy = locked.getAttribute('aria-describedby');
+    expect(describedBy).toBeTruthy();
+    expect(container!.querySelector(`#${describedBy}`)?.textContent).toContain(
+      i18n.t('academy.courseHub.lanes.lockedPractice'),
+    );
+  });
+
+  it('关系出口默认折叠为统一 disclosure，不平铺 rationale 与双层内衬', async () => {
+    await preloadI18n(['academy', 'theory'], 'zh');
+    mountLane({
+      mode: 'practice',
+      ids: ['l1-basics'],
+      lessonLabels: { 'l1-basics': '规则与牌型' },
+      accessibleChapterIds: new Set(['t1-combinatorics']),
+    });
+    const lane = container!.querySelector('[data-hub-lane]')!;
+    const details = lane.querySelector<HTMLDetailsElement>('details[data-stage-relations]')!;
+    expect(lane.querySelectorAll('details[data-stage-relations]').length).toBe(1);
+    expect(details.open).toBe(false);
+    const summary = details.querySelector('summary')!;
+    const relationLinks = details.querySelectorAll('a[href^="/theory/chapter/"]');
+    expect(summary.textContent).toContain(
+      i18n.t('academy.relation.relationCount', { count: relationLinks.length }),
+    );
+    expect(lane.textContent).not.toContain(i18n.t('academy.relation.rationale.application'));
+    expect(lane.innerHTML).not.toContain('bg-[var(--felt)]/50');
+  });
+
+  it('复习或先读任务下主线下一课仍标 aria-current=step', async () => {
+    await preloadI18n(['academy', 'theory'], 'zh');
+    mountLane({
+      mode: 'practice',
+      ids: ['l1-basics', 'l1-hand-selection'],
+      lessonLabels: { 'l1-basics': '规则与牌型', 'l1-hand-selection': '起手牌选择' },
+      nextLessonId: 'l1-hand-selection',
+    });
+    const lane = container!.querySelector('[data-hub-lane]')!;
+    const active = lane.querySelector<HTMLAnchorElement>('a[aria-current="step"]');
+    expect(active?.getAttribute('href')).toBe('/lesson/l1-hand-selection');
   });
 });

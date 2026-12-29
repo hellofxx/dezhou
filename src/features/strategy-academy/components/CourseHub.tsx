@@ -146,7 +146,7 @@ export default function CourseHub() {
   const {
     localBranch, summary, currentStage, hubStages, completedLessonSet, completedChapterSet,
     chapterLabels, lessonLabels, drillLessonIds, strategyMastery, theoryMastery, coverage,
-    accessibleChapterIds, accessibleLessonIds,
+    accessibleChapterIds, accessibleLessonIds, nextLessonId,
   } = model;
 
   return (
@@ -189,7 +189,7 @@ export default function CourseHub() {
                     completedChapterIds={completedChapterSet}
                     drillLessonIds={drillLessonIds}
                     variant={activeVariant}
-                    nextLessonId={guidance.kind === 'practice' ? guidance.targetId : undefined}
+                    nextLessonId={nextLessonId ?? undefined}
                     accessibleChapterIds={accessibleChapterIds}
                     accessibleLessonIds={accessibleLessonIds}
                     showCheckStep={activeVariant === 'standard'}

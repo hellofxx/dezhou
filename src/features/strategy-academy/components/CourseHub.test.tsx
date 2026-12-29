@@ -249,6 +249,7 @@ describe('CourseHub 按需完整地图', () => {
     expect(container.querySelector('#hub-stage-4')).toBeTruthy();
     expect(container.querySelector('a[href="/theory/chapter/t1-combinatorics"]')).toBeTruthy();
     expect(container.querySelector('a[href="/lesson/l1-basics"]')).toBeTruthy();
+    expect(container.querySelector('[data-hub-lane="practice"] a[aria-current="step"]')?.getAttribute('href')).toBe('/lesson/l1-basics');
     expect(container.querySelector('a[href="/academy"]')).toBeTruthy();
     expect(container.querySelector('a[href="/theory"]')).toBeTruthy();
     expect(screen.getByRole('heading', { name: '理论 · 实战覆盖' })).toBeTruthy();

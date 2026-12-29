@@ -108,7 +108,7 @@ describe('CourseStageCard 学习闭环呈现', () => {
     expect(screen.getByRole('img', { name: '实战 0/1' })).toBeTruthy();
   });
 
-  it('实战课时从关系表展示主要对应与理由，无关系课时显示还没有推荐的学习关联', () => {
+  it('实战课时从关系表展示主要对应与类型，无关系课时显示还没有推荐的学习关联', () => {
     const { container } = renderCard(
       makeStage({ lessonIds: ['l1-basics', 'unknown-lesson'], totalLessons: 2 }),
     );
@@ -120,12 +120,12 @@ describe('CourseStageCard 学习闭环呈现', () => {
     ]);
     expect(practice.textContent).toContain('组合数学基础');
     expect(practice.textContent).toContain('结合实战');
-    expect(practice.textContent).toContain('把这一章的原理放进具体牌局');
+    expect(practice.textContent).not.toContain('把这一章的原理放进具体牌局');
     expect(practice.textContent).toContain('还没有推荐的学习关联');
     expect(practice.textContent).not.toContain('undefined');
   });
 
-  it('多锚点实战课时全部展示，主要对应排最前并标出各类型和理由', () => {
+  it('多锚点实战课时全部展示，主要对应排最前并标出各类型', () => {
     const labels = {
       't3-position-value': '位置价值',
       't1-sixmax-table': '六人桌结构',
@@ -151,8 +151,8 @@ describe('CourseStageCard 学习闭环呈现', () => {
     expect(practice.textContent).toContain('延伸阅读');
     expect(practice.textContent).not.toContain('主关联');
     expect(practice.textContent).not.toContain('先修概念');
-    expect(practice.textContent).toContain('把这一章的原理放进具体牌局');
-    expect(practice.textContent).toContain('用这一章延伸理解更复杂的实战场景');
+    expect(practice.textContent).not.toContain('把这一章的原理放进具体牌局');
+    expect(practice.textContent).not.toContain('用这一章延伸理解更复杂的实战场景');
     expect(practice.textContent).toBeTruthy();
   });
 
@@ -265,5 +265,41 @@ describe('CourseStageCard 学习闭环呈现', () => {
     expect(theoryToggle.hasAttribute('disabled')).toBe(false);
     theoryToggle.focus();
     expect(document.activeElement).toBe(theoryToggle);
+  });
+
+  it('阶段状态区分免修、已完成、当前、已解锁未开始与锁定五态', () => {
+    const cases: Array<[Partial<HubStage>, string]> = [
+      [{ exempt: true }, '已免修'],
+      [{ complete: true }, '已完成'],
+      [{ current: true }, '进行中'],
+      [{ current: false }, '已解锁未开始'],
+      [{ unlocked: false, current: false }, '锁定'],
+    ];
+    for (const [overrides, expected] of cases) {
+      const { unmount } = renderCard(makeStage(overrides));
+      expect(screen.getByText(expected)).toBeTruthy();
+      unmount();
+    }
+  });
+
+  it('锁定概念章使用 saturate-50 而不是 opacity-60，并以 aria-describedby 关联说明', () => {
+    const { container } = renderCard(
+      makeStage({ theoryChapterIds: ['t2-locked'], lockedChapterIds: ['t2-locked'] }),
+    );
+    expect(container.innerHTML).not.toContain('opacity-60');
+    const locked = container.querySelector<HTMLElement>('[role="note"][aria-disabled="true"]')!;
+    expect(locked.className).toContain('saturate-50');
+    const describedBy = locked.getAttribute('aria-describedby');
+    expect(describedBy).toBeTruthy();
+    expect(container.querySelector(`#${describedBy}`)?.textContent).toContain('需先完成前置理论章');
+  });
+
+  it('关系出口默认折叠，不渲染重复 rationale', () => {
+    const { container } = renderCard(makeStage());
+    const practice = container.querySelector<HTMLElement>('[data-hub-lane="practice"]')!;
+    const details = [...practice.querySelectorAll<HTMLDetailsElement>('details[data-stage-relations]')];
+    expect(details.length).toBeGreaterThan(0);
+    expect(details.every((item) => !item.open)).toBe(true);
+    expect(practice.textContent).not.toContain('把这一章的原理放进具体牌局');
   });
 });
