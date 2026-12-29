@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Lock, House, ArrowRight, CircleCheck } from 'lucide-react';
+import { Lock, ArrowLeft, ArrowRight, CircleCheck } from 'lucide-react';
 import {
   findLessonSummaryById,
   getCoreLevelLessons,
@@ -252,7 +252,7 @@ export function CourseLockedView({
                 <Button variant="bare"
                   key={id}
                   onClick={() => navigate(`/lesson/${id}`, { state: location.state })}
-                  className="min-h-11 flex items-center gap-2 rounded-lg bg-[var(--walnut-raised)] border border-[var(--walnut-border)] px-4 py-2.5 text-left w-full hover:border-[var(--brass-bright)]/50 transition-colors group"
+              className="min-h-11 flex items-center gap-2 rounded-lg bg-[var(--walnut-raised)] border border-[var(--walnut-border)] px-4 text-left w-full hover:border-[var(--brass-bright)]/50 transition-colors group"
                 >
                   <span className="text-xs text-[var(--ivory)] group-hover:text-[var(--brass-bright)] transition-colors">
                     {title}
@@ -269,7 +269,7 @@ export function CourseLockedView({
         onClick={onBack ?? (() => navigate('/academy'))}
         className="mt-2 min-h-11 gap-2 px-5 py-2"
       >
-        <House size={16} />
+            <ArrowLeft size={16} aria-hidden="true" />
         {backLabel ?? t('academy.courseView.backToAcademy', { defaultValue: '返回实战地图' })}
       </Button>
     </div>

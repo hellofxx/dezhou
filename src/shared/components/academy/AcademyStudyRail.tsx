@@ -8,7 +8,7 @@
  */
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { CircleCheck } from 'lucide-react';
+import { CircleCheck, Lock } from 'lucide-react';
 import { cn } from '@/shared/utils/cn';
 import { FOCUS_RING } from '@/shared/components/ui/focusRing';
 import { ProgressBar } from '@/shared/components/data-display/ProgressBar';
@@ -27,6 +27,10 @@ export interface AcademyStudyRailItem {
   isCurrent: boolean;
   /** 条目行尾徽章（如理论侧「补充阅读」） */
   badge?: ReactNode;
+  /** 不可访问（锁定）条目：只渲染带说明的非链接行，不允许进入 */
+  locked?: boolean;
+  /** 锁定原因（可读文案，供 aria-label / title 使用；由消费者翻译注入） */
+  lockedLabel?: string;
 }
 
 export interface AcademyStudyRailProps {
@@ -75,28 +79,49 @@ export function AcademyStudyRail({
         <ol className="space-y-0.5">
           {items.map((item) => (
             <li key={item.id}>
-              <Link
-                to={item.to}
-                state={item.linkState}
-                aria-current={item.isCurrent ? 'page' : undefined}
-                className={cn(
-                  'flex min-h-11 items-center gap-2.5 rounded-md px-2 py-2 text-xs transition-colors',
-                  FOCUS_RING,
-                  item.isCurrent
-                    ? 'bg-[var(--brass-glow)] font-medium text-[var(--brass-text)]'
-                    : 'text-[var(--ivory-dim)] hover:bg-[var(--walnut-light)]/40 hover:text-[var(--ivory)]',
-                )}
-              >
-                <span className="w-4 shrink-0 text-center" aria-hidden="true">
-                  {item.done ? (
-                    <CircleCheck size={14} className="mx-auto text-[var(--poker-success)]" />
-                  ) : (
-                    <span className="font-numeric text-[11px]">{item.orderLabel}</span>
-                  )}
+              {item.locked ? (
+                // 锁定项不可点：非链接行 + 可读锁定原因（role=note / aria-disabled / title）
+                <span
+                  role="note"
+                  aria-disabled="true"
+                  aria-label={item.lockedLabel ? `${item.title} · ${item.lockedLabel}` : item.title}
+                  title={item.lockedLabel}
+                  className="flex min-h-11 cursor-not-allowed items-center gap-2.5 rounded-md px-2 py-2 text-xs text-[var(--ivory-muted)] saturate-50"
+                >
+                  <span className="w-4 shrink-0 text-center" aria-hidden="true">
+                    {item.done ? (
+                      <CircleCheck size={14} className="mx-auto text-[var(--poker-success)]" />
+                    ) : (
+                      <span className="font-numeric text-[11px]">{item.orderLabel}</span>
+                    )}
+                  </span>
+                  <span className="min-w-0 flex-1 truncate">{item.title}</span>
+                  <Lock size={12} className="shrink-0" aria-hidden="true" />
                 </span>
-                <span className="min-w-0 flex-1 truncate">{item.title}</span>
-                {item.badge}
-              </Link>
+              ) : (
+                <Link
+                  to={item.to}
+                  state={item.linkState}
+                  aria-current={item.isCurrent ? 'page' : undefined}
+                  className={cn(
+                    'flex min-h-11 items-center gap-2.5 rounded-md px-2 py-2 text-xs transition-colors',
+                    FOCUS_RING,
+                    item.isCurrent
+                      ? 'bg-[var(--brass-glow)] font-medium text-[var(--brass-text)]'
+                      : 'text-[var(--ivory-dim)] hover:bg-[var(--walnut-light)]/40 hover:text-[var(--ivory)]',
+                  )}
+                >
+                  <span className="w-4 shrink-0 text-center" aria-hidden="true">
+                    {item.done ? (
+                      <CircleCheck size={14} className="mx-auto text-[var(--poker-success)]" />
+                    ) : (
+                      <span className="font-numeric text-[11px]">{item.orderLabel}</span>
+                    )}
+                  </span>
+                  <span className="min-w-0 flex-1 truncate">{item.title}</span>
+                  {item.badge}
+                </Link>
+              )}
             </li>
           ))}
         </ol>

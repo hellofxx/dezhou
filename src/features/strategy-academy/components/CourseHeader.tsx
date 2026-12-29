@@ -115,14 +115,15 @@ export function CourseHeader({
           })}
         />
       )}
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
         <div className="min-w-0">
           <h2 className="font-display text-[22px] text-[var(--ivory)] leading-tight">
             {resolveLessonTitle(t, lesson)}
           </h2>
           <p className="text-sm text-[var(--ivory-muted)] mt-1">{resolveLessonSubtitle(t, lesson)}</p>
         </div>
-        <div className="flex items-center gap-3 text-xs text-[var(--ivory-muted)] shrink-0 pt-1">
+        {/* 元信息允许换行：窄屏 / 长标题时下移而非以 shrink-0 挤压标题 */}
+        <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--ivory-muted)] pt-1">
           <span className="flex items-center gap-1">
             <Clock size={14} />
             {lesson.duration}

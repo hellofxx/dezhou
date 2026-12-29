@@ -27,8 +27,10 @@ export default function CourseMasteryDualCard({ strategy, theory }: CourseMaster
     untested: t('academy.mastery.untested'),
     total: t('academy.mastery.total'),
   };
+  /** 理论卡只计核心章，沿用「总课时」会与分母口径冲突。 */
+  const theoryLabels = { ...labels, total: t('academy.mastery.totalCoreChapters') };
   /** 可见 CTA 文案必须带课名/章名（课名不只放 aria-label）；弱项链接仅为次级巩固入口。 */
-  const weakestCta = (label: string): string => `${t('academy.mastery.weakestCta')} · ${label}`;
+  const weakestCta = (key: string, label: string): string => `${t(key)} · ${label}`;
   const scoreDetail = (scores?: { first?: number; latest?: number; best?: number }): string | undefined => {
     if (!scores || typeof scores.first !== 'number') return undefined;
     return t('academy.mastery.scoreDetail', {
@@ -50,7 +52,7 @@ export default function CourseMasteryDualCard({ strategy, theory }: CourseMaster
             ? {
                 label: strategy.weakestTitle ?? strategy.weakestId,
                 route: `/lesson/${strategy.weakestId}`,
-                ctaLabel: weakestCta(strategy.weakestTitle ?? strategy.weakestId),
+                ctaLabel: weakestCta('academy.mastery.weakestCta', strategy.weakestTitle ?? strategy.weakestId),
                 detail: scoreDetail(strategy.weakestScores),
                 onNavigate: navigate,
               }
@@ -62,13 +64,13 @@ export default function CourseMasteryDualCard({ strategy, theory }: CourseMaster
           title={t('academy.courseHub.mastery.theoryTitle')}
           subtitle={t('academy.courseHub.mastery.subtitle')}
           summary={theory.summary}
-          labels={labels}
+          labels={theoryLabels}
           weakest={
             theory.weakestId
               ? {
                   label: theory.weakestTitle ?? theory.weakestId,
                   route: `/theory/chapter/${theory.weakestId}`,
-                  ctaLabel: weakestCta(theory.weakestTitle ?? theory.weakestId),
+                  ctaLabel: weakestCta('academy.mastery.weakestCtaChapter', theory.weakestTitle ?? theory.weakestId),
                   detail: scoreDetail(theory.weakestScores),
                   onNavigate: navigate,
                 }

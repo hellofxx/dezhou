@@ -5,7 +5,7 @@
  * 包含：成绩展示 + 来源感知返回/下一课按钮 + 理论推导回链 + 推荐下一步轨道卡列表。
  */
 import type { ReactNode } from 'react';
-import { TriangleAlert, CircleCheck, House, ArrowRight, RotateCcw, Trophy, Zap } from 'lucide-react';
+import { TriangleAlert, CircleCheck, ArrowLeft, ArrowRight, RotateCcw, Trophy, Zap } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/shared/components/ui/button';
 import { ACADEMY_MASTERY_THRESHOLDS, getMasteryState } from '@/shared/utils/academyMasteryScale';
@@ -270,12 +270,12 @@ export default function CourseDoneView({
           />
         ) : null}
         <div className="flex items-center justify-center gap-3 flex-wrap">
-          <Button variant="bare" onClick={onBack} className="inline-flex min-h-11 items-center gap-2 px-5 py-2.5 rounded-lg bg-[var(--walnut-raised)] text-[var(--ivory)] hover:bg-[var(--walnut-raised)]/80 transition-colors text-sm">
-            <House size={16} />
+          <Button variant="bare" onClick={onBack} className="inline-flex min-h-11 items-center gap-2 px-5 rounded-lg bg-[var(--walnut-raised)] text-[var(--ivory)] hover:bg-[var(--walnut-raised)]/80 transition-colors text-sm">
+            <ArrowLeft size={16} aria-hidden="true" />
             {backLabel}
           </Button>
           {hasPractice && (
-            <Button variant="bare" onClick={() => onRestart('practice')} className="inline-flex min-h-11 items-center gap-2 px-5 py-2.5 rounded-lg border border-[var(--brass-bright)]/50 text-[var(--brass-bright)] hover:bg-[var(--brass-bright)]/10 transition-colors text-sm">
+          <Button variant="bare" onClick={() => onRestart('practice')} className="inline-flex min-h-11 items-center gap-2 px-5 rounded-lg border border-[var(--brass-bright)]/50 text-[var(--brass-bright)] hover:bg-[var(--brass-bright)]/10 transition-colors text-sm">
               <Zap size={16} />
               {t('academy.courseView.restartPractice', { defaultValue: '重新实战' })}
             </Button>

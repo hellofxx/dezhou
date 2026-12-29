@@ -7,6 +7,7 @@ import { FOCUS_RING } from '@/shared/components/ui/focusRing';
 import { AcademyStudyRail } from '@/shared/components/academy';
 import type { TheoryLevelInfo } from '../types';
 import { resolveChapterTitle, resolveTheoryLevelTitle } from '../utils/titleKeys';
+import { getCoreChaptersOfLevel } from '../utils/theoryMeta';
 import { COURSE_ICONS } from '@/shared/constants/icons';
 
 interface TheoryChapterRailProps {
@@ -37,11 +38,13 @@ export function TheoryChapterRail({
   // 导轨切换章节沿用当前来源 state，返回目标与文案保持不变（§17 R1）
   const location = useLocation();
   const current = level.chapters.find((chapter) => chapter.id === currentChapterId);
-  const completedInLevel = level.chapters.filter((chapter) =>
+  // 进度只按核心章计算（与解锁 / Level 完成度同源），增补章不进入分母也不抬高完成率
+  const coreChapters = getCoreChaptersOfLevel(level);
+  const completedInLevel = coreChapters.filter((chapter) =>
     completedChapters.includes(chapter.id),
   ).length;
   const progress =
-    level.chapters.length > 0 ? Math.round((completedInLevel / level.chapters.length) * 100) : 0;
+    coreChapters.length > 0 ? Math.round((completedInLevel / coreChapters.length) * 100) : 0;
 
   return (
     <AcademyStudyRail

@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { TriangleAlert, ArrowRight, CircleCheck, House, RotateCcw, Target, Trophy } from 'lucide-react';
+import { TriangleAlert, ArrowLeft, ArrowRight, CircleCheck, RotateCcw, Target, Trophy } from 'lucide-react';
 import { ResultSlip, type ResultSlipBadge, type ResultSlipMetric } from '@/shared/components/feedback/ResultSlip';
 import type { ResultAction } from '@/shared/components/feedback/ResultActions';
 import { ACADEMY_MASTERY_THRESHOLDS, getMasteryState } from '@/shared/utils/academyMasteryScale';
@@ -31,7 +31,7 @@ interface CourseDoneSlipProps {
   onClose: () => void;
 }
 
-/** 课程完成纸条：回执面板保留在背后，关闭即揭示。 */
+/** 课程完成纸条：打开时取代完成页渲染，关闭后由完成页承接。 */
 export default function CourseDoneSlip({
   open,
   isDrill,
@@ -144,7 +144,7 @@ export default function CourseDoneSlip({
       label: backLabel,
       onClick: onBack,
       variant: nextLesson ? 'outline' : 'primary',
-      icon: <House size={16} />,
+      icon: <ArrowLeft size={16} aria-hidden="true" />,
     });
   } else {
     const nextPrimary = Boolean(nextLesson) && masteryState !== 'needsReview';
@@ -173,7 +173,7 @@ export default function CourseDoneSlip({
       variant: !nextPrimary && !retryPrimary ? 'primary' : masteryState === 'passing' ? 'outline' : 'secondary',
       icon: <RotateCcw size={16} />,
     });
-    actions.push({ label: backLabel, onClick: onBack, variant: 'outline', icon: <House size={16} /> });
+  actions.push({ label: backLabel, onClick: onBack, variant: 'outline', icon: <ArrowLeft size={16} aria-hidden="true" /> });
   }
   // 三档 CTA 视觉顺序：唯一主 CTA（primary）→ 次级（secondary）→ 描边（outline）
   const variantOrder = { primary: 0, secondary: 1, outline: 2 } as const;

@@ -105,7 +105,7 @@
     "mistakeReviewReveal": "Show explanation for question {{index}}",
     "mistakeReviewCorrectAnswer": "Correct answer: {{answer}}",
     "masteryHintMastered": "Your first quiz reached {{mastered}}, so this lesson is mastered. Continue to the next lesson and put it to work.",
-    "masteryHintPassing": "Your first quiz passed, but is below the {{mastered}}-point mastery line. Review the explanations, then go through the lesson again.",
+    "masteryHintPassing": "Your first quiz reached the {{passing}}-point passing line but is below the {{mastered}}-point mastery line. Review the explanations and revisit the lesson; retakes are practice only and mastery stays based on your first attempt.",
     "masteryHintNeedsReview": "Your first quiz is below the {{passing}}-point passing line. Review the explanations, revisit the lesson, and practice again.",
     "masteryBadgeMastered": "Mastery: mastered",
     "masteryBadgePassing": "Mastery: passing",
@@ -318,7 +318,7 @@
   },
   "resume": {
     "eyebrow": "Continue your study",
-    "allDoneEyebrow": "All lessons mastered",
+    "allLessonsDoneEyebrow": "All lessons completed",
     "freshEyebrow": "Start your poker journey",
     "freshHeadline": "Begin with the basics — rules, hands & positions",
     "freshSub": "No experience needed — about 8 minutes to build core concepts",
@@ -877,6 +877,8 @@
     "untested": "Untested",
     "total": "Total lessons",
     "weakestCta": "Review weakest lesson",
+    "weakestCtaChapter": "Review weakest chapter",
+    "totalCoreChapters": "Core chapters",
     "scoreDetail": "First {{first}} · Latest {{latest}} · Best {{best}}"
   },
   "search": {

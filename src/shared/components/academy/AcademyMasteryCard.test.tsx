@@ -2,7 +2,7 @@
  * AcademyMasteryCard 契约（jsdom）：
  * - 四档固定顺序 mastered → passing → needsReview → untested，计数走 font-numeric
  * - total 行独立渲染
- * - weakest CTA 回调路由，可访问名同时带上最弱项名称
+ * - weakest CTA 可见文案与可访问名都带最弱项名称（调用方已拼名时不重复），回调路由
  * - footer 注入区渲染 / 缺省不渲染
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -60,7 +60,7 @@ describe('AcademyMasteryCard', () => {
     expect(totalRow?.querySelector('.font-numeric')?.textContent).toBe('10');
   });
 
-  it('weakest CTA 回调路由，并在可访问名里带上最弱项名称', () => {
+  it('weakest CTA 可见文案与可访问名都带最弱项名称，并回调路由', () => {
     const onNavigate = vi.fn();
     render(
       <AcademyMasteryCard
@@ -78,11 +78,31 @@ describe('AcademyMasteryCard', () => {
 
     const cta = screen.getByRole('button', { name: '复习最弱一章 · 组合数学' });
     expect(cta.textContent).toContain('复习最弱一章');
+    expect(cta.textContent).toContain('组合数学');
     // Button 基类声明 [&_svg]:size-4，此处必须显式压回原 14px 图标，避免结构批次视觉漂移
     expect(cta.classList.contains('[&_svg]:size-3.5')).toBe(true);
     expect(cta.classList.contains('[&_svg]:size-4')).toBe(false);
     fireEvent.click(cta);
     expect(onNavigate).toHaveBeenCalledWith('/theory/chapter/t1-combinatorics');
+  });
+
+  it('ctaLabel 已包含目标名时不重复拼接', () => {
+    render(
+      <AcademyMasteryCard
+        title="掌握度"
+        summary={summary}
+        labels={labels}
+        weakest={{
+          label: '组合数学',
+          route: '/theory/chapter/t1-combinatorics',
+          ctaLabel: '复习最弱一章 · 组合数学',
+          onNavigate: vi.fn(),
+        }}
+      />
+    );
+
+    const cta = screen.getByRole('button', { name: '复习最弱一章 · 组合数学' });
+    expect(cta.textContent).toBe('复习最弱一章 · 组合数学');
   });
 
   it('footer 注入区渲染，缺省时不渲染', () => {

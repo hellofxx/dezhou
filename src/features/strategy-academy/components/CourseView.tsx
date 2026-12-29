@@ -7,7 +7,7 @@ import { AcademyReadingPlane } from '@/shared/components/academy';
 // UI-01: 动效单源 — 统一使用 motion.ts 预设，禁止内联 duration/ease 字面量
 import { transitionStandard } from '@/shared/utils/motion';
 // B1-1: 来源感知返回单源（无 state / 非法 state 兜底课程主线 /lesson）
-import { academyMapFrom, resolveCourseBack } from '@/shared/utils/courseBack';
+import { academyMapFrom, resolveCourseBack, stateForBackTarget } from '@/shared/utils/courseBack';
 import { useAcademy } from '../hooks/useAcademy';
 import { useAcademyCourseI18n } from '../hooks/useAcademyCourseI18n';
 import { useAcademyLessonsForLesson } from '../hooks/useAcademyLessons';
@@ -315,8 +315,22 @@ export default function CourseView() {
           />
         )}
 
-        {phase === 'done' && (
-          <>
+        {phase === 'done' && (doneSlipOpen ? (
+          <CourseDoneSlip
+            open
+            isDrill={isDrill}
+            quizScore={quizScore} firstScore={lessonAttemptRecord?.firstScore ?? quizScore}
+            attemptCount={lessonAttemptRecord?.attempts ?? 1} drillResult={drillResult}
+            wrongQuestionIds={wrongQuestionIds} quizQuestions={lesson.quiz}
+            nextLesson={nextLesson}
+            onNext={goNextLesson}
+            onBack={() => navigate(back.to, { state: stateForBackTarget(back) })}
+            backLabel={t(back.labelKey)}
+            onRestart={() => handleRestart('units')}
+            onRetryQuiz={handleRetryQuiz}
+            onClose={() => setDoneSlipOpen(false)}
+          />
+        ) : (
             <CourseDoneView
               isDrill={isDrill}
               quizScore={quizScore} firstScore={lessonAttemptRecord?.firstScore ?? quizScore}
@@ -329,29 +343,14 @@ export default function CourseView() {
               lessonId={lesson.id}
               variant={lesson.variant ?? 'standard'}
               onNavigateTheory={(route) => navigate(route, { state: academyMapFrom() })}
-              onBack={() => navigate(back.to)}
+              onBack={() => navigate(back.to, { state: stateForBackTarget(back) })}
               backLabel={t(back.labelKey)}
               onNext={goNextLesson}
               onRestart={handleRestart}
               onRetryQuiz={handleRetryQuiz}
-              onNavigateToTrack={(trackId) => navigate(`/academy/tracks?track=${trackId}`)}
+              onNavigateToTrack={(trackId) => navigate(`/academy/tracks?track=${trackId}`, { state: academyMapFrom() })}
             />
-            <CourseDoneSlip
-              open={doneSlipOpen}
-              isDrill={isDrill}
-              quizScore={quizScore} firstScore={lessonAttemptRecord?.firstScore ?? quizScore}
-              attemptCount={lessonAttemptRecord?.attempts ?? 1} drillResult={drillResult}
-              wrongQuestionIds={wrongQuestionIds} quizQuestions={lesson.quiz}
-              nextLesson={nextLesson}
-              onNext={goNextLesson}
-              onBack={() => navigate(back.to)}
-              backLabel={t(back.labelKey)}
-              onRestart={() => handleRestart('units')}
-              onRetryQuiz={handleRetryQuiz}
-              onClose={() => setDoneSlipOpen(false)}
-            />
-          </>
-        )}
+        ))}
       </motion.div>
   );
 
@@ -372,6 +371,7 @@ export default function CourseView() {
                 lesson={lesson}
                 levelEntry={levelEntry}
                 completedLessons={completedLessons}
+                accessibleLessonIds={accessibleLessonIds}
               />
             </div>
           }

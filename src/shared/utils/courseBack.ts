@@ -26,6 +26,7 @@ export interface CourseBackTarget {
 }
 
 const HUB_BACK: CourseBackTarget = { to: '/lesson', labelKey: 'nav.backToCourseHub' };
+const HUB_STAGE_PATH = /^\/lesson#hub-stage-(\d+)$/;
 
 export function hubFrom(stageIndex?: number): { courseFrom: CourseFromState } {
   return {
@@ -78,5 +79,14 @@ export function resolveCourseBack(state: unknown): CourseBackTarget {
   if (from.returnTo !== undefined) return { to: from.returnTo, labelKey: 'nav.backToOriginChapter' };
   return from.stageIndex === undefined
     ? HUB_BACK
-    : { to: `/lesson#hub-stage-${from.stageIndex}`, labelKey: 'nav.backToCourseHub' };
+    : { to: `/lesson#hub-stage-${from.stageIndex}`, labelKey: 'nav.backToStageInCourseHub' };
+}
+
+/** 返回落点自带的合法来源 state：主线/阶段回 hub（保留阶段号）、理论及理论章回理论地图、实战地图回实战地图。 */
+export function stateForBackTarget(target: CourseBackTarget): { courseFrom: CourseFromState } {
+  const stage = HUB_STAGE_PATH.exec(target.to);
+  if (stage) return hubFrom(Number(stage[1]));
+  if (target.to === '/theory' || THEORY_CHAPTER_PATH.test(target.to)) return theoryMapFrom();
+  if (target.to === '/academy') return academyMapFrom();
+  return hubFrom();
 }

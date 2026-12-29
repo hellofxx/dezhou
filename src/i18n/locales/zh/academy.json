@@ -105,7 +105,7 @@
     "mistakeReviewReveal": "查看第 {{index}} 题解析",
     "mistakeReviewCorrectAnswer": "正确答案：{{answer}}",
     "masteryHintMastered": "首次测验达到 {{mastered}} 分，已掌握本课核心。继续下一课，把知识用起来。",
-    "masteryHintPassing": "首次测验达到通过线，但未到 {{mastered}} 分掌握线。回看错题解析，再重学一次。",
+    "masteryHintPassing": "首次测验达到 {{passing}} 分通过线，但未到 {{mastered}} 分掌握线。回看错题解析并重学本课；重考只作练习，掌握度仍按首次成绩。",
     "masteryHintNeedsReview": "首次测验未到 {{passing}} 分通过线。先回看错题解析、重学本课，再重练一次。",
     "masteryBadgeMastered": "掌握度：已掌握",
     "masteryBadgePassing": "掌握度：通过",
@@ -318,7 +318,7 @@
   },
   "resume": {
     "eyebrow": "继续你的牌局学习",
-    "allDoneEyebrow": "所有课程已掌握",
+    "allLessonsDoneEyebrow": "所有课程已学完",
     "freshEyebrow": "开始你的德扑之旅",
     "freshHeadline": "从基础入门开始，掌握牌局基本功",
     "freshSub": "无需经验，约 8 分钟建立核心认知",
@@ -877,6 +877,8 @@
     "untested": "未测",
     "total": "总课时",
     "weakestCta": "复习最弱一课",
+    "weakestCtaChapter": "复习最弱一章",
+    "totalCoreChapters": "核心章",
     "scoreDetail": "首次 {{first}} · 最近 {{latest}} · 最佳 {{best}}"
   },
   "search": {

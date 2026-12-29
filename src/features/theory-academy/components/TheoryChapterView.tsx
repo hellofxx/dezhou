@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { ComponentSkeleton, PageSkeleton } from '@/shared/components/feedback/LoadingState';
 import { AcademyPeek, AcademyReadingPlane } from '@/shared/components/academy';
 import { FOCUS_RING } from '@/shared/components/ui/focusRing';
-import { resolveCourseBack } from '@/shared/utils/courseBack';
+import { resolveCourseBack, stateForBackTarget } from '@/shared/utils/courseBack';
 import { SessionLimitGuard, useSessionLimitReached } from '@/features/progress/sessionLimit';
 import { useDebugModeStore } from '@/shared/stores/debugMode';
 import { useTheoryStore } from '../store';
@@ -198,7 +198,7 @@ export default function TheoryChapterView() {
         >
         {/* Breadcrumb */}
         <Button variant="bare"
-          onClick={() => navigate(back.to)}
+          onClick={() => navigate(back.to, { state: stateForBackTarget(back) })}
           aria-label={t(back.labelKey)}
           className={`inline-flex min-h-11 items-center gap-1.5 px-2 rounded text-xs text-[var(--ivory-muted)] hover:text-[var(--ivory)] transition-colors ${FOCUS_RING}`}
         >
@@ -233,7 +233,7 @@ export default function TheoryChapterView() {
             nextChapterUnlocked={nextChapterUnlocked}
             nextChapterState={location.state}
             onStartQuiz={() => setPhase('quiz')}
-            onBackToChapters={() => navigate(back.to)}
+            onBackToChapters={() => navigate(back.to, { state: stateForBackTarget(back) })}
             backLabel={t(back.labelKey)}
           />
         ) : null}
@@ -293,7 +293,7 @@ export default function TheoryChapterView() {
             nextChapterUnlocked={nextChapterUnlocked}
             nextChapterState={location.state}
             onRetry={() => { setResult(null); setRetryCount((c) => c + 1); setPhase('quiz'); }}
-            onBackToChapters={() => navigate(back.to)}
+            onBackToChapters={() => navigate(back.to, { state: stateForBackTarget(back) })}
             backLabel={t(back.labelKey)}
           />
         ) : null}

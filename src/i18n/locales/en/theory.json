@@ -515,7 +515,7 @@
     "masteryBadgePassing": "Mastery: passing",
     "masteryBadgeNeedsReview": "Mastery: needs review",
     "masteryHintMastered": "Your first quiz reached {{mastered}}, so this chapter is mastered. Continue to the next chapter.",
-    "masteryHintPassing": "Your first quiz passed, but is below the {{mastered}}-point mastery line. Review the explanations, then try again.",
+    "masteryHintPassing": "Your first quiz reached the {{passing}}-point passing line but is below the {{mastered}}-point mastery line. Review the explanations and revisit the chapter; retakes are practice only and mastery stays based on your first attempt.",
     "masteryHintNeedsReview": "Your first quiz is below the {{passing}}-point passing line. Review the explanations and revisit the chapter before trying again.",
     "thisAttemptScore": "This attempt: {{score}} pts",
     "firstQuizScore": "First score: {{score}} pts",

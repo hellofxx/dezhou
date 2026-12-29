@@ -49,13 +49,18 @@ const levelEntry: LevelSummary = {
   unlockRequirement: '无',
 };
 
-function mount(lesson: Lesson, completedLessons: string[] = []) {
+function mount(
+  lesson: Lesson,
+  completedLessons: string[] = [],
+  accessibleLessonIds?: ReadonlySet<string>,
+) {
   return render(
     <MemoryRouter>
       <CourseStudyRail
         lesson={lesson}
         levelEntry={levelEntry}
         completedLessons={completedLessons}
+        accessibleLessonIds={accessibleLessonIds}
       />
       <LocationProbe />
     </MemoryRouter>,
@@ -93,6 +98,21 @@ describe('CourseStudyRail', () => {
     fireEvent.click(glossary);
     expect(JSON.parse(screen.getByTestId('location-state').textContent ?? 'null')).toEqual(
       theoryMapFrom(),
+    );
+  });
+
+  it('不可进入的课时渲染非链接锁定说明，可进入课时仍为链接', () => {
+    mount(lessons[1]!, [], new Set(['l1-rules', 'l1-positions']));
+
+    expect(screen.queryByRole('link', { name: /下注尺度/ })).toBeNull();
+    const locked = screen.getByRole('note', {
+      name: `${lessons[2]!.title} · ${i18n.t('academy.courseHub.lanes.lockedPractice')}`,
+    });
+    expect(locked.getAttribute('aria-disabled')).toBe('true');
+    expect(locked.className).toContain('min-h-11');
+    expect(locked.textContent).toContain(lessons[2]!.title);
+    expect(screen.getByRole('link', { name: /位置基础/ }).getAttribute('href')).toBe(
+      '/lesson/l1-positions',
     );
   });
 });
