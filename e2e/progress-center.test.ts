@@ -30,6 +30,7 @@ test('完成训练后弱项深链聚焦模块卡，并可补弱或返回训练�
   await expect(progressSessionCount(page)).toHaveText('1', { timeout: 20_000 });
 
   await navigateFromSidebar(page, '训练');
+  await expect(page).toHaveURL(/\/dezhou\/drill$/);
   const analysisLink = page.getByRole('link', { name: '查看弱项分析' });
   await expect(analysisLink).toBeVisible();
   await analysisLink.click();
