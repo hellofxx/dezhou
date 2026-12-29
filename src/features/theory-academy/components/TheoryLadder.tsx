@@ -172,6 +172,10 @@ export function TheoryLadder({
                     <Lock size={14} />
                   )}
                 </span>
+              </div>
+
+              {/* 行主体：当前位置标签横向贴在活动行上方 */}
+              <div className="flex-1 min-w-0 pb-1">
                 {isActive && (
                   <motion.span
                     initial={{ opacity: 0 }}
@@ -182,10 +186,6 @@ export function TheoryLadder({
                     {t('theory.ladder.youAreHere')}
                   </motion.span>
                 )}
-              </div>
-
-              {/* 行主体 */}
-              <div className="flex-1 min-w-0 pb-1">
                 <Button variant="bare"
                   type="button"
                   onClick={() => handleHeadClick(level, expanded)}
@@ -229,12 +229,7 @@ export function TheoryLadder({
                       <h3 className="font-display text-[15px] text-[var(--ivory)] leading-tight">
                         {resolveTheoryLevelTitle(t, level)}
                       </h3>
-                      <p
-                        className={cn(
-                          'text-xs mt-1',
-                          unlocked ? 'text-[var(--ivory-muted)]' : 'text-[var(--ivory-muted)]/70'
-                        )}
-                      >
+                      <p className="text-xs mt-1 text-[var(--ivory-muted)]">
                         {unlocked
                           ? resolveTheoryLevelDescription(t, level)
                           : resolveTheoryLevelUnlock(t, level)}

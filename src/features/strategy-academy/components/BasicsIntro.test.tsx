@@ -51,16 +51,16 @@ describe('BasicsIntro：步骤导航', () => {
   it('渲染首步与步骤计数，下一步/上一步同步 store', () => {
     const { container } = renderBasics();
     expect(screen.getByText('德州扑克基础入门')).toBeTruthy();
-    expect(container.textContent).toContain(`Step 1 / ${BASICS_STEPS.length}`);
+    expect(container.textContent).toContain(`第 1 / ${BASICS_STEPS.length} 步`);
     // 步骤圆点与正文标题各渲染一次
     expect(screen.getAllByText(BASICS_STEPS[0]!.title).length).toBeGreaterThanOrEqual(1);
 
     fireEvent.click(screen.getByText('下一步'));
-    expect(container.textContent).toContain(`Step 2 / ${BASICS_STEPS.length}`);
+    expect(container.textContent).toContain(`第 2 / ${BASICS_STEPS.length} 步`);
     expect(useAcademyStore.getState().basicsProgress.currentStep).toBe(1);
 
     fireEvent.click(screen.getByText('上一步'));
-    expect(container.textContent).toContain(`Step 1 / ${BASICS_STEPS.length}`);
+    expect(container.textContent).toContain(`第 1 / ${BASICS_STEPS.length} 步`);
     expect(useAcademyStore.getState().basicsProgress.currentStep).toBe(0);
     // 首步「上一步」禁用
     expect(screen.getByText('上一步').closest('button')?.disabled).toBe(true);
@@ -70,7 +70,7 @@ describe('BasicsIntro：步骤导航', () => {
     const { container } = renderBasics();
     const target = BASICS_STEPS[3]!;
     fireEvent.click(stepDot(container, target.title));
-    expect(container.textContent).toContain(`Step 4 / ${BASICS_STEPS.length}`);
+    expect(container.textContent).toContain(`第 4 / ${BASICS_STEPS.length} 步`);
     expect(useAcademyStore.getState().basicsProgress.currentStep).toBe(3);
   });
 
@@ -174,7 +174,7 @@ describe('BasicsIntro：阅读列宽与图标', () => {
     expect(column?.className).toContain('mx-auto');
     // 页头与正文同列收缩
     expect(column?.textContent).toContain('德州扑克基础入门');
-    expect(column?.textContent).toContain('Step 1 / ' + BASICS_STEPS.length);
+    expect(column?.textContent).toContain('第 1 / ' + BASICS_STEPS.length + ' 步');
 
     // 数据层步骤图标为语义名，渲染层为 Lucide SVG
     expect(BASICS_STEPS.every((s) => !/\p{Extended_Pictographic}/u.test(s.icon))).toBe(true);

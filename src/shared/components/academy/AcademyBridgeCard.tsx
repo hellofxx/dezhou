@@ -88,7 +88,9 @@ export function AcademyBridgeCard({
                   ) : null}
                 </span>
                 {item.description ? (
-                  <span className="text-xs leading-relaxed text-[var(--ivory-muted)]">{item.description}</span>
+                  <span className="whitespace-normal break-words text-xs leading-relaxed text-[var(--ivory-muted)]">
+                    {item.description}
+                  </span>
                 ) : null}
               </span>
             </>
@@ -99,15 +101,17 @@ export function AcademyBridgeCard({
                 <div
                   role="note"
                   aria-disabled="true"
-                  className="flex min-h-11 items-start justify-between gap-2 rounded-lg border border-dashed border-[var(--walnut-border)] bg-[var(--felt)] px-4 py-2.5 text-sm text-[var(--ivory-muted)] opacity-70"
+                  className="flex min-h-11 items-start justify-between gap-2 rounded-lg border border-dashed border-[var(--walnut-border)] bg-[var(--felt)] px-4 py-2.5 text-sm text-[var(--ivory-dim)]"
                 >
                   <span className="min-w-0 flex-1">
                     {content}
                     {item.disabledReason ? (
-                      <span className="mt-1 block text-xs leading-relaxed">{item.disabledReason}</span>
+                      <span className="mt-1 block whitespace-normal break-words text-xs leading-relaxed text-[var(--ivory-muted)]">
+                        {item.disabledReason}
+                      </span>
                     ) : null}
                   </span>
-                  <Lock size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
+                  <Lock size={16} className="mt-0.5 shrink-0 text-[var(--ivory-muted)]" aria-hidden="true" />
                 </div>
               ) : (
                 <Button

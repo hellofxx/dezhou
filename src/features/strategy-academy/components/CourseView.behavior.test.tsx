@@ -160,6 +160,26 @@ describe('CourseView：移动端阅读进度条', () => {
     expect(bar()!.style.width).toBe('25%');
     scope.remove();
   });
+
+  it('滚动容器在挂载后才变为可滚动（懒载 / CSS 就绪）时进度条仍能更新', () => {
+    useAcademyStore.getState().completeBasics();
+    const scope = document.createElement('div');
+    document.body.appendChild(scope);
+
+    renderAt('l1-basics', '', scope);
+    const bar = () => scope.querySelector<HTMLElement>('.reading-progress-bar');
+    expect(bar()!.style.width).toBe('0%');
+
+    // 挂载时无 scroll 祖先；样式生效后滚动容器才具备 overflow-y: auto
+    scope.style.overflowY = 'auto';
+    Object.defineProperty(scope, 'scrollHeight', { configurable: true, value: 400 });
+    Object.defineProperty(scope, 'clientHeight', { configurable: true, value: 200 });
+    Object.defineProperty(scope, 'scrollTop', { configurable: true, value: 50 });
+    fireEvent.scroll(scope);
+
+    expect(bar()!.style.width).toBe('25%');
+    scope.remove();
+  });
 });
 
 describe('CourseView：完成页推荐与跳转', () => {

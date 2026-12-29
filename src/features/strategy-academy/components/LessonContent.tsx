@@ -27,11 +27,13 @@ interface LessonContentProps {
   onPracticeComplete?: (result: PracticeResult) => void;
   // P3: 重挂载时初始视图（CourseView restart('practice') 直达实战；未传默认 units）
   initialView?: 'units' | 'practice';
+  /** 移动端 sticky CTA 读后显现（桌面内联 CTA 始终可见） */
+  stickyCtaVisible?: boolean;
 }
 
 type ViewMode = 'units' | 'practice';
 
-export function LessonContent({ lesson, onComplete, onPracticeComplete, initialView }: LessonContentProps) {
+export function LessonContent({ lesson, onComplete, onPracticeComplete, initialView, stickyCtaVisible = true }: LessonContentProps) {
   const { t } = useTranslation();
 
   const units = useMemo(() => deriveLessonUnits(lesson), [lesson]);
@@ -238,7 +240,7 @@ export function LessonContent({ lesson, onComplete, onPracticeComplete, initialV
           <BookOpen size={14} />
           {t('academy.lessonUnit.theoryOnly')}
         </div>
-        <AcademyStickyCta>
+        <AcademyStickyCta visible={stickyCtaVisible}>
           <Button variant="default" onClick={onComplete}>
             {t('academy.lessonUnit.completeLesson')}
             <ArrowRight size={16} />
@@ -287,7 +289,7 @@ export function LessonContent({ lesson, onComplete, onPracticeComplete, initialV
         {takeawayCard}
 
         {/* 顺序推进 CTA（移动端 sticky 底部，桌面内联右对齐） */}
-        <AcademyStickyCta>
+        <AcademyStickyCta visible={stickyCtaVisible}>
           <Button variant="default" className="min-h-11" onClick={handleNext}>
             {nextCtaLabel}
             <ArrowRight size={16} />

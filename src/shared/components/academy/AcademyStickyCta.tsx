@@ -10,10 +10,12 @@ import { cn } from '@/shared/utils/cn';
 interface AcademyStickyCtaProps {
   /** CTA 内容（消费者传入 ui/Button） */
   children: ReactNode;
+  /** 移动端读后显现：false 时仅隐藏悬浮底栏，桌面内联 CTA 不受影响 */
+  visible?: boolean;
   className?: string;
 }
 
-export function AcademyStickyCta({ children, className }: AcademyStickyCtaProps) {
+export function AcademyStickyCta({ children, visible = true, className }: AcademyStickyCtaProps) {
   return (
     <div
       className={cn(
@@ -21,6 +23,7 @@ export function AcademyStickyCta({ children, className }: AcademyStickyCtaProps)
         'rounded-lg border border-[var(--walnut-border)] bg-[var(--walnut)] p-3 shadow-lg',
         'md:static md:inset-auto md:mt-6 md:flex md:justify-end',
         'md:rounded-none md:border-0 md:bg-transparent md:p-0 md:shadow-none',
+        !visible && 'max-md:hidden',
         className,
       )}
     >

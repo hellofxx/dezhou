@@ -129,26 +129,26 @@ export default function CourseView() {
     if (lessonId) startLesson(lessonId);
   }, [lessonId, startLesson]);
 
-  // §13.3.4/§13.7.1: 移动端阅读进度条 — 监听滚动祖先（AppLayout main 为 overflow-auto），
-  // scroll 监听 passive: true；仅 reading 阶段注册
+  // §13.3.4/§13.7.1: 移动端阅读进度条 — 在 window 捕获阶段监听 scroll（scroll 不冒泡但走捕获），
+  // 每次滚动时从阅读根节点向上找真实滚动容器；避免课程懒载 / CSS 未就绪时祖先查找为空导致监听未绑定
   useEffect(() => {
     if (phase !== 'reading') return;
-    const root = readingRootRef.current;
-    if (!root) return;
-    let node: HTMLElement | null = root.parentElement;
-    while (node && !/(auto|scroll)/.test(getComputedStyle(node).overflowY)) {
-      node = node.parentElement;
-    }
-    if (!node) return;
-    const scroller = node;
     const handleScroll = () => {
+      const root = readingRootRef.current;
+      if (!root) return;
+      let node: HTMLElement | null = root.parentElement;
+      while (node && !/(auto|scroll)/.test(getComputedStyle(node).overflowY)) {
+        node = node.parentElement;
+      }
+      const scroller = node ?? document.scrollingElement;
+      if (!(scroller instanceof HTMLElement)) return;
       const max = scroller.scrollHeight - scroller.clientHeight;
       setReadingProgress(max > 0 ? (scroller.scrollTop / max) * 100 : 0);
     };
+    window.addEventListener('scroll', handleScroll, { passive: true, capture: true });
     handleScroll();
-    scroller.addEventListener('scroll', handleScroll, { passive: true });
-    return () => scroller.removeEventListener('scroll', handleScroll);
-  }, [phase]);
+    return () => window.removeEventListener('scroll', handleScroll, { capture: true });
+  }, [phase, lesson?.id, contentReady]);
 
   // P3: 进入测验时重置重开目标，避免残留影响后续重挂载
   const handleStartQuiz = useCallback(() => {
@@ -294,7 +294,7 @@ export default function CourseView() {
         {phase === 'reading' && !isDrill && (
           <div>
             <div className="xl:hidden max-w-3xl mx-auto mb-4">
-              <CourseConceptRail lessonId={lesson.id} variant={lesson.variant ?? 'standard'} onNavigate={(route) => navigate(route, { state: location.state })} />
+              <CourseConceptRail lessonId={lesson.id} variant={lesson.variant ?? 'standard'} compact onNavigate={(route) => navigate(route, { state: location.state })} />
             </div>
             <div className="panel p-6 max-w-3xl mx-auto">
               <LessonContent
@@ -302,6 +302,7 @@ export default function CourseView() {
                 onComplete={handleStartQuiz}
                 onPracticeComplete={handlePracticeComplete}
                 initialView={restartTarget === 'practice' ? 'practice' : undefined}
+                stickyCtaVisible={readingProgress >= 15}
               />
             </div>
           </div>

@@ -269,12 +269,16 @@
   color: var(--ivory-muted);
 }
 .level-you-here {
-  margin-top: 6px;
-  width: 100%; max-width: 36px;
-  font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  display: inline-flex;
+  align-self: flex-start;
+  margin-bottom: 6px;
+  padding: 2px 8px;
+  border: 1px solid color-mix(in srgb, var(--brass) 45%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--brass) 14%, transparent);
+  font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
   color: var(--brass-bright);
-  white-space: normal; text-align: center; line-height: 1.25;
-  overflow-wrap: anywhere; word-break: break-word;
+  white-space: nowrap; line-height: 1.4;
 }
 
 /* 行主体 */
@@ -294,7 +298,10 @@
   border-color: color-mix(in srgb, var(--brass) 40%, transparent);
   box-shadow: var(--level-active-shadow);
 }
-.level-row.locked .level-row-head { opacity: 0.72; }
+.level-row.locked .level-row-head {
+  border-color: color-mix(in srgb, var(--walnut-border) 70%, transparent);
+  background: var(--felt-deep);
+}
 .level-kicker {
   font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em;
   color: var(--brass-text);

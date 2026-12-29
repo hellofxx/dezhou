@@ -249,6 +249,8 @@
         "done": "The learning tasks in this route are complete. Continue to your learning tracks, or use the full course map to revisit anything.",
         "blocked": "There is no learning task to recommend right now. Open the full course map, or refresh and try again shortly."
       },
+      "asideTitle": "Where this fits",
+      "asideHint": "Follow the single recommendation; open the full course map whenever you need it.",
       "openAllCourses": "View learning tracks",
       "openMap": "View full course map"
     },
@@ -747,6 +749,8 @@
   },
   "basicsIntro": {
     "title": "Texas Hold'em Basics",
+    "stepProgress": "Step {{current}} of {{total}}",
+    "currentStep": "Current step: {{title}}",
     "prev": "Previous",
     "next": "Next",
     "finish": "Finish Basics",

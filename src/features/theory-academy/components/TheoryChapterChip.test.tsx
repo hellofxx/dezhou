@@ -140,14 +140,12 @@ describe('TheoryChapterChip 布局样式回归', () => {
     expect(chipRule).not.toMatch(/white-space:\s*nowrap/);
   });
 
-  it('level-you-here 在节点宽度内折行居中，不 nowrap 溢出', () => {
+  it('level-you-here 为行主体上方的横向黄铜胶囊，不挤压 36px 节点列', () => {
     const labelRule = cssRule(css, '.level-you-here');
-    expect(labelRule).toMatch(/max-width:\s*36px/);
-    expect(labelRule).toMatch(/width:\s*100%/);
-    expect(labelRule).toMatch(/white-space:\s*normal/);
-    expect(labelRule).toMatch(/text-align:\s*center/);
-    expect(labelRule).toMatch(/line-height:\s*1\.25/);
-    expect(labelRule).toMatch(/letter-spacing:\s*0\.08em/);
-    expect(labelRule).not.toMatch(/white-space:\s*nowrap/);
+    expect(labelRule).toMatch(/display:\s*inline-flex/);
+    expect(labelRule).toMatch(/align-self:\s*flex-start/);
+    expect(labelRule).toMatch(/white-space:\s*nowrap/);
+    expect(labelRule).not.toMatch(/max-width:\s*36px/);
+    expect(labelRule).not.toMatch(/width:\s*100%/);
   });
 });

@@ -10,6 +10,8 @@ interface CourseConceptRailProps {
   lessonId: string;
   /** 课程所属 canonical 变体；缺省 standard 以兼容旧调用 */
   variant?: PokerVariant;
+  /** 移动端紧凑入口：默认收起为单条披露按钮，正文优先进入首屏 */
+  compact?: boolean;
   onNavigate: (route: string) => void;
 }
 
@@ -21,6 +23,7 @@ interface CourseConceptRailProps {
 export default function CourseConceptRail({
   lessonId,
   variant = 'standard',
+  compact = false,
   onNavigate,
 }: CourseConceptRailProps) {
   const { t } = useTranslation();
@@ -55,6 +58,7 @@ export default function CourseConceptRail({
       items={items}
       primaryId={read.status === 'ok' ? read.primaryId : undefined}
       emptyMessage={emptyMessage}
+      compact={compact}
       onNavigate={onNavigate}
       title={t('academy.courseHub.conceptRail.title')}
       subtitle={t('academy.courseHub.conceptRail.subtitle')}

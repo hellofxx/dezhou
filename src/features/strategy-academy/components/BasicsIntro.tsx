@@ -138,10 +138,15 @@ export default function BasicsIntro() {
               />
             </div>
             <span className="text-xs text-[var(--ivory-muted)] font-numeric shrink-0">
-              Step {currentStep + 1} / {totalSteps}
+              {t('academy.basicsIntro.stepProgress', { current: currentStep + 1, total: totalSteps })}
             </span>
           </div>
         </motion.div>
+
+        {/* 移动端步骤点仅图标：在步骤条下方显式给出当前步骤名，避免当前位置不可读 */}
+        <p className="mb-2 text-xs text-[var(--brass-bright)] md:hidden" aria-live="polite">
+          {t('academy.basicsIntro.currentStep', { title: resolveBasicsStepTitle(t, step) })}
+        </p>
 
         {/* Step indicator dots */}
         <div className="flex items-center gap-1.5 mb-6">

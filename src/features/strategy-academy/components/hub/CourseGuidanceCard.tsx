@@ -33,6 +33,18 @@ export default function CourseGuidanceCard({ guidance, onOpenMap, relationNotice
   const hasAction = guidance.kind !== 'blocked' && guidance.kind !== 'done';
   // 任务卡来自默认首页（非地图）：不带 stageIndex，返回时回 /lesson 任务视图而非完整地图。
   const linkState = hubFrom();
+  const asideStep = guidance.kind === 'basics'
+    ? 'basics'
+    : guidance.kind === 'concept' || (guidance.kind === 'review' && reason.kind === 'reviewTheory')
+      ? 'concept'
+      : guidance.kind === 'practice' || guidance.kind === 'review'
+        ? 'practice'
+        : undefined;
+  const asideItems = [
+    { key: 'basics', label: t('academy.courseHub.guidance.target.basics') },
+    { key: 'concept', label: t('academy.courseHub.lanes.theory') },
+    { key: 'practice', label: t('academy.courseHub.lanes.practice') },
+  ] as const;
   return (
     <section
       className="panel relative w-full max-w-3xl overflow-hidden"
@@ -44,7 +56,8 @@ export default function CourseGuidanceCard({ guidance, onOpenMap, relationNotice
         aria-hidden="true"
         className="absolute inset-y-0 left-0 w-[3px] bg-[linear-gradient(180deg,var(--brass-bright),var(--brass-deep))]"
       />
-      <div className="min-w-0 pl-2">
+      <div className="min-w-0 pl-2 xl:grid xl:grid-cols-[minmax(0,1fr)_180px] xl:gap-6">
+        <div className="min-w-0">
         <p className="m-0 font-numeric text-3xs uppercase tracking-[0.2em] text-[var(--brass-text)]">
           {t('academy.courseHub.guidance.eyebrow')}
         </p>
@@ -119,6 +132,32 @@ export default function CourseGuidanceCard({ guidance, onOpenMap, relationNotice
             {t('academy.courseHub.guidance.openMap')}
           </Button>
         </div>
+        </div>
+        <aside
+          aria-label={t('academy.courseHub.guidance.asideTitle')}
+          className="hidden xl:flex xl:flex-col xl:gap-2 xl:border-l xl:border-[var(--walnut-border)] xl:pl-5"
+        >
+          <p className="m-0 font-numeric text-3xs uppercase tracking-[0.2em] text-[var(--ivory-muted)]">
+            {t('academy.courseHub.guidance.asideTitle')}
+          </p>
+          <ul className="m-0 list-none space-y-1 p-0">
+            {asideItems.map((item) => (
+              <li
+                key={item.key}
+                className={`rounded-sm px-2 py-1.5 text-xs ${
+                  asideStep === item.key
+                    ? 'border border-[var(--brass)]/40 bg-[var(--brass-bright)]/10 text-[var(--brass-bright)]'
+                    : 'text-[var(--ivory-muted)]'
+                }`}
+              >
+                {item.label}
+              </li>
+            ))}
+          </ul>
+          <p className="m-0 mt-1 text-[11px] leading-relaxed text-[var(--ivory-muted)]">
+            {t('academy.courseHub.guidance.asideHint')}
+          </p>
+        </aside>
       </div>
     </section>
   );
