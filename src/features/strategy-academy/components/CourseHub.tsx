@@ -210,10 +210,10 @@ export default function CourseHub() {
               <span className="mr-1 text-xs text-[var(--ivory-muted)]">
                 {t('academy.courseHub.map.exploreTitle')}
               </span>
-              <Button asChild variant="outline" className="min-h-11">
+              <Button asChild variant="quiet" size="sm" className="min-h-11">
                 <Link to="/academy" data-hub-action="academy-map">{t('academy.courseHub.map.academy')}</Link>
               </Button>
-              <Button asChild variant="outline" className="min-h-11">
+              <Button asChild variant="quiet" size="sm" className="min-h-11">
                 <Link to="/theory" data-hub-action="theory-map">{t('academy.courseHub.map.theory')}</Link>
               </Button>
             </nav>

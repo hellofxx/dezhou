@@ -213,12 +213,13 @@
     },
     "guidance": {
       "eyebrow": "What to learn now",
-      "title": "Next step",
-      "target": {
+      "heading": {
         "basics": "Basics",
-        "review": "Due reviews",
-        "concept": "{{chapter}}",
-        "practice": "{{lesson}}"
+        "review": "Review today's due questions",
+        "concept": "Read this chapter first: {{chapter}}",
+        "practice": "Lesson: {{lesson}}",
+        "done": "Route learning tasks complete",
+        "blocked": "No recommended task right now"
       },
       "reason": {
         "basics": "Start with a few basics lessons to build the foundation and unlock the course path.",
@@ -234,7 +235,9 @@
         "basics": "Finish Basics.",
         "review": "Complete this round of due reviews (theory and general).",
         "chapter": "Read the chapter and finish its end-of-chapter quiz.",
-        "lesson": "Read the lesson and finish its quiz."
+        "lesson": "Read the lesson and finish its quiz.",
+        "chapterNamed": "Read {{chapter}} and finish its end-of-chapter quiz.",
+        "lessonNamed": "Read {{lesson}} and finish its lesson quiz."
       },
       "cta": {
         "basics": "Start Basics",

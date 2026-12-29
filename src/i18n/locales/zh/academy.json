@@ -213,12 +213,13 @@
     },
     "guidance": {
       "eyebrow": "现在学什么",
-      "title": "下一步",
-      "target": {
+      "heading": {
         "basics": "基础入门",
-        "review": "到期复习",
-        "concept": "{{chapter}}",
-        "practice": "{{lesson}}"
+        "review": "复习今日到期题",
+        "concept": "先读这一章：{{chapter}}",
+        "practice": "课时：{{lesson}}",
+        "done": "路线学习任务已完成",
+        "blocked": "暂无可推荐任务"
       },
       "reason": {
         "basics": "先用几节入门课补齐基础，之后的课程路径会自动解锁。",
@@ -234,7 +235,9 @@
         "basics": "完成基础入门。",
         "review": "做完本轮到期复习（理论 + 通用）。",
         "chapter": "读完本章并完成章末小测。",
-        "lesson": "读完本课并完成课后小测。"
+        "lesson": "读完本课并完成课后小测。",
+        "chapterNamed": "读完《{{chapter}}》并完成章末小测。",
+        "lessonNamed": "读完《{{lesson}}》并完成课后小测。"
       },
       "cta": {
         "basics": "开始基础入门",
