@@ -1,6 +1,6 @@
 # 变更日志（CHANGELOG）
 
-> 状态：Historical · 最后复核：2026-12-28
+> 状态：Historical · 最后复核：2026-12-29
 > 本文件归档德州扑克训练平台的版本演进，仅保留当月变更。
 > 跨月记录从 git 历史追溯；本地 `.archive/` 仅作备份，不入库、不作事实源。
 > PRD.md 与 TDD.md 仅保留当前规格，执行历史统一汇集于此。
@@ -9,6 +9,16 @@
 
 ## [Unreleased]
 
+### 2026-12-29 课程学习路径有效性修复（9 批）
+
+- **结果反馈与重练**：策略课后小测结果页按「下一课 / 重练本课 / 回课程地图」三档收敛，完成纸条与完成页共用 `onRetryQuiz`，重练直达 `quiz` 阶段且清空上一轮错题；理论章末结果页同口径直接进入下一章；到期复习任务卡直达复习会话，`ReviewSession` 接受 `initialItems` 空数组契约并保留回源续航。
+- **下一步解析单源**：`shared/utils/courseNext.ts` 收拢 `resolveNextLessonId` / `resolveCourseNext`，策略学院向导、`CourseGuidanceCard`、每日训练计划与守卫断言改用同一解析；删除 `weakConcept` / `weakLesson` / `reviewTheory` / `reviewGeneric` 死分支，复习路由令牌统一为 `/?review=theory`。
+- **信用免修与锁定页**：`CourseLockedView` 按 `variant` 取真实关卡，复用 `isCourseStageUnlockedByCompleted` / `isStageCredited`，L1–L4 定位免修只放宽自身与向前路径并显示「已免修」无 CTA；未解锁关卡只说明无「去完成」按钮；`TheoryLockedView` 前置章只列可访问章，`TheoryBridgeCard` 支持 `accessibleChapterIds`，`AcademyHome` 完成度纳入免修。
+- **节点显示状态**：新增 `shared/utils/courseNodeStatus.ts`（exempt / completed / mastered / passing / needs-review / unread / locked），理论 `TheoryChapterChip` / `TheoryLadder` 与策略 `StageLane` 共用；徽章只读首考 `firstScore`，可访问未读不落 locked，`isCurrentStep` 只影响 `aria-current`；`TheoryHome` 基础门禁读真实 `basicsCompleted`，学习轨道消费真实 `creditLevels`。
+- **阶段与来源回传**：`buildHubStages` 按 `nonExemptLessonIds` 对称统计 `doneLessons/totalLessons` 并输出 `exemptCount` 与 `preferredStageId`；`localTrackGate` 按 `variant` 解析分支与常开课；`TheoryHome` 实践桥、`CourseStudyRail` / `TheoryChapterRail` 术语链、`TheoryHome` / `CourseLocalBranchCard` 地图链补齐 `courseBack` 来源 state，`CourseView` 理论跳转与轨道跳转统一走 `academyMapFrom()`。
+- **地图泳道降噪**：`StageRelationList` 从 `StageLane` 拆出（关系出口默认折叠为 `details[data-stage-relations]`），课程目录保序不再按未读重排，未读 chip 去半透明、锁定 chip 用 `saturate-50` 与说明文本，阶段卡五态（exempt / complete / current / unlocked / locked）与基础必读默认收起；主线下一步 `nextLessonId` 用 `aria-current="step"` 高亮。
+- **枢纽与回执收口**：`CourseGuidanceCard` 以 h2 承载目标名、完成标准带具体课时 / 章名，地图入口退为 quiet；`CourseHubHeader` 去掉重复进度与身份说明，任务视图仅保留一枚主 CTA；`CourseDoneSlip` 打开时取代 `CourseDoneView`（单一回执，不再并存）；返回图标统一 `ArrowLeft`，`stateForBackTarget` 为返回落点生成与来源一致的 state，阶段返回文案改「返回原课程阶段」；掌握卡按 `totalCoreChapters` / 最弱章 CTA 与「重考只作练习」文案对齐，学习导轨分母按核心章且锁定项不可点。
+- **验证**：`tsc --noEmit` / `tsc -b`、全量 `eslint src`、`arch:check`（824 模块 / 3282 边）、`content:check`、`content:fingerprint:check`、`repo:check`、`docs:check`、`agents:map:check`、`vite build`、`release:check`、`size:check` 均通过；全量 Vitest 606 文件 / 4744 用例通过（其中 `TheoryChapterView.backNav.test.tsx` 阶段返回文案断言已随 `backToStageInCourseHub` 同步）；Playwright e2e（Chromium 桌面 + 移动视口，系统 Chrome 本地兜底）36 用例全量通过；首轮 2 处失败已修复——`e2e/lesson-hub.test.ts` 阶段返回按钮断言随 `nav.backToStageInCourseHub` 更新，`e2e/progress-center.test.ts` 补侧栏跳转落点等待以消除进度页与训练页同名链接的竞态。逐提交在临时 detached worktree 中独立 `tsc --noEmit` 全部通过。本批不改课程正文、题库、持久化版本与用户历史进度。
 ### 2026-12-28 图标体系统一：Lucide 规范名、尺寸档与语义常量
 
 - **配置与命名**：`src/app/providers.tsx` 挂载 `LucideProvider strokeWidth={1.5} color="currentColor"`；移除 `GradeIcon` / `RankIcon` / `OpponentGlyph` / `VariantGlyph` 的 1.75 描边覆盖；14 个 Lucide 旧别名在 58 个文件中改为规范名（如 `Home → House`、`AlertTriangle → TriangleAlert`），help-center 图标 key `bar-chart3 → chart-column`。
