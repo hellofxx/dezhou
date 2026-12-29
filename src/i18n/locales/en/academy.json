@@ -118,6 +118,7 @@
     "pathComplete": "You have completed this stage",
     "restartLesson": "Restart Lesson",
     "restartPractice": "Restart Practice",
+    "retryQuiz": "Retake Quiz",
     "nextLesson": "Next Lesson: {{title}}",
     "recommendedNext": "Recommended Next",
     "trackInfo": "{{count}} lessons · {{duration}}",

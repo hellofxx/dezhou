@@ -89,7 +89,7 @@ describe('CourseDoneSlip 掌握度反馈', () => {
     expect(dialog.textContent).not.toContain('本课已掌握');
   });
 
-  it('通过时重学为唯一主 CTA，下一课为 outline 且仍可点', () => {
+  it('通过（未接重练接线）时下一课为主 CTA，重学为 outline 且仍可点', () => {
     const onNext = vi.fn();
     const onRestart = vi.fn();
     const dialog = render({ quizScore: 70, firstScore: 70, onNext, onRestart });
@@ -97,24 +97,97 @@ describe('CourseDoneSlip 掌握度反馈', () => {
     const next = button(dialog, NEXT_LABEL);
     expect(restarts).toHaveLength(1);
     const restart = restarts[0]!;
-    expect(restart.className).toContain('btn-brass');
+    expect(button(dialog, '重练小测')).toBeUndefined();
+    expect(next?.className).toContain('btn-brass');
+    expect(next?.className).toContain('whitespace-normal');
+    expect(next?.className).not.toContain('truncate');
+    expect(restart.className).not.toContain('btn-brass');
+    expect(restart.className).toContain('border');
     expect(next).toBeDefined();
     expect(next?.disabled).toBe(false);
-    expect(next?.className).not.toContain('btn-brass');
-    expect(next?.className).toContain('border');
     act(() => next?.click());
     act(() => restart.click());
     expect(onNext).toHaveBeenCalledTimes(1);
     expect(onRestart).toHaveBeenCalledTimes(1);
   });
 
+  it.each([60, 79])('通过（首考 %i 分，已接重练）时下一课为主 CTA，重练为金属次 CTA', (score) => {
+    const onNext = vi.fn();
+    const onRetryQuiz = vi.fn();
+    const dialog = render({ quizScore: score, firstScore: score, onNext, onRetryQuiz });
+    const next = button(dialog, NEXT_LABEL);
+    const retry = button(dialog, '重练小测');
+    const restart = button(dialog, '重学本课');
+    expect(next?.className).toContain('btn-brass');
+    expect(retry?.className).toContain('btn-metal');
+    expect(retry?.className).not.toContain('btn-brass');
+    expect(restart?.className).not.toContain('btn-brass');
+    expect(restart?.className).toContain('border');
+    expect(next?.className).toContain('whitespace-normal');
+    expect(dialog.querySelector('[role="group"]')?.textContent ?? '').not.toContain('下一课：');
+    expect(buttons(dialog).filter((item) => (item.textContent ?? '').includes('下一课')).length).toBe(1);
+    const actionOrder = buttons(dialog)
+      .map((item) => item.textContent ?? '')
+      .filter((text) => text.includes('下一课') || text.includes('重练小测') || text.includes('重学本课'));
+    expect(actionOrder[0]).toContain('下一课');
+    expect(actionOrder[1]).toContain('重练小测');
+    act(() => next?.click());
+    act(() => retry?.click());
+    expect(onNext).toHaveBeenCalledTimes(1);
+    expect(onRetryQuiz).toHaveBeenCalledTimes(1);
+  });
+
+  it('待复习（首考 59 分，已接重练）时重练为主 CTA，重学次级、下一课 outline 仍可点', () => {
+    const onNext = vi.fn();
+    const onRestart = vi.fn();
+    const onRetryQuiz = vi.fn();
+    const dialog = render({ quizScore: 59, firstScore: 59, onNext, onRestart, onRetryQuiz });
+    const retry = button(dialog, '重练小测');
+    const restart = button(dialog, '重学本课');
+    const next = button(dialog, NEXT_LABEL);
+    expect(retry?.className).toContain('btn-brass');
+    expect(restart?.className).toContain('btn-metal');
+    expect(restart?.className).not.toContain('btn-brass');
+    expect(next?.className).not.toContain('btn-brass');
+    expect(next?.className).toContain('border');
+    expect(next?.disabled).toBe(false);
+    const actionOrder = buttons(dialog)
+      .map((item) => item.textContent ?? '')
+      .filter((text) => text.includes('下一课') || text.includes('重练小测') || text.includes('重学本课'));
+    expect(actionOrder[0]).toContain('重练小测');
+    expect(actionOrder[1]).toContain('重学本课');
+    expect(actionOrder[2]).toContain('下一课');
+    act(() => retry?.click());
+    act(() => next?.click());
+    expect(onRetryQuiz).toHaveBeenCalledTimes(1);
+    expect(onNext).toHaveBeenCalledTimes(1);
+  });
+
+  it('待复习未接重练接线时回退为重学为主 CTA，下一课 outline 仍可点', () => {
+    const dialog = render({ quizScore: 59, firstScore: 59 });
+    expect(button(dialog, '重练小测')).toBeUndefined();
+    expect(button(dialog, '重学本课')?.className).toContain('btn-brass');
+    const next = button(dialog, NEXT_LABEL);
+    expect(next?.className).not.toContain('btn-brass');
+    expect(next?.className).toContain('border');
+  });
+
+  it('通过但无下一课且已接重练时，重练为主 CTA', () => {
+    const dialog = render({ quizScore: 60, firstScore: 60, nextLesson: undefined, onRetryQuiz: () => {} });
+    expect(button(dialog, '下一课')).toBeUndefined();
+    expect(button(dialog, '重练小测')?.className).toContain('btn-brass');
+    expect(button(dialog, '重学本课')?.className).not.toContain('btn-brass');
+    expect(button(dialog, '返回课程目录')?.className).not.toContain('btn-brass');
+  });
+
   it('已掌握时下一课为主 CTA，重学为金属次 CTA', () => {
-    const dialog = render({ quizScore: 80, firstScore: 80 });
+    const dialog = render({ quizScore: 80, firstScore: 80, onRetryQuiz: () => {} });
     const next = button(dialog, NEXT_LABEL);
     const restart = button(dialog, '重学本课');
     expect(next?.className).toContain('btn-brass');
     expect(restart?.className).toContain('btn-metal');
     expect(restart?.className).not.toContain('btn-brass');
+    expect(button(dialog, '重练小测')).toBeUndefined();
   });
 
   it('没有下一课时不渲染下一课入口，待复习仍以重学为主', () => {

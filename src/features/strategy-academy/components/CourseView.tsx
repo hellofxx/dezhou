@@ -207,6 +207,13 @@ export default function CourseView() {
     }
   }, []);
 
+  // 未达标结果页主 CTA：直接回到课后测验重练，清空上一轮得分/错题并关闭回执纸条
+  const handleRetryQuiz = useCallback(() => {
+    setPhase('quiz');
+    setQuizScore(0); setWrongQuestionIds([]);
+    setDoneSlipOpen(false);
+  }, []);
+
   // 所有 hooks 之后再分派状态：异步加载中不能提前 return，否则 hook 数量在加载前后不一致
   if (loadedLessons === null) return <div className="py-6"><PageSkeleton /></div>;
   if (!lessonSummary || !lesson) {
@@ -342,6 +349,7 @@ export default function CourseView() {
               backLabel={t(back.labelKey)}
               onNext={goNextLesson}
               onRestart={handleRestart}
+              onRetryQuiz={handleRetryQuiz}
               onNavigateToTrack={(trackId) => navigate(`/academy/tracks?track=${trackId}`)}
             />
             <CourseDoneSlip
@@ -355,6 +363,7 @@ export default function CourseView() {
               onBack={() => navigate(back.to)}
               backLabel={t(back.labelKey)}
               onRestart={() => handleRestart('units')}
+              onRetryQuiz={handleRetryQuiz}
               onClose={() => setDoneSlipOpen(false)}
             />
           </>
