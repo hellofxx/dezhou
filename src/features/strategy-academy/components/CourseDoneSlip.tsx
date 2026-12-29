@@ -124,7 +124,7 @@ export default function CourseDoneSlip({
   const metrics = isDrill && drillResult ? drillMetrics : quizMetrics;
 
   const actions: ResultAction[] = [];
-  if (isDrill || isMastered) {
+  if (isDrill) {
     if (nextLesson) {
       actions.push({
         label: t('academy.courseView.nextLesson', { defaultValue: '下一课：{{title}}', title: nextLesson.title }),
@@ -154,7 +154,7 @@ export default function CourseDoneSlip({
       actions.push({
         label: t('academy.courseView.retryQuiz', { defaultValue: '重练小测' }),
         onClick: onRetryQuiz,
-        variant: retryPrimary ? 'primary' : 'secondary',
+        variant: retryPrimary ? 'primary' : masteryState === 'mastered' ? 'outline' : 'secondary',
         icon: <RotateCcw size={16} />,
       });
     }

@@ -1,6 +1,6 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
-import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
-import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import i18n from '@/i18n/config';
 import CourseView from './CourseView';
 import { useAcademyStore } from '../store';
@@ -22,6 +22,11 @@ import { findLevelSummaryByLessonId, findLessonSummaryById } from '../utils/acad
  */
 
 const PATH = '/lesson/:lessonId';
+
+function BackStateProbe() {
+  const location = useLocation();
+  return <div data-testid="back-state-probe">{`${location.pathname}|${JSON.stringify(location.state ?? null)}`}</div>;
+}
 
 function renderAt(lessonId: string) {
   return render(
@@ -68,6 +73,22 @@ describe('CourseView：未知课程与门禁', () => {
     renderAt('l2-raise-sizing');
     await waitFor(() => expect(screen.getByText('该课程尚未解锁')).toBeTruthy());
     expect(screen.getByText('返回课程目录')).toBeTruthy();
+  });
+
+  it('锁定页返回携带与落点一致的来源 state', async () => {
+    render(
+      <MemoryRouter initialEntries={[{ pathname: '/lesson/l2-raise-sizing', state: { courseFrom: { source: 'academy-map' } } }]}>
+        <Routes>
+          <Route path={PATH} element={<CourseView />} />
+          <Route path="/academy" element={<BackStateProbe />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+    await waitFor(() => expect(screen.getByText('该课程尚未解锁')).toBeTruthy());
+    fireEvent.click(screen.getByRole('button', { name: i18n.t('nav.backToAcademyMap') }));
+    await waitFor(() =>
+      expect(screen.getByTestId('back-state-probe').textContent).toBe('/academy|{"courseFrom":{"source":"academy-map"}}'),
+    );
   });
 
   it('调试解锁激活时 Level 门禁放行', async () => {

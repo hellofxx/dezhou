@@ -152,20 +152,31 @@ describe('CourseDoneView 掌握度反馈', () => {
     expect(button('重学本课')?.className).toContain('border');
   });
 
-  it('已掌握时下一课为主 CTA，重学仍可点击', () => {
+  it('已掌握时下一课为主 CTA，重考描边次级、重学金属次级且均可点', () => {
     const onNext = vi.fn();
     const onRestart = vi.fn();
-    render({ quizScore: 80, firstScore: 80, onNext, onRestart, onRetryQuiz: () => {} });
+    const onRetryQuiz = vi.fn();
+    render({ quizScore: 80, firstScore: 80, onNext, onRestart, onRetryQuiz });
     const next = button(NEXT_LABEL);
     const restart = button('重学本课');
+    const retry = button('重练小测');
     expect(next?.className).toContain('btn-brass');
+    expect(restart?.className).toContain('btn-metal');
     expect(restart?.className).not.toContain('btn-brass');
     expect(restart?.disabled).toBe(false);
-    expect(button('重练小测')).toBeUndefined();
+    expect(retry).toBeDefined();
+    expect(retry?.className).toContain('border');
+    expect(retry?.className).not.toContain('btn-metal');
+    expect(retry?.className).not.toContain('btn-brass');
+    const labels = buttons().map((item) => item.textContent ?? '');
+    expect(labels.findIndex((text) => text.includes('下一课'))).toBeLessThan(labels.findIndex((text) => text.includes('重学本课')));
+    expect(labels.findIndex((text) => text.includes('重学本课'))).toBeLessThan(labels.findIndex((text) => text.includes('重练小测')));
     act(() => next?.click());
     act(() => restart?.click());
+    act(() => retry?.click());
     expect(onNext).toHaveBeenCalledTimes(1);
     expect(onRestart).toHaveBeenCalledWith('units');
+    expect(onRetryQuiz).toHaveBeenCalledTimes(1);
   });
 
   it.each([59, 80])('没有下一课（首考 %i 分）时不伪造下一课入口', (score) => {

@@ -180,14 +180,24 @@ describe('CourseDoneSlip 掌握度反馈', () => {
     expect(button(dialog, '返回课程目录')?.className).not.toContain('btn-brass');
   });
 
-  it('已掌握时下一课为主 CTA，重学为金属次 CTA', () => {
-    const dialog = render({ quizScore: 80, firstScore: 80, onRetryQuiz: () => {} });
+  it('已掌握时下一课为主 CTA，重学为金属次 CTA、重考为描边次级', () => {
+    const onRetryQuiz = vi.fn();
+    const dialog = render({ quizScore: 80, firstScore: 80, onRetryQuiz });
     const next = button(dialog, NEXT_LABEL);
     const restart = button(dialog, '重学本课');
+    const retry = button(dialog, '重练小测');
     expect(next?.className).toContain('btn-brass');
     expect(restart?.className).toContain('btn-metal');
     expect(restart?.className).not.toContain('btn-brass');
-    expect(button(dialog, '重练小测')).toBeUndefined();
+    expect(retry).toBeDefined();
+    expect(retry?.className).toContain('border');
+    expect(retry?.className).not.toContain('btn-metal');
+    expect(retry?.className).not.toContain('btn-brass');
+    const labels = buttons(dialog).map((item) => item.textContent ?? '');
+    expect(labels.findIndex((text) => text.includes('下一课'))).toBeLessThan(labels.findIndex((text) => text.includes('重学本课')));
+    expect(labels.findIndex((text) => text.includes('重学本课'))).toBeLessThan(labels.findIndex((text) => text.includes('重练小测')));
+    act(() => retry?.click());
+    expect(onRetryQuiz).toHaveBeenCalledTimes(1);
   });
 
   it('没有下一课时不渲染下一课入口，待复习仍以重学为主', () => {

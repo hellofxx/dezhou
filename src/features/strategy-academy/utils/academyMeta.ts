@@ -124,10 +124,14 @@ export function inferVariantFromLessonId(lessonId: string): PokerVariant {
 }
 
 /** 同变体序列内的下一课（目录层，替代旧 getAllLessons 全量推导） */
-export function getNextLessonSummary(lessonId: string): LessonSummary | undefined {
+export function getNextLessonSummary(
+  lessonId: string,
+  accessibleLessonIds?: ReadonlySet<string>,
+): LessonSummary | undefined {
   const sequence = getVariantLessonSummaries(inferVariantFromLessonId(lessonId));
   const index = sequence.findIndex((lesson) => lesson.id === lessonId);
-  return index >= 0 ? sequence[index + 1] : undefined;
+  const next = index >= 0 ? sequence[index + 1] : undefined;
+  return next && (!accessibleLessonIds || accessibleLessonIds.has(next.id)) ? next : undefined;
 }
 
 /** 课程在所属变体序列中的进度位置（目录层，供课程页进度条） */

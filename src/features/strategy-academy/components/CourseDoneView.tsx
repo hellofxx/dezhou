@@ -96,7 +96,7 @@ export default function CourseDoneView({
   const isMastered = masteryState === 'mastered';
   const isRetake = attemptCount > 1;
   const retryQuizLabel = t('academy.courseView.retryQuiz', { defaultValue: '重练小测' });
-  const showRetryQuiz = !isDrill && Boolean(onRetryQuiz) && masteryState !== 'mastered';
+  const showRetryQuiz = !isDrill && Boolean(onRetryQuiz);
   const nextIsPrimary = !isDrill && masteryState !== 'needsReview' && Boolean(nextLesson);
   const retryIsPrimary = showRetryQuiz && (masteryState === 'needsReview' || !nextIsPrimary);
   const restartIsPrimary = isDrill || (!nextIsPrimary && !retryIsPrimary);
@@ -188,7 +188,7 @@ export default function CourseDoneView({
   const hasLegacyBridge = !lessonId && anchors.length > 0;
   const actionButtons: DoneActionButton[] = [];
   if (showRetryQuiz && onRetryQuiz) {
-    actionButtons.push({ key: 'retry', label: retryQuizLabel, icon: <RotateCcw size={16} />, onClick: onRetryQuiz, variant: retryIsPrimary ? 'default' : 'secondary' });
+    actionButtons.push({ key: 'retry', label: retryQuizLabel, icon: <RotateCcw size={16} />, onClick: onRetryQuiz, variant: retryIsPrimary ? 'default' : masteryState === 'mastered' ? 'outline' : 'secondary' });
   }
   if (nextLesson) {
     actionButtons.push({ key: 'next', label: t('academy.courseView.nextLesson', { defaultValue: '下一课：{{title}}', title: nextLesson.title }), icon: <ArrowRight size={16} />, iconAfter: true, onClick: onNext, variant: nextIsPrimary ? 'default' : 'outline' });

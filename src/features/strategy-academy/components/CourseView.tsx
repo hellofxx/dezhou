@@ -160,8 +160,8 @@ export default function CourseView() {
   );
 
   const handleDrillExit = useCallback(() => {
-    navigate(back.to);
-  }, [navigate, back.to]);
+    navigate(back.to, { state: stateForBackTarget(back) });
+  }, [navigate, back]);
 
   // P2-01 + P0 学习闭环：课后测验结果（分数 / 实际题量 / 错题 id）经 completeCourse 落库
   const handleQuizComplete = useCallback(
@@ -198,7 +198,7 @@ export default function CourseView() {
   // 所有 hooks 之后再分派状态：异步加载中不能提前 return，否则 hook 数量在加载前后不一致
   if (loadedLessons === null) return <div className="py-6"><PageSkeleton /></div>;
   if (!lessonSummary || !lesson) {
-    return <CourseNotFound message={t('academy.courseView.notFound')} hint={t('academy.courseView.notFoundHint')} backLabel={t(back.labelKey)} onBack={() => navigate(back.to)} />;
+    return <CourseNotFound message={t('academy.courseView.notFound')} hint={t('academy.courseView.notFoundHint')} backLabel={t(back.labelKey)} onBack={() => navigate(back.to, { state: stateForBackTarget(back) })} />;
   }
 
   // P4 修复（4.1-P1-1 + 4.1-P2-1）+ 审计 1.1：未解锁的课程显示锁定提示（按所属条目取前置）
@@ -218,7 +218,7 @@ export default function CourseView() {
         variant={variant}
         creditLevels={creditLevels ?? []}
         basicsCompleted={basicsCompleted}
-        onBack={() => navigate(back.to)}
+        onBack={() => navigate(back.to, { state: stateForBackTarget(back) })}
         backLabel={t(back.labelKey)}
       />
     );
@@ -226,7 +226,7 @@ export default function CourseView() {
 
   if (!contentReady) return <div className="py-6"><PageSkeleton /></div>;
 
-  const nextLesson = getNextLessonSummary(lesson.id);
+  const nextLesson = getNextLessonSummary(lesson.id, accessibleLessonIds);
 
   // 主完成页与结果纸条共用：重置完成态后进入下一课，避免同一 CourseView 实例沿用旧 phase。
   const goNextLesson = () => {
@@ -259,7 +259,7 @@ export default function CourseView() {
       isDrill={isDrill}
       progress={progress}
       completedLessons={completedLessons}
-      onBack={() => navigate(back.to)}
+      onBack={() => navigate(back.to, { state: stateForBackTarget(back) })}
       backLabel={t(back.labelKey)}
       toolbarSlot={<LessonReviewMeta lessonId={lesson.id} />}
     />
