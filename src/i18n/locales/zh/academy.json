@@ -83,6 +83,7 @@
     "notFound": "课程未找到",
     "notFoundHint": "该课时可能已调整或链接有误，返回课程目录继续学习。",
     "backToAcademy": "返回实战地图",
+    "exempt": "已免修",
     "lessonOf": "第 {{current}}/{{total}} 课",
     "localLessonBadge": "本土课 · L7 扩展",
     "lessonOrder": "第 {{order}} 课",
@@ -262,7 +263,8 @@
   },
   "theoryBridge": {
     "title": "查看理论推导",
-    "subtitle": "本课的推导过程见理论学院对应章节"
+    "subtitle": "本课的推导过程见理论学院对应章节",
+    "chapterLocked": "该章尚未解锁"
   },
   "lessonUnit": {
     "introTitle": "课程路线图",

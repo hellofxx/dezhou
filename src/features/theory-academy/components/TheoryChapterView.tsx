@@ -53,6 +53,8 @@ export default function TheoryChapterView() {
   const startChapter = useTheoryStore((s) => s.startChapter);
   const recordChapterAttempt = useTheoryStore((s) => s.recordChapterAttempt);
   const completedChapters = useTheoryStore((s) => s.progress.completedChapters);
+  const creditLevels = useTheoryStore((s) => s.progress.placement?.creditLevels);
+  const legacyUnlockedLevels = useTheoryStore((s) => s.progress.legacyUnlockedLevels);
   const activeVariant = useTheoryStore((s) => s.progress.activeVariant);
   const quizScores = useTheoryStore((s) => s.progress.quizScores);
   const bookmarkedChapters = useTheoryStore((s) => s.progress.bookmarkedChapters ?? []);
@@ -119,10 +121,9 @@ export default function TheoryChapterView() {
   if (!debugUnlocked && !isTheoryLevelUnlocked(levelSummary.id)) {
     return (
       <TheoryLockedView
-        chapter={chapterSummary}
-        level={levelSummary}
-        variant={activeVariant}
-        completedChapters={completedChapters}
+        chapter={chapterSummary} level={levelSummary} variant={activeVariant}
+        completedChapters={completedChapters} creditLevels={creditLevels}
+        legacyUnlockedLevels={legacyUnlockedLevels} back={back}
       />
     );
   }

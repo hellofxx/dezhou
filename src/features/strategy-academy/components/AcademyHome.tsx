@@ -5,15 +5,19 @@ import { transitionSlow, transitionStandard } from '@/shared/utils/motion';
 import { SectionLabel } from '@/shared/components/layout/SectionLabel';
 import { BackLink } from '@/shared/components/layout/BackLink';
 import { academyMapFrom } from '@/shared/utils/courseBack';
+import { isStageCredited } from '@/shared/utils/courseRelationAccess';
+import { getTheoryDataSource } from '@/shared/stores/theoryDataSourceRegistry';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAcademy } from '../hooks/useAcademy';
+import { useTheoryLearningSnapshot } from '../hooks/useTheoryLearningSnapshot';
 import { useAcademyStore } from '../store';
 import {
   getLevelSummariesByVariant,
   getVariantLessonSummaries,
 } from '../utils/academyMeta';
 import { LevelLadder, findActiveLevelId } from './LevelLadder';
+import { buildLearningStages } from '../utils/learningStages';
 import AcademyAssessmentCard from './AcademyAssessmentCard';
 import { TheoryBridgeCard } from './TheoryBridgeCard';
 import { getLessonMeta } from '../data/lessonMeta';
@@ -28,6 +32,7 @@ export default function AcademyHome() {
   const { progress, getTotalProgress, basicsProgress } = useAcademy();
   const isLevelEntryUnlocked = useAcademyStore((s) => s.isLevelEntryUnlocked);
   const activeVariant = useAcademyStore((s) => s.activeVariant);
+  const creditLevels = useAcademyStore((s) => s.placement?.creditLevels);
 
   const totalProgress = getTotalProgress();
 
@@ -50,6 +55,7 @@ export default function AcademyHome() {
 
   // ACAD-05：阶梯按当前变体渲染（manifest 已按变体分组；L1/L2 复用共享基础层）
   const ladderLevels = getLevelSummariesByVariant(activeVariant);
+  const stages = useMemo(() => buildLearningStages(ladderLevels).stages, [ladderLevels]);
   // 变体阶梯按自身 Level 序列判断前置（l3 → l4b → l5 ...），标准 L1/L2 仍回退标准序列
   const isLadderEntryUnlocked = (levelId: string) =>
     isLevelEntryUnlocked(levelId, activeVariant);
@@ -60,9 +66,15 @@ export default function AcademyHome() {
     isLadderEntryUnlocked,
   );
   const activeLevel = ladderLevels.find((l) => (l.id ?? String(l.level)) === activeLevelId) ?? null;
-  const completedLevels = ladderLevels.filter((level) =>
-    level.lessons.every((lesson) => progress.completedLessons.includes(lesson.id))
-  );
+  // 已完成 Level 纳入定位测评免修（L1–L4 经共享 isStageCredited 判定，与门禁同源）
+  const completedLevels = useMemo(() => {
+    const credit = creditLevels ?? [];
+    return ladderLevels.filter((level) => {
+      const stage = stages.find((item) => item.id === (level.id ?? `l${level.level}`));
+      if (stage && isStageCredited(stage, credit)) return true;
+      return level.lessons.every((lesson) => progress.completedLessons.includes(lesson.id));
+    });
+  }, [ladderLevels, stages, creditLevels, progress.completedLessons]);
   // 检查点入口（仅标准变体）：优先最近完成的一级（随时可自查），否则指向当前学习中的一级（页面给锁定进度）
   const checkpointLevel = activeVariant === 'standard'
     ? completedLevels.at(-1) ?? activeLevel ?? null
@@ -74,6 +86,13 @@ export default function AcademyHome() {
     );
     return [...new Set(anchors)].slice(0, 3);
   }, [activeLevel]);
+  // 理论章可访问性只读投影（数据源未提供 isChapterAccessible 时视为全部可访问）
+  const theorySnapshot = useTheoryLearningSnapshot();
+  const accessibleChapterIds = useMemo(() => {
+    const source = getTheoryDataSource();
+    if (typeof source?.isChapterAccessible !== 'function') return undefined;
+    return theoryAnchors.filter((chapterId) => source.isChapterAccessible?.(chapterId) === true);
+  }, [theoryAnchors, theorySnapshot]);
 
   return (
     <div className="h-full overflow-auto">
@@ -141,6 +160,7 @@ export default function AcademyHome() {
           <aside aria-label={t('academy.railAria')} className="space-y-4 lg:sticky lg:top-2">
             <TheoryBridgeCard
               anchors={theoryAnchors}
+              accessibleChapterIds={accessibleChapterIds}
               onNavigate={(route) => navigate(route, { state: academyMapFrom() })}
             />
             {/* 评估区：检查点 / 认证 / 定位测评统一入口（闭环步骤③锚点目标） */}
@@ -307,4 +327,3 @@ function ToolsGrid({ basicsCompleted }: { basicsCompleted: boolean }) {
     </motion.section>
   );
 }
-

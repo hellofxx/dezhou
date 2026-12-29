@@ -83,6 +83,7 @@
     "notFound": "Course not found",
     "notFoundHint": "This lesson may have been reorganised or the link is broken. Return to the course hub to keep learning.",
     "backToAcademy": "Back to practice map",
+    "exempt": "Exempted",
     "lessonOf": "Lesson {{current}}/{{total}}",
     "localLessonBadge": "Local Lesson · L7 Extension",
     "lessonOrder": "Lesson {{order}}",
@@ -262,7 +263,8 @@
   },
   "theoryBridge": {
     "title": "View the theory",
-    "subtitle": "The derivations behind this lesson live in these Theory Academy chapters"
+    "subtitle": "The derivations behind this lesson live in these Theory Academy chapters",
+    "chapterLocked": "This chapter is locked"
   },
   "lessonUnit": {
     "introTitle": "Lesson Roadmap",

@@ -57,4 +57,27 @@ describe('TheoryBridgeCard', () => {
     const row = screen.getByRole('button', { name: 't9-future-chapter' });
     expect(row.textContent).not.toContain('theory.chapterTitle');
   });
+
+  it('不可访问的理论章渲染为非按钮说明，可访问章仍可点击', () => {
+    const onNavigate = vi.fn();
+    render(
+      <TheoryBridgeCard
+        anchors={['t3-position-value', 't2-ev']}
+        accessibleChapterIds={['t2-ev']}
+        onNavigate={onNavigate}
+      />,
+    );
+
+    expect(screen.getByText('位置价值的来源')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: '位置价值的来源' })).toBeNull();
+    const note = screen.getByRole('note');
+    expect(note.getAttribute('aria-disabled')).toBe('true');
+    expect(note.textContent).toContain('该章尚未解锁');
+
+    const accessibleRow = screen.getByRole('button', {
+      name: '期望值（EV）：所有决策的统一度量',
+    });
+    accessibleRow.click();
+    expect(onNavigate).toHaveBeenCalledWith('/theory/chapter/t2-ev');
+  });
 });
