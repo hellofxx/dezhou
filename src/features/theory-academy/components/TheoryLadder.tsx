@@ -38,7 +38,8 @@ const TIER_CLASS: Record<TheoryTier, string> = {
 interface TheoryLadderProps {
   levels: TheoryLevelSummary[];
   completedChapters: string[];
-  quizScores: Record<string, number>;
+  /** 首考分（chapterId → 首次正式成绩）；历史最佳分不得用于徽章 */
+  firstScores: Readonly<Record<string, number>>;
   isUnlocked: (levelId: string) => boolean;
   /** 定位测评免修的 Level id 列表（渲染「定位免修」徽章，不改变解锁判定） */
   creditLevels?: readonly string[];
@@ -74,7 +75,7 @@ export function findActiveTheoryLevelId(
 export function TheoryLadder({
   levels,
   completedChapters,
-  quizScores,
+  firstScores,
   isUnlocked,
   creditLevels = [],
   bookmarkedChapters = [],
@@ -94,20 +95,9 @@ export function TheoryLadder({
   const openChapter = (chapterId: string) =>
     navigate(`/theory/chapter/${chapterId}`, { state: theoryMapFrom() });
 
-  const handleHeadClick = (level: TheoryLevelSummary, expanded: boolean) => {
-    if (expanded) {
-      // 头部点击优先进入首个未完成核心章；核心章全读完才回退到增补章
-      const core = getCoreChaptersOfLevel(level);
-      const target =
-        core.find((c) => !completedChapters.includes(c.id))
-        ?? getSupplementalChaptersOfLevel(level).find((c) => !completedChapters.includes(c.id))
-        ?? core[0]
-        ?? level.chapters[0];
-      if (target) openChapter(target.id);
-    } else {
-      setExpandedId(level.id);
-    }
-  };
+  // 行头按钮只做展开 / 折叠，不再兼作“跳首个未读章”的导航入口
+  const toggleExpanded = (levelId: string, expanded: boolean) =>
+    setExpandedId(expanded ? null : levelId);
 
   return (
     <section
@@ -166,6 +156,8 @@ export function TheoryLadder({
                 <span className="level-node-badge" aria-hidden="true">
                   {allCompleted ? (
                     <CircleCheck size={16} />
+                  ) : credited ? (
+                    <Award size={14} />
                   ) : unlocked ? (
                     <span className="font-numeric text-[11px]">T{level.level}</span>
                   ) : (
@@ -188,7 +180,7 @@ export function TheoryLadder({
               <div className="flex-1 min-w-0 pb-1">
                 <Button variant="bare"
                   type="button"
-                  onClick={() => handleHeadClick(level, expanded)}
+                  onClick={() => toggleExpanded(level.id, expanded)}
                   disabled={!unlocked}
                   aria-expanded={unlocked ? expanded : undefined}
                   className="level-row-head w-full text-left"
@@ -214,14 +206,14 @@ export function TheoryLadder({
                           {t(TIER_LABEL_KEY[level.tier])}
                         </span>
                         {credited && (
-                          <span className="inline-flex items-center gap-1 rounded-full border border-[var(--poker-info)]/40 bg-[var(--poker-info)]/12 px-1.5 py-0.5 text-[11px] font-semibold text-[var(--poker-info)]">
+                          <span className="inline-flex items-center gap-1 rounded-full border border-[var(--brass-deep)]/50 bg-[var(--brass-glow)] px-1.5 py-0.5 text-[11px] font-semibold text-[var(--brass-text)]">
                             <Award size={12} aria-hidden="true" />
                             {t('theory.level.creditedBadge')}
                           </span>
                         )}
                         {allCompleted && (
-                          <span className="inline-flex items-center gap-1 text-[11px] text-[var(--poker-success)]">
-                            <CircleCheck size={12} />
+                          <span className="inline-flex items-center gap-1 rounded-full border border-[var(--poker-success)]/30 bg-[var(--poker-success)]/12 px-1.5 py-0.5 text-[11px] font-semibold text-[var(--poker-success)]">
+                            <CircleCheck size={12} aria-hidden="true" />
                             {t('theory.chapters')} · {t('theory.ladder.chapterDone', { done: completedInLevel, total: totalInLevel })}
                           </span>
                         )}
@@ -282,7 +274,8 @@ export function TheoryLadder({
                           chapter={chapter}
                           completed={completedChapters.includes(chapter.id)}
                           isNext={chapter.id === nextCoreId}
-                          score={quizScores[chapter.id]}
+                          firstScore={firstScores[chapter.id]}
+                          exempt={credited}
                           bookmarked={bookmarkedChapters.includes(chapter.id)}
                           onOpen={() => openChapter(chapter.id)}
                           {...(onToggleBookmark

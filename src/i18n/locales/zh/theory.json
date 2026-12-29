@@ -344,9 +344,11 @@
       "done": "已读",
       "current": "下一章",
       "locked": "未解锁",
-      "optional": "可选"
+      "optional": "可选",
+      "unread": "未读"
     },
     "quizScore": "小测 {{score}} 分",
+    "firstScoreBadge": "{{state}} {{score}}",
     "chapterList": "章节列表",
     "applyPractice": "去实践应用",
     "supplementalProgress": "6-max 补强 {{done}}/{{total}}（可选，不影响解锁）"

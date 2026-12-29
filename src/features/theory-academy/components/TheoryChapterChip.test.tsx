@@ -1,8 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, render } from '@testing-library/react';
+import { cleanup, fireEvent, render } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { MotionGlobalConfig } from 'framer-motion';
+import i18n from '@/i18n/config';
 import type { TheoryChapterSummary, TheoryLevelNumber, TheoryLevelSummary } from '../types';
 import { TheoryLadder } from './TheoryLadder';
 
@@ -58,7 +59,7 @@ function renderLadder(
       <TheoryLadder
         levels={[mkLevel([chapter])]}
         completedChapters={[]}
-        quizScores={{}}
+        firstScores={{}}
         isUnlocked={() => true}
         {...extra}
       />
@@ -94,7 +95,7 @@ describe('TheoryChapterChip 完整标题与结构', () => {
     expect(chip.querySelector('.truncate, .text-ellipsis, .line-clamp-1, .line-clamp-2')).toBeNull();
     expect(chip.getAttribute('style') ?? '').not.toContain('text-overflow');
     expect(titleNode!.getAttribute('style') ?? '').not.toContain('text-overflow');
-    expect(chip.className).not.toMatch(/\bh-\d+\b/);
+    expect(chip.className).not.toMatch(/(?:^|\s)h-\d+\b/);
   });
 
   it('收藏按钮是 chip 的兄弟节点且保持 44px 触摸目标', () => {
@@ -116,6 +117,50 @@ describe('TheoryChapterChip 完整标题与结构', () => {
     expect(bookmark.className).toContain('min-h-11');
     expect(bookmark.className).toContain('min-w-11');
     expect(bookmark.getAttribute('aria-label')).toContain('完整标题');
+  });
+
+  it('可访问未读章不落 locked：aria-label 用「未读」且无锁定样式', () => {
+    const { container } = renderLadder(mkChapter('next-1', '下一章内容'), {
+      levels: [mkLevel([mkChapter('next-1', '下一章内容'), mkChapter('unread-1', '未读章节')])],
+    });
+    const chip = [...container.querySelectorAll<HTMLButtonElement>('button.lesson-chip')].find(
+      (node) => node.textContent?.includes('未读章节'),
+    )!;
+    const states = i18n.t('theory.ladder.chapterStates', { returnObjects: true }) as Record<string, string>;
+    const unread = i18n.t('theory.ladder.chapterStates.unread', { defaultValue: '未读' });
+    expect(chip.getAttribute('aria-label')).toBe(`${unread} · 未读章节`);
+    expect(chip.getAttribute('aria-label')).not.toContain(states['locked']!);
+    expect(chip.className).not.toContain('locked');
+    expect(chip.className).toContain('min-h-11');
+  });
+
+  it('免修 Level 的章显示「已免修」而不是「未读」，即使未读也不落 locked', () => {
+    const { container } = renderLadder(mkChapter('exempt-1', '免修章节'), {
+      creditLevels: ['tl1'],
+    });
+    const chip = container.querySelector<HTMLButtonElement>('button.lesson-chip')!;
+    const exemptLabel = i18n.t('theory.level.creditedBadge');
+    const unread = i18n.t('theory.ladder.chapterStates.unread', { defaultValue: '未读' });
+    expect(chip.getAttribute('aria-label')).toBe(`${exemptLabel} · 免修章节`);
+    expect(chip.getAttribute('aria-label')).not.toContain(unread);
+    expect(chip.className).not.toContain('locked');
+  });
+
+  it('首考 55 时徽章显示待复习 55（低档），不显示绿色通过', () => {
+    const { container } = renderLadder(mkChapter('score-1', '首考章节'), {
+      completedChapters: ['score-1'],
+      firstScores: { 'score-1': 55 },
+    });
+    // 核心章读完 → 等级折叠；初次渲染已展开（activeId 在挂载瞬间为 tl1，因完成后无活跃等级，默认折叠）
+    const head = container.querySelector<HTMLButtonElement>('button.level-row-head');
+    if (!container.querySelector('button.lesson-chip')) {
+      fireEvent.click(head!);
+    }
+    const badge = container.querySelector<HTMLElement>('.quiz-score-badge')!;
+    expect(badge.textContent).toBe(`${i18n.t('theory.mastery.needsReview')} 55`);
+    expect(badge.className).toContain('low');
+    expect(badge.className).not.toContain('pass');
+    expect(badge.textContent).not.toContain('90');
   });
 });
 

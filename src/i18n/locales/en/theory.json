@@ -344,9 +344,11 @@
       "done": "Read",
       "current": "Next chapter",
       "locked": "Locked",
-      "optional": "Optional"
+      "optional": "Optional",
+      "unread": "Unread"
     },
     "quizScore": "Quiz {{score}} pts",
+    "firstScoreBadge": "{{state}} {{score}}",
     "chapterList": "Chapter list",
     "applyPractice": "Apply in practice",
     "supplementalProgress": "6-max supplement {{done}}/{{total}} (optional, does not affect unlocking)"

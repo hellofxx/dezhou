@@ -7,6 +7,7 @@ import { FOCUS_RING } from '@/shared/components/ui/focusRing';
 import type { PokerVariant } from '@/shared/types/elo';
 import { cn } from '@/shared/utils/cn';
 import { hubFrom } from '@/shared/utils/courseBack';
+import { getCourseNodeStatus } from '@/shared/utils/courseNodeStatus';
 import {
   getChapterRelations,
   getLessonRelations,
@@ -235,10 +236,20 @@ export default function StageLane({
           <div className="flex flex-wrap items-start gap-2">
             {visible.map((id) => {
               const done = doneIds.has(id);
-              if (lockedIds?.has(id)) {
+              const node = getCourseNodeStatus(
+                {
+                  completed: done,
+                  exempt: false,
+                  firstScore: undefined,
+                  accessible: !lockedIds?.has(id),
+                },
+                id === nextId,
+              );
+              if (node.status === 'locked') {
                 return (
                   <span
                     key={id}
+                    data-node-status={node.status}
                     role="note"
                     aria-disabled="true"
                     title={lockedText}
@@ -255,12 +266,13 @@ export default function StageLane({
               return (
                 <div
                   key={id}
+                  data-node-status={node.status}
                   className={cn(chipClass(done, id === nextId), 'flex-col items-stretch gap-1')}
                 >
                   <Link
                     to={mode === 'theory' ? `/theory/chapter/${id}` : `/lesson/${id}`}
                     state={linkState}
-                    aria-current={id === nextId ? 'step' : undefined}
+                    aria-current={node.isCurrentStep ? 'step' : undefined}
                     className={cn('inline-flex min-h-11 items-center gap-1.5', FOCUS_RING)}
                   >
                     <span className="inline-flex min-w-0 max-w-full items-center gap-1.5">

@@ -63,7 +63,7 @@ function mount(extra: Partial<Parameters<typeof TheoryLadder>[0]> = {}) {
       <TheoryLadder
         levels={[completedLevel, pendingLevel]}
         completedChapters={[a1.id, a2.id]}
-        quizScores={{ [a1.id]: 90, [a2.id]: 80 }}
+        firstScores={{ [a1.id]: 90, [a2.id]: 80 }}
         isUnlocked={() => true}
         {...extra}
       />
@@ -86,6 +86,24 @@ describe('TheoryLadder 定位免修徽章', () => {
   it('无免修记录时不显示徽章', () => {
     mount();
     expect(screen.queryAllByText(i18n.t('theory.level.creditedBadge'))).toHaveLength(0);
+  });
+
+  it('已免修但核心章未读时：只显已免修徽标，不显完成徽标，章节 chip 落 exempt 而非 locked', () => {
+    mount({ completedChapters: [], creditLevels: ['t1'] });
+    const rows = [...document.querySelectorAll<HTMLElement>('.level-row')];
+    const creditedRow = rows[0]!;
+    expect(creditedRow.textContent).toContain(i18n.t('theory.level.creditedBadge'));
+    expect(creditedRow.textContent).not.toContain(
+      `${i18n.t('theory.chapters')} · ${i18n.t('theory.ladder.chapterDone', { done: 2, total: 2 })}`,
+    );
+    expect(creditedRow.className).not.toContain('completed');
+    const chips = [...creditedRow.querySelectorAll<HTMLButtonElement>('button.lesson-chip')];
+    expect(chips).toHaveLength(2);
+    for (const chip of chips) {
+      expect(chip.getAttribute('aria-label')).toContain(i18n.t('theory.level.creditedBadge'));
+      expect(chip.getAttribute('aria-label')).not.toContain(i18n.t('theory.ladder.chapterStates.locked'));
+      expect(chip.className).not.toContain('locked');
+    }
   });
 });
 

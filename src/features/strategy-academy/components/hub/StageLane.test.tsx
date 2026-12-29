@@ -35,6 +35,7 @@ interface LaneOptions {
   accessibleChapterIds?: ReadonlySet<string>;
   accessibleLessonIds?: ReadonlySet<string>;
   lockedIds?: ReadonlySet<string>;
+  nextId?: string;
 }
 
 function mountLane(options: LaneOptions) {
@@ -62,6 +63,7 @@ function mountLane(options: LaneOptions) {
           lockedIds={options.lockedIds}
           accessibleChapterIds={options.accessibleChapterIds}
           accessibleLessonIds={options.accessibleLessonIds}
+          nextId={options.nextId}
         />
       </MemoryRouter>,
     );
@@ -196,5 +198,25 @@ describe('StageLane 关系出口遵守可访问性', () => {
     const text = container!.querySelector('[data-hub-lane]')!.textContent ?? '';
     expect(HAN.test(text), text).toBe(false);
     expect(text).toContain(i18n.t('theory.chapterTitle.t1-combinatorics'));
+  });
+
+  it('可访问未读章 chip 不误标锁定：渲染链接、状态 unread 且 isCurrentStep 时 aria-current=step', async () => {
+    await preloadI18n(['academy', 'theory'], 'zh');
+    mountLane({
+      mode: 'theory',
+      ids: ['t1-combinatorics'],
+      accessibleLessonIds: new Set(['l1-basics']),
+      nextId: 't1-combinatorics',
+    });
+    const lane = container!.querySelector('[data-hub-lane]')!;
+    const chip = lane.querySelector<HTMLElement>('[data-node-status]');
+    expect(chip).not.toBeNull();
+    expect(chip!.getAttribute('data-node-status')).toBe('unread');
+    expect(lane.querySelector('[data-node-status="locked"]')).toBeNull();
+    const link = chip!.querySelector<HTMLAnchorElement>('a[href="/theory/chapter/t1-combinatorics"]');
+    expect(link, '可访问未读章必须是链接而不是 role=note 锁定文本').not.toBeNull();
+    expect(link!.getAttribute('aria-current')).toBe('step');
+    // 章节入口自身不携带假锁定说明（role=note 仅可能来自关系出口）
+    expect(link!.closest('[role="note"][aria-disabled="true"]')).toBeNull();
   });
 });

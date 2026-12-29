@@ -272,7 +272,7 @@ components:
 
 # PokerLab · 设计语言文档
 
-> 状态：Current · 最后复核：2026-12-28 · 设计契约版本 v1.16.1
+> 状态：Current · 最后复核：2026-12-29 · 设计契约版本 v1.16.1
 > 品牌主题：**Private Card Room（私人牌室）**
 > 核心隐喻：胡桃木扶手、绒布绿呢、象牙牌面、黄铜点缀 — 复刻高端私人牌局的真实触感
 > 机器可读契约：文首 YAML frontmatter（DESIGN.md schema）是令牌与组件的机器入口；下列标准章节（Overview–Known Gaps）面向工具与代理，工程细则仍以 §1–§13 为唯一详述。
@@ -937,6 +937,7 @@ components:
 - **双泳道进度环**：阶段卡头部并列两个迷你 `ProgressRing`（理论 `BookOpen` / 实战 `Target`，中心为完成数），各自独立 `aria-label`；理论未就绪或短牌无锚点时以「—」占位，不伪造数据。完成态与解锁语义仍由实战完成态驱动，双环只做呈现。
 - **课时级概念配对**：实战 chip 增加 11px「前置概念：{chapter}」副标题（取 `lessonMeta.theoryAnchors[0]`，标题经枢纽既有 `chapterLabels` 翻译）；Drill / 无锚点课时降级不显示，chip 保持 ≥44px 触摸目标。
 - **状态**：锁定态**降饱和度**（`saturate-50`）并保留数据，**不得对整块加 `opacity`**——实测 `opacity-60` 会把锁定态文字压到 3.45:1，低于 WCAG AA；降饱和只改色相不改亮度，文字对比度不受影响。当前段唯一；完成后 `ProgressRing` 用 success 收口。概念泳道无任何锚点时显示「概念关联待补充」（短牌课时锚点已登记，常态不再触发），不隐藏实战泳道。
+- **理论阶梯 / 课程节点状态显示（2026-12）**：节点显示状态统一由 `shared/utils/courseNodeStatus.ts` 的 `getCourseNodeStatus` 派生（`exempt` 已免修 / `completed` 已读无首考 / `mastered` ≥80 已掌握 / `passing` 60–79 通过 / `needs-review` <60 待复习 / `unread` 可访问未读 / `locked` 不可访问）；`isCurrentStep` 独立输出 `aria-current="step"` / 当前高亮，不改变节点状态。徽章只读首考 `firstScore`（如首考 55、最佳 90 → 显示「待复习 55」低档，不得按最佳分显示绿色通过）；免修徽标用 brass token（`--brass-deep` / `--brass-glow` / `--brass-text`）而非 info 蓝，实际完成徽标用 success 12% 底 pill，二者不混用；章节 chip 为统一胶囊（`rounded-full`，`min-h-11` ≥44px）。仅不可访问节点落 `locked`，可访问未读节点不得假锁定（aria-label 用「未读」）；锁定态按上文用 `saturate-50`，不得整块 `opacity`（`StageLane` 既有 `opacity-60` 属已知遗留，归 B3-1 清理）。
 - **下一步卡**：左侧 3px 黄铜渐变条；理由文案必须可解释（SRS 到期 / 弱概念 / 下一实战 / 基础先修）；「下一实战」必须指名具体课时；复习到期的唯一 CTA 是「开始复习」，不沿用泛化的「继续学习」。主 CTA 唯一，概念动作可带「先去实战」次入口。
 - **课程阅读页**：`AcademyReadingPlane` 的 rail 内先放「本课概念」桥接卡，再放本 Level 学习轨；理论章完成页保留直接「去实战」卡，并新增「回到课程枢纽」。
 - **可访问性**：所有 CTA/chip ≥44px；阶段标题 h3、泳道 h4、页面唯一 h1 仍由壳层持有；折叠项使用原生 `summary` 语义；概念/实战泳道的「查看全部 / 收起」按钮带泳道上下文 aria-label。

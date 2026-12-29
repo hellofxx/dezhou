@@ -178,3 +178,31 @@ describe('TheoryHome 反向桥接推荐卡', () => {
     expect(links[0]!.getAttribute('href')).toBe('/theory/chapter/t1-combinatorics');
   });
 });
+
+describe('TheoryHome 首考分徽章口径', () => {
+  it('章节徽章只认首考分：最佳 90 / 首考 55 时显示待复习 55 而非通过 90', () => {
+    reset({
+      activeVariant: 'standard',
+      completedChapters: ['t1-combinatorics'],
+      quizScores: { 't1-combinatorics': 90 },
+      chapterAttempts: {
+        't1-combinatorics': {
+          attempts: 2,
+          firstScore: 55,
+          firstCorrect: 5,
+          firstTotal: 10,
+          bestScore: 90,
+          lastScore: 90,
+          lastAt: 1,
+        },
+      },
+    });
+    const { container } = mount();
+    const badge = container.querySelector<HTMLElement>('.quiz-score-badge');
+    expect(badge, '已读章节应渲染首考分徽章').not.toBeNull();
+    expect(badge!.textContent).toBe(`${i18n.t('theory.mastery.needsReview')} 55`);
+    expect(badge!.className).toContain('low');
+    expect(badge!.className).not.toContain('pass');
+    expect(container.textContent).not.toContain(`${i18n.t('theory.mastery.mastered')} 90`);
+  });
+});

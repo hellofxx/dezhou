@@ -8,7 +8,7 @@ import { SectionLabel } from '@/shared/components/layout/SectionLabel';
 import { BackLink } from '@/shared/components/layout/BackLink';
 import { FOCUS_RING } from '@/shared/components/ui/focusRing';
 import { useTranslation } from 'react-i18next';
-import { useProgressState } from '@/features/progress/api';
+import { useAcademyProgressSnapshot, useProgressState } from '@/features/progress';
 import { useTheoryStore } from '../store';
 import {
   getCoreChaptersOfLevel,
@@ -35,6 +35,8 @@ export default function TheoryHome() {
   const toggleBookmark = useTheoryStore((s) => s.toggleBookmark);
   // 五维 ELO 只读快照：反向桥接（ELO → 推荐章节）的唯一输入（progress 为设计内中枢引用）
   const standardElo = useProgressState((s) => s.eloByVariant.standard);
+  // 基础入门真实完成态：先修卡只对「未完成入门向导且尚未开始理论」的用户显示
+  const { basicsCompleted } = useAcademyProgressSnapshot();
 
   const levels = getLevelSummariesByVariant(activeVariant);
   // 核心章计数：增补章（6-max 补强）不计入任何主统计，单独由补强卡呈现
@@ -69,6 +71,10 @@ export default function TheoryHome() {
     null;
 
   const bookmarks = progress.bookmarkedChapters ?? [];
+  // 首考分（按章）；历史最佳分只用于统计回退，不进入章节徽章
+  const firstScores: Record<string, number> = Object.fromEntries(
+    Object.entries(progress.chapterAttempts ?? {}).map(([id, attempt]) => [id, attempt.firstScore]),
+  );
   // 反向桥接只服务标准变体（推荐池是 6-max 理论主线；变体各有独立进度口径）
   const recommendation =
     activeVariant === 'standard'
@@ -140,7 +146,7 @@ export default function TheoryHome() {
             <TheoryLadder
               levels={levels}
               completedChapters={progress.completedChapters}
-              quizScores={progress.quizScores}
+              firstScores={firstScores}
               isUnlocked={isTheoryLevelUnlocked}
               creditLevels={progress.placement?.creditLevels ?? []}
               bookmarkedChapters={bookmarks}
@@ -151,7 +157,7 @@ export default function TheoryHome() {
 
           <aside aria-label={t('theory.railAria')} className="space-y-4 lg:sticky lg:top-2">
             <TheoryRecommendationCard recommendation={recommendation} />
-            {completedCount === 0 ? <BasicsPrerequisiteCard /> : null}
+            {!basicsCompleted && completedCount === 0 ? <BasicsPrerequisiteCard /> : null}
             <ReadingStats
               completedCount={completedCount}
               totalChapters={totalChapters}
@@ -292,7 +298,7 @@ function PracticeBridge() {
 
 /**
  * 先修引导：T1 直接从组合计数开场，规则/牌型/位置/术语在策略学院入门向导（/academy/basics）。
- * 跨模块禁止 import，故只以路由字符串对接，且其完成态对本模块不可读。
+ * 完成态经 progress 公共快照 useAcademyProgressSnapshot 读取 basicsCompleted；路由只以字符串对接。
  */
 function BasicsPrerequisiteCard() {
   const { t } = useTranslation();

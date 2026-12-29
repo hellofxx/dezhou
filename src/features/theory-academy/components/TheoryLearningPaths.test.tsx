@@ -110,6 +110,28 @@ describe('TheoryLearningPaths', () => {
     expect(link!.getAttribute('href')).toBe('/theory/chapter/t4-sixmax-ranges');
   });
 
+  it('解锁判定消费 store 中真实的 placement.creditLevels：免修 T3 时 T4 首章路径由 locked 变为 open', () => {
+    seed({
+      completedChapters: [],
+      activeVariant: 'standard',
+      placement: {
+        score: 80,
+        correct: 8,
+        total: 10,
+        recommendedLevelId: 't4',
+        creditLevels: ['t3'],
+        completedAt: 1,
+      },
+    });
+    mount();
+
+    for (const pathId of ['postflop-deep', 'mtt-bridge']) {
+      const unlocked = card(pathId);
+      expect(unlocked.getAttribute('data-path-state')).toBe('open');
+      expect(unlocked.querySelector('a[href^="/theory/chapter/"]')).not.toBeNull();
+    }
+  });
+
   it('路径成员全部完成时显示完成态且不再提供 CTA', () => {
     seed({ completedChapters: [...sixMaxPath.chapterIds], activeVariant: 'standard' });
     mount();
