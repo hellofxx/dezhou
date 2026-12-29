@@ -6,6 +6,7 @@ import { BackLink } from '@/shared/components/layout/BackLink';
 import { FOCUS_RING } from '@/shared/components/ui/focusRing';
 import {
   resolveCourseBack,
+  stateForBackTarget,
   theoryMapFrom,
   type CourseBackTarget,
 } from '@/shared/utils/courseBack';
@@ -69,7 +70,7 @@ export default function TheoryLockedView({
   return (
     <div className="h-full overflow-auto">
       <div className="mx-auto max-w-2xl space-y-4 py-6">
-        <BackLink to={backTarget.to} label={t(backTarget.labelKey)} className="mb-4" />
+        <BackLink to={backTarget.to} state={stateForBackTarget(backTarget)} label={t(backTarget.labelKey)} className="mb-4" />
         <section className="panel space-y-3 p-5" aria-labelledby="theory-locked-title">
           <h2 id="theory-locked-title" className="font-display text-xl text-[var(--ivory)]">
             {t('theory.locked.title', { chapter: chapterLabel })}

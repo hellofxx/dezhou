@@ -9,11 +9,16 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
-import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { BackLink } from './BackLink';
 
 const TARGET_PROBE = 'back-target-probe';
 const PREVIOUS_PROBE = 'back-previous-probe';
+
+function StateProbe() {
+  const location = useLocation();
+  return <div data-testid="back-state-probe">{JSON.stringify(location.state ?? null)}</div>;
+}
 
 afterEach(cleanup);
 
@@ -39,6 +44,21 @@ describe('BackLink 目标形态（Link / button / historyBack）', () => {
 
     fireEvent.click(link);
     expect(screen.getByText(TARGET_PROBE)).toBeTruthy();
+  });
+
+  it.each(['text', 'button'] as const)('to（%s 变体）将 state 透传给目标路由', (variant) => {
+    const state = { courseFrom: { source: 'hub' as const } };
+    render(
+      <MemoryRouter initialEntries={['/current']}>
+        <Routes>
+          <Route path="/current" element={<BackLink to="/lesson" state={state} variant={variant} label="返回课程" />} />
+          <Route path="/lesson" element={<StateProbe />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    fireEvent.click(screen.getByRole('link', { name: '返回课程' }));
+    expect(screen.getByTestId('back-state-probe').textContent).toBe(JSON.stringify(state));
   });
 
   it('onClick 渲染 button（type="button"），点击只触发回调', () => {

@@ -183,6 +183,7 @@ describe('TheoryLockedView：来源感知返回', () => {
     expect(back.getAttribute('href')).toBe('/lesson');
     fireEvent.click(back);
     expect(probeText().split('|')[0]).toBe('/lesson');
+    expect(probeText()).toContain('"courseFrom":{"source":"hub"}');
   });
 
   it('academy-map 来源返回 /academy', () => {
@@ -191,6 +192,7 @@ describe('TheoryLockedView：来源感知返回', () => {
     expect(back.getAttribute('href')).toBe('/academy');
     fireEvent.click(back);
     expect(probeText().split('|')[0]).toBe('/academy');
+    expect(probeText()).toContain('"courseFrom":{"source":"academy-map"}');
   });
 
   it('theory-map 来源返回 /theory', () => {
@@ -199,6 +201,7 @@ describe('TheoryLockedView：来源感知返回', () => {
     expect(back.getAttribute('href')).toBe('/theory');
     fireEvent.click(back);
     expect(probeText().split('|')[0]).toBe('/theory');
+    expect(probeText()).toContain('"courseFrom":{"source":"theory-map"}');
   });
 
   it('显式 back 优先于 location.state', () => {
@@ -208,5 +211,9 @@ describe('TheoryLockedView：来源感知返回', () => {
     });
     const back = screen.getByRole('link', { name: i18n.t('nav.backToTheoryMap') });
     expect(back.getAttribute('href')).toBe('/theory');
+    fireEvent.click(back);
+    expect(probeText().split('|')[0]).toBe('/theory');
+    // 显式 back 优先于 location.state：返回落点 state 也按显式目标重建（不沿用 academy-map）
+    expect(probeText()).toContain('"courseFrom":{"source":"theory-map"}');
   });
 });

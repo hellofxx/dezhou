@@ -23,6 +23,8 @@ import { cn } from '@/shared/utils/cn';
 export interface BackLinkProps {
   /** 目标路由：渲染 react-router `Link` */
   to?: string;
+  /** 目标路由的导航 state（仅 `to` 生效，经 react-router `Link` 透传） */
+  state?: unknown;
   /** 点击回调：渲染 `<button type="button">` */
   onClick?: () => void;
   /** 浏览器返回：点击调用 `navigate(-1)`（渲染 `<button>`） */
@@ -60,6 +62,7 @@ type BackControlProps = Omit<BackLinkProps, 'historyBack'>;
 /** 具体形态渲染（不依赖 Router：Link 与 Button/button 二选一） */
 function BackControl({
   to,
+  state,
   onClick,
   label,
   variant = 'text',
@@ -91,12 +94,12 @@ function BackControl({
   if (to) {
     return variant === 'button' ? (
       <Button asChild variant="ghost" size="sm" className={classes}>
-        <Link to={to} {...ariaProps}>
+        <Link to={to} state={state} {...ariaProps}>
           {content}
         </Link>
       </Button>
     ) : (
-      <Link to={to} className={classes} {...ariaProps}>
+      <Link to={to} state={state} className={classes} {...ariaProps}>
         {content}
       </Link>
     );
