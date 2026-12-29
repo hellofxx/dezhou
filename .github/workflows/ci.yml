@@ -20,6 +20,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+        with:
+          # docs:check 需要每个文件的真实最后提交日期；浅克隆会把 HEAD 当作所有文件的提交
+          fetch-depth: 0
 
       # 不显式指定 version，由 package.json 的 packageManager 字段决定（唯一事实源）
       - name: Setup pnpm

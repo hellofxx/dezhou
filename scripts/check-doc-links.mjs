@@ -384,7 +384,25 @@ function lastCommitDate(file) {
   }
 }
 
+function isShallowRepository() {
+  try {
+    return (
+      execFileSync('git', ['rev-parse', '--is-shallow-repository'], {
+        cwd: ROOT,
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+      }).trim() === 'true'
+    );
+  } catch {
+    return false;
+  }
+}
+
 function checkFreshness(files, errors) {
+  if (isShallowRepository()) {
+    errors.push('当前为浅克隆仓库，无法读取文件最后提交日期；请执行 git fetch --unshallow 或使用 fetch-depth: 0 后重跑 docs:check');
+    return;
+  }
   for (const file of files) {
     if (isHistorical(file) || !isGovernedDoc(file)) continue;
     const header = readText(file).split(/\r?\n/).slice(0, 8).join('\n');
