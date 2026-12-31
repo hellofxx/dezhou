@@ -272,7 +272,7 @@ components:
 
 # PokerLab · 设计语言文档
 
-> 状态：Current · 最后复核：2026-12-29 · 设计契约版本 v1.16.1
+> 状态：Current · 最后复核：2026-12-31 · 设计契约版本 v1.16.1
 > 品牌主题：**Private Card Room（私人牌室）**
 > 核心隐喻：胡桃木扶手、绒布绿呢、象牙牌面、黄铜点缀 — 复刻高端私人牌局的真实触感
 > 机器可读契约：文首 YAML frontmatter（DESIGN.md schema）是令牌与组件的机器入口；下列标准章节（Overview–Known Gaps）面向工具与代理，工程细则仍以 §1–§13 为唯一详述。
@@ -931,14 +931,14 @@ components:
 
 ### 5.25 课程枢纽与双泳道（v1.13.0）
 
-- **布局**：定位条（当前阶段 + 双维进度 + 变体 canonical 切换控件 + ProgressRing）→ 下一步卡（唯一主 CTA + 一句理由）→ 四段阶段卡（概念/实战双泳道）→ 双维掌握卡（概念 × 实战）→ 目录入口。任务视图默认只呈现定位条 + 下一步卡 +「自由浏览」面板（完整地图按需展开）：`<2xl` 上下堆叠，`2xl` 起为 `minmax(0,1fr) 300px` 两栏，下一步卡全宽铺满（不再限宽到阅读列，内层 `xl` 起为 `minmax(0,1fr) 220px` 正文 +「本步定位」侧栏），右侧「自由浏览」`panel` 承载 `Compass` eyebrow、`mapHint` 说明与实战地图 / 理论地图两个 `outline` 入口（`min-h-12`，带 `Target` / `BookOpen` 与 `ArrowUpRight`），不再作为裸链接悬在任务卡下方。变体切换随定位条同屏，不单独占一块面板；覆盖报告默认折叠。移动端双泳道改为上下两行，卡片纵列，无横向溢出；总进度环与标题改为 flex 行内流式布局（不再绝对定位到右上，标题容器不再预留右侧内边距），变体切换与进度环在同一 flex 组内换行；紧凑任务视图在进度环旁用一行「概念 x/y · 实战 x/y」展示双维进度，不再渲染与进度环重复的描边胶囊。
+- **布局**：完整地图视图为阶段头部（当前阶段 + 双维进度 + 变体 canonical 切换控件 + ProgressRing）→ 任务卡（唯一主 CTA + 一句理由）→ 四段阶段卡（概念/实战双泳道）→ 双维掌握卡（概念 × 实战）→ 目录入口。任务视图默认只呈现精简阶段头部 + 单一任务卡（`grid gap-3` 单列，完整地图按需经「查看完整课程地图」展开）；卡片外下方是单一「自由浏览」quiet 链接组（`Compass` 小标签 + 实战地图 / 理论地图两个 `min-h-11` quiet 链接，带 `Target` / `BookOpen` 与 `ArrowUpRight`），不再有 `2xl` 右栏 300px 面板，也不在任务视图展示 `mapHint`（仅保留在完整地图）。变体切换随阶段头同屏，不单独占一块面板；覆盖报告默认折叠。移动端双泳道改为上下两行，卡片纵列，无横向溢出；总进度环与标题改为 flex 行内流式布局（不再绝对定位到右上，标题容器不再预留右侧内边距），变体切换与进度环在同一 flex 组内换行；紧凑任务视图在进度环旁用一行带「课程完成度」`aria-label` 的概念 x/y · 实战 x/y 展示双维进度，不再渲染与进度环重复的描边胶囊。
 - **阶段卡**：`panel` 胡桃木表面 + 四段序号；概念泳道用 `BookOpen` 线稿图标，实战泳道用 `Target`；未读 chip 黄铜透底、已完成 chip 降饱和；Drill 课带小徽章；未锚定的基础层章节在阶段卡内以「基础必读」默认收起的紧凑 `details` 展示（`/theory` 目录页的基础必读仍常驻），其余未入边章折叠为「补充阅读」，均不计入顶部计数。
 - **学习闭环（2026-11）**：泳道标题带步骤序号 `01 概念` → `02 实战` → `03 自查与认证`；步骤③仅标准变体显示，链接实战地图评估区锚点 `/academy#assessment`（不直链检查点页——工具页按 R2 回地图会打断「回主线」闭环；评估区聚合入口 + 地图根 R3 回主线使闭环闭合）。非标准变体呈两步闭环。
 - **双泳道进度环**：阶段卡头部并列两个迷你 `ProgressRing`（理论 `BookOpen` / 实战 `Target`，中心为完成数），各自独立 `aria-label`；理论未就绪或短牌无锚点时以「—」占位，不伪造数据。完成态与解锁语义仍由实战完成态驱动，双环只做呈现。
 - **课时级概念配对**：实战 chip 增加 11px「前置概念：{chapter}」副标题（取 `lessonMeta.theoryAnchors[0]`，标题经枢纽既有 `chapterLabels` 翻译）；Drill / 无锚点课时降级不显示，chip 保持 ≥44px 触摸目标。
 - **状态**：锁定态**降饱和度**（`saturate-50`）并保留数据，**不得对整块加 `opacity`**——实测 `opacity-60` 会把锁定态文字压到 3.45:1，低于 WCAG AA；降饱和只改色相不改亮度，文字对比度不受影响。当前段唯一；完成后 `ProgressRing` 用 success 收口。概念泳道无任何锚点时显示「概念关联待补充」（短牌课时锚点已登记，常态不再触发），不隐藏实战泳道。
 - **理论阶梯 / 课程节点状态显示（2026-12）**：节点显示状态统一由 `shared/utils/courseNodeStatus.ts` 的 `getCourseNodeStatus` 派生（`exempt` 已免修 / `completed` 已读无首考 / `mastered` ≥80 已掌握 / `passing` 60–79 通过 / `needs-review` <60 待复习 / `unread` 可访问未读 / `locked` 不可访问）；`isCurrentStep` 独立输出 `aria-current="step"` / 当前高亮，不改变节点状态。徽章只读首考 `firstScore`（如首考 55、最佳 90 → 显示「待复习 55」低档，不得按最佳分显示绿色通过）；免修徽标用 brass token（`--brass-deep` / `--brass-glow` / `--brass-text`）而非 info 蓝，实际完成徽标用 success 12% 底 pill，二者不混用；章节 chip 为统一胶囊（`rounded-full`，`min-h-11` ≥44px）。仅不可访问节点落 `locked`，可访问未读节点不得假锁定（aria-label 用「未读」）；锁定态按上文用 `saturate-50`，不得整块 `opacity`（B3-1 已清理 `StageLane` / `CourseStageCard` 的 `opacity-60`，锁定态统一 `saturate-50`）。
-- **下一步卡**：`panel` 全宽容器（`px-5 py-6 md:px-7 md:py-7`）+ 左侧 3px 黄铜渐变条；`h2` 直接是含目标 / 动作的具体标题（如「课时：{课名}」「复习今日到期题」「先读这一章：{章名}」），使用 `font-display` 22px（`md` 26px）与 `tracking-wide`，不再另起一行 `text-lg` 重复目标名；理由文案必须可解释（SRS 到期 / 下一实战 / 先读主章 / 基础先修）；「下一实战」必须指名具体课时；复习到期的唯一 CTA 是「开始复习」，不沿用泛化的「继续学习」；完成标准用黄铜标签 + 柔和正文，按 kind + 目标动态带章名 / 课名；完整地图入口为共享 `Button`（行动态 `quiet`、完成 / 阻塞态 `secondary`，均 `min-h-11`），done / blocked 态保留一枚主按钮（学习轨道 / 实战地图）+ 一枚次级地图按钮；全任务视图只有一枚 default 主 CTA，地图探索入口收进「自由浏览」面板并使用 `outline`（面板内不出现 `.btn-brass`）；`xl` 起正文右侧 220px「本步定位」侧栏以 `border-l` 分隔并垂直居中，三项（基础入门 / 概念 / 实战）为等宽圆角条，当前项黄铜边框 + 10% 底 + 圆点，非当前项 `border-transparent`，窄屏隐藏；底部提示 `asideHint` 保持 11px 柔和说明。
+- **任务卡**：`panel` 全宽容器（`px-5 py-6 md:px-7 md:py-7`）+ 左侧 3px 黄铜渐变条；`h2` 直接是含目标 / 动作的具体标题（如「课时：{课名}」「复习今日到期题」「先读这一章：{章名}」），使用 `font-display` 22px（`md` 26px）与 `tracking-wide`，不再另起一行 `text-lg` 重复目标名；理由文案必须可解释（SRS 到期 / 下一实战 / 先读主章 / 基础先修）；「下一实战」必须指名具体课时；复习到期的唯一 CTA 是「开始复习」，不沿用泛化的「继续学习」；完成标准用黄铜标签 + 柔和正文，按 kind + 目标动态带章名 / 课名；`chapter` / `lesson` 类型在完成标准下另以只读「掌握目标（按首次小测）」展示 `ACADEMY_MASTERY_THRESHOLDS`（≥80 已掌握 / 60–79 通过 / <60 待复习），不参与完成、解锁或 SRS 判定；完整地图入口为共享 `Button`（行动态 `quiet`、完成 / 阻塞态 `secondary`，均 `min-h-11`），done / blocked 态保留一枚主按钮（学习轨道 / 实战地图）+ 一枚次级地图按钮；全任务视图只有一枚 default 主 CTA，卡片外两院地图入口为单一 quiet 链接组（不出现 `.btn-brass`）；`xl` 起正文右侧 220px「所处环节」侧栏仅对 `basics` / `concept` / `practice` 渲染（`border-l` 分隔并垂直居中，三项基础入门 / 概念 / 实战为等宽圆角条，当前项黄铜边框 + 10% 底 + 圆点，非当前项 `border-transparent`，窄屏隐藏），到期复习与 done / blocked 隐藏侧栏且不保留 220px 空列；底部提示 `asideHint` 保持 11px 柔和说明并注明「仅表示当前所在环节，不是学习进度条」。
 - **课程阅读页**：`AcademyReadingPlane` 的 rail 内先放「本课概念」桥接卡，再放本 Level 学习轨；理论章完成页保留直接「去实战」卡，并新增「回到课程枢纽」。
 - **可访问性**：所有 CTA/chip ≥44px；阶段标题 h3、泳道 h4、页面唯一 h1 仍由壳层持有；折叠项使用原生 `summary` 语义；概念/实战泳道的「查看全部 / 收起」按钮带泳道上下文 aria-label。
 - **课程地图泳道降噪（2026-12）**：泳道项保持目录固定顺序（不按未完成重排）；chip 视觉样式只加在 `Link` 或锁定元素本身，外层仅布局容器；理论标题自然换行（`line-clamp-2`），不截断；锁定原因除 `title` 外提供 `aria-describedby` 指向的可读提示；学习关系默认折叠为原生 `details` disclosure（summary 用 `academy.relation.relationCount` 计数），不平铺 rationale，不使用 `bg-felt/50` 双层内框。阶段状态按免修 / 已完成 / 当前 / 已解锁未开始 / 锁定五态输出；基础必读在阶段卡内默认收起（`/theory` 目录页常驻规格不变）。
@@ -977,21 +977,21 @@ components:
 - 主线 `/lesson` 顶部是唯一 canonical 变体入口（批次 2 落地，驱动两院 variant）；`/academy`、`/theory` 的变体为**只读展示**（当前值 + 去主线切换的提示），不得保留第二处可点击切换器。
 - 只读态沿用既有 variant panel 表面与排版，仅移除开关交互；不新增第三种变体胶囊样式。
 
-**侧栏「课程」激活（01 组）**
+**侧栏「课程主线」激活（01 组）**
 
-- 侧栏「课程」项覆盖 `/lesson`、`/academy`、`/theory` 及其子路由；移动底栏同口径。激活态保持既有语义：`--brass-bright` 文字 + 左侧 3px 黄铜条 + 右侧庄码 D，不新增第二项导航。
+- 侧栏「课程主线」项覆盖 `/lesson`、`/academy`、`/theory` 及其子路由；移动底栏同口径。激活态保持既有语义：`--brass-bright` 文字 + 左侧 3px 黄铜条 + 右侧庄码 D，不新增第二项导航。
 - 顶栏分组眉标 `01 / 研习` 与侧栏 active 必须同源判定，禁止出现「眉标 01 已亮、导航无 active」的错位。
 
 ### 5.24 牌室壳层与学习旅程（v1.11.0 / v1.12.0）
 
-- **IA 五视图**：学习路径 `/`、课程 `/lesson/:id`、训练 `/drill`、速训 `/quick`、进度中心 `/progress`；设置以纸条浮层 `/settings` 打开。
+- **IA 五视图**：学习首页 `/`、课程主线 `/lesson`（含 `/lesson/:id` 执行页）、训练 `/drill`、速训 `/quick`、进度中心 `/progress`；设置以纸条浮层 `/settings` 打开。
 - **训练二级站（v1.12.0）**：`/drill` 四张模式卡进入 `/drill/range`、`/drill/odds`、`/gto-simulator`、`/drill/puzzle`；站首页保留学习/工具/测验入口。旧 `/range-trainer`、`/pot-odds`、`/puzzle` 重定向到对应二级站并保留 query。
 - **恢复深链（v1.12.0）**：学院 `/academy/tracks|concept-graph|search|placement|checkpoint/:level|certification/:level|bookmarks|bibliography` 与理论 `/theory/placement|checkpoint/:levelId|glossary|search|bibliography` 全部恢复为 canonical 二级深链；旧 `/academy/lesson/:id`、`/academy/quick-drill` 仅保留重定向。
-- **壳层密度**：侧栏 168px / 折叠 64px，顶栏 56px（移动 48px），桌沿横梁 12px；导航行高 32px，字号 13px，分组间距 16px。侧栏 6 项（学习路径 / 课程 / 训练 / 速训 / 进度中心 / 帮助中心），设置走顶栏齿轮；移动底栏 5 项（去掉帮助与设置）。
+- **壳层密度**：侧栏 168px / 折叠 64px，顶栏 56px（移动 48px），桌沿横梁 12px；导航行高 32px，字号 13px，分组间距 16px。侧栏 6 项（学习首页 / 课程主线 / 训练 / 速训 / 进度中心 / 帮助中心），设置走顶栏齿轮；移动底栏 5 项（去掉帮助与设置）。
 - **程序化木纹**：`src/app/woodNoise.ts` 生成逐轴周期回绕的整数频率 value-noise fbm（512²，LCG 种子固定），`woodTexture.ts` 启动时写入 `--wood-h/--wood-v`；侧栏用 `--room-wood-v`（竖向导管），顶栏用 `--room-wood-h`（横向）。无 2D context 时回退到 tokens 里的轴向细纹；浅色牌室按 §2.8 使用「浅木漆面」，不叠深色导管噪波。
 - **真椭圆牌桌**：`.felt-arena` 桌面 `border-radius: 50%/50%`、移动 `50%/40%`；顶部 Rim 光弧（`::after` 2px 边框 + 顶部亮阶）替代双细环；桌面端牌桌与周条坐在胡桃木地台上（`.home-hero-deck`，移动端保持绿呢）；左右象牙铭牌承载 ELO 与连续训练，状态注贴桌沿下缘。
 - **学习旅程**：阶段来自 `AcademyDataSource.getLearningStagesSnapshot()`（按 `activeVariant` 稳定引用），展示层按 Level 序号 1 / 2–3 / 4 / 5+ 归并为四段（入门·识局 / 基础·算赔 / 进阶·谋势 / 精通·无惑），先修按段串行；桌面横向四列轨道，≤767 纵列（环形在左、铭牌在右）；每段 48px 环形进度 + 单色线稿图标 + 2 个课时 chip，面板头「全部课程」进入 `/academy`。
- - **学习旅程首屏主行动**：面板头之后、阶段网格之前显示「下一步」条（标题为 `h3` + 唯一主 CTA「继续学习」）；普通状态指向首个未完成课时，基础入门未完成时同一位置显示「下一步 · 基础入门」并链接 `/academy/basics`，全部完成时隐藏。先给行动、再看地图；两种状态共用同一位置，不新增第二种布局。
+ - **学习旅程首屏主入口**：面板头之后、阶段网格之前固定显示「现在学什么？」入口条（标题为 `h3` + 副文案「到期复习、先读章节和下一课，统一在课程主线按当前进度安排。」+ 唯一主 CTA「去课程主线」→ `/lesson`）；首页不再自算下一步或显示「继续学习」，到期复习、先读主章与下一课统一由课程主线按进度安排；阶段卡未锁课时 chip 仍可直达 `/lesson/:id`，`nextLessonId` 仅用于当前课时高亮；全部完成时入口条仍保留。
 - **训练枢纽**：四张模式卡（范围 / 赔率 / GTO / 谜题）进入二级站首页，站内再一键开练；`?mode=` 仍可高亮当前卡；底部弱项入口只经 progress 公共 API 读记录。
 - **结果纸条（v1.12.0）**：课程完成、范围/赔率/谜题/速训结算统一为 `shared/components/feedback/ResultSlip.tsx` 的 dealer-slip overlay；GTO 结果保留独立整页并使用 `page` 变体。标题固定 h2（壳层持有唯一 h1），关闭/焦点返回按 §5.23 纸张浮层规则执行。
 

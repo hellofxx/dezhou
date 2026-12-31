@@ -8,7 +8,7 @@
 |------|------|
 | 文档版本 | 不单独维护；以文件头最后复核日期与 git 历史为准 |
 | 作者 | 开发团队 |
-| 最后复核 | 2026-12-29 |
+| 最后复核 | 2026-12-31 |
 | 状态 | Current；承接 PRD 职责分离回归（从 PRD 迁入 Streak/ELO/SRS/反馈补救/Drill 题库等技术实现细节） |
 
 > **文档职责**：本文件描述技术实现细节（How）。产品规格见 `PRD.md`，版本演进与执行历史见 `CHANGELOG.md`。
@@ -1426,11 +1426,11 @@ interface DailyRecommendation {
 
 ### 5.8c 课程枢纽与双泳道（2026-11）
 
-- `/lesson` 由 `CourseHub` 渲染：任务视图为定位条 + 全宽下一步卡 +「自由浏览」地图入口面板（`2xl` 起左右两栏，`<2xl` 上下堆叠）；`?view=map` 展开四段双泳道与目录入口；`/lesson/:id`、`theory:` 前缀和 `/academy/lesson/:id` 旧深链保持兼容。
+- `/lesson` 由 `CourseHub` 渲染：任务视图为单列（`grid gap-3`）精简头部 + 单一 `CourseGuidanceCard` + 卡片下方单一「自由浏览」`quiet` 链接组（`data-hub-explore`，实战地图 / 理论地图，`min-h-11`），无 `2xl` 右侧 300px 面板、`mapHint` 仅在完整地图展示；`chapter` / `lesson` 完成标准下任务卡另只读展示掌握目标（阈值 `ACADEMY_MASTERY_THRESHOLDS`），`xl` 起 220px「所处环节」侧栏仅 `basics` / `concept` / `practice` 显示（review 与 done / blocked 隐藏且不保留两栏 grid），紧凑进度行带 `data-hub-progress-line` 与课程完成度 `aria-label`；`?view=map` 展开四段双泳道与目录入口；`/lesson/:id`、`theory:` 前缀和 `/academy/lesson/:id` 旧深链保持兼容。
 - 阶段投影：`AcademyLearningStage.theoryChapterIds` 由 strategy `learningStages.ts` 从 `lessonMeta.theoryAnchors` 生成；四段归并/阶段状态/下一课纯函数统一位于 `shared/utils/academyJourneyGroups.ts`，由 progress 与 strategy 两个消费者复用。
 - 理论只读：`TheoryDataSource.getLearningSnapshot()` 与 `getChapterCatalog(variant)` 由 theory bootstrap 注册；目录条目带 `tier`，未锚定的 `basic` 章进入「基础必读」常驻区，其余进折叠「补充阅读」；未注册时消费方降级为未知，不阻塞实战/下一步。
 - 变体上下文（批次 2）：`TheoryDataSource` 增加可选 `getActiveVariant()` / `switchVariant(variant)`；枢纽顶部为变体 canonical 切换入口，调用切换命令后由两院各自既有 action 落地（标准 / 短牌 / 单挑），地图与执行页只读当前变体。registry 机制不变（仍由 theory bootstrap 注册，progress 只经接口消费）；未实现该可选方法的实现方下，消费方降级为只读展示（地图不提供切换、枢纽保留策略侧既有入口）。不新增 store / registry，不改两院 persist schema / version / migrate。
-- nextAction：统一由 `shared/utils/courseNext.ts` 的 `resolveCourseNext` 解析：基础入门 → 到期复习合并（理论 + 通用，`/?review=all`）→ 先读主锚点（无练习证据且 primary prerequisite 可访问未读）→ 下一实战 → 当前阶段可访问未读理论章 → done / blocked；当前不提供跳过 / dismiss 后的推荐轮换，也不新增持久字段。
+- nextAction：统一由 `shared/utils/courseNext.ts` 的 `resolveCourseNext` 解析：基础入门 → 到期复习合并（理论 + 通用，`/?review=all`）→ 先读主锚点（无练习证据且 primary prerequisite 可访问未读）→ 下一实战 → 当前阶段可访问未读理论章 → done / blocked；当前不提供跳过 / dismiss 后的推荐轮换，也不新增持久字段。学习首页 `JourneyTrack` 不再用 `findNextLesson` 自算下一步 / 「继续学习」，只显示固定「现在学什么？」入口（`data-home-entry`）指向 `/lesson`；`findNextLesson` 仅用于阶段卡 `nextLessonId` 当前高亮，未锁课时 chip 仍直达 `/lesson/:id`。
 - 来源感知返回（2026-11，IA 基线见 §17）：纯函数 `shared/utils/courseBack.ts` 持有 `COURSE_FROM_KEY`（`courseFrom`）、`hubFrom(stageIndex?)` / `theoryMapFrom()` / `academyMapFrom()`、`resolveCourseBack(state)` 与 `stateForBackTarget(target)`。枢纽前进链接（阶段卡概念 / 实战 chip）携带来源 state；执行页（`CourseView` / `TheoryChapterView` 及 Drill 退出）统一经 `resolveCourseBack` 取得 `{ to, labelKey }`：主线来源回 `/lesson`（带阶段序号时回 `/lesson#hub-stage-N`，文案 `nav.backToStageInCourseHub`），理论 / 实战地图来源分别回 `/theory` / `/academy`，缺失、非法 state 与深链刷新兜底 `/lesson`。返回落点经 `stateForBackTarget` 反推合法 `courseFrom` state（阶段锚点 → `hubFrom(N)`、理论章/理论地图 → `theoryMapFrom()`、`/academy` → `academyMapFrom()`，其余 → `hubFrom()`），保证返回后「再来」仍携带来源；`CourseView` 完成回执、理论章完成回执与锁定页返回均携带该 state。文案键复用 core `nav.backToCourseHub` / `nav.backToTheoryMap` / `nav.backToAcademyMap` / `nav.backToStageInCourseHub`，跨院只传 state 与 id 字符串。
 - 来源覆盖（2026-12-24）：枢纽阶段卡、`LevelLadder`、地图工具页、概念图谱、`LearningTracksView`、`CourseStudyRail` / `TheoryChapterRail` 与 `TheorySearch` 均已携带 `courseFrom`。基础入门的 `/academy/basics` 入口（`AcademyHome` 零状态 / 工具、`TheoryHome` 先修卡、`TheoryPlacementTest`、激活轨道的「去学习」）带相应来源 helper；`LessonRoute` 的未完成基础入门门禁重定向通过 `Navigate state={location.state}` 透传，`BasicsIntro` 用 `resolveCourseBack(location.state)` 解析返回目标与文案，完成后进入 `/lesson/l1-basics` 继续携带同一 `location.state`。缺失 / 非法来源仍兜底 `/lesson`，不引入 referrer 猜测。
 - 锚点回位：`CourseHub` 在带 hash 时对 `#hub-stage-N` 调 `scrollIntoView`，`prefers-reduced-motion: reduce` 降级为 `auto`，短延迟等待阶段卡挂载；阶段卡以 `id=hub-stage-N` + `data-hub-stage` 暴露锚点，不引入新路由。
@@ -2641,7 +2641,7 @@ persist `version` 数值以各 store 代码中的 `persist` 配置为唯一事�
 
 | 维度 | 结论 |
 |---|---|
-| 主线 | `/lesson` 是课程区唯一主线（枢纽 = 定位条 + 下一步卡 + 双泳道阶段路径 + 掌握度 + 目录入口）。学习者的「现在该做什么」只由主线回答 |
+| 主线 | `/lesson` 是课程区唯一主线（任务视图 = 精简头部 + 单一任务卡 + 卡片外 quiet 地图入口组；完整地图 = 四段双泳道阶段路径 + 掌握度 + 目录）。学习者的「现在该做什么」只由主线回答；`/` 学习首页只给固定「现在学什么？」入口，不自算下一步 |
 | 双泳道 | 理论构建（概念）与实战应用（执行）并列但不混同：概念泳道回答「为什么」，实战泳道回答「怎么打」 |
 | 认证归属 | 能力凭证只由实战侧承担（策略 Level 认证）；理论侧只有检查点与复习，不发证书、不解锁下一级 |
 
