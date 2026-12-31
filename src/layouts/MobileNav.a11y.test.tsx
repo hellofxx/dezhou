@@ -76,7 +76,7 @@ describe('MobileNav a11y (WCAG 2.1 AA smoke)', () => {
       renderHarness();
     });
 
-    expect(bottomItems()).toEqual(['学习路径', '课程', '训练', '速训', '进度中心']);
+    expect(bottomItems()).toEqual(['学习首页', '课程主线', '训练', '速训', '进度中心']);
     // 设置走顶栏齿轮、帮助走顶栏图标 / 侧栏，均不再占底栏一格
     expect(container.querySelector('a[aria-label="设置"]')).toBeNull();
     expect(container.querySelector('a[aria-label="帮助中心"]')).toBeNull();
@@ -100,14 +100,14 @@ describe('MobileNav a11y (WCAG 2.1 AA smoke)', () => {
     expect(itemLink('训练')?.className).toContain('text-[var(--ivory-dim)]');
   });
 
-  it('课程 01 组（课时 / 实战地图 / 理论地图）均保持「课程」高亮', async () => {
+  it('课程 01 组（课时 / 实战地图 / 理论地图）均保持「课程主线」高亮', async () => {
     for (const path of ['/lesson/l1-b', '/academy', '/academy/tracks', '/theory', '/theory/chapter/t1']) {
       act(() => root.unmount());
       root = createRoot(container);
       await act(async () => {
         renderHarness(path);
       });
-      expect(itemLink('课程')?.className, `${path} 应点亮课程格`).toContain(
+      expect(itemLink('课程主线')?.className, `${path} 应点亮课程格`).toContain(
         'text-[var(--brass-bright)]',
       );
       expect(itemLink('训练')?.className).toContain('text-[var(--ivory-dim)]');

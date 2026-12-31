@@ -6,7 +6,7 @@ export const APP_ROOT = '/dezhou/';
 /** 引导页路由 */
 export const ONBOARDING_URL = /\/dezhou\/onboarding$/;
 
-/** 学习路径首页（`/dezhou/`） */
+/** 学习首页（`/dezhou/`） */
 export const HOME_URL = /\/dezhou\/$/;
 
 /**
@@ -26,10 +26,10 @@ export const ROUTES = {
 } as const;
 
 /** 冻结 IA：侧栏 6 项文案（设置走顶栏齿轮，不占侧栏一项） */
-export const SIDEBAR_ITEMS = ['学习路径', '课程', '训练', '速训', '进度中心', '帮助中心'] as const;
+export const SIDEBAR_ITEMS = ['学习首页', '课程主线', '训练', '速训', '进度中心', '帮助中心'] as const;
 
 /** 冻结 IA：移动底栏 5 项文案（训练直达 `/drill`，帮助走顶栏按钮） */
-export const MOBILE_NAV_ITEMS = ['学习路径', '课程', '训练', '速训', '进度中心'] as const;
+export const MOBILE_NAV_ITEMS = ['学习首页', '课程主线', '训练', '速训', '进度中心'] as const;
 
 /**
  * 课程 01 组（主线枢纽 + 两张地图）的壳层页名。
@@ -38,7 +38,7 @@ export const MOBILE_NAV_ITEMS = ['学习路径', '课程', '训练', '速训', '
  * 地图根只做「返回课程目录」而不承担主线职责（见 docs/TDD.md §17 R2 / R8）。
  */
 export const COURSE_GROUP = [
-  { path: '/lesson', heading: '课程' },
+  { path: '/lesson', heading: '课程主线' },
   { path: '/academy', heading: '实战地图' },
   { path: '/theory', heading: '理论地图' },
 ] as const;

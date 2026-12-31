@@ -60,8 +60,12 @@ describe('CourseGuidanceCard 唯一学习任务', () => {
     expect(container.querySelectorAll('p.text-lg')).toHaveLength(0);
     expect(container.textContent).toContain(expectedLesson);
     expect(container.textContent).toContain('开始下一节实战课');
+    expect(container.textContent).toContain('先读讲解理解原理');
     expect(container.textContent).toContain('怎样算完成这一小步');
     expect(container.textContent).toContain(`读完《${expectedLesson}》并完成课后小测。`);
+    const mastery = container.querySelector('[data-hub-mastery-goal]')!;
+    expect(mastery.textContent).toContain('掌握目标（按首次小测）');
+    expect(mastery.textContent).toContain('≥80 分算已掌握，60 分及以上为通过，低于 60 分待复习。');
     const next = [...container.querySelectorAll('a[data-hub-action="next"]')];
     expect(next).toHaveLength(1);
     expect(next[0]!.getAttribute('href')).toBe('/lesson/l1-basics');
@@ -111,6 +115,8 @@ describe('CourseGuidanceCard 唯一学习任务', () => {
     const { container } = renderCard(review);
     expect(container.querySelector('h2')!.textContent).toContain('复习今日到期题');
     expect(container.textContent).toContain('今天有 7 道理论复习、2 道通用复习到期。');
+    expect(container.textContent).toContain('先复习这些内容，巩固快要遗忘的知识，再继续新内容。');
+    expect(container.querySelector('[data-hub-mastery-goal]')).toBeNull();
     expect(container.querySelector('[data-hub-action="next"]')!.getAttribute('href')).toBe('/?review=all');
     expect(container.querySelector('[data-hub-action="next"]')!.textContent).toContain('开始复习');
     expect(container.textContent).toMatch(/做完本轮.*到期复习/);
@@ -161,6 +167,7 @@ describe('CourseGuidanceCard 唯一学习任务', () => {
     expect(heading).toContain(expectedChapter);
     expect(container.textContent).toContain(expectedLesson);
     expect(container.textContent).toContain(`读完《${expectedChapter}》并完成章末小测。`);
+    expect(container.querySelector('[data-hub-mastery-goal]')!.textContent).toContain('掌握目标（按首次小测）');
     expect(container.textContent).not.toContain('薄弱');
     expect(container.querySelectorAll('p.text-lg')).toHaveLength(0);
     expect(container.querySelectorAll('[data-hub-action="next"]')).toHaveLength(1);
@@ -181,6 +188,7 @@ describe('CourseGuidanceCard 唯一学习任务', () => {
       expect(view.container.querySelectorAll('p.text-lg')).toHaveLength(0);
       expect(view.container.querySelectorAll('[data-hub-action="next"]')).toHaveLength(1);
       expect(view.container.querySelector('[data-hub-action="next"]')!.textContent).toContain(cta);
+      expect(Boolean(view.container.querySelector('[data-hub-mastery-goal]'))).toBe(item.completionKind === 'chapter');
       expect(view.container.textContent).not.toContain('undefined');
       cleanup();
     }
@@ -239,18 +247,18 @@ describe('CourseGuidanceCard 唯一学习任务', () => {
     expect(unavailable.container.querySelectorAll('[data-hub-action="next"]')).toHaveLength(1);
   });
 
-  it('xl 本步定位侧栏保留主分支布局，并按合并后的任务阶段高亮（仅理论到期高亮概念，混合复习高亮实战）', () => {
+  it('「所处环节」侧栏只对基础入门 / 概念 / 实战展示并高亮当前项', () => {
     const cases: [Partial<CourseGuidance>, string][] = [
       [{ kind: 'basics', id: 'hub-basics', route: '/academy/basics', reason: { kind: 'basics' }, completionKind: 'basics', stageIndex: undefined, targetId: undefined }, i18n.t('academy.courseHub.guidance.heading.basics')],
-      [{ kind: 'review', id: 'hub-review-theory', route: '/?review=theory', reason: { kind: 'review', theoryCount: 4, genericCount: 0 }, completionKind: 'review', stageIndex: undefined, targetId: undefined }, i18n.t('academy.courseHub.lanes.theory')],
-      [{ kind: 'review', id: 'hub-review-all', route: '/?review=all', reason: { kind: 'review', theoryCount: 4, genericCount: 2 }, completionKind: 'review', stageIndex: undefined, targetId: undefined }, i18n.t('academy.courseHub.lanes.practice')],
+      [{ kind: 'concept', id: 'hub-concept-next-t1-combinatorics', route: '/theory/chapter/t1-combinatorics', reason: { kind: 'nextConcept' }, completionKind: 'chapter', chapterId: 't1-combinatorics', targetId: 't1-combinatorics' }, i18n.t('academy.courseHub.lanes.theory')],
       [{ reason: { kind: 'nextLesson' } }, i18n.t('academy.courseHub.lanes.practice')],
     ];
     for (const [patch, expected] of cases) {
       const { container } = renderCard(guidance(patch));
-      const aside = container.querySelector('aside[aria-label="本步定位"]')!;
+      const aside = container.querySelector('aside[aria-label="所处环节"]')!;
+      expect(aside).not.toBeNull();
       expect(aside.className).toContain('xl:flex');
-      expect(aside.textContent).toContain('按唯一推荐推进，完整课程地图可按需展开。');
+      expect(aside.textContent).toContain('仅表示当前所在环节，不是学习进度条。');
       const items = [...aside.querySelectorAll('li')];
       expect(items.map((item) => item.textContent)).toEqual([
         i18n.t('academy.courseHub.guidance.heading.basics'),
@@ -258,6 +266,24 @@ describe('CourseGuidanceCard 唯一学习任务', () => {
         i18n.t('academy.courseHub.lanes.practice'),
       ]);
       expect(items.filter((item) => item.className.includes('border-[var(--brass)]/40')).map((item) => item.textContent)).toEqual([expected]);
+      const inner = Array.from(container.querySelector('section')!.children).find((child) => child.tagName === 'DIV') as HTMLElement;
+      expect(inner.className).toContain('xl:grid-cols-[minmax(0,1fr)_220px]');
+      cleanup();
+    }
+  });
+
+  it('到期复习与终态不展示「所处环节」侧栏，也不保留 220px 空列', () => {
+    const cases: Partial<CourseGuidance>[] = [
+      { kind: 'review', id: 'hub-review-all', route: '/?review=all', reason: { kind: 'review', theoryCount: 4, genericCount: 2 }, completionKind: 'review', stageIndex: undefined, targetId: undefined },
+      { kind: 'done', id: 'hub-done', route: '/academy/tracks', reason: { kind: 'allDone' }, completionKind: 'none', stageIndex: undefined, targetId: undefined },
+      { kind: 'blocked', id: 'hub-blocked', route: '/academy', reason: { kind: 'blocked' }, completionKind: 'none', stageIndex: undefined, targetId: undefined },
+    ];
+    for (const patch of cases) {
+      const { container } = renderCard(guidance(patch));
+      expect(container.querySelector('aside')).toBeNull();
+      const inner = Array.from(container.querySelector('section')!.children).find((child) => child.tagName === 'DIV') as HTMLElement;
+      expect(inner.className).not.toContain('xl:grid-cols-[minmax(0,1fr)_220px]');
+      expect(inner.className).not.toContain('xl:grid');
       cleanup();
     }
   });

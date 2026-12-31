@@ -152,6 +152,7 @@
     "stagesUnavailableHint": "课程数据未能加载。请稍后重试，或从左侧导航进入其他模块。",
     "summary": "实战 {{done}}/{{total}} · 概念同步推进",
     "ringAria": "课程完成度 {{pct}}%",
+    "progressLineAria": "课程完成度：概念 {{theory}}，实战 {{practice}}",
     "basicsFirstTitle": "先完成基础入门",
     "basicsFirstSub": "完成基础入门后，课程路径会自动解锁",
     "lanes": {
@@ -223,9 +224,9 @@
       },
       "reason": {
         "basics": "先用几节入门课补齐基础，之后的课程路径会自动解锁。",
-        "review": "今天有 {{theoryCount}} 道理论复习、{{genericCount}} 道通用复习到期。先清完这些到期题，再继续新课。",
-        "nextLesson": "开始下一节实战课。读讲解、做练习，再完成课后小测。",
-        "nextConcept": "接着读这一章，把概念弄清楚后再回到实战。",
+        "review": "今天有 {{theoryCount}} 道理论复习、{{genericCount}} 道通用复习到期。先复习这些内容，巩固快要遗忘的知识，再继续新内容。",
+        "nextLesson": "开始下一节实战课：先读讲解理解原理，再用练习检验掌握，最后完成小测。",
+        "nextConcept": "接着读这一章，把概念弄清楚后再回到实战应用。",
         "preparePractice": "先读这一章，为下一节实战《{{lesson}}》做准备。了解原理后再去练，会更容易看懂每一步。",
         "allDone": "当前路线的学习任务已经完成。查看学习轨道，或用完整课程地图自由复习。",
         "blocked": "暂时没有可推荐的学习任务。可以打开完整课程地图自由浏览，或稍后刷新重试。"
@@ -239,6 +240,10 @@
         "chapterNamed": "读完《{{chapter}}》并完成章末小测。",
         "lessonNamed": "读完《{{lesson}}》并完成课后小测。"
       },
+      "masteryGoal": {
+        "label": "掌握目标（按首次小测）",
+        "text": "≥{{mastered}} 分算已掌握，{{passing}} 分及以上为通过，低于 {{passing}} 分待复习。"
+      },
       "cta": {
         "basics": "开始基础入门",
         "review": "开始复习",
@@ -250,8 +255,8 @@
         "done": "当前路线的学习任务已经完成。你可以继续查看学习轨道，或打开完整课程地图自由复习。",
         "blocked": "暂时没有可推荐的学习任务。请打开完整课程地图，或稍后刷新重试。"
       },
-      "asideTitle": "本步定位",
-      "asideHint": "按唯一推荐推进，完整课程地图可按需展开。",
+      "asideTitle": "所处环节",
+      "asideHint": "仅表示当前所在环节，不是学习进度条。",
       "openAllCourses": "查看学习轨道",
       "openMap": "查看完整课程地图"
     },

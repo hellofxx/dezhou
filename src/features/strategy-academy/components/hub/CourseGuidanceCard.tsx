@@ -4,6 +4,7 @@ import { ArrowRight, Compass, CircleCheck } from 'lucide-react';
 import { useId } from 'react';
 import { Button } from '@/shared/components/ui/button';
 import { hubFrom } from '@/shared/utils/courseBack';
+import { ACADEMY_MASTERY_THRESHOLDS } from '@/shared/utils/academyMasteryScale';
 import { findLessonSummaryById } from '../../utils/academyMeta';
 import type { CourseGuidance, CourseGuidanceReason } from '../../utils/courseGuidance';
 
@@ -86,14 +87,9 @@ export default function CourseGuidanceCard({ guidance, onOpenMap, relationNotice
   const hasAction = guidance.kind !== 'blocked' && guidance.kind !== 'done';
   // 任务卡来自默认首页（非地图）：不带 stageIndex，返回时回 /lesson 任务视图而非完整地图。
   const linkState = hubFrom();
-  const asideStep = guidance.kind === 'basics'
-    ? 'basics'
-    : guidance.kind === 'concept'
-      || (guidance.kind === 'review' && reason.kind === 'review' && reason.theoryCount > 0 && reason.genericCount === 0)
-      ? 'concept'
-      : guidance.kind === 'practice' || guidance.kind === 'review'
-        ? 'practice'
-        : undefined;
+  // 只有基础入门 / 概念 / 实战三类任务展示「所处环节」；到期复习、终态不强行归类。
+  const hasAside = guidance.kind === 'basics' || guidance.kind === 'concept' || guidance.kind === 'practice';
+  const asideStep = hasAside ? guidance.kind : undefined;
   const asideItems = [
     { key: 'basics', label: t('academy.courseHub.guidance.heading.basics') },
     { key: 'concept', label: t('academy.courseHub.lanes.theory') },
@@ -101,6 +97,7 @@ export default function CourseGuidanceCard({ guidance, onOpenMap, relationNotice
   ] as const;
   const heading = headingText(t, guidance);
   const completion = hasAction ? completionText(t, guidance) : undefined;
+  const showMasteryGoal = hasAction && (guidance.completionKind === 'chapter' || guidance.completionKind === 'lesson');
   const mapButton = (
     <Button
       variant={hasAction ? 'quiet' : 'secondary'}
@@ -123,7 +120,7 @@ export default function CourseGuidanceCard({ guidance, onOpenMap, relationNotice
         aria-hidden="true"
         className="absolute inset-y-0 left-0 w-[3px] bg-[linear-gradient(180deg,var(--brass-bright),var(--brass-deep))]"
       />
-      <div className="min-w-0 pl-3 xl:grid xl:grid-cols-[minmax(0,1fr)_220px] xl:gap-8">
+      <div className={hasAside ? 'min-w-0 pl-3 xl:grid xl:grid-cols-[minmax(0,1fr)_220px] xl:gap-8' : 'min-w-0 pl-3'}>
         <div className="min-w-0">
           <p className="m-0 font-numeric text-3xs uppercase tracking-[0.2em] text-[var(--brass-text)]">
             {t('academy.courseHub.guidance.eyebrow')}
@@ -147,6 +144,18 @@ export default function CourseGuidanceCard({ guidance, onOpenMap, relationNotice
                     {t('academy.courseHub.guidance.completion.label')}
                   </span>
                   {completion}
+                </p>
+              ) : null}
+              {showMasteryGoal ? (
+                <p className="mt-1 flex flex-wrap items-baseline gap-x-2 text-xs leading-relaxed text-[var(--ivory-muted)]" data-hub-mastery-goal>
+                  <span className="text-[11px] tracking-[0.08em] text-[var(--brass-text)]">
+                    {t('academy.courseHub.guidance.masteryGoal.label')}
+                  </span>
+                  {t('academy.courseHub.guidance.masteryGoal.text', {
+                    mastered: ACADEMY_MASTERY_THRESHOLDS.mastered,
+                    passing: ACADEMY_MASTERY_THRESHOLDS.passing,
+                    defaultValue: `≥${ACADEMY_MASTERY_THRESHOLDS.mastered} 分算已掌握，${ACADEMY_MASTERY_THRESHOLDS.passing} 分及以上为通过，低于 ${ACADEMY_MASTERY_THRESHOLDS.passing} 分待复习。`,
+                  })}
                 </p>
               ) : null}
               <div className="mt-5 flex flex-wrap items-center gap-3">
@@ -180,35 +189,37 @@ export default function CourseGuidanceCard({ guidance, onOpenMap, relationNotice
             </>
           )}
         </div>
-        <aside
-          aria-label={t('academy.courseHub.guidance.asideTitle')}
-          className="hidden xl:flex xl:flex-col xl:justify-center xl:gap-3 xl:border-l xl:border-[var(--walnut-border)] xl:pl-7"
-        >
-          <p className="m-0 font-numeric text-3xs uppercase tracking-[0.2em] text-[var(--ivory-muted)]">
-            {t('academy.courseHub.guidance.asideTitle')}
-          </p>
-          <ul className="m-0 list-none space-y-1.5 p-0">
-            {asideItems.map((item) => (
-              <li
-                key={item.key}
-                className={`flex items-center gap-2 rounded-md border px-3 py-2 text-xs ${
-                  asideStep === item.key
-                    ? 'border-[var(--brass)]/40 bg-[var(--brass-bright)]/10 font-medium text-[var(--brass-bright)]'
-                    : 'border-transparent text-[var(--ivory-muted)]'
-                }`}
-              >
-                <span
-                  aria-hidden="true"
-                  className={`size-1.5 shrink-0 rounded-full ${asideStep === item.key ? 'bg-[var(--brass-bright)]' : 'bg-[var(--walnut-border)]'}`}
-                />
-                {item.label}
-              </li>
-            ))}
-          </ul>
-          <p className="m-0 mt-1 text-[11px] leading-relaxed text-[var(--ivory-muted)]">
-            {t('academy.courseHub.guidance.asideHint')}
-          </p>
-        </aside>
+        {hasAside ? (
+          <aside
+            aria-label={t('academy.courseHub.guidance.asideTitle')}
+            className="hidden xl:flex xl:flex-col xl:justify-center xl:gap-3 xl:border-l xl:border-[var(--walnut-border)] xl:pl-7"
+          >
+            <p className="m-0 font-numeric text-3xs uppercase tracking-[0.2em] text-[var(--ivory-muted)]">
+              {t('academy.courseHub.guidance.asideTitle')}
+            </p>
+            <ul className="m-0 list-none space-y-1.5 p-0">
+              {asideItems.map((item) => (
+                <li
+                  key={item.key}
+                  className={`flex items-center gap-2 rounded-md border px-3 py-2 text-xs ${
+                    asideStep === item.key
+                      ? 'border-[var(--brass)]/40 bg-[var(--brass-bright)]/10 font-medium text-[var(--brass-bright)]'
+                      : 'border-transparent text-[var(--ivory-muted)]'
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`size-1.5 shrink-0 rounded-full ${asideStep === item.key ? 'bg-[var(--brass-bright)]' : 'bg-[var(--walnut-border)]'}`}
+                  />
+                  {item.label}
+                </li>
+              ))}
+            </ul>
+            <p className="m-0 mt-1 text-[11px] leading-relaxed text-[var(--ivory-muted)]">
+              {t('academy.courseHub.guidance.asideHint')}
+            </p>
+          </aside>
+        ) : null}
       </div>
     </section>
   );
@@ -222,7 +233,7 @@ function reasonText(t: Translate, reason: CourseGuidanceReason): string {
       return t('academy.courseHub.guidance.reason.review', {
         theoryCount: reason.theoryCount,
         genericCount: reason.genericCount,
-        defaultValue: `今天有 ${reason.theoryCount} 道理论复习、${reason.genericCount} 道通用复习到期。先清完这些到期题，再继续新课。`,
+        defaultValue: `今天有 ${reason.theoryCount} 道理论复习、${reason.genericCount} 道通用复习到期。先复习这些内容，巩固快要遗忘的知识，再继续新内容。`,
       });
     case 'nextLesson': return t('academy.courseHub.guidance.reason.nextLesson');
     case 'nextConcept': return t('academy.courseHub.guidance.reason.nextConcept');

@@ -74,7 +74,7 @@ describe('AppLayout', () => {
     const labels = Array.from(nav.querySelectorAll('a')).map((link) =>
       link.getAttribute('aria-label'),
     );
-    expect(labels).toEqual(['学习路径', '课程', '训练', '速训', '进度中心', '帮助中心']);
+    expect(labels).toEqual(['学习首页', '课程主线', '训练', '速训', '进度中心', '帮助中心']);
 
     // 分组关系由顶栏眉标（01–04）承担，侧栏不再输出分组段落
     expect(nav.querySelectorAll('p')).toHaveLength(0);
@@ -88,7 +88,7 @@ describe('AppLayout', () => {
     const helpLink = within(sidebarNav()).getByRole('link', { name: '帮助中心' });
     expect(helpLink.getAttribute('aria-current')).toBe('page');
     expect(
-      within(sidebarNav()).getByRole('link', { name: '学习路径' }).getAttribute('aria-current'),
+      within(sidebarNav()).getByRole('link', { name: '学习首页' }).getAttribute('aria-current'),
     ).toBeNull();
   });
 
@@ -99,14 +99,14 @@ describe('AppLayout', () => {
 
     expect(screen.getByRole('button', { name: '展开侧边栏' })).toBeTruthy();
     const nav = sidebarNav();
-    expect(within(nav).queryByText('课程')).toBeNull();
+    expect(within(nav).queryByText('课程主线')).toBeNull();
 
     const helpLink = within(nav).getByRole('link', { name: '帮助中心' });
     expect(helpLink.textContent).toBe('');
 
     // 再次点击展开恢复文字
     fireEvent.click(screen.getByRole('button', { name: '展开侧边栏' }));
-    expect(within(sidebarNav()).getByText('课程')).toBeTruthy();
+    expect(within(sidebarNav()).getByText('课程主线')).toBeTruthy();
   });
 
   it('语言切换按钮切换 i18n 并写入 progress store（跨刷新恢复的事实源）', { timeout: 30000 }, async () => {
@@ -149,7 +149,7 @@ describe('AppLayout', () => {
     cleanup();
     renderLayout('/lesson');
     expect((document.querySelector('header') as HTMLElement).textContent).toContain('01');
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('课程');
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('课程主线');
   });
 
   it('连击徽标仅在 streak > 0 时出现', () => {
@@ -200,18 +200,18 @@ describe('AppLayout', () => {
     expect(wrapperFor('/help').className).toContain('max-w-[1400px]');
   });
 
-  it('侧栏「课程」项激活态覆盖 01 组：主线 / 实战地图 / 理论地图（R10）', () => {
+  it('侧栏「课程主线」项激活态覆盖 01 组：主线 / 实战地图 / 理论地图（R10）', () => {
     const courseLink = (path: string) => {
       cleanup();
       renderLayout(path);
-      return within(sidebarNav()).getByRole('link', { name: '课程' });
+      return within(sidebarNav()).getByRole('link', { name: '课程主线' });
     };
 
     for (const path of ['/lesson', '/academy', '/theory']) {
       expect(courseLink(path).className, `${path} 应点亮课程项`).toContain('nav-item-active');
     }
 
-    // 仅作用于「课程」项：训练页点亮训练项，课程项回落
+    // 仅作用于「课程主线」项：训练页点亮训练项，课程主线项回落
     const drillCourseLink = courseLink('/drill');
     expect(drillCourseLink.className).not.toContain('nav-item-active');
     expect(within(sidebarNav()).getByRole('link', { name: '训练' }).className).toContain(
@@ -219,9 +219,9 @@ describe('AppLayout', () => {
     );
   });
 
-  it('课程区页名：主线为课程，/academy 为实战地图，/theory 为理论地图', () => {
+  it('课程区页名：主线为课程主线，/academy 为实战地图，/theory 为理论地图', () => {
     renderLayout('/lesson');
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('课程');
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('课程主线');
 
     cleanup();
     renderLayout('/academy');

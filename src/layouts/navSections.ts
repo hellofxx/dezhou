@@ -8,7 +8,7 @@ export interface NavSection {
 
 /**
  * 批次 3 冻结路由表的四段分组（侧栏六项 → 分组眉标）：
- * 00 学习路径（首页回退）/ 01 课程 / 02 训练（训练场 · 速训）/ 03 进度 / 04 设置 · 帮助
+ * 00 学习首页（首页回退）/ 01 课程主线 / 02 训练（训练场 · 速训）/ 03 进度 / 04 设置 · 帮助
  */
 const SECTION_PREFIXES: { index: string; labelKey: string; prefixes: string[] }[] = [
   { index: '01', labelKey: 'nav.study', prefixes: ['/lesson', '/academy', '/theory'] },
@@ -22,8 +22,8 @@ const SECTION_PREFIXES: { index: string; labelKey: string; prefixes: string[] }[
 ];
 
 /**
- * 课程 01 组（主线 + 实战地图 + 理论地图）：侧栏与移动底栏共用「课程」项激活判定（R10）。
- * 只影响「课程」这一项，其余导航项仍按自身前缀判定。
+ * 课程 01 组（主线 + 实战地图 + 理论地图）：侧栏与移动底栏共用「课程主线」项激活判定（R10）。
+ * 只影响「课程主线」这一项，其余导航项仍按自身前缀判定。
  */
 export const COURSE_SECTION_PREFIXES = ['/lesson', '/academy', '/theory'] as const;
 

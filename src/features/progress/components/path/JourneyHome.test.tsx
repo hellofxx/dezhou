@@ -277,15 +277,16 @@ describe('JourneyHome 学习旅程图', () => {
     expect(container.querySelector('.stage-node.locked .stage-name')?.textContent).toBe('基础 · 算赔');
   });
 
-  it('下一步条指向首个未完成课时，锁定时段内课程不可点', () => {
+  it('课程主线入口固定指向 /lesson，锁定时段内课程不可点', () => {
     mockCompleted.push('l1-a');
     seedStore(FIVE_OLD_RECORDS);
 
     const { container } = renderHome();
-    const nextLink = screen.getByRole('link', { name: '继续学习' });
-    expect(nextLink.getAttribute('href')).toBe('/lesson/l1-b');
-    expect(screen.getByRole('heading', { name: '下一步 · 入门 · 识局' })).not.toBeNull();
-    // 主行动在阶段网格之前：先告诉用户下一步做什么，再看地图。
+    const nextLink = screen.getByRole('link', { name: '去课程主线' });
+    expect(nextLink.getAttribute('href')).toBe('/lesson');
+    expect(screen.getByRole('heading', { name: '现在学什么？' })).not.toBeNull();
+    expect(container.textContent).toContain('到期复习、先读章节和下一课');
+    // 入口在阶段网格之前：先告诉用户下一步去哪里，再看地图。
     const next = container.querySelector('.next-lesson');
     const track = container.querySelector('.journey-track');
     expect(next).not.toBeNull();
@@ -303,7 +304,7 @@ describe('JourneyHome 学习旅程图', () => {
     expect(container.querySelectorAll('.lesson-chip.locked')).toHaveLength(1);
   });
 
-  it('全部阶段完成时隐藏下一步条', () => {
+  it('全部阶段完成时仍保留课程主线入口', () => {
     mockCompleted.push('l1-a', 'l1-b', 'l2-a');
     seedStore(FIVE_OLD_RECORDS);
 
@@ -311,17 +312,20 @@ describe('JourneyHome 学习旅程图', () => {
 
     expect(container.textContent).not.toContain('下一步');
     expect(screen.queryByRole('link', { name: '继续学习' })).toBeNull();
+    expect(container.querySelector('[data-home-entry]')).not.toBeNull();
+    expect(screen.getByRole('link', { name: '去课程主线' }).getAttribute('href')).toBe('/lesson');
   });
 
-  it('基础入门未完成时，先显示入门入口，再显示锁定的阶段网格', () => {
+  it('基础入门未完成时，首页仍只给课程主线入口并显示锁定的阶段网格', () => {
     mockGate.basicsCompleted = false;
     seedStore(FIVE_OLD_RECORDS);
 
     const { container } = renderHome();
 
-    const nextLink = screen.getByRole('link', { name: '继续学习' });
-    expect(nextLink.getAttribute('href')).toBe('/academy/basics');
-    expect(screen.getByRole('heading', { name: '下一步 · 基础入门' })).not.toBeNull();
+    const nextLink = screen.getByRole('link', { name: '去课程主线' });
+    expect(nextLink.getAttribute('href')).toBe('/lesson');
+    expect(screen.getByRole('heading', { name: '现在学什么？' })).not.toBeNull();
+    expect(screen.queryByRole('link', { name: '继续学习' })).toBeNull();
     const next = container.querySelector('.next-lesson');
     const track = container.querySelector('.journey-track');
     expect(next).not.toBeNull();

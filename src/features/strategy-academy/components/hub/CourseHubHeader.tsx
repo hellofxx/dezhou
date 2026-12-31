@@ -85,6 +85,10 @@ export default function CourseHubHeader({
               <p
                 className="m-0 min-w-0 text-xs leading-snug text-[var(--ivory-dim)]"
                 data-hub-progress-line
+                aria-label={t('academy.courseHub.progressLineAria', {
+                  theory: theoryProgress,
+                  practice: practiceProgress,
+                })}
               >
                 <span className="whitespace-nowrap">
                   {t('academy.courseHub.lanes.theory')}{' '}

@@ -56,6 +56,7 @@ const theoryLabel = i18n.t('academy.courseHub.lanes.theory');
 const practiceLabel = i18n.t('academy.courseHub.lanes.practice');
 const summaryText = i18n.t('academy.courseHub.summary', { done: 2, total: 10 });
 const ringAria = i18n.t('academy.courseHub.ringAria', { pct: 20 });
+const progressLineAria = i18n.t('academy.courseHub.progressLineAria', { theory: '3/5', practice: '2/10' });
 
 describe('CourseHubHeader 进度去重与行内布局', () => {
   it('compact：进度环旁一行紧凑文本替代两个胶囊，分数与百分比各只出现一次', () => {
@@ -66,6 +67,8 @@ describe('CourseHubHeader 进度去重与行内布局', () => {
 
     const line = container.querySelector('[data-hub-progress-line]')!;
     expect(line.textContent).toBe(`${theoryLabel} 3/5 · ${practiceLabel} 2/10`);
+    expect(line.getAttribute('aria-label')).toBe(progressLineAria);
+    expect(progressLineAria).toContain('完成度');
 
     const text = container.textContent ?? '';
     expect(text.match(/3\/5/g)).toHaveLength(1);
@@ -76,6 +79,7 @@ describe('CourseHubHeader 进度去重与行内布局', () => {
     expect(container.querySelector('[class*="bg-[var(--walnut-raised)]/50"]')).toBeNull();
 
     const ring = screen.getByRole('img', { name: ringAria });
+    expect(ringAria).toContain('完成度');
     const ringOuter = ring.parentElement!;
     expect(ringOuter.className).toContain('relative');
     expect(ringOuter.className).not.toContain('absolute');

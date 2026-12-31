@@ -204,42 +204,31 @@ export default function CourseHub() {
             <CourseHubCatalog />
           </>
         ) : (
-          <div className="grid gap-4 2xl:grid-cols-[minmax(0,1fr)_300px]" data-hub-view="task">
+          <div className="grid gap-3" data-hub-view="task">
             <CourseGuidanceCard guidance={guidance} onOpenMap={openMap} relationNotice={relationNotice} />
             <nav
               aria-label={t('academy.courseHub.map.exploreLabel')}
-              className="panel flex flex-col gap-4 p-5 md:flex-row md:items-center md:justify-between 2xl:h-full 2xl:flex-col 2xl:items-stretch 2xl:justify-between 2xl:p-6"
+              className="flex flex-wrap items-center gap-x-2 gap-y-1 px-1"
               data-hub-explore
             >
-              <div className="min-w-0">
-                <p className="m-0 flex items-center gap-2 font-numeric text-3xs uppercase tracking-[0.2em] text-[var(--brass-text)]">
-                  <Compass size={14} aria-hidden="true" />
-                  {t('academy.courseHub.map.exploreTitle')}
-                </p>
-                <p className="mt-2 max-w-xl text-xs leading-relaxed text-[var(--ivory-muted)]">
-                  {t('academy.courseHub.map.mapHint')}
-                </p>
-              </div>
-              <div className="grid gap-2 sm:grid-cols-2 md:w-auto 2xl:grid-cols-1">
-                <Button asChild variant="outline" className="min-h-12 justify-between px-4">
-                  <Link to="/academy" data-hub-action="academy-map">
-                    <span className="inline-flex items-center gap-2">
-                      <Target size={16} aria-hidden="true" />
-                      {t('academy.courseHub.map.academy')}
-                    </span>
-                    <ArrowUpRight size={16} aria-hidden="true" />
-                  </Link>
-                </Button>
-                <Button asChild variant="outline" className="min-h-12 justify-between px-4">
-                  <Link to="/theory" data-hub-action="theory-map">
-                    <span className="inline-flex items-center gap-2">
-                      <BookOpen size={16} aria-hidden="true" />
-                      {t('academy.courseHub.map.theory')}
-                    </span>
-                    <ArrowUpRight size={16} aria-hidden="true" />
-                  </Link>
-                </Button>
-              </div>
+              <p className="m-0 mr-1 flex items-center gap-1.5 text-xs text-[var(--ivory-muted)]">
+                <Compass size={14} aria-hidden="true" />
+                {t('academy.courseHub.map.exploreTitle')}
+              </p>
+              <Button asChild variant="quiet" className="min-h-11 px-2.5 text-xs">
+                <Link to="/academy" data-hub-action="academy-map">
+                  <Target size={14} aria-hidden="true" />
+                  {t('academy.courseHub.map.academy')}
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </Link>
+              </Button>
+              <Button asChild variant="quiet" className="min-h-11 px-2.5 text-xs">
+                <Link to="/theory" data-hub-action="theory-map">
+                  <BookOpen size={14} aria-hidden="true" />
+                  {t('academy.courseHub.map.theory')}
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </Link>
+              </Button>
             </nav>
           </div>
         )}

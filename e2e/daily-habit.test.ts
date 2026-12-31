@@ -22,7 +22,7 @@ test('首页习惯任务二选一，完成每日谜题后显示完成态', async
   // 课程 i18n 分片在并行 worker / 低配机器下可能超过默认 10s；仅放宽此加载等待，不弱化业务断言。
   await expect(main.getByText('自适应难度')).toBeVisible({ timeout: 20_000 });
 
-  await navigateFromSidebar(page, '学习路径');
+  await navigateFromSidebar(page, '学习首页');
   await main.getByRole('button', { name: '开始每日谜题' }).click();
   await expect(page).toHaveURL(`${APP_ROOT}puzzle/daily`.replace(/\/$/, ''));
 
@@ -37,7 +37,7 @@ test('首页习惯任务二选一，完成每日谜题后显示完成态', async
   await result.getByRole('button', { name: '返回首页' }).click();
   await expect(page).toHaveURL(/\/dezhou\/drill\/puzzle$/);
 
-  await navigateFromSidebar(page, '学习路径');
+  await navigateFromSidebar(page, '学习首页');
   await expect(main.getByText('今日习惯已完成')).toBeVisible();
   await expect(main.getByRole('button', { name: '查看今日谜题' })).toBeVisible();
   await expect(main.getByRole('button', { name: '开始速训' })).toBeVisible();

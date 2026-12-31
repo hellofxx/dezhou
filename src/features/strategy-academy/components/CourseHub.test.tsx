@@ -132,12 +132,21 @@ describe('CourseHub 默认任务视图', () => {
     expect(container.querySelector('main, [data-hub-action="open-map"]')).toBeTruthy();
     expect(container.querySelector('[data-hub-action="open-map"]')!.textContent).toContain('查看完整课程地图');
     const taskView = container.querySelector('[data-hub-view="task"]')!;
-    expect(taskView.className).toContain('2xl:grid-cols-[minmax(0,1fr)_300px]');
+    // 任务卡占满整行：不再与 300px 自由浏览面板并列
+    expect(taskView.className).not.toContain('2xl:grid-cols');
     const explore = taskView.querySelector('nav[data-hub-explore]')!;
-    expect(explore.className).toContain('panel');
+    expect(explore.className).not.toContain('panel');
+    expect(explore.className).toContain('flex');
+    expect(explore.textContent).toContain('自由浏览');
     expect(explore.querySelector('a[href="/academy"]')!.textContent).toContain('实战地图');
     expect(explore.querySelector('a[href="/theory"]')!.textContent).toContain('理论地图');
+    for (const href of ['/academy', '/theory']) {
+      const link = explore.querySelector(`a[href="${href}"]`)!;
+      expect(link.className).toContain('btn-quiet');
+      expect(link.className).toContain('min-h-11');
+    }
     expect(explore.querySelector('.btn-brass')).toBeNull();
+    expect(explore.querySelector('.btn-metal')).toBeNull();
   });
 
   it('新学员首个任务直接指向 l1-basics 实战（application 主锚点不作先读任务）', () => {

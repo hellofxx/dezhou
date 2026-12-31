@@ -1,6 +1,6 @@
 # 变更日志（CHANGELOG）
 
-> 状态：Historical · 最后复核：2026-12-29
+> 状态：Historical · 最后复核：2026-12-31
 > 本文件归档德州扑克训练平台的版本演进，仅保留当月变更。
 > 跨月记录从 git 历史追溯；本地 `.archive/` 仅作备份，不入库、不作事实源。
 > PRD.md 与 TDD.md 仅保留当前规格，执行历史统一汇集于此。
@@ -8,6 +8,16 @@
 ---
 
 ## [Unreleased]
+
+### 2026-12-31 课程学习入口与导航收敛（P0 + P1）
+
+- **首页统一课程主线入口**：`JourneyTrack` 不再自算 `nextAction` / 「继续学习」CTA（不再用 `findNextLesson` 生成主按钮），改为固定的「现在学什么？」入口条（`data-home-entry`），副文案说明到期复习、先读章节与下一课统一在课程主线按进度安排，按钮「去课程主线」固定指向 `/lesson`；阶段卡未锁课时 chip 与 `nextLessonId` 当前高亮保留；`dashboard.path.hubEntryTitle` / `hubEntrySub` / `hubEntryCta` 双语新增，旧 `nextTitle` / `nextSub` / `continue` / `startBasics` 保留。
+- **任务卡区分行为完成与掌握目标**：`CourseGuidanceCard` 在 `chapter` / `lesson` 完成标准下增加「掌握目标（按首次小测）」只读说明，阈值注入 `ACADEMY_MASTERY_THRESHOLDS`（≥80 已掌握 / 60–79 通过 / <60 待复习），不参与完成、解锁或 SRS 判定；`basics` / `review` 不显示。推荐理由改为教育性表述（复习先巩固易忘知识；下一课先读讲解理解原理、再用练习检验、最后完成小测；下一章先弄清概念再回到实战）。
+- **「所处环节」侧栏条件化**：侧栏改名为「所处环节」并注明「仅表示当前所在环节，不是学习进度条」；仅在基础入门 / 概念 / 实战三类任务显示当前高亮，到期复习与 done / blocked 不渲染侧栏且内层不保留 220px 空列。
+- **地图入口收敛**：`CourseHub` 任务视图移除 `2xl` 右侧 300px 自由浏览面板，实战地图 / 理论地图降级为任务卡下方单一 `quiet` 链接组（`data-hub-explore`、`min-h-11`），`mapHint` 说明只保留在完整地图；「查看完整课程地图」与路由目标不变，全任务视图仍只有一枚 `.btn-brass` 主 CTA。
+- **导航命名与完成度语义**：`nav.path`「学习路径」→「学习首页」（en `Learning Home`），`nav.course`「课程」→「课程主线」（en `Course Path`）；`navSections` 注释、`CourseHubHeader` 标题及相关单测 / E2E 夹具同步。`CourseHubHeader` compact 进度行增加 `academy.courseHub.progressLineAria`（「课程完成度：概念 x，实战 y」），进度环 `ringAria` 同为课程完成度语义，不改统计口径。
+- **文档同步**：PRD §主导航与页面职责、§5.6.2、§5.16.12、§5.16.15、§5.27.8 / §5.27.17、§9.2.1；TDD §17 任务视图 / 首页入口；根 `AGENTS.md` 跨模块契约表。
+- **验证**：全量 Vitest 608 个测试文件、4769 个用例通过；`tsc --noEmit`、变更文件 ESLint、`docs:check`、`agents:map:check`、`arch:check`、`repo:check`、内容 manifest / 指纹检查通过；E2E 类型检查与 ESLint 通过，受影响 Playwright 用例（ia-navigation / lesson-hub / daily-habit）13 例通过；Chrome 无头浏览器复核 1920 / 1440 / 1280 / 390 视口与暗色主题：无横向溢出，首页固定入口、任务卡掌握目标、「所处环节」侧栏、地图 quiet 链接组与完整地图视图均符合预期。
 
 ### 2026-12-29 课程枢纽任务视图版式优化
 

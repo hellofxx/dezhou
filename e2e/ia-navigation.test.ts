@@ -32,7 +32,7 @@ const LEGACY_REDIRECTS = [
 
 /** 侧栏项 → 落点与 h1（「课程」走 `/lesson` 自动跳下一课，单独断言） */
 const SIDEBAR_ROUTES = [
-  { item: '学习路径', path: /\/dezhou\/$/, heading: '学习路径' },
+  { item: '学习首页', path: /\/dezhou\/$/, heading: '学习首页' },
   { item: '训练', path: /\/dezhou\/drill$/, heading: '训练场' },
   { item: '速训', path: /\/dezhou\/quick$/, heading: '速训' },
   { item: '进度中心', path: /\/dezhou\/progress$/, heading: '进度中心' },
@@ -51,14 +51,14 @@ test('侧栏 6 项文案与落点正确，主路由 h1 正确（/lesson 进入�
     await expect(sidebarNav(page).getByRole('link', { name: item, exact: true })).toBeVisible();
   }
 
-  // 学习路径（`/`）
+  // 学习首页（`/`）
   await expect(page).toHaveURL(/\/dezhou\/$/);
-  await expectPageHeading(page, '学习路径');
+  await expectPageHeading(page, '学习首页');
 
-  // 课程：进入课程枢纽；新用户看到基础入门 CTA，不自动跳走
-  await navigateFromSidebar(page, '课程');
+  // 课程主线：进入课程枢纽；新用户看到基础入门 CTA，不自动跳走
+  await navigateFromSidebar(page, '课程主线');
   await expect(page).toHaveURL(/\/dezhou\/lesson$/);
-  await expectPageHeading(page, '课程');
+  await expectPageHeading(page, '课程主线');
   await expect(page.getByRole('main').getByRole('link', { name: '开始基础入门' })).toBeVisible();
 
   // 其余主路由：侧栏点击 → 落点 + h1
@@ -90,7 +90,7 @@ test('课程 01 组：主线 / 实战地图 / 理论地图页名正确，地图�
 
   await skipOnboarding(page);
 
-  // 三条路径的壳层 h1 均为角色名：主线「课程」、/academy「实战地图」、/theory「理论地图」
+  // 三条路径的壳层 h1 均为角色名：主线「课程主线」、/academy「实战地图」、/theory「理论地图」
   for (const entry of COURSE_GROUP) {
     await page.goto(`${APP_ROOT}${entry.path.replace(/^\//, '')}`);
     await expect(page).toHaveURL(new RegExp(`/dezhou${entry.path}$`));
@@ -99,7 +99,7 @@ test('课程 01 组：主线 / 实战地图 / 理论地图页名正确，地图�
 
   // 地图根只回主线：从枢纽目录进地图，再由「返回课程目录」回到 /lesson（不留在原地）
   await page.goto(`${APP_ROOT}lesson`);
-  await expectPageHeading(page, '课程');
+  await expectPageHeading(page, '课程主线');
 
   for (const mapName of ['实战地图', '理论地图']) {
     await page.getByRole('main').getByRole('link', { name: mapName, exact: true }).click();
@@ -107,7 +107,7 @@ test('课程 01 组：主线 / 实战地图 / 理论地图页名正确，地图�
 
     await page.getByRole('main').getByRole('link', { name: BACK_TO_COURSE_HUB }).click();
     await expect(page).toHaveURL(/\/dezhou\/lesson$/);
-    await expectPageHeading(page, '课程');
+    await expectPageHeading(page, '课程主线');
   }
 
   guard.assertClean();

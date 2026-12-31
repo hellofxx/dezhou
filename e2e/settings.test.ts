@@ -9,7 +9,7 @@ import { openFromTopBar, skipOnboarding } from './fixtures/app';
  * - 纸条内单栏折叠分区全部可达（无侧栏导航）
  * - 主题切换即时生效，且刷新后由 persist 恢复
  * - 折叠分区可展开真实内容
- * - 关闭纸条等价于离开设置，回到学习路径首页
+ * - 关闭纸条等价于离开设置，回到学习首页
  */
 test('设置页：折叠分区、主题切换与刷新后保留', async ({ page }) => {
   const guard = guardBrowserErrors(page);

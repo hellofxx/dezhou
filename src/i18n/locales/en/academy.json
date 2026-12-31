@@ -152,6 +152,7 @@
     "stagesUnavailableHint": "The course data failed to load. Try again later, or pick another module from the sidebar.",
     "summary": "Practice {{done}}/{{total}} · concepts keep pace",
     "ringAria": "Course completion {{pct}}%",
+    "progressLineAria": "Course completion: concepts {{theory}}, practice {{practice}}",
     "basicsFirstTitle": "Start with Basics",
     "basicsFirstSub": "Complete Basics to unlock the course path",
     "lanes": {
@@ -223,9 +224,9 @@
       },
       "reason": {
         "basics": "Start with a few basics lessons to build the foundation and unlock the course path.",
-        "review": "{{theoryCount}} theory reviews and {{genericCount}} general reviews are due today. Finish these first, then continue with new content.",
-        "nextLesson": "Start the next practice lesson. Read the explanation, do the exercise, then finish the lesson quiz.",
-        "nextConcept": "Continue with this chapter to clarify the concept before returning to practice.",
+        "review": "{{theoryCount}} theory reviews and {{genericCount}} general reviews are due today. Review these first to retain what you are about to forget, then continue with new content.",
+        "nextLesson": "Start the next practice lesson: read the explanation to understand the idea, use the exercise to check your grasp, then finish the quiz.",
+        "nextConcept": "Continue with this chapter to clarify the concept before applying it in practice.",
         "preparePractice": "Read this chapter to prepare for the next practice lesson, {{lesson}}. Understanding the idea first makes each decision easier to follow.",
         "allDone": "You have completed the learning tasks in this route. View your learning tracks or revisit anything from the full course map.",
         "blocked": "There is no learning task to recommend right now. Open the full course map to explore, or refresh and try again shortly."
@@ -239,6 +240,10 @@
         "chapterNamed": "Read {{chapter}} and finish its end-of-chapter quiz.",
         "lessonNamed": "Read {{lesson}} and finish its lesson quiz."
       },
+      "masteryGoal": {
+        "label": "Mastery goal (first quiz attempt)",
+        "text": "{{mastered}} or higher is mastered, {{passing}} or higher is passing, and below {{passing}} needs review."
+      },
       "cta": {
         "basics": "Start Basics",
         "review": "Start reviewing",
@@ -250,8 +255,8 @@
         "done": "The learning tasks in this route are complete. Continue to your learning tracks, or use the full course map to revisit anything.",
         "blocked": "There is no learning task to recommend right now. Open the full course map, or refresh and try again shortly."
       },
-      "asideTitle": "Where this fits",
-      "asideHint": "Follow the single recommendation; open the full course map whenever you need it.",
+      "asideTitle": "Where you are",
+      "asideHint": "Shows the phase you are in right now; it is not a progress bar.",
       "openAllCourses": "View learning tracks",
       "openMap": "View full course map"
     },

@@ -18,9 +18,9 @@ test('课程侧栏进入枢纽：新用户只看到单一基础入门任务，�
   const guard = guardBrowserErrors(page);
   await skipOnboarding(page);
 
-  await navigateFromSidebar(page, '课程');
+  await navigateFromSidebar(page, '课程主线');
   await expect(page).toHaveURL(/\/dezhou\/lesson$/);
-  await expectPageHeading(page, '课程');
+  await expectPageHeading(page, '课程主线');
 
   const main = page.getByRole('main');
   await expect(main.getByRole('link', { name: '开始基础入门' })).toBeVisible();
@@ -42,7 +42,7 @@ test('枢纽 → 章节 → 返回原课程阶段：回到主线并回位阶段�
   await skipOnboarding(page);
 
   await page.goto(`${APP_ROOT}lesson?view=map`);
-  await expectPageHeading(page, '课程');
+  await expectPageHeading(page, '课程主线');
 
   // 地图完整呈现双泳道：概念泳道 T1 默认解锁，链接携带 stageIndex 来源，
   // 返回是真实按钮；返回后首帧仍是地图并定位到原阶段。
@@ -58,7 +58,7 @@ test('枢纽 → 章节 → 返回原课程阶段：回到主线并回位阶段�
   // 执行页返回：来源感知 → 课程主线 + #hub-stage-N 锚点回位（地图入口的阶段返回文案）
   await page.getByRole('button', { name: '返回原课程阶段' }).first().click();
   await expect(page).toHaveURL(new RegExp(`/dezhou/lesson#hub-stage-${stageIndex}$`));
-  await expectPageHeading(page, '课程');
+  await expectPageHeading(page, '课程主线');
   await expect(page.getByRole('main').getByRole('heading', { level: 2, name: '阶段路径' })).toBeVisible();
   await expect(page.locator(`#hub-stage-${stageIndex}`)).toBeVisible();
 
@@ -70,7 +70,7 @@ test('阶段卡闭环步骤③进入实战地图评估区，并可按 R3 返回�
   await skipOnboarding(page);
 
   await page.goto(`${APP_ROOT}lesson?view=map`);
-  await expectPageHeading(page, '课程');
+  await expectPageHeading(page, '课程主线');
 
   const checkLink = page.locator('[data-hub-stage] a[href$="#assessment"]').first();
   await expect(checkLink).toBeVisible();
@@ -108,7 +108,7 @@ test('基础入门页仍可从枢纽进入，旧课时深链不受影响', async
   await skipOnboarding(page);
 
   await page.goto(`${APP_ROOT}lesson`);
-  await expectPageHeading(page, '课程');
+  await expectPageHeading(page, '课程主线');
   await page.getByRole('main').getByRole('link', { name: '开始基础入门' }).click();
   await expect(page).toHaveURL(/\/dezhou\/academy\/basics$/);
 
@@ -120,7 +120,7 @@ test('枢纽切换变体：两张地图只读同步且无本地切换控件', as
   await skipOnboarding(page);
 
   await page.goto(`${APP_ROOT}lesson`);
-  await expectPageHeading(page, '课程');
+  await expectPageHeading(page, '课程主线');
 
   // 主线是唯一 canonical 切换入口
   await page.getByRole('main').getByRole('button', { name: '单挑' }).first().click();

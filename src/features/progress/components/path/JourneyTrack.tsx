@@ -33,8 +33,9 @@ import {
 /**
  * JourneyTrack — 学习旅程图（首页签名组件）。
  *
- * 结构：面板标题（学习旅程 + 脚手架路径 eyebrow）→ 下一步条（含唯一主 CTA「继续学习」）
- * → 阶段网格（环形进度 + 铭牌 + 课时 chip）。阶段数 > 4 时网格换行，连接线只在单行时绘制。
+ * 结构：面板标题（学习旅程 + 脚手架路径 eyebrow）→ 课程主线入口（唯一主 CTA「去课程主线」）
+ * → 阶段网格（环形进度 + 铭牌 + 课时 chip）。首页不再自算下一步，推荐统一由 /lesson 课程主线给出。
+ * 阶段数 > 4 时网格换行，连接线只在单行时绘制。
  *
  * 数据全部来自 academy 数据源注册表（progress 不得直接 import strategy-academy）：
  * 阶段快照经 hook 订阅，课时标题经 registry.getLessonMeta 读取（缺省回退 lessonId）。
@@ -90,22 +91,6 @@ export default function JourneyTrack() {
   const groupSub = (level: number): string =>
     t(`dashboard.path.stage${journeyGroupIndex(level) + 1}Sub`);
 
-  // 首屏主行动先于地图：普通学习给下一课，基础未完成给入门入口；全部完成时不渲染。
-  const nextAction =
-    nextLesson !== null
-      ? {
-          title: t('dashboard.path.nextTitle', { stage: groupTitle(nextLesson.level) }),
-          subtitle: t('dashboard.path.nextSub'),
-          to: `/lesson/${nextLesson.id}`,
-        }
-      : basicsCompleted === false
-        ? {
-            title: t('dashboard.path.startBasics'),
-            subtitle: t('dashboard.path.nextSub'),
-            to: '/academy/basics',
-          }
-        : null;
-
   return (
     <section className="panel journey-panel mb-5" aria-labelledby="journey-track-title">
       <div className="flex items-center justify-between gap-3 mb-4">
@@ -124,20 +109,18 @@ export default function JourneyTrack() {
         </div>
       </div>
 
-      {nextAction !== null && (
-        <div className="next-lesson">
-          <span className="nl-icon" aria-hidden="true">
-            <CirclePlay size={16} />
-          </span>
-          <div className="flex-1 min-w-0">
-            <h3 className="nl-title">{nextAction.title}</h3>
-            <p className="nl-sub">{nextAction.subtitle}</p>
-          </div>
-          <Button asChild size="sm" className="nl-continue">
-            <Link to={nextAction.to}>{t('dashboard.path.continue')}</Link>
-          </Button>
+      <div className="next-lesson" data-home-entry>
+        <span className="nl-icon" aria-hidden="true">
+          <CirclePlay size={16} />
+        </span>
+        <div className="flex-1 min-w-0">
+          <h3 className="nl-title">{t('dashboard.path.hubEntryTitle')}</h3>
+          <p className="nl-sub">{t('dashboard.path.hubEntrySub')}</p>
         </div>
-      )}
+        <Button asChild size="sm" className="nl-continue">
+          <Link to="/lesson">{t('dashboard.path.hubEntryCta')}</Link>
+        </Button>
+      </div>
 
       <div className={`journey-track ${states.length <= 4 ? 'is-single-row' : ''}`}>
         {states.map((state) => (
