@@ -10,7 +10,7 @@ const table = (content: string, headers: string[], rows: string[][]): TheorySect
 export const CONTENT_BLOCKS: Record<string, TheorySection[]> = {
   't7-stats': [
     table(
-      '四大指标的三档参考线（6-max 现金，经验量级）：VPIP 与 PFR 组合看松紧与被动倾向，AF 与 WTSD 看翻后风格。任何单项指标都必须结合样本量解读。',
+      '五大核心指标的三档参考线（6-max 现金，经验量级）：VPIP 与 PFR 组合看松紧与被动倾向，AF 与 WTSD 看翻后风格，3-bet% 看翻前进攻频率。VPIP/PFR 约 50-100 手基本稳定，AF/WTSD/3-bet% 需 300 手以上。',
       ['metric', 'band'],
       [
         ['VPIP', '< 20%'],

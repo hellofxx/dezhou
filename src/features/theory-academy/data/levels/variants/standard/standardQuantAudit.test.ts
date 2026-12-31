@@ -89,14 +89,14 @@ import {
  *        OOP 翻后最先行动（原文「最后行动」已修正）；
  *        4-bet α=17.5÷29.5=59.3%、BTN 跟注 12÷41.5=28.9%、SPR=80÷41.5=1.93≈1.9；
  *        被 5-bet 全下门槛 80÷201.5=39.7%≈40%；{QQ+、AK}=6+6+6+16=34 种、A5s=4 种
- * [示意值] t4-preflop-structure idx6/idx9/idx12：AQo 对 {QQ+,AK} 约 30%、KK 约 47%、JJ 约 37%
- *        （手牌权益依赖范围定义，正文与题面均以「约」表述）
+ * [正确] t4-preflop-structure idx5/idx11（精确枚举）：AQo 对 {QQ+,AK} 约 24.7%（24 种：AA 3+KK 6+QQ 3+AK 12）、
+ *        KK 约 57.6%（20 种：AA 6+QQ 6+AK 8）、JJ 约 37%（手牌权益依赖范围定义，正文与题面均以「约」表述）
  * [正确] t4-structure-economics idx4/idx5/idx6（结构经济学，本次新增）：
  *        α(1.5,2.25)=60.0% / MDF=40.0% → 大盲前注后 α(2.5,2.25)=2.25÷4.75=47.4% / MDF=52.6%；
  *        大盲收价 1.25÷5.0=25.0% → 0.25÷5.0=5.0%（前注已投在池内，需补额下降而底池不变）；
  *        BB 3-bet 到 8（已投盲注，b 取新增投入）：无前注 α(3.75,7)=65.1% / MDF=34.9% → 有大盲前注 α(4.75,6)=55.8% / MDF=44.2%（b 已扣盲注/前注），每对互补为 1；
  *        idx9：n(8bb/100)=(1.96×9÷0.08)²≈48,620、n(3bb/100)≈345,744、比值 (8/3)²≈7.11；
- *        ROR σ=9bb/手、B=2000bb：exp(−3.95)≈1.9% → exp(−1.48)≈22.7%
+ *        ROR σ=9bb/手、B=2000bb：exp(−3.95)≈1.9% → exp(−1.48)≈22.7%（量化公式在 T8；T4 正文已改为定性说明并前向引用 T8）
  * [示意值] t4-structure-economics idx8 末句（忽略抽水对 σ 的轻微削减）、idx9 抽水档位「约 5bb/100」、
  *          idx10 pro-tip 只给口径不给平台数值表
  *
@@ -124,11 +124,11 @@ import {
  *        idx5：两街 √5−1)/2≈61.8%→62%、124/448/276、1/3 池 67/334/333≈100%
  * [示意值] t6-geometric idx9：SPR≈2→约 60%（精确两街 61.8%）、SPR≈4→约 55%（精确 54%）、SPR≈7→约 3/4（精确 73.3%），
  *          正文已标注为速算经验值并给出精确公式；SPR≤3/6-13/20+ 单对-两对-坚果承诺阈（业界锚点）
- * [正确] t6-equity-realization idx3/idx5（权益实现，本次新增）：实现率 R=1 当且仅当牌局立即全下；
+ * [正确] t6-equity-realization idx3/idx5（权益实现，本次新增）：实现率 R=实际权益÷原始胜率，可>1可<1，R=1 表示完全实现（立即全下只是 R 恒为 1 的特例）；
  *        门槛倒推 (1/3)÷0.85=39.21%→约 39%、25%÷0.8=31.25%→约 31%；
  *        本体口径与 T2 一致：满池 100÷300=33.3%、半池 50÷200=25%
  * [示意值] t6-equity-realization idx6/idx9/idx11：实现率 0.85（IP 中等牌力）/0.65（OOP 高牌）/0.8、
- *        A♠K♠ 55%×0.85≈47%、55%×0.65≈36%、AA 四人池约 64%（实现率与表值依赖统计口径，正文均以「约/典型量级」表述）
+ *        A♠K♠ 55%×0.85≈47%、55%×0.65≈36%；多人池摊牌胜率表统一见 T5（4 人池的 AA≈64% 等数字只在 T5/T6 出现，T9 回指不重复）
  *
  * —— standardLevel7.ts ——
  * [示意值] t7-stats idx1-3：VPIP<20/22-27/>32（28-32% 过渡带）、AF<1.5/2-3/>4、WTSD>32/<22、3-bet<4/6-9/>11（6-max 现金经验参考线）；
@@ -451,18 +451,26 @@ describe('standard 量化断言审计：博弈论与 ICM 类判分题复算', ()
     expect(q5.options).toContain('22.6');
   });
 
-  it('t9-multiway：4 人池=AA 对 3 个对手 → 表值约 64%（非 56%）', () => {
+  it('t9-multiway：多人摊牌胜率表统一落在 T5，T9 只回指不重复展开', () => {
     // q5 考「面对 4 个随机对手」→ 表 4 人≈56%
     expectAnswerIs('t9-multiway', 't9-multiway-q5', '56%');
-    // 正文口径守卫：四人底池（3 个对手）必须落在表中 3 人档（约 64%），不允许回退到 vs4 口径
+    // 表值统一由 T5 给出（AA 对 3 个对手≈64%），不允许从 T5 正文删表
+    const t5 = chapters.find((c) => c.id === 't5-multiway-frequency') as TheoryChapter;
+    const table = t5.content[15]?.content ?? '';
+    expect(table).toContain('AA 1 人≈85%');
+    expect(table).toContain('3 人≈64%');
+    expect(table).toContain('87s 1 人≈41%');
+    // 正文口径守卫：T9 只回指 T5，不再重复数字（避免 T5/T6/T9 三处复述）
     const chapter = chapters.find((c) => c.id === 't9-multiway');
     expect(chapter).toBeDefined();
     const sections = (chapter as TheoryChapter).content;
     const intro = sections[1]?.content ?? '';
-    expect(intro).toContain('四人底池跌至约 64%');
-    expect(intro).not.toContain('四人底池跌至约 55%');
+    expect(intro).toContain('数值对照表见 T5');
+    expect(intro).not.toContain('约 64%');
+    expect(intro).not.toContain('约 85%');
     const example2 = sections[3]?.content ?? '';
-    expect(example2).toContain('约 64%');
+    expect(example2).toContain('按 T5 的表');
+    expect(example2).not.toContain('约 64%');
     expect(example2).not.toContain('约 56%');
   });
 
@@ -625,14 +633,15 @@ describe('standard 量化断言审计：博弈论与 ICM 类判分题复算', ()
     expect(myth).toContain('1.25bb 变成补 0.25bb');
     const rakeExample = chapter.content[9]?.content ?? '';
     expect(rakeExample).toContain('7.1 倍');
-    expect(rakeExample).toContain('22.7%');
+    expect(rakeExample).toContain('破产风险的量化公式见 T8');
+    expect(rakeExample).not.toContain('22.7%');
     expect(chapter.content[9]?.type).toBe('example');
   });
 
   it('t9-cash-vs-mtt：深度单向塌缩、抽成比例与方差平方律可复算', () => {
-    // M = 有效筹码 ÷ 大盲：同一堆筹码在盲注上涨后换了一种游戏
-    expect(10000 / 200).toBe(50);
-    expect(10000 / 1000).toBe(10);
+    // M = 有效筹码 ÷ (SB + BB + 前注)：同一堆筹码在盲注上涨后换了一种游戏
+    expect(10000 / (100 + 200)).toBeCloseTo(33.33, 2);
+    expect(10000 / (500 + 1000)).toBeCloseTo(6.67, 2);
     // 两套账的分歧（锚点复用 t9-icm 实例三的已复算数字）
     expect(0.55 * 3000 - 0.45 * 3000).toBeCloseTo(300, 10);
     expectAnswerIs(
@@ -653,7 +662,11 @@ describe('standard 量化断言审计：博弈论与 ICM 类判分题复算', ()
     const anchor = chapter.content[4]?.content ?? '';
     expect(anchor).toContain('+300 筹码');
     expect(anchor).toContain('22.6 < 32.8');
-    expect(chapter.content[7]?.content).toContain('M = 50');
+    const depth = chapter.content[7]?.content ?? '';
+    expect(depth).toContain('M = 有效筹码 ÷ (SB + BB + 前注)');
+    expect(depth).toContain('M = 10,000 ÷ 300 ≈ 33.3');
+    expect(depth).toContain('M = 10,000 ÷ 1,500 ≈ 6.7');
+    expect(depth).not.toContain('M = 50');
     const myth = chapter.content[13]?.content ?? '';
     expect(myth).toContain('bb/100 × 手数');
     expect(myth).toContain('公里和公斤');

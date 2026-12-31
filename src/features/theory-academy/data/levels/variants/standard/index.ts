@@ -226,7 +226,6 @@ export const standardLevels: TheoryLevelInfo[] = [
         { id: 'l7-multiway', title: '多人底池策略' },
         { id: 'l8-pool-tendencies', title: 'Pool Tendencies 分析' },
       ],
-      trackId: 'track-cash-game',
     },
   },
 ];

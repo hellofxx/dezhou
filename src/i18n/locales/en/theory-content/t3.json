@@ -2,7 +2,7 @@
   "content": {
     "t3-position-value": [
       "What Is Position",
-      "Position refers to your relative order in the betting sequence. A seat that acts last on every postflop round is \"In Position\" (IP); otherwise it's \"Out of Position\" (OOP). The button (BTN) is the only seat that's always in position postflop and has the highest long-term win rate; the SB is always OOP, while the BB has position only on the SB and is OOP to every other seat — together they are the only two long-term losing seats — a structural fact confirmed by every tracking database.",
+      "First, the baseline: this course assumes 6-max cash by default — a six-handed table with seats in order UTG (under the gun), HJ (hijack), CO (cutoff), BTN (button), SB (small blind), BB (big blind); the preflop action order is UTG→HJ→CO→BTN→SB→BB, and on every postflop street it is SB→BB→UTG→HJ→CO→BTN; the standard effective stack is 100bb with no ante (for finer detail on seats and blind structure see the supplementary chapter \"6-max Seats and Action Order\").\n\nPosition refers to your relative order in the betting sequence. A seat that acts last on every postflop round is \"In Position\" (IP); otherwise it's \"Out of Position\" (OOP). The button (BTN) is the only seat that's always in position postflop and has the highest long-term win rate; the SB is always OOP, while the BB has position only on the SB and is OOP to every other seat — together they are the only two long-term losing seats — a structural fact confirmed by every tracking database.",
       "Three Sources of Positional Advantage",
       "(1) Information advantage: the later actor decides after seeing opponents' actions, gaining one more piece of information each round; (2) pot control: the player in position can choose to call and keep the pot small (Pot Control) or raise to inflate it, which OOP players can't do — checking may get bet, betting may get raised; (3) free cards and equity realization: an in-position draw can check to take a free card, while an OOP draw is often forced to decide at unfavorable prices.",
       "The essence of positional advantage is \"Equity Realization\": with the same 50% raw equity, in position you can realize 100%+ while OOP you often realize only 80-90%. Position directly discounts or boosts your equity.",
@@ -80,8 +80,8 @@
     "t3-position-value-q2": {
       "question": "\"Equity Realization\" describes:",
       "options": [
-        "The starting hand's raw equity",
         "The share of raw equity actually converted into win rate",
+        "The starting hand's raw equity",
         "The inverse of pot odds",
         "The opponent's fold frequency"
       ],
@@ -91,9 +91,9 @@
       "question": "Why can BTN's opening range be far wider than UTG's?",
       "options": [
         "BTN's cards are inherently better",
-        "Fewer opponents behind and position postflop — marginal hands have higher EV",
+        "Just tradition, no mathematical basis",
         "BTN's blind cost is lower",
-        "Just tradition, no mathematical basis"
+        "Fewer opponents behind and position postflop — marginal hands have higher EV"
       ],
       "explanation": "Range width is set by EV: BTN only needs to get through two blinds and always has position postflop, turning many marginal hands from -EV to +EV."
     },
@@ -130,8 +130,8 @@
     "t3-starting-hands-q2": {
       "question": "Why is raising recommended over limping when first into the pot?",
       "options": [
-        "Raising looks more imposing",
         "Raising keeps Fold Equity and initiative; limping only has the made-hand winning path",
+        "Raising looks more imposing",
         "Limping is against the rules",
         "Raising lets you see more community cards"
       ],
@@ -140,9 +140,9 @@
     "t3-starting-hands-q3": {
       "question": "After a UTG open, you hold A9o in the CO. The theoretically best action is usually:",
       "options": [
-        "Fold",
-        "Call",
         "Small 3-bet probe",
+        "Call",
+        "Fold",
         "All-in"
       ],
       "explanation": "A9o is severely dominated by AQ/AK/Ax with big kickers in UTG's strong range — hitting an A can even lose big (reverse implied odds). Standard play is fold."
@@ -180,8 +180,8 @@
     "t3-fundamental-theorem-q2": {
       "question": "Limping preflop with AA lets the opponent see a free flop. From the theorem's view, the problem is:",
       "options": [
-        "You exposed your hand strength",
         "You fixed the error the opponent should have made (paying to enter)",
+        "You exposed your hand strength",
         "The pot became too big",
         "No problem — slowplay is an advanced skill"
       ],
@@ -191,8 +191,8 @@
       "question": "Opponent errors can only take two directions:",
       "options": [
         "Betting too big or too small",
-        "Calling too much or folding too much",
         "Playing too fast or too slow",
+        "Calling too much or folding too much",
         "Playing too tight or sitting in the wrong seat"
       ],
       "explanation": "Facing a bet there are only call/fold directions — impossible to \"call too much\" and \"fold too much\" simultaneously. Identifying the direction finds the exploitation entry."
@@ -230,8 +230,8 @@
     "t3-blind-battle-q2": {
       "question": "In 6-max cash, the small blind opens about 38% (beginner simplification 35%). What does that number actually mean?",
       "options": [
-        "The small blind wins about 38% of the pots it opens with any two cards",
         "Roughly a third of all starting combinations are opened from the small blind — range width, not a win rate",
+        "The small blind wins about 38% of the pots it opens with any two cards",
         "The small blind calls a raise 38% of the time",
         "The small blind's win rate is 38 percentage points higher than the big blind's"
       ],
@@ -240,9 +240,9 @@
     "t3-blind-battle-q3": {
       "question": "In blind battles, why does the small blind prefer raising or folding over limping?",
       "options": [
-        "Limping lets the big blind see a free flop while the small blind always acts first postflop and realises little equity",
-        "Limping makes the pot too large and therefore doubles the rake",
         "Raising removes strong hands from the opponent's holding",
+        "Limping makes the pot too large and therefore doubles the rake",
+        "Limping lets the big blind see a free flop while the small blind always acts first postflop and realises little equity",
         "Limping from the small blind is an illegal action"
       ],
       "explanation": "Limping hands the initiative over the dead money to the opponent and locks you into the worst postflop position. Raising at least buys fold equity and initiative, which is why raise or fold is the default."
@@ -292,8 +292,8 @@
       "options": [
         "AA",
         "AKs",
-        "76s",
-        "K9o"
+        "K9o",
+        "76s"
       ],
       "explanation": "76s has little made strength but strong straight and flush potential, the definition of a speculative hand that likes cheap deep-stack pots. AA and AKs are made hands and K9o is trash."
     },
@@ -370,8 +370,8 @@
     "t3-blind-battle-q7": {
       "question": "After antes are added, participation frequencies in blind battles should:",
       "options": [
-        "rise for both players",
         "fall for both",
+        "rise for both players",
         "rise for the SB and fall for the BB",
         "stay unchanged"
       ],

@@ -49,19 +49,19 @@
     ],
     "t6-equity-realization": [
       "The Equity of One Street Is Not the Equity This Hand Can Actually Collect",
-      "T1 and T2 taught us to count outs and to compute the equity a call requires — all of which rest on one assumption: the hand goes to showdown. In reality most pots never reach one. Someone folds on the flop, someone gives up on the turn, someone checks the whole way down and only collects on the river. So “my all-in equity is this much” is merely a sticker price; what decides long-term profit is how much the hand actually collects through its interaction with future betting, position and stack depths. That discount factor is equity realization.",
-      "Realization is in effect a discount applied to one multiplication: realized equity = all-in equity × realization rate. All-in equity is the only quantity you can compute directly (by enumerating every board); the realization rate can only be inferred from structure — position, SPR, board type, and which range owns the nuts are four variables that jointly determine it.",
-      "Definition: realized equity = all-in (raw) equity × realization rate R, where 0 < R ≤ 1.\n\nThe only condition for R = 1: the hand goes all-in immediately. Then every possible board is fully cashed in, and there is no “part I folded before I could collect”.\nCorollary: as long as further betting remains possible, R is strictly below 1; the farther from showdown and the easier it is to be forced out, the smaller R.\n\nThis is why “my hand has 52% equity” is not a decision-relevant statement in a single-raised pot — it never says how many of those 52 percentage points can be collected. (Concept from: Applications of No-Limit Hold’em board texture and realized equity)",
+      "T3 has already defined the equity realization rate R = realized equity ÷ raw equity (often above 100% in position, usually 80-90% out of position). T1 and T2 taught us to count outs and to compute the equity a call requires — all of which rest on one assumption: the hand goes to showdown. In reality most pots never reach one. Someone folds on the flop, someone gives up on the turn, someone checks the whole way down and only collects on the river. So “my hand's all-in equity” is merely a sticker price; what decides long-term profit is how much the hand actually collects through its interaction with future betting, position and stack depths. This conversion ratio is the equity realization rate.",
+      "Realized equity = raw equity (all-in equity) × realization rate R, where R = realized equity ÷ raw equity. R is a general ratio, not confined to 0 < R ≤ 1: in position it is often above 100% (R > 1), out of position it is typically 80-90% (R < 1), and R = 1 means full realization. Raw equity is the only quantity you can compute directly (by enumerating every board); R can only be inferred from structure — position, SPR, board type, and which range owns the nuts are four variables that jointly determine it.",
+      "Definition: realized equity = raw equity (all-in equity) × realization rate R, where R = realized equity ÷ raw equity.\n\nR can be greater than 1 (with position and the ability to realize thin value and free cards, IP is often above 100%), or less than 1 (equity leaks away through premature folds; OOP is often 80-90%); R = 1 means full realization — what you actually collect equals raw equity exactly — and does not require going all-in immediately. Going all-in immediately is only the special case where R is identically 1: every board is cashed in full.\n\nCorollary: R depends on position, SPR, board texture and who owns the nuts; the farther from showdown and the more easily you are forced to give up early, the smaller R.\n\nThis is why “my hand has 52% equity” is not a decision-relevant statement in a single-raised pot — it never says how many of those 52 percentage points can be collected. (Concept from: Applications of No-Limit Hold’em board texture and realized equity)",
       "Turning the Threshold Around: How Strong Does Your Hand Have to Be",
       "Convention from T2: required equity = amount to call ÷ pot after the call. Fold in the realization rate and you get the all-in equity threshold.\n\nPot-sized bet (b = P): call P into a pot of 3P → required equity = 1/3 = 33.3%\nOut of position, single-raised pot, medium strength: realization is typically around 0.85 → required all-in equity = 33.3% ÷ 0.85 ≈ 39%\n\nHalf-pot bet (b = 0.5P): call 0.5P into a pot of 2P → required equity = 25%\nWith R = 0.8 → required all-in equity = 25% ÷ 0.8 ≈ 31%\n\nHow to read it: pot odds state the threshold for *realizable* equity, while the only number you actually hold is all-in equity, so the two must be reconciled by scaling once with 1/R. Skip that step and you are judging the price you pay by the sticker price, systematically overrating your hand in pots that never reach showdown. (Concepts from: The Theory of Poker implied and reverse implied odds; Modern Poker Theory multi-street betting and equity realization)",
       "Example 1 (the same A♠K♠, two take-home prices): BTN opens, BB calls, the flop is J♥8♦4♣ with no flush draw. The two overcards give A♠K♠ about 55% all-in equity against BB’s continuing range. In position, BTN chooses how many streets to play: pot it cheap when the opponent shows weakness, stop when they show strength — realization about 0.85 → realized equity roughly 47%. The same cards in BB (out of position) act first every street, surrendering information and initiative, easily pushed off by check-raises and never collecting thin value — realization about 0.65 → realized equity roughly 36%. Same cards, same equity, same pot; only position differs. That is the exact price tag on T3’s claim that position has value.",
       "Two Independent Variables: SPR and Board Texture",
-      "The first variable is SPR (section three of this level): the smaller the SPR, the closer the hand runs to a forced all-in, and the closer R gets to 1. At SPR ≈ 2 (flops in 3-bet pots) almost every hand reaches an all-in, so “what is my all-in equity” is the right question; at SPR ≈ 13 in a deep-stacked single-raised pot, one pair often collects a single bet before being forced off, and R is clearly below 1. The same middle pair is an asset in a 3-bet pot and a liability in a deep-stacked multiway pot.\nThe second variable is board texture: connected, wet boards keep reordering who is ahead, giving the weaker side more chances to exit early and leaving more equity on paper; dry, high-card boards settle strength early, so equity cashes in more easily. A hand from the range-advantaged side (T4) whose marginal hands are reverse-dominated has a lower R — because it should fold the moment it meets resistance.",
+      "The first variable is SPR (the \"SPR and Geometric Growth\" chapter of this level): the smaller the SPR, the closer the hand runs to a forced all-in, and the closer R gets to 1. At SPR ≈ 2 (flops in 3-bet pots) almost every hand reaches an all-in, so “what is my all-in equity” is the right question; at SPR ≈ 13 in a deep-stacked single-raised pot, one pair often collects a single bet before being forced off, and R is clearly below 1. The same middle pair is an asset in a 3-bet pot and a liability in a deep-stacked multiway pot.\nThe second variable is board texture: connected, wet boards keep reordering who is ahead, giving the weaker side more chances to exit early and leaving more equity on paper; dry, high-card boards settle strength early, so equity cashes in more easily. The range-advantaged side's marginal hands (T4) have lower R — because they should fold the moment they meet resistance.",
       "Example 2 (who collects equity on the same wet board): single-raised pot, flop 9♠7♠2♥, effective stacks about seven times the pot. Q♠J♠ holds the nut flush draw, an open-ended straight draw and a backdoor straight; even when behind, some street will carry it to showdown or force the opponent off, so R approaches 1 — sticker price and take-home price nearly coincide. K♠9♦ has only a pair with a weak kicker: any spade, any card above 9, any 8/6/5 on the turn removes a reason to continue, so R is clearly below 1. The difference is not the size of the equity but its cashability: a large slice of K9o’s equity belongs to branches that are never collected. This is the real reason T3’s starting-hand theory rejects weak-kicker broadways, and the equity-level restatement of T2’s reverse implied odds.",
-      "Example 3 (a multiway pot compresses realization again): four players see the flop and AA’s all-in equity drops from about 85% heads-up to about 64% (same convention as T9’s multiway chapter, a typical table value). But the real damage is two-layered: besides the lower sticker price, R shrinks as well — one more bet and one more raise to face, and any street can force you off the hand that is “best right now”. So what a four-way pot takes from AA is harsher than 85% → 64% suggests. Conversely, the more a hand type needs showdown to cash in (small pairs set-mining, suited connectors), the more it suffers from that second layer — T9 gathers this thread up formally.",
+      "Example 3 (a multiway pot compresses realization another notch): four players see the flop and AA's raw equity drops clearly below heads-up (for the actual table values see T5's multiway showdown equity table; they are not repeated here). The real damage is two-layered: besides the lower sticker price, R shrinks as well — one more bet and one more raise to face, and any street can force you off the hand that is “best right now”. So what a four-way pot takes from AA is a bit harsher than the drop in the showdown-equity table suggests. Conversely, the more a hand type needs showdown to cash in (small pairs set-mining, suited connectors), the more it suffers from that second layer — T9 gathers this thread up formally when it covers multiway pot theory.",
       "The most common way to think wrong: treat all-in equity as realizable equity, then call down on it. Why does this happen? Because an enumerator’s percentage is precise, immediate and pretty, while “will this reach showdown” is a fuzzy structural judgement — and the brain defaults to deciding with the precise number. The cost is systematic: in pots where you are out of position, deep-stacked, and the opponent’s range owns the nuts, you keep paying for equity you will never collect.",
-      "Three on-the-spot checks: ① How many streets of cooperation does this hand need to reach showdown? The more, the larger the realization discount. ② If we were all-in right now, what is my equity — and is that the ceiling of what I can collect (almost always yes, unless the hand really does go all-in now). ③ When the next scary card lands, am I the raiser or the one being squeezed? Hands with “being squeezed” identity get a full tier off their R.",
-      "Realized equity = all-in equity × realization rate; R = 1 only when the hand goes all-in immediately\nPot odds state the threshold for realizable equity, so scale the all-in equity threshold by 1/R before comparing\nFour variables set R: out of position is lower, deep stacks are lower, wet connected boards favour draws and punish weak pairs, and the range-advantaged side’s marginal hands have the lowest R\n“My hand has 52% equity” is not a decision input; “how much of it can I collect” is"
+      "Three on-the-spot checks: ① How many streets of cooperation does this hand need to reach showdown? The more, the larger the realization discount. ② What is the raw equity? That is only the sticker price; how much you actually collect depends on whether R is above or below 1, so you cannot just apply a blanket discount. ③ When the next scary card lands, am I the raiser or the one being squeezed? Hands with “being squeezed” identity get a full tier off their R.",
+      "Realized equity = raw equity × realization rate R (R = realized equity ÷ raw equity; it can be above or below 1, and R = 1 means full realization)\nPot odds state the threshold for realizable equity, so scale the all-in equity threshold by 1/R before comparing\nFour variables set R: position, SPR, board texture and who owns the nuts — lower OOP, lower at depth, wet connected boards favour draws and punish weak pairs, and the range-advantaged side’s marginal hands have the lowest R\n“My hand has 52% equity” is not a decision input; “how much of it can I collect” is"
     ],
     "t6-srp-postflop": [
       "The Most Common Pot Deserves a Standard Process",
@@ -82,8 +82,8 @@
       "A 3-bet pot is a different animal from a single-raised pot: after the flop the effective stack is a much smaller multiple of the pot, so two streets of betting are usually enough to move everything in. That means preflop range construction and the postflop commitment threshold have to move together — a hand that can only call in a single-raised pot is often worthless in a 3-bet pot, while a hand that needed a three-street plan here can go straight for the stack. The same flop with the same hand can demand opposite actions in the two pot types, so the order is always: identify the pot type first, then talk about sizing and commitment.",
       "The books on the two raised pots (6-max, 100bb, no ante, the small blind folds and leaves 0.5 of dead money behind):\n3-bet pot: the button opens to 2.5, the big blind 3-bets to 10, the button calls 7.5\n  Pot = 0.5 + 2.5 + 10 + 7.5 = 20.5bb; each player has put in 10, so the effective remaining stack = 90bb\n  SPR = 90 ÷ 20.5 ≈ 4.4\n4-bet pot: same hand, the button 4-bets to 20, the big blind calls 10\n  Pot = 0.5 + 20 + 20 = 40.5bb; each player has put in 20, so the effective remaining stack = 80bb\n  SPR = 80 ÷ 40.5 ≈ 2.0\n→ A single-raised pot sits near 17.7, a 3-bet pot drops to about 4.4 and a 4-bet pot is down to about 2: every rung up the ladder costs you a street",
       "3-bet and 4-bet: Who Inflates the Pot, Who Issues the Ultimatum",
-      "The two raises do different jobs: the 3-bet inflates the pot and isolates a range, the 4-bet issues the ultimatum when someone fights back. The variable that shapes a range is position, not a chart of hand strength. Out of position (big blind, small blind) you act first on every postflop street, so equity realisation is naturally low and the 3-bet range leans linear — every hand must survive a 4-bet, so if you would fold to one, leave it out. In position (button, cut-off) you can afford a polarised range: a value core plus blocker bluffs, because position itself raises realisation and offsets the cost of the marginal hands. The 4-bet follows the same logic: a value core plus a few bluffs holding an ace or king blocker, so that calling a 4-bet with medium strength earns the opponent nothing stable.",
-      "An illustrative construction (indicative, not the only answer): the big blind’s linear 3-bet against a 2.5 button open takes TT and better plus AQ and better — AA, KK, QQ, JJ and TT at 6 combos each for 30, AK at 16 and AQ at 16, giving 6 × 5 + 16 + 16 = 62 combos; add A5s and A4s, 8 suited combos carrying an ace blocker, as the bluff segment, for 70 combos in total, about 5.3% of all 1326 starting combos. What matters is not the arithmetic but the escape route of each hand: if the answer to whether you would continue after a 4-bet is no, that hand does not belong in the 3-bet range.",
+      "The two raises do different jobs: the 3-bet inflates the pot and isolates a range, the 4-bet issues the ultimatum when someone fights back. The dominant variable for 3-bet range structure is the opener's position and opening range width, not the 3-bettor's own position, nor a hand-strength chart. When the opener is in early position (UTG, HJ), the range is narrow and strong with little to fold out, so the 3-bet should be linear and value-heavy: take the strongest group of hands (big pairs, strong broadways) in an unbroken run straight for value, with few bluffs. When the opener is in late position (CO, BTN) or the blinds open wide, the range is wide with a thin top, so the 3-bet can be wider and add blocker bluffs toward a polarised structure. Whether the 3-bettor is in position is only a secondary correction: at the same opening width, out of position narrow slightly and keep more hands that can withstand a 4-bet; in position you can loosen marginal hands and bluffs a little. The 4-bet follows the same logic: a value core plus a few bluffs holding an ace or king blocker, so that calling a 4-bet with medium strength earns the opponent nothing stable.",
+      "Illustrative construction (indicative, not the only answer): the big blind's value-leaning 3-bet against a 2.5 button open (a continuous value segment with a few blocker bluffs): the value segment takes TT+ and AQ+ — AA, KK, QQ, JJ and TT at 6 combos each for 30, AK at 16 and AQ at 16, giving 6 × 5 + 16 + 16 = 62 combos; add A5s and A4s, 8 suited combos carrying an ace blocker, as the bluff segment, for 70 combos in total, about 5.3% of all 1326 starting combos. What matters when constructing this is not the arithmetic but the escape route of each hand: if the answer to whether you would continue after a 4-bet is no, that hand does not belong in the 3-bet range.",
       "The Commitment Threshold: Fuller Pots Need Less Equity",
       "Commitment is not a question of nerve, it is a question of an equity threshold. Whether you can move the rest of your stack in depends on how much equity the hand has against the opponent’s continuing range, not on where the hand ranks in absolute strength. The lower the stack-to-pot ratio, the wider his continuing range and the safer a strong top pair looks; the higher the ratio, the more chips a single shove has to win, and only nutted holdings survive the density of his strong hands.",
       "Recomputing the commitment threshold (move the rest in and get called):\n3-bet pot: shove 90bb into 20.5bb → required equity = 90 ÷ (20.5 + 90 + 90) = 90 ÷ 200.5 ≈ 44.9%\n4-bet pot: shove 80bb into 40.5bb → required equity = 80 ÷ (40.5 + 80 + 80) = 80 ÷ 200.5 ≈ 39.9%\n→ Starting from the same 100bb, the 4-bet pot threshold is about 5 points lower than the 3-bet pot threshold: the dead money already in the middle pays part of the bill, and that is the arithmetic reason a strong top pair must commit at a low stack-to-pot ratio",
@@ -121,8 +121,8 @@
       "question": "The strict standard for a value bet is:",
       "options": [
         "I might be ahead",
-        "More than half of the opponent's calling range is worse than me",
         "The opponent might be bluffing",
+        "More than half of the opponent's calling range is worse than me",
         "I hold top pair or better"
       ],
       "explanation": "To profit on the calls a bet collects, most of the calling range must be worse than you. \"I might be ahead\" while all calls are stronger is digging your own hole."
@@ -131,9 +131,9 @@
       "question": "Why should strong hands also check at some frequency?",
       "options": [
         "To show respect to the opponent",
-        "To protect the checking range, preventing \"check = weak\" from being attacked at full force",
+        "Checking strong hands is an error",
         "To save chips",
-        "Checking strong hands is an error"
+        "To protect the checking range, preventing \"check = weak\" from being attacked at full force"
       ],
       "explanation": "If the checking range is only weak hands, the opponent can auto-pressure whenever you check. Mixing in strong hands gives your checking line teeth — the core of range protection."
     },
@@ -150,8 +150,8 @@
     "t6-bet-purpose-q5": {
       "question": "You make a half-pot value bet and have 30% win rate when called. Long-term this bet:",
       "options": [
-        "Loses, because it's under 50%",
         "Profits, because break-even only needs w > 25%",
+        "Loses, because it's under 50%",
         "Must be changed to all-in",
         "Depends on whether the opponent notices"
       ],
@@ -171,8 +171,8 @@
       "question": "On a dry high board with clear range advantage, the standard C-Bet scheme is:",
       "options": [
         "Only bet strong hands with big sizing",
-        "Small bets (about 1/4-1/3 pot) with the whole range",
         "Check everything",
+        "Small bets (about 1/4-1/3 pot) with the whole range",
         "Overbet the whole range"
       ],
       "explanation": "Linear range + small bets: collect rent at minimum cost from the opponent's entire continuing range, making his marginal hands torn, while protecting your own medium hands."
@@ -181,9 +181,9 @@
       "question": "The problem with mixing medium hands (like a weak top pair) into an overbet range is:",
       "options": [
         "The pot inflates too fast",
-        "Worse hands get scared off and only better hands call — loss on both ends",
+        "No problem — big bets protect hand strength",
         "The opponent will see through it",
-        "No problem — big bets protect hand strength"
+        "Worse hands get scared off and only better hands call — loss on both ends"
       ],
       "explanation": "A big bet filters the calling range to strength far above medium hands — in this sizing it collects no value and can't fold out stronger hands (back to the betting-purpose sentence completion)."
     },
@@ -221,8 +221,8 @@
       "question": "The hand type most favored by low-SPR (≤3) pots is:",
       "options": [
         "Suited connectors",
-        "Single-pair strong hands like top pair good kicker and overpairs",
         "Small pocket pairs",
+        "Single-pair strong hands like top pair good kicker and overpairs",
         "Backdoor draws"
       ],
       "explanation": "In shallow pots, a single pair can commit all chips without giving the opponent implied odds; speculative hands lose their deep-stack realization room. That's why 3-bet pots favor AA/KK."
@@ -231,9 +231,9 @@
       "question": "The meaning of geometric sizing is:",
       "options": [
         "Bet the same amount every street",
-        "Use the same pot percentage each street so the river shove lands exactly",
+        "Only bet big on the river",
         "Size distributes geometrically by position",
-        "Only bet big on the river"
+        "Use the same pot percentage each street so the river shove lands exactly"
       ],
       "explanation": "Growing the pot geometrically spreads pressure evenly across three streets and maximizes value, avoiding the abrupt \"small then huge\" shove that scares off the opponent's calling range."
     },
@@ -250,8 +250,8 @@
     "t6-geometric-q5": {
       "question": "Pot 100, effective stack 400 (SPR=4). The three-street geometric sizing is about:",
       "options": [
-        "About 45% pot each street",
         "About 54% pot each street",
+        "About 45% pot each street",
         "About 75% pot each street",
         "About 90% pot each street"
       ],
@@ -260,30 +260,30 @@
     "t6-equity-realization-q1": {
       "question": "Facing a pot-sized bet (required equity 33.3%), out of position in a single-raised pot with a realization rate of about 0.85, roughly how much all-in equity is equivalent?",
       "options": [
-        "about 29%",
-        "about 33%",
         "about 39%",
+        "about 33%",
+        "about 29%",
         "about 45%"
       ],
       "explanation": "33.3% ÷ 0.85 ≈ 39%. 33% treats the realization rate as 1, i.e. assumes a showdown that never happens; 29% applies the discount the wrong way round as 33.3% × 0.85; 45% charges the discount twice."
     },
     "t6-equity-realization-q2": {
-      "question": "What is the only condition under which the realization rate equals 100%?",
+      "question": "On the flop after a BTN open, your actual realizable equity is 60% while your all-in raw equity is 55%. The equity realization rate R is about:",
       "options": [
-        "The board is completely dry with no draws",
-        "The hand goes all-in immediately, so every possible board is fully cashed in",
-        "You hold both the position and the range advantage",
-        "The opponent is a purely passive calling station"
+        "About 0.92",
+        "About 1.09 — R can be greater than 1",
+        "About 0.55",
+        "About 1.00"
       ],
-      "explanation": "Only an immediate all-in removes the “folded before collecting” branches, so R equals 1 exactly, independent of board, position or opponent type. Options one, three and four are conditions that push R closer to 1 but are not sufficient: while any mid-hand exit remains possible, some equity is still uncollectable."
+      "explanation": "R = realized equity ÷ raw equity = 60% ÷ 55% ≈ 1.09. Favourable conditions such as position, range advantage or a passive opponent can let you actually collect more than your paper all-in equity, so R can exceed 1; 0.92 inverts the numerator and denominator (55 ÷ 60). R = 1 only means “full realization”; it is not a cap."
     },
     "t6-equity-realization-q3": {
       "question": "Facing a half-pot bet (required equity 25%) with a realization rate of about 0.8, how much all-in equity do you need?",
       "options": [
         "about 20%",
-        "about 31%",
+        "about 40%",
         "about 35%",
-        "about 40%"
+        "about 31%"
       ],
       "explanation": "25% ÷ 0.8 ≈ 31%. 20% multiplies the discount the wrong way (25% × 0.8); 35% and 40% correspond to much lower realization rates of about 0.71 and 0.62, i.e. the wrong R was plugged in."
     },
@@ -298,14 +298,14 @@
       "explanation": "R approaches 1 as SPR shrinks, and a pair’s value comes from “best now but easily overtaken”, so the more it depends on reaching showdown the worse it fares — only a small SPR suits it. Option one denies this chapter’s main variable; options three and four treat “room to play” as an unqualified good, ignoring that deep stacks let new boards threaten a pair continuously while a shallow SPR nearly guarantees a showdown — the only setting where a pair is comfortable."
     },
     "t6-equity-realization-q5": {
-      "question": "Why is AA’s loss in a four-way pot “harsher than 85% → 64%”?",
+      "question": "Why is AA's loss in a four-way pot \"harsher than the drop in the showdown-equity table\"?",
       "options": [
-        "Because AA simply cannot be played multiway",
-        "Besides the drop in all-in equity, the realization rate falls too: more bets and raises to face, and more chances of being forced off early",
-        "Because the blind structure of multiway pots dilutes profit",
-        "Because opponents in multiway pots steal the blinds collectively"
+        "Because beyond the lower all-in equity, the realization rate also falls: you face more bets and raises and are more easily forced to give up early",
+        "Because AA cannot be played at all in multiway pots",
+        "Because the blind structure in multiway pots dilutes profit",
+        "Because opponents in multiway pots will collectively steal blinds"
       ],
-      "explanation": "The damage is two-layered: sticker price and discount rate worsen together, and hand types that need showdown to cash in suffer most from the second layer. Option one inflates “discount” into “unplayable”; option three swaps a structural factor for a cost factor unrelated to this chapter; option four is a tactical assumption irrelevant to the question."
+      "explanation": "The loss is two-layered: the sticker price (all-in equity, values in T5's multiway showdown equity table) and the realization rate R both worsen; the more a hand type needs showdown to cash in, the more it suffers from the second layer. Option one exaggerates “a reduction” into “unplayable”; option three swaps a structural factor for a cost factor, unrelated to this chapter's framework; option four is an unrelated tactical assumption."
     },
     "t6-srp-postflop-q1": {
       "question": "In a single-raised pot, what is the mathematical case for a small continuation bet on the flop?",
@@ -320,8 +320,8 @@
     "t6-srp-postflop-q2": {
       "question": "Which flops favour a high-frequency small continuation bet from the preflop raiser?",
       "options": [
-        "Dry ace-high and king-high boards, and paired boards",
         "Low boards with three cards of one suit",
+        "Dry ace-high and king-high boards, and paired boards",
         "Two-tone low connected boards",
         "Low boards packed with small pairs"
       ],
@@ -330,48 +330,48 @@
     "t6-srp-postflop-q3": {
       "question": "After the turn card arrives, when is it most correct to abandon the second barrel?",
       "options": [
-        "The card completes the draws in his range while your betting range has no matching value hands",
+        "The pot grew from last street’s bet, so it is worth applying more pressure",
         "The card is a blank and his calling range has not improved",
         "You hold one pair and he only called on the flop",
-        "The pot grew from last street’s bet, so it is worth applying more pressure"
+        "The card completes the draws in his range while your betting range has no matching value hands"
       ],
       "explanation": "The second barrel rests on the value-to-bluff ratio still holding. When the turn completes his draws without bringing your range any nutted hands, your betting range is nothing but middle strength, and both his folds and his calls become profitable. A blank that does not improve him is precisely a reason to fire again; a bigger pot is not a reason to bet, it only changes the sizing."
     },
     "t6-3bet-pot-q1": {
       "question": "Compared with a single-raised pot, what most needs recomputing after the flop in a 3-bet pot?",
       "options": [
-        "The effective stack as a multiple of the pot has shrunk, so commitment lines and sizings both change",
         "Flops are noticeably more likely to bring a flush draw",
+        "The effective stack as a multiple of the pot has shrunk, so commitment lines and sizings both change",
         "The opponent’s range becomes wider as a result",
         "The rake percentage changes with the pot type"
       ],
       "explanation": "The pot grows while the stacks do not, so the stack-to-pot ratio falls from about 17.7 to about 4.4; the same top pair must decide about stacking off much earlier. The second and third options treat postflop frequencies and range width as functions of the pot type, and neither depends on pot size. The fourth confuses the pot type with the rake structure, which only scales with pot size."
     },
     "t6-3bet-pot-q2": {
-      "question": "Why is an out-of-position player’s 3-bet range usually built more linearly?",
+      "question": "Given the same opening width, the more accurate description of the correction from the 3-bettor's position is:",
       "options": [
-        "Acting first after the flop lowers equity realisation, so every hand must survive a 4-bet",
-        "Linear ranges bluff more successfully",
-        "Out of position you are harder to raise",
-        "A linear range allows a bigger continuation bet on the flop"
+        "Position is the only variable that determines 3-bet structure, independent of opening width",
+        "Out of position, the 3-bet range should be polarised; in position it should be linear",
+        "Out of position, narrow slightly and keep more value hands that can withstand a 4-bet; in position, loosen a little with marginal hands and blocker bluffs",
+        "In position you should give up bluffing entirely and 3-bet only the strongest hands"
       ],
-      "explanation": "Out of position every hand acts first with incomplete information, so realisation is lower and the range cannot carry marginal bluffs that would fold to a 4-bet; keeping only hands that survive a re-raise is what makes the 3-bet frequency hold up. Only the in-position player can afford a polarised range with blockers, because position itself raises realisation. This is a positional difference, not a strength difference."
+      "explanation": "The dominant variables are the opener's position and opening range width: tight opens → linear, value-heavy; wide opens → wider, possibly polarised. Whether the 3-bettor is in position is only a secondary correction: at the same opening width, out of position narrow slightly and keep more hands that can withstand a 4-bet; in position you can loosen marginal hands and blocker bluffs a little. “Position is the only variable that decides 3-bet structure” mistakes a secondary variable as the only one; “out of position the 3-bet range should be polarised, in position linear” is exactly the discarded old “position decides linear vs polarised” claim."
     },
     "t6-3bet-pot-q3": {
       "question": "As the pot grows and the remaining stack shrinks, what happens to the equity needed to shove and get called?",
       "options": [
-        "It falls, because the dead money already in the pot pays part of your risk along with the caller",
+        "It falls, because a shove generates more folds",
         "It rises, because the opponent’s calling range gets stronger",
         "It stays the same, since the threshold depends only on your hand strength",
-        "It falls, because a shove generates more folds"
+        "It falls, because the dead money already in the pot pays part of your risk along with the caller"
       ],
       "explanation": "Required equity = amount risked ÷ (pot + amount risked × 2). Shoving 90bb into a 20.5bb pot needs about 44.9%, while shoving 80bb into a 40.5bb pot needs only about 39.9% — the more dead money in the denominator, the lower the threshold. The second option confuses a stronger range with a higher threshold, the third ignores the pot size, and the fourth swaps the fold rate for the equity threshold, which are different quantities."
     },
     "t6-turn-river-q1": {
       "question": "On the river, what fold rate does a full-pot bluff need, and what equity does the caller need?",
       "options": [
-        "A 50% fold rate, and 33.3% equity for the caller",
         "A 33.3% fold rate, and 50% equity for the caller",
+        "A 50% fold rate, and 33.3% equity for the caller",
         "A 50% fold rate, and 50% equity for the caller",
         "A 33.3% fold rate, and 25% equity for the caller"
       ],
@@ -380,9 +380,9 @@
     "t6-turn-river-q2": {
       "question": "What determines the value-to-bluff mix inside a river betting range?",
       "options": [
-        "The sizing: the larger the bet, the higher the balanced bluff share",
-        "Your own hand strength: stronger hands should carry more bluffs",
         "The historical pot size: bigger pots mean more bluffs",
+        "Your own hand strength: stronger hands should carry more bluffs",
+        "The sizing: the larger the bet, the higher the balanced bluff share",
         "The opponent’s style: looser opponents should be bluffed more"
       ],
       "explanation": "The balanced bluff share equals the caller’s required equity B/(P+2B) and rises monotonically with the sizing: about one third for a full pot, 30% at 3/4 pot and 25% at 1/2 pot, giving value-to-bluff ratios near 2:1, 7:3 and 3:1. Stuffing many bluffs into a small sizing lets the opponent profit by folding less. The opponent’s style changes the direction of your deviation, not the ratio itself."
@@ -390,19 +390,19 @@
     "t6-turn-river-q3": {
       "question": "What should you actually count when deciding whether to bluff-catch?",
       "options": [
-        "The legal value combos the opponent can represent on this line",
+        "How many times the opponent has shown down a hand",
         "The absolute strength ranking of your own hand",
         "The pot size relative to your remaining stack",
-        "How many times the opponent has shown down a hand"
+        "The legal value combos the opponent can represent on this line"
       ],
       "explanation": "A bluff-catch compares the value combos and the bluff combos inside his betting range: count the value combos he can really represent, then check how many of them your blockers remove, and let the remaining ratio decide. Absolute strength, pot size and past showdowns do not determine that ratio; the last two only affect pricing and payout structure."
     },
     "t6-bet-purpose-q6": {
       "question": "A value bet is justified when:",
       "options": [
-        "more than half of the opponent's calling range is worse than your hand",
-        "you might be ahead",
         "the opponent might fold",
+        "you might be ahead",
+        "more than half of the opponent's calling range is worse than your hand",
         "your hand ranks high on an absolute chart"
       ],
       "explanation": "A value bet profits from worse hands calling. If stronger combos dominate the calling range, the bet loses; being possibly ahead is not enough."
@@ -430,9 +430,9 @@
     "t6-sizing-theory-q6": {
       "question": "Polarized ranges prefer large sizes because:",
       "options": [
-        "larger sizes allow a higher bluff share, matching a two-pole structure",
-        "larger sizes reduce folds",
         "larger sizes lower variance",
+        "larger sizes reduce folds",
+        "larger sizes allow a higher bluff share, matching a two-pole structure",
         "larger sizes need no bluffs"
       ],
       "explanation": "Bluff capacity rises with size (y=b/(1+2b)) and a polarized range has pure bluffs to fill it; a linear range lacks bluffs, so large sizes hurt medium hands on both ends."
@@ -472,8 +472,8 @@
       "options": [
         "33% pot",
         "45% pot",
-        "54% pot",
-        "76% pot"
+        "76% pot",
+        "54% pot"
       ],
       "explanation": "x = ((1+2×SPR)^(1/3)−1)/2 = (9^(1/3)−1)/2 ≈ 54%. Growing 54% per street commits the stack in exactly three streets."
     },
@@ -488,24 +488,24 @@
       "explanation": "Low SPR commits stacks in one or two streets, cashing single-pair equity immediately; connectors and small pairs need the implied odds of high SPR and lose value in 3-bet pots."
     },
     "t6-equity-realization-q6": {
-      "question": "Realization R equals 100% only when:",
+      "question": "Regarding the equity realization rate R = realized equity ÷ raw equity, which statement is correct?",
       "options": [
-        "you are in position",
-        "stacks are deep",
-        "the opponent's range is wide",
-        "the hand goes all-in immediately with no further decisions"
+        "R can only be less than or equal to 1; anything above 1 must be an arithmetic error",
+        "The only condition for R = 1 is going all-in immediately, with no decisions left afterwards",
+        "R = 1 means realized equity equals raw equity (full realization), and does not imply the hand must go all-in immediately",
+        "A larger R means the hand's raw equity is lower"
       ],
-      "explanation": "Any remaining betting or folding can leave equity uncollected; an immediate all-in is the only case where all-in equity is fully realized."
+      "explanation": "R = 1 only means realized equity happens to equal raw (all-in) equity, i.e. “full realization”; going all-in immediately is merely the special case that forces R to be 1, not the only condition. Position, range advantage and the ability to control pot size can all bring R to 1 or above; R below 1 is the common equity leak, and a smaller R means lower realization efficiency — unrelated to whether raw equity is high or low."
     },
     "t6-equity-realization-q7": {
-      "question": "With a 25% realized-equity threshold and R=0.8, the raw all-in equity needed is about:",
+      "question": "The realizable equity you need to call is 30%, and your estimated realization rate is R ≈ 1.1 (greater than 1). To clear this threshold, the hand's raw all-in equity must be at least about:",
       "options": [
-        "20%",
-        "25%",
-        "31%",
-        "40%"
+        "About 39%",
+        "About 30%",
+        "About 33%",
+        "About 27%"
       ],
-      "explanation": "Raw threshold = 25% ÷ 0.8 = 31.25%. The realization discount demands higher raw equity or the call loses long term."
+      "explanation": "Realized equity = R × raw equity, so the raw equity threshold = 30% ÷ 1.1 ≈ 27.3%. When R > 1 realization is efficient, so the raw threshold is actually below the required realizable equity; 33% multiplies in the wrong direction (30% × 1.1), and 39% comes from a wrong value such as R = 0.77."
     },
     "t6-equity-realization-q8": {
       "question": "Which combination sharply lowers equity realization?",
@@ -530,9 +530,9 @@
     "t6-srp-postflop-q5": {
       "question": "A one-third pot flop c-bet in a single-raised pot needs a fold rate of about:",
       "options": [
-        "20%",
-        "33%",
         "25%",
+        "33%",
+        "20%",
         "40%"
       ],
       "explanation": "alpha = (1/3) ÷ (1+1/3) = 25%. A small c-bet needs only one fold in four, the math behind small-size high-frequency betting."
@@ -540,8 +540,8 @@
     "t6-srp-postflop-q6": {
       "question": "The prerequisite for firing a second barrel on the turn is:",
       "options": [
-        "the value-to-bluff ratio of the betting range still holds",
         "the flop bet was called",
+        "the value-to-bluff ratio of the betting range still holds",
         "you still have chips",
         "the opponent never raises"
       ],
@@ -580,30 +580,30 @@
     "t6-3bet-pot-q5": {
       "question": "Shoving 80bb into a 40.5bb 4-bet pot and getting called requires about:",
       "options": [
-        "33%",
-        "44.9%",
         "39.9%",
+        "44.9%",
+        "33%",
         "50%"
       ],
       "explanation": "80 ÷ (40.5+80+80) = 80 ÷ 200.5 ≈ 39.9%. The same calculation in a 3-bet pot is 44.9%; a fuller pot lowers the threshold."
     },
     "t6-3bet-pot-q6": {
-      "question": "Which statement about 3-bet range structure is correct?",
+      "question": "Regarding 3-bet range structure, which statement is correct?",
       "options": [
-        "OOP polarized, IP linear",
-        "both linear",
-        "both polarized",
-        "OOP linear, IP polarized"
+        "It mainly depends on the 3-bettor's position: OOP must be polarised, IP must be linear",
+        "It mainly depends on the opener's position and opening width: tight opens → linear and value-heavy; wide opens → wider and possibly polarised",
+        "No matter how wide the open, a 3-bet should contain only pure value hands",
+        "No matter how tight the open, a 3-bet should mix value and bluffs in equal proportion"
       ],
-      "explanation": "Out of position realizes less equity, so the 3-bet range must be linear and every hand must survive a 4-bet; in position a polarized range with blocker bluffs is affordable."
+      "explanation": "Tight opens from early position (UTG, HJ) → linear, value-heavy, few bluffs; wide opens from late position (CO, BTN) and the blinds → wider, possibly polarised (adding blocker bluffs). The 3-bettor's position is only a secondary correction: at the same width, out of position narrow slightly and keep more hands that can withstand a 4-bet; in position you can loosen marginal hands and bluffs a little."
     },
     "t6-3bet-pot-q7": {
       "question": "In a 20.5bb 3-bet pot, a one-third pot c-bet is about:",
       "options": [
         "3bb",
         "15bb",
-        "7bb",
-        "20bb"
+        "20bb",
+        "7bb"
       ],
       "explanation": "20.5 ÷ 3 ≈ 6.8bb, roughly 7bb. A small-medium-large ladder commits 90bb in about two and a half streets."
     },
@@ -630,9 +630,9 @@
     "t6-turn-river-q5": {
       "question": "Facing a three-quarter pot bet, the caller's minimum equity is about:",
       "options": [
-        "25%",
-        "33.3%",
         "30%",
+        "33.3%",
+        "25%",
         "42.9%"
       ],
       "explanation": "Required equity = 0.75 ÷ 2.5 = 30%. 42.9% is the aggressor's alpha, nearly 13 points higher."
@@ -651,8 +651,8 @@
       "question": "On the river you count 16 value combos and 4 bluffs (20% bluffs). The matching size is about:",
       "options": [
         "pot",
-        "half pot",
         "one-third pot",
+        "half pot",
         "a 2x overbet"
       ],
       "explanation": "A 20% bluff share solves b/(1+2b)=20%, giving b≈1/3. Forcing a pot-size bet lets the opponent profit by folding less."
@@ -688,7 +688,7 @@
       "Explain why the turn becomes the frequency watershed, and read the ceiling of the opponent range from it"
     ],
     "t6-equity-realization": [
-      "Distinguish all-in equity from realized equity and state the only condition under which the realization rate equals 100%",
+      "Distinguish all-in equity from realized equity and explain that the realization rate R = realized equity ÷ raw equity can be above or below 1, with R = 1 meaning full realization",
       "Given a realization rate, work backwards to the all-in equity threshold a hand needs",
       "Judge whether a hand’s realization rate is high or low from position, SPR and board texture"
     ],

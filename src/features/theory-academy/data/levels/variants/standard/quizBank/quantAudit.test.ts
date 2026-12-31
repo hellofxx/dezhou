@@ -60,8 +60,9 @@ describe('quizBank 量化审计：组合与概率', () => {
 
     expect((2 / 3) / (1 + 4 / 3)).toBeCloseTo(2 / 7, 10);
     expectAnswerIs('t2-pot-odds', 't2-pot-odds-q6', '28.6%');
-    expect(40 / 160).toBe(0.25);
-    expectAnswerIs('t2-pot-odds', 't2-pot-odds-q7', '25%');
+    // q7：底池 120、对手下注 90、跟注 90 → 90 ÷ (120+90+90) = 30%
+    expect(90 / (120 + 90 + 90)).toBe(0.3);
+    expectAnswerIs('t2-pot-odds', 't2-pot-odds-q7', '30%');
     expect(1.5 / 4).toBe(0.375);
     expectAnswerIs('t2-pot-odds', 't2-pot-odds-q8', '37.5%');
 
@@ -95,9 +96,10 @@ describe('quizBank 量化审计：组合与概率', () => {
 
 describe('quizBank 量化审计：博弈论与人数效应', () => {
   it('T5 价值诈唬比、MDF/Alpha 与多人责任分摊', () => {
-    // 满池 b=1 → 诈唬 1/3，价值:诈唬 = 2:1
-    expect((1 - 1 / 3) / (1 / 3)).toBeCloseTo(2, 10);
-    expectAnswerIs('t5-gto-concept', 't5-gto-concept-q6', '2:1');
+    // 2/3 池 b=2/3 → 诈唬占比 y = b/(1+2b) = 2/7，价值:诈唬 = 5:2
+    expect((2 / 3) / (1 + 4 / 3)).toBeCloseTo(2 / 7, 10);
+    expect((1 - 2 / 7) / (2 / 7)).toBeCloseTo(2.5, 10);
+    expectAnswerIs('t5-gto-concept', 't5-gto-concept-q6', '5:2');
 
     expect(1 / (1 + 1 / 3)).toBe(0.75);
     expectAnswerIs('t5-mdf-alpha', 't5-mdf-alpha-q6', '75%');
@@ -107,7 +109,10 @@ describe('quizBank 量化审计：博弈论与人数效应', () => {
     expect((1 / 3) ** 2).toBeCloseTo(0.1111, 4);
     expectAnswerIs('t5-multiway-frequency', 't5-multiway-frequency-q6', '11.1%');
     expect(1 - Math.sqrt(1 / 3)).toBeCloseTo(0.4226, 4);
-    expectAnswerIs('t5-multiway-frequency', 't5-multiway-frequency-q7', '42.3%');
+    expectAnswerIs('t5-multiway-frequency', 't5-multiway-frequency-q3', '约 42.3%');
+    // q7：满池 α=1/2、两名防守者 → d = 1 − α^(1/2) = 1 − √0.5 ≈ 29.3%
+    expect(1 - Math.sqrt(1 / 2)).toBeCloseTo(0.2929, 4);
+    expectAnswerIs('t5-multiway-frequency', 't5-multiway-frequency-q7', '约 29.3%');
   });
 
   it('T6 几何尺度、加注底池账本与河牌两把尺子', () => {
@@ -152,7 +157,9 @@ describe('quizBank 量化审计：心理与锦标赛', () => {
 
     expect(0.55 * 3000 - 0.45 * 3000).toBeCloseTo(300, 6);
     expectAnswerIs('t9-cash-vs-mtt', 't9-cash-vs-mtt-q6', '+300 筹码');
-    expect(10000 / 1000).toBe(10);
-    expectAnswerIs('t9-cash-vs-mtt', 't9-cash-vs-mtt-q7', '10');
+    // M = 有效筹码 ÷ (SB + BB + 前注)：100/200 无前注 → ÷300；500/1000 → ÷1,500
+    expect(10000 / (100 + 200)).toBeCloseTo(33.33, 2);
+    expect(10000 / (500 + 1000)).toBeCloseTo(6.67, 2);
+    expectAnswerIs('t9-cash-vs-mtt', 't9-cash-vs-mtt-q7', '约 6.7');
   });
 });

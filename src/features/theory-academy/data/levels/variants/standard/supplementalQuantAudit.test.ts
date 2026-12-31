@@ -116,7 +116,7 @@ describe('6-max 增补章：基准与盲注战数值', () => {
     expectAnswerIs(
       't4-sixmax-ranges',
       't4-sixmax-ranges-q3',
-      '以最强价值牌与带阻断的诈唬牌组成极化结构，中等牌跟注或弃牌',
+      '把最强的一批牌连续排成线性结构直接取价值，诈唬配得少',
     );
   });
 });
@@ -193,7 +193,7 @@ describe('6-max 增补章：翻后底池、尺度与承诺线', () => {
     expectAnswerIs(
       't6-3bet-pot',
       't6-3bet-pot-q2',
-      '翻后最先行动，权益实现率偏低，必须用能承受 4-bet 的牌',
+      '无位置方略微收窄、多留能承受 4-bet 的价值牌；有位置方可略放宽边缘牌与带阻断的诈唬',
     );
     expectAnswerIs(
       't6-3bet-pot',

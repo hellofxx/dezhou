@@ -32,10 +32,10 @@
     ],
     "t9-multiway": [
       "Equity Dilution and Raised Thresholds",
-      "Each additional opponent dilutes your showdown equity once: AA is about 85% heads-up but falls to ~64% four-way; for \"ranges\" it's crueler — heads-up top pair weak kicker is a good hand, but in a four-way pot it's often just a paying second place. The first law of multiway pots: the made-hand threshold rises across the board, and nuttiness trumps everything — hands that can make the nuts (suited connectors, pocket pairs) appreciate, while dominated hands (weak Ax, KJo class) crash.",
-      "Multiway showdown equity table (typical starting hands vs N random opponents):\nAA: 1 opponent ≈85%｜2 ≈73%｜3 ≈64%｜4 ≈56%｜5 ≈49%\nKK: 1 ≈82%｜2 ≈69%｜3 ≈59%｜4 ≈51%\nAKs: 1 ≈67%｜2 ≈50%｜3 ≈40%\n87s: 1 ≈41%｜2 ≈30%｜3 ≈24%\nPattern: each extra opponent drops equity about 8-12 percentage points; big pairs dilute slowest and suited connectors resist best — because the latter's value comes from nut potential rather than current made strength. (Concept from: Multiway Theory multiway equity allocation)",
-      "Example 2 (using the equity table): You open AA from UTG and three callers make it a 4-way pot. Per the table AA showdown equity is still about 64%, but note this is \"showdown\" equity — every time a street threatens a straight/flush/set from one caller, your \"realizable equity\" drops further. Conclusion: even AA in multiway pots should bet fast to build the pot and control variables, not slow-play and give free cards.",
-      "Example 3 (87s counterintuition): In the table, 87s heads-up is only 41% — looks weak, yet in 3-4-way pots it still holds about 30% — because its value comes entirely from making straights/flushes postflop. This is the quantitative support for \"multiway rewards nut potential\": weak Ax is 55% heads-up but may drop below 25% in a 4-way pot (dominated), while 87s decays much more gently.",
+      "Each additional opponent dilutes your showdown equity once — AA's raw equity drops clearly going from heads-up to a four-way pot (for the reference table see T5's chapter \"Multiway Pot Frequencies and Sizings\"; it is not repeated here, and equity realization is covered in T6). For \"ranges\" it is crueler: heads-up top pair weak kicker is a good hand, but in a four-way pot it is often just a paying second place. The first law of multiway pots: the made-hand threshold rises across the board, and nuttiness trumps everything — hands that can make the nuts (suited connectors, pocket pairs) appreciate, while dominated hands (weak Ax, KJo class) crash.",
+      "For the multiway showdown equity reference table see T5's chapter \"Multiway Pot Frequencies and Sizings\" (AA, KK, AKs, 87s against N random opponents). Here we keep only the pattern directly relevant to discipline: each additional player drops equity by about 8-12 percentage points, and big pairs dilute slowest while suited connectors resist best — because the latter's value comes from nut potential rather than current made strength. (Concept from: Multiway Theory multiway equity allocation)",
+      "Example 2 (using the equity table): You open AA from UTG and three callers make it a 4-way pot. Per T5's table AA's showdown equity still holds a clearly playable share (for the actual number see that table), but note this is \"showdown\" equity — every time a street threatens a straight/flush/set from one caller, your \"realizable equity\" drops another notch. Conclusion: even AA in multiway pots should bet fast to build the pot and control variables, not slow-play and give free cards.",
+      "Example 3 (87s counterintuition): suited connectors have an unimpressive heads-up equity and look weak, yet in 3-4-way pots they still hold a relatively respectable share — because their value comes entirely from making straights/flushes postflop. This is the quantitative support for \"multiway rewards nut potential\": dominated hands such as weak Ax decay far faster in multiway pots, while 87s decays gently.",
       "Bluffs depreciate sharply in multiway pots: a bluff needs everyone to fold, and success drops exponentially with player count; plus each extra opponent is another chance someone has hit the board. Multiway fundamentals: cut bluff frequency sharply, while value bets get called more easily — \"play value in multiway, play pressure heads-up\".",
       "The Failure of Equilibrium Guarantees",
       "The most important theoretical change (warned in T5): the Nash \"unexploitable\" guarantee only holds for two-player zero-sum games. In multiway games, even if everyone plays \"equilibrium\", two players' strategic interaction can objectively squeeze a third (without collusion); one player's error can also happen to hurt another rather than benefit. So there's no \"copy-and-safe\" GTO multiway — solid fundamentals (tight, value-oriented, position) and reads on specific opponents weigh far more than equilibrium dogma.",
@@ -46,11 +46,11 @@
       "Low-stakes multiway pots are the profit home: opponents bring heads-up mindsets and play top pair weak kicker for all three streets in four-way pots. You need only one thing — be there with a nut-oriented range waiting for them."
     ],
     "t9-alpha": [
-      "Alpha's Definition and Formula",
-      "Alpha = bet ÷ (pot + bet) — the break-even fold rate YOUR OWN bluff needs (an attacker-side number, not a threshold about how the opponent bluffs)\n\nExample: when you bet 1/2 pot (bet=0.5pot)\n- Alpha = 0.5/(1+0.5) = 33%\n- The opponent's fold rate must exceed 33% for your bluff to profit\n\nThis is the \"price tag\" from the attacker's perspective, answering: \"what minimum share of hands must the opponent fold for my bluff to break even?\"",
-      "The Dual Relationship With MDF",
-      "MDF and Alpha are the two sides of the same game tree, revealing the essence of game theory:\n- MDF = pot/(pot+bet) — your defense frequency (defender's view)\n- Alpha = bet/(pot+bet) — the fold rate the opponent needs (attacker's view)\n- Key finding: MDF + Alpha = 1 (they are complements)\n\nThis duality shows that one side's optimal strategy exactly cancels the other side's exploitation space. The defender's MDF determines the attacker's Alpha, and vice versa. They share the same denominator (pot+bet) mathematically, differing only in numerator (pot vs bet).",
-      "Proof of MDF + Alpha = 1: pot/(pot+bet) + bet/(pot+bet) = (pot+bet)/(pot+bet) = 1",
+      "Alpha: the attacker's break-even fold rate (derivation in T5)",
+      "α = bet ÷ (pot + bet) = 1 − MDF (defined and derived in T5; here we keep only the attacker-side reading). It answers \"what minimum share of hands must the opponent fold for a bluff of this size to break even\": betting 1/2 pot gives α = 0.5 ÷ 1.5 ≈ 33%, and the opponent's fold rate must exceed 33% for the bluff to profit.",
+      "An Attacker Metric vs a Defender Metric",
+      "Alpha and MDF are the two sides of the same break-even line: Alpha is the attacker's fold-rate threshold (if the opponent folds more than that, the bluff profits), MDF is the defender's minimum continuing frequency (fold more than that and any two cards can exploit you with a small bet). They add up to 1 (α = bet ÷ (pot + bet) = 1 − MDF; derivation in T5), so this chapter does not repeat the derivation.",
+      "Attacker vs defender boundary: Alpha only answers \"does my bluff of this size break even\"; \"should I call\" is a defender question that uses required equity to call = amount to call ÷ pot after calling, then compares that with your hand's equity. Do not use the attacker's metric as the defender's call/fold threshold.",
       "Alpha's Practical Application",
       "Alpha answers one attacker-side question: \"does this bluff of mine break even?\" —\n- My bluff profits ⇔ the opponent's actual fold rate > Alpha\n- It does not answer \"should I call?\" That is a defender-side question, settled by required equity = my call ÷ (pot + his bet + my call), which you then compare against your hand's equity versus his range (derivation in t5-mdf-alpha).\n\nThree practical steps: 1) compute Alpha for the size you intend to use; 2) estimate his real fold rate on that street from stats (fold-to-c-bet, fold-to-big-river-bet and the like); 3) fold rate above Alpha ⇒ bluffing this size profits automatically, no showdown value required; below Alpha ⇒ this size burns money consistently.",
       "Example 1: You bet 1/3 pot, Alpha = (1/3)÷(1+1/3) = 1/4 = 25%. His actual fold rate on this street is 30%, above 25% ⇒ your bluff profits. Recompute (pot = 1, bet = 1/3): EV = 0.30×1 − 0.70×(1/3) = +0.067, i.e. every bluff wins 6.7% of a pot on average; if he really folds only 20%, the same bluff becomes 0.20 − 0.80×(1/3) = −0.067.",
@@ -79,10 +79,10 @@
       "Cash and tournaments are usually described as the same game played two ways. What actually differs is three things: the mapping from chips to money, the way the structure moves through time, and the form in which the house takes its cut. Those three are enough to make the same hand produce opposite answers. This chapter does not ask which format pays more - that needs a common unit first - it lays the two decision ledgers side by side so you always know which one you are computing in.",
       "The comparison needs only six axes: effective depth (constant vs one-way collapse), chip utility (linear vs non-linear), form of the take (per pot vs per entry), player pool (drifts fast vs errors that stay put), time structure (blind levels that never change vs levels that always change) and variance shape (per-pot swings vs results concentrated in the finish). Switching axis by axis explains a profit gap better than \"which format I am used to\".",
       "The Anchor: One Hand, Two Conclusions",
-      "Keep the same table already recomputed in the ICM chapter of this level: prizes 50/30/20, stacks 5000/3000/2000. The medium stack M = 3000 faces a shove from the big stack of 5000 and you judge 55% equity.\nCash: risk 3000 to win 3000, expectation = 0.55×3000 − 0.45×3000 = +300 chips, so call.\nTournament: M is fully covered, losing means out. Folding keeps a computed $EV of 32.8; calling and winning leaves 6000/2000/2000 whose recursion gives $EV = 41.0, so the expectation is 0.55×41.0 + 0.45×0 = 22.6 < 32.8, so fold.\nThe same 55% produces opposite instructions in the two ledgers.",
+      "Keep the same table already recomputed in the \"ICM Theory\" chapter of this level: prizes 50/30/20, stacks 5000/3000/2000. The medium stack M = 3000 faces a shove from the big stack of 5000 and you judge 55% equity.\nCash: risk 3000 to win 3000, expectation = 0.55×3000 − 0.45×3000 = +300 chips, so call if positive.\nTournament: M is fully covered, losing means out. Folding keeps a computed $EV of 32.8; calling and winning leaves 6000/2000/2000 whose recursion gives $EV = 41.0, so the expectation is 0.55×41.0 + 0.45×0 = 22.6 < 32.8, so fold.\nThe same 55% produces opposite instructions in the two ledgers.",
       "Example 1 (why they disagree): in cash the 3001st chip is worth exactly the first chip, so any equity above 50% makes a fifty-fifty gamble worthwhile. In a tournament that is not true - after folding, M still holds a certain 32.8, and calling trades that 32.8 for a shot at 41.0, which is only about 25% more, not enough to pay for a 45% chance of zero. The disagreement comes from whether the chips-to-money curve is a straight line, not from nerve or skill. This is exactly where the ICM chapter said the model is a map and not the territory: change the map and the same mountain has a different height.",
       "Is Depth Constant, or Does It Flow One Way",
-      "In cash the effective depth is a constant: you sit down with 100 big blinds and you stay near 100 big blinds all night. In a tournament M = effective stack ÷ big blind is an independent variable that moves in one direction only: blind levels rise on a clock while stacks do not grow by themselves. A stack of 10,000 is M = 50 at 100/200 and only M = 10 at 500/1000 - the same chips, a few levels later, are a different game. The real consequence of a collapsing M is not simply \"play tighter\": it deletes the sizing family. Below about 15bb the three postflop streets compress into a single shove and Push/Fold charts take over the decision (see the ICM chapter), while the check-raises, three-barrel fire and geometric sizings you drilled at 100bb simply do not exist in that M band.",
+      "In cash the effective depth is a constant: you sit down with 100 big blinds and you stay near 100 big blinds all night. In a tournament M = effective stack ÷ (SB + BB + ante) is an independent variable that moves in one direction only: blind levels rise on a clock while stacks do not grow by themselves. A stack of 10,000 at 100/200 with no ante gives M = 10,000 ÷ 300 ≈ 33.3; at 500/1000 it is only M = 10,000 ÷ 1,500 ≈ 6.7 — the same chips, a few levels later, are a different game. The real consequence of a collapsing M is not simply \"play tighter\": it deletes the sizing family. Below about 15bb the three postflop streets compress into a single shove and Push/Fold charts take over the decision (see the ICM chapter), while the check-raises, three-barrel fire and geometric sizings you drilled at 100bb simply do not exist in that M band.",
       "Example 2 (one hand, two fates): A♠5♦ in a 100bb cash game is a speculative hand worth opening with position, with many streets left to realise equity; the same card at tournament M = 8 has only two actions available, and the test becomes \"does its all-in equity clear the Push threshold for this position\" rather than \"how much equity can I realise postflop\". The hand did not get worse - the mechanism by which it earns (implied equity) was removed by the structure. Symmetrically, a player who only ever practised 100bb cash will bleed at M = 8, because the postflop he is waiting for never arrives.",
       "Rake and Tournament Fee: Same Name, Different Mechanism",
       "Cash: net μ = gross μ − the amount taken per 100 hands. Rake is charged as a percentage of each pot (see T4, The Economics of Table Structure), so it punishes volume - every pot pays.\nTournament: net $EV per entry = $EV per entry − the fee. The fee is charged once per buy-in, independently of how many pots you play, so it punishes entries.\nTo compare them, write both over the same denominator: convert the cash result into per hour per buy-in, and spread the fee over hours. Both then answer the same question - how much does one hour of skilled play cost in toll.",
@@ -100,7 +100,7 @@
       "Steps one and two (6-max, 100bb, no ante): the hero opens to 2.5bb from the hijack with A♣Q♥, the button calls and both blinds fold. Pot = 0.5 + 1.0 + 2.5 + 2.5 = 6.5bb, each player has put in 2.5, the effective remaining stack is 97.5bb and SPR = 97.5 ÷ 6.5 = 15.0 — deep enough that a single pair should not be playing for stacks. The read on the opponent: VPIP 32 / PFR 10 / AF 1.0, an opening range on the strong side with almost no postflop raises and almost no bluffs. His flatting range therefore leans to medium pairs, suited connectors and dominated broadways like KQ and AJ, while AA, KK and AK would have raised preflop and are not in it.",
       "Step three (the board): the flop comes Q♦8♣4♣. The hero holds top pair, top kicker, and the A♣ adds both a backdoor nut flush and a blocker — the opponent cannot hold an A♣-led flush draw. On this board QQ, 88 and AQ are denser in the raiser’s range, while 44, 9♣8♣ and 7♣6♣ sit in the button’s flatting range. With 6.5bb in the pot the hero bets 2bb (about 31%); one reason for the small size is position, since the hijack is out of position against the button and a big bet would collapse his range into two poles. The button calls and the pot becomes 10.5bb. The key information from that line is that he did not raise: sets, two pair and strong draws are all trapped inside a call, so his range is capped.",
       "Step four (the line): the turn is 9♣. It completes both the flush and the T-J straight, and the hero holds only the A♣ of clubs. The hero checks, the button bets 6bb into 10.5bb (about 57%). The equity needed to call is 6 ÷ (10.5 + 6 + 6) = 6 ÷ 22.5 ≈ 26.7%; the hero has 9 flush cards plus the one remaining queen (the other queen is a club already counted), 10 ÷ 46 ≈ 22% of improvement, plus the times the opponent bets something worse, so the threshold is reachable and he calls. The pot is 22.5bb with 89.5bb behind. What carries the most information here is his bet rather than the hero’s cards: a player with an aggression factor of 1.0 who bets the turn voluntarily is usually already ahead of top pair.",
-      "Step five (exploit and close out): the river is 5♦ and every draw has missed. The hero checks, the button bets 15bb into 22.5bb (about 67%). The equity needed to call is 15 ÷ (22.5 + 15 + 15) = 15 ÷ 52.5 ≈ 28.6%, and the hero folds. The reason is not that top pair is small, it is the range: this board completed every draw, so the value combos that a player who never bluffs can represent across three streets (flushes, sets, straights) far outweigh the bluff combos he might hold; and because the A♣ has been in the hero’s hand the whole time, the opponent cannot even hold the strongest flush draw. Meeting an equity threshold does not force a call — reading the range can turn a call that the pot odds justify into a fold.",
+      "Step five (exploit and close out): the river is 5♦, a blank card that only lets 67 make a straight (5-6-7-8-9) — the draws are not all completed (the club flush is still missed). The hero checks, the button bets 15bb into 22.5bb (about 67%). The equity needed to call is 15 ÷ (22.5 + 15 + 15) = 15 ÷ 52.5 ≈ 28.6%, and the hero folds. The reason is not that top pair is small, it is the range: although 5♦ did not complete every draw, the value combos (flushes, sets, straights) that a player who never bluffs represents across three streets still far outweigh the bluff combos he might hold; and because the A♣ has been in the hero's hand the whole time, the opponent cannot even hold the strongest flush draw. Meeting an equity threshold does not force a call — reading the range can turn a call that the pot odds justify into a fold.",
       "The Leak Checklist and Pool Exploits",
       "A checklist only works when each item lands on a specific street: did you pick hands preflop because you wanted to play rather than because they were worth playing; when the board got wet did you keep using your flop sizing and treat medium strength as strength; out of position did you chase weak draws as if they were strong ones; on the river did you call because the pot odds said so without counting how many bluff combos he could still hold; and how often did the same mistake appear inside one session. Track frequency rather than money, because money is mixed with variance while frequency is a technical problem you can fix.",
       "Pool exploits are graded by the opponent’s inverse leak. Against a player who calls too much: increase the size of value bets and cut bluffs to nearly zero, because he does not supply the fold rate a bluff needs. Against a player who folds too much and rarely raises: shrink value sizes and bluff more, since his fold rate sits far above the threshold. Against a chronic over-folder: use more small bets to collect rent and turn every street’s fold into profit. Against an over-aggressive player: bluff less and convert medium strength into bluff-catchers so his frequencies pay you. Every adjustment rests on the first four steps being right — with the range misread, an exploit just doubles the size of the mistake.",
@@ -132,8 +132,8 @@
     "t9-mop-q3": {
       "question": "\"The weak think about single hands, the strong think about ranges\" reflects the stratification of:",
       "options": [
-        "Luck and skill",
         "The tactical layer (this hand) and the strategic layer (whole range construction)",
+        "Luck and skill",
         "Preflop and postflop",
         "Cash games and tournaments"
       ],
@@ -143,8 +143,8 @@
       "question": "Per MOP's risk-aversion theory, a technically superior side should:",
       "options": [
         "Embrace every small +EV high-variance all-in",
-        "Moderately avoid small +EV spots with high variance, preserving room to realize the technical edge",
         "Only play small pots",
+        "Moderately avoid small +EV spots with high variance, preserving room to realize the technical edge",
         "Avoid all all-ins"
       ],
       "explanation": "The superior side's edge produces EV every hour, so bearing huge variance for tiny immediate EV isn't worth it; the weaker side's logic is reversed and should actively raise variance."
@@ -153,9 +153,9 @@
       "question": "In the AKQ game, K (the medium hand) facing a 1-pot bet calls at an equilibrium frequency of:",
       "options": [
         "1/3",
-        "1/2",
+        "3/4",
         "2/3",
-        "3/4"
+        "1/2"
       ],
       "explanation": "The defender's call frequency is c = P/(P+B): with B=P, c = P/(P+P) = 1/2. It shares the denominator with the bluff frequency f = B/(P+B) with the numerators swapped, so f + c = 1 — the toy-model prototype of the MDF/Alpha complementarity (at 1/3 pot they are 3/4 and 1/4, not equal)."
     },
@@ -182,8 +182,8 @@
     "t9-icm-q3": {
       "question": "Under bubble ICM pressure, the typical behavior by stack size is:",
       "options": [
-        "Everyone tightens",
         "Medium stacks tightest, big stacks most aggressive, small stacks near normal",
+        "Everyone tightens",
         "Big stacks tightest",
         "Unrelated to stack size"
       ],
@@ -193,8 +193,8 @@
       "question": "The correct understanding of ICM's model boundaries is:",
       "options": [
         "ICM is perfect and must be strictly followed",
-        "It ignores position, skill edge, and blinds rising — technically superior players may deviate moderately from its conservative solutions",
         "ICM only applies to cash games",
+        "It ignores position, skill edge, and blinds rising — technically superior players may deviate moderately from its conservative solutions",
         "ICM can't be used at final tables"
       ],
       "explanation": "ICM assumes equal skill and immediate settlement. With a clear technical edge, future value supports leaning beyond survival/conservative choices. The model is a map, not the territory."
@@ -203,9 +203,9 @@
       "question": "3-player SNG (prize 50/30/20), chips A=5000/B=3000/C=2000. A's $EV is about:",
       "options": [
         "50",
-        "38.4",
+        "22.6",
         "28.9",
-        "22.6"
+        "38.4"
       ],
       "explanation": "P(A 1st)=0.5, 2nd≈0.339, 3rd≈0.161; $EV = 0.5×50+0.339×30+0.161×20 ≈ 38.4. Note it's well below the 50 his chip share implies — the visible face of decreasing chip marginal value. \"50\" reads the chip share as the prize share (cash-table thinking); \"28.9\" is C's $EV, i.e. the wrong player; \"22.6\" is the post-call expectation of the medium stack in Example 3, not the value A holds right now."
     },
@@ -232,8 +232,8 @@
     "t9-multiway-q3": {
       "question": "The correct understanding of GTO in multiway pots is:",
       "options": [
-        "Just copy solver outputs",
         "The unexploitable guarantee fails; fundamentals and opponent reads weigh more",
+        "Just copy solver outputs",
         "Equilibrium is more reliable multiway",
         "Multiway pots have no theory at all"
       ],
@@ -243,8 +243,8 @@
       "question": "The problem with slow-playing strong hands in multiway pots is:",
       "options": [
         "No problem — more players means more reason to trap",
-        "Giving multiple opponents free cards equals giving multiple outdraw chances, and protection value is rising",
         "It exposes hand strength",
+        "Giving multiple opponents free cards equals giving multiple outdraw chances, and protection value is rising",
         "Slow-playing is only a problem heads-up"
       ],
       "explanation": "The more live opponents, the higher the cumulative free-card outdraw probability and the greater the value of making equity pay — fast-play strong hands to build the pot multiway."
@@ -260,20 +260,20 @@
       "explanation": "AA: 1 opponent ≈85%, 2 ≈73%, 3 ≈64%, 4 ≈56%. Each extra opponent drops about 8-12 points, and realizable equity is even lower — the mathematical basis for fast-playing strong hands and valuing nuttiness multiway."
     },
     "t9-alpha-q1": {
-      "question": "What is Alpha's formula?",
+      "question": "The formula for Alpha is?",
       "options": [
         "Alpha = pot / (pot + bet)",
         "Alpha = bet / (pot + bet)",
         "Alpha = bet / (pot + 2×bet)",
         "Alpha = pot / (pot + 2×bet)"
       ],
-      "explanation": "Alpha = bet / (pot + bet) = b/(1+b): the same denominator as MDF, with the numerator swapped for your own bet size, and the meaning \"how often the opponent must fold for my bluff to break even\". Option 0 is MDF; the two formulas dividing by a denominator containing 2×bet belong to the defender's \"equity needed to call\" (call ÷ (pot + his bet + my call)) — a different question from Alpha."
+      "explanation": "Alpha = bet / (pot + bet) = b/(1+b): it shares the denominator with MDF and only swaps the numerator from pot to your own bet; it means \"what share of hands must my bluff make the opponent fold to break even\". The first option (pot / (pot + bet)) is MDF; the equity needed to call is amount to call ÷ pot after calling = bet ÷ (pot + 2×bet) (when the opponent bets bet), and the two formulas whose denominator has 2×bet (including pot ÷ (pot + 2×bet)) are not either side's standard threshold."
     },
     "t9-alpha-q2": {
       "question": "The relationship between Alpha and MDF is:",
       "options": [
-        "Alpha = MDF — two names for the same number",
         "Alpha + MDF = 1 — they are complements",
+        "Alpha = MDF — two names for the same number",
         "Alpha and MDF are reciprocals (Alpha × MDF = 1)",
         "They are unrelated and computed independently"
       ],
@@ -282,9 +282,9 @@
     "t9-alpha-q3": {
       "question": "Alpha's core value lies in:",
       "options": [
-        "Providing a quantitative view",
-        "Providing a qualitative view",
         "Providing a rule of thumb",
+        "Providing a qualitative view",
+        "Providing a quantitative view",
         "Providing an intuition"
       ],
       "explanation": "Alpha turns \"how often must the opponent fold for this size of bluff to break even\" into a numeric bar you can compare directly against his stats (1/3 pot → 25%, half pot → 33%, pot-size → 50%), which is what makes any deliberate deviation measurable; a qualitative view, a rule of thumb or intuition offers no checkable boundary. Note it serves the attacker's bluff decision, not \"is he bluffing enough that I should call\" — that second question uses the defender's required-equity formula."
@@ -332,8 +332,8 @@
     "t9-unified-q3": {
       "question": "The operating loop of the complete decision framework is:",
       "options": [
-        "Memorize charts → execute → repeat",
         "Equilibrium baseline → observe → deviate with evidence → monitor adaptation → retreat/counter",
+        "Memorize charts → execute → repeat",
         "Feeling → bet → review",
         "Mimic pros → fix a style"
       ],
@@ -343,8 +343,8 @@
       "question": "The ultimate test of theoretical learning is:",
       "options": [
         "How many formulas you can recite",
-        "Whether it changed real in-game decisions and can be executed steadily",
         "How many books you've read",
+        "Whether it changed real in-game decisions and can be executed steadily",
         "Whether you win debates"
       ],
       "explanation": "The knowing-doing gap is your skill ceiling. Theory must be converted through training into decision habits that survive pressure — exactly the closed loop between the Theory Academy and training modules."
@@ -353,9 +353,9 @@
       "question": "You collect 200 hands showing an opponent folds to C-Bets 65%, and start raising your bluff frequency against him. The basis of this deviation is:",
       "options": [
         "My intuition told me",
-        "An observable bias with sufficiently high confidence, the magnitude supported by information quality",
+        "Because he definitely won't adapt",
         "Because equilibrium is boring",
-        "Because he definitely won't adapt"
+        "An observable bias with sufficiently high confidence, the magnitude supported by information quality"
       ],
       "explanation": "The unified framework requires deviations to be justified: sufficient sample (200 hands), a clear bias direction (folds too much), and continuous adaptation monitoring. Information quality sets deviation magnitude — the unified expression of GTO and exploitation."
     },
@@ -367,17 +367,17 @@
         "Fold in cash (too risky), call in the tournament (more chips means more aggression)",
         "Fold in both, because the tournament conclusion should be carried back into cash"
       ],
-      "explanation": "Cash risks 3000 to win 3000: 0.55×3000 − 0.45×3000 = +300 chips, so call. In the tournament M is fully covered: folding holds 32.8 while calling expects 0.55×41.0 = 22.6, so fold. Option 1 assumes 55% means the same thing in both ledgers, which is exactly the point at issue; option 3 inverts risk and depth (the covered short side is the one that must refuse); option 4 force-unifies the two ledgers, treating a non-linear-utility conclusion as portable into a linear one."
+      "explanation": "Cash risks 3000 to win 3000: 0.55×3000 − 0.45×3000 = +300 chips, so call. In the tournament chip utility is rewritten by ICM (M describes depth, not risk preference): folding holds 32.8 while calling expects 0.55×41.0 = 22.6, so fold. Option 1 assumes 55% means the same thing in both ledgers, which is exactly the point at issue; option 3 inverts risk and depth (the covered short side is the one that must refuse); option 4 force-unifies the two ledgers, treating a non-linear-utility conclusion as portable into a linear one."
     },
     "t9-cash-vs-mtt-q2": {
-      "question": "A 10,000 stack goes from blinds 100/200 to 500/1000, so M falls from 50 to 10. The most direct consequence is:",
+      "question": "Blinds rise from 100/200 (no ante) to 500/1000 with a 10,000 stack, and M drops from about 33.3 to about 6.7. The most direct implication is:",
       "options": [
-        "Only the number changes; the shape of the strategy stays the same",
-        "Start making more small continuation bets",
-        "More streets of firing become available because the pots are relatively bigger",
-        "The sizing family collapses: below about 15bb the decision is taken over by shove-or-fold"
+        "It is just a smaller number; the strategy structure need not change",
+        "You should start making small continuation bets more frequently",
+        "The sizing family is compressed, and in the sub-15bb band shove/fold takes over",
+        "You can fire multiple streets postflop because the pot is relatively larger"
       ],
-      "explanation": "M = effective stack ÷ big blind, so falling from 50 to 10 removes almost every postflop betting branch and the decision degenerates into shove or fold. Option 1 denies that depth determines strategy shape; option 2 reads shallower stacks as \"slow play small bets\", but small-bet branches need stack depth to be paid off; option 3 inverts SPR - with shallower stacks there is less room for multi-street firing and geometric sizings, not more."
+      "explanation": "General definition M = effective stack ÷ (SB + BB + ante), which without ante is ÷ (SB + BB): at 100/200, 10,000 ÷ 300 ≈ 33.3; at 500/1000, 10,000 ÷ 1,500 ≈ 6.7, meaning postflop betting branches almost disappear and decisions degenerate to shove or fold (Push/Fold takes over). Option one denies the role of depth in shaping strategy; option two misreads \"shallower stacks\" as \"can play small bets slowly\", while the small-bet branch needs stack depth; option three reverses SPR — with shallower stacks the room for multi-street firing and geometric sizings shrinks rather than grows."
     },
     "t9-cash-vs-mtt-q3": {
       "question": "Which statement about cash rake and tournament fees is correct?",
@@ -432,8 +432,8 @@
     "t9-sixmax-capstone-q3": {
       "question": "Against an opponent who calls too much and rarely folds, which way does the exploit point?",
       "options": [
-        "Increase value bet sizing and cut bluffs to nearly zero",
         "Bluff more often and make him pay for being loose",
+        "Increase value bet sizing and cut bluffs to nearly zero",
         "Shrink value sizes to induce more raises",
         "Raise your opening frequency to widen your range advantage"
       ],
@@ -510,14 +510,14 @@
       "explanation": "AA is about 85% against one, 73% against two and 64% against three. Each extra opponent dilutes equity and raises the made-hand threshold."
     },
     "t9-multiway-q7": {
-      "question": "In multiway pots, bluff frequency should:",
+      "question": "Facing three opponents, if each folds 50% of the time, your bet's all-fold rate is:",
       "options": [
-        "drop sharply",
-        "stay the same",
-        "rise sharply",
-        "rise only on the river"
+        "50%",
+        "12.5%",
+        "25%",
+        "87.5%"
       ],
-      "explanation": "A bluff needs everyone to fold, and the all-fold rate falls exponentially with each player; each extra opponent is another chance to connect. Value multiway, pressure heads-up."
+      "explanation": "All-fold rate = product of each opponent's fold rate = 0.5³ = 12.5%; with only one opponent it is 50%, with two it is 25%. Every additional opponent who hasn't acted yet multiplies by another 0.5, so a pure bluff in a multiway pot needs a very low threshold and is usually worse than just folding."
     },
     "t9-multiway-q8": {
       "question": "When re-ranking hands for multiway pots, prioritize:",
@@ -540,14 +540,14 @@
       "explanation": "Alpha = 1.5 ÷ 2.5 = 60%, with MDF 40% as its complement; 37.5% is the caller's required equity."
     },
     "t9-alpha-q7": {
-      "question": "The relationship between Alpha and MDF is:",
+      "question": "Betting two-thirds pot (pot 100, bet about 67), Alpha is about:",
       "options": [
-        "complements summing to 100%",
-        "always equal",
-        "Alpha always exceeds MDF",
-        "MDF is Alpha squared"
+        "25%",
+        "28.6%",
+        "60%",
+        "40%"
       ],
-      "explanation": "MDF + Alpha = P/(P+B) + B/(P+B) = 1. At any size the fold rate the aggressor needs and the continue rate the defender must supply are exact complements."
+      "explanation": "α = bet ÷ (pot + bet) = (2/3) ÷ (1 + 2/3) = 0.4, i.e. 40%. The bluff of this size breaks even only when the opponent's fold rate exceeds 40%; 60% is the corresponding MDF, 28.6% is 2/7 (the bluff share in a 5:2 value : bluff ratio), and 25% is the equity needed to call a half-pot bet."
     },
     "t9-alpha-q8": {
       "question": "Why is Alpha the wrong basis for saying the opponent bluffs enough to call?",
@@ -592,22 +592,22 @@
     "t9-cash-vs-mtt-q6": {
       "question": "In cash, a 55% shove risking and winning 3000 chips has an expected result of:",
       "options": [
-        "+300 chips",
+        "−300 chips",
         "0 chips",
         "+600 chips",
-        "−300 chips"
+        "+300 chips"
       ],
       "explanation": "0.55×3000 − 0.45×3000 = +300 chips. Cash utility is linear, so positive expectation calls; the same hand may fold on a tournament bubble because $EV is negative."
     },
     "t9-cash-vs-mtt-q7": {
-      "question": "With 10000 chips and a 200 big blind, M=50. After blinds rise to 1000, M becomes:",
+      "question": "With a 10,000 effective stack at blinds 100/200 (no ante), M ≈ 33.3; after the blinds rise to 500/1000, M is about:",
       "options": [
-        "10",
-        "50",
-        "250",
-        "5"
+        "About 6.7",
+        "About 33.3",
+        "About 16.7",
+        "About 3.3"
       ],
-      "explanation": "M = effective stack ÷ big blind. Five times the blinds cuts M to one fifth: 50 → 10. Tournament depth collapses one way, removing postflop sizing families."
+      "explanation": "M = effective stack ÷ (SB + BB + ante): with 100/200 and no ante, 10,000 ÷ 300 ≈ 33.3; after rising to 500/1000, 10,000 ÷ 1500 ≈ 6.7. The blinds grow fivefold, M drops to about 1/5, and tournament depth collapses in one direction, cancelling the postflop sizing family."
     },
     "t9-cash-vs-mtt-q8": {
       "question": "Entry fees charged per buy-in versus rake charged per pot punish which behaviors?",
@@ -642,9 +642,9 @@
     "t9-sixmax-capstone-q4": {
       "question": "The first step of the five-step decision chain is:",
       "options": [
-        "confirm position and stack depth",
-        "judge board ownership immediately",
         "choose a bet size",
+        "judge board ownership immediately",
+        "confirm position and stack depth",
         "watch for tells"
       ],
       "explanation": "Position and depth set the available streets, range width and commitment threshold, the coordinates for every later judgment. Skipping this removes the basis for all conclusions."
@@ -654,8 +654,8 @@
       "options": [
         "the opponent's VPIP",
         "the rake",
-        "this street's betting frequency and sizing ceiling",
-        "your bankroll requirement"
+        "your bankroll requirement",
+        "this street's betting frequency and sizing ceiling"
       ],
       "explanation": "Range advantage decides whether you can bet often and nut advantage whether you can bet big. Ask whose board it is before assigning your hand a role."
     },
@@ -711,7 +711,7 @@
     ],
     "t9-alpha": [
       "Explain why Alpha answers only the attacker question of whether this size bluffs at a profit",
-      "Derive that alpha and MDF are complements at the same bet size",
+      "Use T5's result directly (α = bet ÷ (pot + bet) = 1 − MDF; derivation in T5) without repeating the proof",
       "Compare alpha with the observed fold rate on this street to settle whether to bluff",
       "Separate the break-even fold threshold question from the equity-needed-to-call question"
     ],
@@ -723,7 +723,7 @@
     ],
     "t9-cash-vs-mtt": [
       "Compute both the cash and the tournament expectation for the same hand, and explain why they can issue opposite instructions",
-      "Use M = effective stack ÷ big blind to describe the one-way collapse of tournament depth and how it cancels the postflop sizing family",
+      "Use the general definition M = effective stack ÷ (SB + BB + ante) to describe the one-way collapse of tournament depth and explain how it cancels the postflop sizing family",
       "Separate per-pot rake from per-entry tournament fee, and name the behaviour each one punishes (volume played vs number of entries)",
       "Convert both formats to the same time unit and the same risk yardstick before comparing them"
     ],

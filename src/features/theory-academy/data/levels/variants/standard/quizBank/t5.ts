@@ -14,15 +14,15 @@ export const QUIZ_BANK: Record<string, TheoryQuizQuestion[]> = {
     {
       id: 't5-game-theory-q2',
       question: '面对一个漏洞百出的弱对手，均衡（GTO）策略的表现是：',
-      options: ['赚得最多', '不输，但赚得少于针对性剥削策略', '会输给弱对手', '和剥削策略完全一样'],
-      correctIndex: 1,
+      options: ['不输，但赚得少于针对性剥削策略', '赚得最多', '会输给弱对手', '和剥削策略完全一样'],
+      correctIndex: 0,
       explanation: '均衡保证期望不低于博弈值（保底），但不主动利用对手错误；针对弱点的剥削策略能榨取更多——代价是自己也打开漏洞。',
     },
     {
       id: 't5-game-theory-q3',
       question: '均衡策略必须包含随机（混合）成分的原因是：',
-      options: ['让游戏更刺激', '确定性策略会被观察并反制，混合让对手的猜测无利可图', '规则要求', '掩饰自己的紧张'],
-      correctIndex: 1,
+      options: ['让游戏更刺激', '规则要求', '确定性策略会被观察并反制，混合让对手的猜测无利可图', '掩饰自己的紧张'],
+      correctIndex: 2,
       explanation: '同一局面永远同一动作的策略可被破译。混合策略使对手无论押哪边期望都相同——无从下手。',
     },
     {
@@ -35,8 +35,8 @@ export const QUIZ_BANK: Record<string, TheoryQuizQuestion[]> = {
     {
       id: 't5-game-theory-q5',
       question: '玩具博弈中你按 1/2 概率混合"写 1/写 2"，其效果是：',
-      options: ['让对手更困惑', '对手无论猜哪边期望都相同，你的收益被锁定为博弈值', '随机必然公平', '让对手更容易赢'],
-      correctIndex: 1,
+      options: ['对手无论猜哪边期望都相同，你的收益被锁定为博弈值', '让对手更困惑', '随机必然公平', '让对手更容易赢'],
+      correctIndex: 0,
       explanation: '混合使对手各选择的期望相等后，他无法再压低你的收益——这就是极小极大意义上锁定的博弈值。扑克求解器的混合频率同理。',
     },
     {
@@ -49,8 +49,8 @@ export const QUIZ_BANK: Record<string, TheoryQuizQuestion[]> = {
     {
       id: 't5-game-theory-q7',
       question: '扑克策略必须包含随机成分（混合），根本原因是：',
-      options: ['确定性策略会被对手破译并针对性剥削', '随机能让牌运变好', '规则要求按频率行动', '随机可以降低方差'],
-      correctIndex: 0,
+      options: ['随机可以降低方差', '随机能让牌运变好', '规则要求按频率行动', '确定性策略会被对手破译并针对性剥削'],
+      correctIndex: 3,
       explanation: '固定策略在足够样本下会被对手读出并反制；按频率混合让对手无法从动作反推牌力，从而维持不可剥削性。',
     },
     {
@@ -72,15 +72,15 @@ export const QUIZ_BANK: Record<string, TheoryQuizQuestion[]> = {
     {
       id: 't5-gto-concept-q2',
       question: '为什么下注尺度越大，均衡策略允许携带的诈唬越多？',
-      options: ['大注更吓人', '对手跟注所需胜率更高，无差别点对应的诈唬占比随之上升', '大注亏得起', '这是错的，诈唬应该用小注'],
-      correctIndex: 1,
+      options: ['对手跟注所需胜率更高，无差别点对应的诈唬占比随之上升', '大注更吓人', '大注亏得起', '这是错的，诈唬应该用小注'],
+      correctIndex: 0,
       explanation: 'b/(1+2b) 随 b 单调上升：尺度越大对手跟注价格越差，你的范围可以容纳越高的诈唬密度而仍让他无差别。',
     },
     {
       id: 't5-gto-concept-q3',
       question: '"你只用坚果下大注、从不诈唬"的可被剥削之处是：',
-      options: ['对手对你的大注全部弃牌即可', '对手对你的大注全部跟注即可', '无法被剥削，这样最稳', '对手会每次反加你'],
-      correctIndex: 0,
+      options: ['无法被剥削，这样最稳', '对手对你的大注全部跟注即可', '对手对你的大注全部弃牌即可', '对手会每次反加你'],
+      correctIndex: 2,
       explanation: '没有诈唬的下注范围意味着对手弃掉除坚果外的一切都不亏——你的价值牌再也收不到跟注，强牌 EV 大幅缩水。',
     },
     {
@@ -93,22 +93,22 @@ export const QUIZ_BANK: Record<string, TheoryQuizQuestion[]> = {
     {
       id: 't5-gto-concept-q5',
       question: '半池下注的均衡诈唬占比是（公式 f = b/(1+2b)）：',
-      options: ['33%', '25%', '50%', '20%'],
-      correctIndex: 1,
+      options: ['25%', '33%', '50%', '20%'],
+      correctIndex: 0,
       explanation: 'b=0.5 → f = 0.5/2 = 25%，价值:诈唬 = 3:1。它恰等于对手跟注所需胜率，双方无差别。',
     },
     {
       id: 't5-gto-concept-q6',
-      question: '满池下注的均衡价值:诈唬比约为：',
-      options: ['1:1', '3:1', '2:1', '1:2'],
+      question: '三分之二池下注的均衡价值:诈唬比约为：',
+      options: ['3:1', '2:1', '5:2', '2:3'],
       correctIndex: 2,
-      explanation: '满池下注时诈唬占比 y = b/(1+2b) = 1/3，因此价值:诈唬 = 2:1。尺度越大，允许的诈唬占比越高。',
+      explanation: '三分之二池时诈唬占比 y = b/(1+2b) = (2/3) ÷ (7/3) = 2/7，价值:诈唬 = 5/2 = 5:2。价值与诈唬之比随尺度增大而上升（半池 3:1、三分之二池 5:2、满池 2:1）。',
     },
     {
       id: 't5-gto-concept-q7',
       question: 'GTO 在实战中的正确定位是：',
-      options: ['衡量一切偏离的基准，而不是必须照抄的答案', '唯一正确的打法，任何偏离都是错误', '只适用于高额桌', '等同于打得紧'],
-      correctIndex: 0,
+      options: ['等同于打得紧', '唯一正确的打法，任何偏离都是错误', '只适用于高额桌', '衡量一切偏离的基准，而不是必须照抄的答案'],
+      correctIndex: 3,
       explanation: 'GTO 提供不可剥削的基线，实战价值在于知道偏离的方向与幅度；面对有明确漏洞的对手，照抄均衡往往不是最高 EV。',
     },
     {
@@ -130,15 +130,15 @@ export const QUIZ_BANK: Record<string, TheoryQuizQuestion[]> = {
     {
       id: 't5-mdf-alpha-q2',
       question: 'Alpha（α）表示的是：',
-      options: ['价值下注的最小频率', '纯诈唬保本所需的对手最低弃牌率', '跟注所需的最低胜率', '加注的最小尺度'],
-      correctIndex: 1,
+      options: ['纯诈唬保本所需的对手最低弃牌率', '价值下注的最小频率', '跟注所需的最低胜率', '加注的最小尺度'],
+      correctIndex: 0,
       explanation: 'α = b/(1+b)，是诈唬的盈亏平衡弃牌率，与 MDF 互补（α = 1−MDF）。',
     },
     {
       id: 't5-mdf-alpha-q3',
       question: '你面对满池下注实际只防守 30%（MDF 应为 50%）。对手的正确剥削是：',
-      options: ['只用坚果下注', '提高任意两张牌的诈唬频率', '降低下注尺度', '不再下注'],
-      correctIndex: 1,
+      options: ['只用坚果下注', '降低下注尺度', '提高任意两张牌的诈唬频率', '不再下注'],
+      correctIndex: 2,
       explanation: '弃牌率 70% 远超满池诈唬保本所需的 50%，对手用任意两张牌下注都自动盈利——他应该疯狂增加诈唬。',
     },
     {
@@ -158,15 +158,15 @@ export const QUIZ_BANK: Record<string, TheoryQuizQuestion[]> = {
     {
       id: 't5-mdf-alpha-q6',
       question: '面对 1/3 池下注，防守方的最低防御频率（MDF）约为：',
-      options: ['50%', '67%', '75%', '80%'],
-      correctIndex: 2,
+      options: ['75%', '67%', '50%', '80%'],
+      correctIndex: 0,
       explanation: 'MDF = 1 ÷ (1+b)，b=1/3 时为 1 ÷ (4/3) = 75%。1/3 池的 Alpha 是 25%，两者互补。',
     },
     {
       id: 't5-mdf-alpha-q7',
       question: '1/3 池下注的 Alpha（诈唬保本弃牌率）是：',
-      options: ['25%', '20%', '33%', '40%'],
-      correctIndex: 0,
+      options: ['40%', '20%', '33%', '25%'],
+      correctIndex: 3,
       explanation: 'Alpha = b ÷ (1+b) = (1/3) ÷ (4/3) = 25%。20% 是跟注方所需权益，不是进攻方需要的弃牌率。',
     },
     {
@@ -195,8 +195,8 @@ export const QUIZ_BANK: Record<string, TheoryQuizQuestion[]> = {
     {
       id: 't5-mixed-strategy-q3',
       question: '节点锁定（Node Locking）的用途是：',
-      options: ['锁定自己的策略防止手抖', '把对手策略固定为观察到的真实倾向，求出最大剥削应对', '防止求解器崩溃', '锁定翻前范围'],
-      correctIndex: 1,
+      options: ['把对手策略固定为观察到的真实倾向，求出最大剥削应对', '锁定自己的策略防止手抖', '防止求解器崩溃', '锁定翻前范围'],
+      correctIndex: 0,
       explanation: '节点锁定把"对手实际怎么打"输入求解器，输出对该偏差的最优收割方案——是均衡工具通向剥削的桥梁。',
     },
     {
@@ -209,15 +209,15 @@ export const QUIZ_BANK: Record<string, TheoryQuizQuestion[]> = {
     {
       id: 't5-mixed-strategy-q5',
       question: '节点锁定最关键的执行纪律是：',
-      options: ['锁定频率设得越高越好', '锁定的对手倾向必须来自足够样本的真实观察，并定期复核', '锁定一次永久有效', '锁定只能用于翻前范围'],
-      correctIndex: 1,
+      options: ['锁定的对手倾向必须来自足够样本的真实观察，并定期复核', '锁定频率设得越高越好', '锁定一次永久有效', '锁定只能用于翻前范围'],
+      correctIndex: 0,
       explanation: '把想象中的漏洞锁进求解器会得到"纸上的剥削"；真实偏差需要 HUD 样本支撑并随对手调整复核——这是节点锁定与自欺的分界线。',
     },
     {
       id: 't5-mixed-strategy-q6',
       question: '一手牌被混合分配到多个动作的充要条件是：',
-      options: ['各动作的期望值完全相等', '这手牌一定很强', '这手牌一定很弱', '对手从不加注'],
-      correctIndex: 0,
+      options: ['这手牌一定很弱', '这手牌一定很强', '各动作的期望值完全相等', '对手从不加注'],
+      correctIndex: 2,
       explanation: '无差别原则：只有当各动作 EV 相等时，按任意频率混合才不损失期望，同时让对手无法反推。EV 不等时应该纯用最高 EV 的动作。',
     },
     {
@@ -246,15 +246,15 @@ export const QUIZ_BANK: Record<string, TheoryQuizQuestion[]> = {
     {
       id: 't5-multiway-frequency-q2',
       question: '把尺度从半池放大到满池，能否让进多人池的诈唬重新盈利？',
-      options: ['能，尺度越大弃牌率越高', '不能：满池下两名各弃 50% 的对手，全弃 25% 且每手被拦损失翻倍，EV 反而更差', '不能，因为底池赔率会随着人数摊薄', '能，只要对手之一偏紧'],
-      correctIndex: 1,
+      options: ['不能：满池下两名各弃 50% 的对手，全弃 25% 且每手被拦损失翻倍，EV 反而更差', '能，尺度越大弃牌率越高', '不能，因为底池赔率会随着人数摊薄', '能，只要对手之一偏紧'],
+      correctIndex: 0,
       explanation: 'EV = 0.25×100 − 0.75×100 = −50，比半池进两人的 −33.3 更差：放大尺度同时抬高了被拦时的损失与对手的弃牌率，而全弃率仍受乘积压制。选项一忽略了防守频率随尺度上升；选项三把"跟注者获得的赔率"当成决定因素，但真正决定盈亏的是全弃率与风险的比值；选项四把"个别对手偏紧"当成了尺度能解决的结构性问题。',
     },
     {
       id: 't5-multiway-frequency-q3',
       question: '半池下注面对两名防守者时，每人所需的最低防守频率约为：',
-      options: ['约 33.4%', '约 37.5%', '约 42.3%', '约 66.7%'],
-      correctIndex: 2,
+      options: ['约 33.4%', '约 37.5%', '约 66.7%', '约 42.3%'],
+      correctIndex: 3,
       explanation: 'd = 1 − α^(1/2) = 1 − (1/3)^(1/2) = 42.3%。33.4% 正是"66.7% ÷ 2"这个常见错算；66.7% 是单挑义务（人人如此防守会让诈唬几乎无望）；37.5% 属于无来源的中间值。',
     },
     {
@@ -267,8 +267,8 @@ export const QUIZ_BANK: Record<string, TheoryQuizQuestion[]> = {
     {
       id: 't5-multiway-frequency-q5',
       question: '同一条乘积律对价值下注的含义是：',
-      options: ['价值下注也应该随人数减少，因为底池更难赢', '价值下注更值得打：至少一人继续的概率（半池两人各按单挑 MDF 防守时 88.9%）高于单挑时的 66.7%', '价值下注应改为过牌，让对手先行动', '与诈唬相同，也随人数指数减值'],
-      correctIndex: 1,
+      options: ['价值下注更值得打：至少一人继续的概率（半池两人各按单挑 MDF 防守时 88.9%）高于单挑时的 66.7%', '价值下注也应该随人数减少，因为底池更难赢', '价值下注应改为过牌，让对手先行动', '与诈唬相同，也随人数指数减值'],
+      correctIndex: 0,
       explanation: '诈唬要的是"全部弃牌"（概率被乘方压小：11.1%），价值要的是"至少一人继续"（概率被乘方推高：1 − (1/3)² = 88.9%），这是同一式子的两侧。选项一与选项四把两侧混为一谈，忽略了被跟注对价值下注是收益而非损失；选项三的过牌主动放弃了多人池里更高的被跟注概率，等于把价值牌当诈唬来打。',
     },
     {
@@ -280,17 +280,17 @@ export const QUIZ_BANK: Record<string, TheoryQuizQuestion[]> = {
     },
     {
       id: 't5-multiway-frequency-q7',
-      question: '半池下注、α=1/3、两名防守者时，责任分摊后每人的最低防守频率约为：',
-      options: ['33.3%', '66.7%', '42.3%', '30.7%'],
-      correctIndex: 2,
-      explanation: 'd = 1 − α^(1/n) = 1 − (1/3)^(1/2) ≈ 42.3%。把 MDF 除以人数得到 33.4%，是系统性欠防。',
+      question: '满池下注、α=1/2、两名防守者时，责任分摊后每人的最低防守频率约为：',
+      options: ['约 25%', '约 70.7%', '约 50%', '约 29.3%'],
+      correctIndex: 3,
+      explanation: 'd = 1 − α^(1/n) = 1 − (1/2)^(1/2) = 1 − 0.707 ≈ 29.3%。验证：两人各弃 70.7%，全弃率 0.707² = 0.5 = α，正好保本；50% 是单挑 MDF，25% 是把 MDF 除以人数（50% ÷ 2），属系统性欠防。',
     },
     {
       id: 't5-multiway-frequency-q8',
-      question: '放大下注尺度能否挽救进多人池的诈唬？',
-      options: ['能，弃牌率会线性上升', '能，因为底池更大', '不能，因为对手范围更强', '不能，全弃率按乘积下降，EV 反而更差'],
-      correctIndex: 3,
-      explanation: '多人池的全弃率是各防守者弃牌率的乘积，放大尺度提高单人所需要的弃牌率，却仍要穿过多个检查点。满池进两人的 EV 是 −50，比半池更差。',
+      question: '半池下注面对三名各以 1/3 弃牌率防守的对手时，全弃率约为：',
+      options: ['约 3.7%', '约 11.1%', '约 25%', '约 33.3%'],
+      correctIndex: 0,
+      explanation: '三人全弃率 = (1/3)³ = 1/27 ≈ 3.7%；若只有两名防守者才是 (1/3)² ≈ 11.1%。每多一个检查点就再乘一次 1/3，诈唬迅速塌方——这正是进多人池的纯诈唬必须大幅收缩的原因。',
     },
   ],
 };

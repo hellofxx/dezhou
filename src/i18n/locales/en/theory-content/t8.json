@@ -80,8 +80,8 @@
     "t8-tilt-q2": {
       "question": "The shared cognitive fuse of almost all Tilt types is:",
       "options": [
-        "The opponent is too strong",
         "Mistaking variance (normal fluctuation) for injustice",
+        "The opponent is too strong",
         "Too few chips",
         "Playing too long"
       ],
@@ -91,8 +91,8 @@
       "question": "After AA gets outdrawn, you raise K4o from UTG the next hand. This is most likely:",
       "options": [
         "Reasonable image exploitation",
-        "A Tilt symptom: the goal drifted from +EV decisions to \"win it back now\"",
         "An advanced balancing strategy",
+        "A Tilt symptom: the goal drifted from +EV decisions to \"win it back now\"",
         "Normal range expansion"
       ],
       "explanation": "The decision basis shifting from math to emotion (revenge/can't-lose) is the hallmark of Tilt. Recognizing this kind of behavioral drift is exactly what the precursor checklist does."
@@ -110,8 +110,8 @@
     "t8-tilt-q5": {
       "question": "A player, after a Bad Beat, starts playing any two suited cards and frequently raising to \"teach the opponent a lesson\". This is:",
       "options": [
-        "Bad-luck Tilt; only better luck can fix it",
         "Injustice/Revenge Tilt combined: the goal drifts from +EV to retribution",
+        "Bad-luck Tilt; only better luck can fix it",
         "Despair Tilt; he should keep playing",
         "Normal range expansion"
       ],
@@ -130,8 +130,8 @@
     "t8-session-q2": {
       "question": "The true function of a stop-loss line (like stopping after losing 2-3 buy-ins) is:",
       "options": [
-        "Changing mathematical expectation",
         "Forcing an exit before Tilt and decision-quality collapse (a state stop-loss)",
+        "Changing mathematical expectation",
         "Protecting luck",
         "No function at all"
       ],
@@ -141,8 +141,8 @@
       "question": "The correct basis for deciding whether to keep playing or leave is:",
       "options": [
         "Today's profit or loss",
-        "Table quality and your own state",
         "Whether half the time has passed",
+        "Table quality and your own state",
         "Whether you've recovered losses"
       ],
       "explanation": "Extend when fish are present and state is good (even if you're winning a lot); leave when state drops a tier (even if you're winning). Profit/loss is variance on display, not a stay/leave basis."
@@ -160,8 +160,8 @@
     "t8-session-q5": {
       "question": "You're up 3 buy-ins, but all the fish at the table have left and only tight-aggressive regulars remain. You should:",
       "options": [
-        "Keep playing; leaving while winning is a waste",
         "Move to a softer table or finish — the table-quality change altered EV",
+        "Keep playing; leaving while winning is a waste",
         "Size up against the regulars",
         "Wait for fish to return"
       ],
@@ -170,8 +170,8 @@
     "t8-bankroll-psych-q1": {
       "question": "Besides preventing bankruptcy, the equally critical second function of bankroll management is:",
       "options": [
-        "Maximizing returns",
         "Making single win/loss \"not hurt\", so you can execute correct high-variance decisions",
+        "Maximizing returns",
         "Tax convenience",
         "Improving poker skill"
       ],
@@ -181,8 +181,8 @@
       "question": "The typical behavioral signature of Scared Money is:",
       "options": [
         "Bluffing too frequently",
-        "Systematically abandoning thin edges: not calling what you should call, not bluffing what you should bluff",
         "Bet sizes too large",
+        "Systematically abandoning thin edges: not calling what you should call, not bluffing what you should bluff",
         "Playing too loose"
       ],
       "explanation": "Loss aversion makes correct \"might lose\" decisions get avoided — the accumulated abandonment of thin edges is enough to turn a winner into a loser."
@@ -191,9 +191,9 @@
       "question": "A healthy \"take a shot\" is:",
       "options": [
         "Keep playing higher stakes while it feels good",
-        "Set an explicit budget (like 3 buy-ins), drop back immediately when gone, no re-buy",
+        "Borrow money to climb stakes",
         "Never return once you've won",
-        "Borrow money to climb stakes"
+        "Set an explicit budget (like 3 buy-ins), drop back immediately when gone, no re-buy"
       ],
       "explanation": "Budgeted attempts keep the variance of moving up inside your bankroll structure; \"re-buy after losing\" is the bankroll version of can't-lose Tilt."
     },
@@ -210,8 +210,8 @@
     "t8-bankroll-psych-q5": {
       "question": "The correct understanding of Kelly's criterion and poker bankroll management is:",
       "options": [
-        "Always bet full Kelly",
         "Kelly provides the mathematical ceiling; in practice use half-Kelly or more conservative, and psychological tolerance provides the floor",
+        "Always bet full Kelly",
         "Kelly only applies off the table",
         "Kelly is outdated and useless"
       ],
@@ -230,8 +230,8 @@
     "t8-mindset-q2": {
       "question": "\"I've already put 200 in the pot; folding wastes it\" commits:",
       "options": [
-        "Confirmation bias",
         "The sunk-cost fallacy: invested chips aren't yours; only current odds matter",
+        "Confirmation bias",
         "Availability bias",
         "No error — with that much invested you should call"
       ],
@@ -241,8 +241,8 @@
       "question": "After correctly bluff-catching and running into the nuts, the probability-thinking review conclusion is:",
       "options": [
         "Never bluff-catch again",
-        "Check whether the frequency judgment was justified; if yes, the decision was correct and just landed in the low-probability branch",
         "My hand-reading skill is poor",
+        "Check whether the frequency judgment was justified; if yes, the decision was correct and just landed in the low-probability branch",
         "This opponent can't be bluffed"
       ],
       "explanation": "Decouple decision from result: with a 40% bluff frequency the call is correct, and losing 60% of the time is part of the expectation."
@@ -260,8 +260,8 @@
     "t8-mindset-q5": {
       "question": "After the showdown you write \"I knew he had AA; I shouldn't have called\". This most likely reflects:",
       "options": [
-        "Precise hand reading",
         "Hindsight bias: using the showdown result to rewrite the information state at decision time",
+        "Precise hand reading",
         "Reasonable review summary",
         "Normal confirmation bias"
       ],
@@ -280,10 +280,10 @@
     "t8-tilt-q7": {
       "question": "The shared cognitive error behind most tilt episodes is:",
       "options": [
-        "treating variance as injustice",
+        "overusing mixed strategy",
         "overestimating opponent hands",
         "undervaluing pot odds",
-        "overusing mixed strategy"
+        "treating variance as injustice"
       ],
       "explanation": "A bad beat is statistical noise, but players who have not accepted variance read it as injustice. Restating results in variance language is the first step to defusing tilt."
     },
@@ -300,9 +300,9 @@
     "t8-session-q6": {
       "question": "The correct way to compute session EV is:",
       "options": [
-        "sum each state's hourly rate times its duration",
-        "A-Game rate times total hours",
         "record the day's win or loss directly",
+        "A-Game rate times total hours",
+        "sum each state's hourly rate times its duration",
         "average across opponent count"
       ],
       "explanation": "State is a resource: A-Game, fatigue and tilt have different hourly rates. Session EV = sum(state rate × duration); using the A-Game rate overestimates every session."
@@ -312,8 +312,8 @@
       "options": [
         "whether you are up on the day",
         "whether you just lost a big pot",
-        "table quality and current state, not daily profit",
-        "whether a fixed number of hours has passed"
+        "whether a fixed number of hours has passed",
+        "table quality and current state, not daily profit"
       ],
       "explanation": "Daily profit is a result and cannot guide staying. Leave when table quality or your state degrades; staying because you have not won it back is the doorway to tilt."
     },
@@ -330,9 +330,9 @@
     "t8-bankroll-psych-q6": {
       "question": "The common cash-game bankroll standard is:",
       "options": [
-        "20-40 buy-ins",
-        "5 buy-ins",
         "100+ buy-ins",
+        "5 buy-ins",
+        "20-40 buy-ins",
         "no upper limit needed"
       ],
       "explanation": "Cash games usually require 20-40 buy-ins and tournaments 100+. The bankroll must absorb normal downswings, or scared money distorts decisions."
@@ -342,8 +342,8 @@
       "options": [
         "5%",
         "20%",
-        "10%",
-        "1%"
+        "1%",
+        "10%"
       ],
       "explanation": "f* = (bp − q)/b = (1×0.55 − 0.45)/1 = 0.10, or 10%; practical play usually uses half Kelly (5%) to reduce variance."
     },
@@ -360,9 +360,9 @@
     "t8-mindset-q6": {
       "question": "Annie Duke's decoupling of decisions from results says:",
       "options": [
-        "judge a decision only with information available at the time",
-        "a winning decision is a good decision",
         "a losing decision must be changed",
+        "a winning decision is a good decision",
+        "judge a decision only with information available at the time",
         "review only hands you won"
       ],
       "explanation": "Result = decision + variance. A decision can only be judged with the information available then; results calibrate probability estimates but never judge decisions."
@@ -372,8 +372,8 @@
       "options": [
         "resulting",
         "confirmation bias",
-        "hindsight bias",
-        "sunk cost"
+        "sunk cost",
+        "hindsight bias"
       ],
       "explanation": "Hindsight bias overestimates how accurately you predicted before knowing the result. It corrupts review by making the process look better than it was."
     },

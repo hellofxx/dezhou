@@ -7,22 +7,22 @@ export const QUIZ_BANK: Record<string, TheoryQuizQuestion[]> = {
     {
       id: 't7-stats-q1',
       question: 'VPIP 与 PFR 差值很大（如 40/8）通常意味着：',
-      options: ['训练有素的激进玩家', '大量被动平跟入池的松弱玩家', '只玩大对子的紧手', '数据无意义'],
-      correctIndex: 1,
+      options: ['大量被动平跟入池的松弱玩家', '训练有素的激进玩家', '只玩大对子的紧手', '数据无意义'],
+      correctIndex: 0,
       explanation: '差值 = 平跟频率。进池多而加注少是松弱被动的典型指纹；职业玩家的两值通常接近（如 24/20）。',
     },
     {
       id: 't7-stats-q2',
       question: 'AF（Aggression Factor）的计算方式是：',
-      options: ['(下注+加注) ÷ 跟注', '加注 ÷ 弃牌', '下注总额 ÷ 底池', '翻前加注 ÷ 翻后加注'],
-      correctIndex: 0,
+      options: ['下注总额 ÷ 底池', '加注 ÷ 弃牌', '(下注+加注) ÷ 跟注', '翻前加注 ÷ 翻后加注'],
+      correctIndex: 2,
       explanation: 'AF = (Bet+Raise)/Call，度量翻后主动与被动动作之比。<1.5 被动，>4 高压。',
     },
     {
       id: 't7-stats-q3',
       question: 'WTSD 高达 38% 的对手，正确的应对是：',
-      options: ['增加诈唬频率', '停止诈唬，加大加宽价值下注', '避免和他进池', '只打坚果'],
-      correctIndex: 1,
+      options: ['增加诈唬频率', '只打坚果', '避免和他进池', '停止诈唬，加大加宽价值下注'],
+      correctIndex: 3,
       explanation: '什么都跟到摊牌的玩家：诈唬是纯烧钱，而每一条街的薄价值都能收到——朝"多价值零诈唬"方向做最大剥削。',
     },
     {
@@ -65,22 +65,22 @@ export const QUIZ_BANK: Record<string, TheoryQuizQuestion[]> = {
     {
       id: 't7-player-types-q1',
       question: '四象限分类的两个坐标轴是：',
-      options: ['筹码量与年龄', '松紧（VPIP）与主被动（PFR/AF）', '胜率与手数', '线上与线下'],
-      correctIndex: 1,
+      options: ['松紧（VPIP）与主被动（PFR/AF）', '筹码量与年龄', '胜率与手数', '线上与线下'],
+      correctIndex: 0,
       explanation: '进池宽度（松/紧）叉乘行动风格（凶/弱）生成 TAG/LAG/NIT/跟注站四类，每类有独立的漏洞清单。',
     },
     {
       id: 't7-player-types-q2',
       question: '对 NIT（岩石）型玩家的标准方案是：',
-      options: ['翻前频繁偷盲，他反击时果断撤退', '和他打大底池', '从不偷他的盲注', '对他多诈唬大注'],
-      correctIndex: 0,
+      options: ['从不偷他的盲注', '和他打大底池', '翻前频繁偷盲，他反击时果断撤退', '对他多诈唬大注'],
+      correctIndex: 2,
       explanation: 'NIT 弃牌率极高——偷盲是稳定利润；而他主动进池/反击时范围极强，边缘牌撤退不纠缠。',
     },
     {
       id: 't7-player-types-q3',
       question: '面对 LAG 的持续压力，正确的调整是：',
-      options: ['用更宽的范围反击每一次下注', '收紧进池范围，但用强牌让他替你打满底池', '完全避开他', '学他一样乱打'],
-      correctIndex: 1,
+      options: ['用更宽的范围反击每一次下注', '学他一样乱打', '完全避开他', '收紧进池范围，但用强牌让他替你打满底池'],
+      correctIndex: 3,
       explanation: '对 LAG：入场标准提高（范围硬度），但入场后拒绝被推走——他的高诈唬频率会自动为你的强牌买单。',
     },
     {
@@ -130,15 +130,15 @@ export const QUIZ_BANK: Record<string, TheoryQuizQuestion[]> = {
     {
       id: 't7-hand-reading-q2',
       question: '"过牌也是信息"的含义是：',
-      options: ['过牌代表放弃', '过牌同样剔除了"通常会下注的牌"，砍掉范围上限', '过牌没有任何含义', '过牌一定是陷阱'],
-      correctIndex: 1,
+      options: ['过牌同样剔除了"通常会下注的牌"，砍掉范围上限', '过牌代表放弃', '过牌没有任何含义', '过牌一定是陷阱'],
+      correctIndex: 0,
       explanation: '逻辑一致的玩家强牌大多会下注；他的过牌因此剔除了多数强价值——这常是薄价值与诈唬的进攻窗口。',
     },
     {
       id: 't7-hand-reading-q3',
       question: '物理 Tell 的正确使用方式是：',
-      options: ['作为主要决策依据', '仅在范围分析接近平衡时作最后一票，不推翻数学', '完全忽略', '只相信眼神'],
-      correctIndex: 1,
+      options: ['作为主要决策依据', '只相信眼神', '完全忽略', '仅在范围分析接近平衡时作最后一票，不推翻数学'],
+      correctIndex: 3,
       explanation: 'Tell 有噪声、可被伪装；范围与组合计数是硬信息。Tell 的正确定位是临界决策的辅助权重。',
     },
     {
@@ -188,15 +188,15 @@ export const QUIZ_BANK: Record<string, TheoryQuizQuestion[]> = {
     {
       id: 't7-exploit-q2',
       question: '剥削力度应该与什么成反比？',
-      options: ['底池大小', '对手的观察与适应能力', '自己的筹码量', '牌桌人数'],
-      correctIndex: 1,
+      options: ['底池大小', '自己的筹码量', '对手的观察与适应能力', '牌桌人数'],
+      correctIndex: 2,
       explanation: '不会适应的对手可用最大剥削；会反击的强手只做小幅偏离并保留回位能力——因为你的偏离同样打开了自己的漏洞。',
     },
     {
       id: 't7-exploit-q3',
       question: '完整的剥削循环是：',
-      options: ['发现漏洞后永久执行同一偏离', '观察建档 → 定向偏离 → 监控适应 → 回撤或再反制', '每手牌换一种打法', '只在河牌做剥削'],
-      correctIndex: 1,
+      options: ['发现漏洞后永久执行同一偏离', '只在河牌做剥削', '每手牌换一种打法', '观察建档 → 定向偏离 → 监控适应 → 回撤或再反制'],
+      correctIndex: 3,
       explanation: '剥削是军备竞赛：对手会适应，你的偏离需要随之演化。静态的剥削策略终将反被收割。',
     },
     {
@@ -216,8 +216,8 @@ export const QUIZ_BANK: Record<string, TheoryQuizQuestion[]> = {
     {
       id: 't7-exploit-q6',
       question: '面对一个不会反击的弱对手，剥削幅度应当：',
-      options: ['直接采用最大剥削', '只做最小偏离', '保持均衡不变', '完全随机'],
-      correctIndex: 0,
+      options: ['保持均衡不变', '只做最小偏离', '直接采用最大剥削', '完全随机'],
+      correctIndex: 2,
       explanation: '剥削力度与对手的适应能力成反比。不会反击的对手不会惩罚你的偏离，最大剥削（如对跟注站完全停止诈唬）收益最高。',
     },
     {

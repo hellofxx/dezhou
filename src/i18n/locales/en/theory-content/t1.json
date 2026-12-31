@@ -11,7 +11,7 @@
       "These three numbers (6 / 4 / 12) are the atomic units of range analysis. For example, \"the opponent's 3-bet range has AA, KK, and AKs\" means 6+6+4 = 16 combos. All later range theory (T4) builds on this counting.",
       "Common Starting-Hand Probabilities",
       "Probability of any pocket pair = 78/1326 ≈ 5.9% (about once every 17 hands); of AA = 6/1326 ≈ 0.45% (about once every 221 hands); of AK (including suited) = 16/1326 ≈ 1.2%; of any suited hand ≈ 23.5%.",
-      "Example: You've been at a 6-max table for two hours without a big pair. Is that normal? The probability of QQ+ is 18/1326 ≈ 1.36%, about once every 74 hands. Live play deals about 25-30 hands/hour, so ~55 hands in two hours without QQ+ is entirely within normal variance. Understanding base probabilities prevents you from widening your range due to a \"card drought\".",
+      "Example: you've sat at a 6-max table for two hours without getting a big pair. Is that normal? Set the baseline first: 6-max means a six-handed table, with seats in order UTG (under the gun), HJ (hijack), CO (cutoff), BTN (button), SB (small blind), BB (big blind); the preflop action order is UTG→HJ→CO→BTN→SB→BB, and on every postflop street it is SB→BB→UTG→HJ→CO→BTN; the standard baseline of this course is 100bb effective stacks with no ante (for a fuller treatment see the supplementary chapter \"6-max Seats and Action Order\"). The probability of being dealt QQ+ is 18/1326 ≈ 1.36%, about once every 74 hands. Live play deals about 25-30 hands/hour, so ~55 hands in two hours without QQ+ is entirely within normal variance. Understanding base probabilities prevents you from widening your range due to a \"card drought\".",
       "Example 2 (flop counting): You hold a lone A♠ overcard. The flop deals 3 cards from the remaining 51. The probability at least one A appears = 1 − C(48,3)/C(51,3) = 1 − 17296/20825 ≈ 17%. The difficulty isn't the math but recognizing that \"at least one\" requires 1 minus the complement event — missing the complement is the most common combinatorics pitfall.",
       "Example 3 (range weighting): An opponent's 3-bet range is marked {AA, KK, QQ, AKs} = 6+6+6+4 = 22 combos. Pocket pairs account for 18 combos (~82%) while AKs is only 4 — \"his range is all AK\" is often an illusion; the real weight is on pairs. Price ranges by combo count, not class count, so you don't overestimate his air.",
       "Independent Events and Conditional Probability",
@@ -39,7 +39,7 @@
     "t1-variance": [
       "Separating Expected Value from Actual Results",
       "An 80% favorite shove loses on average once every five times. Variance measures how actual results fluctuate around the expected value. Poker's cruelty: in the short term, luck affects results far more than skill; but over the long term, skill is the only determinant. Both facts hold simultaneously.",
-      "You can't control the result of a single hand — only decision quality. Always evaluate yourself by the decision process (EV), never by a single result.",
+      "You can't control the result of a single hand — only decision quality. Always judge how well you played by decision quality and whether the long-run expectation is positive, never by a single result.",
       "Sample Size: How Big Is \"Long Run\"",
       "For cash games, a winner at 5bb/100 hands typically has a standard deviation of 80-100bb/100. This means even long-term winners have a real chance of losing in a 10,000-hand sample; reliably overcoming variance usually needs 50,000-100,000+ hands. A live player may not reach 30,000 hands in a year — that's why \"I won last month\" says almost nothing.",
       "Result = expected value (skill) + fluctuation (luck)\nFluctuation's impact ∝ 1/√sample: expanding the sample 100x shrinks luck's relative impact to 1/10",
@@ -48,7 +48,7 @@
       "Example 3 (using standard deviation to judge samples): You tracked 1000 hands, averaging +5bb/100 with σ=90bb/100. \"Profitable over 10,000 hands\" doesn't prove you played right: 10,000 hands = 100 hundred-hand samples, cumulative σ = 90×√100 = 900bb, while expected profit is only 500bb — the cumulative standard deviation (900bb) exceeds expected profit (500bb), meaning over 10,000 hands luck can still completely overwhelm skill.",
       "Example: AA shoving into KK wins ~81%. Losing three in a row is 0.19³ ≈ 0.7% — but if you play this spot 200 times a year, the chance of a \"lost three in a row\" window exceeds 60%. Rare events almost inevitably occur over enough trials; that doesn't mean you misplayed.",
       "The Practical Meaning of Variance",
-      "Understanding variance yields three practical principles: (1) Bankroll management — your bankroll must absorb normal downswings (a common cash standard is 20-40 buy-ins); (2) Emotional control — attributing bad results to variance rather than self-doubt is the first defense against tilt (see T8); (3) Review standards — ask \"was this decision +EV\" in review, not \"did this hand win\".",
+      "Understanding variance yields three practical principles: (1) Bankroll management — your bankroll must absorb normal downswings (a common cash standard is 20-40 buy-ins); (2) Emotional control — attributing bad results to variance rather than self-doubt is the first defense against tilt (see T8); (3) Review standards — in review ask \"is the long-run expectation of this decision positive\", not \"did this hand win\".",
       "A downswing isn't abnormal — it's a mathematical certainty. Every long-term winner's bankroll curve contains multiple multi-week down stretches. The difference: winners maintain decision quality during drawdowns; losers collapse.",
       "Keep a \"decision log\" rather than a \"win/loss log\": record your three hardest decisions each day and your reasoning, then revisit a month later. You'll find progress comes from improved decision quality, and the bankroll curve is just its lagging projection.",
       "From Standard Deviation to Sample Size: Turning Long Run into a Number",
@@ -64,7 +64,7 @@
       "Standard Naming vs Full-Ring Naming",
       "6-max naming is defined by distance to the button: UTG acts first, HJ sits two seats before the button, CO one seat before it, BTN is the button, and SB and BB are the blinds. A full ring (nine players) uses a different coordinate system: after UTG come middle seats such as UTG+1 and MP, then HJ, CO, BTN, SB and BB, and some textbooks subdivide the middle even further. The two systems have different seat counts, so do not map them seat by seat — a full-ring middle seat has no counterpart in 6-max, and forcing the mapping imports the tightness of \"two middle players still to act behind me\" onto a table with only two late seats behind, which systematically makes your opening range too tight. Only two pieces of information transfer: distance to the button and how many players are still behind. Actual widths must be recalibrated against the 6-max benchmark (see the chapter T4 \"6-max Preflop Range Benchmarks\").",
       "Example (the cost of copying a position chart): you own an opening chart written for the full-ring UTG seat and use it from the first seat in 6-max. Three fewer seats mean two things: you are less likely to be re-raised, and fewer players behind must be crossed, so the same marginal hands carry clearly higher EV in 6-max. Copying the full-ring chart is therefore not playing it safe — it actively gives up hands you could open. The label on the seat looks identical; the seat count and the tightness behind it do not.",
-      "Four groups and the direction of width: UTG is early position; HJ is middle; CO and BTN are late; SB and BB are the blinds. Width increases from early to middle to late, because fewer players remain behind and you are more likely to have position postflop. The blinds are the special case: the small blind faces only two players who have yet to act and holds dead money, yet acts first on every postflop street; the big blind has already posted a full blind and only needs to make up the difference, so its defending range can be very wide. Summarising the blinds as \"good position\" leads to the opposite conclusion — the small blind is wide not because its position is good, but because it has to trade aggression for its postflop disadvantage.",
+      "Four groups and the direction of width: UTG is early position; HJ is middle; CO and BTN are late; SB and BB are the blinds. Width increases from early to middle to late, because fewer players remain behind and you are more likely to have position postflop. The two blinds are the special cases: the small blind faces only one player who has yet to act — the big blind — and holds dead money in the pot, yet acts first on every postflop street; the big blind has already posted a full blind and only needs to make up the difference, so its defending range can be very wide. Summarising the blinds as \"good position\" leads to the opposite conclusion — the small blind is wide not because its position is good, but because it has to trade aggression for its postflop disadvantage.",
       "Every 6-max benchmark in this chapter and in this module assumes one explicit scope: 100 big blinds effective, no ante. Change the scope and the ranges must move — with an ante or a forced straddle the pot is naturally larger, both opening and defending get better odds, and participation can widen; with shallower stacks (say 40bb) the postflop room to manoeuvre shrinks, so opening ranges tighten and the all-in versus fold boundary moves up.",
       "Blind cost per hand = 1.5bb ÷ number of seats\n6-max: 1.5 ÷ 6 = 0.25bb per hand\nFull ring: 1.5 ÷ 9 ≈ 0.17bb per hand\nPlayers still to act behind: five behind UTG in 6-max, eight behind UTG at a full ring\nDirection of the conclusion: the same total blind money spread over fewer hands means a higher entry cost per hand; fewer opponents behind means steals succeed more often. Both push the same way, which is why 6-max opens far more frequently than a full ring.",
       "Learn position by distance first and by name second: how many players are behind me preflop, and when do I speak postflop. The name is only a coordinate — widths must be recomputed against the 6-max benchmark, and a full-ring chart cannot be copied seat for seat."
@@ -86,16 +86,16 @@
       "options": [
         "4",
         "6",
-        "12",
-        "16"
+        "16",
+        "12"
       ],
       "explanation": "AK has 4×4=16 total combos, of which 4 are suited; offsuit = 16−4 = 12."
     },
     "t1-combinatorics-q3": {
       "question": "The claim \"I got AA last hand, so my chance of AA this hand drops\":",
       "options": [
-        "True — good hands come in turns",
         "False — every hand is an independent event",
+        "True — good hands come in turns",
         "Depends on the shuffle",
         "Only true online"
       ],
@@ -105,8 +105,8 @@
       "question": "An opponent's range is {AA, KK, AKs}. How many total combos?",
       "options": [
         "12",
-        "16",
         "20",
+        "16",
         "24"
       ],
       "explanation": "AA and KK each have 6 (pocket pair C(4,2)=6), AKs has 4: 6+6+4 = 16."
@@ -115,17 +115,17 @@
       "question": "Why divide by 2 when computing C(52,2)?",
       "options": [
         "Each card can only be used once",
-        "Combinations don't distinguish internal order — A♠K♥ and K♥A♠ are the same hand",
+        "To exclude suit differences",
         "Hole cards must be one red one black",
-        "To exclude suit differences"
+        "Combinations don't distinguish internal order — A♠K♥ and K♥A♠ are the same hand"
       ],
       "explanation": "Picking the 1st of 52 then the 2nd of 51 gives ordered pairs (52×51). But starting hands have no order — each hand is counted 2! = 2 times, hence divide by 2. That's the mathematical meaning of \"combinations are unordered\"."
     },
     "t1-outs-q1": {
       "question": "With an open-ended straight draw on the flop, the hit rate for one card (turn) is about:",
       "options": [
-        "8%",
         "16%",
+        "8%",
         "32%",
         "24%"
       ],
@@ -135,8 +135,8 @@
       "question": "How many Outs does a flush draw have?",
       "options": [
         "13",
-        "9",
         "8",
+        "9",
         "10"
       ],
       "explanation": "Each suit has 13 cards; your hand and the flop show 4, leaving 13−4 = 9."
@@ -144,18 +144,18 @@
     "t1-outs-q3": {
       "question": "When should Outs be discounted?",
       "options": [
-        "When your out also completes a bigger hand for the opponent",
+        "When the opponent has a deeper stack",
         "When the pot is already big",
         "When you're in late position",
-        "When the opponent has a deeper stack"
+        "When your out also completes a bigger hand for the opponent"
       ],
       "explanation": "The core of discounted Outs: if an out completes your straight while also giving the opponent a flush, it isn't a clean Out. Position and stack depth don't affect Outs themselves."
     },
     "t1-outs-q4": {
       "question": "In the Rule of 2 and 4, when does \"×4\" apply?",
       "options": [
-        "Deciding on the flop whether to see one card (turn)",
         "Facing an all-in on the flop — seeing both turn and river at once",
+        "Deciding on the flop whether to see one card (turn)",
         "Computing bluff frequency on the river",
         "Computing starting-hand equity preflop"
       ],
@@ -194,22 +194,22 @@
     "t1-variance-q3": {
       "question": "Expanding the sample 100x, luck's relative impact on results:",
       "options": [
-        "Shrinks to 1/100",
         "Shrinks to 1/10",
+        "Shrinks to 1/100",
         "Unchanged",
         "Shrinks to 1/2"
       ],
       "explanation": "Fluctuation's relative impact is inversely proportional to the square root of the sample: √100 = 10, so it shrinks to 1/10. That's the math behind \"the long run filters out luck\"."
     },
     "t1-variance-q4": {
-      "question": "After understanding variance, the correct review standard is:",
+      "question": "Once you understand variance, the right review standard is:",
       "options": [
-        "Track how much you won each day",
-        "Check whether each key decision's EV is positive",
-        "Only review lost hands",
-        "Keep winning lines, change losing lines"
+        "Count how much money you won each day",
+        "Check whether the long-run expectation of each key decision is positive",
+        "Review only the hands you lost",
+        "Keep the plays that made money and change the plays that lost"
       ],
-      "explanation": "Result = EV + fluctuation. Reviewing by wins/losses treats noise as signal (keeping won-but-wrong lines, discarding lost-but-right lines); only the EV standard filters variance."
+      "explanation": "A single result mixes decision quality and variance together. Reviewing by win/loss turns noise into signal (mistaken plays that happened to win get kept, correct plays that happened to lose get discarded); only the standard \"is the long-run expectation of this key decision positive\" filters out variance (this concept is formally defined and developed in T2)."
     },
     "t1-variance-q5": {
       "question": "The standard deviation of bet results +200, −150, +300, −100, +50 is about:",
@@ -224,10 +224,10 @@
     "t1-sixmax-table-q1": {
       "question": "In a 6-max game, which position acts first after the flop?",
       "options": [
-        "SB (small blind)",
+        "BTN (button)",
         "BB (big blind)",
         "UTG (under the gun)",
-        "BTN (button)"
+        "SB (small blind)"
       ],
       "explanation": "Postflop the order is SB, BB, UTG, HJ, CO, BTN: the blinds speak first and the button last. Preflop runs the other way — it starts at UTG and ends with the BB — so the two streets are not the same sequence."
     },
@@ -244,9 +244,9 @@
     "t1-sixmax-table-q3": {
       "question": "Why does 6-max rely on blind stealing more than a full ring does?",
       "options": [
-        "The blind cost per hand is higher and fewer opponents are still to act behind",
-        "Blind amounts are larger in 6-max than at a full ring",
         "The 6-max button acts first after the flop",
+        "Blind amounts are larger in 6-max than at a full ring",
+        "The blind cost per hand is higher and fewer opponents are still to act behind",
         "A 6-max table has no big blind"
       ],
       "explanation": "The blinds total 1.5bb in both games: spread over six hands that is 0.25bb each, over nine hands about 0.17bb each; and the number of players behind UTG drops from eight to five. Higher entry cost plus fewer opponents resisting makes opening more frequent."
@@ -264,9 +264,9 @@
     "t1-combinatorics-q7": {
       "question": "Among the 169 starting-hand classes, how many are suited?",
       "options": [
-        "39 classes",
-        "117 classes",
         "78 classes",
+        "117 classes",
+        "39 classes",
         "91 classes"
       ],
       "explanation": "Choosing two distinct ranks from 13 gives C(13,2)=78 suited classes; offsuit is another 78, plus 13 pocket pairs for exactly 169 classes."
@@ -274,10 +274,10 @@
     "t1-combinatorics-q8": {
       "question": "You hold A♠. What is the chance an opponent holds AA?",
       "options": [
-        "0.24%",
+        "2.4%",
         "0.45%",
         "1.2%",
-        "2.4%"
+        "0.24%"
       ],
       "explanation": "With one ace in your hand only 3 aces remain, so AA has C(3,2)=3 combos out of C(50,2)=1225, about 0.24%. Known cards change both numerator and denominator: that is conditional probability."
     },
@@ -286,8 +286,8 @@
       "options": [
         "12",
         "14",
-        "15",
-        "17"
+        "17",
+        "15"
       ],
       "explanation": "Nine flush outs plus eight straight outs, minus the 2 cards counted twice because they complete both: 9+8−2=15. Double counting is the classic combo-draw mistake."
     },
@@ -314,9 +314,9 @@
     "t1-variance-q6": {
       "question": "If the sample size grows fourfold, the relative impact of luck:",
       "options": [
-        "shrinks to 1/4",
-        "shrinks to 1/8",
         "shrinks to 1/2",
+        "shrinks to 1/8",
+        "shrinks to 1/4",
         "stays the same"
       ],
       "explanation": "Noise scales with the inverse square root of sample size: √4=2, so it shrinks to 1/2. A hundredfold sample is needed to reach 1/10."
@@ -326,8 +326,8 @@
       "options": [
         "400bb",
         "100bb",
-        "200bb",
-        "800bb"
+        "800bb",
+        "200bb"
       ],
       "explanation": "400 hands is 4 hundred-hand samples, so cumulative SD = 100×√4 = 200bb. Variance grows with the square root of sample size, not linearly."
     },
@@ -364,9 +364,9 @@
     "t1-sixmax-table-q6": {
       "question": "What is the per-hand blind cost in 6-max?",
       "options": [
-        "0.17bb",
-        "0.5bb",
         "0.25bb",
+        "0.5bb",
+        "0.17bb",
         "1.5bb"
       ],
       "explanation": "1.5bb of blinds spread over six hands is 1.5÷6=0.25bb per hand; full ring gives 1.5÷9≈0.17bb. The higher entry cost is one structural reason 6-max opens wider."
@@ -376,8 +376,8 @@
       "options": [
         "UTG",
         "HJ",
-        "CO and BTN",
-        "SB and BB"
+        "SB and BB",
+        "CO and BTN"
       ],
       "explanation": "Early is UTG, middle is HJ, late is CO and BTN, and the blinds are SB and BB. Width increases from early to late; the blinds are a price-driven exception."
     },
@@ -404,7 +404,7 @@
       "Master the method for discounting Outs"
     ],
     "t1-variance": [
-      "Understand that results = expected value + variance, and evaluate decisions by process (EV) rather than single outcomes",
+      "Understand that results = long-run expectation + variance, and learn to judge yourself by decision quality and whether the long-run expectation is positive (not by a single result)",
       "Grasp the relationship between sample size and variance, and how large a \"long run\" really is",
       "Turn variance awareness into three practical principles: bankroll management, emotional control, and review",
       "Estimate how many hands an edge needs to reach statistical significance, and judge whether your own sample is large enough to draw conclusions"

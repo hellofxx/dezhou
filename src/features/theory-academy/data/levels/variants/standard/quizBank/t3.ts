@@ -14,15 +14,15 @@ export const QUIZ_BANK: Record<string, TheoryQuizQuestion[]> = {
     {
       id: 't3-position-value-q2',
       question: '"权益实现率"描述的是：',
-      options: ['起手牌的原始胜率', '原始胜率中实际能转化为赢率的比例', '底池赔率的倒数', '对手弃牌的频率'],
-      correctIndex: 1,
+      options: ['原始胜率中实际能转化为赢率的比例', '起手牌的原始胜率', '底池赔率的倒数', '对手弃牌的频率'],
+      correctIndex: 0,
       explanation: '同样的原始胜率，有位置能实现更高比例（甚至超额实现），无位置会被迫在不利条件下放弃部分权益。',
     },
     {
       id: 't3-position-value-q3',
       question: '为什么 BTN 的开局范围可以远宽于 UTG？',
-      options: ['BTN 的牌本身更好', '身后对手更少且翻后有位置，边缘牌 EV 更高', 'BTN 的盲注成本更低', '传统习惯而已，没有数学依据'],
-      correctIndex: 1,
+      options: ['BTN 的牌本身更好', '传统习惯而已，没有数学依据', 'BTN 的盲注成本更低', '身后对手更少且翻后有位置，边缘牌 EV 更高'],
+      correctIndex: 3,
       explanation: '范围宽度由 EV 决定：BTN 只需穿越两个盲注位且翻后必有位置，大量边缘牌从负 EV 变为正 EV。',
     },
     {
@@ -72,15 +72,15 @@ export const QUIZ_BANK: Record<string, TheoryQuizQuestion[]> = {
     {
       id: 't3-starting-hands-q2',
       question: '为什么首入底池推荐加注而非平跟（Limp）？',
-      options: ['加注显得更有气势', '加注保留 Fold Equity 与主动权，平跟只剩成牌一条赢牌路径', '平跟是违规行为', '加注可以看到更多张公共牌'],
-      correctIndex: 1,
+      options: ['加注保留 Fold Equity 与主动权，平跟只剩成牌一条赢牌路径', '加注显得更有气势', '平跟是违规行为', '加注可以看到更多张公共牌'],
+      correctIndex: 0,
       explanation: '加注可以直接赢下盲注、建立主动权并避免多人底池稀释胜率；平跟放弃了这些结构性优势。',
     },
     {
       id: 't3-starting-hands-q3',
       question: 'UTG 开局加注后，你在 CO 持 A9o。理论上最佳的行动通常是：',
-      options: ['弃牌', '跟注', '小尺度 3-bet 试探', '全下'],
-      correctIndex: 0,
+      options: ['小尺度 3-bet 试探', '跟注', '弃牌', '全下'],
+      correctIndex: 2,
       explanation: 'A9o 撞上 UTG 强范围时被 AQ/AK/Ax 大踢脚严重支配，命中 A 反而输大钱（反向隐含赔率），标准打法是弃牌。',
     },
     {
@@ -107,8 +107,8 @@ export const QUIZ_BANK: Record<string, TheoryQuizQuestion[]> = {
     {
       id: 't3-starting-hands-q7',
       question: '以下哪手牌属于典型的「投机型」起手牌？',
-      options: ['AA', 'AKs', '76s', 'K9o'],
-      correctIndex: 2,
+      options: ['AA', 'AKs', 'K9o', '76s'],
+      correctIndex: 3,
       explanation: '同花连张 76s 现成牌力弱但成顺、成同花潜力大，属于喜欢深筹码便宜进池的投机型；AA/AKs 是成牌型，K9o 是垃圾型。',
     },
     {
@@ -130,15 +130,15 @@ export const QUIZ_BANK: Record<string, TheoryQuizQuestion[]> = {
     {
       id: 't3-fundamental-theorem-q2',
       question: '持 AA 翻前平跟让对手免费看翻牌，从基本定理看问题在于：',
-      options: ['暴露了你的牌力', '替对手修正了本应犯下的错误（付费进池）', '让底池变得太大', '没有问题，慢打是高级技巧'],
-      correctIndex: 1,
+      options: ['替对手修正了本应犯下的错误（付费进池）', '暴露了你的牌力', '让底池变得太大', '没有问题，慢打是高级技巧'],
+      correctIndex: 0,
       explanation: '对手的弱牌本该为进池付出代价（犯错），你的平跟让他免费实现权益，等于把利润还给了对手。',
     },
     {
       id: 't3-fundamental-theorem-q3',
       question: '对手的错误只可能是两种方向：',
-      options: ['下注太大或太小', '跟注过多或弃牌过多', '打太快或打太慢', '玩太紧或坐错位置'],
-      correctIndex: 1,
+      options: ['下注太大或太小', '打太快或打太慢', '跟注过多或弃牌过多', '玩太紧或坐错位置'],
+      correctIndex: 2,
       explanation: '面对下注只有跟/弃两个基本方向，不可能同时"跟太多"又"弃太多"。识别方向即找到剥削入口。',
     },
     {
@@ -188,15 +188,15 @@ export const QUIZ_BANK: Record<string, TheoryQuizQuestion[]> = {
     {
       id: 't3-blind-battle-q2',
       question: '6-max 现金局里小盲开池范围约 38%（新手简化 35%），这个数字的正确含义是？',
-      options: ['小盲以任意牌开池能赢下约 38% 的底池', '小盲开池的手牌组合约占全部起手牌的三成多，是范围宽度而不是胜率', '小盲面对加注时有 38% 的概率跟注', '小盲的胜率比大盲高出 38 个百分点'],
-      correctIndex: 1,
+      options: ['小盲开池的手牌组合约占全部起手牌的三成多，是范围宽度而不是胜率', '小盲以任意牌开池能赢下约 38% 的底池', '小盲面对加注时有 38% 的概率跟注', '小盲的胜率比大盲高出 38 个百分点'],
+      correctIndex: 0,
       explanation: '范围宽度说的是参与的手牌组合占比，不是任何意义上的胜率。同一个数字既推不出"能赢多少底池"，也推不出"面对加注会跟多少"。',
     },
     {
       id: 't3-blind-battle-q3',
       question: '盲注战中，小盲更倾向加注或弃牌而不是平跟，主要原因是？',
-      options: ['平跟让大盲免费看翻牌，而小盲翻后永远最先行动、权益难以实现', '平跟会让底池过大，抽水因此翻倍', '加注能够抢走对手手里的强牌', '平跟在小盲位置属于违规动作'],
-      correctIndex: 0,
+      options: ['加注能够抢走对手手里的强牌', '平跟会让底池过大，抽水因此翻倍', '平跟让大盲免费看翻牌，而小盲翻后永远最先行动、权益难以实现', '平跟在小盲位置属于违规动作'],
+      correctIndex: 2,
       explanation: '平跟既把死钱的主动权让给对手，又把自己锁进翻后 OOP 的位置。加注至少换来弃牌权益与主动权，因此加注或弃牌成为默认解。',
     },
     {
@@ -223,8 +223,8 @@ export const QUIZ_BANK: Record<string, TheoryQuizQuestion[]> = {
     {
       id: 't3-blind-battle-q7',
       question: '加入前注（Ante）后，盲注战双方的参与频率应当：',
-      options: ['双双上调', '双双下调', '小盲上调、大盲下调', '保持不变'],
-      correctIndex: 0,
+      options: ['双双下调', '双双上调', '小盲上调、大盲下调', '保持不变'],
+      correctIndex: 1,
       explanation: '前注抬高底池 P，偷盲的保本弃牌率下降、跟注价格变好，因此进攻与防守的频率都应上调。方向由结构决定，不由风格决定。',
     },
     {

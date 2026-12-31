@@ -23,25 +23,22 @@ const allChapters: TheoryChapter[] = THEORY_LEVELS.flatMap((level) => level.chap
  * local-* 为本土课，已由对面的"LOCAL_LESSONS 全部并入 LEVELS"断言保证可解析。
  */
 const EXPECTED_PRACTICE_LESSON_IDS = [
-  'drill-hand-ranking', 'drill-l2-3bet', 'drill-l2-position-range', 'drill-l3-cbet', 'drill-l3-odds',
-  'drill-l4-ev', 'drill-l4-gto', 'drill-l4-range-id', 'drill-l4b-frequency', 'drill-l5-session',
-  'drill-l5-tilt', 'drill-l6-icm', 'drill-l6-pushfold', 'drill-l7-deepstack', 'drill-l7-multiway',
-  'drill-l8-exploit', 'drill-l8-pool', 'drill-outs', 'drill-position', 'drill-pot-odds',
-  'l1-bankroll', 'l1-basics', 'l1-hand-selection', 'l1-leaks', 'l1-position',
-  'l2-3bet-basics', 'l2-4bet-strategy', 'l2-bb-defense', 'l2-blind-war', 'l2-raise-sizing',
-  'l2-short-stack', 'l2-squeeze', 'l3-3bet-postflop', 'l3-bet-sizing', 'l3-bluffing',
-  'l3-cbet', 'l3-check-range', 'l3-checkraise', 'l3-draws', 'l3-float-probe',
-  'l3-multistreet', 'l3-texture', 'l4-blockers', 'l4-bluffcatching', 'l4-ev-real-cases',
+  'drill-hand-ranking', 'drill-l2-3bet', 'drill-l2-position-range', 'drill-l3-cbet', 'drill-l4-ev',
+  'drill-l4-gto', 'drill-l4-range-id', 'drill-l4b-frequency', 'drill-l5-session', 'drill-l5-tilt',
+  'drill-l6-icm', 'drill-l7-multiway', 'drill-l8-exploit', 'drill-outs', 'drill-position',
+  'drill-pot-odds', 'l1-bankroll', 'l1-basics', 'l1-hand-selection', 'l1-leaks',
+  'l1-position', 'l2-3bet-basics', 'l2-4bet-strategy', 'l2-bb-defense', 'l2-blind-war',
+  'l2-raise-sizing', 'l2-short-stack', 'l2-squeeze', 'l3-3bet-postflop', 'l3-bet-sizing',
+  'l3-bluffing', 'l3-cbet', 'l3-check-range', 'l3-checkraise', 'l3-draws',
+  'l3-float-probe', 'l3-multistreet', 'l3-texture', 'l4-blockers', 'l4-bluffcatching',
   'l4-ev-thinking', 'l4-frequency-balance', 'l4-game-tree', 'l4-gto-basics', 'l4-mdf',
   'l4-mdf-real-cases', 'l4-opponent-reading', 'l4-overbet', 'l4-range-construction', 'l4-range-thinking',
   'l5-bankroll', 'l5-data-driven', 'l5-game-selection', 'l5-online-vs-live', 'l5-session-review',
   'l5-tilt', 'l5-tools', 'l6-bounty', 'l6-bubble', 'l6-finaltable',
-  'l6-icm', 'l6-pushfold', 'l7-deepstack', 'l7-multiway', 'l7-rake',
-  'l7-straddle', 'l7-table-selection', 'l8-exploitative-adjustments', 'l8-pool-tendencies', 'l8-population-analysis',
-  'local-ante', 'local-deep-implied-odds', 'local-deep-suited-connectors', 'local-exploit-calling-station', 'local-exploit-lag',
-  'local-exploit-maniac', 'local-exploit-nit', 'local-gto-vs-exploit', 'local-limp-intro', 'local-limp-isolate',
-  'local-limp-multiway', 'local-mental-session-management', 'local-mental-stop-loss', 'local-mental-tilt-recognition', 'local-straddle',
-  'local-when-to-deviate', 'opp-drill',
+  'l6-icm', 'l6-pushfold', 'l7-multiway', 'l7-rake', 'l8-exploitative-adjustments',
+  'l8-pool-tendencies', 'local-ante', 'local-exploit-calling-station', 'local-exploit-lag', 'local-exploit-maniac',
+  'local-exploit-nit', 'local-gto-vs-exploit', 'local-limp-multiway', 'local-mental-session-management', 'local-mental-stop-loss',
+  'local-mental-tilt-recognition', 'local-when-to-deviate', 'opp-drill',
 ].sort();
 
 describe('theory integrity: ID 唯一性与前缀规范', () => {

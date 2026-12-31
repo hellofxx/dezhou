@@ -22,7 +22,7 @@ export const STANDARD_LEVEL_3_CHAPTERS: TheoryChapter[] = [
       {
         type: 'text',
         content:
-          '位置（Position）指你在下注顺序中的相对次序。翻后每一轮都最后行动的位置称为"有位置"（In Position, IP），反之为"无位置"（Out of Position, OOP）。按钮（BTN）是全桌唯一翻后永远有位置的座位，也是长期盈利率最高的座位；SB 翻后永远无位置，BB 只对 SB 有位置、对其余所有位置都无位置——两者合起来是仅有的两个长期亏损座位，这是所有追踪数据库都验证过的结构性事实。',
+          '先定基准：本课程默认 6-max 现金局——6 人桌座位依次为 UTG（枪口）、HJ（劫位）、CO（关位）、BTN（按钮）、SB（小盲）、BB（大盲）；翻前行动顺序 UTG→HJ→CO→BTN→SB→BB，翻后每条街 SB→BB→UTG→HJ→CO→BTN；标准有效筹码 100bb、无前注（更细的座位与盲注结构见补充章『6-max 座位与行动顺序』）。\n\n位置（Position）指你在下注顺序中的相对次序。翻后每一轮都最后行动的位置称为"有位置"（In Position, IP），反之为"无位置"（Out of Position, OOP）。按钮（BTN）是全桌唯一翻后永远有位置的座位，也是长期盈利率最高的座位；SB 翻后永远无位置，BB 只对 SB 有位置、对其余所有位置都无位置——两者合起来是仅有的两个长期亏损座位，这是所有追踪数据库都验证过的结构性事实。',
       },
       { type: 'heading', content: '位置优势的三个来源' },
       {

@@ -21,8 +21,8 @@ export const QUIZ_BANK: Record<string, TheoryQuizQuestion[]> = {
     {
       id: 't4-range-thinking-q3',
       question: '对手三条街强下注后，你的顶对弱踢脚在河牌面对全下。正确的决策框架是：',
-      options: ['顶对必须跟注', '评估对手全下范围中诈唬占比是否达到所需胜率', '看感觉决定', '因为投入太多必须跟注'],
-      correctIndex: 1,
+      options: ['顶对必须跟注', '看感觉决定', '评估对手全下范围中诈唬占比是否达到所需胜率', '因为投入太多必须跟注'],
+      correctIndex: 2,
       explanation: '此时你的牌是跟注站：只赢诈唬、输给全部价值。决策 = 对手范围中诈唬比例 vs 底池赔率所需胜率。',
     },
     {
@@ -35,8 +35,8 @@ export const QUIZ_BANK: Record<string, TheoryQuizQuestion[]> = {
     {
       id: 't4-range-thinking-q5',
       question: '对手翻前 3-bet 你后，判断"他的范围如何变化"最准确的说法是：',
-      options: ['他的范围完全不可知', '动作把范围过滤收窄到强牌与平衡型诈唬的集合，你的继续范围也随之收窄', '3-bet 说明他一定有 AA', '3-bet 后范围反而变宽'],
-      correctIndex: 1,
+      options: ['动作把范围过滤收窄到强牌与平衡型诈唬的集合，你的继续范围也随之收窄', '他的范围完全不可知', '3-bet 说明他一定有 AA', '3-bet 后范围反而变宽'],
+      correctIndex: 0,
       explanation: '3-bet 是强过滤动作：范围收窄到极化强牌集合，你的开局范围必须相应收缩到有资格继续的部分——这正是"动作是过滤器"在翻前的应用。',
     },
     {
@@ -72,15 +72,15 @@ export const QUIZ_BANK: Record<string, TheoryQuizQuestion[]> = {
     {
       id: 't4-combinatorics-q2',
       question: 'Blocker（阻断牌）的作用机制是：',
-      options: ['提升自己牌力', '你持有的牌减少了对手特定组合的数量', '阻止对手加注', '让对手看不出你的范围'],
-      correctIndex: 1,
+      options: ['你持有的牌减少了对手特定组合的数量', '提升自己牌力', '阻止对手加注', '让对手看不出你的范围'],
+      correctIndex: 0,
       explanation: '你手中的每张牌都从对手可能的组合中移除了含这张牌的所有组合——底牌因此成为关于对手范围的信息。',
     },
     {
       id: 't4-combinatorics-q3',
       question: '三张黑桃牌面，你持单张 A♠（不成同花）。这对诈唬的意义是：',
-      options: ['没有意义，你没成同花', '你阻断了对手的坚果同花组合，诈唬成功率上升', '说明你应该弃牌', '对手一定没有同花'],
-      correctIndex: 1,
+      options: ['没有意义，你没成同花', '说明你应该弃牌', '你阻断了对手的坚果同花组合，诈唬成功率上升', '对手一定没有同花'],
+      correctIndex: 2,
       explanation: '持 A♠ 使对手 A♠X♠ 坚果同花组合数为零，他最强的跟注/反加牌被削减，你的诈唬 Fold Equity 上升。注意是削减比例而非"一定没有"。',
     },
     {
@@ -107,8 +107,8 @@ export const QUIZ_BANK: Record<string, TheoryQuizQuestion[]> = {
     {
       id: 't4-combinatorics-q7',
       question: '你手持 A♠，对手范围里的 AA 还剩多少种组合？',
-      options: ['6 种', '4 种', '3 种', '1 种'],
-      correctIndex: 2,
+      options: ['3 种', '4 种', '6 种', '1 种'],
+      correctIndex: 0,
       explanation: '你占用一张 A 后剩 3 张 A，C(3,2)=3 种。阻断牌把对手的 AA 组合砍掉一半。',
     },
     {
@@ -130,15 +130,15 @@ export const QUIZ_BANK: Record<string, TheoryQuizQuestion[]> = {
     {
       id: 't4-range-advantage-q2',
       question: 'A♠K♦7♣ 干燥高牌面上，UTG 开局加注者对 BB 的典型策略是：',
-      options: ['只用成牌下注', '高频小额 C-Bet 整个范围', '全部过牌控池', '只用大尺度下注'],
-      correctIndex: 1,
+      options: ['高频小额 C-Bet 整个范围', '只用成牌下注', '全部过牌控池', '只用大尺度下注'],
+      correctIndex: 0,
       explanation: '该牌面 UTG 同时握有范围与坚果双重优势，BB 几乎没有反击组合，全范围小额持续下注是标准打法。',
     },
     {
       id: 't4-range-advantage-q3',
       question: '6♥5♥4♠ 低连接牌面，坚果优势通常属于：',
-      options: ['UTG 开局加注者', 'BB 防守者（保留了中小连张与小对子）', '谁位置好属于谁', '筹码更深的一方'],
-      correctIndex: 1,
+      options: ['UTG 开局加注者', '谁位置好属于谁', 'BB 防守者（保留了中小连张与小对子）', '筹码更深的一方'],
+      correctIndex: 2,
       explanation: '87s、53s、22-66 这类击中此面的牌几乎只在 BB 防守范围里，UTG 的强范围（大牌大对）多数错过。',
     },
     {
@@ -151,22 +151,22 @@ export const QUIZ_BANK: Record<string, TheoryQuizQuestion[]> = {
     {
       id: 't4-range-advantage-q5',
       question: '8♥7♥5♠ 低连接翻牌，BTN 开局加注者对 BB，最准确的判断是：',
-      options: ['BTN 拥有绝对范围优势，应全范围下注', 'BB 拥有更多坚果组合，BTN 下注频率应下调、BB 获得过牌加注空间', '干燥牌面，谁下注谁赢', '与翻前范围无关'],
-      correctIndex: 1,
+      options: ['BB 拥有更多坚果组合，BTN 下注频率应下调、BB 获得过牌加注空间', 'BTN 拥有绝对范围优势，应全范围下注', '干燥牌面，谁下注谁赢', '与翻前范围无关'],
+      correctIndex: 0,
       explanation: '低连接面的坚果（顺子、暗三、两对）集中在 BB 防守范围，BTN 大牌多但击中率低——"跟注者持坚果优势、加注者收缩"的典型结构，也是超池资格要判给坚果优势方的原因。',
     },
     {
       id: 't4-range-advantage-q6',
       question: 'A 高、干燥的翻牌面通常偏向谁的范围？',
-      options: ['翻前加注者', '翻前跟注者', '两个盲注', '没有任何一方'],
-      correctIndex: 0,
+      options: ['两个盲注', '翻前跟注者', '翻前加注者', '没有任何一方'],
+      correctIndex: 2,
       explanation: '翻前加注者的范围集中了更多 AK、AQ 与大对子，A 高面命中其范围的比例更高，因此范围优势与坚果优势都偏向加注者。',
     },
     {
       id: 't4-range-advantage-q7',
       question: '低连接面（如 8-7-5 两同花）通常偏向谁的范围？',
-      options: ['UTG 的开池范围', '翻前 4-bet 者', '大盲的防守范围', '按钮位的开池范围'],
-      correctIndex: 2,
+      options: ['UTG 的开池范围', '翻前 4-bet 者', '按钮位的开池范围', '大盲的防守范围'],
+      correctIndex: 3,
       explanation: '大盲的防守范围保留了所有中小连张与同花牌，低连接面命中其中小成牌与听牌的比例更高，因此优势偏向 BB。',
     },
     {
@@ -188,15 +188,15 @@ export const QUIZ_BANK: Record<string, TheoryQuizQuestion[]> = {
     {
       id: 't4-preflop-structure-q2',
       question: '接上题，CO 选择跟注（补 5.5，跟注后底池 17.5）至少需要多少权益？',
-      options: ['约 23%', '约 31%', '约 40%', '约 50%'],
-      correctIndex: 1,
+      options: ['约 31%', '约 23%', '约 40%', '约 50%'],
+      correctIndex: 0,
       explanation: '所需权益 = 需补入额 ÷ 跟注后底池 = 5.5 ÷ 17.5 = 31.4%。40% 来自把需补额误取为对手的整注 8：8 ÷ (4 + 8 + 8) = 40%；23% 来自把底池重复加了一次下注额：5.5 ÷ (12 + 2 × 5.5) = 23.9%；50% 则是把满池下注的 α 当成了跟注门槛——三个都是同一道题里最常见的失手位置。',
     },
     {
       id: 't4-preflop-structure-q3',
       question: '同为 3-bet，BB（OOP）3-bet 到 11 比 BTN（IP）3-bet 到 8 要求更高的弃牌率（71% vs 67%）。根本原因是：',
-      options: ['BB 的牌更差，所以需要更多弃牌', 'OOP 翻后权益实现率更低，必须用更大尺度换取即时的弃牌压力与更大的底池', 'BB 位置更好，可以慢打', '尺度纯属个人风格差异'],
-      correctIndex: 1,
+      options: ['BB 的牌更差，所以需要更多弃牌', '尺度纯属个人风格差异', 'BB 位置更好，可以慢打', 'OOP 翻后权益实现率更低，必须用更大尺度换取即时的弃牌压力与更大的底池'],
+      correctIndex: 3,
       explanation: '实现率是尺度函数的自变量：OOP 每条街最先行动、更难走到摊牌，因此同一手价值牌需要更大的即时补偿。选项一混淆了"牌的强度"与"范围的结构性要求"；三与事实相反（BB 是 OOP）；四把结构问题降级为风格问题。',
     },
     {
@@ -208,10 +208,10 @@ export const QUIZ_BANK: Record<string, TheoryQuizQuestion[]> = {
     },
     {
       id: 't4-preflop-structure-q5',
-      question: '承实例三：CO 被 5-bet 全下后需再补 80，跟注后底池 201.5（门槛约 40%），而 KK 在剔除自身阻断后对 {QQ+、AK} 约 47%。由此得出的正确结论是：',
-      options: ['KK 达不到无差别全下点，因此应当弃牌', 'KK 越过 40% 门槛应予跟注；AQo、JJ 越不过，说明 4-bet 的价值分支必须自身扛得住反全下', '40% 是 MDF，所以 KK 只需以 40% 的频率跟注', '只要对手 4-bet 范围里含有诈唬，任何牌都可以跟全下'],
-      correctIndex: 1,
-      explanation: '门槛 = 80 ÷ 201.5 = 39.7%，KK 约 47% 越线所以跟；AQo 约 30%、JJ 约 37% 不越线所以弃——这条分界就是"能进 4-bet 价值分支的牌必须扛得住反全下"的判据。选项一把"不足以主动全下"与"不足以跟注"混为一谈，两者门槛不同；选项三把权益门槛误当成频率配额，跟注判定比较的是权益而非百分比次数；选项四把"存在诈唬"当成无条件跟注的许可，而诈唬分支的组合数通常远小于价值分支，不足以抬平门槛。',
+      question: '承实例三：CO 被 5-bet 全下后需再补 80，跟注后底池 201.5（门槛约 40%），而 KK 在剔除自身阻断后对 {QQ+、AK} 约 57.6%。由此得出的正确结论是：',
+      options: ['KK 越过 40% 门槛应予跟注；AQo、JJ 越不过，说明 4-bet 的价值分支必须自身扛得住反全下', 'KK 达不到无差别全下点，因此应当弃牌', '40% 是 MDF，所以 KK 只需以 40% 的频率跟注', '只要对手 4-bet 范围里含有诈唬，任何牌都可以跟全下'],
+      correctIndex: 0,
+      explanation: '门槛 = 80 ÷ 201.5 = 39.7%，KK 约 57.6% 越线所以跟（剔除阻断后 20 种组合：AA 6 + QQ 6 + AK 8）；AQo 约 24.7%（24 种组合：AA 3 + KK 6 + QQ 3 + AK 12）、JJ 约 37% 不越线所以弃——这条分界就是"能进 4-bet 价值分支的牌必须扛得住反全下"的判据。选项一把"不足以主动全下"与"不足以跟注"混为一谈，两者门槛不同；选项三把权益门槛误当成频率配额，跟注判定比较的是权益而非百分比次数；选项四把"存在诈唬"当成无条件跟注的许可，而诈唬分支的组合数通常远小于价值分支，不足以抬平门槛。',
     },
     {
       id: 't4-preflop-structure-q6',
@@ -223,8 +223,8 @@ export const QUIZ_BANK: Record<string, TheoryQuizQuestion[]> = {
     {
       id: 't4-preflop-structure-q7',
       question: '无位置的 3-bet 尺度通常要比有位置更大，原因是：',
-      options: ['OOP 的权益实现率更低，需要更大的即时弃牌压力补偿', 'OOP 的牌总是更强', '大尺度能减少抽水', '有位置时不能用大尺度'],
-      correctIndex: 0,
+      options: ['有位置时不能用大尺度', 'OOP 的牌总是更强', '大尺度能减少抽水', 'OOP 的权益实现率更低，需要更大的即时弃牌压力补偿'],
+      correctIndex: 3,
       explanation: '同样尺度的 α 对 OOP 更有利，因为翻后实现率低；放大 3-bet 把更多收益前移到对手的弃牌分支，是对位置劣势的补偿。',
     },
     {
@@ -239,22 +239,22 @@ export const QUIZ_BANK: Record<string, TheoryQuizQuestion[]> = {
     {
       id: 't4-structure-economics-q1',
       question: '50/100、大盲前注 1bb（底池 2.5bb），BTN 开池到 2.25bb。这次偷盲的保本弃牌率 α 约为：',
-      options: ['约 47.4%', '约 60.0%', '约 40.0%', '约 33.3%'],
-      correctIndex: 0,
+      options: ['约 60.0%', '约 47.4%', '约 40.0%', '约 33.3%'],
+      correctIndex: 1,
       explanation: 'α = b ÷ (P + b) = 2.25 ÷ (2.5 + 2.25) = 2.25 ÷ 4.75 = 47.4%。"约 60.0%" 是同一尺度在无前注（P = 1.5）下的值，正是本例要对照的对象；"约 40.0%" 是无前注时的 MDF，把两个不同口径混用了；"约 33.3%" 来自 50 投进 100 底池那一档，与本例的下注比例无关。',
     },
     {
       id: 't4-structure-economics-q2',
       question: '大盲前注对大盲自身防守的影响，下列描述正确的是：',
-      options: ['大盲需再补的金额从 1.25bb 降到 0.25bb，收价变好、所需权益从 25.0% 跌到 5.0%，因此实际防守范围应更宽', '前注让大盲更难防守，因此应当打得更紧', '前注只改变底池大小，不改变任何防守频率', '大盲的所需权益从 5.0% 上升到 25.0%，因此要用更强牌才能跟注'],
-      correctIndex: 0,
+      options: ['前注只改变底池大小，不改变任何防守频率', '前注让大盲更难防守，因此应当打得更紧', '大盲需再补的金额从 1.25bb 降到 0.25bb，收价变好、所需权益从 25.0% 跌到 5.0%，因此实际防守范围应更宽', '大盲的所需权益从 5.0% 上升到 25.0%，因此要用更强牌才能跟注'],
+      correctIndex: 2,
       explanation: '前注已经投在池里，所以"需补金额"下降而"跟注后底池"不变（两例同为 5.0bb）：0.25 ÷ 5.0 = 5.0%，价格大幅改善意味着可以更宽地防守。选项二把 MDF 上升误读成"更难防守"，方向恰好相反；选项三否定了 P 是 α 与 MDF 的自变量，与本章主线冲突；选项四把两个数字颠倒，把改善说成恶化。',
     },
     {
       id: 't4-structure-economics-q3',
       question: '毛胜率 8bb/100 被抽高压到净 3bb/100，σ 与置信倍数都不变。要证明同样水平所需的手数约：',
-      options: ['变成原来的约 1/7', '变成原来的约 7.1 倍', '基本不变，只是每百手赚得少一点', '变成原来的约 2.7 倍'],
-      correctIndex: 1,
+      options: ['变成原来的约 1/7', '变成原来的约 2.7 倍', '基本不变，只是每百手赚得少一点', '变成原来的约 7.1 倍'],
+      correctIndex: 3,
       explanation: 'n = (z·σ ÷ μ)² 中 μ 在分母且被平方，故倍数为 (8 ÷ 3)² ≈ 7.11。选项四的 2.7 ≈ 8/3 是把平方关系当成一次方；选项一是把比例取反；选项三忽略了 μ 同时是分子里的收益与分母里的显著性标尺——胜率被压缩后，"证明它"和"靠它活着"两件事同时变难。',
     },
     {
@@ -281,9 +281,9 @@ export const QUIZ_BANK: Record<string, TheoryQuizQuestion[]> = {
     {
       id: 't4-structure-economics-q7',
       question: '抽水（Rake）主要改写哪一组结论？',
-      options: ['Alpha 与 MDF 的公式', '开池范围的宽度排序', '样本量与破产概率', 'SPR 的计算方式'],
-      correctIndex: 2,
-      explanation: '抽水降低净胜率 μ，直接进入 n ∝ 1/μ² 与 ROR = exp(−2μB/σ²)：所需样本变大、破产风险上升。它不改死钱 P，因此不直接改 α/MDF。',
+      options: ['Alpha 与 MDF 的公式', '样本量与破产概率', '开池范围的宽度排序', 'SPR 的计算方式'],
+      correctIndex: 1,
+      explanation: '抽水降低净胜率 μ，直接进入 n ∝ 1/μ²：所需样本变大；它同样会放大破产风险（ROR），定量公式留到 T8。它不改死钱 P，因此不直接改 α/MDF。',
     },
     {
       id: 't4-structure-economics-q8',
@@ -304,16 +304,16 @@ export const QUIZ_BANK: Record<string, TheoryQuizQuestion[]> = {
     {
       id: 't4-sixmax-ranges-q2',
       question: '标准列与新手简化列的关系，正确理解是？',
-      options: ['新手列是入门期的简化、整体更紧，只用来建立位置感，熟练后要切回标准列', '新手列比标准列更精确，熟练后应改用新手列', '两列只在按钮位有差别，其他位置完全一致', '标准列用于锦标赛，新手列用于现金局'],
-      correctIndex: 0,
+      options: ['新手列比标准列更精确，熟练后应改用新手列', '新手列是入门期的简化、整体更紧，只用来建立位置感，熟练后要切回标准列', '两列只在按钮位有差别，其他位置完全一致', '标准列用于锦标赛，新手列用于现金局'],
+      correctIndex: 1,
       explanation: '新手列剔除的多是边缘牌，方向与标准列一致但整体更紧；它的用途是降低入门期的记忆负担，不是更高的精度，也不能替代标准列。',
     },
     {
       id: 't4-sixmax-ranges-q3',
       question: '面对枪口位的紧开池，按钮位构造 3-bet 更合理的思路是？',
-      options: ['以最强价值牌与带阻断的诈唬牌组成极化结构，中等牌跟注或弃牌', '把最强的一批牌连续排成线性结构直接取价值', '把所有中等牌都改成 3-bet 以放大弃牌权益', '只用最小加注试探对手的强度'],
-      correctIndex: 0,
-      explanation: '对手范围越紧，能被逼弃的牌越少，3-bet 只能靠强价值与带阻断的诈唬撑起；线性取价值更适合面对后位与盲注的宽开池。',
+      options: ['以最强价值牌与带阻断的诈唬牌组成极化结构，中等牌跟注或弃牌', '只用最小加注试探对手的强度', '把所有中等牌都改成 3-bet 以放大弃牌权益', '把最强的一批牌连续排成线性结构直接取价值，诈唬配得少'],
+      correctIndex: 3,
+      explanation: '对手是 UTG 的紧开池，能被逼弃的牌少、顶端强，3-bet 应以线性、价值为主，诈唬配得少；若对手换成 CO/BTN 或盲注的宽开池，才可以更宽、更极化。3-bet 方是否在有位置只作次要修正。',
     },
     {
       id: 't4-sixmax-ranges-q4',
@@ -331,16 +331,16 @@ export const QUIZ_BANK: Record<string, TheoryQuizQuestion[]> = {
     },
     {
       id: 't4-sixmax-ranges-q6',
-      question: '面对 UTG 的开池，按钮位的 3-bet 结构应偏向：',
-      options: ['任意两张牌的纯诈唬', '完全由小同花连张构成', '线性、以强牌为主', '只跟注、从不 3-bet'],
+      question: '决定 3-bet 范围结构的主导变量是：',
+      options: ['3-bet 方是否在有位置', '牌力表上的绝对排名', '开池方的位置与开池范围宽度', '比对手更频繁地加注'],
       correctIndex: 2,
-      explanation: 'UTG 的开池范围已经很紧，3-bet 需要以强牌为主的线性结构；极化结构更适合面对后位较宽的开池。',
+      explanation: '3-bet 范围结构由开池方的位置与开池范围宽度主导：前位（UTG、HJ）紧开池要线性、以价值为主；后位（CO、BTN）与盲注的宽开池可以更宽、更极化。3-bet 方是否在有位置只作次要修正——同样的开池宽度下，无位置略收窄、多留能扛 4-bet 的牌，有位置可略放宽边缘牌与诈唬。',
     },
     {
       id: 't4-sixmax-ranges-q7',
       question: '「冷跟注要还的债」指的是：',
-      options: ['冷跟注不需要付出任何代价', '冷跟注比 3-bet 更主动', '冷跟注只影响翻前，不影响翻后', '冷跟注范围容易被压制，还要在无位置或劣势位置实现权益'],
-      correctIndex: 3,
+      options: ['冷跟注不需要付出任何代价', '冷跟注范围容易被压制，还要在无位置或劣势位置实现权益', '冷跟注只影响翻前，不影响翻后', '冷跟注比 3-bet 更主动'],
+      correctIndex: 1,
       explanation: '冷跟注既没有主动权，也常处于位置劣势，翻后要面对对手的范围优势；因此边缘牌更应归入 3-bet 或弃牌。',
     },
     {

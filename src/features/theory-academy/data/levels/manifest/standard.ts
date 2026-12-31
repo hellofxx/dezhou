@@ -121,7 +121,7 @@ export const STANDARD_LEVEL_SUMMARIES: TheoryLevelSummary[] = [
     "variant": "standard",
     "practiceRecommendations": {"lessons":[{"id":"l4-opponent-reading","title":"对手阅读与剥削策略"},{"id":"l8-exploitative-adjustments","title":"Exploitative Adjustments"}]},
     "chapters": [
-      {"id":"t7-stats","level":7,"order":1,"title":"统计指标体系：VPIP / PFR / AF / WTSD","subtitle":"用四个数字给对手拍 X 光片","duration":"12 min","variant":"standard"},
+      {"id":"t7-stats","level":7,"order":1,"title":"统计指标体系：VPIP / PFR / AF / WTSD / 3-bet%","subtitle":"用五个数字给对手拍 X 光片","duration":"12 min","variant":"standard"},
       {"id":"t7-player-types","level":7,"order":2,"title":"玩家类型学：四象限画像","subtitle":"TAG、LAG、NIT、跟注站——以及每一类的标准收割方案","duration":"11 min","variant":"standard"},
       {"id":"t7-hand-reading","level":7,"order":3,"title":"读牌流程：从范围到组合的四步法","subtitle":"把 T4 的范围理论装配成实战流水线","duration":"12 min","variant":"standard"},
       {"id":"t7-exploit","level":7,"order":4,"title":"剥削理论与动态调整","subtitle":"发现漏洞 → 定向偏离 → 防备反剥削的完整循环","duration":"11 min","variant":"standard"},
@@ -153,7 +153,7 @@ export const STANDARD_LEVEL_SUMMARIES: TheoryLevelSummary[] = [
     "icon": "landmark",
     "unlockRequirement": "完成 T8 所有章节",
     "variant": "standard",
-    "practiceRecommendations": {"lessons":[{"id":"l6-icm","title":"ICM 基础"},{"id":"l6-bounty","title":"Bounty 锦标赛策略"},{"id":"l7-multiway","title":"多人底池策略"},{"id":"l8-pool-tendencies","title":"Pool Tendencies 分析"}],"trackId":"track-cash-game"},
+    "practiceRecommendations": {"lessons":[{"id":"l6-icm","title":"ICM 基础"},{"id":"l6-bounty","title":"Bounty 锦标赛策略"},{"id":"l7-multiway","title":"多人底池策略"},{"id":"l8-pool-tendencies","title":"Pool Tendencies 分析"}]},
     "chapters": [
       {"id":"t9-mop","level":9,"order":1,"title":"《扑克数学》（MOP）核心思想","subtitle":"从玩具博弈出发，看清真实扑克的骨架","duration":"12 min","variant":"standard"},
       {"id":"t9-icm","level":9,"order":2,"title":"ICM 理论：当筹码不再等于金钱","subtitle":"锦标赛决策的第二套坐标系","duration":"12 min","variant":"standard","pathTags":["mtt"]},

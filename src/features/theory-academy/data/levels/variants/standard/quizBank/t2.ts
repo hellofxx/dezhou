@@ -49,8 +49,8 @@ export const QUIZ_BANK: Record<string, TheoryQuizQuestion[]> = {
     {
       id: 't2-ev-q7',
       question: '河牌底池 100，你下注 50，对手 40% 跟注且你跟注时必胜。下注的 EV 是：',
-      options: ['100', '110', '120', '150'],
-      correctIndex: 2,
+      options: ['100', '110', '150', '120'],
+      correctIndex: 3,
       explanation: 'EV = 0.60×100 + 0.40×150 = 60 + 60 = 120。对手弃牌时赢下现有底池，跟注时赢下底池加下注——两条分支分别加权。',
     },
     {
@@ -72,15 +72,15 @@ export const QUIZ_BANK: Record<string, TheoryQuizQuestion[]> = {
     {
       id: 't2-pot-odds-q2',
       question: '面对满池下注（pot-size bet），跟注所需胜率约为：',
-      options: ['25%', '33%', '40%', '50%'],
-      correctIndex: 1,
+      options: ['33%', '25%', '40%', '50%'],
+      correctIndex: 0,
       explanation: '满池下注：跟注 P，总池 3P，所需胜率 = P÷3P = 33.3%。',
     },
     {
       id: 't2-pot-odds-q3',
       question: '为什么面对下注时所需胜率永远低于 50%？',
-      options: ['因为对手可能在诈唬', '因为底池中已有"死钱"，你赢的比付出的多', '因为你还有位置优势', '因为可以在之后的街反超'],
-      correctIndex: 1,
+      options: ['因为对手可能在诈唬', '因为可以在之后的街反超', '因为你还有位置优势', '因为底池中已有"死钱"，你赢的比付出的多'],
+      correctIndex: 3,
       explanation: '跟注赢得的是"底池+对手下注+你的跟注"，而付出的只是跟注额。底池里的存量筹码补贴了你的价格。',
     },
     {
@@ -106,10 +106,10 @@ export const QUIZ_BANK: Record<string, TheoryQuizQuestion[]> = {
     },
     {
       id: 't2-pot-odds-q7',
-      question: '底池 80，对手下注 40，你跟注 40 所需的最低胜率是：',
-      options: ['20%', '33%', '25%', '40%'],
-      correctIndex: 2,
-      explanation: '40 ÷ (80+40+40) = 40 ÷ 160 = 25%。分母必须包含自己的跟注额，否则会把价格算贵。',
+      question: '底池 120，对手下注 90，你跟注 90 所需的最低胜率是：',
+      options: ['25%', '40%', '33.3%', '30%'],
+      correctIndex: 3,
+      explanation: '90 ÷ (120+90+90) = 90 ÷ 300 = 30%。分母必须包含自己的跟注额，否则会把价格算贵。',
     },
     {
       id: 't2-pot-odds-q8',
@@ -130,15 +130,15 @@ export const QUIZ_BANK: Record<string, TheoryQuizQuestion[]> = {
     {
       id: 't2-implied-odds-q2',
       question: '以下哪种情况隐含赔率最好？',
-      options: ['有效筹码 30bb，对手是紧弱型', '有效筹码 200bb，对手是跟注站，你持口袋对子', '有效筹码 50bb，牌面四张同花', '对手已经全下'],
-      correctIndex: 1,
+      options: ['有效筹码 30bb，对手是紧弱型', '有效筹码 50bb，牌面四张同花', '有效筹码 200bb，对手是跟注站，你持口袋对子', '对手已经全下'],
+      correctIndex: 2,
       explanation: '隐含赔率三要素：深筹码 + 愿意支付的对手 + 隐蔽的成牌（暗三条）。对手全下时隐含赔率为零。',
     },
     {
       id: 't2-implied-odds-q3',
       question: 'Set Mining（小对子挖暗三条）一般要求有效筹码至少是跟注额的：',
-      options: ['5 倍', '10 倍', '15-20 倍', '50 倍'],
-      correctIndex: 2,
+      options: ['5 倍', '10 倍', '50 倍', '15-20 倍'],
+      correctIndex: 3,
       explanation: '中 Set 概率约 1/8.5（赔率约 7.5:1），且命中后未必能全额收割对手筹码，因此经验标准是 15-20 倍（比理论 7.5 倍留出充分余量）。',
     },
     {
@@ -158,16 +158,16 @@ export const QUIZ_BANK: Record<string, TheoryQuizQuestion[]> = {
     {
       id: 't2-implied-odds-q6',
       question: '小对子翻牌中暗三条的概率约为 11.8%，对应的赔率约为：',
-      options: ['5:1', '8:1', '7.5:1', '12:1'],
-      correctIndex: 2,
+      options: ['7.5:1', '8:1', '5:1', '12:1'],
+      correctIndex: 0,
       explanation: '赔率 = (1−0.118) ÷ 0.118 ≈ 7.5:1，即约每 8.5 手命中一次。教材常取整说「约 8:1」，但精确口径是 7.5:1。',
     },
     {
       id: 't2-implied-odds-q7',
-      question: '以下哪种情况的隐含赔率最好？',
-      options: ['四张同花面上的非坚果同花听牌', '弱踢脚的顶对', '对手已经全下', '200bb 深筹码、对手是跟注站，你持小口袋对子'],
+      question: '有效筹码 100bb，UTG 开池 3bb，你在 CO 持小口袋对子准备挖暗三条。按"跟注额需回收 15-20 倍"的经验口径，对手身后的潜在回报约为跟注额的：',
+      options: ['约 3.3 倍，偏低，应弃牌', '约 10 倍，勉强够', '约 100 倍，远超所需', '约 33 倍，高于 15-20 倍的经验门槛'],
       correctIndex: 3,
-      explanation: '隐含赔率三要素是深筹码、愿意支付的对手与隐蔽的成牌。小口袋对子挖暗三条同时满足三点；对手全下时隐含赔率为零。',
+      explanation: '100 ÷ 3 ≈ 33.3 倍，高于"跟注额 15-20 倍"的经验门槛：深筹码加上愿意支付的对手，才有机会在击中暗三时收回成本。这里的 100 是有效筹码而不是底池——对手身后还有筹码可赢，正是隐含赔率的来源；若对手只有 30bb 或已全下，倍数与隐含赔率都不成立。',
     },
     {
       id: 't2-implied-odds-q8',

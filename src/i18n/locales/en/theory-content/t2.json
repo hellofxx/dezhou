@@ -14,7 +14,7 @@
       "A pure bluff's break-even fold rate = bet ÷ (pot + bet). Betting 2/3 pot: if the opponent folds over 40%, the bet is +EV even if your hand always loses at showdown.",
       "cEV vs $EV",
       "In cash games chip value is constant, so chip EV (cEV) equals money EV. But in tournaments chips have diminishing marginal value (doubling chips doesn't double the prize), so ICM converts cEV into $EV (see T9). All calculations in this Level assume cash-game spots by default.",
-      "EV is a function of the decision moment, not of the outcome. Once a decision is made, its EV is fixed — whatever cards come after is just variance performing.",
+      "The distinction between decision quality and a single result was already established in the T1 variance chapter; here we only add one backward pointer: EV is a function of the decision moment, not of the outcome — whatever cards come after is just variance performing.",
       "The sunk-cost trap: chips already in the pot are dead money — no longer yours. \"I've already put 100 in; not calling would waste it\" is faulty reasoning — EV only looks at future branches: comparing call EV against fold EV (=0), unrelated to past investment. A pro's folding ability is essentially the discipline of \"not chasing sunk costs\".",
       "In review, write an EV calculation for every key decision, even a rough estimate. A decision you can write a formula for is a decision you understand; if you can't write one, you're playing on feel."
     ],
@@ -30,7 +30,7 @@
       "Example (river bluff-catch): pot 120, opponent bets 80, you hold TPTK (can only beat bluffs). Required equity = 80 ÷ (120+80+80) = 80÷280 ≈ 28.6%. Hand reading (T7 process) estimates his shoving range at ~35% bluffs, 65% value → 35% > 28.6%, call. Against an ultra-tight opponent whose range is almost all value (~15% bluffs), then 15% < 28.6%, fold. A bluff-catching call is always a duel between two numbers: \"pot odds vs opponent bluff share\".",
       "A calling decision = comparing two numbers: the price the pot offers (required equity) vs your hand's equity. If equity > price, call; otherwise fold or raise.",
       "Pot Odds from the Defensive Perspective",
-      "Pot odds also determine how often you \"must\" defend: the smaller the opponent's bet, the better the price you get and the wider your calling range must be, or the opponent can exploit you by small-betting any two cards. The formalization of this idea is the Minimum Defense Frequency MDF (see T5 game theory).",
+      "Pot odds also determine how often you \"must\" defend: the smaller the opponent's bet, the better the price you get and the wider your calling range must be, or the opponent can exploit you by small-betting any two cards. The formalization of this idea is the Minimum Defense Frequency: in a spot with pot P before the action and an opponent bet of b, α = b ÷ (P + b) is the fold rate needed to make a bluff break even (the attacker's threshold for bluffing), and MDF = 1 − α = P ÷ (P + b) is the minimum frequency with which the defender must continue (for the full derivation see T5 game theory).",
       "One of the most common amateur leaks: folding too much to small bets. Facing a 1/4-pot bet you only need 16.7% equity to call — almost any hand with showdown value or a backdoor draw qualifies.",
       "MDF misuse trap: Minimum Defense Frequency (MDF) is the defensive floor \"to stop the opponent from small-bet exploiting you with any two cards\", not a profit-maximizing calling standard. Against a tight player with an extremely high value share, calling *below* MDF is correct. MDF answers \"how often to call\", pot odds answer \"whether to call this hand\" — different purposes, don't mix them (full MDF derivation in T5).",
       "Memorize the \"bet size → required equity\" table to reflex level: 1/3 pot=20%, 1/2 pot=25%, 2/3 pot=28.6%, full pot=33.3%. This conversion must happen within two seconds at the table.",
@@ -119,8 +119,8 @@
     "t2-pot-odds-q2": {
       "question": "Facing a pot-size bet, the required equity to call is about:",
       "options": [
-        "25%",
         "33%",
+        "25%",
         "40%",
         "50%"
       ],
@@ -130,9 +130,9 @@
       "question": "Why is required equity always below 50% when facing a bet?",
       "options": [
         "Because the opponent might be bluffing",
-        "Because there's already \"dead money\" in the pot — you win more than you pay",
+        "Because you can improve on later streets",
         "Because you have positional advantage",
-        "Because you can improve on later streets"
+        "Because there's already \"dead money\" in the pot — you win more than you pay"
       ],
       "explanation": "Calling wins \"pot + opponent bet + your call\" while you only pay the call amount. The chips already in the pot subsidize your price."
     },
@@ -170,8 +170,8 @@
       "question": "Which situation has the best implied odds?",
       "options": [
         "Effective stacks 30bb, opponent is tight-passive",
-        "Effective stacks 200bb, opponent is a calling station, you hold a pocket pair",
         "Effective stacks 50bb, four-to-a-flush board",
+        "Effective stacks 200bb, opponent is a calling station, you hold a pocket pair",
         "The opponent is already all-in"
       ],
       "explanation": "Three factors: deep stacks + a willing-to-pay opponent + a disguised made hand (a set). When the opponent is all-in, implied odds are zero."
@@ -181,8 +181,8 @@
       "options": [
         "5x",
         "10x",
-        "15-20x",
-        "50x"
+        "50x",
+        "15-20x"
       ],
       "explanation": "Set probability is ~1/8.5 (about 7.5:1 odds), and you can't always fully collect the opponent's stack after hitting, so the empirical standard is 15-20x (leaving ample margin over the theoretical 7.5x)."
     },
@@ -221,8 +221,8 @@
       "options": [
         "100",
         "110",
-        "120",
-        "150"
+        "150",
+        "120"
       ],
       "explanation": "EV = 0.60×100 + 0.40×150 = 60 + 60 = 120. Folding wins the current pot while calling wins pot plus bet; weight each branch."
     },
@@ -247,14 +247,14 @@
       "explanation": "Required equity = b ÷ (1+2b); with b=2/3 it is (2/3) ÷ (7/3) ≈ 28.6%. 25% is half pot and 33.3% is full pot."
     },
     "t2-pot-odds-q7": {
-      "question": "With an 80 pot and a 40 bet, calling 40 requires at least:",
+      "question": "Pot 120, opponent bets 90. The minimum equity you need to call 90 is:",
       "options": [
-        "20%",
-        "33%",
         "25%",
-        "40%"
+        "40%",
+        "33.3%",
+        "30%"
       ],
-      "explanation": "40 ÷ (80+40+40) = 40 ÷ 160 = 25%. The denominator must include your own call, or you overprice the call."
+      "explanation": "90 ÷ (120+90+90) = 90 ÷ 300 = 30%. The denominator must include your own call, otherwise you overprice the call."
     },
     "t2-pot-odds-q8": {
       "question": "Facing a 1.5x pot overbet, the minimum equity to call is about:",
@@ -269,22 +269,22 @@
     "t2-implied-odds-q6": {
       "question": "A small pair flops a set about 11.8% of the time, which corresponds to odds of about:",
       "options": [
-        "5:1",
-        "8:1",
         "7.5:1",
+        "8:1",
+        "5:1",
         "12:1"
       ],
       "explanation": "Odds = (1−0.118) ÷ 0.118 ≈ 7.5:1, roughly once in 8.5 hands. Books often round to 8:1, but the exact figure is 7.5:1."
     },
     "t2-implied-odds-q7": {
-      "question": "Which spot has the best implied odds?",
+      "question": "Effective stacks 100bb, UTG opens to 3bb, and you're in the CO with a small pocket pair hoping to flop a set. Under the \"you must recover 15-20 times your call\" rule of thumb, the opponent's potential payoff behind is roughly how many times your call?",
       "options": [
-        "A non-nut flush draw on a four-flush board",
-        "Top pair with a weak kicker",
-        "The opponent is already all-in",
-        "200bb deep against a station holding a small pair"
+        "About 3.3× — too low, fold",
+        "About 10× — barely enough",
+        "About 100× — far more than needed",
+        "About 33× — above the 15-20× rule of thumb"
       ],
-      "explanation": "Implied odds need deep stacks, a paying opponent and a disguised hand. Set mining with a small pair satisfies all three, while an all-in opponent offers zero implied odds."
+      "explanation": "100 ÷ 3 ≈ 33.3×, above the \"15-20 times your call\" rule of thumb: only deep stacks plus an opponent willing to pay give you the chance to recover your cost when you hit a set. The 100 here is the effective stack, not the pot — the chips still behind the opponent are exactly where implied odds come from; if the opponent has only 30bb or is already all-in, neither the multiple nor the implied odds hold."
     },
     "t2-implied-odds-q8": {
       "question": "In a 100 pot facing a 50 bet, your draw hits 20%. What future win X makes the call break even?",
@@ -302,13 +302,13 @@
       "Split a decision into every outcome branch, weight each by probability, and pick the action with the highest EV",
       "Derive the break-even condition for calling an all-in and for a pure bluff, and name what each is compared against",
       "Decompose bet EV into fold equity and showdown equity, and separate bluffs, value bets and semi-bluffs on that basis",
-      "Explain why money already in the pot is dead money, and separate decision quality from the outcome of one hand"
+      "Explain why money already in the pot is dead money (EV only looks at future branches)"
     ],
     "t2-pot-odds": [
       "Derive required equity as the call amount divided by the pot after calling, and explain why the denominator includes your own call",
       "Given any bet size, compute the equity needed to call and compare it with an estimate from outs to decide call or fold",
       "Apply pot odds to a preflop all-in and to bluff-catching on the river, naming the two numbers compared in each",
-      "Explain how pot odds translate into a defense obligation, and distinguish MDF from the call threshold of one specific hand"
+      "Use α = b ÷ (P + b) and MDF = 1 − α to explain how pot odds translate into a defense obligation, and distinguish the roles of MDF and the call threshold of one specific hand"
     ],
     "t2-implied-odds": [
       "Write the break-even equation that counts money won after hitting, and solve for the future winnings it requires",

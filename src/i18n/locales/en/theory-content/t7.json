@@ -2,21 +2,21 @@
   "content": {
     "t7-stats": [
       "Why Statistics Matter",
-      "Single-hand impressions are full of noise (the opponent who bluffed you once with 72o isn't necessarily a maniac). Statistics compress large-sample behavior into a stable portrait. The core four metrics established by the online HUD era — VPIP, PFR, AF, WTSD — combine to infer almost a player's entire strategic skeleton. Live, there's no HUD, but the same dimensions can be accumulated manually through observation.",
-      "The Four Core Metrics",
+      "Single-hand impressions are full of noise (the opponent who bluffed you once with 72o isn't necessarily a maniac). Statistics compress large-sample behavior into a stable portrait. The core five metrics established by the online HUD era — VPIP, PFR, AF, WTSD, 3-bet% — combine to infer almost a player's entire strategic skeleton. Live, there's no HUD, but the same dimensions can be accumulated manually through observation.",
+      "The Five Core Metrics",
       "VPIP (Voluntarily Put $ In Pot): share of hands you voluntarily put money in — measures looseness. 6-max cash reference: <20% tight, 22-27% standard, >32% loose (28-32% is a transition band, not a label on its own). PFR (Preflop Raise): preflop raise percentage — measures aggressiveness. The gap between VPIP and PFR is the key signal: a small gap (like 24/20) means raise-when-entering, the hallmark of discipline; a big gap (like 40/8) means lots of passive limping — the fingerprint of a typical fish.",
       "AF (Aggression Factor) = (bets + raises) ÷ calls, measuring postflop style: <1.5 passive, 2-3 standard aggressive, >4 high-pressure. WTSD (Went To Showdown): share of hands that reached showdown — measures stickiness: >32% signals a calling station (bluffing him = burning money; value bet thin and thick); <22% folds too much (a golden bluff target).",
-      "The fifth key metric, 3-bet%: share of reraises after facing a preflop raise. <4% means he only re-raises super-strong hands (a NIT fingerprint); 6-9% is the empirical balanced band for 6-max cash; >11% raises often with a polarized range (including many bluff 3-bets); 4-6% or 9-11% are transition bands that need position and sample context. Combining 3-bet with VPIP/PFR distinguishes two superficially similar loose players: \"38/18 + 3-bet 12%\" (loose-aggressive, actively pressures) vs \"38/18 + 3-bet 1%\" (loose but passive, only calls) — without the 3-bet dimension, the counter-plans for these two are completely different. (Concept from: Poker HUDs analysis; Applications of NLHE Ch.7)",
-      "VPIP = hands with voluntary money in ÷ total hands (<20% tight / 22-27% standard / >32% loose)\nPFR = preflop raise hands ÷ total hands; VPIP−PFR gap = passive limp frequency\nAF = (bet count + raise count) ÷ call count; WTSD = showdown hands ÷ flop-seen hands",
-      "Metrics must be read in combination + with sample-size awareness: VPIP/PFR become basically reliable within dozens of hands, while AF/WTSD need hundreds. With insufficient samples, metrics are hypotheses, not conclusions.",
+      "3-bet% (the fifth core metric): share of reraises after facing a preflop raise. <4% means he only re-raises super-strong hands (a NIT fingerprint); 6-9% is the empirical balanced band for 6-max cash; >11% raises often with a polarized range (including many bluff 3-bets); 4-6% or 9-11% are transition bands that need position and sample context. Combining 3-bet with VPIP/PFR distinguishes two superficially similar loose players: \"38/18 + 3-bet 12%\" (loose-aggressive, actively pressures) vs \"38/18 + 3-bet 1%\" (loose but passive, only calls) — without the 3-bet dimension, the counter-plans for these two are completely different. (Concept from: Poker HUDs analysis; Applications of NLHE Ch.7)",
+      "VPIP = hands with voluntary money in ÷ total hands (<20% tight / 22-27% standard / >32% loose)\nPFR = preflop raise hands ÷ total hands; VPIP−PFR gap = passive limp frequency\nAF = (bet count + raise count) ÷ call count; WTSD = showdown hands ÷ flop-seen hands\n3-bet% = preflop reraises ÷ times facing a raise",
+      "Metrics must be read in combination + with sample-size awareness: VPIP/PFR become basically stable within about 50-100 hands, while AF/WTSD/3-bet% need 300+ hands. With insufficient samples, metrics are hypotheses, not conclusions.",
       "Example: Opponent 45/12, AF 0.8, WTSD 38%. Translation: extremely loose preflop, barely raises, passive postflop, calls everything down — a textbook calling station. The counter-plan auto-generates: value bet down to the river, bigger sizes, stop bluffing entirely, and believe him when he suddenly raises (a passive player's aggression = real strength).",
       "Example (combined-reading comparison): Player A: VPIP 24, PFR 20, AF 2.8, WTSD 27, 3-bet 6% — VPIP≈PFR means raise-on-entry, high AF postflop aggression, moderate WTSD: a well-trained TAG/LAG, not worth fighting head-on. Player B: VPIP 38, PFR 6, AF 1.2, WTSD 35, 3-bet 1% — lots of limping, passive postflop, shows down everything: a textbook calling station. The \"opponent plans\" for these two are completely opposite, derived from the five-metric combination, not any single number.",
       "Example (sample-size trap): A certain opponent's first 35 hands show VPIP 38%, PFR 34% — a wild LAG elite. But look closely: in those 35 hands he was dealt QQ+/AK about 5 times in a row — the \"loose-aggressive\" was just an illusion propped up by card luck. Extended to 120 hands, the data settles at a 24/20 TAG truth. If you treat those 35 hands as real and immediately adjust your play, you're making a systematic response to one random fluctuation — the most typical cost of \"treating a small sample as a conclusion\".",
       "The live \"manual HUD\": count how often the opponent enters a pot per orbit (VPIP), whether entry is a raise or a limp (PFR gap), and postflop whether he bets or calls (AF). Three orbits of observation produce a rough but usable portrait.",
-      "Sample-size warning lines: VPIP/PFR need about 50-100 hands to stabilize; AF/WTSD need 300+. Below the threshold, metrics only support \"directional hypotheses\" — mark confidence and revise after more hands. Better to hold conclusions one session late than define an opponent by the numbers of one random event.",
+      "Sample-size warning lines: VPIP/PFR become basically stable within about 50-100 hands; AF/WTSD/3-bet% need 300+ hands. Below the threshold, metrics only support \"directional hypotheses\" — mark confidence and revise after more hands. Better to hold conclusions one session late than define an opponent by the numbers of one random event.",
       "X-ray yourself first: export or recall your own VPIP/PFR/WTSD. Most losers' problems aren't in reading others but in their own 38/10 or a 15% river WTSD — the first application target of exploitation theory is always your own leaks.",
       "HUD discipline (practical Poker HUDs advice): read the hand count before reading metrics; only trust the most recent 300-500 hands (opponents adjust; all-time averages lag); put a question mark on low-sample metrics in notes; clear \"expired portraits\" after each session and leave trusted hand counts for the next table.",
-      "Three bands for the four core metrics (6-max cash, empirical magnitudes): VPIP with PFR reveals tightness and passivity; AF and WTSD describe postflop style. Every single metric must be read together with sample size."
+      "Three-band reference lines for the five core metrics (6-max cash, empirical magnitudes): VPIP combined with PFR reveals tightness and passivity; AF and WTSD describe postflop style; 3-bet% shows preflop aggression. VPIP/PFR become basically stable within about 50-100 hands, while AF/WTSD/3-bet% need 300+ hands."
     ],
     "t7-player-types": [
       "Tight/Loose × Passive/Aggressive: The Four Quadrants",
@@ -71,8 +71,8 @@
     "t7-stats-q1": {
       "question": "A very large VPIP-PFR gap (like 40/8) usually means:",
       "options": [
-        "A well-trained aggressive player",
         "A loose-passive player who limps into pots a lot",
+        "A well-trained aggressive player",
         "A tight player who only plays big pairs",
         "The data is meaningless"
       ],
@@ -81,9 +81,9 @@
     "t7-stats-q2": {
       "question": "AF (Aggression Factor) is calculated as:",
       "options": [
-        "(bets + raises) ÷ calls",
-        "raises ÷ folds",
         "total bet ÷ pot",
+        "raises ÷ folds",
+        "(bets + raises) ÷ calls",
         "preflop raises ÷ postflop raises"
       ],
       "explanation": "AF = (Bet+Raise)/Call, measuring the ratio of postflop active to passive actions. <1.5 passive, >4 high-pressure."
@@ -92,9 +92,9 @@
       "question": "Against an opponent with WTSD as high as 38%, the correct response is:",
       "options": [
         "Bluff more often",
-        "Stop bluffing, and make value bets bigger and wider",
+        "Only play the nuts",
         "Avoid pots with him",
-        "Only play the nuts"
+        "Stop bluffing, and make value bets bigger and wider"
       ],
       "explanation": "A player who calls everything to showdown: bluffing is pure money-burning, while thin value on every street gets paid — maximal exploitation toward \"lots of value, zero bluffs\"."
     },
@@ -121,8 +121,8 @@
     "t7-player-types-q1": {
       "question": "The two axes of the four-quadrant classification are:",
       "options": [
-        "Stack size and age",
         "Looseness (VPIP) and activity (PFR/AF)",
+        "Stack size and age",
         "Win rate and hand count",
         "Online and live"
       ],
@@ -131,9 +131,9 @@
     "t7-player-types-q2": {
       "question": "The standard plan against a NIT (rock) is:",
       "options": [
-        "Steal his blinds frequently preflop and retreat decisively when he fights back",
-        "Play big pots with him",
         "Never steal his blinds",
+        "Play big pots with him",
+        "Steal his blinds frequently preflop and retreat decisively when he fights back",
         "Bluff him with big bets often"
       ],
       "explanation": "NITs fold at extremely high rates — blind stealing is steady profit; and when he enters or fights back his range is very strong, so fold marginal hands without a fight."
@@ -142,9 +142,9 @@
       "question": "Against a LAG's constant pressure, the correct adjustment is:",
       "options": [
         "Fight every bet with a wider range",
-        "Tighten entry range, but use strong hands so he builds the pot for you",
+        "Play sloppy like him",
         "Avoid him completely",
-        "Play sloppy like him"
+        "Tighten entry range, but use strong hands so he builds the pot for you"
       ],
       "explanation": "Against LAGs: raise the entry bar (range solidity), but refuse to be pushed around once in — his high bluff frequency automatically pays for your strong hands."
     },
@@ -181,8 +181,8 @@
     "t7-hand-reading-q2": {
       "question": "\"Checking is also information\" means:",
       "options": [
-        "A check means giving up",
         "A check also eliminates \"hands he'd usually bet\", cutting the range ceiling",
+        "A check means giving up",
         "A check means nothing",
         "A check is always a trap"
       ],
@@ -192,9 +192,9 @@
       "question": "The correct way to use physical tells is:",
       "options": [
         "As the primary decision basis",
-        "Only as a tie-breaker when range analysis is near balanced, never overturning math",
+        "Only trust the eyes",
         "Ignore them completely",
-        "Only trust the eyes"
+        "Only as a tie-breaker when range analysis is near balanced, never overturning math"
       ],
       "explanation": "Tells have noise and can be faked; ranges and combo counts are hard information. The correct position of tells is an auxiliary weight on marginal decisions."
     },
@@ -232,8 +232,8 @@
       "question": "Exploitation intensity should be inversely proportional to:",
       "options": [
         "Pot size",
-        "The opponent's observation and adaptation ability",
         "Your own stack size",
+        "The opponent's observation and adaptation ability",
         "Table player count"
       ],
       "explanation": "Non-adapting opponents allow maximal exploitation; strong opponents who fight back deserve only small deviations while keeping the ability to return — because your deviation opens your own leaks too."
@@ -242,9 +242,9 @@
       "question": "The complete exploitation loop is:",
       "options": [
         "Execute the same deviation forever once a leak is found",
-        "Observe and profile → directed deviation → monitor adaptation → retreat or counter",
+        "Only exploit on the river",
         "Change style on every hand",
-        "Only exploit on the river"
+        "Observe and profile → directed deviation → monitor adaptation → retreat or counter"
       ],
       "explanation": "Exploitation is an arms race: the opponent adapts and your deviation must evolve. A static exploitation strategy eventually gets counter-harvested."
     },
@@ -361,9 +361,9 @@
     "t7-exploit-q6": {
       "question": "Against a weak opponent who cannot counter-adjust, exploit magnitude should be:",
       "options": [
-        "maximum exploitation",
-        "a minimal deviation",
         "unchanged equilibrium",
+        "a minimal deviation",
+        "maximum exploitation",
         "fully random"
       ],
       "explanation": "Exploit size is inversely proportional to the opponent's adaptability. A non-adjusting opponent cannot punish deviations, so maximum exploitation earns the most."
@@ -391,7 +391,7 @@
   },
   "chapterObjectives": {
     "t7-stats": [
-      "State which behavioural dimension VPIP, PFR, AF and WTSD each measures, and how each is computed",
+      "State which behavioural dimension VPIP, PFR, AF, WTSD and 3-bet% each measures, and how each is computed",
       "Combine several stats into one reading and turn that reading into an actionable plan against the opponent",
       "Given a hand count, judge whether the stats can support a conclusion and label the confidence attached to it",
       "Collect live-session behavioural evidence to build the same profile without a HUD"

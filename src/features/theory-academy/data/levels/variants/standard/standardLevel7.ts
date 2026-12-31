@@ -7,12 +7,12 @@ export const STANDARD_LEVEL_7_CHAPTERS: TheoryChapter[] = [
     level: 7,
     variant: 'standard',
     order: 1,
-    title: '统计指标体系：VPIP / PFR / AF / WTSD',
-    subtitle: '用四个数字给对手拍 X 光片',
+    title: '统计指标体系：VPIP / PFR / AF / WTSD / 3-bet%',
+    subtitle: '用五个数字给对手拍 X 光片',
     duration: '12 min',
     eloDimension: 'handReading',
     objectives: [
-      '说明 VPIP、PFR、AF、WTSD 各度量的行为维度与计算口径',
+      '说明 VPIP、PFR、AF、WTSD、3-bet% 各度量的行为维度与计算口径',
       '把多项指标组合解读，转成一份可执行的对敌方案',
       '给定手数判定指标能否支撑结论并标注置信度',
       '采集线下行为证据以替代 HUD 完成同维度画像',
@@ -22,9 +22,9 @@ export const STANDARD_LEVEL_7_CHAPTERS: TheoryChapter[] = [
       {
         type: 'text',
         content:
-          '单手牌的印象充满噪声（对手拿 72o 诈唬赢你一次不代表他是疯子），统计指标把大样本的行为压缩成稳定的画像。线上 HUD 时代确立的核心四件套：VPIP、PFR、AF、WTSD——它们相互组合，几乎可以推断一名玩家的完整策略骨架。线下没有 HUD，但同样的维度可以靠观察手工累积。',
+          '单手牌的印象充满噪声（对手拿 72o 诈唬赢你一次不代表他是疯子），统计指标把大样本的行为压缩成稳定的画像。线上 HUD 时代确立的核心五件套：VPIP、PFR、AF、WTSD、3-bet%——它们相互组合，几乎可以推断一名玩家的完整策略骨架。线下没有 HUD，但同样的维度可以靠观察手工累积。',
       },
-      { type: 'heading', content: '四大核心指标' },
+      { type: 'heading', content: '五大核心指标' },
       {
         type: 'text',
         content:
@@ -38,15 +38,15 @@ export const STANDARD_LEVEL_7_CHAPTERS: TheoryChapter[] = [
       {
         type: 'text',
         content:
-          '第五个关键指标 3-bet%：翻前遭遇加注后反加的比例。<4% 说明几乎只用超强牌反加（NIT 指纹）；6-9% 是 6-max 现金的经验平衡带；>11% 反加频繁，范围极化（含大量诈唬 3-bet）；落在 4-6% 或 9-11% 视为过渡带，需结合位置与样本判断。3-bet 与 VPIP/PFR 组合能区分两种表面相似的松手："38/18 + 3-bet 12%"（松且凶，会主动施压）与"38/18 + 3-bet 1%"（松但被动，只会跟注）——不加 3-bet 维度，这两类人的对策完全不同。（概念源自：Poker HUDs 分析；Applications of NLHE Ch.7）',
+          '3-bet%（第五项核心指标）：翻前遭遇加注后反加的比例。<4% 说明几乎只用超强牌反加（NIT 指纹）；6-9% 是 6-max 现金的经验平衡带；>11% 反加频繁，范围极化（含大量诈唬 3-bet）；落在 4-6% 或 9-11% 视为过渡带，需结合位置与样本判断。3-bet 与 VPIP/PFR 组合能区分两种表面相似的松手："38/18 + 3-bet 12%"（松且凶，会主动施压）与"38/18 + 3-bet 1%"（松但被动，只会跟注）——不加 3-bet 维度，这两类人的对策完全不同。（概念源自：Poker HUDs 分析；Applications of NLHE Ch.7）',
       },
       {
         type: 'formula',
-        content: 'VPIP = 主动投钱入池手数 ÷ 总手数（<20% 紧 / 22-27% 标准 / >32% 松）\nPFR = 翻前加注手数 ÷ 总手数；VPIP−PFR 差值 = 被动平跟频率\nAF = (下注次数 + 加注次数) ÷ 跟注次数；WTSD = 看到摊牌手数 ÷ 看到翻牌手数',
+        content: 'VPIP = 主动投钱入池手数 ÷ 总手数（<20% 紧 / 22-27% 标准 / >32% 松）\nPFR = 翻前加注手数 ÷ 总手数；VPIP−PFR 差值 = 被动平跟频率\nAF = (下注次数 + 加注次数) ÷ 跟注次数；WTSD = 看到摊牌手数 ÷ 看到翻牌手数\n3-bet% = 翻前反加次数 ÷ 面对加注次数',
       },
       {
         type: 'key-point',
-        content: '指标必须组合解读+样本量意识：VPIP/PFR 几十手即基本可信，AF/WTSD 需要数百手。样本不足时，指标只是假设，不是结论。',
+        content: '指标必须组合解读+样本量意识：VPIP/PFR 约 50-100 手基本稳定，AF/WTSD/3-bet% 需要 300 手以上。样本不足时，指标只是假设，不是结论。',
       },
       {
         type: 'example',
@@ -69,7 +69,7 @@ export const STANDARD_LEVEL_7_CHAPTERS: TheoryChapter[] = [
       },
       {
         type: 'highlight',
-        content: '样本量警戒线：VPIP/PFR 需要约 50-100 手才基本稳定，AF/WTSD 需要 300 手以上。低于阈值时，指标只能作"方向性假设"，必须标注置信度并在更多手数后修正。宁可晚一个 session 下结论，也别用一个随机事件的数字定义对手。',
+        content: '样本量警戒线：VPIP/PFR 约 50-100 手基本稳定，AF/WTSD/3-bet% 需要 300 手以上。低于阈值时，指标只能作"方向性假设"，必须标注置信度并在更多手数后修正。宁可晚一个 session 下结论，也别用一个随机事件的数字定义对手。',
       },
       {
         type: 'pro-tip',

@@ -75,7 +75,7 @@
       "Two common ways to think wrong. First: \"in multiway pots the opponents eliminate each other, so I can bluff more often\" — that treats \"the defenders may stop each other\" as \"the number of defenders is unchanged\", while in reality your bluff must pass n checkpoints and the all-fold rate is squeezed by the exponent; and the callers in multiway pots have stronger continuing ranges, so the effective α is harder than the 1/n power already suggests. Second: \"with more defenders my own obligation divides by the number of players\" — the requirement is the product condition \"at least one of us stops it\", and dividing under-defends systematically (66.7% ÷ 2 = 33.4% versus the correct 42.3%). Both errors come from the same source: reading a multiplicative relation as a linear one.",
       "Three questions before and after you enter the pot: ① How many players still have not decided on this street? Write down n and estimate all-fold as fⁿ. ② Is my range section bluffing or collecting value? The first loses value fast with n, the second gains. ③ If I am the defender, my obligation is 1 − α^(1/n), not MDF ÷ n. All three are mental arithmetic — the table does not need a solver.",
       "Division of labour with T9: frequencies are computed here, discipline is set there",
-      "This chapter covers only the recomputation of frequencies and sizings: the product law for all-fold rates, the diffusion of defending responsibility, and the value/bluff asymmetry. The dilution of equity itself (AA falling from about 85% heads-up to about 64% four-way), the first law (\"hands that can make the nuts gain value, easily dominated hands lose it\"), and the full multiway discipline list are developed in T9 “Multiway Pot Theory”; the equity-realization layer is in T6 “Board Texture and Equity Realization”. All three use the same product structure, on different objects.",
+      "This chapter covers only the recomputation of frequencies and sizings: the product law for all-fold rates, the diffusion of defending responsibility, and the value/bluff asymmetry. Full reference tables for equity dilution (showdown equity of typical starting hands against N random opponents): AA vs 1 player ≈ 85%, 2 players ≈ 73%, 3 players ≈ 64%, 4 players ≈ 56%, 5 players ≈ 49%; KK 1 ≈ 82%, 2 ≈ 69%, 3 ≈ 59%, 4 ≈ 51%; AKs 1 ≈ 67%, 2 ≈ 50%, 3 ≈ 40%; 87s 1 ≈ 41%, 2 ≈ 30%, 3 ≈ 24%. Pattern: each additional player lowers equity by about 8-12 percentage points; big pairs dilute slowest, suited connectors resist best. The first law (\"hands that can make the nuts gain value, easily dominated hands lose it\") and the full multiway discipline list are developed in T9 \"Multiway Pot Theory\" (this table is not repeated there); the equity-realization layer is in T6 \"Board Texture and Equity Realization\". All three use the same product structure, on different objects.",
       "All-fold rate is the product of the defenders’ fold rates: a half pot into two players leaves 11.1%, into three leaves 3.7%\nBluff EV collapses with headcount (0 → −33.3 → −44.4), and bigger sizings make it worse (pot-sized into two: −50)\nDefending obligations diffuse as d = 1 − α^(1/n): 42.3% each with two defenders, 30.7% with three; dividing MDF by headcount (33.4%) is systematic under-defence\nValue and bluffs are asymmetric: with more players the chance that at least one calls goes up, so value gets thicker while pure bluffs leave the pot"
     ]
   },
@@ -93,8 +93,8 @@
     "t5-game-theory-q2": {
       "question": "Against a leaky weak opponent, the equilibrium (GTO) strategy:",
       "options": [
-        "Wins the most",
         "Doesn't lose, but earns less than targeted exploitation",
+        "Wins the most",
         "Loses to weak opponents",
         "Is identical to the exploitative strategy"
       ],
@@ -104,8 +104,8 @@
       "question": "An equilibrium strategy must include randomized (mixed) components because:",
       "options": [
         "It makes the game more exciting",
-        "Deterministic strategies get observed and countered; mixing makes every opponent guess unprofitable",
         "The rules require it",
+        "Deterministic strategies get observed and countered; mixing makes every opponent guess unprofitable",
         "It hides your nervousness"
       ],
       "explanation": "A strategy that always takes the same action in the same spot can be deciphered. Mixing makes the opponent's expectation identical no matter which side he bets on — nothing to attack."
@@ -123,8 +123,8 @@
     "t5-game-theory-q5": {
       "question": "In the toy game, mixing \"write 1 / write 2\" at 50/50 achieves:",
       "options": [
-        "Confusing the opponent",
         "The same expectation for the opponent on either guess, locking your payoff to the game value",
+        "Confusing the opponent",
         "Fairness through randomness",
         "Making the opponent win more"
       ],
@@ -143,8 +143,8 @@
     "t5-gto-concept-q2": {
       "question": "Why does a larger bet size allow the equilibrium strategy to carry more bluffs?",
       "options": [
-        "Big bets are scarier",
         "The opponent's required call equity rises, so the indifferent bluff share rises with it",
+        "Big bets are scarier",
         "Big bets can afford to lose",
         "That's wrong — bluffs should be small"
       ],
@@ -153,9 +153,9 @@
     "t5-gto-concept-q3": {
       "question": "The exploitable flaw in \"you only bet the nuts big and never bluff\" is:",
       "options": [
-        "The opponent can fold everything to your big bets",
-        "The opponent can call everything to your big bets",
         "It's unexploitable and safest",
+        "The opponent can call everything to your big bets",
+        "The opponent can fold everything to your big bets",
         "The opponent will re-raise you every time"
       ],
       "explanation": "A betting range with no bluffs means the opponent loses nothing by folding everything except the nuts — your value bets never get called and your strong hands' EV shrinks drastically."
@@ -173,8 +173,8 @@
     "t5-gto-concept-q5": {
       "question": "The equilibrium bluff share of a half-pot bet (formula f = b/(1+2b)) is:",
       "options": [
-        "33%",
         "25%",
+        "33%",
         "50%",
         "20%"
       ],
@@ -193,8 +193,8 @@
     "t5-mdf-alpha-q2": {
       "question": "Alpha (α) represents:",
       "options": [
-        "The minimum frequency of value bets",
         "The minimum fold rate a pure bluff needs to break even",
+        "The minimum frequency of value bets",
         "The minimum equity needed to call",
         "The minimum raise size"
       ],
@@ -204,8 +204,8 @@
       "question": "You only defend 30% against full-pot bets (MDF should be 50%). The opponent's correct exploitation is:",
       "options": [
         "Only bet the nuts",
-        "Raise bluff frequency with any two cards",
         "Lower bet sizes",
+        "Raise bluff frequency with any two cards",
         "Stop betting"
       ],
       "explanation": "A 70% fold rate far exceeds the 50% a full-pot bluff needs to break even — the opponent's bets with any two cards are automatically profitable, so he should bluff aggressively more."
@@ -253,8 +253,8 @@
     "t5-mixed-strategy-q3": {
       "question": "The purpose of node locking is:",
       "options": [
-        "Lock your own strategy to prevent misclicks",
         "Fix the opponent's strategy to the observed real tendency and solve the maximally exploitative response",
+        "Lock your own strategy to prevent misclicks",
         "Prevent the solver from crashing",
         "Lock preflop ranges"
       ],
@@ -273,8 +273,8 @@
     "t5-mixed-strategy-q5": {
       "question": "The most critical execution discipline in node locking is:",
       "options": [
-        "Set the locked frequency as high as possible",
         "The locked opponent tendency must come from real observation over a sufficient sample, and be re-checked periodically",
+        "Set the locked frequency as high as possible",
         "A lock lasts forever once set",
         "Locks can only be used on preflop ranges"
       ],
@@ -293,8 +293,8 @@
     "t5-multiway-frequency-q2": {
       "question": "Does increasing the sizing from half pot to pot size make bluffing into a multiway pot profitable again?",
       "options": [
-        "Yes — the bigger the bet, the higher the fold rate",
         "No: pot-sized into two defenders folding 50% each gives 25% all-fold while doubling the loss when called, so EV gets worse",
+        "Yes — the bigger the bet, the higher the fold rate",
         "No, because pot odds dilute as players are added",
         "Yes, provided one of the opponents is tight"
       ],
@@ -305,8 +305,8 @@
       "options": [
         "about 33.4%",
         "about 37.5%",
-        "about 42.3%",
-        "about 66.7%"
+        "about 66.7%",
+        "about 42.3%"
       ],
       "explanation": "d = 1 − α^(1/2) = 1 − (1/3)^(1/2) = 42.3%. 33.4% is precisely the common \"66.7% ÷ 2\" miscount; 66.7% is the heads-up obligation (everyone defending that much would leave the bluffer no hope); 37.5% is an unsourced intermediate value."
     },
@@ -323,8 +323,8 @@
     "t5-multiway-frequency-q5": {
       "question": "For a value bet, the same product law means:",
       "options": [
-        "Value bets should also decrease with headcount, since the pot is harder to win",
         "Value bets are worth making more often: the chance at least one player continues (88.9% with two defenders each defending at the heads-up MDF) exceeds the 66.7% heads-up rate",
+        "Value bets should also decrease with headcount, since the pot is harder to win",
         "Value bets should be converted into checks so opponents act first",
         "Exactly as with bluffs: value decays exponentially with headcount"
       ],
@@ -343,10 +343,10 @@
     "t5-game-theory-q7": {
       "question": "Poker strategy must include randomness (mixing) because:",
       "options": [
-        "deterministic strategies get decoded and exploited",
+        "randomness lowers variance",
         "randomness improves luck",
         "the rules require frequency play",
-        "randomness lowers variance"
+        "deterministic strategies get decoded and exploited"
       ],
       "explanation": "A fixed strategy is readable and counterable over enough samples; frequency mixing prevents opponents from inferring holdings and preserves unexploitability."
     },
@@ -361,22 +361,22 @@
       "explanation": "The strict guarantee rests on two-player zero-sum games; in a three-way pot even equilibrium play can create coalition effects that hurt one player. Every tool has a boundary."
     },
     "t5-gto-concept-q6": {
-      "question": "The equilibrium value-to-bluff ratio for a pot-size bet is about:",
+      "question": "The equilibrium value : bluff ratio for a two-thirds pot bet is about:",
       "options": [
-        "1:1",
         "3:1",
         "2:1",
-        "1:2"
+        "5:2",
+        "2:3"
       ],
-      "explanation": "At pot size the bluff share is y = b/(1+2b) = 1/3, so value to bluff is 2:1. Larger sizes permit a higher bluff share."
+      "explanation": "At two-thirds pot, the bluff share y = b/(1+2b) = (2/3) ÷ (7/3) = 2/7, so value : bluff = 5/2 = 5:2. The value-to-bluff ratio rises with bet size (half pot 3:1, two-thirds pot 5:2, full pot 2:1)."
     },
     "t5-gto-concept-q7": {
       "question": "The correct role of GTO in practice is:",
       "options": [
-        "a baseline for measuring deviations, not a script to copy",
+        "the same as playing tight",
         "the only correct play, any deviation is a mistake",
         "valid only at high stakes",
-        "the same as playing tight"
+        "a baseline for measuring deviations, not a script to copy"
       ],
       "explanation": "GTO supplies an unexploitable baseline that tells you the direction and size of deviations; against clear leaks, copying equilibrium is often not maximum EV."
     },
@@ -393,9 +393,9 @@
     "t5-mdf-alpha-q6": {
       "question": "Facing a one-third pot bet, the minimum defense frequency is about:",
       "options": [
-        "50%",
-        "67%",
         "75%",
+        "67%",
+        "50%",
         "80%"
       ],
       "explanation": "MDF = 1 ÷ (1+b); with b=1/3 it is 1 ÷ (4/3) = 75%. Alpha for one-third pot is 25%, the complement."
@@ -403,10 +403,10 @@
     "t5-mdf-alpha-q7": {
       "question": "Alpha (the break-even fold rate for a bluff) at one-third pot is:",
       "options": [
-        "25%",
+        "40%",
         "20%",
         "33%",
-        "40%"
+        "25%"
       ],
       "explanation": "Alpha = b ÷ (1+b) = (1/3) ÷ (4/3) = 25%. 20% is the caller's required equity, not the aggressor's needed fold rate."
     },
@@ -423,9 +423,9 @@
     "t5-mixed-strategy-q6": {
       "question": "A hand is mixed across actions exactly when:",
       "options": [
-        "all actions have equal EV",
-        "the hand is always strong",
         "the hand is always weak",
+        "the hand is always strong",
+        "all actions have equal EV",
         "the opponent never raises"
       ],
       "explanation": "The indifference principle: only equal EVs make any frequency mix EV-neutral while hiding your hand. When EVs differ, play the highest-EV action purely."
@@ -461,24 +461,24 @@
       "explanation": "All-fold rate = (1/3)² = 1/9 ≈ 11.1%. Each extra defender multiplies another 1/3, cutting bluff success exponentially."
     },
     "t5-multiway-frequency-q7": {
-      "question": "With a half-pot bet, alpha=1/3 and two defenders, each defender's minimum frequency after splitting responsibility is about:",
+      "question": "Facing a full-pot bet with α=1/2 and two defenders, each defender's minimum defense frequency after responsibility is shared is about:",
       "options": [
-        "33.3%",
-        "66.7%",
-        "42.3%",
-        "30.7%"
+        "About 25%",
+        "About 70.7%",
+        "About 50%",
+        "About 29.3%"
       ],
-      "explanation": "d = 1 − alpha^(1/n) = 1 − (1/3)^(1/2) ≈ 42.3%. Dividing MDF by player count gives 33.4%, a systematic under-defense."
+      "explanation": "d = 1 − α^(1/n) = 1 − (1/2)^(1/2) = 1 − 0.707 ≈ 29.3%. Check: if each folds 70.7%, the all-fold rate is 0.707² = 0.5 = α, exactly break-even; 50% is the heads-up MDF, while 25% divides the MDF by the number of players (50% ÷ 2), which systematically under-defends."
     },
     "t5-multiway-frequency-q8": {
-      "question": "Can a larger sizing rescue a bluff into a multiway pot?",
+      "question": "Facing a half-pot bet against three opponents who each defend by folding 1/3 of the time, the all-fold rate is about:",
       "options": [
-        "Yes, fold rates rise linearly",
-        "Yes, because the pot is bigger",
-        "No, because ranges are stronger",
-        "No, all-fold rate multiplies down and EV gets worse"
+        "About 3.7%",
+        "About 11.1%",
+        "About 25%",
+        "About 33.3%"
       ],
-      "explanation": "The all-fold rate is a product across defenders; a larger size raises the fold rate each defender must supply but still crosses several checkpoints. A pot-size bluff into two players is EV −50, worse than half pot."
+      "explanation": "All three folding = (1/3)³ = 1/27 ≈ 3.7%; with only two defenders it would be (1/3)² ≈ 11.1%. Each additional checkpoint multiplies by another 1/3, so pure bluffs collapse quickly — exactly why pure bluffs entering multiway pots must be cut sharply."
     }
   },
   "chapterObjectives": {
