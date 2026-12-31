@@ -35,7 +35,20 @@ const EMPTY_PROGRESS: AcademyProgress = {
   completedUnits: {},
 };
 
-/** strategy-academy persist v0 → v9 迁移（纯函数，便于单测）。 */
+/**
+ * L4 合并前写入的定位免修条目 id：'l4a' / 'l4b' → 'l4'（v9 → v10）。
+ * 合并后 L4 只有一个条目，旧 L4B 的「免修 L4A」与旧 L4A 的推荐起点都归到 l4。
+ */
+const LEGACY_LEVEL_ID_MAP: Readonly<Record<string, string>> = {
+  l4a: 'l4',
+  l4b: 'l4',
+};
+
+function normalizeLegacyLevelId(levelId: string): string {
+  return LEGACY_LEVEL_ID_MAP[levelId] ?? levelId;
+}
+
+/** strategy-academy persist v0 → v10 迁移（纯函数，便于单测）。 */
 export function migrateStrategyAcademyState(
   persistedState: unknown,
   fromVersion: number,
@@ -137,6 +150,18 @@ export function migrateStrategyAcademyState(
   // v8 → v9：删除无生产消费者的每日计划状态（唯一写入方 refreshDailyPlan 已移除）。
   if (fromVersion < 9) {
     delete next.dailyPlan;
+  }
+
+  // v9 → v10：标准 L4A/L4B 合并为单一 L4 条目，定位免修与推荐起点中的旧 id 归一。
+  if (fromVersion < 10 && next.placement) {
+    const placement = next.placement;
+    next.placement = {
+      ...placement,
+      recommendedLevelId: normalizeLegacyLevelId(placement.recommendedLevelId),
+      creditLevels: [
+        ...new Set((placement.creditLevels ?? []).map(normalizeLegacyLevelId)),
+      ],
+    };
   }
 
   return next;

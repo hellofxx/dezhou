@@ -221,7 +221,7 @@ src/
 │   ├── strategy-academy/          # 策略学院模块
 │   │   ├── components/            # 课程组件 + drills/（含 ChoiceDrillRenderer.tsx）
 │   │   ├── data/                  # courses.ts（re-export 兼容层）/ learningTracks / levels/ / localLessons/ / opponentProfiles
-│   │   │                          # levels/ 目录：index.ts + level1.ts ~ level8.ts（level4 拆为 level4a.ts / level4b.ts）
+│   │   │                          # lessons/ 目录：variants/standard/standardLevel1.ts ~ standardLevel8.ts（L4 即 standardLevel4.ts）
 │   │   ├── hooks/
 │   │   ├── utils/
 │   │   ├── index.ts
@@ -1131,11 +1131,9 @@ interface DailyRecommendation {
 
 **关键设计**：
 
-1. **课程结构**：课程数据原存储在 `courses.ts`，现已拆分到 `data/lessons/variants/standard/` 目录（`index.ts` 聚合 + `standardLevel1.ts` ~ `standardLevel8.ts`，其中 L4 拆为 `standardLevel4a.ts` / `standardLevel4b.ts`）；`data/levels/index.ts` 与 `data/courses.ts` 保留为 re-export 兼容层。每级包含多个课时（lesson）；lesson 类型包括理论课、Drill 实践课、概念课。`CourseView` 阅读阶段采用**小节锚点式微观闭环**（2026-08 P1 重构，替代原三段式 Tabs）：课程页 = 先行组织者卡（LessonIntroCard 路线图）→ 小节序列（SectionNav sticky 锚点导航 + 概念块与内嵌牌例同屏 + 顺序推进 CTA「进入下一节 / 进入实战练习 / 完成学习」）→ 综合实战（PracticeDrill）→ 课后测验（LessonQuiz）。小节由 `utils/lessonUnits.ts` 的 `deriveLessonUnits` 派生（显式 `lesson.units` 字段优先，否则按 content 的 heading 分节、examples 按语义配对 exampleId）；`location.hash`（`#uN`）支持直达小节，`handleRestart` 以 `history.replaceState` 清理 hash 残留。
+1. **课程结构**：课程数据原存储在 `courses.ts`，现已拆分到 `data/lessons/variants/standard/` 目录（`index.ts` 聚合 + `standardLevel1.ts` ~ `standardLevel8.ts`，L4 为单一 `standardLevel4.ts`）；`data/levels/index.ts` 与 `data/courses.ts` 保留为 re-export 兼容层。每级包含多个课时（lesson）；lesson 类型包括理论课、Drill 实践课、概念课。`CourseView` 阅读阶段采用**小节锚点式微观闭环**（2026-08 P1 重构，替代原三段式 Tabs）：课程页 = 先行组织者卡（LessonIntroCard 路线图）→ 小节序列（SectionNav sticky 锚点导航 + 概念块与内嵌牌例同屏 + 顺序推进 CTA「进入下一节 / 进入实战练习 / 完成学习」）→ 综合实战（PracticeDrill）→ 课后测验（LessonQuiz）。小节由 `utils/lessonUnits.ts` 的 `deriveLessonUnits` 派生（显式 `lesson.units` 字段优先，否则按 content 的 heading 分节、examples 按语义配对 exampleId）；`location.hash`（`#uN`）支持直达小节，`handleRestart` 以 `history.replaceState` 清理 hash 残留。
 
-   **L4 拆分说明**：原 Level 4（GTO 与博弈论基础）内容过多，拆分为：
-   - **L4A（范围与EV思维）**：覆盖翻前范围构造、EV 计算与应用
-   - **L4B（GTO与博弈论）**：覆盖 Nash 均衡、MDF、最小防御频率等博弈论概念
+   **L4 说明**：原 Level 4 曾拆分为 L4A（范围与 EV 思维：翻前范围构造、EV 计算与应用）与 L4B（GTO 与博弈论：Nash 均衡、MDF、最小防御频率等）；现已合并为单一 L4 条目（`id: l4`，`standardLevel4.ts` 共 17 门核心课），原 L4A/L4B 条目不再存在。
 
 2. **基础 Drill 集合**（`components/drills/`）：
    | Drill | 题量 | 题库文件 | 覆盖维度 |
@@ -1157,10 +1155,10 @@ interface DailyRecommendation {
 
    **前置条件**：`LevelInfo` 类型新增 `id?: string` 和 `prerequisiteLevelIds?: string[]` 字段，支持跨等级解锁规则：
    - L7（现金桌专项）需完成 L3 + L5
-   - L8（高级剥削策略）需完成 L4B
+   - L8（高级剥削策略）需完成 L4
    - 本土低级别盈利路径需完成 L1-L3
 
-   **等级解锁判定（区分 4A/4B）**：store 提供两个方法——`isLevelUnlocked(level: number)`（按 level 数字，同 level 数字任一条目满足即解锁，用于兼容旧调用）与 `isLevelEntryUnlocked(levelId: string)`（按 `LevelInfo.id` 精确判定，如 `l4a`/`l4b`）。UI 门禁（`CourseView` / `ConceptGraph` / `AcademyHome`）统一使用 `isLevelEntryUnlocked`，消除 L4A/L4B 同为 `level:4` 时 L4B 门禁被旁路的缺陷。`CourseView` 对本土课按 `LOCAL_TRACK.prerequisiteLevelIds` 单独判定。级别认证（`LevelCertification`）题池按 `LEVELS.filter(l.level === level)` 合并同 level 全部条目（Level 4 = 4A + 4B），`submitCertificationAttempt` 的 questionCount 以组件实考抽题结果传入，题池上限为 `min(合并题池, 20)`（legacy `attemptCertification` 已于 v8 移除）。
+   **等级解锁判定（按 Level 条目 id）**：store 提供两个方法——`isLevelUnlocked(level: number)`（按 level 数字，同 level 数字任一条目满足即解锁，用于兼容旧调用）与 `isLevelEntryUnlocked(levelId: string)`（按 `LevelInfo.id` 精确判定，如 `l4`/`l7`）。UI 门禁（`CourseView` / `ConceptGraph` / `AcademyHome`）统一使用 `isLevelEntryUnlocked`。标准 L4 已合并为单一 `l4` 条目、变体 L4 同为 `l4`，原 L4A/L4B 双条目门禁被旁路的问题不再存在。`CourseView` 对本土课按 `LOCAL_TRACK.prerequisiteLevelIds` 单独判定。级别认证（`LevelCertification`）题池按 `LEVELS.filter(l.level === level)` 合并同 level 全部条目，`submitCertificationAttempt` 的 questionCount 以组件实考抽题结果传入，题池上限为 `min(合并题池, 20)`（legacy `attemptCertification` 已于 v8 移除）。
 
 4. **知识图谱**（ConceptGraphView）：
    - 使用 SVG + framer-motion 渲染节点和边
@@ -1203,7 +1201,7 @@ interface DailyRecommendation {
     - **守卫**：`src/i18n/contentI18n.test.ts` 强化为全量遍历断言——从数据模块（`ALL_VARIANT_LESSONS` / `LOCAL_LESSONS` / `BASICS_STEPS` / `GLOSSARY_TERMS` / `OPPONENT_PROFILES` / `OPPONENT_DRILL_QUESTIONS` / `ALL_VARIANT_THEORY_LEVELS`）遍历生成全部渲染消费点 key（expectedCount ≈ 12948），断言 zh/en 双语 JSON 均存在；localeParity / curriculumIntegrity / theoryIntegrity / 排序分布守卫保持绿。存在性检查**不覆盖**"文案已改而译文陈旧 / 下标错位"，对齐由 `src/i18n/contentAlignment.test.ts` 逐字镜像断言（见本节第 17 条）
 
 12. **加载分层（2026-10）**：与理论学院同构的三层懒载，禁止任一层回退为全量静态依赖——
-    - **数据**：`data/lessons/manifest/` 是由完整课程生成的目录摘要（`pnpm academy:manifest`），Home/store/成就检查/轨道/图谱/每日计划只读它（`utils/academyMeta.ts` + `utils/trackMeta.ts`）。完整课程由 `data/lessons/loaders.ts` 按「课程 → 所属 Level」动态 import（L4 合并 4A/4B；变体走各自 index；本土课走 localLessons）；`CourseView`/`LevelCertification`/`QuickDrill` 经 `useAcademyLessons` 消费。vite `manualChunks` 按摘要/单 Level/单变体拆分，摘要 import 不得拖入课程正文
+    - **数据**：`data/lessons/manifest/` 是由完整课程生成的目录摘要（`pnpm academy:manifest`），Home/store/成就检查/轨道/图谱/每日计划只读它（`utils/academyMeta.ts` + `utils/trackMeta.ts`）。完整课程由 `data/lessons/loaders.ts` 按「课程 → 所属 Level」动态 import（标准 L4 即 `standardLevel4.ts`；变体走各自 index；本土课走 localLessons）；`CourseView`/`LevelCertification`/`QuickDrill` 经 `useAcademyLessons` 消费。vite `manualChunks` 按摘要/单 Level/单变体拆分，摘要 import 不得拖入课程正文
     - **内容语言包**：`i18n/academyCourse.ts` 按文件加载（课程页 = `levelN|变体|local` + `term/opponent/opponentDrill`；Basics = `basics`；认证 = `levelN` + 专题；速训 = 标准全级别），成功才入缓存、失败可重试、并发共享 in-flight；语言切换只补已访问文件。en 下页面经 `useAcademyCourseI18n` 等待目标文件，zh 直接渲染数据层原文
     - **意图预取**：首页课程阶梯/继续学习卡在 hover/focus 时预取目标课程所属 Level 的完整数据；点击后直接命中缓存
     - **守卫**：`data/lessons/manifest.parity.test.ts`（摘要 ↔ 完整数据）、`data/lessons/loaders.test.ts`（Level/变体映射与速训全量）、`i18n/academyCourse.test.ts`（课程 id → 文件映射、定向加载、语言切换补载）
@@ -1242,7 +1240,7 @@ interface DailyRecommendation {
 
 25. **变体认证 de-scope**：本批 `getCertificationState` / `submitCertificationAttempt` 在非 standard 变体返回 `wrong-variant`；`LevelCard` / `LevelLadder` 仅在标准变体展示认证入口；PRD §5.16.8 / §5.17.3 同步声明“标准变体认证已上线、变体认证规划中”。变体认证接入时需新增 variant 维度键并提升 persist version。
 
-26. **策略定位测评（16 题，只放宽解锁）**：题库 `data/placementQuestions.ts`（16 题，`PLACEMENT_TOPICS` 覆盖牌型 / 位置 / 赔率 / 翻前范围 / C-bet / EV / GTO / ICM；选项渲染前经 `orderResolvedOptions` 重排，判分以重排后对象为准）；`utils/placement.ts` 提供 `scoreToRecommendedLevel`（0–4 → L1、5–8 → L2、9–11 → L3、12–14 → L4A、15–16 → L4B，非有限值按 0 分钳制）、`creditLevelsForLevel`（推荐起点之前的 Level 单调前缀）与 `PLACEMENT_MAX_CREDIT_LEVEL = 'l4b'`；`utils/p2State.mergePlacement` 负责 creditLevels 并集与「重测不降级」（取更高起点，未知 id 按低档）。`store.recordPlacement` 只写 `placement`，**绝不写 `completedLessons`**；`isLevelEntryUnlocked` 把 `placement.creditLevels` 作为额外放行条件，**L5+ 条目不接受 credit**。`PlacementTestPage` 负责逐题 / 结果 / 重测，不写 ELO、不写 SRS、不 emit trainingEvents。
+26. **策略定位测评（16 题，只放宽解锁）**：题库 `data/placementQuestions.ts`（16 题，`PLACEMENT_TOPICS` 覆盖牌型 / 位置 / 赔率 / 翻前范围 / C-bet / EV / GTO / ICM；选项渲染前经 `orderResolvedOptions` 重排，判分以重排后对象为准）；`utils/placement.ts` 提供 `scoreToRecommendedLevel`（0–4 → L1、5–8 → L2、9–11 → L3、12–16 → L4，非有限值按 0 分钳制）、`creditLevelsForLevel`（推荐起点之前的 Level 单调前缀）与 `PLACEMENT_MAX_CREDIT_LEVEL = 'l4'`；persist v10 的迁移把旧存档中的 `l4a` / `l4b` 归一为 `l4`；`utils/p2State.mergePlacement` 负责 creditLevels 并集与「重测不降级」（取更高起点，未知 id 按低档）。`store.recordPlacement` 只写 `placement`，**绝不写 `completedLessons`**；`isLevelEntryUnlocked` 把 `placement.creditLevels` 作为额外放行条件，**L5+ 条目不接受 credit**。`PlacementTestPage` 负责逐题 / 结果 / 重测，不写 ELO、不写 SRS、不 emit trainingEvents。
 27. **Level Checkpoint（形成性，12 题）**：`utils/checkpoint.ts` 从该 Level 已应用题库抽 `CHECKPOINT_QUESTION_COUNT = 12` 题（题池不足时全量），每题带来源 `lessonId` 与 `eloDimension`；抽题键 `checkpoint-level-<n>`（`getCheckpointDrawKey`），`recordCheckpointAttempt` 只持久化 `checkpoints[level]`（attempts / firstScore / bestScore / lastScore / questionIds / lastAt）。`LevelCheckpointPage` 以 `isLevelLessonsCompleted(level)` 为入口门禁（URL 直达只渲染锁定原因与完成进度）；首轮逐题 `updateElo(sourceDimension, correct, difficulty)` + `recordAnswer`，`utils/checkpointSrs.ts` 按来源课生成 `checkpoint:l<level>:<qid>` 复习项（首轮与重考一致）；重考只更新成绩与 SRS，不写 ELO。**不发证、不解锁下一级、无冷却**，与认证（§5.16.8）分开入口。
 28. **课时工具与内容运营（P2）**：
     - **书签 / 笔记**：store 字段 `bookmarkedLessons: string[]` / `lessonNotes: Record<lessonId, { text; updatedAt }>`；`toggleLessonBookmark` 幂等，`saveLessonNote` 只存纯文本、trim 后按 `MAX_LESSON_NOTE_LENGTH = 2000` 截断、空文本即删除。UI 由 shared `AcademyBookmarksPanel`（strip / panel 两形态）与 `AcademyNotesPanel`（受控草稿 + 显式保存）承载，策略侧薄包装 `StrategyBookmarksPanel` / `StrategyNotesPanel`，课时页入口 `LessonBookmarkButton` + `/academy/bookmarks` 收藏页。二者均为阅读辅助，不参与门禁、不写进度。

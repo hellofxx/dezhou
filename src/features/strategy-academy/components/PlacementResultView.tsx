@@ -9,7 +9,7 @@ import { levelTitleKey } from '../utils/titleKeys';
 interface PlacementResultViewProps {
   /** 实际生效的推荐起点（store 并集后的值，重测不降级） */
   recommendedLevelId: string;
-  /** 实际生效的免修范围（L1-L4B 单调前缀） */
+  /** 实际生效的免修范围（L1-L4 单调前缀） */
   creditLevels: readonly string[];
   correct: number;
   total: number;
@@ -22,7 +22,7 @@ interface PlacementResultViewProps {
  *
  * 文案口径（不可弱化）：
  * - 免修范围"只放宽解锁，不计完成"，不写 completedLessons
- * - 最高免修到 L4B，L5 及以上必须实际完成
+ * - 最高免修到 L4，L5 及以上必须实际完成
  */
 export default function PlacementResultView({
   recommendedLevelId,

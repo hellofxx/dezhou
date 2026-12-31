@@ -257,7 +257,7 @@ export function ConceptGraph({ onNodeClick }: ConceptGraphProps) {
     return related;
   }, [hoveredNode, edges]);
 
-  // 判断节点状态（审计 1.1：按所属 LevelInfo 条目判定，区分 l4a/l4b）
+  // 判断节点状态（审计 1.1：按所属 LevelInfo 条目判定）
   // P1E-12: 本土课节点（LOCAL_TRACK.lessonIds，挂在 l7 条目下）不再用
   // isLevelEntryUnlocked('l7')（L3+L5 口径），而是按 LOCAL_TRACK.prerequisiteLevelIds
   // （l1-l3 课程完成口径）判定，与 CourseView 本土课门禁统一；

@@ -94,11 +94,11 @@ const STATE_CASES: GuardState[] = [
     basicsCompleted: true,
     completedLessons: completedForLevelIds(ids),
   })),
-  { basicsCompleted: true, completedLessons: [], creditLevels: ['l1', 'l2', 'l3', 'l4a'] },
+  { basicsCompleted: true, completedLessons: [], creditLevels: ['l1', 'l2', 'l3', 'l4'] },
   {
     basicsCompleted: true,
     completedLessons: completedForLevelIds(standardLevels.map((level) => level.id ?? String(level.level))),
-    creditLevels: ['l1', 'l2', 'l3', 'l4a'],
+    creditLevels: ['l1', 'l2', 'l3', 'l4'],
   },
   // 部分完成：只完成 L1 第一课，下一课 l1-position 的 prerequisite 主章尚未读。
   { basicsCompleted: true, completedLessons: ['l1-basics'] },
@@ -280,7 +280,7 @@ describe('课程下一步与枢纽一致性守卫', () => {
         { completedLessons: [], basicsCompleted: true },
         { completedLessons: completedForLevelIds(['l1']), basicsCompleted: true },
         { completedLessons: completedForLevelIds(['l1', 'l2', 'l3']), basicsCompleted: true },
-        { completedLessons: completedForLevelIds(['l1', 'l2', 'l3', 'l4a', 'l4b', 'l5']), basicsCompleted: true },
+        { completedLessons: completedForLevelIds(['l1', 'l2', 'l3', 'l4', 'l5']), basicsCompleted: true },
         { completedLessons: [...track.lessonIds], basicsCompleted: true },
       ];
       for (const state of states) {

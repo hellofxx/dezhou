@@ -96,10 +96,10 @@ describe('strategy-academy store.bootstrap', () => {
   it('课程数据源：findNextLesson 跳过定位测评免修条目', async () => {
     const mod = await bootstrap();
     const dataSource = mod.getAcademyDataSource()!;
-    const creditLevels = ['l1', 'l2', 'l3', 'l4a'];
+    const creditLevels = ['l1', 'l2', 'l3'];
     const next = dataSource.findNextLesson([], { basicsCompleted: true, creditLevels });
-    const l4b = mod.getLevelSummariesByVariant('standard').find((entry) => entry.id === 'l4b')!;
-    expect(next?.id).toBe(l4b.lessons[0]!.id);
+    const l4 = mod.getLevelSummariesByVariant('standard').find((entry) => entry.id === 'l4')!;
+    expect(next?.id).toBe(l4.lessons[0]!.id);
   });
 
   it('课程数据源：findNextLesson 跟随 activeVariant', async () => {

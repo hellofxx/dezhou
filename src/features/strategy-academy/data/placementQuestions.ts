@@ -31,7 +31,7 @@ export type PlacementTopic = (typeof PLACEMENT_TOPICS)[number];
 export interface PlacementQuestion {
   id: string;
   topic: PlacementTopic;
-  /** 概念所属层级标签（1=L1，2=L2，3=L3，4=L4A/L4B），仅作展示与分布统计 */
+  /** 概念所属层级标签（1=L1，2=L2，3=L3，4=L4），仅作展示与分布统计 */
   level: 1 | 2 | 3 | 4;
   question: string;
   options: string[];

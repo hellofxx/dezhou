@@ -16,8 +16,7 @@ export type AcademyLessonRequest =
 const loadLessonsVariantsStandardStandardLevel1Ts: AcademyLessonLoader = () => import("./variants/standard/standardLevel1").then((mod) => mod.STANDARD_LEVEL_1_LESSONS);
 const loadLessonsVariantsStandardStandardLevel2Ts: AcademyLessonLoader = () => import("./variants/standard/standardLevel2").then((mod) => mod.STANDARD_LEVEL_2_LESSONS);
 const loadLessonsVariantsStandardStandardLevel3Ts: AcademyLessonLoader = () => import("./variants/standard/standardLevel3").then((mod) => mod.STANDARD_LEVEL_3_LESSONS);
-const loadLessonsVariantsStandardStandardLevel4aTs: AcademyLessonLoader = () => import("./variants/standard/standardLevel4a").then((mod) => mod.STANDARD_LEVEL_4A_LESSONS);
-const loadLessonsVariantsStandardStandardLevel4bTs: AcademyLessonLoader = () => import("./variants/standard/standardLevel4b").then((mod) => mod.STANDARD_LEVEL_4B_LESSONS);
+const loadLessonsVariantsStandardStandardLevel4Ts: AcademyLessonLoader = () => import("./variants/standard/standardLevel4").then((mod) => mod.STANDARD_LEVEL_4_LESSONS);
 const loadLessonsVariantsStandardStandardLevel5Ts: AcademyLessonLoader = () => import("./variants/standard/standardLevel5").then((mod) => mod.STANDARD_LEVEL_5_LESSONS);
 const loadLessonsVariantsStandardStandardLevel6Ts: AcademyLessonLoader = () => import("./variants/standard/standardLevel6").then((mod) => mod.STANDARD_LEVEL_6_LESSONS);
 const loadLessonsVariantsStandardStandardLevel7Ts: AcademyLessonLoader = () => import("./variants/standard/standardLevel7").then((mod) => mod.STANDARD_LEVEL_7_LESSONS);
@@ -67,7 +66,7 @@ export const ACADEMY_STANDARD_LEVEL_CONTENT: Readonly<Record<number, AcademyCont
   1: { lessons: [loadLessonsVariantsStandardStandardLevel1Ts], quizBanks: [loadLessonsVariantsStandardQuizBankLevel1Ts] },
   2: { lessons: [loadLessonsVariantsStandardStandardLevel2Ts], quizBanks: [loadLessonsVariantsStandardQuizBankLevel2Ts] },
   3: { lessons: [loadLessonsVariantsStandardStandardLevel3Ts], quizBanks: [loadLessonsVariantsStandardQuizBankLevel3Ts] },
-  4: { lessons: [loadLessonsVariantsStandardStandardLevel4aTs, loadLessonsVariantsStandardStandardLevel4bTs], quizBanks: [loadLessonsVariantsStandardQuizBankLevel4Ts] },
+  4: { lessons: [loadLessonsVariantsStandardStandardLevel4Ts], quizBanks: [loadLessonsVariantsStandardQuizBankLevel4Ts] },
   5: { lessons: [loadLessonsVariantsStandardStandardLevel5Ts], quizBanks: [loadLessonsVariantsStandardQuizBankLevel5Ts] },
   6: { lessons: [loadLessonsVariantsStandardStandardLevel6Ts], quizBanks: [loadLessonsVariantsStandardQuizBankLevel6Ts] },
   7: { lessons: [loadLessonsVariantsStandardStandardLevel7Ts, loadLocalLessonsLimpTs, loadLocalLessonsStraddleTs, loadLocalLessonsDeepStackTs, loadLocalLessonsExploitTs, loadLocalLessonsOppDrillTs, loadLocalLessonsGtoBalanceTs, loadLocalLessonsMentalTs], quizBanks: [loadLessonsVariantsStandardQuizBankLevel7Ts, loadLessonsVariantsStandardQuizBankLocalTs] },

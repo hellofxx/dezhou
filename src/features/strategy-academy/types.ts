@@ -247,7 +247,7 @@ export interface Lesson extends LessonSummary {
 
 /** Level 目录摘要（manifest 层，不含课程正文） */
 export interface LevelSummary {
-  /** 唯一标识（如 'l4a' / 'l4b'），用于 prerequisiteLevelIds 引用 */
+  /** 唯一标识（如 'l4'），用于 prerequisiteLevelIds 引用 */
   id?: string;
   level: CourseLevel;
   title: string;

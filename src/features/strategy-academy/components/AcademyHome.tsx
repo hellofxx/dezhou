@@ -56,7 +56,7 @@ export default function AcademyHome() {
   // ACAD-05：阶梯按当前变体渲染（manifest 已按变体分组；L1/L2 复用共享基础层）
   const ladderLevels = getLevelSummariesByVariant(activeVariant);
   const stages = useMemo(() => buildLearningStages(ladderLevels).stages, [ladderLevels]);
-  // 变体阶梯按自身 Level 序列判断前置（l3 → l4b → l5 ...），标准 L1/L2 仍回退标准序列
+  // 变体阶梯按自身 Level 序列判断前置（l3 → l4 → l5 ...），标准 L1/L2 仍回退标准序列
   const isLadderEntryUnlocked = (levelId: string) =>
     isLevelEntryUnlocked(levelId, activeVariant);
 

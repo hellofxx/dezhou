@@ -24,20 +24,19 @@
       "Counter-intuitive: the sunk-cost fallacy — chips already invested in the pot are dead money that no longer belongs to you. \"I've already put 100 in, not calling would waste it\" is faulty reasoning. EV only looks at future branches: comparing the EV of calling against the EV of folding (=0), unrelated to past investment."
     ],
     "l4-ev-real-cases": [
-      "Case E1: River Value Bet with Second Best Hand",
-      "Hero K♣Q♣ in CO vs TAG on river A♦, Pot 25BB\n\nKeyDecision: Value bet instead of check back\n\nReasoning:\n- TAG's river range is mostly weak Ax after calling two streets\n- Your K♣Q♣ is second best but extracts value from weaker Ax\n- EV(bet) ≈ +5BB higher than EV(check-back)\n\nKeyLesson: Value bet even with the second-best hand (Kx is weak in TAG's range). Don't passively check to win the pot.\nSource: Upswing Poker Blog #234",
-      "Case E2: Semi-bluff on Combined Draw",
-      "Hero T♥J♥ on flop 9♥8♣2♥ vs LAG, Pot 10BB\n\nKeyDecision: C-bet 6BB as semi-bluff\n\nReasoning:\n- Combined draws (~15 outs): flush + OESD\n- Fold equity: LAG folds ~45% to C-bets\n- Showdown equity if called: ~54% by river\n- EV(bet) ≈ +7.7BB vs EV(check) ≈ 5.4BB\n\nKeyLesson: The value of a combo draw comes from both fold equity and showdown equity. Don't shy away from betting just because the draw hasn't completed.\nSource: RIO Video Clip #156"
-    ,
-      "Standard EV workflow: compute the baseline first, then judge deviations",
-      "Put EV(bet) and EV(check) on the same ruler: estimate the opponent's range and the probability of each branch (fold rate, equity when called), then compare the difference in expectation between the two actions. The question is not \"did this hand win\" but \"which action wins more chips on average over ten thousand repetitions\".",
-      "Simplified EV formula (pot P, one-unit bet, opponent fold rate f, our equity e when called):\nEV(bet) = f × P + (1 − f) × [e × (P + 2) − 1]\nEV(check) = e × P\nEV difference = EV(bet) − EV(check)\nBetting beats checking when the EV difference is positive and meaningful; otherwise check to control the pot.",
-      "Case E3 (threshold for thin value): river heads-up, 20BB pot. You hold K♣Q♣ on A♦ Q♥ 7♠ 3♦ 2♣. The opponent is a tight TAG; after calling two streets, his river range is mostly weak Ax plus a few Qx and small pairs.\n\nEstimates:\n- Check back: showdown equity ≈ 55%, EV(check) ≈ 0.55 × 20 = 11BB\n- Bet one-third pot (≈ 7BB): weak Ax calls about 60% and folds about 40%; when called you still win about 35%\n- EV(bet) ≈ 0.4 × 20 + 0.6 × [0.35 × (20 + 14) − 7] ≈ 8 + 0.6 × (11.9 − 7) ≈ 10.9BB\n\nWith a smaller 5BB bet, fold rate rises to about 50%: EV(bet) ≈ 10 + 0.5 × (0.35 × 30 − 5) ≈ 10.25BB. The point: thin value depends on how many worse hands will call, not on betting itself.",
-      "Thin value betting requires enough worse made hands in the opponent's range that will call, and an easy fold if you get raised.",
-      "Counter-intuitive: winning the pot does not make the decision right. Checking back to win a pot on the river may earn 2-3BB less in the long run than betting; conversely, getting called by a stronger hand does not prove the bet was wrong — result orientation systematically overrates \"safe checking\".",
-      "When reviewing, log two columns: EV(check) and EV(bet). Separate \"what I was thinking\" from \"what the ranges say\"; over 20 hands, missed thin value and over-bluffing will stand out.",
-      "First principle of EV thinking: compare the difference in expectation between actions, not the win/loss of a single outcome.",
-      "Common mistakes checklist: 1) looking only at your hand strength; 2) ignoring fold equity; 3) letting one result overrule the calculation; 4) assuming \"he might be bluffing\" without attaching a frequency. Turn these four into a checklist for every review to move EV analysis from after-the-fact explanation to before-the-fact decision."
+      "Case E1: River thin value bet with second pair",
+      "Hero in CO with K♣Q♣, river heads-up vs TAG, pot 25BB, board A♦ Q♥ 7♠ 3♦ 2♣.\n\nKey decision: small value bet or check?\n\nReasoning:\n- After calling two streets, the opponent's river range holds both weak Ax and worse Qx (QJ/QT) plus small pocket pairs (JJ-88, 77, 33)\n- Your K♣Q♣ loses to any Ax; the real value comes from worse Qx and small pocket pairs — they are worse than KQ and may still call\n- If the opponent raises, that means AQ/AK or a set, and you can easily fold\n- If the opponent's range is mostly weak Ax, checking is better; in this case enough worse hands call that a small bet's EV is slightly above checking\n\nKey point: a second-best made hand is neither an automatic bet nor an automatic check — first ask \"which worse hands in the opponent's range will call?\"",
+      "Case E2: Semi-bluff with a combo draw",
+      "Hero in CO with T♥J♥, flop 9♥8♣2♥ vs LAG, pot 10BB.\n\nKey decision: C-bet 6BB as a semi-bluff\n\nReasoning:\n- About 15 outs for the combo draw: 9 flush outs + 8 straight outs − 2 overlapping flush-straight outs (Q♥, 7♥) = 15\n- Fold equity: LAG folds about 45% to a C-bet\n- Equity when called, by the river: about 54%\n- EV(bet) = 0.45 × 10 + 0.55 × [0.54 × 16 − 0.46 × 6] ≈ 4.5 + 3.23 ≈ +7.7BB (the net win when called is 16BB = new pot 22 − your own 6BB bet)\n- EV(check) = 0.54 × 10 = 5.4BB\n\nKey point: the value of a combo draw comes from two sources — fold equity + showdown equity. Don't be afraid to bet just because the draw has not completed.",
+      "Standard EV workflow: compute the baseline first, then talk about deviations",
+      "Put EV(bet) and EV(check) on the same ruler at the same decision point: estimate the opponent's current range and the probability of each branch (fold rate, equity when called), then compare the difference in expectation between the two actions. The real question is not \"did this hand win\" but \"over ten thousand repetitions, which action wins more chips on average\".",
+      "Simplified EV formula (pot P, our bet b, opponent fold rate f, our equity when called e, all in the same units):\nEV(bet) = f × P + (1 − f) × [e × (P + 2b) − b]\nEV(check) = e × P\nEV difference = EV(bet) − EV(check)\nConclusion: bet when the EV difference is positive and meaningful; otherwise check to control the pot.",
+      "Case E3 (the threshold of thin value betting): river heads-up, pot 20BB, you hold K♣Q♣ on A♦ Q♥ 7♠ 3♦ 2♣. The opponent is a tight TAG; after calling two streets, his river range is about 55% worse Qx and small pocket pairs that you beat, and about 45% weak Ax or better.\n\nEstimates:\n- Check back: showdown equity about 55%, EV(check) = 0.55 × 20 = 11BB\n- Bet 7BB (about 1/3 pot): opponent folds about 40% (mostly weak hands you already beat), calls 60%; when called you win only about 35% (his calling range is mostly Ax). EV(bet 7BB) = 0.4 × 20 + 0.6 × [0.35 × (20 + 14) − 7] = 8 + 0.6 × 4.9 = 10.94 ≈ 10.9BB < 11BB\n- Conclusion: the 7BB bet wins about 0.1BB less than checking, so the right play here is to check — thin value betting is not \"bet whenever you hold second pair\"; it depends on how many worse hands call\n- Shrink the sizing to 5BB: the smaller bet lowers the fold rate to about 35%, but it gets called wider (including more worse Qx and small pairs), and the equity when called rises to about 55%. EV(bet 5BB) = 0.35 × 20 + 0.65 × [0.55 × (20 + 10) − 5] = 7 + 0.65 × 11.5 = 7 + 7.475 ≈ 14.5BB > 11BB — the same hand can reach opposite conclusions at different sizes.",
+      "The precondition of thin value betting: enough worse made hands in the opponent's range will call, and you can easily fold if raised.",
+      "Counter-intuitive: winning the pot does not make the decision right. Checking back to win a pot on the river may earn 2-3BB less in the long run than betting; conversely, getting called by a stronger hand does not prove the bet was wrong — result orientation systematically overrates the value of \"safe checking\".",
+      "When reviewing, log two columns: EV(check) and EV(bet). Separate \"what I was thinking\" from \"what the ranges say\"; after 20 hands, the most common mistakes cluster around missed thin value or over-bluffing.",
+      "First principle of EV thinking: compare the difference in expectation between two actions, not the win/loss of a single outcome.",
+      "Common mistakes checklist: ① looking only at your own hand strength, not the structure of the opponent's range; ② ignoring fold equity and treating every called bet as a loss; ③ letting a single result overrule the calculation; ④ assuming \"the opponent might be bluffing\" as a default instead of quantifying frequencies. Write these four into a checklist and tick each one in every review — that turns EV analysis from after-the-fact explanation into before-the-fact decision-making."
     ],
     "l4-opponent-reading": [
       "Why Is Reading Opponents So Important?",
@@ -135,19 +134,18 @@
       "Counter-intuitive: MDF and required equity are different concepts — don't mix them. MDF answers \"at what frequency should you continue\", required equity answers \"how much equity does this hand need to call\". MDF's formula is pot/(pot+bet); required equity's is bet/(pot+2bet) — different denominators, different purposes."
     ],
     "l4-mdf-real-cases": [
-      "Case M1: Over defending against Maniac",
-      "BB vs Maniac on Q-4-2 dry board, Pot 6BB\n\nScenario:\n- Maniac raises 2.5BB from BTN\n- BB calls with A-T\n- Flop: Q-4-2, Maniac C-bets 3BB (50% pot)\n\nKey Decision: Call using wider than standard range\n\nAnalysis:\n- Maniac bluff frequency: ~65% (AF 7.0+)\n- Alpha for 50% pot bet = 0.5/(1+0.5) = 33%\n- Maniac fold rate to C-bets: only ~25%\n- Your A-T beats his entire bluff range\n\nWhy call wider than MDF?\n- MDF suggests calling 67%, but your read says he bluffs too much\n- With 65% bluff frequency >> 33% Alpha threshold, value betting becomes dominant\n- EV(call with A-T) approx +4.8BB (beats 65% of his range)\n- Expected outcome: Exploit Maniac over-playing tendencies\n\nKeyLesson: Against an opponent with very high bluff frequency (Maniac), you can safely defend with a wider range. Your top pair beats his entire bluffing range.\nSource: Derived from LAG statistics analysis",
-      "Case M2: Folding below MDF against Nit",
-      "BTN vs Nit on J C 7 D 3 S 2 D K H board, Pot 25BB\n\nScenario:\n- Nit opens UTG 2.5BB\n- BTN calls\n- Flop: J-7-3, Nit leads 8BB, BTN calls\n- Turn: 2, Nit bets 15BB\n- River: K, Nit shoves all-in 40BB into 50BB pot\n- BTN holds QQ, facing river shove\n\nKey Decision: Fold despite MDF suggesting continue\n\nAnalysis:\n- MDF for all-in: 50/(50+40) = 56% defense required\n- But NITS river range analysis:\n  - Value hands only: AA, KK, JJ, KJ (almost no bluffs)\n  - His AF < 1.0 means extremely rare bluffing\n  - QQ loses to most of his value range (AA/KK/JJ/KJ)\n\nWhy fold below MDF?\n- Against Nit, actual value:bluff ratio >> theoretical GTO\n- MDF assumes balanced ranges, but Nit is heavily value-heavy\n- EV(fold) = 0 vs EV(call) ≈ -35BB (loses to AA/KK/JJ/KJ)\n- Information about opponent overrides pure MDF calculation\n\nKeyLesson: Against an ultra-tight player's (Nit) big river bet, fold even when MDF suggests calling. Nits almost never bluff — your second pair is way behind his range.\nSource: NIT exploitation framework"
-    ,
+      "Case M1: Over-defending against a Maniac",
+      "BB vs Maniac on a Q-4-2 dry board, pot 6BB\n\nScenario:\n- Maniac raises to 2.5BB on the BTN\n- BB calls with A-Q\n- Flop Q-4-2, Maniac bets 3BB (50% pot)\n\nKey decision: call with a range wider than standard\n\nAnalysis:\n- Maniac's bluff frequency is about 65% (AF 7.0+)\n- Alpha for a 50% pot bet = 0.5 ÷ (1 + 0.5) = 33%\n- The opponent's fold rate to small bets is only about 25%\n- Your A-Q (top pair) beats most of his bluffing range\n\nWhy call wider than MDF?\n- MDF requires defending about 67%, but your read is that he bluffs too much\n- A 65% bluff frequency is far above the 33% Alpha threshold, so calling has clearly positive expectation\n- Rough estimate: EV(call) ≈ +4.8BB (most of his range is hands you beat)\n- Expected result: exploit Maniac's over-aggressive tendencies\n\nKey point: against a high-bluff opponent (Maniac) you can safely continue with a wider range; top pair beats his entire bluffing range.",
+      "Case M2: Defending less than MDF against a Nit",
+      "BTN vs Nit, board J♣ 7♦ 3♠ 2♦ K♥, pot 25BB\n\nScenario:\n- Nit opens 2.5BB from UTG\n- BTN calls\n- Flop J-7-3, Nit bets 8BB, BTN calls\n- Turn 2, Nit bets 15BB\n- River K, Nit shoves 40BB into a 50BB pot\n- BTN holds Q-Q, facing the river shove\n\nKey decision: fold even though MDF suggests continuing\n\nAnalysis:\n- MDF against the shove = 50 ÷ (50 + 40) ≈ 56%, i.e. about 56% defense required\n- But Nit's river range is almost only value hands:\n  - AA, KK, JJ, KJ (almost no bluffs)\n  - AF < 1.0 means very few bluffs\n  - Q-Q loses to most of those value hands (AA/KK/JJ/KJ)\n\nWhy can we fold below MDF?\n- Against Nit, the value-to-bluff ratio of his actual range is far above the theoretical GTO ratio\n- MDF assumes ranges are balanced, but Nit's range is heavily value-weighted\n- EV(fold) = 0, while EV(call) ≈ −40BB (almost surely lose, yet you must put in 40BB more)\n- Opponent information takes precedence over pure MDF calculation\n\nKey point: against an ultra-tight player's (Nit) big river bet, fold even though MDF suggests calling. A Nit almost never bluffs, and Q-Q is completely behind his range.",
       "Compute the baseline first, then read the opponent: MDF vs Alpha",
-      "MDF = pot ÷ (pot + bet)\nAlpha = bet ÷ (pot + bet)\nExample: pot 25BB, opponent bets 20BB\nMDF = 25 ÷ (25 + 20) ≈ 55.6%\nAlpha = 20 ÷ 45 ≈ 44.4%\nThey are complementary (MDF + Alpha = 100%): if the opponent's bluff frequency exceeds Alpha, defending wider is profitable; if below Alpha, tightening is profitable.",
-      "MDF does not mean \"you must call that many hands\". It means \"against a balanced opponent, if you defend less than MDF, he profits by betting any two cards\". Once you can read the opponent's actual bluff frequency and value-to-bluff ratio, do not copy MDF mechanically — the direction of deviation depends on what error the opponent makes, and the size depends on how stable that error is and your sample size.",
-      "Case M3 (turn two-thirds pot bet): pot 30BB, opponent bets 20BB (about two-thirds pot).\n\nBaseline:\n- MDF = 30 ÷ (30 + 20) = 60%\n- Alpha = 20 ÷ 50 = 40%\n\nRead the opponent:\n- Nit (AF < 1.0): actual bluff frequency may be only 10-15%, far below Alpha 40% → folding below MDF is correct; keep only hands that beat his value range\n- Maniac (AF > 5): bluff frequency may exceed 50%, above Alpha 40% → call wider; medium pairs carry more showdown value than they seem\n- Unknown opponent: start from MDF 60% so you cannot be exploited by any two cards, then adjust as you observe",
-      "MDF and Alpha are two sides of one coin: whether the bettor can profit with any two cards depends on whether your defense falls below MDF; how much you should defend depends on whether his actual bluff frequency exceeds Alpha.",
-      "Counter-intuitive: against a Nit who almost never bluffs, calling a river shove at 56% or more because of MDF is just burning money in the long run. When the balance assumption fails, folding below MDF is the better exploit; against a Maniac, \"precise defense\" only makes you fold hands you should call.",
-      "Give stats a sample size: an AF or WTSD over 50 hands is mostly noise. Record showdown ranges and betting frequencies first, deviate from MDF only after 200+ hands, and write down the reason in your review notes.",
-      "MDF is the baseline when you do not know the opponent; once you have a reliable read, compare his actual bluff frequency with Alpha to decide whether to widen or tighten."
+      "MDF = pot ÷ (pot + bet)\nAlpha = bet ÷ (pot + bet)\nExample: pot 25BB, opponent bets 20BB\nMDF = 25 ÷ (25 + 20) ≈ 55.6%\nAlpha = 20 ÷ 45 ≈ 44.4%\nThe two are complementary (MDF + Alpha = 100%): if the opponent's bluff frequency exceeds Alpha, widening your defense is profitable; if it is below Alpha, tightening is profitable.",
+      "MDF does not mean \"you must call that many hands\"; it means \"against a balanced opponent, if you defend less than MDF, he profits automatically by betting any two cards\". Once you can read the opponent's actual bluff frequency and value-combo ratio, do not apply MDF mechanically — the direction of deviation depends on which mistake the opponent makes, and the size of the deviation depends on how stable that mistake is and on sample size.",
+      "Case M3 (a turn two-thirds-pot bet example): pot 30BB, opponent bets 20BB on the turn (about 2/3 pot).\n\nBaseline:\n- MDF = 30 ÷ (30 + 20) = 60%\n- Alpha = 20 ÷ 50 = 40%\n\nRead the opponent:\n- Nit (AF < 1.0): actual bluff frequency may be only 10-15%, far below Alpha 40% → folding below MDF is correct too; keep only hands that beat his value range\n- Maniac (AF > 5): actual bluff frequency may exceed 50%, above Alpha 40% → call wider; the showdown value of medium pairs is underrated\n- Unknown opponent: start from MDF 60% to make sure you are not automatically exploited by any two cards, then fine-tune as you observe",
+      "MDF and Alpha are two sides of one coin: whether the bettor can profit with any two cards depends on whether your defense frequency falls below MDF; how much you should defend depends on whether the opponent's actual bluff frequency exceeds Alpha.",
+      "Counter-intuitive: against a Nit's river shove who almost never bluffs, calling at 56%+ because of MDF is just burning money long-term; when the balance assumption behind MDF fails, \"folding below MDF\" is the better exploit. Conversely, against a Maniac, a \"precise defense\" mindset only makes you fold hands you should call.",
+      "Read stats with sample size in mind: AF or WTSD over 50 hands is mostly noise. First record the opponent's showdown range and betting frequency; deviate from MDF only after 200+ hands, and write the reason for the deviation in your review notes.",
+      "MDF is the defensive baseline \"when you do not know the opponent\"; once you have a stable read, compare his actual bluff frequency with Alpha to decide whether to widen or tighten."
     ],
     "l4-overbet": [
       "What Is an Overbet?",
@@ -202,8 +200,8 @@
     "l4-range-q1": {
       "question": "What is the core of range thinking?",
       "options": [
-        "Guess the opponent's specific hand",
         "Think about the set of all hands the opponent could hold",
+        "Guess the opponent's specific hand",
         "Only look at your own hand",
         "Memorize all hands"
       ],
@@ -214,8 +212,8 @@
       "options": [
         "Weak hand",
         "Medium strength",
-        "Strong hand or strong draw",
-        "Random behavior"
+        "Random behavior",
+        "Strong hand or strong draw"
       ],
       "explanation": "A Check-Raise usually means a strong hand (two pair+) or a strong draw (combo draw), because it's a strength-showing action."
     },
@@ -232,8 +230,8 @@
     "l4-range-q4": {
       "question": "After UTG opens and the flop is A-9-4, what does UTG's range contain?",
       "options": [
-        "Only small cards",
         "Many strong Ax hands",
+        "Only small cards",
         "Only flushes",
         "Random cards"
       ],
@@ -253,9 +251,9 @@
       "question": "Your range {AA 6 combos, KK 6 combos} versus villain's {AK}. What is the total equity? AA versus AK is about 93% and KK versus AK about 70%.",
       "options": [
         "About 70%",
-        "About 81%",
+        "About 50%",
         "About 93%",
-        "About 50%"
+        "About 81%"
       ],
       "explanation": "Weighted: 0.5×93% + 0.5×70% ≈ 81%; range equity must be weighted by combo share instead of taking the best branch."
     },
@@ -292,9 +290,9 @@
     "l4-range-q10": {
       "question": "Why does a wide range miss low boards more often?",
       "options": [
-        "A wide range contains many offsuit small cards with low hit rates",
-        "A wide range is always junk",
         "A wide range never makes pairs",
+        "A wide range is always junk",
+        "A wide range contains many offsuit small cards with low hit rates",
         "Position decides it"
       ],
       "explanation": "Many offsuit small cards struggle to make pairs or strong draws on low boards, so the hit rate is naturally lower."
@@ -303,17 +301,17 @@
       "question": "Pot is $100, opponent bets $50. What equity do you need to profitably call?",
       "options": [
         "20%",
-        "25%",
+        "50%",
         "33%",
-        "50%"
+        "25%"
       ],
       "explanation": "You need at least 25% equity ($50/$200 = 25%), which is the pot odds. Above 25% is +EV."
     },
     "l4-ev-q2": {
       "question": "A +EV decision loses. What does that mean?",
       "options": [
-        "The decision was wrong",
         "Bad luck — the decision itself was correct",
+        "The decision was wrong",
         "Should switch strategies",
         "The EV calculation was wrong"
       ],
@@ -323,8 +321,8 @@
       "question": "What does EV stand for?",
       "options": [
         "Extra Value",
-        "Expected Value",
         "Equal Value",
+        "Expected Value",
         "Easy Victory"
       ],
       "explanation": "EV = Expected Value, the average profit of a decision over the long run."
@@ -333,9 +331,9 @@
       "question": "What does a +EV decision mean?",
       "options": [
         "Guaranteed win",
-        "Long-term average profit",
+        "No risk",
         "Short-term profit",
-        "No risk"
+        "Long-term average profit"
       ],
       "explanation": "A +EV decision doesn't win every time, but is profitable on average over the long run."
     },
@@ -372,10 +370,10 @@
     "l4-ev-q8": {
       "question": "How should the 100BB already invested in the pot be treated?",
       "options": [
-        "As dead money that should not affect comparing future branches",
+        "It decides whether you fold",
         "It must be counted as a cost of calling",
         "It must be recovered to avoid a loss",
-        "It decides whether you fold"
+        "As dead money that should not affect comparing future branches"
       ],
       "explanation": "Chips already in the pot are dead money; call EV depends only on future branches."
     },
@@ -400,24 +398,24 @@
       "explanation": "Bet EV = fold rate×pot + (1-fold rate)×(equity×net win - loss rate×bet)."
     },
     "l4-ev-rc-q1": {
-      "question": "In Case E1, with K♣Q♣ facing a TAG checking the river, Hero should?",
+      "question": "In Case E1, with K♣Q♣ on the river facing a TAG's check, Hero should?",
       "options": [
-        "Check back",
         "Value bet",
+        "Check back",
         "Fold",
         "All-in"
       ],
-      "explanation": "Value bet even with the second-best hand. TAG's river range is mostly weak Ax after calling two streets."
+      "explanation": "Value bet against worse hands: the opponent's calling range holds enough worse Qx and small pocket pairs that lose to KQ but still call; Ax beats you instead. If the opponent's range were mostly Ax, checking would be better."
     },
     "l4-ev-rc-q2": {
-      "question": "In Case E2, with T♥J♥ having a combo draw on the flop, Hero should?",
+      "question": "In Case E2, with T♥J♥ holding a combo draw on the flop, Hero should?",
       "options": [
         "Check",
-        "C-bet semi-bluff",
+        "Raise",
         "Fold",
-        "Raise"
+        "C-bet semi-bluff"
       ],
-      "explanation": "The value of a combo draw comes from both fold equity and showdown equity. EV(bet) ≈ +7.7BB vs EV(check) ≈ 5.4BB."
+      "explanation": "The value of a combo draw comes from two sources — fold equity + showdown equity. EV(bet) ≈ +7.7BB vs EV(check) ≈ 5.4BB."
     },
     "l4-ev-rc-q3": {
       "question": "In Case E1, how much higher is EV(bet) than EV(check back)?",
@@ -442,8 +440,8 @@
     "l4-ev-rc-q5": {
       "question": "In the previous question, what is the net win inside the called branch?",
       "options": [
-        "10BB",
         "16BB",
+        "10BB",
         "22BB",
         "6BB"
       ],
@@ -452,10 +450,10 @@
     "l4-ev-rc-q6": {
       "question": "What is the precondition for value betting the river with your second-best hand?",
       "options": [
-        "Villain's calling range holds many worse hands",
+        "The pot is small",
         "Your hand must be the nuts",
         "Villain never folds",
-        "The pot is small"
+        "Villain's calling range holds many worse hands"
       ],
       "explanation": "Value betting requires being called by worse, so a second-best hand profits whenever villain's range is weak."
     },
@@ -482,9 +480,9 @@
     "l4-ev-rc-q9": {
       "question": "A combo draw has not completed on the flop. Where does its equity come from?",
       "options": [
-        "The chance of completing over the two remaining streets",
-        "It is already made",
         "Villain folding",
+        "It is already made",
+        "The chance of completing over the two remaining streets",
         "Position"
       ],
       "explanation": "Before completing, equity is the out-based probability over the remaining streets, so 15 outs is about 54% over two streets."
@@ -492,9 +490,9 @@
     "l4-ev-rc-q10": {
       "question": "In Case E2, how much EV does the fold branch contribute?",
       "options": [
-        "4.5BB",
-        "6BB",
         "10BB",
+        "6BB",
+        "4.5BB",
         "16BB"
       ],
       "explanation": "Fold rate 45% × pot 10BB = 4.5BB."
@@ -513,9 +511,9 @@
       "question": "Against a Calling Station, which strategy is correct?",
       "options": [
         "Bluff frequently",
-        "Value bet with strong hands",
+        "Fold and wait for his raise",
         "3-bet bluff him",
-        "Fold and wait for his raise"
+        "Value bet with strong hands"
       ],
       "explanation": "A Calling Station rarely folds but rarely raises. The right strategy is value betting with strong hands — never bluff him."
     },
@@ -542,8 +540,8 @@
     "l4-opp-q5": {
       "question": "What is the most obvious trait of a Calling Station?",
       "options": [
-        "Raises frequently",
         "Calls too much, folds too little",
+        "Raises frequently",
         "Folds often",
         "Always All-in"
       ],
@@ -572,8 +570,8 @@
     "l4-opp-q8": {
       "question": "What is the standard adjustment against a LAG's wide raises?",
       "options": [
-        "Trap with strong hands and fold less to their C-Bets",
         "Only continue with the nuts",
+        "Trap with strong hands and fold less to their C-Bets",
         "Fold everything",
         "Bluff more often"
       ],
@@ -602,8 +600,8 @@
     "l4-blockers-q1": {
       "question": "You hold one A. How does the opponent's AA combo count change?",
       "options": [
-        "From 6 to 3",
         "From 6 to 1",
+        "From 6 to 3",
         "From 4 to 2",
         "From 16 to 12"
       ],
@@ -613,9 +611,9 @@
       "question": "Why is A5s a better 3-bet bluff than 76s?",
       "options": [
         "A5s is stronger",
-        "The A blocker reduces the opponent's AA/AK combos",
+        "76s has no flush potential",
         "A5s plays better postflop",
-        "76s has no flush potential"
+        "The A blocker reduces the opponent's AA/AK combos"
       ],
       "explanation": "The A in A5s blocks the strong hands the opponent most likely continues with (AA, AK), making them more likely to fold and raising the bluff's success rate."
     },
@@ -632,9 +630,9 @@
     "l4-blockers-q4": {
       "question": "You hold A♠. How many AK combos does villain have, down from 16?",
       "options": [
-        "3 combos",
-        "9 combos",
         "12 combos",
+        "9 combos",
+        "3 combos",
         "16 combos"
       ],
       "explanation": "AK = the remaining 3 aces × 4 kings = 12 combos, a reduction of about 25%."
@@ -653,9 +651,9 @@
       "question": "You hold K♠. How many AA combos does villain have?",
       "options": [
         "3 combos",
-        "6 combos, unchanged",
+        "12 combos",
         "1 combo",
-        "12 combos"
+        "6 combos, unchanged"
       ],
       "explanation": "A king does not block an ace: AA stays C(4,2) = 6 combos, and only holding an ace cuts it to 3."
     },
@@ -672,8 +670,8 @@
     "l4-blockers-q8": {
       "question": "Villain's 3-bet range {AA, KK, AK} has 28 combos. How many remain when you hold AK?",
       "options": [
-        "9 combos",
         "15 combos",
+        "9 combos",
         "21 combos",
         "28 combos"
       ],
@@ -682,9 +680,9 @@
     "l4-blockers-q9": {
       "question": "On a monotone board, what is the main value of holding the ace of that suit?",
       "options": [
-        "It blocks villain's nut flush, thinning their value and favoring a call",
-        "It blocks your own draw",
         "There is no value",
+        "It blocks your own draw",
+        "It blocks villain's nut flush, thinning their value and favoring a call",
         "It makes villain more likely to call"
       ],
       "explanation": "The nut flush needs the ace of that suit, so holding it removes villain's nut combos and makes a bet look more like a bluff."
@@ -692,9 +690,9 @@
     "l4-blockers-q10": {
       "question": "How should the blocker effect be characterized?",
       "options": [
-        "As a marginal edge that can be decisive in close decisions",
-        "It decides every decision outright",
         "It only matters preflop",
+        "It decides every decision outright",
+        "As a marginal edge that can be decisive in close decisions",
         "It is unrelated to combos"
       ],
       "explanation": "Blockers rarely flip a decision, but they can be the deciding factor at a close decision point."
@@ -703,9 +701,9 @@
       "question": "What is the core trait of GTO strategy?",
       "options": [
         "Wins the most money",
-        "Unexploitable",
+        "Only looks at hand strength",
         "Always raises",
-        "Only looks at hand strength"
+        "Unexploitable"
       ],
       "explanation": "GTO's core is being unexploitable — no matter how the opponent adjusts, they can't profit from you."
     },
@@ -733,9 +731,9 @@
       "question": "What is the core assumption of GTO strategy?",
       "options": [
         "The opponent makes mistakes",
-        "Both players play perfectly",
+        "You should always bluff",
         "Luck decides everything",
-        "You should always bluff"
+        "Both players play perfectly"
       ],
       "explanation": "GTO assumes both players play perfectly; any deviation from GTO gets exploited."
     },
@@ -752,8 +750,8 @@
     "l4-gto-q6": {
       "question": "When you bet 1/2 pot on the river, what share of your betting range should be bluffs?",
       "options": [
-        "20%",
         "25%",
+        "20%",
         "33%",
         "50%"
       ],
@@ -772,9 +770,9 @@
     "l4-gto-q8": {
       "question": "What does a mixed strategy mean in GTO?",
       "options": [
-        "Playing the same hand at the same node with fixed proportions of different actions",
-        "Deciding by mood",
         "Changing style every hand",
+        "Deciding by mood",
+        "Playing the same hand at the same node with fixed proportions of different actions",
         "Only playing strong hands"
       ],
       "explanation": "A mixed strategy splits actions by an exact ratio, such as 70% raise and 30% call, so that every response is indifferent."
@@ -813,9 +811,9 @@
       "question": "What is node locking for?",
       "options": [
         "Computing GTO strategy",
-        "Fixing the opponent's strategy deviation and finding the optimal response",
+        "Deciding bet size",
         "Locking your own strategy",
-        "Deciding bet size"
+        "Fixing the opponent's strategy deviation and finding the optimal response"
       ],
       "explanation": "Node locking assumes the opponent deviates from GTO, then recomputes our optimal exploitative response."
     },
@@ -832,8 +830,8 @@
     "l4-gt-q4": {
       "question": "What is a Game Tree?",
       "options": [
-        "A poker variant",
         "A tree diagram of all possible actions",
+        "A poker variant",
         "A scoring tool",
         "Chip management"
       ],
@@ -843,8 +841,8 @@
       "question": "Why can't poker's game tree be solved completely?",
       "options": [
         "Too simple",
-        "Computational load too large",
         "Meaningless",
+        "Computational load too large",
         "Rules forbid it"
       ],
       "explanation": "Poker's game tree is astronomically large (information sets ~10^160) and can't be fully computed."
@@ -854,8 +852,8 @@
       "options": [
         "+2.4BB",
         "+3.6BB",
-        "+4.2BB",
-        "+6.0BB"
+        "+6.0BB",
+        "+4.2BB"
       ],
       "explanation": "Node EV = 0.4×6 + 0.6×3 = 2.4 + 1.8 = +4.2BB."
     },
@@ -872,8 +870,8 @@
     "l4-gt-q8": {
       "question": "What determines the optimal decision at the current node?",
       "options": [
-        "The accumulated EV of all later nodes",
         "Only the current pot",
+        "The accumulated EV of all later nodes",
         "Only the equity on this street",
         "Only the opponent's profile"
       ],
@@ -883,8 +881,8 @@
       "question": "A node has three branches: fold 30% winning 8BB, call 50% with subtree +4BB, raise 20% with subtree -2BB. What is the node EV?",
       "options": [
         "+3.2BB",
-        "+4.0BB",
         "+5.6BB",
+        "+4.0BB",
         "+8.0BB"
       ],
       "explanation": "0.3×8 + 0.5×4 + 0.2×(-2) = 2.4 + 2.0 - 0.4 = +4.0BB."
@@ -892,9 +890,9 @@
     "l4-gt-q10": {
       "question": "Villain never bluffs the river. After node locking, what should you do?",
       "options": [
-        "Fold more bluff catchers",
-        "Call more often",
         "Raise more often",
+        "Call more often",
+        "Fold more bluff catchers",
         "Nothing changes"
       ],
       "explanation": "If villain's river bets are almost all value, bluff catchers have no purpose and should be folded more."
@@ -904,8 +902,8 @@
       "options": [
         "10%",
         "25%",
-        "33%",
-        "50%"
+        "50%",
+        "33%"
       ],
       "explanation": "When you bet full pot, the opponent needs 33% equity to call, so your bluff share should be 33%."
     },
@@ -922,8 +920,8 @@
     "l4-freq-q3": {
       "question": "When can you break balance?",
       "options": [
-        "Anytime",
         "Against weak players who clearly deviate from GTO",
+        "Anytime",
         "Never",
         "Only preflop"
       ],
@@ -933,9 +931,9 @@
       "question": "What is the purpose of frequency balance?",
       "options": [
         "Win more",
-        "Prevent the opponent from exploiting your patterns",
+        "Save time",
         "Look professional",
-        "Save time"
+        "Prevent the opponent from exploiting your patterns"
       ],
       "explanation": "Frequency balance makes your strategy unexploitable — the opponent can't profit by observing your patterns."
     },
@@ -962,8 +960,8 @@
     "l4-freq-q7": {
       "question": "When you bet 1/3 pot on the river, roughly what share of your betting range should be bluffs?",
       "options": [
-        "10%",
         "20%",
+        "10%",
         "25%",
         "33%"
       ],
@@ -972,10 +970,10 @@
     "l4-freq-q8": {
       "question": "What question does MDF answer?",
       "options": [
-        "How often I must continue as the defender",
+        "Villain's fold rate",
         "How many bluffs my betting range should hold",
         "The break-even equity for a single call",
-        "Villain's fold rate"
+        "How often I must continue as the defender"
       ],
       "explanation": "MDF = P/(P+b) describes the defender's minimum continuing frequency, a different formula from bluff share and break-even calling equity."
     },
@@ -1013,9 +1011,9 @@
       "question": "When should you fold more often than MDF?",
       "options": [
         "The opponent is a Maniac",
-        "The opponent rarely bluffs (e.g. Nit)",
+        "The pot is big",
         "You're in position",
-        "The pot is big"
+        "The opponent rarely bluffs (e.g. Nit)"
       ],
       "explanation": "Against an opponent who rarely bluffs (e.g. Nit), their betting range is value-heavy, so fold more than MDF."
     },
@@ -1042,8 +1040,8 @@
       "question": "When the opponent bets pot, what is the MDF?",
       "options": [
         "33%",
-        "50%",
         "67%",
+        "50%",
         "75%"
       ],
       "explanation": "Betting pot: MDF = pot/(pot+pot) = 50%. Defend at least 50% to avoid endless bluff exploitation."
@@ -1053,8 +1051,8 @@
       "options": [
         "43%",
         "50%",
-        "57%",
-        "67%"
+        "67%",
+        "57%"
       ],
       "explanation": "MDF = 1/(1+0.75) ≈ 57%."
     },
@@ -1071,8 +1069,8 @@
     "l4-mdf-q8": {
       "question": "Facing a 200% pot bet, MDF is about?",
       "options": [
-        "25%",
         "33%",
+        "25%",
         "40%",
         "50%"
       ],
@@ -1081,9 +1079,9 @@
     "l4-mdf-q9": {
       "question": "As the bet size grows, the MDF you need?",
       "options": [
-        "Gets lower",
-        "Gets higher",
         "Stays the same",
+        "Gets higher",
+        "Gets lower",
         "Rises and then falls"
       ],
       "explanation": "Bigger bets give you better pot odds, so the required defending frequency falls."
@@ -1091,9 +1089,9 @@
     "l4-mdf-q10": {
       "question": "What is the correct understanding of MDF?",
       "options": [
-        "A safety net against over-folding rather than a strict rule",
-        "It must be followed to the decimal",
         "It equals the break-even calling equity",
+        "It must be followed to the decimal",
+        "A safety net against over-folding rather than a strict rule",
         "It applies only preflop"
       ],
       "explanation": "MDF is a theoretical limit and safety net; in practice you adjust it to opponent tendencies."
@@ -1102,17 +1100,17 @@
       "question": "In case M1, why can you call with a wider range than MDF?",
       "options": [
         "Good pot odds",
-        "The opponent is a Maniac with very high bluff frequency",
+        "Favorable position",
         "My hand is strong",
-        "Favorable position"
+        "The opponent is a Maniac with very high bluff frequency"
       ],
       "explanation": "Against a Maniac (AF 7.0+), the bluff frequency (65%) far exceeds the Alpha threshold (33%), so call wider to exploit."
     },
     "l4-mdf-rc-q2": {
       "question": "In case M2, why fold against the Nit even though MDF suggests calling?",
       "options": [
-        "The NIT almost never bluffs — the value range is extremely strong",
         "Folding loses less",
+        "The NIT almost never bluffs — the value range is extremely strong",
         "MDF was calculated wrong",
         "My QQ is too weak"
       ],
@@ -1122,8 +1120,8 @@
       "question": "In Case M1, what is the alpha threshold for a 50% pot bet?",
       "options": [
         "25%",
-        "33%",
         "40%",
+        "33%",
         "50%"
       ],
       "explanation": "Alpha = b/(P+b) = 0.5/1.5 ≈ 33%."
@@ -1133,8 +1131,8 @@
       "options": [
         "+2.0BB",
         "+3.5BB",
-        "+4.8BB",
-        "+6.5BB"
+        "+6.5BB",
+        "+4.8BB"
       ],
       "explanation": "0.65×9 - 0.35×3 = 5.85 - 1.05 = +4.8BB."
     },
@@ -1161,8 +1159,8 @@
     "l4-mdf-rc-q7": {
       "question": "Why should you fold in practice when MDF suggests calling?",
       "options": [
-        "MDF assumes roughly balanced value and bluffs, while the nit is heavily value-weighted",
         "The MDF formula is wrong",
+        "MDF assumes roughly balanced value and bluffs, while the nit is heavily value-weighted",
         "MDF only applies on the flop",
         "Villain has a deeper stack"
       ],
@@ -1171,10 +1169,10 @@
     "l4-mdf-rc-q8": {
       "question": "What are the two directions for deviating from MDF based on opponent information?",
       "options": [
-        "Defend wider against heavy bluffs and tighter against super-tight players",
+        "Opponent type is irrelevant",
         "Always defend wider",
         "Always defend tighter",
-        "Opponent type is irrelevant"
+        "Defend wider against heavy bluffs and tighter against super-tight players"
       ],
       "explanation": "If villain bluffs too much you widen your continuing range; if they never bluff you tighten. The direction follows their tendency."
     },
@@ -1202,9 +1200,9 @@
       "question": "What is the core precondition of an overbet?",
       "options": [
         "Big pot",
-        "You have the nuts advantage",
+        "You're in position",
         "The opponent is a Maniac",
-        "You're in position"
+        "You have the nuts advantage"
       ],
       "explanation": "The core condition is the nuts advantage: your range contains super strong hands the opponent can't have, giving your overbet credibility."
     },
@@ -1231,8 +1229,8 @@
       "question": "When an overbet gets called, what does it usually mean?",
       "options": [
         "The opponent has a weak hand",
-        "The opponent has a strong hand",
         "The opponent is bluffing",
+        "The opponent has a strong hand",
         "No information"
       ],
       "explanation": "An overbet getting called usually means the opponent has a strong hand (weak hands fold)."
@@ -1242,8 +1240,8 @@
       "options": [
         "River with nuts advantage",
         "Opponent's range is capped",
-        "The opponent is a Calling Station",
-        "Dry flop board"
+        "Dry flop board",
+        "The opponent is a Calling Station"
       ],
       "explanation": "Don't overbet a Calling Station — they call with a very wide range, making your bluff parts -EV."
     },
@@ -1331,9 +1329,9 @@
       "question": "Facing a 100% pot bet, the ideal value:bluff ratio is about?",
       "options": [
         "1:1",
-        "2:1",
+        "4:1",
         "3:1",
-        "4:1"
+        "2:1"
       ],
       "explanation": "Facing a full-pot bet, MDF = 50%. To make the opponent indifferent, value:bluff ≈ 2:1 (67% value, 33% bluff)."
     },
@@ -1360,9 +1358,9 @@
     "l4-rc-q7": {
       "question": "A small bet of 25-33% pot corresponds to which range shape?",
       "options": [
-        "Merged, wide",
-        "Polarized",
         "Indifferent to range shape",
+        "Polarized",
+        "Merged, wide",
         "Only bluffs"
       ],
       "explanation": "A small size supports a wide range containing plenty of medium hands, which is a merged range."
@@ -1370,10 +1368,10 @@
     "l4-rc-q8": {
       "question": "A large river bet of 100% pot or more corresponds to which range shape?",
       "options": [
-        "Polarized",
+        "Only medium hands",
         "Merged",
         "Uniform",
-        "Only medium hands"
+        "Polarized"
       ],
       "explanation": "Large sizes keep only the nuts and blocker bluffs, a polarized range."
     },
@@ -1401,9 +1399,9 @@
       "question": "Opponent bets 1/2 pot on the river. What is the minimum equity your call needs?",
       "options": [
         "20%",
-        "25%",
+        "50%",
         "33%",
-        "50%"
+        "25%"
       ],
       "explanation": "Required call equity = bet/(pot + 2×bet). Facing 1/2 pot with pot 1 and a 0.5 call, the total pot after you call is 1 + 0.5 + 0.5 = 2 → 0.5/2 = 25%. So you need at least 25% equity to call. Note that 0.5/(1+0.5) ≈ 33% is Alpha — the break-even fold frequency for the aggressor's bluff, not the caller's number."
     },
@@ -1420,8 +1418,8 @@
     "l4-bc-q3": {
       "question": "Facing a Nit's big river bet, you should?",
       "options": [
-        "Widen your bluff-catching range",
         "Tighten your bluff-catching range",
+        "Widen your bluff-catching range",
         "Call with any pair",
         "Always Raise"
       ],
@@ -1431,8 +1429,8 @@
       "question": "Villain bets 2/3 pot. What break-even equity does your call need?",
       "options": [
         "25%",
-        "28.6%",
         "33%",
+        "28.6%",
         "40%"
       ],
       "explanation": "0.667 ÷ (1 + 1.333) ≈ 28.6%, using b/(P+2b)."
@@ -1440,10 +1438,10 @@
     "l4-bc-q5": {
       "question": "What does alpha, computed as b/(P+b), answer?",
       "options": [
-        "The attacker's break-even fold rate for a pure bluff",
+        "The value share of a bet",
         "The caller's break-even equity",
         "The defender's minimum continuing frequency",
-        "The value share of a bet"
+        "The attacker's break-even fold rate for a pure bluff"
       ],
       "explanation": "Alpha is the attacker's metric: how often a bluff needs to fold villain out. It is not used for calling decisions."
     },
@@ -1460,9 +1458,9 @@
     "l4-bc-q7": {
       "question": "When you hold a card that blocks villain's bluffing range, the case for calling?",
       "options": [
-        "Gets weaker",
-        "Gets stronger",
         "Is unaffected",
+        "Gets stronger",
+        "Gets weaker",
         "Becomes a mandatory raise"
       ],
       "explanation": "Blocking bluff combos increases the value share of villain's range and weakens the case for calling."
@@ -1470,10 +1468,10 @@
     "l4-bc-q8": {
       "question": "Which of the following signals over-bluffing?",
       "options": [
-        "A river bet frequency above 40%",
+        "Always showing the nuts",
         "A C-Bet frequency below 30%",
         "Never raising",
-        "Always showing the nuts"
+        "A river bet frequency above 40%"
       ],
       "explanation": "A river betting frequency above 40%, or a C-Bet frequency above 70%, signals over-bluffing."
     },
@@ -3193,9 +3191,9 @@
       "Spot the sunk-cost fallacy (chips already in the pot are dead money) and explain that EV only compares future branches"
     ],
     "l4-ev-real-cases": [
-      "Judge that second-best hands should value bet when the opponent's range is weak (K♣Q♣ versus a TAG's weak Ax, bet EV about 5BB above check-back)",
-      "Compute the two EV sources of a combo-draw semi-bluff (fold equity plus showdown equity), e.g. 15-out T♥J♥ betting at about +7.7BB, beating checking",
-      "Compare EV(bet) with EV(check) at the same decision point and judge which action has higher expectation"
+      "Judge the right target of thin value betting: K♣Q♣ only profits from worse Qx and small pocket pairs, not from the Ax that beats it; check when the opponent's range is mostly Ax",
+      "Compute the two EV sources of a combo-draw semi-bluff (fold equity + showdown equity), e.g. the 15-out T♥J♥ betting at about +7.7BB beats checking",
+      "Compare EV(bet) and EV(check) at the same decision point, and explain how bet sizing changes the conclusion (e.g. 7BB is worse than checking, while a small 5BB bet is better)"
     ],
     "l4-opponent-reading": [
       "Tell the five opponent types apart (TAG, LAG, Nit, Maniac, Calling Station) from VPIP/PFR/AF, e.g. VPIP 12% with PFR 10% is a Nit",
@@ -3237,9 +3235,9 @@
       "Judge when breaking balance pays (exploitative adjustment against an opponent who clearly deviates from GTO)"
     ],
     "l4-mdf-real-cases": [
-      "Judge that a high-bluff opponent (a Maniac at 65% bluffs, far above the 33% Alpha threshold) can be defended wider than MDF",
-      "Judge that against a Nit (almost never bluffing) you should fold below what MDF requires (QQ trails his value range (AA/KK/JJ/KJ))",
-      "Compare the two directions of deviating from MDF on opponent reads: widen upward versus a Maniac, tighten downward versus a Nit"
+      "Judge that facing a high-bluff opponent (a Maniac, 65% bluffs far above the 33% Alpha threshold) you can continue wider than MDF",
+      "Judge that facing a Nit (who almost never bluffs) you should fold below what MDF requires (QQ trails his river shove range of AA/KK/JJ/KJ)",
+      "Compare the two directions of deviating from MDF on opponent information: widen upward vs a Maniac, tighten downward vs a Nit"
     ],
     "l4-overbet": [
       "Spot the core precondition of an overbet (nut advantage: your range holds super-strength hands the opponent cannot have) and its three typical spots (nut advantage, river polarization, capped opponent)",

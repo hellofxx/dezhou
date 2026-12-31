@@ -23,7 +23,7 @@ export interface LevelCompletion {
   total: number;
 }
 
-/** 某 level 数字（含 L4A+L4B / L7 本土课）在目录层的完成进度 */
+/** 某 level 数字（含 L7 本土课）在目录层的完成进度 */
 export function getLevelCompletion(
   level: number,
   completedLessons: readonly string[],

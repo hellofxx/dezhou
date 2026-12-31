@@ -3,7 +3,7 @@
  *
  * 口径（PRD §5.16.13 / P2）：
  * - 只有**本级核心课全部完成**后开放（门禁由 store `isLevelLessonsCompleted` 判定）；
- * - 从本级已应用题库（`data/lessons/loaders` 合并 L4A+4B、L7 含本土课）抽 12 题，
+ * - 从本级已应用题库（`data/lessons/loaders` 合并同 level 条目、L7 含本土课）抽 12 题，
  *   每题带来源课 lessonId 与 eloDimension（首轮 ELO 归属 + 错题 SRS 回链）；
  * - 抽题走 shared `drawByAttempt`，键 `checkpoint-level-<n>` + 会话种子：
  *   同一次作答题序稳定，重考换种子重新抽题；

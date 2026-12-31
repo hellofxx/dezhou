@@ -282,21 +282,6 @@ try {
   const { applyQuizBank } = await server.ssrLoadModule('/src/features/strategy-academy/utils/applyQuizBank.ts');
 
   const standard = courses.LEVELS.map((level) => projectLevel(level, level.lessons));
-  /**
-   * 变体 L4 合并展示：标准侧 L4 拆 l4a/l4b 两个条目，变体课只有一组 level:4 课程；
-   * 若按数字 level 直接匹配标准条目会把同一组课重复挂到 l4a 与 l4b。
-   * 这里按数字 level 去重，并为 L4 提供合并标题；id 保留 `l4b` 以维持
-   * 标准 L8 `prerequisiteLevelIds: ['l4b']` 的可解析性。
-   */
-  const VARIANT_LEVEL_OVERRIDES = {
-    4: {
-      id: 'l4b',
-      title: '进阶思维 · 范围、EV 与 GTO',
-      description: '范围、EV 与 GTO 博弈的整合',
-      icon: 'brain',
-      unlockRequirement: '完成 Level 3 所有课程',
-    },
-  };
   const variantLevels = (variant) => {
     const byLevel = new Map();
     for (const lesson of variantIndex.VARIANT_LESSON_INDEX[variant]) {
@@ -314,8 +299,8 @@ try {
       .toSorted(([a], [b]) => a - b)
       .map(([levelNumber, lessons]) => {
         const base = baseByLevel.get(levelNumber);
-        const override = VARIANT_LEVEL_OVERRIDES[levelNumber];
-        return projectLevel({ ...base, ...override }, lessons);
+        const meta = variantIndex.VARIANT_LEVEL_METADATA?.[variant]?.[levelNumber];
+        return projectLevel(meta ? { ...base, ...meta } : base, lessons);
       });
   };
 
@@ -346,7 +331,7 @@ try {
   };
 
   const standardLessonRefs = [];
-  for (const filePath of listFiles(path.join(variantsRoot, 'standard'), (name) => /^standardLevel\d+[ab]?\.ts$/.test(name))) {
+  for (const filePath of listFiles(path.join(variantsRoot, 'standard'), (name) => /^standardLevel\d+\.ts$/.test(name))) {
     standardLessonRefs.push(await collectLessons(filePath, 'standard'));
   }
   const localLessonRefs = [];

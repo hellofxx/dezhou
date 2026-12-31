@@ -52,17 +52,16 @@ describe('findNextAccessibleLesson', () => {
     expect(resolved({ variant: STANDARD, completedLessons: completed, basicsCompleted: true })).toBe('l2-raise-sizing');
   });
 
-  it('定位测评免修条目被跳过：l1–l4a 免修后指向 L4B 首课', () => {
-    const creditLevels = ['l1', 'l2', 'l3', 'l4a'];
+  it('定位测评免修条目被跳过：l1–l4 全免修但 L5 仍需实际完成 → null', () => {
+    const creditLevels = ['l1', 'l2', 'l3', 'l4'];
     const next = findNextAccessibleLesson({
       variant: STANDARD,
       completedLessons: [],
       creditLevels,
       basicsCompleted: true,
     });
-    expect(next?.levelEntryId).toBe('l4b');
-    expect(next?.id).toBe('l4-gto-basics');
-    expect(resolved({ variant: STANDARD, completedLessons: [], creditLevels, basicsCompleted: true })).toBe('l4-gto-basics');
+    expect(next).toBeNull();
+    expect(resolved({ variant: STANDARD, completedLessons: [], creditLevels, basicsCompleted: true })).toBeNull();
   });
 
   it('L7 门禁遵循 L3+L5 先修：仅完成 L3 时不返回 L7 课时', () => {
@@ -72,8 +71,8 @@ describe('findNextAccessibleLesson', () => {
       completedLessons: completed,
       basicsCompleted: true,
     });
-    // L4A 可进入，而非 L7
-    expect(next?.levelEntryId).toBe('l4a');
+    // L4 可进入，而非 L7
+    expect(next?.levelEntryId).toBe('l4');
     expect(next?.id).toBe('l4-range-thinking');
     expect(resolved({ variant: STANDARD, completedLessons: completed, basicsCompleted: true })).toBe('l4-range-thinking');
   });

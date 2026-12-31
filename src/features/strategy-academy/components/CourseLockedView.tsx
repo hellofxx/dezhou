@@ -72,7 +72,7 @@ export function CourseLockedView({
   );
   const accessOptions = useMemo(() => ({ debugUnlocked }), [debugUnlocked]);
 
-  // 无显式前置时回退到前一个条目标题（如 l4b → "进阶思维·范围与EV"）
+  // 无显式前置时回退到前一个条目标题（如 l4 → "进阶思维 · 范围、EV 与 GTO"）
   const levelEntry = levels.find((l) => l.lessons.some((x) => x.id === lesson.id));
   const entryIdx = levelEntry ? levels.indexOf(levelEntry) : -1;
   const prevLevel = entryIdx > 0 ? levels[entryIdx - 1] : undefined;

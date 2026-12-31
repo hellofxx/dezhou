@@ -20,7 +20,7 @@ const STANDARD_LESSON_IDS = STANDARD_LEVEL_SUMMARIES.flatMap((level) =>
   level.lessons.map((lesson) => lesson.id),
 );
 
-/** manifest 的变体 L4 在 l4a/l4b 下重复，按 id 去重 */
+/** manifest 的课程条目按 id 去重 */
 const HEADS_UP_LESSON_IDS = [
   ...new Set(
     HEADS_UP_LEVEL_SUMMARIES.flatMap((level) => level.lessons.map((lesson) => lesson.id)),

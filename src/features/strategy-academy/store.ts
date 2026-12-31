@@ -95,7 +95,7 @@ interface AcademyStore {
   resetProgress: () => void;
   isLevelUnlocked: (level: number) => boolean;
   /**
-   * 按 LevelInfo.id（如 'l4a'/'l4b'）判断单个 Level 条目是否解锁，区分同 level 数字的 4A/4B。
+   * 按 LevelInfo.id（如 'l4' / 'l8'）判断单个 Level 条目是否解锁。
    * 传入 variant 时按该变体的 Level 序列解析前置；缺省沿用 activeVariant。
    */
   isLevelEntryUnlocked: (levelId: string, variant?: PokerVariant) => boolean;
@@ -291,8 +291,7 @@ export const useAcademyStore = create<AcademyStore>()(
         );
       },
 
-      // P0 修复（审计 1.1）：按 LevelInfo 条目判定解锁，消除 l4a/l4b 同为 level:4 时
-      // isLevelUnlocked(4) “任一条目满足即解锁”导致的 4B 门禁旁路。
+      // 按 LevelInfo 条目判定解锁（标准 L4A/L4B 已合并为单一 L4 条目）；
       // 变体门禁按当前 activeVariant 的 Level 序列解析前置与上一级，不误用标准课完成态。
       isLevelEntryUnlocked: (levelId, variant) => {
         if (isDebugUnlockActive()) return true; // 调试解锁：解除全部 Level 条目门禁
@@ -447,7 +446,7 @@ export const useAcademyStore = create<AcademyStore>()(
     }),
     {
       name: 'strategy-academy-progress',
-      version: 9,
+      version: 10,
       migrate: (persistedState: unknown, fromVersion: number) =>
         migrateStrategyAcademyState(persistedState, fromVersion) as AcademyStore,
     }

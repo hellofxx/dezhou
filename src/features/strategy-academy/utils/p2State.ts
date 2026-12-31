@@ -5,8 +5,8 @@ import type {
   PlacementState,
 } from '../types';
 
-/** 定位免修上限：只放宽到 L4B，L5+ 必须实际完成。 */
-export const PLACEMENT_CREDIT_LEVELS = ['l1', 'l2', 'l3', 'l4a', 'l4b'] as const;
+/** 定位免修上限：只放宽到 L4，L5+ 必须实际完成。 */
+export const PLACEMENT_CREDIT_LEVELS = ['l1', 'l2', 'l3', 'l4'] as const;
 
 export const MAX_LESSON_NOTE_LENGTH = 2000;
 
@@ -31,7 +31,7 @@ export interface PlacementInput {
   total: number;
 }
 
-/** creditLevels 单调并集，只保留 L1-L4B；不触碰 completedLessons。 */
+/** creditLevels 单调并集，只保留 L1-L4；不触碰 completedLessons。 */
 export function mergePlacement(
   existing: PlacementState | null,
   input: PlacementInput,

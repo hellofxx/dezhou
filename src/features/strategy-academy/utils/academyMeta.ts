@@ -46,7 +46,7 @@ for (const [variant, levels] of Object.entries(LEVELS_BY_VARIANT) as [
   LESSONS_BY_VARIANT.set(variant, [...unique.values()]);
 }
 
-/** 标准 Level 序列（与旧 LEVELS 同口径，含 l4a / l4b） */
+/** 标准 Level 序列（与旧 LEVELS 同口径） */
 export const LEVEL_SUMMARIES: LevelSummary[] = STANDARD_LEVEL_SUMMARIES;
 
 export function getLevelSummaries(): LevelSummary[] {
@@ -57,7 +57,7 @@ export function getLevelSummariesByVariant(variant: PokerVariant): LevelSummary[
   return LEVELS_BY_VARIANT[variant];
 }
 
-/** 某变体的课程摘要（按 id 去重；变体 L4 在 l4a/l4b 两个条目下重复，此处只保留一份） */
+/** 某变体的课程摘要（按 id 去重） */
 export function getVariantLessonSummaries(variant: PokerVariant): LessonSummary[] {
   return LESSONS_BY_VARIANT.get(variant) ?? [];
 }
@@ -97,7 +97,7 @@ export function findLevelSummaryByLessonId(lessonId: string): LevelSummary | und
   return LEVEL_BY_LESSON_ID.get(lessonId);
 }
 
-/** 同 level 数字可对应多个条目（L4 = l4a + l4b），返回标准序列中的全部条目 */
+/** 同 level 数字可对应多个条目（如变体按 level 复用的条目），返回标准序列中的全部条目 */
 export function getLevelSummariesByNumber(level: number): LevelSummary[] {
   return STANDARD_LEVEL_SUMMARIES.filter((entry) => entry.level === level);
 }
@@ -111,7 +111,7 @@ export function getTotalLessonCount(): number {
   return getAllLessonSummaries().length;
 }
 
-/** 某 level 数字的认证题池大小（合并 l4a/l4b 的全部课程 quiz） */
+/** 某 level 数字的认证题池大小（合并该 level 全部条目的课程 quiz） */
 export function getQuizCountForLevel(level: number): number {
   return getLevelSummariesByNumber(level)
     .flatMap((entry) => getCoreLevelLessons(entry))

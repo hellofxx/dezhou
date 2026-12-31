@@ -5,7 +5,7 @@ export interface GraphNode {
   label: string;
   fullTitle: string;
   level: number;
-  /** 所属 LevelInfo 条目 id（如 'l4a'/'l4b'），区分同 level 数字的多条目 */
+  /** 所属 LevelInfo 条目 id（如 'l4'），用于区分同 level 数字的多条目 */
   levelId: string;
   order: number;
   x: number;

@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { createLocalStorageStub, buildPersistPayload } from '@/shared/utils/localStorageStub';
 
 /**
- * strategy-academy store persist migrate 冒烟测试（v0 → v9）。
+ * strategy-academy store persist migrate 冒烟测试（v0 → v10）。
  * 通过预置旧版本 localStorage 数据触发 rehydrate 验证迁移。
  */
 describe('strategy-academy store migrate (v0 → v9)', () => {
@@ -354,6 +354,44 @@ describe('strategy-academy store migrate (v6 → v7)', () => {
     expect(state.placement).toEqual(placement);
     expect(state.bookmarkedLessons).toEqual(['l1-basics']);
     expect(state.lessonNotes['l1-basics']?.text).toBe('note');
+  });
+});
+
+describe('strategy-academy store migrate (v9 → v10)', () => {
+  it('定位免修与推荐起点中的旧 L4A/L4B id 归一为 l4，去重且不触碰完成态', async () => {
+    vi.resetModules();
+    const storageStub = createLocalStorageStub({
+      'strategy-academy-progress': buildPersistPayload(
+        {
+          progress: {
+            completedLessons: ['l1-basics'],
+            quizScores: {},
+            currentLesson: null,
+            startedAt: 1700000000000,
+            completedUnits: {},
+          },
+          placement: {
+            recommendedLevelId: 'l4b',
+            creditLevels: ['l1', 'l2', 'l3', 'l4a'],
+            correct: 16,
+            total: 16,
+            takenAt: 1700000000000,
+          },
+        },
+        9
+      ),
+    });
+    vi.stubGlobal('localStorage', storageStub);
+    vi.stubGlobal('window', { localStorage: storageStub });
+
+    const { useAcademyStore } = await import('./store');
+    const state = useAcademyStore.getState();
+
+    expect(state.placement).toMatchObject({
+      recommendedLevelId: 'l4',
+      creditLevels: ['l1', 'l2', 'l3', 'l4'],
+    });
+    expect(state.progress.completedLessons).toEqual(['l1-basics']);
   });
 });
 

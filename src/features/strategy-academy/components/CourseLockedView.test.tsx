@@ -129,7 +129,7 @@ describe('CourseLockedView：免修与锁定态', () => {
 
   it('L4 被免修时显示已免修且无可点 CTA', () => {
     const lesson = makeLesson({ id: 'l5-test', level: 5 });
-    renderView({ lesson, prereqLevelIds: ['l4b'], creditLevels: ['l4b'] });
+    renderView({ lesson, prereqLevelIds: ['l4'], creditLevels: ['l4'] });
     expect(screen.getByText('已免修')).toBeTruthy();
     expect(screen.queryByText('去完成')).toBeNull();
   });

@@ -20,7 +20,7 @@ export interface NextAccessibleLesson {
   id: string;
   title: string;
   level: number;
-  /** 所属 Level 条目 id（如 'l4b'） */
+  /** 所属 Level 条目 id（如 'l4'） */
   levelEntryId: string;
 }
 

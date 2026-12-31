@@ -305,9 +305,9 @@ describe('StageLane 泳道降噪与顺序稳定', () => {
     expect(lane.querySelectorAll('details[data-stage-relations]').length).toBe(1);
     expect(details.open).toBe(false);
     const summary = details.querySelector('summary')!;
-    const relationLinks = details.querySelectorAll('a[href^="/theory/chapter/"]');
+    const relationItems = details.querySelectorAll('ul > li');
     expect(summary.textContent).toContain(
-      i18n.t('academy.relation.relationCount', { count: relationLinks.length }),
+      i18n.t('academy.relation.relationCount', { count: relationItems.length }),
     );
     expect(lane.textContent).not.toContain(i18n.t('academy.relation.rationale.application'));
     expect(lane.innerHTML).not.toContain('bg-[var(--felt)]/50');

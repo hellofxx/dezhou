@@ -1,9 +1,9 @@
 /**
  * 策略定位测评纯函数（P1）：分档 → creditLevels → 重测并集。
  *
- * 产品口径（PRD §5.16.12 / 计划 Fixed product decisions）：
- * - 16 题分档：0-4 → L1、5-8 → L2、9-11 → L3、12-14 → L4A、15-16 → L4B
- * - creditLevels = 推荐起点之前的全部 Level 条目（L1-L4B 单调前缀），L5+ 永不参与免修
+* 产品口径（PRD §5.16.12 / 计划 Fixed product decisions）：
+ * - 16 题分档：0-4 → L1、5-8 → L2、9-11 → L3、12-16 → L4
+ * - creditLevels = 推荐起点之前的全部 Level 条目（L1-L4 单调前缀），L5+ 永不参与免修
  * - creditLevels 只放宽条目访问，绝不写 completedLessons；重测取并集、不降级
  *
  * 本文件不持有任何持久化状态：分档与免修范围是纯函数，写入由
@@ -16,13 +16,13 @@ import type { PlacementQuestion, PlacementTopic } from '../data/placementQuestio
 import { mergePlacement } from './p2State';
 import { orderResolvedOptions } from './quizShuffle';
 
-/** 可免修的 Level 顺序（L1 → L4B）；与 p2State.PLACEMENT_CREDIT_LEVELS 同序 */
-export const PLACEMENT_LEVELS = ['l1', 'l2', 'l3', 'l4a', 'l4b'] as const;
+/** 可免修的 Level 顺序（L1 → L4）；与 p2State.PLACEMENT_CREDIT_LEVELS 同序 */
+export const PLACEMENT_LEVELS = ['l1', 'l2', 'l3', 'l4'] as const;
 
 export type PlacementLevelId = (typeof PLACEMENT_LEVELS)[number];
 
 /** 最高可免修条目：L5 及以上必须实际完成 */
-export const PLACEMENT_MAX_CREDIT_LEVEL: PlacementLevelId = 'l4b';
+export const PLACEMENT_MAX_CREDIT_LEVEL: PlacementLevelId = 'l4';
 
 /** 题库题量（分档以 16 题为基准） */
 export const PLACEMENT_TOTAL_QUESTIONS = 16;
@@ -32,11 +32,10 @@ export const PLACEMENT_TOTAL_QUESTIONS = 16;
  * 与 16 题题库一一对应；缺省命中最高档（越界钳制后不可能发生，仅作类型收口）。
  */
 const PLACEMENT_BANDS: readonly { maxCorrect: number; levelId: PlacementLevelId }[] = [
-  { maxCorrect: 4, levelId: 'l1' },
-  { maxCorrect: 8, levelId: 'l2' },
-  { maxCorrect: 11, levelId: 'l3' },
-  { maxCorrect: 14, levelId: 'l4a' },
-  { maxCorrect: PLACEMENT_TOTAL_QUESTIONS, levelId: 'l4b' },
+ { maxCorrect: 4, levelId: 'l1' },
+ { maxCorrect: 8, levelId: 'l2' },
+ { maxCorrect: 11, levelId: 'l3' },
+  { maxCorrect: PLACEMENT_TOTAL_QUESTIONS, levelId: 'l4' },
 ];
 
 /** 答对题数 → 推荐起点 Level（越界钳制到两端档位） */

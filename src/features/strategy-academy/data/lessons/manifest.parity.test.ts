@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { LEVELS } from '../courses';
-import { VARIANT_LESSON_INDEX } from './variants';
+import { VARIANT_LESSON_INDEX, VARIANT_LEVEL_METADATA } from './variants';
 import {
   ALL_VARIANT_LESSON_SUMMARIES,
   HEADS_UP_LEVEL_SUMMARIES,
@@ -53,20 +53,6 @@ function projectLevel(level: LevelSummary, lessons: Lesson[]): LevelSummary {
   };
 }
 
-/**
- * 与 `scripts/generate-academy-manifest.mjs` 的 VARIANT_LEVEL_OVERRIDES 保持同步：
- * 变体按数字 level 去重，L4 合并为一个条目（id 保留 l4b 以匹配标准 L8 前置）。
- */
-const VARIANT_LEVEL_OVERRIDES: Record<number, Partial<LevelSummary>> = {
-  4: {
-    id: 'l4b',
-    title: '进阶思维 · 范围、EV 与 GTO',
-    description: '范围、EV 与 GTO 博弈的整合',
-    icon: 'brain',
-    unlockRequirement: '完成 Level 3 所有课程',
-  },
-};
-
 function expectedVariantLevels(variant: 'short-deck' | 'heads-up'): LevelSummary[] {
   const byLevel = new Map<number, Lesson[]>();
   for (const lesson of VARIANT_LESSON_INDEX[variant]) {
@@ -82,12 +68,11 @@ function expectedVariantLevels(variant: 'short-deck' | 'heads-up'): LevelSummary
   }
   return [...byLevel.entries()]
     .toSorted(([a], [b]) => a - b)
-    .map(([levelNumber, lessons]) =>
-      projectLevel(
-        { ...baseByLevel.get(levelNumber)!, ...VARIANT_LEVEL_OVERRIDES[levelNumber] },
-        lessons,
-      ),
-    );
+    .map(([levelNumber, lessons]) => {
+      const base = baseByLevel.get(levelNumber)!;
+      const meta = VARIANT_LEVEL_METADATA[variant]?.[levelNumber];
+      return projectLevel(meta ? { ...base, ...meta } : base, lessons);
+    });
 }
 
 describe('academy manifest 与完整课程数据一致', () => {
@@ -97,9 +82,19 @@ describe('academy manifest 与完整课程数据一致', () => {
     );
   });
 
-  it('short-deck / heads-up：按标准 Level 元数据分组后逐项一致', () => {
+  it('short-deck / heads-up：按变体 Level 元数据（含 L7 覆盖）分组后逐项一致', () => {
     expect(SHORT_DECK_LEVEL_SUMMARIES).toEqual(expectedVariantLevels('short-deck'));
     expect(HEADS_UP_LEVEL_SUMMARIES).toEqual(expectedVariantLevels('heads-up'));
+  });
+
+  it('变体 L7 元数据与各自实际课程一致（不再沿用标准现金桌文案）', () => {
+    for (const variant of ['short-deck', 'heads-up'] as const) {
+      const levels = variant === 'short-deck' ? SHORT_DECK_LEVEL_SUMMARIES : HEADS_UP_LEVEL_SUMMARIES;
+      const l7 = levels.find((level) => level.level === 7);
+      expect(l7?.title).not.toContain('现金桌');
+      expect(l7?.description).not.toContain('Straddle');
+      expect(l7, `${variant} L7 文案与标准现金桌区分`).toBeTruthy();
+    }
   });
 
   it('变体 L4 只出现一次，且完整包含该变体全部 level:4 课程', () => {
@@ -107,7 +102,7 @@ describe('academy manifest 与完整课程数据一致', () => {
       const levels = variant === 'short-deck' ? SHORT_DECK_LEVEL_SUMMARIES : HEADS_UP_LEVEL_SUMMARIES;
       const l4 = levels.filter((level) => level.level === 4);
       expect(l4, `${variant} L4 条目数`).toHaveLength(1);
-      expect(l4[0]?.id).toBe('l4b');
+      expect(l4[0]?.id).toBe('l4');
       expect(l4[0]?.lessons.map((lesson) => lesson.id)).toEqual(
         VARIANT_LESSON_INDEX[variant]
           .filter((lesson) => lesson.level === 4)

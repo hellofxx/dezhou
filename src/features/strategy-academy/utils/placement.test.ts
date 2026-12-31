@@ -24,7 +24,7 @@ import {
 /**
  * 定位测评分档 / 免修范围 / 重测并集 / 文案 key 契约。
  *
- * 硬口径：只放宽解锁（creditLevels），不写 completedLessons；最高免修 L4B，L5+ 永不参与。
+ * 硬口径：只放宽解锁（creditLevels），不写 completedLessons；最高免修 L4，L5+ 永不参与。
  */
 
 /** 透传 t：返回 defaultValue（数据层中文 / 英文译文占位） */
@@ -56,10 +56,10 @@ describe('placement 分档边界', () => {
       [8, 'l2'],
       [9, 'l3'],
       [11, 'l3'],
-      [12, 'l4a'],
-      [14, 'l4a'],
-      [15, 'l4b'],
-      [16, 'l4b'],
+      [12, 'l4'],
+      [14, 'l4'],
+      [15, 'l4'],
+      [16, 'l4'],
     ];
     for (const [correct, expected] of cases) {
       expect(scoreToRecommendedLevel(correct), `${correct} 分应推荐 ${expected}`).toBe(expected);
@@ -68,7 +68,7 @@ describe('placement 分档边界', () => {
 
   it('越界钳制到两端档位（不允许抛错或越档）', () => {
     expect(scoreToRecommendedLevel(-3)).toBe('l1');
-    expect(scoreToRecommendedLevel(99)).toBe('l4b');
+    expect(scoreToRecommendedLevel(99)).toBe('l4');
     expect(scoreToRecommendedLevel(Number.NaN)).toBe('l1');
   });
 });
@@ -78,8 +78,7 @@ describe('creditLevels（只放宽解锁，不计完成）', () => {
     expect(creditLevelsForLevel('l1')).toEqual([]);
     expect(creditLevelsForLevel('l2')).toEqual(['l1']);
     expect(creditLevelsForLevel('l3')).toEqual(['l1', 'l2']);
-    expect(creditLevelsForLevel('l4a')).toEqual(['l1', 'l2', 'l3']);
-    expect(creditLevelsForLevel('l4b')).toEqual(['l1', 'l2', 'l3', 'l4a']);
+    expect(creditLevelsForLevel('l4')).toEqual(['l1', 'l2', 'l3']);
   });
 
   it('L5+ 不在免修序列内，未知 id 视为无免修', () => {
@@ -100,29 +99,21 @@ describe('creditLevels（只放宽解锁，不计完成）', () => {
     }
   });
 
-  it('免修序列与 p2State 的门禁常量同源，最高免修条目为 L4B', () => {
+  it('免修序列与 p2State 的门禁常量同源，最高免修条目为 L4', () => {
     expect(PLACEMENT_LEVELS).toEqual(PLACEMENT_CREDIT_LEVELS);
-    expect(PLACEMENT_MAX_CREDIT_LEVEL).toBe('l4b');
-    expect(creditLevelsForLevel(PLACEMENT_MAX_CREDIT_LEVEL)).toEqual(['l1', 'l2', 'l3', 'l4a']);
+    expect(PLACEMENT_MAX_CREDIT_LEVEL).toBe('l4');
+    expect(creditLevelsForLevel(PLACEMENT_MAX_CREDIT_LEVEL)).toEqual(['l1', 'l2', 'l3']);
   });
 });
 
-describe('L4A / L4B 映射', () => {
-  it('12-14 分推荐 L4A 且只免修 L1-L3', () => {
-    for (const correct of [12, 13, 14]) {
+describe('L4 映射', () => {
+  it('12-16 分推荐 L4 且只免修 L1-L3', () => {
+    for (const correct of [12, 13, 14, 15, 16]) {
       const outcome = buildPlacementOutcome(correct);
-      expect(outcome.recommendedLevelId).toBe('l4a');
+      expect(outcome.recommendedLevelId).toBe('l4');
       expect(outcome.creditLevels).toEqual(['l1', 'l2', 'l3']);
       expect(outcome.correct).toBe(correct);
       expect(outcome.total).toBe(PLACEMENT_TOTAL_QUESTIONS);
-    }
-  });
-
-  it('15-16 分推荐 L4B 且免修含 L4A', () => {
-    for (const correct of [15, 16]) {
-      const outcome = buildPlacementOutcome(correct);
-      expect(outcome.recommendedLevelId).toBe('l4b');
-      expect(outcome.creditLevels).toEqual(['l1', 'l2', 'l3', 'l4a']);
     }
   });
 });
@@ -131,10 +122,10 @@ describe('重测并集不降级', () => {
   const highScore = buildPlacementOutcome(16);
   const existing = { ...highScore, takenAt: 1 };
 
-  it('先高后低：起点保持 L4B，免修范围不缩水，仅更新最近成绩', () => {
+  it('先高后低：起点保持 L4，免修范围不缩水，仅更新最近成绩', () => {
     const merged = mergePlacementOutcome(existing, buildPlacementOutcome(2), 2);
-    expect(merged.recommendedLevelId).toBe('l4b');
-    expect(merged.creditLevels).toEqual(['l1', 'l2', 'l3', 'l4a']);
+    expect(merged.recommendedLevelId).toBe('l4');
+    expect(merged.creditLevels).toEqual(['l1', 'l2', 'l3']);
     expect(merged.correct).toBe(2);
     expect(merged.total).toBe(PLACEMENT_TOTAL_QUESTIONS);
     expect(merged.takenAt).toBe(2);
@@ -146,7 +137,7 @@ describe('重测并集不降级', () => {
       buildPlacementOutcome(13),
       2,
     );
-    expect(merged.recommendedLevelId).toBe('l4a');
+    expect(merged.recommendedLevelId).toBe('l4');
     expect(merged.creditLevels).toEqual(['l1', 'l2', 'l3']);
   });
 

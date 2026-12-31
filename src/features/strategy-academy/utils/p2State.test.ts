@@ -13,7 +13,7 @@ describe('p2State placement', () => {
   it('creditLevels 单调并集并过滤 L5+；推荐起点不降级', () => {
     const placement = mergePlacement(
       {
-        recommendedLevelId: 'l4a',
+        recommendedLevelId: 'l4',
         creditLevels: ['l1', 'l2', 'l3'],
         correct: 12,
         total: 16,
@@ -28,14 +28,14 @@ describe('p2State placement', () => {
       2,
     );
 
-    expect(placement.recommendedLevelId).toBe('l4a');
+    expect(placement.recommendedLevelId).toBe('l4');
     expect(placement.creditLevels).toEqual(['l1', 'l2', 'l3']);
     expect(placement.takenAt).toBe(2);
   });
 
   it('higherPlacementLevel 取更高档', () => {
-    expect(higherPlacementLevel('l2', 'l4b')).toBe('l4b');
-    expect(higherPlacementLevel('l4a', 'l1')).toBe('l4a');
+    expect(higherPlacementLevel('l2', 'l4')).toBe('l4');
+    expect(higherPlacementLevel('l4', 'l1')).toBe('l4');
   });
 });
 

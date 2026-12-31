@@ -46,7 +46,6 @@ const CROSS_MODULE_LESSON_IDS = [
   'drill-l2-3bet',
   'drill-l2-position-range',
   'drill-l3-cbet',
-  'drill-l3-odds',
   'drill-l4-ev',
   'drill-l4-gto',
   'drill-l4-range-id',
@@ -54,11 +53,8 @@ const CROSS_MODULE_LESSON_IDS = [
   'drill-l5-session',
   'drill-l5-tilt',
   'drill-l6-icm',
-  'drill-l6-pushfold',
-  'drill-l7-deepstack',
   'drill-l7-multiway',
   'drill-l8-exploit',
-  'drill-l8-pool',
   'drill-outs',
   'drill-position',
   'drill-pot-odds',
@@ -72,7 +68,6 @@ const CROSS_MODULE_LESSON_IDS = [
   'l3-float-probe',
   'l3-texture',
   'l4-bluffcatching',
-  'l4-ev-real-cases',
   'l4-game-tree',
   'l4-mdf-real-cases',
   'l5-data-driven',
@@ -82,24 +77,15 @@ const CROSS_MODULE_LESSON_IDS = [
   'l6-bubble',
   'l6-finaltable',
   'l6-pushfold',
-  'l7-deepstack',
-  'l7-straddle',
-  'l7-table-selection',
-  'l8-population-analysis',
-  'local-deep-implied-odds',
-  'local-deep-suited-connectors',
   'local-exploit-calling-station',
   'local-exploit-lag',
   'local-exploit-maniac',
   'local-exploit-nit',
   'local-gto-vs-exploit',
-  'local-limp-intro',
-  'local-limp-isolate',
   'local-limp-multiway',
   'local-mental-session-management',
   'local-mental-stop-loss',
   'local-mental-tilt-recognition',
-  'local-straddle',
   'local-when-to-deviate',
   'opp-drill',
 ];
@@ -279,15 +265,18 @@ describe('curriculum integrity: 引用完整性', () => {
   });
 });
 
-describe('curriculum integrity: order 字段规范（低优先债务固化）', () => {
-  // 本土课（并入 l7）有意共享 order 以保证稳定展示顺序，不纳入 native order 唯一性校验
-  const localIds = new Set(LOCAL_LESSONS.map((l) => l.id));
-  it('每个 LevelInfo 条目内部（排除本土课）native 课程 order 无重复', () => {
+describe('curriculum integrity: order 字段规范', () => {
+  it('每个 LevelInfo 条目内部所有课程（含并入的本地课）order 唯一且从 1 连续编号', () => {
     const bad: string[] = [];
     for (const level of LEVELS) {
-      const orders = level.lessons.filter((l) => !localIds.has(l.id)).map((l) => l.order);
+      const orders = level.lessons.map((l) => l.order);
       const dup = orders.filter((o, i) => orders.indexOf(o) !== i);
       if (dup.length > 0) bad.push(`${level.id}: order 重复 ${[...new Set(dup)].join(',')}`);
+      const sorted = [...orders].sort((a, b) => a - b);
+      const expected = sorted.map((_, index) => index + 1);
+      if (JSON.stringify(sorted) !== JSON.stringify(expected)) {
+        bad.push(`${level.id}: order 非 1..n 连续 (${sorted.join(',')})`);
+      }
     }
     expect(bad).toEqual([]);
   });

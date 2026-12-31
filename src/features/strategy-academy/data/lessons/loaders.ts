@@ -106,7 +106,7 @@ export function getLoadedAcademyLessonsForLesson(lessonId: string): Lesson[] | n
   return levelCache.get(request.level) ?? null;
 }
 
-/** 级别认证：只需要目标 Level（L4 = 4A + 4B；L7 含本土课） */
+/** 级别认证：只需要目标 Level（标准 L4 为 standardLevel4.ts；L7 含本土课） */
 export function loadAcademyLessonsForLevel(level: number): Promise<Lesson[]> {
   return loadLevel(level);
 }

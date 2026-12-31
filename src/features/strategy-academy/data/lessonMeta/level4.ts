@@ -1,11 +1,11 @@
 import type { LessonMeta } from '../../types';
 
 /**
- * Level 4（进阶思维，4A 范围与 EV + 4B GTO 与博弈论）课时元数据。
- * 4A 偏读牌/数学，4B 偏频率与混合策略。
+ * Level 4（进阶思维 · 范围、EV 与 GTO）课时元数据。
+ * 前半偏读牌/数学（范围、EV），后半偏频率与混合策略（GTO）。
  */
 export const LEVEL_4_LESSON_META: Record<string, LessonMeta> = {
-  // ===== 4A =====
+  // ===== 范围与 EV =====
   // 内联 t4-range-thinking；读牌流程补 t7-hand-reading
   'l4-range-thinking': {
     eloDimension: 'handReading',
@@ -26,7 +26,7 @@ export const LEVEL_4_LESSON_META: Record<string, LessonMeta> = {
     theoryAnchors: ['t4-range-thinking', 't7-hand-reading'],
   },
   'drill-l4-ev': { eloDimension: 'math', theoryAnchors: ['t2-ev', 't9-alpha'] },
-  // ===== 4B =====
+  // ===== GTO 与博弈论 =====
   // 内联 t5-game-theory
   'l4-gto-basics': { eloDimension: 'math', theoryAnchors: ['t5-game-theory', 't5-gto-concept', 't9-unified'] },
   // 内联 t5-mixed-strategy

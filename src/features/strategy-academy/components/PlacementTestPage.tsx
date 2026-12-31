@@ -62,7 +62,7 @@ export default function PlacementTestPage() {
       defaultValue: '答完立即给出推荐起点与免修范围，随时可以重测。',
     }),
     t('academy.placement.page.intro.limit', {
-      defaultValue: '结果只放宽解锁，不计完成；最高免修到 L4B。',
+      defaultValue: '结果只放宽解锁，不计完成；最高免修到 L4。',
     }),
   ];
 

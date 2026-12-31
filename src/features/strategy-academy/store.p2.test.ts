@@ -17,20 +17,20 @@ describe('strategy-academy store P2 tools', () => {
     return import('./store');
   }
 
-  it('placement 只放宽 L1-L4B 条目，不写 completedLessons，L5+ 仍需实际完成', async () => {
+  it('placement 只放宽 L1-L4 条目，不写 completedLessons，L5+ 仍需实际完成', async () => {
     const { useAcademyStore } = await load();
     const store = useAcademyStore.getState();
     store.recordPlacement({
-      recommendedLevelId: 'l4b',
-      creditLevels: ['l1', 'l2', 'l3', 'l4a', 'l4b'],
+      recommendedLevelId: 'l4',
+      creditLevels: ['l1', 'l2', 'l3', 'l4'],
       correct: 15,
       total: 16,
     });
 
     expect(useAcademyStore.getState().progress.completedLessons).toEqual([]);
     expect(useAcademyStore.getState().isLevelEntryUnlocked('l2')).toBe(true);
-    expect(useAcademyStore.getState().isLevelEntryUnlocked('l4b')).toBe(true);
-    // L5 的上一级 l4b 在 credit 中，但 L5 不接受 credit 旁路
+    expect(useAcademyStore.getState().isLevelEntryUnlocked('l4')).toBe(true);
+    // L5 的上一级 l4 在 credit 中，但 L5 不接受 credit 旁路
     expect(useAcademyStore.getState().isLevelEntryUnlocked('l5')).toBe(false);
   });
 

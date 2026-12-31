@@ -90,7 +90,7 @@ describe('PlacementTestPage：流程', () => {
     expect(advanceButton().disabled).toBe(false);
   });
 
-  it('全对 16 题：推荐 L4B、免修 L1-L4A，且只写 placement 不写完成态', () => {
+  it('全对 16 题：推荐 L4、免修 L1-L3，且只写 placement 不写完成态', () => {
     renderPage();
     fireEvent.click(screen.getByRole('button', { name: '开始测评' }));
     answerAll((ordered) => ordered.correctIndex);
@@ -98,19 +98,18 @@ describe('PlacementTestPage：流程', () => {
     expect(screen.getByText('测评结果')).toBeTruthy();
     expect(screen.getByText('答对 16 / 16 题')).toBeTruthy();
     expect(screen.getByText('推荐起点')).toBeTruthy();
-    expect(screen.getByText('进阶思维 · GTO与博弈论')).toBeTruthy();
+    expect(screen.getByText('进阶思维 · 范围、EV 与 GTO')).toBeTruthy();
     expect(screen.getByText('只放宽解锁，不计完成')).toBeTruthy();
     expect(screen.getByText(/L5 及以上不参与免修/)).toBeTruthy();
-    // 免修范围 = L1 / L2 / L3 / L4A 四个条目
+    // 免修范围 = L1 / L2 / L3 三个条目
     expect(screen.getByText('基础入门')).toBeTruthy();
     expect(screen.getByText('翻前策略')).toBeTruthy();
     expect(screen.getByText('翻后策略')).toBeTruthy();
-    expect(screen.getByText('进阶思维 · 范围与EV')).toBeTruthy();
 
     const state = useAcademyStore.getState();
     expect(state.placement).toMatchObject({
-      recommendedLevelId: 'l4b',
-      creditLevels: ['l1', 'l2', 'l3', 'l4a'],
+      recommendedLevelId: 'l4',
+      creditLevels: ['l1', 'l2', 'l3'],
       correct: 16,
       total: 16,
     });
@@ -120,23 +119,23 @@ describe('PlacementTestPage：流程', () => {
     expect(state.progress.quizScores).toEqual({});
   });
 
-  it('重测不降级：先全对再全错，推荐起点仍为 L4B 且免修范围不缩水', () => {
+  it('重测不降级：先全对再全错，推荐起点仍为 L4 且免修范围不缩水', () => {
     renderPage();
     fireEvent.click(screen.getByRole('button', { name: '开始测评' }));
     answerAll((ordered) => ordered.correctIndex);
-    expect(useAcademyStore.getState().placement?.recommendedLevelId).toBe('l4b');
+    expect(useAcademyStore.getState().placement?.recommendedLevelId).toBe('l4');
 
     fireEvent.click(screen.getByRole('button', { name: '重新测评' }));
     expect(screen.getByText('第 1 / 16 题')).toBeTruthy();
 
     answerAll((ordered) => (ordered.correctIndex + 1) % ordered.options.length);
     expect(screen.getByText('答对 0 / 16 题')).toBeTruthy();
-    expect(screen.getByText('进阶思维 · GTO与博弈论')).toBeTruthy();
+    expect(screen.getByText('进阶思维 · 范围、EV 与 GTO')).toBeTruthy();
 
     const state = useAcademyStore.getState();
     expect(state.placement).toMatchObject({
-      recommendedLevelId: 'l4b',
-      creditLevels: ['l1', 'l2', 'l3', 'l4a'],
+      recommendedLevelId: 'l4',
+      creditLevels: ['l1', 'l2', 'l3'],
       correct: 0,
       total: 16,
     });
