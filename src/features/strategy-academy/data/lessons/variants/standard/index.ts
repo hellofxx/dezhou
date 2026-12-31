@@ -10,14 +10,12 @@ import { STANDARD_LEVEL_6_LESSONS } from './standardLevel6';
 import { STANDARD_LEVEL_7_LESSONS } from './standardLevel7';
 import { STANDARD_LEVEL_8_LESSONS } from './standardLevel8';
 import { LOCAL_LESSONS } from '../../../localLessons';
+import { orderLessons } from '../../orderLessons';
 
 /** 标准 + 本土题库合并后统一注入（未登记课时沿用内联 quiz）。 */
 const ALL_QUIZ_BANK = { ...STANDARD_QUIZ_BANK, ...LOCAL_QUIZ_BANK };
 const withBank = (lessons: Lesson[]): Lesson[] => applyQuizBank(lessons, ALL_QUIZ_BANK);
 
-/** 按数组顺序重排 order（1..n），保证每级目录顺序与 order 一致且唯一。 */
-const withSequentialOrder = (lessons: Lesson[]): Lesson[] =>
-  lessons.map((lesson, index) => ({ ...lesson, order: index + 1 }));
 
 /** 标准德州（standard）全部 Level */
 export const standardLevels: LevelInfo[] = [
@@ -28,7 +26,7 @@ export const standardLevels: LevelInfo[] = [
     description: '掌握德州扑克的基本规则和核心概念',
     icon: 'sprout',
     unlockRequirement: '无',
-    lessons: withBank(withSequentialOrder(STANDARD_LEVEL_1_LESSONS)),
+    lessons: withBank(orderLessons(STANDARD_LEVEL_1_LESSONS)),
   },
   {
     id: 'l2',
@@ -37,7 +35,7 @@ export const standardLevels: LevelInfo[] = [
     description: '掌握翻牌前的关键决策',
     icon: 'trendingUp',
     unlockRequirement: '完成 Level 1 所有课程',
-    lessons: withBank(withSequentialOrder(STANDARD_LEVEL_2_LESSONS)),
+    lessons: withBank(orderLessons(STANDARD_LEVEL_2_LESSONS)),
   },
   {
     id: 'l3',
@@ -46,7 +44,7 @@ export const standardLevels: LevelInfo[] = [
     description: '学习翻牌后的核心技术',
     icon: 'target',
     unlockRequirement: '完成 Level 2 所有课程',
-    lessons: withBank(withSequentialOrder(STANDARD_LEVEL_3_LESSONS)),
+    lessons: withBank(orderLessons(STANDARD_LEVEL_3_LESSONS)),
   },
   {
     id: 'l4',
@@ -55,7 +53,7 @@ export const standardLevels: LevelInfo[] = [
     description: '范围、EV 与 GTO 博弈的整合',
     icon: 'brain',
     unlockRequirement: '完成 Level 3 所有课程',
-    lessons: withBank(withSequentialOrder(STANDARD_LEVEL_4_LESSONS)),
+    lessons: withBank(orderLessons(STANDARD_LEVEL_4_LESSONS)),
   },
   {
     id: 'l5',
@@ -64,7 +62,7 @@ export const standardLevels: LevelInfo[] = [
     description: '养成职业牌手的核心素质',
     icon: 'trophy',
     unlockRequirement: '完成 Level 4 所有课程',
-    lessons: withBank(withSequentialOrder(STANDARD_LEVEL_5_LESSONS)),
+    lessons: withBank(orderLessons(STANDARD_LEVEL_5_LESSONS)),
   },
   {
     id: 'l6',
@@ -73,7 +71,7 @@ export const standardLevels: LevelInfo[] = [
     description: '掌握 MTT/SNG 的核心策略：ICM、Push/Fold、泡沫期打法',
     icon: 'medal',
     unlockRequirement: '完成 Level 5 所有课程',
-    lessons: withBank(withSequentialOrder(STANDARD_LEVEL_6_LESSONS)),
+    lessons: withBank(orderLessons(STANDARD_LEVEL_6_LESSONS)),
   },
   {
     id: 'l7',
@@ -83,7 +81,7 @@ export const standardLevels: LevelInfo[] = [
     icon: 'coins',
     unlockRequirement: '完成 Level 3（翻后策略）和 Level 5（职业素养）所有课程',
     prerequisiteLevelIds: ['l3', 'l5'],
-    lessons: withBank(withSequentialOrder([...STANDARD_LEVEL_7_LESSONS, ...LOCAL_LESSONS])),
+    lessons: withBank(orderLessons([...STANDARD_LEVEL_7_LESSONS, ...LOCAL_LESSONS])),
   },
   {
     id: 'l8',
@@ -93,6 +91,6 @@ export const standardLevels: LevelInfo[] = [
     icon: 'microscope',
     unlockRequirement: '完成 Level 4（范围、EV 与 GTO）所有课程',
     prerequisiteLevelIds: ['l4'],
-    lessons: withBank(withSequentialOrder(STANDARD_LEVEL_8_LESSONS)),
+    lessons: withBank(orderLessons(STANDARD_LEVEL_8_LESSONS)),
   },
 ];

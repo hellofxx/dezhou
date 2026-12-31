@@ -10,7 +10,7 @@ export const OPP_DRILL_LESSONS: Lesson[] = [
   {
     id: 'opp-drill',
     level: 7,
-    // 与 local-gto-vs-exploit 并列 order 17，LOCAL_LESSONS 中位于其前（稳定排序保证展示顺序）
+    // L7 本土分支内位于玩家类型剥削（15-18）之后、GTO 与剥削平衡（20-21）之前
     order: 19,
     title: '对手画像识别 Drill',
     subtitle: '根据 VPIP/PFR/AF 等数据判断对手类型，并选择最优剥削策略',
