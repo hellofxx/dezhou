@@ -114,7 +114,7 @@ export default function CourseGuidanceCard({ guidance, onOpenMap, relationNotice
   );
   return (
     <section
-      className="panel relative w-full max-w-3xl overflow-hidden"
+      className="panel relative w-full overflow-hidden px-5 py-6 md:px-7 md:py-7"
       aria-labelledby={titleId}
       data-hub-guidance={guidance.kind}
       data-hub-target={guidance.targetId ?? guidance.id}
@@ -123,79 +123,84 @@ export default function CourseGuidanceCard({ guidance, onOpenMap, relationNotice
         aria-hidden="true"
         className="absolute inset-y-0 left-0 w-[3px] bg-[linear-gradient(180deg,var(--brass-bright),var(--brass-deep))]"
       />
-      <div className="min-w-0 pl-2 xl:grid xl:grid-cols-[minmax(0,1fr)_180px] xl:gap-6">
+      <div className="min-w-0 pl-3 xl:grid xl:grid-cols-[minmax(0,1fr)_220px] xl:gap-8">
         <div className="min-w-0">
-        <p className="m-0 font-numeric text-3xs uppercase tracking-[0.2em] text-[var(--brass-text)]">
-          {t('academy.courseHub.guidance.eyebrow')}
-        </p>
-        <h2 id={titleId} className="panel-title mb-1 mt-1">
-          {heading}
-        </h2>
-        {hasAction ? (
-          <>
-            <p className="mt-2 text-sm leading-relaxed text-[var(--ivory-dim)]">
-              {reasonText(t, reason)}
-            </p>
-            {relationNotice ? (
-              <p className="mt-1 text-xs text-[var(--ivory-muted)]" data-hub-relation-notice>
-                {t(relationNotice === 'unavailable' ? 'academy.relation.unavailable' : 'academy.relation.unlinked')}
+          <p className="m-0 font-numeric text-3xs uppercase tracking-[0.2em] text-[var(--brass-text)]">
+            {t('academy.courseHub.guidance.eyebrow')}
+          </p>
+          <h2 id={titleId} className="mb-0 mt-2 font-display text-[22px] leading-tight tracking-wide text-[var(--ivory)] md:text-[26px]">
+            {heading}
+          </h2>
+          {hasAction ? (
+            <>
+              <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-[var(--ivory-dim)]">
+                {reasonText(t, reason)}
               </p>
-            ) : null}
-            {completion ? (
-              <p className="mt-2 text-xs text-[var(--ivory-muted)]">
-                <span className="text-[var(--ivory-dim)]">{t('academy.courseHub.guidance.completion.label')}</span>
-                {' '}
-                {completion}
-              </p>
-            ) : null}
-            <div className="mt-4 flex flex-wrap items-center gap-2">
-              <Button asChild className="min-h-11">
-                <Link to={guidance.route} state={linkState} data-hub-action="next">
-                  {t(`academy.courseHub.guidance.cta.${guidance.kind}`, {
-                    defaultValue: t('academy.courseHub.guidance.cta.default'),
-                  })}
-                  <ArrowRight size={16} aria-hidden="true" />
-                </Link>
-              </Button>
-              {mapButton}
-            </div>
-          </>
-        ) : (
-          <>
-            <div className="mt-2 flex items-start gap-3">
-              <CircleCheck size={20} className="mt-0.5 shrink-0 text-[var(--brass-text)]" aria-hidden="true" />
-              <p className="m-0 min-w-0 text-sm leading-relaxed text-[var(--ivory-dim)]">
-                {t(`academy.courseHub.guidance.terminal.${guidance.kind}`)}
-              </p>
-            </div>
-            <div className="mt-4 flex flex-wrap items-center gap-2">
-              <Button asChild className="min-h-11">
-                <Link to={guidance.route} data-hub-action="all-courses">
-                  {t(guidance.kind === 'blocked' ? 'academy.courseHub.map.academy' : 'academy.courseHub.guidance.openAllCourses')}
-                </Link>
-              </Button>
-              {mapButton}
-            </div>
-          </>
-        )}
+              {relationNotice ? (
+                <p className="mt-2 text-xs text-[var(--ivory-muted)]" data-hub-relation-notice>
+                  {t(relationNotice === 'unavailable' ? 'academy.relation.unavailable' : 'academy.relation.unlinked')}
+                </p>
+              ) : null}
+              {completion ? (
+                <p className="mt-3 flex flex-wrap items-baseline gap-x-2 text-xs leading-relaxed text-[var(--ivory-muted)]">
+                  <span className="text-[11px] tracking-[0.08em] text-[var(--brass-text)]">
+                    {t('academy.courseHub.guidance.completion.label')}
+                  </span>
+                  {completion}
+                </p>
+              ) : null}
+              <div className="mt-5 flex flex-wrap items-center gap-3">
+                <Button asChild className="min-h-11 px-5">
+                  <Link to={guidance.route} state={linkState} data-hub-action="next">
+                    {t(`academy.courseHub.guidance.cta.${guidance.kind}`, {
+                      defaultValue: t('academy.courseHub.guidance.cta.default'),
+                    })}
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
+                </Button>
+                {mapButton}
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="mt-3 flex items-start gap-3">
+                <CircleCheck size={20} className="mt-0.5 shrink-0 text-[var(--brass-text)]" aria-hidden="true" />
+                <p className="m-0 min-w-0 max-w-2xl text-[15px] leading-relaxed text-[var(--ivory-dim)]">
+                  {t(`academy.courseHub.guidance.terminal.${guidance.kind}`)}
+                </p>
+              </div>
+              <div className="mt-5 flex flex-wrap items-center gap-3">
+                <Button asChild className="min-h-11 px-5">
+                  <Link to={guidance.route} data-hub-action="all-courses">
+                    {t(guidance.kind === 'blocked' ? 'academy.courseHub.map.academy' : 'academy.courseHub.guidance.openAllCourses')}
+                  </Link>
+                </Button>
+                {mapButton}
+              </div>
+            </>
+          )}
         </div>
         <aside
           aria-label={t('academy.courseHub.guidance.asideTitle')}
-          className="hidden xl:flex xl:flex-col xl:gap-2 xl:border-l xl:border-[var(--walnut-border)] xl:pl-5"
+          className="hidden xl:flex xl:flex-col xl:justify-center xl:gap-3 xl:border-l xl:border-[var(--walnut-border)] xl:pl-7"
         >
           <p className="m-0 font-numeric text-3xs uppercase tracking-[0.2em] text-[var(--ivory-muted)]">
             {t('academy.courseHub.guidance.asideTitle')}
           </p>
-          <ul className="m-0 list-none space-y-1 p-0">
+          <ul className="m-0 list-none space-y-1.5 p-0">
             {asideItems.map((item) => (
               <li
                 key={item.key}
-                className={`rounded-sm px-2 py-1.5 text-xs ${
+                className={`flex items-center gap-2 rounded-md border px-3 py-2 text-xs ${
                   asideStep === item.key
-                    ? 'border border-[var(--brass)]/40 bg-[var(--brass-bright)]/10 text-[var(--brass-bright)]'
-                    : 'text-[var(--ivory-muted)]'
+                    ? 'border-[var(--brass)]/40 bg-[var(--brass-bright)]/10 font-medium text-[var(--brass-bright)]'
+                    : 'border-transparent text-[var(--ivory-muted)]'
                 }`}
               >
+                <span
+                  aria-hidden="true"
+                  className={`size-1.5 shrink-0 rounded-full ${asideStep === item.key ? 'bg-[var(--brass-bright)]' : 'bg-[var(--walnut-border)]'}`}
+                />
                 {item.label}
               </li>
             ))}

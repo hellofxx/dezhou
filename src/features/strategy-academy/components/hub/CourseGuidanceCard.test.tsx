@@ -76,15 +76,16 @@ describe('CourseGuidanceCard 唯一学习任务', () => {
     expect(container.textContent).not.toContain('undefined');
   });
 
-  it('任务卡根节点限宽到阅读列（w-full max-w-3xl）并保留内部最小宽度，完整地图为共享 Button（44px、图标与文字同行）', () => {
+  it('任务卡根节点全宽响应式（不再限宽到阅读列）并保留内部最小宽度，完整地图为共享 Button（44px、图标与文字同行）', () => {
     const onOpenMap = vi.fn();
     const { container } = renderCard(guidance({}), onOpenMap);
     const section = container.querySelector('section[data-hub-guidance]')!;
     expect(section.className).toContain('w-full');
-    expect(section.className).toContain('max-w-3xl');
+    expect(section.className).not.toContain('max-w-');
     const inner = Array.from(section.children).find((child) => child.tagName === 'DIV') as HTMLElement;
     expect(inner.className).toContain('min-w-0');
-    expect(inner.className).toContain('pl-2');
+    expect(inner.className).toContain('pl-3');
+    expect(inner.className).toContain('xl:grid-cols-[minmax(0,1fr)_220px]');
 
     const openMap = container.querySelector('[data-hub-action="open-map"]')!;
     expect(openMap.tagName).toBe('BUTTON');

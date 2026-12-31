@@ -9,6 +9,12 @@
 
 ## [Unreleased]
 
+### 2026-12-29 课程枢纽任务视图版式优化
+
+- **任务视图宽屏两栏**：`CourseGuidanceCard` 根容器去掉 `max-w-3xl` 限宽改为全宽 `panel`（`px-5 py-6 md:px-7 md:py-7`），`xl` 起正文右侧保留 220px「本步定位」侧栏；`h2` 提升为 `font-display` 22/26px 并收紧行高，完成标准改为黄铜标签 + 柔和正文，主 CTA 与完整地图入口同行。
+- **自由浏览入口收进面板**：`CourseHub` 任务视图改为 `2xl:grid-cols-[minmax(0,1fr)_300px]`（`<2xl` 上下堆叠），原来的裸链接组改为右侧 `panel`：`Compass` eyebrow + `mapHint` 说明 + 实战地图 / 理论地图两个 `outline` `Button`（`min-h-12`，带 `Target` / `BookOpen` 与 `ArrowUpRight`），任务视图仍只有一枚 `.btn-brass` 主 CTA；地图视图未改动。
+- **测试与验证**：`CourseGuidanceCard.test.tsx` 改为全宽网格断言，`CourseHub.test.tsx` 增加两栏任务视图与自由浏览面板断言；定向 Vitest 3 文件 36 用例通过，`tsc --noEmit` 与变更文件 ESLint 通过；Chrome 无头截图复核 1920/1440/1280/1024/390 视口与暗 / 亮主题（无横向溢出）。
+
 ### 2026-12-29 课程学习路径有效性修复（9 批）
 
 - **结果反馈与重练**：策略课后小测结果页按「下一课 / 重练本课 / 回课程地图」三档收敛，完成纸条与完成页共用 `onRetryQuiz`，重练直达 `quiz` 阶段且清空上一轮错题；理论章末结果页同口径直接进入下一章；到期复习任务卡直达复习会话，`ReviewSession` 接受 `initialItems` 空数组契约并保留回源续航。
