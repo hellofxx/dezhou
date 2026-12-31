@@ -82,8 +82,8 @@
     "t5hu-gto-he-q2": {
       "question": "Against a leaky weak opponent, the HU GTO strategy:",
       "options": [
-        "Wins the most",
         "Doesn't lose, but earns less than targeted exploitation",
+        "Wins the most",
         "Loses to weak opponents",
         "Is identical to the exploitative strategy"
       ],
@@ -93,9 +93,9 @@
       "question": "The main difference between HU GTO and full-ring GTO is:",
       "options": [
         "HU GTO is tighter",
-        "HU ranges are extremely wide, so GTO means very high betting frequency and bluff density",
+        "HU has no GTO",
         "They're identical",
-        "HU has no GTO"
+        "HU ranges are extremely wide, so GTO means very high betting frequency and bluff density"
       ],
       "explanation": "HU ranges are wide (SB 80%, BB 60%+), so the equilibrium comes with high betting frequency and polarized ranges — not \"playing tight\"."
     },
@@ -112,8 +112,8 @@
     "t5hu-gto-he-q5": {
       "question": "When studying solver outputs, you should focus more on:",
       "options": [
-        "Memorizing every frequency number",
         "Understanding the \"why\" behind frequencies (sizing/range/street logic)",
+        "Memorizing every frequency number",
         "Only copying bet sizes",
         "Ignoring all frequencies"
       ],
@@ -123,8 +123,8 @@
       "question": "An SB min-raise steal to 2BB breaks even when the BB folds outright how often?",
       "options": [
         "33.3%",
-        "50%",
         "62.5%",
+        "50%",
         "66.7%"
       ],
       "explanation": "Take the SB folding outright as the baseline: the min-raise invests 1.5BB more and wins the BB 1BB plus his own sunk 0.5. Setting f×1.5 − (1−f)×1.5 = 0 gives f = 50%; with the BB actually defending about 60%+, a pure steal has to make up the rest postflop."
@@ -133,9 +133,9 @@
       "question": "Under what conditions should you exploit rather than hold the baseline?",
       "options": [
         "Exploit in every spot",
-        "When the opponent deviation is observable, the sample is large enough, and the size of the deviation is within what you can carry",
+        "Only in the late stages of a tournament",
         "When the opponent is completely unknown",
-        "Only in the late stages of a tournament"
+        "When the opponent deviation is observable, the sample is large enough, and the size of the deviation is within what you can carry"
       ],
       "explanation": "Exploitation requires \"visible and defensible\": the deviation must rest on an observable tendency with enough sample, and you must keep a safety margin for the opponent to correct. Against an unknown opponent the baseline is optimal."
     },
@@ -152,8 +152,8 @@
     "t5hu-frequency-q1": {
       "question": "Facing a half-pot bet, MDF (Minimum Defense Frequency) is about:",
       "options": [
-        "50%",
         "67%",
+        "50%",
         "75%",
         "33%"
       ],
@@ -163,21 +163,21 @@
       "question": "In equilibrium, a hand is mixed across multiple actions only if:",
       "options": [
         "The hand is too hard to decide",
-        "All actions have exactly equal EV",
         "The solver lacks precision",
+        "All actions have exactly equal EV",
         "It was chosen randomly to confuse the opponent"
       ],
       "explanation": "Indifference Principle: when EV differs, a rational strategy picks the higher one. Mixing only occurs on critical hands with equal EV."
     },
     "t5hu-frequency-q3": {
-      "question": "You only defend 30% against full-pot bets (MDF should be 50%). The opponent's correct exploitation is:",
+      "question": "You defend 70% against full-pot bets (MDF should be 50%). The opponent's correct exploitation is:",
       "options": [
         "Only bet the nuts",
-        "Raise bluff frequency with any two cards",
+        "Stop betting",
         "Lower bet sizes",
-        "Stop betting"
+        "Cut bluffs and value bet thinner"
       ],
-      "explanation": "A 70% fold rate far exceeds the 50% a full-pot bluff needs to break even — the opponent auto-profits betting any two cards and should aggressively add bluffs."
+      "explanation": "Defending 70% means you fold only 30%, below the 50% a full-pot bluff needs to break even, so the opponent's bluffs lose money; he should bluff less and value bet thinner to charge your overly wide calling range."
     },
     "t5hu-frequency-q4": {
       "question": "\"Defense isn't only calling\" in heads-up means:",
@@ -192,30 +192,30 @@
     "t5hu-frequency-q5": {
       "question": "For live players, the most pragmatic attitude toward mixed-strategy nodes is:",
       "options": [
-        "Precisely execute every frequency",
         "Recognize that either side loses almost nothing, and invest effort in high-EV-difference decisions",
+        "Precisely execute every frequency",
         "Always bet",
         "Avoid all mixed spots"
       ],
       "explanation": "Both sides of a mixed node have equal EV, so a single \"wrong choice\" costs ≈0; what actually separates results is pure-strategy nodes and range construction on earlier streets."
     },
     "t5hu-frequency-q6": {
-      "question": "Against a 1/3-pot bet the minimum defense frequency (MDF) is:",
+      "question": "Against a 1/5-pot bet (10BB pot, 2BB bet), the minimum defense frequency (MDF) is about:",
       "options": [
-        "60%",
-        "67%",
         "75%",
-        "80%"
+        "80%",
+        "83.3%",
+        "87.5%"
       ],
-      "explanation": "MDF = 1 ÷ (1 + 1/3) = 75%: the smaller the bet, the more the defender must defend, because the bluff price gets cheaper."
+      "explanation": "MDF = 1/(1+b) = 1/(1+0.2) ≈ 83.3%. The smaller the bet, the higher the fraction the defender must continue with."
     },
     "t5hu-frequency-q7": {
       "question": "Against a 2× pot bet the Alpha (break-even fold rate) is:",
       "options": [
         "33.3%",
         "50%",
-        "66.7%",
-        "75%"
+        "75%",
+        "66.7%"
       ],
       "explanation": "Alpha = b ÷ (1 + b) = 2 ÷ 3 ≈ 66.7%, with a complementary MDF of 33.3%. An overbet bluff needs only two thirds of folds — that is where its threat comes from."
     },
@@ -232,32 +232,32 @@
     "t5hu-node-locking-q1": {
       "question": "Node locking in a solver means:",
       "options": [
-        "Fixing your own action at the live frequency",
         "Fixing the opponent action frequency at one node to its measured value and recomputing the best response elsewhere",
+        "Fixing your own action at the live frequency",
         "Locking the stack depth of both players",
         "Locking only the river node and stopping the solve"
       ],
       "explanation": "Node locking edits the opponent branch of the tree: his actual frequency at that node is written in, the solver recomputes your best response, and the result is an equilibrium against this opponent."
     },
     "t5hu-node-locking-q2": {
-      "question": "The Alpha (break-even fold rate) of a 1/3-pot bet is:",
+      "question": "You lock the opponent's fold rate against your half-pot bet at only 20%. A half-pot pure bluff has a break-even fold rate (Alpha) of about 33.3%, which means:",
       "options": [
-        "20%",
-        "25%",
-        "33.3%",
-        "40%"
+        "The opponent folds too much; the pure bluff has positive expectation, so you can bluff more",
+        "Half-pot Alpha is 25%, so the opponent's fold rate exactly breaks even",
+        "The opponent under-folds; the pure bluff loses money, so the lock value alone is no reason to bluff more",
+        "Half-pot Alpha is 50%, so the opponent must fold more than half the time"
       ],
-      "explanation": "Alpha = b ÷ (1 + b) = (1/3) ÷ (1 + 1/3) = 25%, complementary to an MDF of 75%."
+      "explanation": "Alpha = b ÷ (1+b) = 0.5 ÷ 1.5 ≈ 33.3%. The locked 20% is below break-even, so the pure bluff's EV is 0.2×1 − 0.8×0.5 = −0.2 pot; node locking supplies a real premise, not a reason to bluff more."
     },
     "t5hu-node-locking-q3": {
-      "question": "Pot 4BB, you bet 1.33BB (1/3 pot) as a pure bluff and the opponent folds 60%. Your EV is about:",
+      "question": "You lock the opponent's fold rate against a 1/3-pot C-bet at 50% (equilibrium is about 25%). After re-solving, your optimal C-bet frequency at this node will:",
       "options": [
-        "+0.60BB",
-        "+1.34BB",
-        "+1.87BB",
-        "+2.40BB"
+        "Drop to zero",
+        "Decrease: a high fold rate means the opponent has strong hands",
+        "Stay the same",
+        "Increase: the opponent folds too much, so you can bluff and C-bet more"
       ],
-      "explanation": "EV = 0.6×4 − 0.4×1.33 = 2.4 − 0.532 ≈ +1.87BB. At the equilibrium fold rate of 25% the same hand is worth exactly 0, so everything above that is exploitation gain."
+      "explanation": "Node locking fixes the opponent's fold rate at 50% and re-solves; far above the 25% break-even line, pure bluffs and marginal bets gain EV, so the optimal C-bet frequency rises."
     },
     "t5hu-node-locking-q4": {
       "question": "The same node with the opponent correcting to a 40% fold rate gives your bluff an EV of about:",
@@ -272,8 +272,8 @@
     "t5hu-node-locking-q5": {
       "question": "What sets the ceiling on a deviation?",
       "options": [
-        "The risk you are willing to take",
         "The frequency at which the EV turns from positive to negative once the opponent corrects to the other end of the range",
+        "The risk you are willing to take",
         "The precision of the solver",
         "The absolute hand strength of the opponent"
       ],
@@ -282,9 +282,9 @@
     "t5hu-node-locking-q6": {
       "question": "What threshold must be cleared before locking a node?",
       "options": [
-        "Sample size — a small sample at one node cannot support a lock",
-        "The opponent screen name",
         "Whether the board has flush possibilities",
+        "The opponent screen name",
+        "Sample size — a small sample at one node cannot support a lock",
         "Your own stack size"
       ],
       "explanation": "Locking writes one observation into the model, and with too small a sample what gets locked is noise. Until the sample is there, keep the baseline rather than recompute the whole tree on a false premise."
@@ -292,10 +292,10 @@
     "t5hu-node-locking-q7": {
       "question": "Why does locking the opponent flop fold rate also change your own turn strategy?",
       "options": [
-        "Because the locked value changes the range he brings to the turn, and the best response on later streets changes with it",
+        "Because the opponent can see that you locked",
         "Because locking degrades solver precision",
         "Because locking only affects the flop street",
-        "Because the opponent can see that you locked"
+        "Because the locked value changes the range he brings to the turn, and the best response on later streets changes with it"
       ],
       "explanation": "Nodes are chained: the flop fold rate determines the composition of the opponent turn range, and once the range changes, your turn value and bluff density must be recomputed."
     },
@@ -312,8 +312,8 @@
     "t5hu-preflop-equilibrium-q1": {
       "question": "Facing an SB min-raise, the required equity for the BB to call is:",
       "options": [
-        "20%",
         "25%",
+        "20%",
         "30%",
         "37.5%"
       ],
@@ -323,8 +323,8 @@
       "question": "The correct composition of the SB participation rate of about 80% is:",
       "options": [
         "All of it is min-raising",
-        "About 55%-65% raising plus about 15%-25% limping, the rest folding",
         "About 80% raising plus 20% limping",
+        "About 55%-65% raising plus about 15%-25% limping, the rest folding",
         "All of it is limping"
       ],
       "explanation": "Eighty percent is participation, not raising: the raising segment is about 55%-65% and the limping segment about 15%-25%, which together make up 80%. Treating participation as a raising rate overstates the opponent fold rate."
@@ -334,8 +334,8 @@
       "options": [
         "37.5%",
         "50%",
-        "62.5%",
-        "66.7%"
+        "66.7%",
+        "62.5%"
       ],
       "explanation": "The BB invests 5BB more to win 3BB (the SB 2BB plus his own posted 1BB), so Alpha = 5 ÷ (5 + 3) = 62.5% and the SB minimum defense frequency is 37.5%."
     },
@@ -352,8 +352,8 @@
     "t5hu-preflop-equilibrium-q5": {
       "question": "The indifferent boundary hand in equilibrium means:",
       "options": [
-        "A hand of medium strength",
         "A hand where two adjacent actions have equal EV, so any frequency split can be used",
+        "A hand of medium strength",
         "A hand that always checks",
         "A hand the solver cannot solve"
       ],
@@ -362,9 +362,9 @@
     "t5hu-preflop-equilibrium-q6": {
       "question": "Why does the limp exist in the heads-up preflop equilibrium?",
       "options": [
-        "It keeps the widest range for the smallest price and the last postflop action, hiding strong hands inside the same range",
-        "It prevents the BB from raising",
         "It keeps the pot small so hand strength no longer matters",
+        "It prevents the BB from raising",
+        "It keeps the widest range for the smallest price and the last postflop action, hiding strong hands inside the same range",
         "Because the solver forbids min-raising everything"
       ],
       "explanation": "The limp keeps the widest range for 0.5 and the last postflop action, with strong and weak hands sharing the same limping range so the BB raise cannot target only the weak part; the cost is giving up the initiative."
@@ -373,9 +373,9 @@
       "question": "Against a wide SB open, the BB 3-bet range should be:",
       "options": [
         "Linear: every hand above medium strength in a continuous block",
-        "Polarized: top value plus blocker bluffs, with middle hands calling",
+        "Any two cards at equal frequency",
         "Value only, with no bluffs",
-        "Any two cards at equal frequency"
+        "Polarized: top value plus blocker bluffs, with middle hands calling"
       ],
       "explanation": "A wide opening range means the fold rate is high enough and the top is thin enough: a polarized 3-bet collects money with bluffs and is not overtaken with value, while middle hands realize more equity by calling."
     },
@@ -402,9 +402,9 @@
     "t5hu-postflop-equilibrium-q2": {
       "question": "At SPR around 7.8, the geometric sizing needed to get all-in over three streets is about:",
       "options": [
-        "43% pot",
-        "54% pot",
         "78% pot",
+        "54% pot",
+        "43% pot",
         "134% pot"
       ],
       "explanation": "x = ((1 + 2×SPR)^(1/3) − 1) ÷ 2 = ((1 + 15.6)^(1/3) − 1) ÷ 2 ≈ (2.554 − 1) ÷ 2 ≈ 0.777, so about 78% pot."
@@ -414,8 +414,8 @@
       "options": [
         "67%",
         "75%",
-        "80%",
-        "87%"
+        "87%",
+        "80%"
       ],
       "explanation": "MDF = 1 ÷ (1 + 1/4) = 80%: a small sizing forces a large part of the range to continue, otherwise any two cards become a profitable bet."
     },
@@ -432,8 +432,8 @@
     "t5hu-postflop-equilibrium-q5": {
       "question": "At an SPR of about 24.5 in a single-raised pot, the three-street geometric sizing is about 134% pot. This tells you that:",
       "options": [
-        "You should overbet every street to get the stack in",
         "Getting all-in over three streets at 100BB in a single-raised pot takes huge sizings, so 1/3-2/3 pot small sizings are the practical way to realize equity in layers",
+        "You should overbet every street to get the stack in",
         "The higher the SPR, the smaller the sizing",
         "Geometric sizing is independent of SPR"
       ],
@@ -442,9 +442,9 @@
     "t5hu-postflop-equilibrium-q6": {
       "question": "The postflop equilibrium difference between OOP and IP is:",
       "options": [
-        "The BB (acting first postflop) checks more often and carries the check-raise with a small share of strong hands, while the SB (acting last) can bet at high frequency",
-        "The SB checks more often",
         "Both check at the same frequency",
+        "The SB checks more often",
+        "The BB (acting first postflop) checks more often and carries the check-raise with a small share of strong hands, while the SB (acting last) can bet at high frequency",
         "The BB should check 100%"
       ],
       "explanation": "The BB acts first postflop without the last-action information edge, so the equilibrium uses check-raises to cash the nut advantage; the SB acts last and can bet often to control the pot and compress the opponent equity realization."
@@ -463,9 +463,9 @@
       "question": "The reasoning behind the SB high-frequency small sizing on most boards is:",
       "options": [
         "Small sizings scare strong hands away",
-        "Collecting an equity tax on a range the opponent struggles to raise, while saving the nuts for the large polarized sizing",
+        "Because small sizings need no balancing",
         "A small sizing keeps the pot small, so the risk is lower",
-        "Because small sizings need no balancing"
+        "Collecting an equity tax on a range the opponent struggles to raise, while saving the nuts for the large polarized sizing"
       ],
       "explanation": "The small sizing lets the whole range bet so the opponent cannot answer with folds alone; the real nuts live in the large-sizing branch, and the two sizes together form the complete equilibrium."
     }

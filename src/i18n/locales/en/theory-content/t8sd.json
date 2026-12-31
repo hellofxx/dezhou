@@ -45,8 +45,8 @@
       "question": "The core of handling short-deck variance is:",
       "options": [
         "Holding back tears",
-        "Treating variance as an uncontrollable variable and controlling only decision quality",
         "Raising to get even",
+        "Treating variance as an uncontrollable variable and controlling only decision quality",
         "Stopping entirely"
       ],
       "explanation": "Variance is uncontrollable weather; decision quality is controllable ability. Handling variance means keeping strategy undistorted."
@@ -55,9 +55,9 @@
       "question": "Losing multiple 50% all-ins in a row in short deck is correctly understood as:",
       "options": [
         "Extreme bad luck",
-        "Mathematical normalcy under high-frequency confrontation — maintain decision quality",
+        "Opponent cheating",
         "Poor play",
-        "Opponent cheating"
+        "Mathematical normalcy under high-frequency confrontation — maintain decision quality"
       ],
       "explanation": "Short deck has frequent all-ins; 0.5^N losing streaks are mathematical normalcy. Maintain decision quality instead of doubting your level."
     },
@@ -74,8 +74,8 @@
     "t8sd-variance-q4": {
       "question": "The hardest situation for short-deck variance tolerance is:",
       "options": [
-        "Losing streaks",
         "Letting your guard down after winning (relaxing and playing marginal hands)",
+        "Losing streaks",
         "Ties",
         "Cards being dealt slowly"
       ],
@@ -85,8 +85,8 @@
       "question": "The best review method for short-deck mental resilience is:",
       "options": [
         "Only watch wins/losses",
-        "Use a decision log recording reasoning, asking only EV not results",
         "Only review winning hands",
+        "Use a decision log recording reasoning, asking only EV not results",
         "No review"
       ],
       "explanation": "Record each key decision's reasoning with a decision log, asking only EV not results, to maintain quality through variance."
@@ -105,8 +105,8 @@
       "question": "Tilt's most typical damage to your range is:",
       "options": [
         "Tightening the range",
-        "Opening too loose, calling too wide, chasing too aggressively",
         "Making play more conservative",
+        "Opening too loose, calling too wide, chasing too aggressively",
         "No effect"
       ],
       "explanation": "Tilt distorts your range: opening looser, calling wider, chasing harder — systematically deviating from the equilibrium baseline."
@@ -115,9 +115,9 @@
       "question": "The core of separating \"process vs result\" is:",
       "options": [
         "Only winning counts",
-        "Review only decision EV, never change play because of results",
+        "Process doesn't matter",
         "Change strategy after losses",
-        "Process doesn't matter"
+        "Review only decision EV, never change play because of results"
       ],
       "explanation": "Review only process (decision EV) not results (win/loss) to maintain long-term quality."
     },
@@ -145,17 +145,17 @@
       "question": "With the edge and the target ruin probability fixed, the bankroll you need is proportional to:",
       "options": [
         "sigma",
-        "sigma squared",
+        "the buy-in count itself",
         "the square root of sigma",
-        "the buy-in count itself"
+        "sigma squared"
       ],
       "explanation": "ROR = exp(-2 μ B / σ²) forces B ∝ σ² once μ and the target ROR are held constant — the threshold is a function of variance."
     },
     "t8sd-bankroll-q2": {
       "question": "The holdem habit \"50 buy-ins at sigma = 100\" converts to roughly how many buy-ins at sigma = 150?",
       "options": [
-        "75",
         "113",
+        "75",
         "150",
         "242"
       ],
@@ -176,8 +176,8 @@
       "options": [
         "15bb",
         "50bb",
-        "150bb",
-        "450bb"
+        "450bb",
+        "150bb"
       ],
       "explanation": "Per-hand sigma is 150 / 10 = 15bb, so 100 hands accumulate 15 x sqrt(100) = 150bb."
     },

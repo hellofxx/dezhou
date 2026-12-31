@@ -34,8 +34,8 @@
       "question": "The core of HU focus is:",
       "options": [
         "Staring at the screen without distraction",
-        "Maintaining the same quality across high-frequency decisions, via session limits and fatigue control",
         "Playing faster",
+        "Maintaining the same quality across high-frequency decisions, via session limits and fatigue control",
         "Only watching big pots"
       ],
       "explanation": "HU focus is \"maintaining quality across high-frequency decisions\", achieved through state management like session-length limits, variance budgets, and periodic breaks."
@@ -61,41 +61,41 @@
       "explanation": "Fatigue dulls awareness of opponent tendencies rather than sharpening it. Marginal hands, sizing control loss, and low-level mistakes are fatigue signs."
     },
     "l5hu-focus-q4": {
-      "question": "The role of the \"pause at 50BB\" variance budget is:",
+      "question": "What loop is the \"pause after losing 50BB\" variance budget most directly meant to break?",
       "options": [
-        "Limiting the maximum you can lose",
-        "Pausing for review at the stop-loss point, avoiding chase-style re-buying",
-        "Guaranteeing every session wins",
-        "Computing expectation"
+        "The loop of chasing losses after a loss, repeatedly adding stakes or extending the session",
+        "Sloppiness after winning",
+        "The opponent's targeted exploitation",
+        "The waiting cost of rising blinds"
       ],
-      "explanation": "A variance budget is stop-loss discipline: pause and review at the preset point, cutting the \"get even\" impulse and avoiding fatigue and tilt."
+      "explanation": "A preset variance budget is not for predicting how much you can lose; it means pausing to review at the stop-loss point, breaking the loop of continuing to decide while losing and escalating to get even."
     },
     "l5hu-focus-q5": {
       "question": "The correct statement about HU discipline is:",
       "options": [
         "You can relax after winning",
         "You can extend time when the table is hot",
-        "Discipline must be consistent throughout, win or lose",
-        "Discipline is only needed when losing"
+        "Discipline is only needed when losing",
+        "Discipline must be consistent throughout, win or lose"
       ],
       "explanation": "Relaxation after winning and fatigue are equally dangerous. HU discipline must be consistent throughout — no relaxation in either direction — to protect long-term EV."
     },
     "l5hu-opponent-psychology-q1": {
-      "question": "The correct way to read people in HU is:",
+      "question": "Online heads-up gives no facial tells. The most reliable basis for reading an opponent is:",
       "options": [
-        "Guessing the opponent's exact hand",
-        "Estimating ranges + emotions, converting observations into probabilities",
-        "Judging by feel",
-        "Only watching single hands"
+        "A single bet timing",
+        "Frequency statistics over many hands (open/fold/showdown rates) cross-checked with action lines",
+        "Your opponent's screen name",
+        "Intuition"
       ],
-      "explanation": "Reading is estimating ranges + emotions, converting observations into probabilities rather than certainties. Single-hand impressions are unreliable."
+      "explanation": "Online reads rely mainly on reproducible stats and action logic: frequencies only mean something over 50-100 hands, then cross-check a single hand's action story against those frequencies instead of trusting one observation or a screen name."
     },
     "l5hu-opponent-psychology-q2": {
       "question": "The common reading of \"betting too fast\" in HU is:",
       "options": [
         "Definitely a strong hand",
-        "Possibly strong (eager for value) or weak (not wanting to overthink) — cross-verify",
         "Definitely a weak hand",
+        "Possibly strong (eager for value) or weak (not wanting to overthink) — cross-verify",
         "No information"
       ],
       "explanation": "Betting too fast may be strong (eager for value) or weak (not wanting to overthink); a single signal is unreliable and needs cross-verification with frequency statistics."
@@ -104,31 +104,31 @@
       "question": "The online HU opponent thinks 20 seconds before calling your turn bet. The most reliable handling is:",
       "options": [
         "Judge him marginal and raise immediately",
-        "Cross-verify with his tendency to call big bets and his showdown choices",
+        "Ignore the signal",
         "Judge him acting",
-        "Ignore the signal"
+        "Cross-verify with his tendency to call big bets and his showdown choices"
       ],
       "explanation": "A long think may mean marginal/draw/acting; a single instance is unreliable. Cross-verify with frequency like his big-bet call tendency and river showdown choices."
     },
     "l5hu-opponent-psychology-q4": {
-      "question": "The core of \"counter-reading (Balanced Play)\" is:",
+      "question": "You notice you take only 2 seconds to bet strong hands and 8 seconds with weak hands, and the opponent starts folding when you bet fast. The most reasonable fix is:",
       "options": [
-        "Hiding your strong hands",
-        "Making actions not leak range information, keeping rhythm consistent or breaking it",
-        "Always betting instantly",
-        "Making the opponent unable to guess hand strength"
+        "Deliberately tank with strong hands too",
+        "Use uniform or randomized thinking time so your timing no longer maps to hand strength",
+        "Always bet as fast as possible",
+        "Only tank when not bluffing"
       ],
-      "explanation": "Counter-reading requires actions not to leak range: no \"fast with strong, slow with weak\" — keep rhythm consistent or deliberately break it."
+      "explanation": "Timing tied to hand strength is a new leak; anti-reading requires actions not to reveal range, so uniform or randomized timing breaks the strong-fast/weak-slow mapping."
     },
     "l5hu-opponent-psychology-q5": {
-      "question": "The correct attitude toward HU reads is:",
+      "question": "You judge the opponent's river betting range to be about 60% value and 40% bluffs. With a 10BB pot and a 5BB bet from the opponent, you hold a pure bluff-catcher. Your calling EV is about:",
       "options": [
-        "Treating reads as certain facts",
-        "Admitting uncertainty and folding it into equity and pot-odds calculations",
-        "Reads are always right",
-        "Ignoring all reads"
+        "+3.0BB",
+        "+1.5BB",
+        "0BB",
+        "−1.5BB"
       ],
-      "explanation": "Reads carry uncertainty; pros convert them into probabilities (like \"60% sure\") and fold them into decisions — the sustainable strategy."
+      "explanation": "If you call, you win the 10+5=15BB pot when the opponent bluffs (40%) and lose 5BB when they have value (60%): EV = 0.4×15 − 0.6×5 = 6 − 3 = +3.0BB. You need 25% equity and a 40% bluff share is enough."
     },
     "l5hu-focus-q6": {
       "question": "Heads-up runs about 200 hands per hour and the session cap is 90 minutes. At that density, roughly how many hand decisions do you make in 90 minutes?",
@@ -164,9 +164,9 @@
       "question": "Which of these is fatigue-driven decision degradation rather than a strategy choice?",
       "options": [
         "Betting 1/3 pot on a dry high-card board",
-        "Not noticing the opponent fold rate fell from 45% to 30% and betting at the old frequency",
+        "Keeping only strong hands in the 3-bet value range",
         "Giving up a thin value bet on the river",
-        "Keeping only strong hands in the 3-bet value range"
+        "Not noticing the opponent fold rate fell from 45% to 30% and betting at the old frequency"
       ],
       "explanation": "The other three can all be sound strategy choices: you knew the information and decided accordingly. Only dulled awareness plus the old frequency is a state problem — the information changed and you did not update."
     },
@@ -174,31 +174,31 @@
       "question": "You are down 45BB at a 100BB buy-in heads-up table, right inside the 40-50BB variance budget. The disciplined response is:",
       "options": [
         "Top up to 100BB and raise bet sizes to win the 45BB back",
-        "Pause the session for review and end or reschedule per the preset rule",
+        "Switch to another table and keep playing to avoid the same opponent",
         "Raise the variance budget to 100BB and keep playing",
-        "Switch to another table and keep playing to avoid the same opponent"
+        "Pause the session for review and end or reschedule per the preset rule"
       ],
       "explanation": "A variance budget is stop-loss discipline: entering the 40-50BB band means pausing to review and cutting the get-even impulse. Topping up, raising the budget or moving tables all demote the budget from a rule to a suggestion."
     },
     "l5hu-opponent-psychology-q6": {
       "question": "Heads-up runs about 200 hands per hour. Under the rule of concluding only from samples of 50+ hands, gathering 50 hands takes about:",
       "options": [
-        "About 15 minutes",
-        "About 30 minutes",
         "About 50 minutes",
+        "About 30 minutes",
+        "About 15 minutes",
         "About 2 hours"
       ],
       "explanation": "50 hands ÷ 200 hands/hour = 0.25 hours = 15 minutes. 50 minutes reads hands as minutes; 2 hours would already be about 400 hands, far past the bar."
     },
     "l5hu-opponent-psychology-q7": {
-      "question": "Pot 4BB, you bet 1.33BB (1/3 pot), and your read says the opponent folds about 50%. Using EV = f × P − (1 − f) × b, the expectation of this street is about:",
+      "question": "With a 4BB pot you bet 1.33BB (1/3 pot), and your read says the opponent folds about 55%. Using EV = f×P − (1−f)×b, the expectation of this street is about:",
       "options": [
-        "About +1.34BB",
-        "About +2.00BB",
-        "About +0.67BB",
-        "About −0.67BB"
+        "−0.60BB",
+        "+2.20BB",
+        "+0.67BB",
+        "+1.60BB"
       ],
-      "explanation": "EV = 0.5 × 4 − 0.5 × 1.33 = 2 − 0.665 ≈ +1.34BB. +2.00 counts only the fold side; +0.67 subtracts the whole 1.33 and forgets to weight it by the call probability."
+      "explanation": "EV = 0.55×4 − 0.45×1.33 = 2.2 − 0.5985 ≈ +1.60BB."
     },
     "l5hu-opponent-psychology-q8": {
       "question": "The cost of counter-reading (using the same think time for every bet) is:",
@@ -211,20 +211,20 @@
       "explanation": "A consistent rhythm sacrifices immediate gains such as fast with strong and slow with weak, and buys the inability of the opponent to infer your range from timing. It neither bans bluffing nor changes the absolute think time."
     },
     "l5hu-opponent-psychology-q9": {
-      "question": "Pot 10BB, the opponent bets 5BB. Using the required-equity-to-call formula, the equity you need is:",
+      "question": "Pot is 10BB and the opponent bets 4BB. Using \"required equity to call\", your calling equity needs to be about:",
       "options": [
+        "18.2%",
+        "22.2%",
         "25%",
-        "33.3%",
-        "20%",
-        "50%"
+        "28.6%"
       ],
-      "explanation": "Calling 5BB into a 20BB total pot (10 + 5 + 5) needs 5 ÷ 20 = 25%. 33.3% is 5 ÷ 15 and forgets your own 5BB; 20% miscounts the total pot as 25BB."
+      "explanation": "Calling 4BB makes the final pot 10 + 4 + 4 = 18BB, so required equity = 4 ÷ 18 ≈ 22.2%."
     },
     "l5hu-opponent-psychology-q10": {
       "question": "The opponent 3-bet 3 times in 12 hands (25%). Under reading discipline, the correct handling is:",
       "options": [
-        "Declare him a high-frequency 3-bettor and tighten the whole opening range",
         "Treat it as a hypothesis, keep playing the baseline, and adjust after 50-100 hands",
+        "Declare him a high-frequency 3-bettor and tighten the whole opening range",
         "Ignore all 3 of those 3-bets",
         "Start 4-bet bluffing him right away"
       ],

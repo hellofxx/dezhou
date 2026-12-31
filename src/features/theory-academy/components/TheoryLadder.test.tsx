@@ -27,6 +27,17 @@ MotionGlobalConfig.skipAnimations = true;
 
 const loadSpy = vi.hoisted(() => vi.fn());
 
+// 与课程枢纽同一可访问性口径：本文件控制推荐课的完成 / 可访问状态
+const accessState = vi.hoisted(() => ({
+  known: false,
+  accessibleLessonIds: null as ReadonlySet<string> | null,
+  completedLessonIds: new Set<string>(),
+}));
+
+vi.mock('../hooks/useAcademyLessonAccess', () => ({
+  useAcademyLessonAccess: () => accessState,
+}));
+
 // 懒加载边界：记录预取调用，其余行为保持真实实现
 vi.mock('../data/levels/loaders', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../data/levels/loaders')>();
@@ -146,6 +157,9 @@ function locationSource(): string {
 
 beforeEach(() => {
   loadSpy.mockClear();
+  accessState.known = false;
+  accessState.accessibleLessonIds = null;
+  accessState.completedLessonIds = new Set<string>();
 });
 
 afterEach(() => {
@@ -273,17 +287,66 @@ describe('TheoryLadder 头部点击落点', () => {
   });
 });
 
+const c6 = mkChapter('lad-c6', 1);
+const lvTracked = mkLevel(4, [c6], {
+  lessons: [
+    { id: 'rec-a', title: '推荐 A' },
+    { id: 'rec-b', title: '推荐 B' },
+    { id: 'rec-c', title: '推荐 C' },
+  ],
+  trackId: 'track-gto',
+});
+
 describe('TheoryLadder 全完成后的实践推荐', () => {
-  it('优先推荐学习轨道', () => {
-    const { container } = renderLadder([lv1], ['lad-c1', 'lad-c2', 'lad-c3']);
-    // 全完成等级默认折叠，展开后才渲染实践 CTA
+  it('有轨道时优先跳首个未完成且可访问的推荐课，并保留完整轨道次入口', () => {
+    accessState.known = true;
+    accessState.accessibleLessonIds = new Set(['rec-a', 'rec-c']);
+    accessState.completedLessonIds = new Set(['rec-a']);
+    const { container } = renderLadder([lvTracked], ['lad-c6']);
     fireEvent.click(heads(container)[0]!);
+
     const cta = applyPracticeButtons(container);
     expect(cta).toHaveLength(1);
-
     fireEvent.click(cta[0]!);
-    expect(location()).toBe('/academy/tracks?track=track-theory-bridge');
+    expect(location()).toBe('/lesson/rec-c');
     expect(locationSource()).toBe('theory-map');
+
+    const trackLink = screen.getByRole('link', { name: i18n.t('theory.bridge.enterTrack') });
+    expect(trackLink.getAttribute('href')).toBe('/academy/tracks?track=track-gto');
+    fireEvent.click(trackLink);
+    expect(location()).toBe('/academy/tracks?track=track-gto');
+    expect(locationSource()).toBe('theory-map');
+  });
+
+  it('推荐课全部完成或均不可进入时主入口回退推荐轨道，不再重复次入口', () => {
+    accessState.known = true;
+    accessState.accessibleLessonIds = new Set(['rec-a', 'rec-b', 'rec-c']);
+    accessState.completedLessonIds = new Set(['rec-a', 'rec-b', 'rec-c']);
+    const { container } = renderLadder([lvTracked], ['lad-c6']);
+    fireEvent.click(heads(container)[0]!);
+
+    fireEvent.click(applyPracticeButtons(container)[0]!);
+    expect(location()).toBe('/academy/tracks?track=track-gto');
+    expect(locationSource()).toBe('theory-map');
+    expect(screen.queryByRole('link', { name: i18n.t('theory.bridge.enterTrack') })).toBeNull();
+    cleanup();
+
+    accessState.completedLessonIds = new Set<string>();
+    accessState.accessibleLessonIds = new Set<string>();
+    const locked = renderLadder([lvTracked], ['lad-c6']);
+    fireEvent.click(heads(locked.container)[0]!);
+    fireEvent.click(applyPracticeButtons(locked.container)[0]!);
+    expect(location()).toBe('/academy/tracks?track=track-gto');
+  });
+
+  it('可访问性未知时保持旧语义：跳首个推荐课并保留轨道次入口', () => {
+    const { container } = renderLadder([lvTracked], ['lad-c6']);
+    fireEvent.click(heads(container)[0]!);
+    fireEvent.click(applyPracticeButtons(container)[0]!);
+    expect(location()).toBe('/lesson/rec-a');
+    expect(
+      screen.getByRole('link', { name: i18n.t('theory.bridge.enterTrack') }).getAttribute('href'),
+    ).toBe('/academy/tracks?track=track-gto');
   });
 
   it('无轨道时指向首个推荐课时；无任何推荐则不渲染 CTA', () => {

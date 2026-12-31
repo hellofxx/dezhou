@@ -35,6 +35,12 @@ export const SHORT_DECK_LEVEL_1: TheoryLevelInfo = {
         '会用组合数推导短牌关键概率，如对手持某手牌的频率',
       ],
       content: [
+        { type: 'heading', content: '短牌规则速览（先读）' },
+        {
+          type: 'text',
+          content:
+            '短牌（6+ Hold’em）规则速览——后续各章都以这套规则为前提：\n① 牌组：只用 A、K、Q、J、T、9、8、7、6，共 36 张，每个花色 9 张（移除 2-5）。\n② 牌型由强到弱：同花顺（含皇家同花顺）> 四条 > 同花 > 葫芦 > 三条 > 顺子 > 两对 > 一对 > 高牌。与标准德州相比有两处反转：三条 > 顺子、同花 > 葫芦。\n③ 顺子：A 可作最小牌，最小顺子为 A-6-7-8-9；最大顺子为 T-J-Q-K-A。\n④ 下注与位置：主流 6+ 口径不设小盲/大盲，全员放 ante，按钮位（BTN）额外再放一个 ante；翻前由 BTN 先行动，翻后由 BTN 最后行动。\n本章先从组合计数讲起——牌组从 52 张缩到 36 张如何改变概率；想用牌例巩固规则，可进实战课「短牌德州入门」。',
+        },
         { type: 'heading', content: '从 52 张到 36 张：组合世界的重排' },
         {
           type: 'text',
@@ -60,7 +66,7 @@ export const SHORT_DECK_LEVEL_1: TheoryLevelInfo = {
         {
           type: 'example',
           content:
-            '实例：短牌你持 A♠K♠，对手范围被读为 {口袋对, AK, AQ}。数组合（扣除你的阻断）：口袋对 48 种（AA、KK 各剩 3 种）、AK 3×3=9 种、AQ 3×4=12 种。你领先的 AQ 12 种占总数 69 中约 17%。但注意——短牌中 AK 是最强非对子，翻前全下对中小口袋对约五五开甚至略优（精确枚举 AKs vs QQ ≈ 54%），仅对 AA/KK 明显落后（约 28%-35%）。',
+            '实例：短牌你持 A♠K♠，对手范围被读为 {口袋对, AK, AQ}。数组合（扣除你的阻断）：口袋对 48 种（AA、KK 各剩 3 种）、AK 3×3=9 种、AQ 3×4=12 种。你领先的 AQ 12 种占总数 69 中约 17%。但注意——短牌中 AK 是最强非对子，翻前全下对中小口袋对接近五五开（36 张牌精确枚举：AKs vs QQ ≈ 51.4%、AKo vs QQ ≈ 48.6%），仅对 AA/KK 明显落后（AKs vs KK ≈ 46.3%、AKo vs KK ≈ 43.6%；AKs vs AA ≈ 18.6%、AKo vs AA ≈ 15%）。',
         },
         {
           type: 'example',
@@ -70,7 +76,7 @@ export const SHORT_DECK_LEVEL_1: TheoryLevelInfo = {
         {
           type: 'highlight',
           content:
-            '反直觉点：短牌中 AK 的翻前全下权益与满员桌方向相反——对中小口袋对约五五开甚至略优（精确枚举 AKs vs QQ ≈ 54%、AKo vs QQ ≈ 52%），只有面对 AA/KK 才明显落后（约 28%-35%）。"AK 很强"的正确理解是"它压制其他非对子，且对中小对子已不再落后"。把满员桌"AK 对对子落后"的记忆直接套用，会低估 AK 的翻前价值。',
+            '反直觉点：短牌中 AK 的翻前全下权益与满员桌方向相反——对中小口袋对已接近五五开（36 张牌精确枚举：AKs vs QQ ≈ 51.4%、AKo vs QQ ≈ 48.6%），只有面对 AA/KK 才明显落后（AKs/AKo vs KK ≈ 46.3%/43.6%，vs AA ≈ 18.6%/15%）。"AK 很强"的正确理解是"它压制其他非对子，且对中小对子已不再落后"。把满员桌"AK 对对子落后"的记忆直接套用，会低估 AK 的翻前价值。',
         },
         {
           type: 'pro-tip',
@@ -89,35 +95,30 @@ export const SHORT_DECK_LEVEL_1: TheoryLevelInfo = {
         {
           id: 't1sd-combinatorics-q2',
           question: '短牌中起手牌总数约为：',
-          options: ['1326 种', '630 种', '900 种', '306 种'],
-          correctIndex: 1,
+          options: ['630 种', '1326 种', '900 种', '306 种'],
+          correctIndex: 0,
           explanation: 'C(36,2) = 36×35÷2 = 630 种。1326 是满员桌（52 张）的数量。',
         },
         {
           id: 't1sd-combinatorics-q3',
           question: '短牌中口袋对占起手牌的比例约为：',
-          options: ['约 5.9%', '约 8.6%', '约 12%', '约 4%'],
-          correctIndex: 1,
+          options: ['约 5.9%', '约 4%', '约 12%', '约 8.6%'],
+          correctIndex: 3,
           explanation: '短牌 54/630 ≈ 8.6%，高于满员桌的 78/1326 ≈ 5.9%。对子密度更高。',
         },
         {
           id: 't1sd-combinatorics-q4',
           question: '短牌翻牌听牌的"稠密感"主要来源于：',
-          options: [
-            '牌发得更快',
-            '36 张牌点数少、连牌翻牌出现频率更高，outs 命中率相对更高',
-            '规则允许更多 Outs',
-            '运气更好',
-          ],
-          correctIndex: 1,
+          options: ['36 张牌点数少、连牌翻牌出现频率更高，outs 命中率相对更高', '牌发得更快', '规则允许更多 Outs', '运气更好'],
+          correctIndex: 0,
           explanation: '短牌点数池小（9 个点数），连牌翻牌更常见，且剩余牌少让 outs 命中率（如 8/31）相对满员桌更高。',
         },
         {
           id: 't1sd-combinatorics-q5',
           question: '短牌中 AKs 翻前全下对 QQ 的胜率约为：',
-          options: ['约 46%', '约 54%', '约 70%', '约 35%'],
-          correctIndex: 1,
-          explanation: '精确枚举：短牌 AKs vs QQ ≈ 53.7%（AK 小幅领先）；满员桌 AKs vs QQ 仅约 46%（落后）——"flip 反转"是短牌标志性差异。',
+          options: ['约 46%', '约 70%', '约 51.4%', '约 35%'],
+          correctIndex: 2,
+          explanation: '36 张牌精确枚举（C(32,5)=201376 种剩余公共牌面）：短牌 AKs vs QQ ≈ 51.4%（AKs 小幅领先），AKo vs QQ ≈ 48.6%（略落后）——同花与否决定 flip 方向，是短牌标志性差异；满员桌 AKs vs QQ 仅约 46%。',
         },
       ],
       variant,
@@ -183,39 +184,29 @@ export const SHORT_DECK_LEVEL_1: TheoryLevelInfo = {
         {
           id: 't1sd-outs-q1',
           question: '短牌同花听牌 outs 的正确计算是：',
-          options: [
-            '恒为 9',
-            '9 − 已见该花色张数',
-            '13 − 已见该花色张数',
-            '恒为 5',
-          ],
-          correctIndex: 1,
+          options: ['恒为 9', '恒为 5', '13 − 已见该花色张数', '9 − 已见该花色张数'],
+          correctIndex: 3,
           explanation: '短牌每花色仅 9 张，同花 outs = 9 − 已见该花色张数。13 是满员桌的基数。',
         },
         {
           id: 't1sd-outs-q2',
           question: '手持 2 张红心 + 牌面 2 张红心，短牌同花 outs 为：',
-          options: ['9', '5', '7', '4'],
-          correctIndex: 1,
+          options: ['5', '9', '7', '4'],
+          correctIndex: 0,
           explanation: '9 − 4（已见 4 张红心）= 5。直接用 9 是满员桌的错误。',
         },
         {
           id: 't1sd-outs-q3',
           question: '短牌翻牌后单街命中率的口算基准是：',
-          options: ['outs ÷ 47', 'outs ÷ 31', 'outs ÷ 36', 'outs ÷ 52'],
-          correctIndex: 1,
+          options: ['outs ÷ 47', 'outs ÷ 36', 'outs ÷ 31', 'outs ÷ 52'],
+          correctIndex: 2,
           explanation: '短牌翻牌后未知牌 = 36 − 2（自己底牌）− 3（翻牌）= 31 张，单街命中率用 outs ÷ 31 粗估。47 是满员桌的。',
         },
         {
           id: 't1sd-outs-q4',
           question: '短牌同花听牌（5 outs）的胜率绝对数字低于满员桌，但价值不低，原因是：',
-          options: [
-            '短牌底池更大',
-            '同花在短牌是超强牌（beats 葫芦），成牌后基本锁定',
-            '短牌 outs 更多',
-            '没有原因',
-          ],
-          correctIndex: 1,
+          options: ['短牌底池更大', '没有原因', '短牌 outs 更多', '同花在短牌是超强牌（beats 葫芦），成牌后基本锁定'],
+          correctIndex: 3,
           explanation: '短牌同花 beats 葫芦，成牌后是接近坚果的强牌，隐含赔率极佳——outs 少但成牌价值高。',
         },
         {
@@ -308,32 +299,22 @@ export const SHORT_DECK_LEVEL_1: TheoryLevelInfo = {
         {
           id: 't1sd-variance-q3',
           question: '短牌全下胜率常落在哪个区间，导致单次结果不确定性高？',
-          options: ['90%-100%', '45%-55%', '70%-80%', '10%-20%'],
-          correctIndex: 1,
+          options: ['45%-55%', '90%-100%', '70%-80%', '10%-20%'],
+          correctIndex: 0,
           explanation: '短牌听牌对成牌频繁碰撞，全下胜率多落在 45%-55%，单次结果不确定性高。',
         },
         {
           id: 't1sd-variance-q4',
           question: '短牌连续输掉多个 50% 全下，正确的理解是：',
-          options: [
-            '运气差到极点',
-            '高频对抗下的数学常态，应保持决策质量',
-            '打得不好',
-            '对手作弊',
-          ],
-          correctIndex: 1,
+          options: ['运气差到极点', '对手作弊', '打得不好', '高频对抗下的数学常态，应保持决策质量'],
+          correctIndex: 3,
           explanation: '短牌高频全下，0.5^N 的连败是数学常态。应保持决策质量而非怀疑水平。',
         },
         {
           id: 't1sd-variance-q5',
           question: '短牌玩家应对高波动最重要的心理纪律是：',
-          options: [
-            '赢钱后放松',
-            '复盘只看决策 EV，不因结果改变打法',
-            '输了就加注翻本',
-            '完全停手',
-          ],
-          correctIndex: 1,
+          options: ['复盘只看决策 EV，不因结果改变打法', '赢钱后放松', '输了就加注翻本', '完全停手'],
+          correctIndex: 0,
           explanation: '用"过程 vs 结果"分离——复盘只看决策 EV 是否正确，不因输赢改变打法，才能在波动中保持质量。',
         },
       ],

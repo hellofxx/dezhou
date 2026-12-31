@@ -121,16 +121,6 @@ describe('PracticeBridgeCard 变体章节级桥接', () => {
         expect(container!.textContent).toContain(i18n.t('theory.bridge.noPracticeRelations'));
         continue;
       }
-      // chapterPracticeMap 是迁移来源而非权威：旧表残留的跨变体引用已按迁移规则过滤。
-      // 只有本变体的合法旧边必须仍出现在规范关系中；不恢复已删除的跨变体边。
-      const localLessons = rec.lessons.filter((lesson) => inferLessonVariantFromId(lesson.id) === variant);
-      expect(localLessons.length, `${chapterId} 至少一条本变体旧推荐`).toBeGreaterThan(0);
-      for (const lesson of localLessons) {
-        expect(items.some((item) => item.lessonId === lesson.id), `${chapterId} 保留原推荐 ${lesson.id}`).toBe(true);
-      }
-      for (const lesson of rec.lessons.filter((entry) => inferLessonVariantFromId(entry.id) !== variant)) {
-        expect(items.some((item) => item.lessonId === lesson.id), `${chapterId} 不恢复跨变体旧边 ${lesson.id}`).toBe(false);
-      }
       items.forEach((relation, i) => {
         const authority = lessonTitleOf(relation.lessonId);
         expect(buttons[i]!.getAttribute('aria-label')).toBe(

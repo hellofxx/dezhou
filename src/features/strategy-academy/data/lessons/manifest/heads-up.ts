@@ -18,7 +18,7 @@ export const HEADS_UP_LEVEL_SUMMARIES: LevelSummary[] = [
   },
   {
     "level": 4,
-    "id": "l4b",
+    "id": "l4",
     "title": "进阶思维 · 范围、EV 与 GTO",
     "description": "范围、EV 与 GTO 博弈的整合",
     "icon": "brain",
@@ -56,8 +56,8 @@ export const HEADS_UP_LEVEL_SUMMARIES: LevelSummary[] = [
   {
     "level": 7,
     "id": "l7",
-    "title": "现金桌专项",
-    "description": "掌握现金桌独有的策略要素：深筹码、多人底池、Straddle",
+    "title": "单挑专项：策略基础与整合",
+    "description": "掌握单挑的核心差异：位置价值、范围与频率拓宽，以及适应不同对手类型",
     "icon": "coins",
     "unlockRequirement": "完成 Level 3（翻后策略）和 Level 5（职业素养）所有课程",
     "prerequisiteLevelIds": ["l3","l5"],
@@ -71,8 +71,8 @@ export const HEADS_UP_LEVEL_SUMMARIES: LevelSummary[] = [
     "title": "高级剥削策略",
     "description": "掌握针对特定玩家池和对手类型的剥削调整策略",
     "icon": "microscope",
-    "unlockRequirement": "完成 Level 4B（GTO与博弈论）所有课程",
-    "prerequisiteLevelIds": ["l4b"],
+    "unlockRequirement": "完成 Level 4（范围、EV 与 GTO）所有课程",
+    "prerequisiteLevelIds": ["l4"],
     "lessons": [
       {"id":"l8hu-exploitative","level":8,"order":1,"title":"单挑剥削打法","subtitle":"单挑针对性剥削：频率读取、范围极化与动态调整","duration":"9 min","variant":"heads-up","hasPractice":true,"quizCount":10},
     ]

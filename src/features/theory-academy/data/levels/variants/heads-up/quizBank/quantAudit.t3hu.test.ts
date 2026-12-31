@@ -18,7 +18,7 @@ import type { TheoryQuizQuestion } from '../../../../../types';
  * [正确] t3hu-sb-strategy-q7：底池 2+7=9、跟注 5 ⇒ 5÷14≈35.7%
  * [定性] t3hu-sb-strategy-q8：limp 叠范围保护的机制陈述，不含新增数值
  * [正确] t3hu-bb-defense-q5：3÷(5+3)=37.5%（开池 4BB、底池 4+1=5）
- * [正确] t3hu-bb-defense-q6：MDF=1−2÷3.5≈42.9%（死钱口径，与 SB 侧 57.1% 互补）
+ * [正确] t3hu-bb-defense-q6：MDF=1−1.5÷(1.5+1.5)=50%（统一增量风险口径，与 SB 侧 f*=50% 互补）
  * [正确] t3hu-bb-defense-q7：EV≈0.7×1.5+0.3×0.5=+1.20BB（被跟注项只计翻后优势）
  * [定性] t3hu-bb-defense-q8：防守三层结构的机制陈述，60%-70% 沿用正文既有量级
  * [正确] t3hu-position-reversal-q5：0.10÷0.35≈28.6%（河牌 57%、翻牌 14.3% 互补）
@@ -84,14 +84,18 @@ describe('quantAudit T3HU：新增数值题逐题复算', () => {
     expect(answerOf('t3hu-sb-strategy', 't3hu-sb-strategy-q7')).toBe('35.7%');
   });
 
-  it('t3hu-bb-defense：4BB 开池 37.5%、min-raise MDF 42.9%、isolate EV +1.20', () => {
+  it('t3hu-bb-defense：4BB 开池 37.5%、min-raise MDF 50%、3BB 开池 MDF 37.5%、isolate EV +1.20', () => {
     expect(4 + 1).toBe(5);
     expect(pct(requiredEquity(3, 8))).toBe(37.5);
     expect(answerOf('t3hu-bb-defense', 't3hu-bb-defense-q5')).toBe('37.5%');
 
-    expect(pct(calculateMDF(1.5, 2))).toBe(42.9);
-    expect(pct(calculateAlpha(1.5, 2) + calculateMDF(1.5, 2))).toBe(100.0);
-    expect(answerOf('t3hu-bb-defense', 't3hu-bb-defense-q6')).toBe('42.9%');
+    // 统一增量风险口径：min-raise 到 2BB 额外风险 1.5BB → f*=50%、MDF=50%
+    expect(pct(calculateMDF(1.5, 1.5))).toBe(50.0);
+    expect(pct(calculateAlpha(1.5, 1.5) + calculateMDF(1.5, 1.5))).toBe(100.0);
+    expect(answerOf('t3hu-bb-defense', 't3hu-bb-defense-q6')).toBe('50%');
+    // 3BB 开池额外风险 2.5BB → f*=62.5%、MDF=37.5%
+    expect(pct(calculateMDF(1.5, 2.5))).toBe(37.5);
+    expect(answerOf('t3hu-bb-defense', 't3hu-bb-defense-q2')).toBe('约 37.5%');
 
     const ev = 0.7 * 1.5 + 0.3 * 0.5;
     expect(ev).toBeCloseTo(1.2, 10);

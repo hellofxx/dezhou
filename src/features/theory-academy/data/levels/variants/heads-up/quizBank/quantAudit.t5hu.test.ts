@@ -88,15 +88,26 @@ const zhLocale = JSON.parse(
 ) as { content: Record<string, string[]>; quiz: Record<string, unknown> };
 
 describe('T5HU 量化审计：节点锁定的偏离定价', () => {
-  it('1/3 池 Alpha 25%，f = 60% / 40% / 50% 的三个 EV', () => {
+  it('半池 Alpha 33.3% 与 1/3 池 Alpha 25%，f = 60% / 40% / 50% 的三个 EV（节点锁定应用）', () => {
     expect(calculateAlpha(4, 4 / 3)).toBeCloseTo(0.25, 10);
+    expect(calculateAlpha(4, 2)).toBeCloseTo(1 / 3, 10);
     expect(Math.round(bluffEv(0.6, 4, 1.33) * 100) / 100).toBe(1.87);
     expect(Math.round(bluffEv(0.4, 4, 1.33) * 100) / 100).toBe(0.8);
     expect(Math.round(bluffEv(0.5, 4, 1.33) * 100) / 100).toBe(1.34);
     // 均衡弃牌率处 EV 恰为 0（偏离增益的零点）
     expect(bluffEv(0.25, 4, 4 / 3)).toBeCloseTo(0, 10);
-    expectAnswerIs('t5hu-node-locking', 't5hu-node-locking-q2', '25%');
-    expectAnswerIs('t5hu-node-locking', 't5hu-node-locking-q3', '+1.87BB');
+    // 锁定弃牌率 20% 时半池纯诈唬亏钱：0.2×4 − 0.8×2 = −0.8BB（−0.2 池）
+    expect(bluffEv(0.2, 4, 2)).toBeCloseTo(-0.8, 10);
+    expectAnswerIs(
+      't5hu-node-locking',
+      't5hu-node-locking-q2',
+      '对手弃牌不足，纯诈唬亏钱，不应仅凭锁定值增加诈唬',
+    );
+    expectAnswerIs(
+      't5hu-node-locking',
+      't5hu-node-locking-q3',
+      '上升：对手弃牌过多，可增加诈唬与 C-Bet 频率',
+    );
     expectAnswerIs('t5hu-node-locking', 't5hu-node-locking-q4', '+0.80BB');
   });
 
@@ -190,12 +201,13 @@ describe('T5HU 量化审计：既有章新增题（q6-q8）的数值', () => {
     expectAnswerIs('t5hu-gto-he', 't5hu-gto-he-q6', '50%');
   });
 
-  it('t5hu-frequency：1/3 池 MDF 75%、2 倍池 Alpha 66.7%、诈唬 EV +1.34BB', () => {
+  it('t5hu-frequency：1/3 池 MDF 75%、1/5 池 MDF 83.3%、2 倍池 Alpha 66.7%、诈唬 EV +1.34BB', () => {
     expect(calculateMDF(4, 4 / 3)).toBeCloseTo(0.75, 10);
     expect(pct(calculateAlpha(4, 8))).toBe(66.7);
     expect(pct(calculateMDF(4, 8))).toBe(33.3);
     expect(Math.round(bluffEv(0.5, 4, 1.33) * 100) / 100).toBe(1.34);
-    expectAnswerIs('t5hu-frequency', 't5hu-frequency-q6', '75%');
+    expect(calculateMDF(10, 2)).toBeCloseTo(5 / 6, 10);
+    expectAnswerIs('t5hu-frequency', 't5hu-frequency-q6', '83.3%');
     expectAnswerIs('t5hu-frequency', 't5hu-frequency-q7', '66.7%');
     expectAnswerIs('t5hu-frequency', 't5hu-frequency-q8', '+1.34BB');
   });

@@ -8,7 +8,7 @@
  *    概率、偷盲保本弃牌率）在本测试内**重新计算**，断言正确选项文本与复算结果一致——
  *    判分数据若被改动（数字、correctIndex、选项文本任一漂移）测试即红。
  * 2. 正文散文数值以「内容文本锁定 + 本测试内重算」双保险（如短牌 set mining 17.1%、
- *    Maniac 5-Bet EV +68BB）；无法自动断言的示意值不在此清单，不判错。
+ *    Maniac 5-bet EV +68BB）；无法自动断言的示意值不在此清单，不判错。
  *
  * short-deck 专属口径（与 theory 侧批次 2 单源）：
  * - 36 张牌（6-A，无 2-5）：C(36,2)=630；口袋对 9×C(4,2)=54（占 8.57%）
@@ -83,8 +83,9 @@ import type { Lesson, QuizQuestion } from '../../../types';
  *          L4 order 修正为 1-4；L3 bn-p3 旧板面 J-6-2 → J-7-2（与正文 Jd7c2s 同步）。
  *
  * —— localLessons（7 文件） ——
- * [已修] local-exploit-maniac objectives/content：KK 5-Bet EV「0.75×200−0.25×100=+125」
- *        → 决策点口径 +68BB（0.75×113.5−0.25×69；原式把回款当净赢且用总投入计损失）
+ * [已修] local-exploit-maniac objectives/content：KK 5-bet EV「0.75×200−0.25×100=+125」
+ *        → 决策点口径 +79.1BB（0.75×129.5−0.25×72；已投入 28BB、需再跟 72BB、底池 1.5+100+28=129.5，
+ *        Maniac 的 3-bet 12BB 已含在 100BB 内不重复计）
  * [已修] local-exploit-calling-station example：open 4BB → 2.5BB（pot 5.5，与 C-Bet 2.5≈1/2、
  *        4≈2/3 pot 自洽）
  * [已修] local-straddle objectives/key-point/content×2/highlight/q2：「有效筹码减半 50BB
@@ -124,13 +125,13 @@ describe('variant 量化断言审计：short-deck 判分题复算', () => {
     expect(q.options[q.correctIndex], `${questionId} 复算后的正确选项`).toBe(answer);
   };
 
-  it('l4sd-preflop-ranges：AKs vs QQ ≈ 54% 领先（权威锚点，禁回退 43%-45% 落后）', () => {
-    expectAnswerIs('l4sd-preflop-ranges', 'l4sd-preflop-ranges-q5', '约 54%（领先）');
+  it('l4sd-preflop-ranges：AKs vs QQ ≈ 51.4%（精确枚举锚点，禁回退满员桌 43%-45% 落后口径）', () => {
+    expectAnswerIs('l4sd-preflop-ranges', 'l4sd-preflop-ranges-q5', 'AKs 对 QQ 约 51.4%、对 66 约 59%、对 KK 约 46.3%、对 AA 约 18.6%；范围以中小对子为主时跟注有利，含大量 AA/KK 时要谨慎');
     const q = getQuiz('l4sd-preflop-ranges', 'l4sd-preflop-ranges-q5');
     expect(q.question).toContain('AKs');
     expect(q.question).toContain('QQ');
     // 投机层牌级：短牌无 2-5，最小对 66
-    expectAnswerIs('l4sd-preflop-ranges', 'l4sd-preflop-ranges-q2', '66-99 对子 + 同花连牌 JTs+ + 同花 Ax');
+    expectAnswerIs('l4sd-preflop-ranges', 'l4sd-preflop-ranges-q2', '收紧靠 set mining 的跟注：按位置、筹码深度与对手范围评估隐含赔率，优先主动进攻');
   });
 
   it('l4sd-nuts-equity：短牌未知牌 31、5 outs 16%/30%、8 outs 26%/46%（÷31 口径锁定）', () => {
@@ -142,10 +143,10 @@ describe('variant 量化断言审计：short-deck 判分题复算', () => {
     expect(flushTwo).toBeLessThan(0.302);
     const straightTwo = 1 - ((31 - 8) / 31) * ((30 - 8) / 30);
     expect(Math.round(straightTwo * 100)).toBe(46);
-    expectAnswerIs('l4sd-nuts-equity', 'l4sd-nuts-equity-q5', 'outs ÷ 31');
-    expectAnswerIs('l4sd-nuts-equity', 'l4sd-nuts-equity-q3', '约 46%');
+    expectAnswerIs('l4sd-nuts-equity', 'l4sd-nuts-equity-q5', '5 ÷ 31 ≈ 16%，再结合双街约 30% 与隐含赔率判断');
+    expectAnswerIs('l4sd-nuts-equity', 'l4sd-nuts-equity-q3', '8 outs 双街约 46%、单街约 26%，跟注有直接胜率基础；但成顺后仍输三条及以上的成牌');
     expectAnswerIs('l4sd-nuts-equity', 'l4sd-nuts-equity-q2', '5');
-    expectAnswerIs('l4sd-nuts-equity', 'l4sd-nuts-equity-q1', '9 − 已见该花色张数');
+    expectAnswerIs('l4sd-nuts-equity', 'l4sd-nuts-equity-q1', '9 − 4 = 5 个 outs，单街 5 ÷ 31 ≈ 16%');
     // 公式块锁定（÷31 与基准表）
     const formula = contentText('l4sd-nuts-equity');
     expect(formula).toContain('outs ÷ 31');
@@ -211,8 +212,8 @@ describe('variant 量化断言审计：heads-up 判分题复算（25% 回归锁�
     expect(q.options[q.correctIndex], `${questionId} 复算后的正确选项`).toBe(answer);
   };
 
-  it('l3hu-bb-defense-q1：防守频率 60%-70%（位置防守基准）', () => {
-    expectAnswerIs('l3hu-bb-defense', 'l3hu-bb-defense-q1', '60%-70%');
+  it('l3hu-bb-defense-q1：面对 2.5BB 开池，K♠7♠ 面对宽范围默认跟注（只需再投 1.5BB）', () => {
+    expectAnswerIs('l3hu-bb-defense', 'l3hu-bb-defense-q1', '跟注：只需再投 1.5BB，面对宽范围 K7s 权益足够');
   });
 
   it('BB 面对 SB min-raise 跟注线 25%（含死钱口径，回归锁：禁回退 33.3%）', () => {
@@ -222,7 +223,8 @@ describe('variant 量化断言审计：heads-up 判分题复算（25% 回归锁�
     const naiveWithoutDeadMoney = 1 / (1.5 + 1.5);
     expect(naiveWithoutDeadMoney).toBeCloseTo(1 / 3, 10); // 漏算死钱得到的 33.3% 错值
     // 判分题 + 正文四处口径全部锁定
-    expectAnswerIs('l4hu-ev-adjustments', 'l4hu-ev-adjustments-q2', '25%');
+    // q2 改为沉没成本概念题（2026-12 修复）；25% 口径仍由下方正文与 l3hu-bb-defense / quantAudit.l4hu 锁定
+    expectAnswerIs('l4hu-ev-adjustments', 'l4hu-ev-adjustments-q2', '视为沉没成本，不计入当前决策的增量成本');
     const formula = contentText('l4hu-ev-adjustments');
     expect(formula).toContain('1 ÷ (1.5 + 1.5 + 1) = 1 ÷ 4 = 25%');
     expect(formula).toContain('不可漏算');
@@ -260,13 +262,13 @@ describe('variant 量化断言审计：heads-up 判分题复算（25% 回归锁�
     const mdf = (b: number) => 1 / (1 + b);
     expect(mdf(0.5)).toBeCloseTo(2 / 3, 10);
     expect(mdf(1)).toBe(0.5);
-    expectAnswerIs('l4hu-gto-basics', 'l4hu-gto-basics-q2', '2:1');
-    expectAnswerIs('l4hu-gto-basics', 'l4hu-gto-basics-q3', '单挑范围极宽、下注频率高、诈唬密度大');
+    expectAnswerIs('l4hu-gto-basics', 'l4hu-gto-basics-q2', '3:1');
+    expectAnswerIs('l4hu-gto-basics', 'l4hu-gto-basics-q3', '频繁偷盲与 3-bet，让你在盲注战中持续失血');
   });
 
   it('l7hu-stakes-q1：HU open 范围约 80%（侧内统一口径，禁回退 50-70%）', () => {
     expectAnswerIs('l7hu-stakes', 'l7hu-stakes-q1', '约 80%');
-    expectAnswerIs('l3hu-bn-aggression', 'l3hu-bn-aggression-q2', '约 80%');
+    expectAnswerIs('l3hu-bn-aggression', 'l3hu-bn-aggression-q2', '翻后最后行动的位置优势，以及宽范围带来的薄价值与偷池');
   });
 });
 
@@ -329,17 +331,19 @@ describe('variant 量化断言审计：localLessons 判分题复算', () => {
     expect(straddleText).not.toContain('4.5BB');
   });
 
-  it('local-exploit-maniac：KK 5-Bet 跟注 EV ≈ +68BB（决策点口径，禁回退 +125）', () => {
-    // 决策点底池 = 1.5+3+12+28+69 = 113.5（Maniac all-in 100 超出有效退回，CO 再跟 69）
-    const potAtDecision = 1.5 + 3 + 12 + 28 + 69;
-    expect(potAtDecision).toBe(113.5);
-    const ev = 0.75 * potAtDecision - 0.25 * 69;
-    expect(ev).toBeGreaterThan(67.5);
-    expect(ev).toBeLessThan(68.5);
+  it('local-exploit-maniac：KK 5-bet 跟注 EV ≈ +79.1BB（决策点口径，禁回退 +68 / +125）', () => {
+    // 决策点底池 = SB 0.5 + BB 1 + Maniac 100 + 已投入 28 = 129.5（Maniac 3-bet 12 已含在 100 内），CO 需再跟 72
+    const potAtDecision = 0.5 + 1 + 100 + 28;
+    expect(potAtDecision).toBe(129.5);
+    expect(100 - 28).toBe(72);
+    const ev = 0.75 * potAtDecision - 0.25 * 72;
+    expect(ev).toBeGreaterThan(79.0);
+    expect(ev).toBeLessThan(79.3);
     const legacy = 0.75 * 200 - 0.25 * 100; // 旧口径 +125（回款当净赢 + 总投入计损）
     expect(legacy).toBe(125);
-    expect(contentText('local-exploit-maniac')).toContain('0.75 × 113.5 - 0.25 × 69 ≈ +68BB');
+    expect(contentText('local-exploit-maniac')).toContain('EV = 0.75 × 129.5 - 0.25 × 72 = 97.125 - 18 ≈ +79.1BB');
     expect(contentText('local-exploit-maniac')).not.toContain('+125BB');
+    expect(contentText('local-exploit-maniac')).not.toContain('113.5');
   });
 
   it('local-when-to-deviate：Fold to C-Bet 68% 时 1/3 池诈唬 EV = +3.10BB（复算自洽锁定）', () => {

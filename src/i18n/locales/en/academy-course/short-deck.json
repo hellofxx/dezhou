@@ -1,17 +1,17 @@
 {
   "lessonContent": {
     "l3sd-intro": [
-      "What Is Short Deck Poker?",
-      "Short Deck (6+ Hold'em) is a popular poker variant played with 36 cards (6-A), with 2, 3, 4, and 5 removed. This creates significantly different game dynamics: more flops, more draws, and more action.",
-      "Short Deck is hugely popular in Asian high-stakes games and the Triton series. Compared with standard hold'em it has higher variance but more action.",
+      "Short-Deck Rules at a Glance (Back to Theory T1)",
+      "Short-deck (Short Deck / 6+ Hold'em) rules at a glance — for the full rules table and combo-probability derivations, see \"Short-Deck Rules at a Glance (Read First)\" at the start of theory Level 1 \"From 52 to 36 Cards: The Reshuffling of the Combo World\". This lesson no longer repeats them item by item:\n• Deck: only 6-A, 36 cards in total (2-5 removed), 9 per suit.\n• Environment: more action, denser draws, bigger swings; short deck is popular in Asian high-stakes games and the Triton series — your rules intuition must switch to the 36-card basis.",
+      "Remember five things before entering practice: ① 36 cards; ② trips > straights; ③ flush > full house; ④ the lowest straight is A-6-7-8-9; ⑤ mainstream rules have no blinds — everyone posts an ante and the BTN posts an extra ante; preflop the BTN acts first, postflop the BTN acts last.",
       "Core Rule Differences (mainstream 6+ rules)",
-      "1. Deck: 36 cards (6-A), 2-5 removed\n2. Hand-ranking changes (two flips vs standard hold'em):\n   - Trips > straights (standard hold'em: straights > trips)\n   - Flushes > full houses (standard hold'em: full houses > flushes)\n3. Smallest straight: A-6-7-8-9 (Ace low for the smallest straight)\n4. Ante structure: usually no blinds — everyone posts an ante plus the BTN posts an extra ante",
+      "1. Deck: 36 cards (6-A), 2-5 removed\n2. Hand-ranking changes (two flips vs standard hold'em):\n   - Trips > straights (standard hold'em: straights > trips)\n   - Flushes > full houses (standard hold'em: full houses > flushes)\n3. Smallest straight: A-6-7-8-9 (Ace low for the smallest straight); largest straight T-J-Q-K-A\n4. Ante structure: usually no blinds — everyone posts an ante and the BTN posts an extra ante; preflop the BTN acts first, postflop the BTN acts last",
       "Short-deck hand rankings (weak to strong):\n\n1. High card\n2. One pair\n3. Two pair\n4. Straight\n5. Trips\n6. Full house\n7. Flush\n8. Four of a kind\n9. Straight flush\n10. Royal flush\n\nCompared with standard hold'em, the relative positions of straights/trips and full houses/flushes are swapped.",
       "The easiest mistake: treating trips as near-nuts and betting heavy. In short deck trips only beat straights — they lose to full houses and flushes, so on wet boards you must fear the opponent's stronger made hands.",
       "Short-Deck Strategy Adjustments",
-      "1. Hand-value changes:\n• Pocket pairs and big high cards (AA/KK/QQ/AK) rise in relative value; AK is the strongest non-pair starting hand\n• Small pairs drop in set-mining value — trips rank below full houses/flushes, so implied odds worsen\n• Suited connectors (JTs, 98s, etc.) play well with plenty of draw opportunities, but they aren't top tier — don't treat them as \"roughly standard hold'em AKs\"\n• Flush value rises significantly — in short deck a flush beats a full house\n\n2. Higher flop rate:\n• 36 cards make it easier to hit the flop\n\n3. More draws and action:\n• Straight draws are more common\n• Pots are usually bigger (ante structure + more calls)\n• Variance is higher, so bankroll management must be more conservative",
+      "1. Hand-value changes:\n• Pocket pairs and big high cards (AA/KK/QQ/AK) rise in relative value; AK is the strongest non-pair starting hand\n• Small pairs and set mining are not simply \"more worth it\": flopping trips is about 17.1% (full ring about 11.8%), higher, but trips only beats straights and can be overtaken by full houses/flushes (and larger trips); implied-odds and position costs rise while realization/showdown equity falls — tighten calls that rely on set mining and prefer taking the initiative\n• Suited connectors (JTs, 98s, etc.) play well with plenty of draw opportunities, but they aren't top tier — don't treat them as \"roughly standard hold'em AKs\"\n• Flush value rises significantly — in short deck a flush beats a full house\n\n2. Higher flop rate:\n• 36 cards make it easier to hit the flop\n\n3. More draws and action:\n• Straight draws are more common\n• Pots are usually bigger (ante structure + more calls)\n• Variance is higher, so bankroll management must be more conservative",
       "Short-Deck Math: Outs on 36 Cards",
-      "Short deck has only 9 cards per suit, so draw outs must be recalculated:\n\n- Flush-draw outs = 9 − seen cards of that suit. Example: holding 2 hearts with 2 hearts on board → flush outs = 9 − 4 = 5 (standard hold'em would be 13 − 4 = 9)\n- The 2/4 rule still roughly estimates equity, but the outs base must be on 36 cards — directly using the standard hold'em outs table systematically overestimates equity",
+      "Short deck has only 9 cards per suit, so draw outs must be recalculated:\n\n- Flush-draw outs = 9 − seen cards of that suit. Example: holding 2 hearts with 2 hearts on board → flush outs = 9 − 4 = 5 (standard hold'em under the same convention: 13 − 4 = 9)\n- Single-street hit rate = outs ÷ 31 (unknown cards after the flop: 36 − 2 − 3 = 31): 5 outs ≈ 16% one street, 30% two streets; 8 outs ≈ 26% one street, 46% two streets\n- 2/4 rule corrected for 36 cards: each out is about 3.2% per street; use outs × 3 for one street and outs × 6 as a rough two-street estimate; directly applying the standard hold'em outs table (flush as 9 outs, ×4 for two streets) systematically overestimates equity",
       "The key to Short Deck is understanding the simultaneous changes in hand rankings and hand values. Standard hold'em's \"standard plays\" can be serious errors in short deck. Practice at low-stakes short-deck tables first, adapting to the ranking changes and range adjustments before moving up."
     ],
     "l3sd-cbet": [
@@ -50,49 +50,49 @@
     ],
     "l4sd-preflop-ranges": [
       "Short-Deck Preflop Ranges: Starting-Hand Value Reshuffled",
-      "In the 36-card short-deck environment, starting-hand values are reshuffled: pocket pairs rise (trips rank high, about 17.1% hit probability), AK is the strongest non-pair but doesn't beat pairs, and suited connectors play well but are secondary. Short-deck preflop ranges therefore favor \"pairs and suited hands, with offsuit big high cards relatively devalued\".",
-      "Short-deck preflop range rule: pairs (including small pairs) and suited hands first; AK secondary; offsuit AX relatively devalued. Build ranges with more combos allocated to pairs/suited connectors.",
+      "In the 36-card short-deck environment, starting-hand values are reshuffled: pocket pairs rise (flopping trips is about 17.1%, but trips only beats straights and can be overtaken by full houses/flushes (and larger trips), so set-mining calls must tighten), AK is the strongest non-pair and already close to a coin flip vs 66-QQ, and suited connectors play well but are secondary. Short-deck preflop ranges therefore favor \"pairs and suited hands first, with offsuit big high cards relatively devalued\".",
+      "Short-deck preflop range rule: pairs (mostly big pairs; tighten small-pair set mining) and suited hands first, AK secondary, offsuit AX relatively devalued. Build ranges with more combos allocated to pairs/suited connectors, and replace passive set-mining with taking the initiative.",
       "Short-Deck Opening Range Tiers",
-      "Short-deck preflop opening tiers: (1) top tier — AA/KK/QQ (pair value high, dominating AK); (2) secondary value — JJ-TT/AK (strongest non-pair); (3) speculative tier — 66-99 (set mining, trips value) / suited connectors JTs+ / suited Ax. Compared with standard hold'em, small pairs and suited connectors carry more weight while offsuit AX drops in relative value.",
+      "Short-deck preflop opening tiers: (1) top tier — AA/KK/QQ (pair value high, dominating AK); (2) secondary value — JJ-TT/AK (strongest non-pair, already close to a coin flip vs 66-QQ); (3) speculative tier — 66-99 (small pairs: flopping trips is about 17.1%, higher, but trips can be overtaken by full houses/flushes (and larger trips), so set-mining calls must tighten) / suited connectors JTs+ / suited Ax. Compared with standard hold'em, small pairs and suited connectors carry more weight while offsuit AX drops in relative value.",
       "Example: Short deck, BTN opens and you (BB) hold T♠9♠. T9s is in the speculative tier of short-deck ranges — it can make flushes (beating full houses) and straights, playing well. Against the BTN's ~60% opening range T9s has decent equity and big postflop potential — a standard call. Holding A♠K♦ (offsuit) instead puts it in secondary value — it can make top pair, but with high flop pair density, top-pair value is below standard hold'em.",
       "Example 2 (3-bet range): Short deck, you face a BTN open and consider a 3-bet. The 3-bet range splits into value (JJ+/AK) and bluff (blocker-bearing hands like A6s — blocking AA/AK, folding cleanly to a 4Bet). Short-deck pair density is high, so the 3-bet value layer should carry more pairs (pairs > AK).",
-      "Counterintuitive point: in short deck AK's all-in standing differs from full-ring hold'em. It dominates all non-pairs and can flop top pair; preflop all-in it is a slight favorite vs mid pocket pairs like 66-QQ (exact enumeration: AKs vs QQ ≈ 53.7% ahead), and only clearly behind vs AA/KK. Importing the full-ring \"AK trails any pocket pair 43%-45%\" into short deck is the biggest misjudgment.",
-      "Short-deck preflop range quick memory: top pairs (AA/KK/QQ) + secondary AK + speculative pairs/suited connectors. Open about 50%-60% (BTN), pairs and suited hands first. Facing a 3-bet, tighten small pairs and suited connectors (speculative value needs implied odds)."
+      "Counterintuitive point: in short deck AK's all-in standing differs from full-ring hold'em. It dominates all non-pairs and can flop top pair; preflop all-in vs 66-QQ it is close to a coin flip (exact enumeration: AKs vs QQ ≈ 51.4%, AKo vs QQ ≈ 48.6%, the smaller the pair the more AK leads), and only clearly behind vs AA/KK (AKs/AKo vs KK ≈ 46.3%/43.6%, vs AA ≈ 18.6%/15%). Importing the full-ring \"AK trails any pocket pair 43%-45%\" into short deck is the biggest misjudgment.",
+      "Short-deck preflop range quick memory: top pairs (AA/KK/QQ) + secondary AK + speculative pairs/suited connectors. Open about 50%-60% (BTN), pairs and suited hands first. Facing a 3-bet, tighten small pairs and suited connectors (the set-mining hit rate is about 17.1%, higher, but trips realize less value, so speculative calls need stronger implied odds)."
     ],
     "l4sd-nuts-equity": [
       "Short-Deck Equity: Chasing High-Value Draws",
-      "The core equity calculation adjustment in short deck is recalculating outs on 36 cards (9 per suit). Flush-draw outs = 9 − seen cards of that suit, and single-street hit rate is estimated by \"outs ÷ 31\" (unknown cards after the flop = 36 − 2 − 3 = 31). Short-deck outs are absolutely lower, but made-hand value is high (flushes/straights are often nuts), so chasing nut draws has excellent implied odds.",
+      "The core equity calculation adjustment in short deck is recalculating outs on 36 cards (9 per suit). Flush-draw outs = 9 − seen cards of that suit, and single-street hit rate is estimated by \"outs ÷ 31\" (unknown cards after the flop = 36 − 2 − 3 = 31). Short-deck outs are absolutely lower, but a made flush is nut-tier (beats full houses, loses only to quads/straight flushes) while a straight is only a medium made hand (loses to trips and above) — chasing flushes has excellent implied odds, while chasing straights depends on the price and made-hand strength.",
       "Short-deck equity rule: recalculate outs on 36 cards (flush = 9 − seen cards of that suit), but made-hand value is high (flush beats full house) → chasing nut draws has excellent implied odds.",
       "Short-Deck Equity Correction and Made-Hand Probability",
-      "Short-deck outs and equity correction:\n\nFlush-draw outs = 9 − seen cards of that suit (holding 2 + 2 on board → 5)\nSingle-street hit rate = outs ÷ 31 (unknown cards after the flop: 31 = 36 − 2 − 3)\n\nExample: flush draw 5 outs → 5/31 ≈ 16% single-street, about 30% two-street\nStraight draw 8 outs → 8/31 ≈ 26% single-street, about 46% two-street\n\nThe 2/4 rule on 36 cards: each out is worth about 3.2% (1/31) single-street, so use \"outs × 3\"; two-street equity is higher (8 outs → about 46%) — memorize the base table instead.\n\nMade-hand value: flushes (beat full houses) / straights are often nuts → excellent implied odds when chasing. (Concept from: Short Deck Poker outs and equity)",
-      "Short-deck equity practice: although short-deck draw equity is absolutely lower than full ring (fewer outs), made-hand value is high — flushes/straights are often nut-tier. So chasing nut draws (flushes/straights) has excellent implied odds and both calls and semi-bluffs are profitable. The key is using short-deck-corrected outs, not the full-ring outs table.",
+      "Short-deck outs and equity correction:\n\nFlush-draw outs = 9 − seen cards of that suit (2 in hand + 2 on board → 5)\nSingle-street hit rate = outs ÷ 31 (unknown cards after the flop: 31 = 36 − 2 − 3)\n\nExample: flush draw 5 outs → 5/31 ≈ 16% single-street, about 30% two-street\nStraight draw 8 outs → 8/31 ≈ 26% single-street, about 46% two-street\n\nThe 2/4 rule corrected for 36 cards: each out is about 3.2% (1/31) single-street, so use \"outs × 3\" for one street; two-street equity runs higher (8 outs → about 46%) — memorize the base table instead.\n\nMade-hand value: a flush is nut-tier (beats full houses); a straight beats two pair but loses to trips and above → chasing flushes has excellent implied odds; chasing straights still depends on price and pair density. (Concept from: Short Deck Poker outs and equity)",
+      "Short-deck equity practice: although short-deck draw equity is absolutely lower than full ring (fewer outs), made-hand value is high — a flush is nut-tier (beats full houses). So chasing flush draws has excellent implied odds, and both calls and semi-bluffs are profitable; a straight draw only beats two pair when it gets there and loses to trips and above, so don't chase it as if it were the nuts. The key is using short-deck-corrected outs, not the full-ring outs table.",
       "Example: Short deck, you hold A♥K♥ on a 9♥7♥6♣ flop. You draw to the flush: seen hearts A♥K♥ + 9♥7♥ = 4, so flush outs = 9 − 4 = 5. The opponent bets half pot and you need 25%. Your 5 flush outs are 16% single-street but about 30% two-street, and a made flush is the nuts (beats full houses). Adding implied odds (extract a big pot when made), the call is +EV and even a raise-semi-bluff is worth considering.",
-      "Example 2 (nut chase): Short deck, you hold T♠J♠ on a 8♦9♣6♥ flop. You draw to 7 or Q for a straight (8 outs; 7/Q have 4 each = 8). This straight (7-8-9-T-J or 9-T-J-Q-K) is a strong short-deck straight, losing only to full houses/flushes/trips. About 46% two-street and near-nuts when made — both calls and semi-bluffs are excellent.",
+      "Example 2 (chasing a \"nut\" draw): Short deck, you hold T♠J♠ on an 8♦9♣6♥ flop. You draw to 7 or Q for a straight (8 outs; 7/Q have 4 each = 8). That straight (7-8-9-T-J or 9-T-J-Q-K) is only a medium made hand: in short deck straight < trips < full house < flush; it beats only two pair and one pair, and any trips or better beats it. About 46% two-street, so raw equity is decent enough to call or semi-bluff, but once made, control the pot and watch out for full houses/flushes.",
       "Counterintuitive point: short-deck flush draws have only 5 outs (full ring 9) and absolutely lower equity — but the made hand is nut-tier (beats full houses), basically locking the pot once made. \"Few outs\" doesn't mean \"weak draw\"; the key is the relative strength when made.",
-      "Short-deck equity quick math: flush 5 outs ≈ 16% single-street, 30% two-street; straight 8 outs ≈ 26% single-street, 46% two-street. Memorize these, then combine with \"made hands are nuts\" to judge whether to chase."
+      "Short-deck equity quick math: flush 5 outs ≈ 16% single-street, 30% two-street; straight 8 outs ≈ 26% single-street, 46% two-street. Memorize these, then judge whether to chase by asking \"is my made hand a nut flush, or just a straight that beats two pair/one pair\"."
     ],
     "l4sd-blocker-bluff": [
-      "Short-Deck Blockers: Value in a Dense Strong-Hand Environment",
-      "A blocker is a card you hold that reduces specific opponent combos. Blocker value is amplified in short deck: because flush value is enormous (beats full houses) and pair density is high, blocking the opponent's flush/pair combos impacts bluffing and calling decisions more. Holding A♠ completely blocks the opponent's A♠X♠ nut flush — extremely valuable in short deck.",
-      "Short-deck blocker rule: holding an A blocks the nut flush (opponent's A♥X♥ combos = 0); holding a pair blocks the opponent's pairs. Short-deck flushes/pairs are valuable, so blocking them massively impacts bluff success.",
-      "Applying Blocker Bluffs",
-      "Short-deck blocker-bluff applications: (1) bluff blocking — holding A♠ zeros the opponent's A♠X♠ nut flush, raising bluff success; (2) preflop 3-bet selection — holding an A blocks AA/AK, lowering the 4Bet probability. Short-deck flush/pair value is high, so these blocking effects are amplified and bluff selections should prefer blocker-bearing hands.",
-      "Example: Short-deck flop K♠9♠6♠ (three spades), you hold A♦A♣ (no spade A). You block no flushes — the opponent can have the A♠X♠ nut flush or a smaller flush. Your AA's bluff-catching value drops; lean fold. Conversely, holding A♠ (no flush made) blocks every A♠X♠ nut-flush combo and the opponent's \"strongest hand\" is falsified — your bluff or call success rises.",
-      "Example 2 (preflop blocking): Short deck, you (BB) face a BTN open and consider a 3-bet bluff. The difference between A♦6♦ and 7♦6♦: A6s's A blocks the opponent's AA and AK (fewer top hands, lower 4Bet probability) and folds cleanly to a 4Bet; 76s blocks no strong hands and runs into QQ+ more often when 4Bet. Short-deck pair density is high, so the A blocker is more valuable.",
-      "Counterintuitive point: short-deck blockers are a marginal tool, not a master key. Holding A♠ raises bluff success but doesn't guarantee it; using it to overturn base range analysis is abuse. Its value in short deck is large (high flush/pair value) but remains \"icing after the base range is right\".",
-      "Short-deck blocker quick memory: on a three-suited board holding A♠ → blocks the nut flush, bonus for bluffing/calling; holding a pair → blocks the opponent's pairs. Off-the-table drill: set up random three-suited boards and count the difference in \"opponent nut-flush combos\" with and without your A♠."
+      "Short-Deck Blockers in Practice: From Counting Combos to Making Decisions",
+      "Bring theory T4〈Blocker Effects〉 to the table: short deck has only 36 cards, so your two cards remove a larger share of the opponent's combos than in full ring — what a hand \"takes away\" is worth calculating. In practice you don't need to memorize conclusions; follow a fixed routine: first check whether you hold A♠ and whether you hold pairs, then count which strong combos in the opponent's range are removed, and finally judge whether the removed hands are exactly the ones he uses to call or bluff-catch.",
+      "Three practical steps: ① find the key card (A♠, or pairs you hold) → ② count the strong combos it removes → ③ judge how many calling hands remain in his range. Holding A♠ on a three-spade board is the most standard drill.",
+      "Example 1: Three spades on the board — should AA bluff-catch?",
+      "Hand example: flop K♠9♠6♠, you hold A♦A♣ (no A♠). The question is not \"AA is strong\" but \"how many flushes remain in his betting range\". First look at your two cards: you hold neither A♠ nor any spade, so all of his A♠X♠ combos remain; second, look at his range: no flush combos are removed, his betting range skews strong, AA's bluff-catching value drops — lean fold. Conversely, if you hold A♠ (e.g. A♠6♦), A♠X♠ combos drop to zero; he is left with only small-mid flushes and bluff success rises.",
+      "Practice step (redo the same board with different hole cards): board K♠9♠6♠, opponent bets from the BTN. Swap A♦A♣ for A♠6♦ and ask three questions each time: Do I hold A♠? How many of his strongest flush combos remain? How many calling hands are left in his range? Answers: with A♦A♣ — no, A♠X♠ remains fully; with A♠6♦ — yes, A♠X♠ = 0. The goal isn't memorizing \"A♠ is good\" but building the habit of counting combos first, then reading the betting range.",
+      "Practice 2 (preflop 3-bet): facing a BTN open, you (BB) consider a 3-bet bluff and compare A♦6♦ with 7♦6♦. Count item by item: A♦6♦'s ace removes half of the opponent's AA combos (3 → 1) and part of AK, so when you get 4-bet you run into the very top AA/KK less often; 7♦6♦ removes no strong combos and more often runs into a strong hand when 4-bet. A6s's edge comes from blocking and folding cleanly, not from being a stronger hand.",
+      "Common mistake: treating blockers as a master key. Holding A♠ only removes one strong combo family; it doesn't mean the opponent has no flush — his range still has small-mid flushes and sets. Blockers are only fine-tuning after the base range analysis is right.",
+      "Practice: whenever the board shows two or more cards of one suit, spend 10 seconds checking whether you hold the key card of that suit, and write in your review notes which decision it changed. For the concept and full derivation, go back to theory T4〈Blocker Effects〉."
     ],
     "l4sd-gto-fundamentals": [
-      "Short-Deck GTO: Adapting the Game Tree and Frequencies",
-      "The core difference between short-deck GTO and standard hold'em lies in game-tree structure and made-hand distribution: high pair density, huge flush value, and common draws lead to higher equilibrium betting frequencies, clearer polarization, and larger sizes. Understanding these differences is the prerequisite for applying short-deck GTO.",
-      "Short-deck GTO's positioning is a \"bulletproof vest\": it guarantees you're not exploited but doesn't promise maximum profit. Against a leaky opponent, targeted exploitation earns more — at the cost of opening your own leaks. HU pros switch between \"wearing the vest\" and \"switching to the knife\".",
-      "Adjusting Short-Deck Frequency Baselines",
-      "Short-deck value:bluff ratio and MDF (formulas unchanged, inputs adjusted):\n\nValue:bluff ratio = b/(1+2b)\nFull pot: 1/3 bluffs (2:1)\nHalf pot: 1/4 bluffs (3:1)\n\nMDF = 1/(1+b): half pot defend 67%, full pot 50%\n\nShort-deck adjustment points:\n1. Higher made-hand value (flushes/straights) → value bets can use bigger sizes\n2. Draws common → bluff density can be slightly higher (semi-bluff with strong draws)\n3. High pair density → defense ranges contain more pairs, supporting higher MDF\n\nConcept from: Short Deck Poker GTO frequencies and 6+ structure",
-      "Short-deck GTO practice: because flushes/straights are highly valuable and draws common, short-deck betting ranges are more polarized (strong made hands + semi-bluff draws) and sizes can be larger (big bets extract made-hand value). But frequency balance remains core — value:bluff ratios and defensive MDF must be sound, or the opponent counters you.",
-      "Example: Short-deck river full-pot bet, equilibrium value:bluff ratio 2:1. You mix a flush (value) with a missed straight draw (bluff). If you only bet flushes (0% bluffs), the opponent folds everything to your full-pot bets and exploits you; if you bluff more than half, he calls everything and exploits you. The equilibrium ratio leaves the opponent torn.",
-      "Example 2 (minimum necessary deviation): You observe a short-deck opponent who calls big river bets only 25% (equilibrium ~50%). Based on this you can raise your river overbet-bluff frequency overall — but capped at \"I still don't lose if he corrects to 40%\". That's \"using GTO as the baseline and making disciplined deviations from observable biases\".",
-      "Counterintuitive point: short-deck GTO isn't \"playing tight\" but \"keeping everything at ratios the opponent can't counter\". Short-deck GTO is full of high-frequency betting, overbet shoves, and semi-bluffs — equilibrium frequencies just look more \"aggressive\" because made-hand value is high and draws are common.",
-      "Short-deck GTO learning path: first use a solver to understand the equilibrium \"shape\", then use node locking to study \"harvest schemes for common opponent leaks\", finally validate live. The baseline gives you invincibility; deviations give you profit."
+      "Short-Deck GTO in Practice: Computing Frequencies with Two River Examples",
+      "Theory T5〈GTO Adaptation〉 gives the balanced derivation; this section does one thing only — puts the formulas into two concrete river spots so you can compute them yourself, then go do the quiz. After this you should be able to produce at the table: the bluff share for a pot-size bet, how much to defend vs half pot, and how many more bluffs to add once you see the opponent deviate.",
+      "In practice just remember two: pot-size bet value:bluff = 2:1 (bluffs 1/3), defend 50% vs pot; half-pot value:bluff = 3:1 (bluffs 1/4), defend 67% vs half pot. When the numbers don't come quickly, compute pot odds first, then set bluffs.",
+      "Example 1: river pot 100, you bet 100",
+      "Drill (pot-size bet of 100 into 100):\n\nOpponent's calling equity needed = 100 ÷ (100 + 100 + 100) ≈ 33.3%\nMake the opponent indifferent between calling and folding → your betting range has 1/3 bluffs and 2/3 value (value:bluff = 2:1)\n\nSame pot, bet 50 (half pot) instead:\nOpponent's calling equity needed = 50 ÷ (100 + 50 + 50) = 25%\nBetting range value:bluff = 3:1 (bluffs 1/4)\n\nThe other side — defense:\nMDF vs half pot = 100 ÷ (100 + 50) ≈ 67%\nMDF vs pot = 100 ÷ (100 + 100) = 50%\n\n(Full derivation in theory T5〈GTO Adaptation〉: the bluff share in the value:bluff ratio is b/(1+2b), MDF = 1/(1+b).)",
+      "Drill steps: when you meet a river bet in the exercises, write three lines first — pot size, bet size, pot odds the opponent gets when calling; then write how many value hands and bluff hands are in your betting range; finally check whether the bluff share equals the odds the opponent needs to call. After two or three repetitions the ratios become intuition.",
+      "Worked example (Example 1 continued): on the river you hold a flush (value — can be called by worse flushes/trips) and a missed straight draw (a natural bluff). If you only bet flushes for pot, the opponent can fold all bluff-catchers and your value bets get no action; if you bet every missed draw, he calls with anything and profits. Match 2:1 — for every 2 value hands, 1 bluff hand.",
+      "Practice 2 (opponent calls only 25%): river pot 100, you bet 100. In theory he must call at least 50% so you can't bluff him at will; if he calls only 25%, three quarters of your bluffs take the pot outright. Training move: write one counter — raise your bluff frequency (mix more missed draws into the original 2:1 range), and set a discipline cap: continue scaling only if your betting mix still doesn't lose when he corrects to 40%.",
+      "In-practice reminder: short-deck GTO isn't an excuse to \"play tight\". With high pair density and strong flush made hands, high-frequency betting and semi-bluffs are common at equilibrium; but frequencies only hold under specific pot odds — don't memorize numbers detached from sizing.",
+      "Practice path: pick one short-deck river node in a solver and look at only three things — bet sizing, value:bluff in the betting range, and the checking range; then close the solver and recompute with 3 of your own hands. For the full concept and derivation see theory T5〈GTO Adaptation〉."
     ],
     "l4sd-solver-readout": [
       "Short-Deck Solvers: Methodology for Reading Output",
@@ -118,15 +118,15 @@
       "Short-deck bankroll triad: (1) ≥150 buy-ins; (2) move up at 2×, move down the moment the line breaks; (3) pause and review at the variance budget — don't chase and re-buy. Hold these three and variance won't break you."
     ],
     "l5sd-tilt-control": [
-      "Short-Deck Emotion Control: The Challenge of High Variance",
-      "Short deck is a tilt hotspot: high variance, big pots, violent win-loss alternation. Tilt in short deck comes from result dependence, dashed expectations, and revenge psychology, and triggers more easily because losing streaks are common (45%-55% all-ins). Tilt distorts your range (opening looser, calling wider, chasing harder), systematically deviating from baseline.",
-      "Short-deck tilt-defense triad: self-awareness (emotional red light), preset discipline (stop-loss point), process attribution (only ask EV). Build the defenses off the table so they're ready when tilt hits.",
-      "Recognizing Downswings and Discipline Training",
-      "Recognizing short-deck downswings: losing multiple 45%-55% all-ins in a row is mathematical normalcy (0.5^8 ≈ 0.4%), but short deck has frequent all-ins per hour, so downswings arrive faster. After recognition, distinguish \"mathematical variance\" from \"strategy errors\" — record each key decision's reasoning in a decision log, asking only EV not results. Discipline training: preset the stop-loss, leave at the line, review only process.",
-      "Example: Short deck, you lose 6 consecutive 50% all-ins (0.5^6 ≈ 1.6%, encountered several times an hour in short deck). Your mind knows \"I played right\" but emotions want \"to get even\". If you size up to chase losses, that's a tilt loop. The right move: recognize the revenge impulse → pause 10 minutes → restart with \"what is this hand's EV\".",
-      "Example 2 (process vs result): Short deck, you shove AK vs 66 (exact enumeration: AKs is a slight favorite vs small-mid pocket pairs) and 66 wins. You lost the result, but the process: with proper pot odds, shoving was +EV — you played right. Short-deck pros review only process: \"was this decision EV-correct?\" Tilters review only results: \"I lost to junk again.\"",
-      "Counterintuitive point: the most dangerous tilt in short deck isn't \"impulse when losing\" but \"letting your guard down after winning\". After winning a few hands, players relax, play marginal hands, and give the edge back. Short-deck discipline must be consistent throughout, win or lose.",
-      "Short-deck tilt-control triad: (1) emotional red light — pause after N consecutive hands wanting revenge; (2) preset stop-loss — leave after losing 40-50BB; (3) process attribution — review only EV. Build all three off the table so they're ready when tilt hits."
+      "Short-Deck Emotion Control in Practice: Spot the Red Light, Execute the Pause",
+      "This lesson is the practical version of theory T8〈Emotion Control〉. Theory has explained the sources of tilt and the three lines of defense; here we do one thing: turn the defenses into actions you can execute at a short-deck table — first see the emotional red light, then execute the pause, then return to EV and ask \"how should this hand be played by range\".",
+      "Practical sequence: emotional red light (wanting to get even, to raise, to switch tables) → execute the preset action (pause 10 minutes or leave the table) → return and recompute by range and EV. Defenses must be preset off the table so they're there when tilt hits.",
+      "Three tilt scenes from short-deck hands",
+      "Scene 1: losing six 50% all-ins in a row (0.5^6 ≈ 1.6%) — short deck has frequent hourly all-ins, so such downswings arrive faster; tell it apart from strategy errors with a decision log. Scene 2: relaxing after winning 3 buy-ins — opening marginal hands from UTG and chasing draws without odds. Scene 3: after being rivered, immediately 3-betting a weak hand next hand to \"get it back\".",
+      "Scene 1 review: after losing, you plan to 3-bet shove K♠Q♠ from the BTN over a UTG raise to get even. Actions broken down: ① \"get even\" is not a reason to raise → emotional red light; ② pause 10 minutes or leave the table per the plan; ③ back at the table, recompute by range: KQs does better calling a UTG open range — shoving is overdoing it.",
+      "Scene 2 review (process vs result): AKs vs 66 is about 59% ahead all-in, and the river overtakes you. If the pot odds were right, shoving was +EV — you lost the result but the process was correct. Tilters only see \"lost to a pair again\"; strong players ask \"was EV positive at the shove\".",
+      "Counterintuitive: letting your guard down after winning is more hidden than the urge after losing — widening opens and chasing with marginal hands after a streak gives back what you just won. Theory T8〈Emotion Control〉 also stresses that discipline must be consistent throughout.",
+      "Three self-check questions before leaving the table (matching theory T8's three defenses): ① Am I raising because of EV or to get even? ② Have I hit today's preset stop-loss / variance budget? ③ Does my review record wins/losses or decision reasons?"
     ],
     "l6sd-tourney-i": [
       "Short-Deck MTT: Chip Rhythm and Survival",
@@ -174,15 +174,15 @@
       "Short-deck shallow-stack quick memory: under 15BB shoves dominate; shoving range = pairs/Ax (value) + strong suited connectors (semi-bluff); avoid weak offsuit shoves. First count your stack (in BBs), then decide Push or Fold."
     ],
     "l8sd-exploit-i": [
-      "Short-Deck Exploitation: Recreational Players' Cognitive Biases",
-      "Most short-deck recreational players come from standard hold'em carrying full-ring cognitive biases: wrong outs, underrated flushes, overrated AK, set-mining too loosely. Short-deck exploitation is about identifying these biases and harvesting with targeted strategies. Identification relies on 50-100 hand frequency statistics, not single-hand impressions.",
-      "Short-deck exploitation rule: identify the opponent's \"standard hold'em inertia\" (wrong outs / underrated flushes / overrated AK) and harvest with targeted strategies. Aim at the leak with minimal magnitude, returning to baseline when the opponent adjusts.",
-      "Range Exploitation and Sizing Adjustments",
-      "Short-deck exploitation has two levers: (1) range exploitation — after identifying that the opponent chases too loosely (wrong outs) or misorders value (underrated flushes), adjust your value/bluffs accordingly; (2) bet sizing — when the opponent underrates flushes, your flush value bets can be bigger; when he chases too loosely, your protection bets can be bigger. Frequency statistics back each adjustment.",
-      "Example: You notice the opponent chases with the full-ring outs table (flush as 9 outs; short deck is 5). His chases are too loose and his actual equity is overestimated. Exploit: your value bets can be bigger and your calls tighter — his chases are expensive and rarely get there. After recognizing this cognitive bias you can extract targeted value.",
-      "Example 2 (underrating flushes): The opponent uses standard hold'em rankings and thinks full house > flush. When you make a flush and he makes a full house, he mistakenly thinks the full house is bigger and keeps calling your big bets. Exploit: on flush boards (which beat full houses) your value bets can be more aggressive because he misjudges strength.",
-      "Counterintuitive point: \"the opponent using full-ring intuition\" is the most exploitable leak in short deck. Their outs are wrong, their hand rankings are wrong, and their starting-hand values are overestimated — these biases make your value bets more valuable and your calls more profitable. Identifying biases matters more than memorizing more GTO.",
-      "Short-deck exploitation quick memory: watch four signals in opponents — do they chase with short-deck outs, misjudge strength on flush boards, shove AK too often, or set-mine too loosely? Each signal maps to an exploitation direction."
+      "Short-Deck Exploitation in Practice: Turning Opponents' Full-Ring Habits into Profit",
+      "Theory T7〈Common Mistakes〉 lists the most common short-deck errors; this lesson turns them into table-side spotting and harvesting drills. Short-deck recreational players mostly come over from standard hold'em carrying full-ring habits: miscounted outs, underrated flushes, overrated AK, and too-loose set mining. Identify the bias first, then decide how to bet — don't label someone from one hand's impression.",
+      "Practice order: observe (log frequencies over 50-100 hands) → identify which habit it is → only then adjust value bets/calls. Aim at the leak, use the minimum size, and return to baseline once the opponent adjusts.",
+      "Drill 1: Opponent chases a flush with the full-ring outs table",
+      "Hand: on a 6♥8♥K♠ flop the opponent holds A♥J♥ and says \"the flush has 9 more outs\". Short deck has only 9 cards per suit and four hearts are seen, so just 9 − 4 = 5 remain; single-street hit rate is about 5/31 ≈ 16%. He has underpriced the chase and overestimated his equity. Steps: ① state the actual out count; ② estimate his true equity; ③ write your adjustment — bet bigger for value when you make your hand, because he is chasing a 5-out draw at a 9-out price; if he calls tighter, exploit his too-loose chasing.",
+      "Drill 2: on the river you make a flush, the opponent makes a full house, and he still calls your bet — because by standard hold'em rankings he thinks full house > flush. Short-deck order is flush > full house, so he misreads your strength. Steps: write the action you should take (keep value betting, not checking or folding), why he misjudged, and how you'll confirm next time on a flush board that you're using the right hand order.",
+      "Drill 3: on a 9♥8♥6♦ flop the opponent calls your 2/3-pot bet with 77, reasoning \"trips hit more often in short deck\". Flopping trips is about 17.1% (standard about 11.8%), so the hit rate really is higher; but trips only beats straights and two pair and ranks below full houses/flushes, and once made it's easily overtaken by larger trips/full houses/flushes, so implied odds and realization fall. Steps: estimate the true equity of his call; write your exploit (bet bigger for value with strong hands); note in review that \"higher hit rate ≠ set mining is more worth it\".",
+      "Counterintuitive: the opponent's \"full-ring instincts\" are the most stable leak source — wrong outs, wrong hand order, overrated AK. Against such players, spotting the bias is worth more than memorizing extra GTO balanced strategies; but adjust only to the leak, keep the size small, and watch whether the opponent starts correcting.",
+      "Four questions when leaving the table: ① Which bias did I identify? ② Do I have enough 50-100 hand frequency sample? ③ Is my adjustment bigger value bets or tighter calls? ④ Next review, recompute the opponent's actual outs and equity. For the concepts and full mistake list go back to theory T7〈Common Mistakes〉."
     ],
     "l8sd-exploit-ii": [
       "Short-Deck Exploitation (II): The Dynamic Game of High Variance",
@@ -199,21 +199,21 @@
   },
   "lessonQuiz": {
     "l3sd-intro-q1": {
-      "question": "How many cards does Short Deck hold'em use?",
+      "question": "In short deck you hold 7♠7♦ in the CO and UTG opens for 2 ante. Given that short-deck flops trips about 17.1% of the time (full ring about 11.8%), which judgment about calling to set-mine is correct?",
       "options": [
-        "40",
-        "36",
-        "32",
-        "48"
+        "Flopping trips is more likely, so call unconditionally in any position",
+        "Trips only beats straights and can be overtaken by full houses/flushes (and larger trips); implied-odds and position costs rise; the hit rate is higher but realization falls — tighten the call",
+        "Trips don't exist in short deck, so set mining is meaningless",
+        "Short-deck trips is the nuts, so calling is always +EV"
       ],
-      "explanation": "Short deck removes 2-5 and uses 36 cards (6-A, 9 per suit)."
+      "explanation": "The 36-card deck raises the chance of flopping trips to about 17.1% (full ring about 11.8%), but trips < full house < flush, so making trips can still be overtaken, and ranges are wider while out-of-position costs are higher. Set mining is not unconditionally more worth it: tighten the calling threshold and prefer taking the initiative with raises/3-bets."
     },
     "l3sd-intro-q2": {
       "question": "Which matches the mainstream short-deck (6+) hand-ranking rules?",
       "options": [
-        "Trips > straights",
-        "Straights > trips",
         "Full houses > flushes",
+        "Straights > trips",
+        "Trips > straights",
         "Identical to standard hold'em"
       ],
       "explanation": "Mainstream 6+ rules: trips beat straights and flushes beat full houses — both flipped vs standard hold'em."
@@ -222,9 +222,9 @@
       "question": "What is the smallest legal straight in short deck?",
       "options": [
         "A-2-3-4-5",
-        "A-6-7-8-9",
+        "2-3-4-5-6",
         "6-7-8-9-T",
-        "2-3-4-5-6"
+        "A-6-7-8-9"
       ],
       "explanation": "A-6-7-8-9 is the smallest short-deck straight (Ace low). A-2-3-4-5 is illegal because 2-5 are removed."
     },
@@ -236,7 +236,7 @@
         "Small pocket pairs",
         "Offsuit small cards"
       ],
-      "explanation": "Pocket pairs and big high cards rise in short-deck value; AK is the strongest non-pair below pairs like AA/KK/QQ/JJ. Suited connectors play well but aren't top tier, and small pairs' set-mining value actually falls."
+      "explanation": "Pocket pairs and big high cards rise in short-deck value; AK is the strongest non-pair starting hand below pairs like AA/KK/QQ (already close to a coin flip vs 66-QQ). Suited connectors play well but aren't top tier; small pairs flop trips about 17.1% of the time, higher, but trips can be overtaken by full houses/flushes (and larger trips), so realization falls and calls must tighten."
     },
     "l3sd-intro-q5": {
       "question": "In short deck, which hand type beats a full house?",
@@ -251,9 +251,9 @@
     "l3sd-cbet-q1": {
       "question": "On a dry high short-deck board (K♠7♦J♣), the C-Bet tendency is:",
       "options": [
-        "1/3-pot small bets at high frequency",
-        "Check everything",
         "Overbet shove",
+        "Check everything",
+        "1/3-pot small bets at high frequency",
         "Low frequency, only the nuts"
       ],
       "explanation": "The opponent rarely hits a dry board; 1/3-pot small bets at high frequency make the wide-range weak hands fold or bet thin value."
@@ -262,9 +262,9 @@
       "question": "On a wet connected short-deck board (9♦8♣6♥), the correct C-Bet handling is:",
       "options": [
         "1/3-pot small bets at high frequency",
-        "2/3+ pot big bets at low frequency, protecting made hands",
+        "Mindless shove",
         "Check everything",
-        "Mindless shove"
+        "2/3+ pot big bets at low frequency, protecting made hands"
       ],
       "explanation": "Wet boards have high draw density; small bets give draws too cheap a price, so use 2/3+ pot big bets at low frequency to protect made hands."
     },
@@ -281,8 +281,8 @@
     "l3sd-cbet-q4": {
       "question": "Holding an overpair (K♠K♦) on a short-deck 9♦8♣6♥ board, the correct size is:",
       "options": [
-        "1/3-pot small bet",
         "2/3+ pot big bet for protection",
+        "1/3-pot small bet",
         "Check",
         "Fold immediately"
       ],
@@ -291,9 +291,9 @@
     "l3sd-cbet-q5": {
       "question": "The core basis for choosing a short-deck C-Bet size is:",
       "options": [
-        "Board wetness",
-        "Pot size",
         "Your mood",
+        "Pot size",
+        "Board wetness",
         "Opponent's appearance"
       ],
       "explanation": "The wetter and more connected the board, the lower the C-Bet frequency and the bigger the size; dry boards use high-frequency small bets."
@@ -311,8 +311,8 @@
     "l3sd-donk-q2": {
       "question": "On a short-deck 6♠7♦9♣ wet connected board, the BB (OOP) holding a straight draw donking is reasonable because:",
       "options": [
-        "The BB has a stronger hand",
         "The BB's defense range holds many two-pair/straight combos — OOP's range dominates",
+        "The BB has a stronger hand",
         "The pot is bigger",
         "No reason"
       ],
@@ -322,8 +322,8 @@
       "question": "On a dry high board (A♠K♦6♣) the BB (OOP) with a weak hand donking is risky because:",
       "options": [
         "No risk",
-        "OOP is at a range disadvantage — being raised leaves you torn and you give up the x/r lever",
         "The pot is smaller",
+        "OOP is at a range disadvantage — being raised leaves you torn and you give up the x/r lever",
         "Donking is better"
       ],
       "explanation": "On dry boards OOP is at a range disadvantage; a donk gets you raised into a torn spot and gives up the x/r. Check and let the IP bet instead."
@@ -332,9 +332,9 @@
       "question": "The short-deck donk range being naturally strong creates the problem that:",
       "options": [
         "No problem",
-        "It can't balance when raised and gives up the x/r lever",
+        "The range is more balanced",
         "It wins more easily",
-        "The range is more balanced"
+        "It can't balance when raised and gives up the x/r lever"
       ],
       "explanation": "A strong-heavy donk range can't balance when raised and forfeits the x/r lever — hence it's an exception, not the norm."
     },
@@ -352,9 +352,9 @@
       "question": "What is the main function of the short-deck check-raise?",
       "options": [
         "Only fighting back with strong hands",
-        "Building a polarized range, suppressing the opponent's betting frequency and protecting the calling range",
+        "Only bluffing",
         "Checking everything",
-        "Only bluffing"
+        "Building a polarized range, suppressing the opponent's betting frequency and protecting the calling range"
       ],
       "explanation": "The short-deck x/r uses strong made hands + strong draws to build a polarized range, suppressing C-Bet frequency and protecting the check-call range."
     },
@@ -371,8 +371,8 @@
     "l3sd-check-raise-q3": {
       "question": "On a wet short-deck board (9♦7♣6♠) OOP holding top pair + a straight draw, the x/r value is:",
       "options": [
-        "No value",
         "Protecting a marginal made hand and suppressing the opponent's C-Bet frequency",
+        "No value",
         "The x/r is always wrong",
         "Only call"
       ],
@@ -382,8 +382,8 @@
       "question": "On a dry short-deck board (A♠K♦6♣) holding a set, the x/r function is:",
       "options": [
         "Protecting a draw",
-        "Extracting value — the opponent's Ax/Kx calls",
         "The x/r is wrong",
+        "Extracting value — the opponent's Ax/Kx calls",
         "Fold"
       ],
       "explanation": "A set on a dry board is strong; the x/r value bet extracts because the opponent's range holds plenty of Ax/Kx that call."
@@ -392,9 +392,9 @@
       "question": "\"The x/r isn't fighting back with strong hands but building a polarized range\" means:",
       "options": [
         "The x/r only uses strong hands",
-        "The range needs both strong made hands and strong-draw semi-bluffs, or the opponent reads you out",
+        "The x/r is meaningless",
         "The x/r only uses draws",
-        "The x/r is meaningless"
+        "The range needs both strong made hands and strong-draw semi-bluffs, or the opponent reads you out"
       ],
       "explanation": "The x/r range must be polarized (strong made + strong draws), otherwise only-nuts gets folded and only-draws gets called."
     },
@@ -409,20 +409,20 @@
       "explanation": "Short-deck pairs rise (trips rank high) and flush value rises, while offsuit big high cards relatively devalue."
     },
     "l4sd-preflop-ranges-q2": {
-      "question": "The speculative tier of the short-deck preflop range mainly includes:",
+      "question": "In short deck you open from the BTN preflop and the CO 3-bets. Regarding whether small pairs (66-99) can keep calling to set-mine, which approach is most reasonable?",
       "options": [
-        "AA/KK",
-        "66-99 pairs + suited connectors JTs+ + suited Ax",
-        "Offsuit AK/AQ",
-        "Junk"
+        "Call unconditionally with any small pair, because flopping trips is about 17.1%",
+        "Always 4-bet shove with small pairs — trips only loses to a straight flush in short deck",
+        "Tighten calls that rely on set mining: evaluate implied odds by position, stack depth and opponent range, and prefer taking the initiative",
+        "Fold all small pairs — trips have no value in short deck"
       ],
-      "explanation": "The short-deck speculative tier is small pairs (66-99, set mining) + suited connectors + suited Ax, exploiting trips and flush value. No 2-5 exist in short deck, so 22-55 are impossible."
+      "explanation": "Short deck has no 2-5; the only small pairs are 66-99. Trips hit about 17.1% of the time (full ring about 11.8%), genuinely higher, but trips < full house < flush, so after making trips it is easily overtaken by full houses/flushes (and larger trips); implied-odds and position costs rise while realization falls. Set mining is not simply more worth it: tighten the calling threshold and prefer taking the initiative with raises/3-bets."
     },
     "l4sd-preflop-ranges-q3": {
       "question": "Facing a short-deck BTN open, the correct handling of T9s is:",
       "options": [
-        "Fold",
         "A standard call/open hand — it can make flushes and straights",
+        "Fold",
         "Only 3-bet",
         "Completely useless"
       ],
@@ -439,24 +439,24 @@
       "explanation": "Short-deck pairs > AK, so the 3-bet value layer should carry more pairs (JJ+/AK), because pairs are stronger preflop all-in."
     },
     "l4sd-preflop-ranges-q5": {
-      "question": "AKs' preflop all-in equity against QQ in short deck is about:",
+      "question": "Short-deck cash game: a tight-aggressive opponent shoves 100 ante from the BTN, and you hold A♠K♠ (AKs) in the BB. The opponent's range is mainly QQ, JJ, TT, 66-99, with an occasional AA/KK. Which judgment is most reasonable?",
       "options": [
-        "About 46% (behind)",
-        "About 54% (ahead)",
-        "About 43%-45% (behind)",
-        "About 35%"
+        "AK trails all pairs, so fold immediately",
+        "AKs vs AA is about 18.6% (AKo about 15%), so always fold",
+        "AKs vs QQ ≈ 51.4%, vs 66 ≈ 59%, vs KK ≈ 46.3%, vs AA ≈ 18.6%; calling is profitable when the range is mostly small-mid pairs, but be cautious with lots of AA/KK",
+        "AKs vs KK is about 70%, so shove unconditionally"
       ],
-      "explanation": "Exact short-deck enumeration (full): AKs vs QQ ≈ 53.7%/46.3% — AK is a slight favorite vs mid pocket pairs (AKo vs QQ is also about 51.8%), and only clearly behind vs AA/KK. \"AK trails any pocket pair 43%-45%\" is the full-ring legacy figure."
+      "explanation": "Exact 36-card enumeration: AKs vs QQ ≈ 51.4% (AKo ≈ 48.6%), vs KK ≈ 46.3% (AKo ≈ 43.6%), vs AA ≈ 18.6% (AKo ≈ 15%), vs 66 ≈ 59%. AK is close to a coin flip vs small-mid pairs (leading more against smaller pairs) and clearly behind vs AA/KK; whether to call depends on the weight of AA/KK in the opponent's range and the pot odds."
     },
     "l4sd-nuts-equity-q1": {
-      "question": "The correct way to calculate short-deck flush-draw outs is:",
+      "question": "On a short-deck flop you hold A♥K♥ on 9♥7♥6♣ and the opponent bets half pot. Which is correct about your flush draw's outs and single-street equity?",
       "options": [
-        "Always 9",
-        "9 − seen cards of that suit",
-        "13 − seen cards of that suit",
-        "Always 5"
+        "13 − 4 = 9 outs, about 19% single-street",
+        "Always 5 outs, single-street 5 ÷ 36 ≈ 14%",
+        "9 − 4 = 5 outs, single-street 5 ÷ 31 ≈ 16%",
+        "9 − 2 = 7 outs, about 23% single-street"
       ],
-      "explanation": "Short deck has only 9 cards per suit, so flush outs = 9 − seen cards of that suit."
+      "explanation": "Short deck has 9 cards per suit; four hearts are seen (A♥K♥9♥7♥), so flush outs = 9 − 4 = 5. Unknown cards after the flop are 31 (36 − 2 − 3): 5/31 ≈ 16% single-street, about 30% two-street."
     },
     "l4sd-nuts-equity-q2": {
       "question": "Holding 2 hearts with 2 hearts on board, your short-deck flush outs are:",
@@ -469,54 +469,54 @@
       "explanation": "9 − 4 (4 hearts seen) = 5."
     },
     "l4sd-nuts-equity-q3": {
-      "question": "A short-deck straight draw (8 outs) hits about ___ on two streets:",
+      "question": "On a short-deck flop you hold an 8-out open-ended straight draw facing a half-pot bet (you need 25% equity). Which statement is correct?",
       "options": [
-        "About 26%",
-        "About 46%",
-        "About 30%",
-        "About 55%"
+        "8 outs hits about 46% two-street and 26% single-street, so the call has direct equity; but once made, the straight still loses to trips and above",
+        "8 outs is only about 26% two-street — fold immediately",
+        "8 outs is about 46% single-street and 26% two-street — you can only see one card",
+        "In short deck 8 outs is about 17% two-street — better to fold"
       ],
-      "explanation": "Short-deck 8-outs straight hits about 46% on two streets (1−(23/31)×(22/30) ≈ 45.6%), far above the single-street 26% (8/31)."
+      "explanation": "Short-deck 8 outs: 8/31 ≈ 26% single-street, 1−(23/31)×(22/30) ≈ 45.6% two-street. Half pot requires 25%, so calling on the flop is justified; but short-deck straight < trips < full house < flush, so a straight is not the nuts and you must guard against trips or better."
     },
     "l4sd-nuts-equity-q4": {
       "question": "A short-deck flush draw (5 outs) has lower equity but high value because:",
       "options": [
         "Bigger pots",
-        "A made flush is nut-tier (beats full houses), with excellent implied odds",
+        "No reason",
         "More outs",
-        "No reason"
+        "A made flush is nut-tier (beats full houses), with excellent implied odds"
       ],
       "explanation": "Short-deck flushes beat full houses and are near-nuts when made, with excellent implied odds."
     },
     "l4sd-nuts-equity-q5": {
-      "question": "The mental-math baseline for single-street hit rate after a short-deck flop is:",
+      "question": "Short-deck cash game, on the flop you hold a flush draw (5 outs) and the opponent bets half pot. You want a quick single-street estimate of raw equity; the correct approach is:",
       "options": [
-        "outs ÷ 47",
-        "outs ÷ 31",
-        "outs ÷ 36",
-        "outs ÷ 52"
+        "5 ÷ 47 ≈ 11%, the rest relies on implied odds",
+        "5 ÷ 36 ≈ 14%, then decide whether to call",
+        "5 ÷ 52 ≈ 10% — must fold",
+        "5 ÷ 31 ≈ 16%, then weigh that against about 30% two-street and implied odds"
       ],
-      "explanation": "31 cards remain after a short-deck flop (36 − 2 − 3), so single-street hit rate ≈ outs ÷ 31. 47 is full ring."
+      "explanation": "After a short-deck flop, 31 cards remain unknown (36 − 2 − 3), so single-street hit rate ≈ outs ÷ 31: 5/31 ≈ 16%; over two streets it's about 30% (1 − 26/31 × 25/30). 47 is the full-ring denominator; 36 doesn't exclude hole cards and the flop."
     },
     "l4sd-blocker-bluff-q1": {
       "question": "The special value of blockers in short deck comes from:",
       "options": [
-        "Bigger pots",
         "Extremely high flush value (beats full houses) and high pair density",
+        "Bigger pots",
         "Cards are dealt slowly",
         "No reason"
       ],
       "explanation": "Short-deck flushes are extremely valuable (beat full houses) and pair density is high — blocking flushes/pairs is amplified."
     },
     "l4sd-blocker-bluff-q2": {
-      "question": "Holding A♠ on a three-spade board affects the opponent's nut-flush combos by:",
+      "question": "Short-deck three-spade board K♠9♠6♠; you are in the BB with A♠6♦ and the BTN bets. Compared with A♦A♣, the practical change from holding A♠ is:",
       "options": [
-        "No effect",
-        "Completely blocking them (A♠X♠ = 0), raising bluff success",
-        "Increasing their combos",
-        "Making the opponent stronger"
+        "The opponent's combo count is unchanged",
+        "The opponent can't have a flush at all",
+        "Your ace-high itself already makes a flush",
+        "A♠X♠ nut-flush combos drop to 0, thinning the top of his range — better for bluff-catching/re-raising"
       ],
-      "explanation": "Holding A♠ zeroes the opponent's A♠X♠ nut-flush combos, trimming his strongest call/raise-back hands and raising bluff success."
+      "explanation": "Holding A♠ zeroes the opponent's A♠X♠ nut-flush combos, thinning the top of his betting range and raising bluff-catch or re-raise success; but he still has small-mid flushes and sets — ace-high is not a made hand. With A♦A♣ you block no flushes, so be more cautious."
     },
     "l4sd-blocker-bluff-q3": {
       "question": "For a short-deck preflop 3-bet bluff, why is A6s better than 76s?",
@@ -539,70 +539,70 @@
       "explanation": "Blockers adjust combo ratios, not rewrite ranges — icing when the base range is right, unable to save you when it's wrong."
     },
     "l4sd-blocker-bluff-q5": {
-      "question": "Holding A♦A♣ (no spade A) on a three-spade board facing a bet, the correct tendency is:",
+      "question": "Short-deck flop K♠9♠6♠; you are in the BB with A♦A♣ (no spade ace) and the BTN bets 2/3 pot. By blocker logic, which decision order is most reasonable?",
       "options": [
-        "Call mindlessly",
-        "Be cautious — you block no flushes, so his calling range skews strong",
-        "Raise-bluff",
-        "Shove"
+        "First check whether you hold A♠: no → all his A♠X♠ combos remain → AA's bluff-catching value drops → lean fold",
+        "AA is an overpair → re-raise all-in unconditionally",
+        "His range is all air → call down three streets mindlessly",
+        "Blockers only matter for bluffing, not bluff-catching"
       ],
-      "explanation": "Without A♠ you block no flushes; he can have the A♠X♠ nuts or a smaller flush, lowering your bluff-catching value."
+      "explanation": "With A♦A♣ you don't hold A♠, so all his A♠X♠ nut-flush combos remain and his betting range skews strong; AA is only a pair, so its bluff-catching value drops. Blockers affect both bluffing and calling: only removing his strong combos helps you call/raise."
     },
     "l4sd-gto-fundamentals-q1": {
       "question": "The core difference between short-deck GTO and standard hold'em is:",
       "options": [
         "Short deck is tighter",
-        "Higher made-hand value and common draws make betting ranges more polarized and sizes larger",
         "Identical",
+        "Higher made-hand value and common draws make betting ranges more polarized and sizes larger",
         "Short deck has no GTO"
       ],
       "explanation": "Short-deck flushes/straights are highly valuable and draws common, making betting ranges more polarized, sizes larger, and frequency baselines adjusted."
     },
     "l4sd-gto-fundamentals-q2": {
-      "question": "The equilibrium value:bluff ratio for a short-deck river full-pot bet is about:",
+      "question": "Short-deck river, pot 100, you plan to bet 100 (pot size). At equilibrium, how should value and bluff hands be mixed in your betting range so the opponent is indifferent when bluff-catching?",
       "options": [
-        "1:1",
-        "2:1",
-        "3:1",
-        "4:1"
+        "value:bluff = 1:1",
+        "value:bluff = 3:1 (bluffs 1/4)",
+        "Bet all value hands, no bluffs",
+        "value:bluff = 2:1 (bluffs 1/3)"
       ],
-      "explanation": "Bluff share b/(1+2b) = 1/3, so value:bluff = 2:1."
+      "explanation": "A pot-size bet gives the opponent 100÷300 ≈ 33.3% calling equity; when your betting range has 1/3 bluffs and 2/3 value (value:bluff = 2:1) he is indifferent. Half pot is 3:1 (bluffs 1/4)."
     },
     "l4sd-gto-fundamentals-q3": {
-      "question": "Facing a half-pot bet, MDF (Minimum Defense Frequency) is about:",
+      "question": "Short-deck river, pot 100, opponent bets 50 (half pot). You plan to continue only 40% of your range. According to GTO, the correct adjustment is:",
       "options": [
-        "50%",
-        "67%",
-        "75%",
-        "33%"
+        "The range is fine: 40% is exactly the required defense",
+        "The range is too narrow: continue with at least about 67% of your range, or any opponent bluff becomes automatically profitable",
+        "The range is too wide: tighten the continuing range to about 33%",
+        "MDF is irrelevant; just look at the strength of this hand"
       ],
-      "explanation": "MDF = 1/(1+0.5) = 2/3 ≈ 67%."
+      "explanation": "MDF = 1/(1+0.5) = 2/3 ≈ 67%. Defending only 40% means folding 60%, far above the 33.3% a half-pot bluff needs to break even, so any two cards' bluff auto-profits; widen the continuing range to about 67%."
     },
     "l4sd-gto-fundamentals-q4": {
-      "question": "You observe a short-deck opponent calls big river bets only 25% (equilibrium 50%). The correct counter is:",
+      "question": "Short-deck river, pot 100, you bet pot often. You observe the opponent calls only 25% (equilibrium 50%). Under minimum-necessary-deviation discipline, your correct response is:",
       "options": [
-        "Mindlessly add bluffs",
-        "Raise bluff frequency, capped at \"I still don't lose if he corrects to 40%\"",
-        "Bet less",
-        "Stop entirely"
+        "Pretend not to see it and stick to the 2:1 equilibrium ratio",
+        "Immediately bet every air hand — he's weak, no discipline needed",
+        "Bet less, only with flushes",
+        "Raise your pot-size bluff frequency, capped at \"I still don't lose if he corrects to 40%\""
       ],
-      "explanation": "He folds too much, so raise bluff frequency — but with a disciplined cap, keeping room to return to baseline."
+      "explanation": "He calls too little and folds too much, so you can profit with more bluffs; but the deviation is capped so you still don't lose after he corrects (e.g. still profitable if his calling rate returns to 40%). If you push bluffs over half, he can call everything and exploit you; at equilibrium he is indifferent between bluff-catching and folding."
     },
     "l4sd-gto-fundamentals-q5": {
-      "question": "\"Short-deck GTO isn't playing tight\" means:",
+      "question": "On a wet short-deck turn board someone says \"short-deck GTO just means playing tight\". Which understanding is correct?",
       "options": [
-        "GTO is tight",
-        "Equilibrium includes high-frequency betting and semi-bluffs, just kept at ratios the opponent can't counter",
-        "GTO is loose",
-        "GTO is meaningless"
+        "GTO means tight preflop, no bluffing postflop",
+        "GTO means loose — the more bets the better",
+        "Equilibrium includes high-frequency betting and semi-bluffs, just kept at value/bluff ratios the opponent can't counter",
+        "Short deck has few draws, so bluff less than in standard hold'em"
       ],
-      "explanation": "Short-deck GTO is full of high-frequency betting, overbets, and semi-bluffs — the key is ratio balance, not \"playing tight\"."
+      "explanation": "Short deck has high pair density, strong flush made hands and no shortage of draws; equilibrium betting ranges are more polarized and sizes can be larger; but the essence is still balanced ratios — neither \"playing tight\" nor \"loose at random\"."
     },
     "l4sd-solver-readout-q1": {
       "question": "The common feature of short-deck solver outputs is:",
       "options": [
-        "Linear non-polarized ranges",
         "Polarized betting ranges, big sizes, high semi-bluff frequency",
+        "Linear non-polarized ranges",
         "Sizes always small",
         "Never any semi-bluffs"
       ],
@@ -612,9 +612,9 @@
       "question": "The core of reading a short-deck solver is:",
       "options": [
         "Memorizing every frequency",
-        "Understanding \"why\" (size/range/street logic)",
+        "Ignoring frequencies",
         "Only copying sizes",
-        "Ignoring frequencies"
+        "Understanding \"why\" (size/range/street logic)"
       ],
       "explanation": "Memorizing frequencies gets forgotten; understanding structure (why this size / why this hand enters the betting range) transfers to different boards."
     },
@@ -631,8 +631,8 @@
     "l4sd-solver-readout-q4": {
       "question": "When the turn completes the opponent's draw, the short-deck solver's firing frequency:",
       "options": [
-        "Rises",
         "Drops (the board changes hands)",
+        "Rises",
         "Stays the same",
         "Disappears"
       ],
@@ -642,21 +642,21 @@
       "question": "The correct way to convert solver output into live play is:",
       "options": [
         "Copy every frequency",
-        "Distill reusable principles (like big-bet protection on wet boards) and validate live",
         "Ignore the solver",
+        "Distill reusable principles (like big-bet protection on wet boards) and validate live",
         "Only watch how much you win"
       ],
       "explanation": "Distilling principles like \"big-bet protection on wet boards, semi-bluff draws, check middle hands\" and validating them live is the correct conversion."
     },
     "l5sd-bankroll-q1": {
-      "question": "The recommended bankroll bar for short-deck cash games is about:",
+      "question": "You play 5-ante short-deck cash games. Under this lesson's bankroll discipline, how much bankroll should you prepare at minimum?",
       "options": [
-        "50 buy-ins",
-        "100 buy-ins",
-        "150+ buy-ins",
-        "20 buy-ins"
+        "250 ante (50 buy-ins)",
+        "500 ante (100 buy-ins)",
+        "1500 ante (300 buy-ins)",
+        "750 ante (150 buy-ins)"
       ],
-      "explanation": "Short-deck standard deviation is higher, so the bankroll bar must be more conservative — suggest ≥150 buy-ins."
+      "explanation": "Short deck recommends ≥150 buy-ins; at the 5-ante level that is 150×5 = 750 ante. Standard deviation is higher, so the bar is more conservative than standard hold'em."
     },
     "l5sd-bankroll-q2": {
       "question": "Why does short-deck bankroll management need to be more conservative?",
@@ -671,8 +671,8 @@
     "l5sd-bankroll-q3": {
       "question": "The bankroll standard for moving up a short-deck stake is:",
       "options": [
-        "Move up the moment bankroll doubles",
         "Reach 2× the current stake's buy-in count",
+        "Move up the moment bankroll doubles",
         "Move up after one win",
         "Move up anytime"
       ],
@@ -682,8 +682,8 @@
       "question": "When short-deck bankroll drops below the stake's buy-in count, you should:",
       "options": [
         "Raise to chase",
-        "Move down to rebuild",
         "Keep grinding it out",
+        "Move down to rebuild",
         "Ignore it"
       ],
       "explanation": "Short deck moves down fast — drop the moment the line breaks to rebuild, avoiding the dangerous chase-and-re-buy behavior."
@@ -692,67 +692,67 @@
       "question": "The hardest situation in short-deck bankroll management is:",
       "options": [
         "Losing streaks",
-        "Moving up too fast while winning, exposing yourself to bigger variance",
+        "Cards being dealt slowly",
         "Ties",
-        "Cards being dealt slowly"
+        "Moving up too fast while winning, exposing yourself to bigger variance"
       ],
       "explanation": "Moving up too fast while winning is the most dangerous — exposing yourself to bigger variance; short deck must move up slowly."
     },
     "l5sd-tilt-control-q1": {
-      "question": "Why is short deck a tilt hotspot?",
+      "question": "After losing four all-ins in a row in a short-deck cash game, you start opening K5o from UTG. The most direct tilt signal in this action is:",
       "options": [
-        "Cards are dealt slowly",
-        "High variance, big pots, violent win-loss alternation",
-        "Complex rules",
-        "No reason"
+        "A normal postflop sizing adjustment",
+        "A revenge impulse to get even loosens your opening range",
+        "The opponent's range widened, so K5o can open",
+        "Normal loosening after moving up in stakes"
       ],
-      "explanation": "Short deck has high variance, big pots, and violent win-loss alternation — tilt triggers more easily."
+      "explanation": "A revenge impulse after losing loosens your opens, widens calls and hardens chases; theory T8〈Emotion Control〉 lists this range distortion as tilt's typical damage. Pause first, then recompute K5o by range."
     },
     "l5sd-tilt-control-q2": {
-      "question": "Tilt's most typical damage to your range is:",
+      "question": "You call a UTG all-in with A♠K♠ in the BTN; the opponent shows Q♠Q♥ and wins the pot. By process attribution, the correct review is:",
       "options": [
-        "Tightening the range",
-        "Opening too loose, calling too wide, chasing too aggressively",
-        "Making play more conservative",
-        "No effect"
+        "Look only at the pot odds and ranges at the shove; if EV was positive, you played correctly",
+        "Losing to QQ proves the call was wrong — fold next time",
+        "Call next time with a weaker hand to get your luck back",
+        "Stop watching this opponent's showdowns from now on"
       ],
-      "explanation": "Tilt distorts your range: opening looser, calling wider, chasing harder — systematically deviating from the equilibrium baseline."
+      "explanation": "AKs vs QQ is about 51.4%; one result is variance. Review only whether EV was positive at decision time; don't change strategy because of the result."
     },
     "l5sd-tilt-control-q3": {
-      "question": "The core of separating \"process vs result\" is:",
+      "question": "After winning 3 buy-ins in a short-deck game, you start flat-calling a UTG raise with 6♠7♠ in the CO and chasing backdoor flushes on the flop. This is most likely:",
       "options": [
-        "Only winning counts",
-        "Review only decision EV, never change play because of results",
-        "Change strategy after losses",
-        "Process doesn't matter"
+        "Revenge psychology after a losing streak",
+        "Conservatism caused by a short bankroll",
+        "Relaxation and overconfidence after winning",
+        "Correct range expansion"
       ],
-      "explanation": "Review only process (decision EV) not results (win/loss) to maintain long-term quality."
+      "explanation": "Relaxation after winning is equally dangerous: letting your guard down and playing marginal hands gives the edge back. Theory T8〈Emotion Control〉 reminds that discipline must be consistent throughout."
     },
     "l5sd-tilt-control-q4": {
       "question": "The key to recognizing a short-deck downswing is:",
       "options": [
         "Only watch how much you lost",
-        "Distinguish mathematical variance from strategy errors, recording reasoning in a decision log",
+        "Stop entirely",
         "Raise to get even",
-        "Stop entirely"
+        "Distinguish mathematical variance from strategy errors, recording reasoning in a decision log"
       ],
       "explanation": "Downswings require distinguishing mathematical variance (45%-55% all-in streaks) from strategy errors, using a decision log that asks only EV."
     },
     "l5sd-tilt-control-q5": {
-      "question": "The correct statement about when short-deck tilt occurs is:",
+      "question": "In short deck you just got rivered and lost a 100-ante pot; next hand in the UTG you want to raise 7♦6♣ to \"get it back\". The most appropriate action is:",
       "options": [
-        "Only during losing streaks",
-        "Relaxation after winning is equally dangerous",
-        "It never happens",
-        "Only in tournaments"
+        "Raise immediately and win the loss back",
+        "Pause 10 minutes or leave the table; decide by range once the red light clears",
+        "Move to a higher-stakes table",
+        "Raise your bet sizing to chase it back"
       ],
-      "explanation": "Relaxation after winning is equally dangerous — letting your guard down to play marginal hands gives the edge back. Discipline must be consistent throughout."
+      "explanation": "This is a revenge impulse after losing — a tilt loop. Execute the preset action: pause/leave → self-check stop-loss → return and recompute by EV and range."
     },
     "l6sd-tourney-i-q1": {
       "question": "The core difference between short-deck MTT and cash is:",
       "options": [
-        "No difference",
         "Blinds rise, chips are finite, ICM pressure dominates",
+        "No difference",
         "Short-deck MTT deals bigger cards",
         "Cash has higher blinds"
       ],
@@ -762,8 +762,8 @@
       "question": "The strategy at the short-deck MTT deep-stack stage (50BB+) is:",
       "options": [
         "Shoves dominate",
-        "Cash-style play, wide ranges, more postflop",
         "Pure waiting for cards",
+        "Cash-style play, wide ranges, more postflop",
         "Only the nuts"
       ],
       "explanation": "Deep stacks can maintain cash-style play with wide ranges and more postflop room."
@@ -772,9 +772,9 @@
       "question": "The strategy at the short-deck MTT shallow-stack stage (under 20BB) is:",
       "options": [
         "Complex postflop play",
-        "Preflop shoves dominate, stealing and doubling with equity",
+        "Check everything",
         "Wait for good cards",
-        "Check everything"
+        "Preflop shoves dominate, stealing and doubling with equity"
       ],
       "explanation": "In the shallow stage preflop shoves dominate, using any hand with equity (pairs/Ax/strong suited connectors) to steal and double."
     },
@@ -791,30 +791,30 @@
     "l6sd-tourney-i-q5": {
       "question": "The golden rule of short-deck MTT is:",
       "options": [
-        "Always attack",
         "The shallower the stack and higher the blind share, the more frequent preflop shoves, balancing survival and aggression",
+        "Always attack",
         "Always conservative",
         "Only single-hand EV"
       ],
       "explanation": "Short-deck MTT shoves more as the stack gets shallower, but high variance requires balancing survival and aggression."
     },
     "l6sd-tourney-ii-q1": {
-      "question": "On the short-deck MTT bubble with a healthy stack facing an all-in with a marginal hand, the correct tendency is:",
+      "question": "On the short-deck MTT bubble, you are the healthiest big stack at the table, holding A♦7♣ in middle position facing a short stack's all-in. By ICM you should:",
       "options": [
         "Call mindlessly",
-        "Lean fold to survive (ICM pressure)",
         "Raise to get even",
+        "Lean fold to survive: your chips are worth a lot, not worth risking on a marginal hand",
         "Shove directly"
       ],
-      "explanation": "Under bubble ICM pressure with a healthy stack, lean fold to survive and avoid unnecessary all-in variance."
+      "explanation": "On the bubble, a big stack's chips are worth the most: the ICM cost of busting to a call far outweighs the gain from winning the short stack's all-in; A7o is a marginal hand, so fold to survive."
     },
     "l6sd-tourney-ii-q2": {
       "question": "The correct short-stack strategy on the short-deck MTT bubble is:",
       "options": [
         "Conservative waiting",
-        "Aggressively steal and double — waiting is meaningless",
+        "Fold to protect the finish",
         "Check everything",
-        "Fold to protect the finish"
+        "Aggressively steal and double — waiting is meaningless"
       ],
       "explanation": "A short stack should aggressively steal and double on the bubble, because waiting is meaningless — you need to double to make the money."
     },
@@ -831,8 +831,8 @@
     "l6sd-tourney-ii-q4": {
       "question": "The meaning of ICM in short-deck MTT is:",
       "options": [
-        "More chips means less value",
         "Measuring chips' real value, increasingly nonlinear near the money",
+        "More chips means less value",
         "Meaningless",
         "Only exists at the final table"
       ],
@@ -842,8 +842,8 @@
       "question": "\"Conservative when ahead, aggressive when behind\" in short-deck MTT is because:",
       "options": [
         "No reason",
-        "In tournaments only the final finish matters, and survival sometimes outranks single-hand EV",
         "Conservative is safer",
+        "In tournaments only the final finish matters, and survival sometimes outranks single-hand EV",
         "Aggressive is better"
       ],
       "explanation": "In tournaments only the final finish matters — bubble survival outranks single-hand EV, conservative when ahead, aggressive when behind."
@@ -852,9 +852,9 @@
       "question": "The core strategy of short-deck deep stacks (100BB+) is:",
       "options": [
         "Only the nuts",
-        "Strong-hand value extraction (three barrels) + marginal made-hand pot control",
+        "Complete conservatism",
         "Mindless shoves",
-        "Complete conservatism"
+        "Strong-hand value extraction (three barrels) + marginal made-hand pot control"
       ],
       "explanation": "Deep-stacked, strong made hands fire three barrels to extract; marginal made hands pot-control and stop-loss (deep stacks amplify RIO)."
     },
@@ -871,8 +871,8 @@
     "l7sd-deep-stack-q3": {
       "question": "Holding top pair on a wet board deep-stacked in short deck, the correct play is:",
       "options": [
-        "Bet aggressively",
         "Pot control and stop-loss (deep stacks amplify RIO)",
+        "Bet aggressively",
         "Shove directly",
         "Fold immediately"
       ],
@@ -882,8 +882,8 @@
       "question": "The sizing requirement for three-barreling strong made hands deep-stacked in short deck is:",
       "options": [
         "Small bets for pot control",
-        "Big sizes (2/3+ pot) so the pot grows geometrically and the river shove lands",
         "Check",
+        "Big sizes (2/3+ pot) so the pot grows geometrically and the river shove lands",
         "Shove immediately"
       ],
       "explanation": "Deep-stacked strong made hands need big sizes so the pot grows geometrically and the river shove extracts value."
@@ -892,9 +892,9 @@
       "question": "\"Deep stacks amplify both made-hand value and RIO\" means:",
       "options": [
         "Deep stacks are more conservative",
-        "Strong hands extract more, marginal hands lose more — go to both extremes",
+        "No difference",
         "Deep stacks are more aggressive",
-        "No difference"
+        "Strong hands extract more, marginal hands lose more — go to both extremes"
       ],
       "explanation": "Deep stacks amplify made-hand value (strong hands extract more) and RIO (marginal hands lose more) — strategy goes to both extremes."
     },
@@ -911,8 +911,8 @@
     "l7sd-shallow-stack-q2": {
       "question": "The value layer of a short-deck shallow-stack shoving range mainly includes:",
       "options": [
-        "Weak offsuit hands",
         "Pairs/strong Ax (ahead when called)",
+        "Weak offsuit hands",
         "Pure air",
         "Only AA/KK"
       ],
@@ -922,8 +922,8 @@
       "question": "Why is the short-deck shallow-stack KQs shove +EV?",
       "options": [
         "KQs is the strongest hand",
-        "Backed by fold rate + equity when called",
         "KQs always wins",
+        "Backed by fold rate + equity when called",
         "No reason"
       ],
       "explanation": "KQs has fold rate (opponent folds weak hands) + equity when called (about 45%) — +EV."
@@ -932,9 +932,9 @@
       "question": "Holding K8o (weak offsuit) short-deck shallow-stacked, the correct play is:",
       "options": [
         "Shove",
-        "Fold (trails pairs when called, no improvement potential)",
+        "Just call",
         "Raise to get even",
-        "Just call"
+        "Fold (trails pairs when called, no improvement potential)"
       ],
       "explanation": "K8o trails badly when called by pairs and has no improvement potential — shoving is −EV, so fold."
     },
@@ -949,61 +949,61 @@
       "explanation": "At shallow stacks the blind share is high and waiting costs a lot; short-deck draws flop often, so actively shoving with equity is correct."
     },
     "l8sd-exploit-i-q1": {
-      "question": "The core of short-deck exploitation is:",
+      "question": "At a short-deck table you see an opponent chasing flushes with a 9-out table and shoving AK as if it were absolutely strong. The first step of exploitation should be:",
       "options": [
-        "Memorizing more GTO",
-        "Identifying the opponent's \"standard hold'em inertia\" cognitive biases and harvesting with targeted strategies",
-        "Being more aggressive",
-        "Luck"
+        "Identify this as standard hold'em inertia bias, then harvest with targeted strategies",
+        "Memorize more GTO balanced strategies",
+        "Follow along and use the standard hold'em outs table yourself",
+        "Shove mindlessly right away"
       ],
-      "explanation": "Short-deck exploitation is about identifying full-ring inertia biases (wrong outs / underrated flushes / overrated AK)."
+      "explanation": "Short-deck recreational players often bring full-ring inertia: wrong outs, underrated flushes, overrated AK. Identify the bias first, then adjust your value betting and calling ranges in a targeted way — more direct than memorizing more GTO."
     },
     "l8sd-exploit-i-q2": {
-      "question": "You find the opponent chases with the full-ring outs table (flush as 9 outs). The correct exploitation is:",
+      "question": "On a 6♥8♥K♠ board the opponent holds A♥J♥ and says \"the flush has 9 more outs\"; in short deck only 5 effective outs remain. How should you adjust?",
       "options": [
-        "Bet less",
-        "Bigger value bets and tighter calls — his chases are expensive",
+        "Bet less for value to avoid getting outdrawn",
         "Only play the nuts",
+        "Bet bigger for value when you have a hand and call tighter, because he underestimates the cost of chasing",
         "Mindless shoving"
       ],
-      "explanation": "He overestimates chase equity and chases too loosely — your value bets can be bigger and calls tighter to exploit his errors."
+      "explanation": "Four hearts are seen; in a 36-card deck 9−4=5 hearts remain. Chasing on 9 outs is too loose and his real equity is overestimated. You can bet bigger for value and call tighter to harvest his error."
     },
     "l8sd-exploit-i-q3": {
-      "question": "The opponent thinks full house > flush (standard hold'em). When you make a flush, the exploitation is:",
+      "question": "On the river you make a flush and the opponent makes a full house; he calls your bet because by standard hold'em rankings he thinks full house > flush. With this hand you should:",
       "options": [
-        "Check",
-        "Value bet aggressively — he misjudges strength and keeps calling",
+        "Check, because a full house is bigger",
+        "Value bet more aggressively — short-deck flush > full house, and his misjudgment keeps him calling",
         "Fold",
         "Mindless bluffing"
       ],
-      "explanation": "He mistakenly thinks full house > flush; when you make a flush (which actually beats full houses) he misjudges and calls bigger bets."
+      "explanation": "Short-deck hand order is flush > full house. The opponent wrongly believes a full house is bigger, so when you make a flush you should value bet aggressively; he keeps calling because he misreads your strength."
     },
     "l8sd-exploit-i-q4": {
       "question": "The data foundation of short-deck exploitation is:",
       "options": [
         "Single-hand impressions",
-        "50-100 hand frequency statistics",
+        "Random guessing",
         "Opponent's appearance",
-        "Random guessing"
+        "50-100 hand frequency statistics"
       ],
       "explanation": "Short-deck exploitation relies on 50-100 hand frequency statistics; single-hand impressions are noise."
     },
     "l8sd-exploit-i-q5": {
-      "question": "The most typical exploitable bias of short-deck recreational players is:",
+      "question": "On a 9♥8♥6♦ board the opponent calls your 2/3-pot bet with 77 because \"trips hit more often in short deck\". The correct exploitation is:",
       "options": [
-        "Wrong outs, underrated flushes, overrated AK",
-        "Playing too tight",
-        "Never chasing draws",
+        "Bet bigger for value more aggressively with made hands: his trips hit about 17.1% of the time, higher, but once made can be overtaken by full houses/flushes (and larger trips), so calling to set-mine is too loose",
+        "Follow along and call with a wider range",
+        "Fold to any pair from now on",
         "No bias"
       ],
-      "explanation": "Short-deck recreational players mostly come from standard hold'em carrying wrong-outs, underrated-flush, overrated-AK biases."
+      "explanation": "Short-deck flopping trips is about 17.1% (standard about 11.8%), but trips only beats straights and two pair and ranks below full houses/flushes, so made-hand realization and implied odds fall; calling on that basis is too loose, and you can bet bigger for value."
     },
     "l8sd-exploit-ii-q1": {
       "question": "The core of short-deck dynamic exploitation is:",
       "options": [
         "One-shot harvesting",
-        "Using table dynamics (tilt/stack/passivity) with targeted counter-responses — deviate → get detected → return to baseline",
         "Always aggressive",
+        "Using table dynamics (tilt/stack/passivity) with targeted counter-responses — deviate → get detected → return to baseline",
         "Only the nuts"
       ],
       "explanation": "Short-deck's high variance makes exploitation a dynamic game: use table dynamics and return to baseline when the opponent adjusts."
@@ -1012,9 +1012,9 @@
       "question": "You identify an opponent starting to tilt (playing marginal hands to chase losses). The correct exploitation is:",
       "options": [
         "Attack less",
-        "Value bet with a wider range + call tighter — he over-chases",
+        "Stop entirely",
         "Only the nuts",
-        "Stop entirely"
+        "Value bet with a wider range + call tighter — he over-chases"
       ],
       "explanation": "A tilting opponent plays marginal hands and chases mindlessly — harvest with a wider value range and tighter calls."
     },
@@ -1031,8 +1031,8 @@
     "l8sd-exploit-ii-q4": {
       "question": "Deep-stack pressure on short stacks is effective because:",
       "options": [
-        "Deep stacks have better cards",
         "Short stacks fear elimination and their ICM pressure keeps them from risking",
+        "Deep stacks have better cards",
         "Short stacks are more aggressive",
         "No reason"
       ],
@@ -1042,8 +1042,8 @@
       "question": "The biggest risk of short-deck dynamic exploitation is:",
       "options": [
         "Exploiting too little",
-        "Over-exploiting and becoming the leak yourself — return to baseline in time",
         "Pots too big",
+        "Over-exploiting and becoming the leak yourself — return to baseline in time",
         "Opponent too strong"
       ],
       "explanation": "Over-exploitation opens your own leaks; when you identify the opponent's adjustment, you must return to baseline."
@@ -1068,13 +1068,13 @@
       "title": "Handling Small Pocket Pairs in Short Deck",
       "correctAction": "Fold",
       "reasoning": [
-        "77's set-mining value drops sharply in short deck",
-        "In short deck trips rank below full houses and flushes — even making a set often gets dominated by stronger made hands",
-        "The UTG open range is still strong in short deck",
-        "Implied odds don't support set mining"
+        "77 hits a set more often in short deck (about 17.1% vs about 11.8% in full ring), but that does not justify calling more",
+        "Trips only beat straights and can be overtaken by full houses/flushes (and higher trips); after making a hand, its realization value and showdown equity fall",
+        "The opponent's UTG open range is still strong in short deck, and the CO is out of position and not deep — implied odds and positional costs rise",
+        "A higher hit rate does not make set mining more worthwhile: prefer aggression (raising/3-betting); with 77 out of position, passive calling should be folded"
       ],
       "mistakeAction": "Call (set mine)",
-      "mistakeReasoning": "In standard hold'em calling a UTG open with 77 is standard set mining. But in short deck trips are no longer among the strongest hand types (full houses and flushes beat them), so set-mining implied odds drop sharply.",
+      "mistakeReasoning": "In standard Hold'em calling a UTG open with 77 is standard set mining. But in short deck trips only beat straights and are overtaken by full houses/flushes (and higher trips), so realization value falls; even though the hit rate rises to about 17.1%, implied odds and positional costs call for a tighter calling threshold — don't copy full-ring passive set-mining thinking.",
       "mistakeEvLoss": "-0.8 ante"
     },
     "l3sd-cbet-ex1": {
@@ -1117,16 +1117,17 @@
       "mistakeEvLoss": "-0.8 ante"
     },
     "l4sd-preflop-ranges-ex1": {
-      "title": "Short-Deck Small-Pair Value",
-      "correctAction": "Call",
-      "correctAmount": "2 ante",
+      "title": "Handling Small Pocket Pairs in Short Deck: Aggression First",
+      "correctAction": "3-bet",
+      "correctAmount": "6 ante",
       "reasoning": [
-        "77's set-mining value rises in short deck (trips rank high)",
-        "Flopping trips about 17.1% (full ring about 12%)",
-        "Against the BTN's wide open, implied odds suffice — call"
+        "77 flops trips about 17.1% of the time (about 11.8% in full ring), but trips only beat straights and are overtaken by full houses/flushes (and higher trips)",
+        "Passively calling to set mine out of position from the BB raises implied-odds and positional costs and lowers realization value — don't default to calling out of full-ring habit",
+        "Rather than passively mining for trips, 3-bet for aggression: 77 has some blockers and can take the pot down directly, and you can fold to a 4-bet",
+        "If you read the opponent's 3-bet continuing range as extremely tight or the stacks are very shallow, fold directly; the principle is to tighten set-mining calls and prefer aggression."
       ],
-      "mistakeAction": "Fold (\"77 is too small\")",
-      "mistakeReasoning": "Short-deck small-pair set-mining value is higher than full ring (trips rise in rank); folding is too tight.",
+      "mistakeAction": "Call (set-mine)",
+      "mistakeReasoning": "In full ring the BB often calls the BTN open with 77 to set mine, but in short deck trips realize less value and positional costs are higher; a higher 17.1% hit rate does not make calling more worthwhile.",
       "mistakeEvLoss": "-1.0 ante"
     },
     "l4sd-nuts-equity-ex1": {
@@ -1160,9 +1161,9 @@
       "correctAction": "Call",
       "correctAmount": "2 ante",
       "reasoning": [
-        "T9s plays well in short deck (flushes/straights) — a member of the equilibrium defense range",
-        "Facing a wide BTN open, calling EV is positive",
-        "The BB has postflop position for cheap equity realization"
+        "T9s has good playability in short deck (makes flushes/straights) and is part of the equilibrium defense range",
+        "Against the BTN's wide open, calling has positive EV",
+        "The BB is out of position postflop, so it relies more on high-playability suited connectors like T9s rather than dominated high cards"
       ],
       "mistakeAction": "Fold (\"T9s is too weak\")",
       "mistakeReasoning": "Short-deck suited connectors are valuable; T9s is a standard call, folding is too tight.",
@@ -1371,18 +1372,18 @@
       "option": [
         {
           "action": "Check",
-          "explanation": "Making a set you should bet for protection — many draws are out there.",
+          "explanation": "With a set you should bet for protection — there are many draws.",
           "evImpact": "-1.5 ante"
         },
         {
           "action": "Raise 5 ante",
           "amount": "5 ante",
-          "explanation": "In short deck trips only beat straights and lose to full houses and flushes; with two hearts on board and many draws, you must raise to build the pot and protect.",
+          "explanation": "In short deck trips only beat straights and lose to full houses and flushes; with three hearts on the 6♥9♥T♥ board, flush draws and straight draws abound — you must raise to build the pot and protect your hand.",
           "evImpact": "+2.0 ante"
         },
         {
           "action": "Fold",
-          "explanation": "Making a set, you must never fold.",
+          "explanation": "With a set, you must never fold.",
           "evImpact": "-4.0 ante"
         }
       ]
@@ -1575,18 +1576,18 @@
       "option": [
         {
           "action": "Fold",
-          "explanation": "99's short-deck set-mining value is high; folding is too tight.",
+          "explanation": "99 is one of the stronger small pairs; folding directly is too tight.",
           "evImpact": "-1.0 ante"
         },
         {
           "action": "Call",
-          "explanation": "99 small pair rises in short-deck value — call the wide BTN open to set mine.",
-          "evImpact": "+1.0 ante"
+          "explanation": "Passive out-of-position calls to set mine realize less value: trips only beat straights and are overtaken by full houses/flushes (and higher trips); mix in only a small calling frequency when the opponent's calling range is extremely wide and stacks are deep.",
+          "evImpact": "+0.4 ante"
         },
         {
           "action": "3-bet",
-          "explanation": "99 is speculative; calling to set mine is better; a 3-bet can mix occasionally.",
-          "evImpact": "+0.3 ante"
+          "explanation": "Rather than calling out of position to mine for trips (a higher 17.1% hit rate but lower realization value), 3-bet aggressively: aim to take the pot down directly, and fold to a 4-bet.",
+          "evImpact": "+1.0 ante"
         }
       ],
       "tableDesc": "Short-deck cash game"
@@ -1595,17 +1596,17 @@
       "option": [
         {
           "action": "Fold",
-          "explanation": "AK is the strongest non-pair; don't fold after a 3-bet.",
+          "explanation": "AK is the strongest non-pair; don't fold after 3-betting.",
           "evImpact": "-2.0 ante"
         },
         {
           "action": "Call 4 ante",
-          "explanation": "AK vs the BTN's 4Bet range — call to see postflop (top-pair value), or 5Bet-shove depending on the opponent.",
+          "explanation": "AK against the BTN's 4Bet range: call to see a flop (value from top pair), or 5Bet-shove depending on the opponent.",
           "evImpact": "+1.2 ante"
         },
         {
           "action": "All-in",
-          "explanation": "AK is a slight favorite vs 66-QQ but plays OOP when called; if the BTN's 4Bet range is heavy on AA/KK, shoving needs caution.",
+          "explanation": "AKs is close to a coin flip against 66-QQ (more ahead against smaller pairs), but clearly behind AA/KK (vs KK ≈ 46.3%, vs AA ≈ 18.6%); when called you are out of position, so shove with caution if the BTN's 4Bet range is heavy on AA/KK.",
           "evImpact": "-0.5 ante"
         }
       ],
@@ -1660,7 +1661,7 @@
         },
         {
           "action": "Check-Raise semi-bluff",
-          "explanation": "An 8-out straight draw is about 44% over two streets; the x/r semi-bluff protects and applies pressure.",
+          "explanation": "An 8-out straight draw is about 46% over two streets (about 26% over one street); the x/r semi-bluff protects and applies pressure.",
           "evImpact": "+1.2 ante"
         },
         {
@@ -1755,17 +1756,17 @@
       "option": [
         {
           "action": "Fold",
-          "explanation": "99's short-deck value is high; folding is too tight.",
+          "explanation": "99 is one of the stronger small pairs; folding directly to the BTN's equilibrium open is too tight.",
           "evImpact": "-1.0 ante"
         },
         {
           "action": "Call",
-          "explanation": "99 small pair's short-deck set-mining value rises — equilibrium defense.",
+          "explanation": "Equilibrium defense: 99 calls at the lowest cost to realize equity, but don't treat the 17.1% hit rate as a reason to put in more money — trips are overtaken by full houses/flushes (and higher trips), realization value falls, so deliberate set mining should be tightened.",
           "evImpact": "+1.0 ante"
         },
         {
           "action": "3-bet",
-          "explanation": "99 is speculative; calling to set mine is better; a 3-bet can mix occasionally.",
+          "explanation": "99 can 3-bet at a low frequency as a mix, but against the BTN's equilibrium open, calling is primary; raising out of position needs stronger blockers and fold equity to back it up.",
           "evImpact": "+0.3 ante"
         }
       ],
@@ -2354,9 +2355,9 @@
   },
   "lessonObjectives": {
     "l3sd-intro": [
-      "Recite the core rule differences of short deck (a 36-card deck with 2-5 removed, trips>straights and flushes>full houses as the two ranking flips, antes replacing blinds)",
+      "Recite the core rule differences of short deck (a 36-card deck with 2-5 removed, trips>straights and flushes>full houses as the two ranking flips, and an ante structure with everyone posting an ante plus the BTN posting an extra ante)",
       "Order the short-deck hand rankings (high card/one pair/two pair/straight/trips/full house/flush/quads/straight flush/royal flush) and point out the two spots inverted vs standard hold'em",
-      "Judge the short-deck hand-value shifts (pocket pairs and big high cards rise, small pairs lose set-mining value, flush value rises sharply) and state that the smallest straight A-6-7-8-9 is legal",
+      "Judge short-deck hand-value shifts (pocket pairs and big high cards rise, flush value rises sharply; small-pair set mining hits more often but realizes less, so calls must tighten) and state that the smallest straight A-6-7-8-9 is legal",
       "Compute the short-deck outs correction (flush outs = 9 minus seen cards of that suit) and judge that reusing the standard-hold'em outs table systematically overestimates equity"
     ],
     "l3sd-cbet": [
@@ -2376,7 +2377,7 @@
     ],
     "l4sd-preflop-ranges": [
       "Build short-deck opening ranges in tiers (top AA/KK/QQ, secondary JJ-TT/AK, speculative small pairs/suited connectors/suited Ax) and state that pairs and suited hands lead while offsuit AX devalues",
-      "Judge AK's true standing in short deck (strongest non-pair; a slight favorite preflop all-in vs 66-QQ pocket pairs, clearly behind only vs AA/KK) and tell it apart from the full-ring basis",
+      "Judge AK's true standing in short deck (strongest non-pair; preflop all-in vs 66-QQ pocket pairs it is close to a coin flip, leading more against smaller pairs, and clearly behind only vs AA/KK) and tell it apart from the full-ring basis",
       "Apply blockers to pick the 3-bet bluff layer (A6s blocks AA/AK and lowers 4Bet probability) and judge that small pairs and suited connectors should tighten facing a 3-bet"
     ],
     "l4sd-nuts-equity": [

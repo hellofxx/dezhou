@@ -1,16 +1,18 @@
 {
   "content": {
     "t1sd-combinatorics": [
+      "Short-Deck Rules at a Glance (Read First)",
+      "Short-deck (6+ Hold'em) rules at a glance — every later chapter assumes these:\n① Deck: only A, K, Q, J, T, 9, 8, 7, 6 — 36 cards, 9 per suit (2-5 removed).\n② Hand ranking, strongest to weakest: straight flush (including royal flush) > four of a kind > flush > full house > trips > straight > two pair > one pair > high card. Two inversions vs standard hold'em: trips > straight, flush > full house.\n③ Straights: an ace can play low, so the lowest straight is A-6-7-8-9 and the highest is T-J-Q-K-A.\n④ Betting and position: mainstream 6+ has no small/big blind; everyone posts an ante and the button (BTN) posts an extra ante. Preflop BTN acts first; postflop BTN acts last.\nThis chapter starts with how shrinking from 52 to 36 cards changes the math — see the practice lesson \"Short-Deck Hold'em Basics\" for hand examples.",
       "From 52 Cards to 36: The Reshuffling of the Combo World",
       "Short Deck (6+ Hold'em) uses 36 cards: the 2, 3, 4, and 5 are removed, leaving only 9 ranks (6-A) per suit. The smaller deck means combo counts plummet, starting hands shrink, and \"draw density\" rises sharply. Understanding these combinatorial changes is the first step to mastering short-deck probability — you no longer face the familiar 52-card world.",
       "The key to the short-deck combo world: the smaller the deck, the rarer the strong hands and the more common the draws. Starting hands drop from C(52,2)=1326 to C(36,2)=630, and the relative value of every two-card hand is reshuffled — the same hand has a completely different win rate in short deck than in full-ring.",
       "Quantitative Short-Deck Combinatorics",
       "Short-deck combo basics (36 cards, 9 per suit):\nTotal starting hands = C(36,2) = 36×35÷2 = 630\nPocket-pair combos = 9 ranks × C(4,2) = 9×6 = 54\nAny two unpaired ranks (e.g. AK) = 4×4 = 16\n\nCompared with full ring (52 cards): 1326 starting hands, 78 pocket pairs, AK still 16\n\nKey difference: the \"pair share of starting hands\" rises from 78/1326 ≈ 5.9% to 54/630 ≈ 8.6% — pairs are more common, but their relative strength changes due to the hand-ranking reshuffle (detailed in T3). (Concept from: Short Deck Hold'em: The Ultimate Guide / 6+ Hold'em rules)",
       "The more important combinatorial difference is in flop structure: short deck has only 9 ranks, so the \"connectivity\" of flops hitting straight/flush draws is far higher than full ring. For example, a 9-8-7 flop is extremely wet in short deck (TJ, T6, 96 all make straights), as in full ring but with a bigger combo base. The key — \"connected flops\" occur more often in short deck because you draw from a smaller rank pool.",
-      "Example: In short deck you hold A♠K♠ and read the opponent's range as {pocket pairs, AK, AQ}. Counting combos (removing your blockers): 48 pocket pairs (3 left each of AA and KK), AK 3×3=9, AQ 3×4=12. The AQ you beat is 12 of 69 ≈ 17%. But note — in short deck AK is the strongest non-pair, roughly a coin flip or better against small-mid pocket pairs preflop all-in (exact enumeration: AKs vs QQ ≈ 54%), trailing only against AA/KK (about 28%-35%).",
+      "Example: In short deck you hold A♠K♠ and read the opponent's range as {pocket pairs, AK, AQ}. Counting combos (removing your blockers): 48 pocket pairs (3 left each of AA and KK), AK 3×3=9, AQ 3×4=12. The AQ you beat is 12 of 69 ≈ 17%. But note — in short deck AK is the strongest non-pair, close to a coin flip against small-mid pocket pairs preflop all-in (exact 36-card enumeration: AKs vs QQ ≈ 51.4%, AKo vs QQ ≈ 48.6%), trailing clearly only against AA/KK (AKs vs KK ≈ 46.3%, AKo vs KK ≈ 43.6%; AKs vs AA ≈ 18.6%, AKo vs AA ≈ 15%).",
       "Example 2 (outs density): Short-deck flop 9♥8♣6♠, you hold J♣T♣. You draw to 7 or Q for a straight: 4 each = 8 outs. Compare full ring's same 8 outs — but only 31 cards remain unknown in short deck after the flop (36−2 hole−3 flop), so single-street hit rate is about 8/31 ≈ 26%, noticeably above full ring's 8/47 ≈ 17%. Short-deck \"draws get there more often\" is mathematical necessity, not illusion.",
-      "Counterintuitive point: in short deck, AK's preflop all-in equity runs opposite to full ring — roughly a coin flip or better against small-mid pocket pairs (exact enumeration: AKs vs QQ ≈ 54%, AKo vs QQ ≈ 52%), trailing badly only against AA/KK (about 28%-35%). The correct reading of \"AK is strong\" is \"it dominates other non-pairs and no longer trails small-mid pairs\". Directly transplanting the full-ring memory \"AK trails pairs\" underestimates AK's preflop value.",
-      "Short-deck combo quick reference: 630 starting hands, 54 pocket pairs (8.6%), 4 suited / 12 offsuit per unpaired pair. When counting \"how many pairs are in his range\" at the table, remember short-deck pair density is higher — this directly affects your calling and bluffing frequencies."
+      "Counterintuitive point: in short deck, AK's preflop all-in equity runs opposite to full ring — it is close to a coin flip against small-mid pocket pairs (exact 36-card enumeration: AKs vs QQ ≈ 51.4%, AKo vs QQ ≈ 48.6%), trailing badly only against AA/KK (AKs/AKo vs KK ≈ 46.3%/43.6%, vs AA ≈ 18.6%/15%). The correct reading of \"AK is strong\" is \"it dominates other non-pairs and is no longer a clear underdog to small-mid pairs\". Directly transplanting the full-ring memory \"AK trails pairs\" underestimates AK's preflop value.",
+      "Short-deck combination quick reference: 630 starting hands, 54 pocket pairs (8.6%), 4 suited / 12 offsuit per unpaired pair. When counting \"how many pairs are in his range\" at the table, remember short-deck pair density is higher — this directly affects your calling and bluffing frequencies."
     ],
     "t1sd-outs": [
       "Outs Recalculated: Only 9 Cards Per Suit",
@@ -51,8 +53,8 @@
     "t1sd-combinatorics-q2": {
       "question": "The total number of starting hands in short deck is about:",
       "options": [
-        "1,326",
         "630",
+        "1,326",
         "900",
         "306"
       ],
@@ -62,17 +64,17 @@
       "question": "The share of pocket pairs among short-deck starting hands is about:",
       "options": [
         "About 5.9%",
-        "About 8.6%",
+        "About 4%",
         "About 12%",
-        "About 4%"
+        "About 8.6%"
       ],
       "explanation": "Short deck 54/630 ≈ 8.6%, above full ring's 78/1326 ≈ 5.9%. Pair density is higher."
     },
     "t1sd-combinatorics-q4": {
       "question": "Short-deck's \"denser\" flop draw environment mainly comes from:",
       "options": [
-        "Cards are dealt faster",
         "Fewer ranks (9) make connected flops more frequent and outs hit rates relatively higher",
+        "Cards are dealt faster",
         "The rules allow more outs",
         "Better luck"
       ],
@@ -82,27 +84,27 @@
       "question": "AKs' preflop all-in equity against QQ in short deck is about:",
       "options": [
         "About 46%",
-        "About 54%",
         "About 70%",
+        "About 51.4%",
         "About 35%"
       ],
-      "explanation": "Exact enumeration: short-deck AKs vs QQ ≈ 53.7% (AK slightly ahead); full-ring AKs vs QQ is only about 46% (trailing) — this \"flip inversion\" is a signature short-deck difference."
+      "explanation": "Exact 36-card enumeration over C(32,5)=201376 remaining board runouts: short-deck AKs vs QQ ≈ 51.4% (AKs slightly ahead), AKo vs QQ ≈ 48.6% (slightly behind) — suitedness decides which side of the flip you are on, a signature short-deck difference; full-ring AKs vs QQ is only about 46%."
     },
     "t1sd-outs-q1": {
       "question": "The correct way to calculate short-deck flush-draw outs is:",
       "options": [
         "Always 9",
-        "9 − seen cards of that suit",
+        "Always 5",
         "13 − seen cards of that suit",
-        "Always 5"
+        "9 − seen cards of that suit"
       ],
       "explanation": "Short deck has only 9 cards per suit, so flush outs = 9 − seen cards of that suit. 13 is the full-ring base."
     },
     "t1sd-outs-q2": {
       "question": "Holding 2 hearts with 2 hearts on board, your short-deck flush outs are:",
       "options": [
-        "9",
         "5",
+        "9",
         "7",
         "4"
       ],
@@ -112,8 +114,8 @@
       "question": "The mental-math baseline for single-street hit rate after a short-deck flop is:",
       "options": [
         "outs ÷ 47",
-        "outs ÷ 31",
         "outs ÷ 36",
+        "outs ÷ 31",
         "outs ÷ 52"
       ],
       "explanation": "After a short-deck flop, unknown cards = 36 − 2 (hole cards) − 3 (flop) = 31, so single-street hit rate ≈ outs ÷ 31. 47 is full ring."
@@ -122,9 +124,9 @@
       "question": "A short-deck flush draw (5 outs) has lower absolute equity than full ring but is still valuable, because:",
       "options": [
         "Short-deck pots are bigger",
-        "A flush is a super-strong hand in short deck (beats full houses), basically locking the pot when made",
+        "No reason",
         "Short deck has more outs",
-        "No reason"
+        "A flush is a super-strong hand in short deck (beats full houses), basically locking the pot when made"
       ],
       "explanation": "In short deck a flush beats full houses and is near-nuts when made, with excellent implied odds — few outs but high made value."
     },
@@ -161,8 +163,8 @@
     "t1sd-variance-q3": {
       "question": "Short-deck all-in equity often lands in which range, causing high single-result uncertainty?",
       "options": [
-        "90%-100%",
         "45%-55%",
+        "90%-100%",
         "70%-80%",
         "10%-20%"
       ],
@@ -172,17 +174,17 @@
       "question": "Losing multiple 50% all-ins in a row in short deck is correctly understood as:",
       "options": [
         "Extreme bad luck",
-        "Mathematical normalcy under high-frequency confrontation — maintain decision quality",
+        "Opponent cheating",
         "Poor play",
-        "Opponent cheating"
+        "Mathematical normalcy under high-frequency confrontation — maintain decision quality"
       ],
       "explanation": "Short deck has frequent all-ins; 0.5^N losing streaks are mathematical normalcy. Maintain decision quality instead of doubting your level."
     },
     "t1sd-variance-q5": {
       "question": "The most important psychological discipline for short-deck players against high variance is:",
       "options": [
-        "Relax after winning",
         "Review only decision EV, never change play because of results",
+        "Relax after winning",
         "Raise to get even after losses",
         "Stop playing entirely"
       ],

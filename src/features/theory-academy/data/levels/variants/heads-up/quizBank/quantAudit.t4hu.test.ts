@@ -81,15 +81,16 @@ const zhLocale = JSON.parse(
 ) as { content: Record<string, string[]>; quiz: Record<string, unknown> };
 
 describe('T4HU 量化审计：范围优势与坚果优势', () => {
-  it('高张干燥面：MDF 75% / Alpha 40% 与 9 比 6 的三条组合', () => {
+  it('高张干燥面：MDF 75% / Alpha 40% 与 9 比 6 的三条组合（q5 2/3 池 MDF 60%）', () => {
     expect(calculateMDF(4, 4 / 3)).toBeCloseTo(0.75, 10);
+    expect(calculateMDF(4, 8 / 3)).toBeCloseTo(0.6, 10);
     expect(calculateAlpha(4, 8 / 3)).toBeCloseTo(0.4, 10);
     // 三条组合 C(3,2)：AA / 77 / 22 各 3 个 → SB 9 个；BB 无 AA → 6 个
     expect((3 * 2) / 2).toBe(3);
     expect(3 * 3).toBe(9);
     expect(3 * 2).toBe(6);
     expectAnswerIs('t4hu-range-advantage', 't4hu-range-advantage-q3', 'SB 9 个、BB 6 个');
-    expectAnswerIs('t4hu-range-advantage', 't4hu-range-advantage-q5', '75%');
+    expectAnswerIs('t4hu-range-advantage', 't4hu-range-advantage-q5', '60%');
     expectAnswerIs('t4hu-range-advantage', 't4hu-range-advantage-q6', '40%');
     // 正文锚点：三条 9 / 6 与两个尺度值不得漂移
     expect(contentOf('t4hu-range-advantage')[5]).toContain('9 个组合');
@@ -137,10 +138,15 @@ describe('T4HU 量化审计：翻前 3-bet 与 4-bet 价格线', () => {
     expect(Math.round(1326 * 0.06)).toBe(80);
     expect(159 + 80).toBe(239);
     expect(contentOf('t4hu-preflop-structure')[5]).toContain('239 个');
-    expectAnswerIs('t4hu-preflop-structure', 't4hu-preflop-structure-q1', '25%');
-    expectAnswerIs('t4hu-preflop-structure', 't4hu-preflop-structure-q2', '62.5%');
-    expectAnswerIs('t4hu-preflop-structure', 't4hu-preflop-structure-q3', '37.5%');
-    expectAnswerIs('t4hu-preflop-structure', 't4hu-preflop-structure-q4', '30%');
+    // q1-q4 改写为 BB 3-bet 到 7BB / SB 4-bet 到 15BB 的独立算例（正文四节点表仍保留 25%/62.5%/61.9%/30%）
+    expect(requiredEquity(1, 4)).toBe(0.25);
+    expect(pct(calculateAlpha(3, 6))).toBe(66.7);
+    expect(pct(1 - calculateAlpha(3, 6))).toBe(33.3);
+    expect(pct(requiredEquity(8, 30))).toBe(26.7);
+    expectAnswerIs('t4hu-preflop-structure', 't4hu-preflop-structure-q1', '3:1');
+    expectAnswerIs('t4hu-preflop-structure', 't4hu-preflop-structure-q2', '66.7%');
+    expectAnswerIs('t4hu-preflop-structure', 't4hu-preflop-structure-q3', '33.3%');
+    expectAnswerIs('t4hu-preflop-structure', 't4hu-preflop-structure-q4', '26.7%');
   });
 
   it('块表四行与公式段同值（禁止块与正文各写一套）', () => {

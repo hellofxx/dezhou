@@ -145,9 +145,9 @@ describe('quantAudit L3HU：新增数值题逐题复算', () => {
     expect(answerOf('l3hu-bn-aggression', 'l3hu-bn-aggression-q6')).toBe('约 25%');
     expect(answerOf('l3hu-bn-aggression', 'l3hu-bn-aggression-q8')).toBe('约 40%');
 
-    const ev = 0.6 * 4 - 0.4 * 1.33;
-    expect(ev * 100).toBeCloseTo(186.8, 1);
-    expect(answerOf('l3hu-bn-aggression', 'l3hu-bn-aggression-q7')).toBe('+1.87BB');
+    const ev = 0.7 * 4 - 0.3 * 1.33;
+    expect(ev * 100).toBeCloseTo(240.1, 1);
+    expect(answerOf('l3hu-bn-aggression', 'l3hu-bn-aggression-q7')).toBe('+2.40BB');
 
     const formula = contentText('l3hu-bn-aggression');
     expect(formula).toContain('1.33 ÷ 5.33 ≈ 25%');
@@ -155,7 +155,7 @@ describe('quantAudit L3HU：新增数值题逐题复算', () => {
     expect(formula).toContain('≈ +1.87BB');
   });
 
-  it('l3hu-sb-continuation：1/3 池 MDF 75%、2/3 池诈唬密度 28.6%', () => {
+  it('l3hu-sb-continuation：1/3 池 MDF 75%、2/3 池诈唬密度 28.6%（q6 缺口 15% / q7 诈唬 4 个）', () => {
     const mdf = (b: number) => 1 / (1 + b);
     const bluff = (b: number) => b / (1 + 2 * b);
     expect(pct(mdf(1 / 3))).toBe(75);
@@ -164,21 +164,30 @@ describe('quantAudit L3HU：新增数值题逐题复算', () => {
     expect(pct(bluff(1 / 3))).toBe(20);
     expect(pct(bluff(2 / 3))).toBe(28.6);
 
-    expect(answerOf('l3hu-sb-continuation', 'l3hu-sb-continuation-q6')).toBe('75%');
-    expect(answerOf('l3hu-sb-continuation', 'l3hu-sb-continuation-q7')).toBe('约 28.6%');
+    expect(75 - 60).toBe(15);
+    expect(Math.round(10 * (2 / 5))).toBe(4);
+    expect(answerOf('l3hu-sb-continuation', 'l3hu-sb-continuation-q6')).toBe('15%');
+    expect(answerOf('l3hu-sb-continuation', 'l3hu-sb-continuation-q7')).toBe('4 个');
 
     const formula = contentText('l3hu-sb-continuation');
     expect(formula).toContain('MDF = 1 ÷ (1 + 1/3) = 75%');
     expect(formula).toContain('0.67 ÷ 2.33 ≈ 28.6%');
   });
 
-  it('l3hu-bb-defense：4BB 跟注 37.5%、x/r 43%、5BB 跟注 40%（禁回退 33.3%）', () => {
+  it('l3hu-bb-defense：4BB 跟注 37.5%、x/r 43%、5BB 跟注 40%（禁回退 33.3%）；q6 3-bet 保本 68.8%', () => {
     const required = (call: number, total: number) => call / total;
     expect(pct(required(3, 8))).toBe(37.5);
     expect(pct(required(4, 10))).toBe(40);
     expect(0.5 + 1 + 1).toBe(2.5); // 死钱口径：min-raise 时弃跟 1BB 只需 25%
     expect(pct(required(1, 4))).toBe(25);
-    expect(answerOf('l3hu-bb-defense', 'l3hu-bb-defense-q6')).toBe('37.5%');
+    expect(pct(11 / (11 + 5))).toBe(68.8);
+    expect(answerOf('l3hu-bb-defense', 'l3hu-bb-defense-q1')).toBe(
+      '跟注：只需再投 1.5BB，面对宽范围 K7s 权益足够',
+    );
+    expect(answerOf('l3hu-bb-defense', 'l3hu-bb-defense-q2')).toBe(
+      'SB 用任意两张牌偷盲都更有利，可提高开池频率与诈唬密度',
+    );
+    expect(answerOf('l3hu-bb-defense', 'l3hu-bb-defense-q6')).toBe('68.8%');
     expect(answerOf('l3hu-bb-defense', 'l3hu-bb-defense-q9')).toBe(
       '收窄，因为跟注所需胜率从 25% 升到 40%',
     );

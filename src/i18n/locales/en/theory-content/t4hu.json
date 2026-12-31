@@ -92,9 +92,9 @@
     "t4hu-range-width-q3": {
       "question": "The most accurate understanding of the SB's ~80% opening range is:",
       "options": [
-        "Enter with 80% of hands, but many give up quickly postflop, relying on position and board fit",
-        "Take 80% of hands to showdown",
         "Raise after opening with 80% of hands",
+        "Take 80% of hands to showdown",
+        "Enter with 80% of hands, but many give up quickly postflop, relying on position and board fit",
         "Only play the top 80% of strong hands"
       ],
       "explanation": "A wide range means \"participate a lot, invest little\": about 80% enter, but half give up postflop. The real error is playing a wide range as \"never fold any street\" — that's a calling station."
@@ -112,8 +112,8 @@
     "t4hu-range-width-q5": {
       "question": "The difference between range width and \"playing loose\" is:",
       "options": [
-        "No difference",
         "Width realizes value through postflop position and board fit rather than mindless investment",
+        "No difference",
         "Loose players have wider ranges",
         "Width only applies preflop"
       ],
@@ -122,9 +122,9 @@
     "t4hu-range-width-q6": {
       "question": "In heads-up, folding the SB outright costs you:",
       "options": [
-        "The 0.5BB of dead money you already posted",
-        "2BB",
         "Your postflop position",
+        "2BB",
+        "The 0.5BB of dead money you already posted",
         "Equity realization"
       ],
       "explanation": "The SB has already posted 0.5BB, and folding hands it straight to the opponent. In full ring a third player shares the pot; heads-up it is a plain transfer, which is why folding costs more here."
@@ -132,10 +132,10 @@
     "t4hu-range-width-q7": {
       "question": "The reason to open K♦6♦ from the SB in heads-up is:",
       "options": [
-        "K6s holds about 46%-48% preflop equity against a BB defense range of about 60%",
+        "K6s always makes a straight",
         "K6s is the nuts",
         "K6s blocks the opponent AA",
-        "K6s always makes a straight"
+        "K6s holds about 46%-48% preflop equity against a BB defense range of about 60%"
       ],
       "explanation": "K6s holds about 46%-48% against a wide BB defense range, and with the positional advantage of acting last postflop it becomes a standard member of the opening range; judging it by full-ring standards would fold it wrongly."
     },
@@ -160,22 +160,22 @@
       "explanation": "Polarized = strong value + weak bluffs, middle hands check. Only a linear range is arranged continuously by strength."
     },
     "t4hu-polarization-q2": {
-      "question": "The equilibrium value:bluff ratio for a river full-pot bet is about:",
+      "question": "On the river with a 10BB pot, you bet 10BB (full pot) as a pure bluff. If your opponent folds 40% of the time, the EV of this bluff is:",
       "options": [
-        "1:1",
-        "2:1",
-        "3:1",
-        "4:1"
+        "+2BB",
+        "0BB",
+        "−2BB",
+        "+4BB"
       ],
-      "explanation": "f = 1/3, so 2/3 value and 1/3 bluffs, value:bluff = 2:1. Exactly equals the opponent's required call equity of 33%."
+      "explanation": "Pure bluff EV = f×P − (1−f)×B = 0.4×10 − 0.6×10 = −2BB. The break-even fold rate for a full-pot bluff is α = B/(P+B) = 50%; 40% is below that threshold, so the expectation is negative."
     },
     "t4hu-polarization-q3": {
       "question": "Why does top pair weak kicker (like KQ) usually stay out of the HU betting range?",
       "options": [
-        "Because it isn't strong enough — check for pot control and bluff-catching",
+        "Because it affects the value:bluff ratio",
         "Because it should fold directly",
         "Because it's a strong hand that must bet",
-        "Because it affects the value:bluff ratio"
+        "Because it isn't strong enough — check for pot control and bluff-catching"
       ],
       "explanation": "KQ is a middle hand: it can't beat AK/AA but loses to any bigger K kicker. Betting and being raised leaves it torn; checking and pot control spare KQ from awkward decisions."
     },
@@ -192,8 +192,8 @@
     "t4hu-polarization-q5": {
       "question": "Regarding polarized bluff share on the turn/flop vs the river, the correct statement is:",
       "options": [
-        "Bluff share is highest on the river",
         "Turn/flop can carry higher bluff share because later streets remain",
+        "Bluff share is highest on the river",
         "All streets are identical",
         "Flop bluff share is the lowest"
       ],
@@ -212,10 +212,10 @@
     "t4hu-polarization-q7": {
       "question": "When converting the same missed draw into a pure bluff, which hands should you prefer?",
       "options": [
-        "Hands whose blockers let the opponent read strength on this board",
+        "The weakest hands available",
         "Medium pairs with the most showdown value",
         "Any two cards at random frequency",
-        "The weakest hands available"
+        "Hands whose blockers let the opponent read strength on this board"
       ],
       "explanation": "A bluff earns from folds plus the recovery when called, so a hand that blocks the top of the opponent calling range (an ace-high, say) both raises the fold rate and reduces the chance of being called by strength."
     },
@@ -243,8 +243,8 @@
       "question": "Holding a lone A♠ (no flush) on a three-spade board matters for bluffing because:",
       "options": [
         "It doesn't matter since you have no flush",
-        "You block the opponent's nut-flush combos, raising bluff success",
         "It means you should fold",
+        "You block the opponent's nut-flush combos, raising bluff success",
         "The opponent definitely has no flush"
       ],
       "explanation": "Holding A♠ zeroes the opponent's A♠X♠ nut-flush combos, trimming his strongest calling hands and raising your bluff's fold equity."
@@ -253,21 +253,21 @@
       "question": "Holding A♦A♣ (no spade blocker) on a three-spade board facing an all-in, the correct tendency is:",
       "options": [
         "Call mindlessly to catch bluffs",
-        "Be cautious — you block no flushes, so his calling range skews strong",
+        "Shove",
         "Raise-bluff",
-        "Shove"
+        "Be cautious — you block no flushes, so his calling range skews strong"
       ],
       "explanation": "Without A♠ you block no flushes; he can have the A♠X♠ nut flush or a smaller flush, lowering your bluff-catching value."
     },
     "t4hu-blocking-q4": {
-      "question": "For a preflop 3-bet bluff, why is A5s better than 76s?",
+      "question": "On a Q♠8♠3♦ flop, you hold A♠5♠ versus 7♠6♠ and consider a semi-bluff raise. The main advantage is:",
       "options": [
-        "A5s blocks AA and AK, lowering the 4Bet probability, and folds cleanly to a 4Bet",
-        "76s blocks more strong hands",
-        "A5s is a stronger hand",
-        "No difference"
+        "Both have a flush draw, but A♠ blocks the opponent's nut flush combinations",
+        "7♠6♠ has the stronger straight draw, so A♠5♠ is actually worse",
+        "A♠5♠ has already made the nut flush, while 7♠6♠ is only drawing",
+        "No difference; the blocker effect is negligible"
       ],
-      "explanation": "A5s's A blocks the top of the opponent's range (AA/AK), lowering 4Bet frequency, and A5s folds cleanly to a 4Bet. 76s blocks no strong hands and runs into QQ+ more often."
+      "explanation": "Both hands have a flush draw, but A♠ removes the opponent's A♠X♠ nut-flush combinations from their range. With 7♠6♠ you don't block the nuts, so more of the opponent's continuing range is ahead of you — A♠5♠ gives the semi-bluff raise more fold equity."
     },
     "t4hu-blocking-q5": {
       "question": "The correct statement about the applicability boundary of blockers is:",
@@ -282,9 +282,9 @@
     "t4hu-blocking-q6": {
       "question": "On K♠9♠4♦ (two spades on the board), how do the opponent two-spade combos change when you hold A♠5♦ instead of A♦5♦?",
       "options": [
-        "From 55 down to 45, about 18% fewer",
-        "From 45 down to 0",
         "From 78 down to 66",
+        "From 45 down to 0",
+        "From 55 down to 45, about 18% fewer",
         "No change"
       ],
       "explanation": "Two spades are already on the board: without the A♠ eleven spades remain, giving the opponent C(11,2) = 55 spade combos; holding the A♠ uses one up, leaving ten and C(10,2) = 45. That is about 18% fewer — far gentler than the \"reduced to zero\" effect of holding the A♠ on a three-spade board."
@@ -293,9 +293,9 @@
       "question": "When you are about to bluff, which part of the opponent range do you most want to block?",
       "options": [
         "The weak hands he will fold",
-        "The top of his calling range",
+        "Duplicated board cards",
         "His bluffs",
-        "Duplicated board cards"
+        "The top of his calling range"
       ],
       "explanation": "A bluff needs folds: blocking the opponent strongest calling hands both raises the fold rate and cuts the loss when called; blocking his weak hands only makes him call more."
     },
@@ -323,8 +323,8 @@
       "question": "Nut advantage means:",
       "options": [
         "The whole range has more total equity",
-        "The strongest tier of the range holds more combos",
         "Holding the nuts right now",
+        "The strongest tier of the range holds more combos",
         "Being able to shove the river"
       ],
       "explanation": "Nut advantage compares top-tier combos: whoever has more nuts and second nuts can apply a big sizing and carry the raised risk."
@@ -332,10 +332,10 @@
     "t4hu-range-advantage-q3": {
       "question": "On A♠7♦2♣, with sets in both ranges, the combo counts are:",
       "options": [
-        "SB 9, BB 6",
+        "SB 3, BB 3",
         "SB 6, BB 9",
         "12 each",
-        "SB 3, BB 3"
+        "SB 9, BB 6"
       ],
       "explanation": "Sets are C(3,2) = 3: the SB opening range covers AA, 77 and 22 for 9 combos; most BB AA went into the 3-bet range, leaving 77 and 22 for 6. Nine against six is what nut advantage looks like."
     },
@@ -350,21 +350,21 @@
       "explanation": "On low boards the nuts are made of straights and two pairs: the BB calling range is packed with suited connectors, offsuit connectors and low pairs, so T9, 95 and 54 are all available to him; the SB range is more high-card heavy, so his nut density is actually lower."
     },
     "t4hu-range-advantage-q5": {
-      "question": "Against a 1/3-pot bet, the defender minimum defense frequency (MDF) is:",
+      "question": "Against an opponent who bets 2/3 pot, the defender's minimum defense frequency (MDF) is:",
       "options": [
+        "60%",
         "67%",
         "75%",
-        "80%",
-        "50%"
+        "80%"
       ],
-      "explanation": "MDF = 1 ÷ (1 + b) with b = 1/3 → 1 ÷ (1 + 1/3) = 75%. The smaller the sizing, the more the defender has to defend."
+      "explanation": "MDF = 1/(1+b) = 1/(1+2/3) = 60%. Against a 1/3-pot bet it is 75%, and against half pot 67%; the larger the bet size, the lower the fraction you need to defend."
     },
     "t4hu-range-advantage-q6": {
       "question": "The Alpha (break-even fold rate) of a 2/3-pot bet is:",
       "options": [
         "33%",
-        "40%",
         "60%",
+        "40%",
         "67%"
       ],
       "explanation": "Alpha = b ÷ (1 + b) = (2/3) ÷ (1 + 2/3) = 40%, with a complementary MDF of 60%."
@@ -372,10 +372,10 @@
     "t4hu-range-advantage-q7": {
       "question": "On a high dry board such as A♠7♦2♣ the SB equilibrium tendency is:",
       "options": [
-        "High frequency and small sizing, close to the whole range",
+        "Bet draws only",
         "Low frequency and big sizing, nuts only",
         "Check the whole range and wait for mistakes",
-        "Bet draws only"
+        "High frequency and small sizing, close to the whole range"
       ],
       "explanation": "On such boards the SB holds both the range and the nut advantage while the BB has little raising threat, so the equilibrium pushes the whole range out at a small size of about 1/3 pot to collect an equity tax."
     },
@@ -390,50 +390,50 @@
       "explanation": "With the top on the opponent side his raising threat is bigger and high-frequency small bets get countered; the equilibrium cuts frequency, polarizes with bigger sizings, and keeps both nuts and bluff-catchers in the checking range."
     },
     "t4hu-preflop-structure-q1": {
-      "question": "Facing an SB min-raise to 2BB, the required equity for the BB to call is:",
+      "question": "After SB min-raises to 2BB, the pot odds BB gets when calling are about:",
       "options": [
-        "20%",
+        "2:1",
+        "3:1",
+        "4:1",
+        "5:1"
+      ],
+      "explanation": "BB puts in 1BB more, making the total pot 4BB: risking 1BB to win 3BB net, pot odds are 3:1, which corresponds to a required equity of 1/4 = 25%."
+    },
+    "t4hu-preflop-structure-q2": {
+      "question": "When BB 3-bets to 7BB (6BB more on top of the 1BB already invested), the break-even fold rate is:",
+      "options": [
+        "57.1%",
+        "62.5%",
+        "66.7%",
+        "75%"
+      ],
+      "explanation": "BB's extra risk is 6BB and the pot is SB's 2BB + BB's own 1BB already invested = 3BB. f* = extra risk ÷ (extra risk + pot) = 6 ÷ 9 ≈ 66.7%."
+    },
+    "t4hu-preflop-structure-q3": {
+      "question": "Continuing from the previous question, SB's minimum defense frequency against the 3-bet is:",
+      "options": [
+        "62.5%",
+        "37.5%",
+        "50%",
+        "33.3%"
+      ],
+      "explanation": "BB's 3-bet has a break-even fold rate of 66.7%, so SB's minimum defense frequency is MDF = 1 − 66.7% = 33.3%."
+    },
+    "t4hu-preflop-structure-q4": {
+      "question": "Continuing (BB 3-bets to 7BB), after SB 4-bets to 15BB, the equity BB needs to call is:",
+      "options": [
         "25%",
+        "26.7%",
         "30%",
         "33.3%"
       ],
-      "explanation": "The BB puts in 1BB more and the pot after the call is 4BB, so required equity = 1 ÷ 4 = 25%."
-    },
-    "t4hu-preflop-structure-q2": {
-      "question": "When the BB 3-bets to 6BB (5BB more on top of the 1BB already posted), the break-even fold rate is:",
-      "options": [
-        "50%",
-        "57.1%",
-        "62.5%",
-        "66.7%"
-      ],
-      "explanation": "Alpha = risk ÷ (risk + reward) = 5 ÷ (5 + 3) = 62.5%: a pure BB bluff needs the SB to fold 62.5% of the time to break even."
-    },
-    "t4hu-preflop-structure-q3": {
-      "question": "Following the previous question, the SB minimum defense frequency against the 3-bet is:",
-      "options": [
-        "33.3%",
-        "37.5%",
-        "50%",
-        "62.5%"
-      ],
-      "explanation": "MDF = 1 − Alpha = 1 − 62.5% = 37.5%, so the SB continues with about 37.5% of the opening range."
-    },
-    "t4hu-preflop-structure-q4": {
-      "question": "After the SB 4-bets to 15BB, the BB required equity to call is:",
-      "options": [
-        "25%",
-        "30%",
-        "33.3%",
-        "37.5%"
-      ],
-      "explanation": "The BB puts in 9BB more (15 − 6) and the pot after the call is 15 + 15 = 30BB, so required equity = 9 ÷ 30 = 30%. That is higher than the 25% facing a 3-bet."
+      "explanation": "The pot is SB's 15BB + BB's 7BB already invested = 22BB. BB calls 8BB more, making the final pot 30BB, so required equity = 8 ÷ 30 ≈ 26.7%."
     },
     "t4hu-preflop-structure-q5": {
       "question": "Why must the BB 3-bet range be polarized?",
       "options": [
-        "Because every heads-up decision has only two answers",
         "Because middle hands realize more equity by calling, and only the value end plus blocker bluffs can stand a 4-bet",
+        "Because every heads-up decision has only two answers",
         "Because polarization makes the whole range tighter",
         "Because the solver outputs polarization by default"
       ],
@@ -443,8 +443,8 @@
       "question": "What is the main reason a hand like A5s appears in a heads-up 4-bet range?",
       "options": [
         "A5s has more absolute strength than KQo",
-        "The ace blocks the opponent AA/AK and the hand still has straight and backdoor potential when called",
         "A5s is more likely to flop trips",
+        "The ace blocks the opponent AA/AK and the hand still has straight and backdoor potential when called",
         "To fill up the suited combos"
       ],
       "explanation": "A 4-bet bluff wants hands that block the top of the opponent range and are not hopeless when called: the ace in A5s trims AA/AK, and straight and backdoor flush potential remain; a hand with only a blocker and no backup equity is half a tool."
@@ -453,9 +453,9 @@
       "question": "What is the structural reason for the SB to limp (complete 0.5) instead of min-raising everything?",
       "options": [
         "Limping saves chips, so it is always better",
-        "The limp keeps the widest range for the smallest price, hides strong hands inside the same range, and dilutes the BB raise targeting",
+        "The limp is the only action that cannot be 3-bet",
         "The limp guarantees postflop position",
-        "The limp is the only action that cannot be 3-bet"
+        "The limp keeps the widest range for the smallest price, hides strong hands inside the same range, and dilutes the BB raise targeting"
       ],
       "explanation": "Min-raising everything lets the range be pruned by repeated 3-bets; the limp keeps the widest range for 0.5 and the last postflop action, so the BB raise cannot target only the weak part — the cost is giving up the initiative."
     },

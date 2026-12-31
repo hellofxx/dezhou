@@ -147,9 +147,9 @@ describe('quantAudit L6HU：新增内容结构', () => {
     expect(p4!.relatedLessonId).toBe(LESSON_ID);
   });
 
-  it('variantContext：sb_ante + stackDepth 40 保持', () => {
+  it('variantContext：no_ante + stackDepth 40 保持', () => {
     const ctx = lessonOf(LESSON_ID).variantContext;
-    expect(ctx?.anteStructure).toBe('sb_ante');
+    expect(ctx?.anteStructure).toBe('no_ante');
     expect(ctx?.stackDepth).toBe(40);
   });
 });

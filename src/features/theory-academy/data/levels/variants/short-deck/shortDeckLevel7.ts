@@ -49,7 +49,7 @@ export const SHORT_DECK_LEVEL_7: TheoryLevelInfo = {
         {
           type: 'text',
           content:
-            '四类最常见的短牌玩家错误：(1) outs 算错——用满员桌 outs 表，同花听牌当 9 outs（实际短牌 5），会高估胜率；(2) 低估同花——以为葫芦 > 同花，用标准德州价值排序，会错判强弱；(3) 误判 AK——短牌"flip 反转"：AK 对 66-QQ 约五五开偏上、对 AA/KK 才明显落后，套用满员桌任一方向的记忆都会错判；(4) set mining 过松——用满员桌门槛，短牌三条价值低。识别后针对性剥削。',
+            '四类最常见的短牌玩家错误：(1) outs 算错——用满员桌 outs 表，同花听牌当 9 outs（实际短牌 5），会高估胜率；(2) 低估同花——以为葫芦 > 同花，用标准德州价值排序，会错判强弱；(3) 误判 AK——短牌"flip 反转"：AK 对 66-QQ 约五五开偏上、对 AA/KK 才明显落后，套用满员桌任一方向的记忆都会错判；(4) set mining 过松——中三条概率约 17.1% 虽更高，但三条只压顺子、会被葫芦/同花（以及更大的三条）反超，实现价值下降；沿用满员桌门槛继续跟注就是过松。识别后针对性剥削。',
         },
         {
           type: 'example',
@@ -64,7 +64,7 @@ export const SHORT_DECK_LEVEL_7: TheoryLevelInfo = {
         {
           type: 'example',
           content:
-            '实例三（误判 AK）：对手用满员桌记忆判断 AK（或以为 AK 对任何口袋对都占优、或按旧口径频繁弃牌），全下与防守频率都会偏离。剥削：你用 AA/KK 陷阱跟注——短牌 AA vs AK 约 70%、KK vs AK 约 65%-68%，他的 AK 全下对大对子严重落后。识别他对 AK 的错判，你的大对子跟注变 +EV。',
+            '实例三（误判 AK）：对手用满员桌记忆判断 AK（或以为 AK 对任何口袋对都占优、或按旧口径频繁弃牌），全下与防守频率都会偏离。剥削：你用 AA/KK 陷阱跟注——短牌 AA vs AK 约 81%-85%（AKs vs AA ≈ 18.6%、AKo ≈ 15%）、KK vs AK 约 54%-56%（KK 对 AKs ≈ 53.7%、对 AKo ≈ 56.4%），他的 AK 全下对大对子严重落后。识别他对 AK 的错判，你的大对子跟注变 +EV。',
         },
         {
           type: 'highlight',
@@ -117,25 +117,15 @@ export const SHORT_DECK_LEVEL_7: TheoryLevelInfo = {
         {
           id: 't7sd-mistakes-q4',
           question: '对手频繁全下 AK（误判其翻前价值），正确应对是：',
-          options: [
-            '弃牌',
-            '用 AA/KK 类大对子跟注，短牌 AK 对它们仍明显落后',
-            '用更差的非对子跟注',
-            '无脑反加',
-          ],
-          correctIndex: 1,
-          explanation: '短牌 AK 对 66-QQ 约五五开偏上，但 AA vs AK 约 70%、KK vs AK 约 65%-68%——误判 AK 的对手与大对子硬碰是严重落后。',
+          options: ['用 AA/KK 类大对子跟注，短牌 AK 对它们仍明显落后', '弃牌', '用更差的非对子跟注', '无脑反加'],
+          correctIndex: 0,
+          explanation: '短牌 AK 对 66-QQ 已接近五五开（AKs vs QQ ≈ 51.4%，对子越小 AK 越领先），但 AA vs AK 约 81%-85%、KK vs AK 约 54%-56%——误判 AK 的对手与大对子硬碰是严重落后。',
         },
         {
           id: 't7sd-mistakes-q5',
           question: '短牌剥削的基础是：',
-          options: [
-            '记住更多 GTO',
-            '识别对手的"标准德州惯性"认知偏差',
-            '更激进',
-            '运气',
-          ],
-          correctIndex: 1,
+          options: ['记住更多 GTO', '更激进', '识别对手的"标准德州惯性"认知偏差', '运气'],
+          correctIndex: 2,
           explanation: '识别对手的满员桌惯性偏差（outs/牌型/起手牌）比记住更多 GTO 更重要，是剥削前提。',
         },
       ],
@@ -197,38 +187,23 @@ export const SHORT_DECK_LEVEL_7: TheoryLevelInfo = {
         {
           id: 't7sd-adjustment-q1',
           question: '从 NLHE 到短牌最关键的思想转换是：',
-          options: [
-            '完全照搬标准德州',
-            '牌型重排、outs 重算、起手重估、波动更保守',
-            '只改下注尺度',
-            '没有转换',
-          ],
-          correctIndex: 1,
+          options: ['牌型重排、outs 重算、起手重估、波动更保守', '完全照搬标准德州', '只改下注尺度', '没有转换'],
+          correctIndex: 0,
           explanation: '短牌需完成牌型（同花>葫芦）、outs（36 张）、起手（对子>AK）、波动（更保守）的全面转换。',
         },
         {
           id: 't7sd-adjustment-q2',
           question: '短牌追同花（5 outs）的正确理解是：',
-          options: [
-            'outs 少就弃',
-            'outs 少但成牌是坚果，看隐含赔率',
-            '同花不值钱',
-            '无脑追',
-          ],
-          correctIndex: 1,
+          options: ['outs 少就弃', '同花不值钱', 'outs 少但成牌是坚果，看隐含赔率', '无脑追'],
+          correctIndex: 2,
           explanation: '短牌同花 outs 少（5 个）但成牌是坚果（beats 葫芦），隐含赔率极佳，看隐含赔率而非只看 outs 数。',
         },
         {
           id: 't7sd-adjustment-q3',
           question: '短牌中 AK 面对口袋对全下的正确判断是：',
-          options: [
-            'AK 领先',
-            '对中小对子约五五开偏上，对 AA/KK 明显落后，看范围与底池赔率决定',
-            'AK 完胜',
-            '必输',
-          ],
-          correctIndex: 1,
-          explanation: '短牌 AK 对 66-QQ 约五五开偏上（精确枚举 AKs vs QQ ≈ 53.7%）、对 AA/KK 约 28%-35% 落后——按对手范围与底池赔率决定。',
+          options: ['AK 领先', '必输', 'AK 完胜', '对中小对子已接近五五开（对子越小越领先），对 AA/KK 明显落后（KK 约 46.3%/43.6%、AA 约 18.6%/15%），看范围与底池赔率决定'],
+          correctIndex: 3,
+          explanation: '短牌 AK 对 66-QQ 已接近五五开（精确枚举 AKs vs QQ ≈ 51.4%、AKo ≈ 48.6%，对子越小 AK 越领先）、对 AA/KK 明显落后（AKs/AKo：对 KK ≈ 46.3%/43.6%、对 AA ≈ 18.6%/15%）——按对手范围与底池赔率决定。',
         },
         {
           id: 't7sd-adjustment-q4',
@@ -245,13 +220,8 @@ export const SHORT_DECK_LEVEL_7: TheoryLevelInfo = {
         {
           id: 't7sd-adjustment-q5',
           question: '短牌高手的标志是：',
-          options: [
-            '记住所有规则',
-            '时刻提醒自己在短牌，每手牌重新评估',
-            '用满员桌记忆',
-            '更激进',
-          ],
-          correctIndex: 1,
+          options: ['时刻提醒自己在短牌，每手牌重新评估', '记住所有规则', '用满员桌记忆', '更激进'],
+          correctIndex: 0,
           explanation: '短牌高手的标志是时刻提醒自己在短牌，每手牌按短牌规则重新评估，而非用满员桌记忆。',
         },
       ],
@@ -277,7 +247,7 @@ export const SHORT_DECK_LEVEL_7: TheoryLevelInfo = {
         {
           type: 'text',
           content:
-            '标准主线『统计指标体系：VPIP / PFR / AF / WTSD』给出了指标定义与人群分档。这些定义在短牌一个字都不必改，真正要重设的是两件事：基线数值落在哪一档，以及读出这个数究竟需要多少手。把标准局的分档表整张贴到短牌上，是转牌制选手最常见的自欺。',
+            '标准主线『统计指标体系：VPIP / PFR / AF / WTSD / 3-bet%（用五个数字给对手拍 X 光片）』给出了指标定义与人群分档。这些定义在短牌一个字都不必改，真正要重设的是两件事：基线数值落在哪一档，以及读出这个数究竟需要多少手。把标准局的分档表整张贴到短牌上，是转牌制选手最常见的自欺。',
         },
         {
           type: 'formula',
@@ -341,20 +311,15 @@ export const SHORT_DECK_LEVEL_7: TheoryLevelInfo = {
         {
           id: 't7sd-hud-q1',
           question: '短牌与标准局相比，VPIP / AF 的计算公式：',
-          options: [
-            '两者完全不同，需要重新定义',
-            '定义不变，变的是基线位置与所需样本',
-            'VPIP 要按每花色 9 张重新归一',
-            'AF 在短牌没有意义',
-          ],
-          correctIndex: 1,
+          options: ['两者完全不同，需要重新定义', 'VPIP 要按每花色 9 张重新归一', '定义不变，变的是基线位置与所需样本', 'AF 在短牌没有意义'],
+          correctIndex: 2,
           explanation: 'VPIP 与 AF 的式子不含牌堆参数；短牌要重设的是基线落在哪一档，以及读出它需要多少手。',
         },
         {
           id: 't7sd-hud-q2',
           question: '某对手 100 手时 VPIP 读数 30%，其 95% 可信区间的半宽约为：',
-          options: ['±3 个点', '±5 个点', '±9 个点', '±13 个点'],
-          correctIndex: 2,
+          options: ['±3 个点', '±5 个点', '±13 个点', '±9 个点'],
+          correctIndex: 3,
           explanation: 'SE = √(0.3×0.7÷100) = 4.58 个点，±1.96×SE ≈ ±9.0 个点，真值大致在 21%–39%。',
         },
         {

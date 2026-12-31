@@ -134,10 +134,10 @@ describe('quantAudit L7HU：结构与门禁字段', () => {
     }
   });
 
-  it('变体上下文保留 dealerButtonPosition 与 sb_ante/100BB', () => {
+  it('变体上下文保留 dealerButtonPosition 与 no_ante/100BB', () => {
     const context = lesson().variantContext;
     expect(lesson().variant).toBe('heads-up');
-    expect(context?.anteStructure).toBe('sb_ante');
+    expect(context?.anteStructure).toBe('no_ante');
     expect(context?.stackDepth).toBe(100);
     expect(context?.dealerButtonPosition).toBe('HU_SB');
   });

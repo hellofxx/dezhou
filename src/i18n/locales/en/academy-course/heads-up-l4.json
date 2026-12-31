@@ -31,19 +31,19 @@
       "Heads-up EV in three lines:\nCalling line = call / pot after the call, and the denominator must include your own dead money (min-raise: 1 / 4 = 25%)\nSize sets the threshold: half pot 25%, 1/3 pot 20%, pot-sized 33.3% — memorise the three tiers\nA positional value of 0.5-1BB per hand is a long-run expectation that belongs to the side holding position, not a per-hand guarantee"
     ],
     "l4hu-gto-basics": [
-      "Heads-Up: The Purest Setting for Equilibrium Play",
-      "Heads-up poker (ignoring rake) is a pure two-player zero-sum game, so the Nash equilibrium guarantee of being unexploitable holds exactly. That means a GTO strategy exists: however the opponent plays, your long-run expectation does not drop below the game value. Compared with full-ring, heads-up GTO ranges are extremely wide (SB opens about 80%, BB defends 60%+), and equilibrium implies very high betting frequency and bluff density — GTO is not \"playing tight\", it is \"keeping everything at a ratio the opponent cannot counter\".",
-      "GTO is a bulletproof vest, not a weapon: it guarantees you are not exploited, but it does not promise maximum profit. Against leaky opponents, targeted exploitation earns more — at the cost of opening your own leaks. Strong heads-up players switch between wearing the vest and drawing the knife.",
-      "Frequency Benchmarks: Value-to-Bluff Ratio and MDF",
-      "Equilibrium value-to-bluff ratio for a pot-sized river bet (pot P, bet P):\nbluff share f = b/(1+2b) = 1/(1+2) = 1/3\nso value:bluff = 2:1.\n\nHalf pot (b=0.5): f = 0.5/2 = 25%, value:bluff = 3:1.\nTwo times pot (b=2): f = 2/(1+4) = 40%, value:bluff = 3:2.\n\nMDF (minimum defence frequency) = 1/(1+b):\n1/3 pot -> 75%; half pot -> 67%; pot-sized -> 50%; two times pot -> 33%.\n\nHeads-up the BB defends 60%+, far above the MDF floor (about 33%-38%), because acting last preflop and the dead money already in make calling +EV on its own.",
-      "How heads-up GTO differs from full-ring frequencies: in full-ring most seats can only play tight and equilibrium betting frequency is low; heads-up the ranges are wide, betting frequency is high and bluff density is large. Solvers output plenty of aggressive betting and polarized ranges heads-up. Understanding these benchmarks is the precondition for spotting when the opponent leaves equilibrium.",
-      "Example: heads-up SB against BB, the solver tells you the SB opens about 80% of hands and the BB defends about 60%+, with the out-of-position BB checking at a high frequency and the in-position SB betting at a high frequency postflop. These frequencies look loose but are all part of equilibrium — if either side deviates (say the SB only opens 50%), the other can exploit it by widening its defence or raising its steal frequency.",
-      "Example 2 (positional symmetry): every heads-up hand swaps SB and BB, so position is not fixed — the SB opens preflop and only acts last once the flop arrives, while the BB is the mirror image. A GTO equilibrium contains strategies for both positional directions, so positional symmetry means you must be able to play both seats and cannot carry over the full-ring idea of a fixed seat.",
-      "Counterintuitive point: \"GTO means playing tight\" is the biggest misreading. Heads-up GTO is full of high-frequency betting, overbet shoves and thin value — it only keeps them at ratios the opponent cannot counter. When studying solvers, do not memorise frequencies; ask three whys: why this size on this board? why does this hand enter the betting range? why did the frequency change on the turn?",
-      "Theory support: unexploitability, game value and the idea that \"GTO is not the most profitable\" are covered in Theory Academy T5 \"Core Ideas of GTO\" — this lesson's frequency benchmarks are the practical version of that chapter's \"equilibrium only guarantees the floor\".",
-      "Theory support: mixed strategies, the indifference principle and the critical-frequency maths behind MDF and Alpha are covered in Theory Academy T5 \"Frequency Balance\" — value:bluff 2:1 and MDF 50% are two faces of the same equation.",
-      "Heads-up GTO study path: first use a solver to understand the shape of equilibrium (why it plays this way), then use node locking to study how to harvest the opponent's common leaks, and finally verify in play. The baseline keeps you un-exploitable; deviations supply the profit margin.",
-      "Heads-up GTO in three lines:\nEquilibrium guarantees the floor of not being exploited, not the ceiling of maximum profit\nBenchmarks are recomputable: value:bluff 2:1 pot-sized, 3:1 half pot, 3:2 two times pot; MDF = 1/(1+b) (1/3 pot 75%, half pot 67%, pot-sized 50%, two times pot 33%)\nThe BB closes the preflop action and its dead money makes calling cheap, which is why it can defend above the MDF floor"
+      "Exercise 1: Bring Equilibrium Concepts to the Heads-Up Table",
+      "Start from the conclusion of Theory Chapter T5 \"GTO Core Ideas\": heads-up (ignoring rake) is a two-player zero-sum game, and equilibrium guarantees your long-run expectation is no lower than the game value, but equilibrium does not mean winning the most. This lesson turns it into a table exercise: pick a 100BB heads-up match and record SB open rate and BB defend rate over 30 hands each — for example, you observe SB opening 55% (below the equilibrium ~80%) and BB defending 40% (below 60%+). Write two actionable conclusions: (1) as BB you can fold more marginal hands against his opens because his range is stronger; (2) as SB you can raise your steal open frequency slightly because his BB defense is too low.",
+      "Exercise output: one equilibrium baseline + one opponent deviation + one deviation direction. The baseline points back to Theory T5 \"GTO Core Ideas\"; check the deviation size with this lesson's Exercise 3 hands and frequency formulas.",
+      "Exercise 2: Recompute Frequencies with Heads-Up Boards",
+      "Recomputation template (formulas and derivations are in the MDF / Alpha formula block of Theory Chapter T5 \"Frequency Balance\"; here we only plug in exercise numbers):\n\n(1) Note the board: flop pot 2BB, BB checks first to act, SB bets 1BB (half pot, b = 0.5)\n(2) BB MDF = 1/(1+b) = 1/1.5 ≈ 67%\n(3) SB pure-bluff break-even fold rate Alpha = 1 − MDF ≈ 33%\n(4) River recomputation: pot 10BB, SB bets 10BB (pot) → BB must defend 50%, SB bluff share f = b/(1+2b) = 1/3, value:bluff = 2:1\n\nExercise: log your last 10 BB-vs-SB-C-Bet hands as fold/call/raise, compute your actual continue frequency, and compare with the two MDF rows above.",
+      "Exercise steps: (1) Open Example 2 \"minimal necessary deviation\" in Theory Chapter T5 \"GTO Core Ideas\" and note the observed 25% fold rate; (2) compare with the current 67% / 50% MDF to judge whether the opponent overfolds; (3) write the action you will use next session — e.g. which combos overbet-bluff on the river and which check instead; (4) execute only this adjustment in your next session, record 30 hands, then decide whether to keep it.",
+      "Hand: flop pot 4BB, you are BB with Q♣T♣ on Q♥7♠3♦, SB bets 2BB (half pot). MDF = 67%, so you must continue with about 67% of your current range: top pair and good kickers call, Qx with backdoor flush draws mix in raises, pure air folds (~33%). If you actually continue only 45%, the EV of any two cards as a bluff is 0.55×4 − 0.45×2 = +1.3BB. Exercise: put this hand into one of call / raise / fold, and note that raising also counts as continuing.",
+      "Hand 2 (positional symmetry exercise): every heads-up hand swaps SB/BB, so the same \"BB facing SB min-raise\" node comes up every two hands. Exercise: write your SB open rate and your BB fold-to-3-bet rate side by side (e.g. SB opens 75%, folds to 3-bet 55%), and write down your deviation direction as SB and as BB; position is not a fixed identity but a role that rotates every hand.",
+      "Exercise 3: Translate frequency numbers into table actions. Don't recompute every hand; for recurring fixed nodes (BB facing SB 2BB open, SB c-betting K-high boards) write a small \"size — MDF — continue range\" card. Deviations happen at the node level, not on single results.",
+      "Theory Academy T5 \"GTO Core Ideas\": the three steps of Exercise 1 — equilibrium baseline / opponent deviation / deviation direction — and their theoretical basis (game value, unexploitability, and \"GTO is a bulletproof vest, not a weapon\") are all in that chapter; read it first, then practise with this lesson's hands.",
+      "Theory Academy T5 \"Frequency Balance\": the MDF, Alpha and river bluff-share formulas and derivations used in Exercise 2 are in that chapter; this lesson only plugs the numbers into heads-up boards and reviews them.",
+      "Heads-up GTO practice checklist: (1) pick 5 SB opens each day and record BB defend/fold rates; (2) pick 5 BB spots facing an SB 2BB open and record how you split your continue range into calls and 3-bets; (3) check with the formulas in Theory Chapter T5 \"Frequency Balance\" rather than memory; (4) each week revisit the deviation discipline in t5hu-gto-he and pull back any excessive deviations.",
+      "Lesson wrap-up: first build the baseline action from theory t5hu-gto-he, then recompute with the frequency formulas in t5hu-frequency, and finally verify against the three hands (MDF gap, positional symmetry, bluff ratio). Being able to recompute numbers matters, but being able to split your continue range into calls and raises at the table matters more."
     ],
     "l4hu-counter-strategies": [
       "Spotting Deviations: The Prerequisite for Counter-Strategy",
@@ -64,14 +64,14 @@
   },
   "lessonQuiz": {
     "l4hu-bn-opening-q1": {
-      "question": "The HU button (SB) opening frequency range is about:",
+      "question": "Heads-up 100BB, you see Q♣8♣ in SB. Under an ~80% opening range, the most reasonable default with Q8s is:",
       "options": [
-        "About 30%",
-        "About 50%",
-        "About 80%-100%",
-        "About 10%"
+        "Fold",
+        "Shove all-in",
+        "Open (min-raise): it is inside the ~80% participation range, then adapt postflop",
+        "Limp every time"
       ],
-      "explanation": "The HU SB opens about 80%-100%, folding only a few completely junk hands — completing 0.5 sees a 1.5BB pot, and postflop the SB has the final word."
+      "explanation": "Q8s has suited and high-card equity, enough to be in SB's default ~80% opening range against a wide range; being in range does not mean continuing on every street, so decide postflop based on board and equity."
     },
     "l4hu-bn-opening-q2": {
       "question": "Why does the HU button open mainly with min-raise (2BB)?",
@@ -97,37 +97,37 @@
       "question": "The correct understanding of the HU button \"opening about 80%\" is:",
       "options": [
         "Take 80% of hands to showdown",
-        "Participate in about 80%, but many hands let go in time by postflop board fit",
         "Only play the top 80% strong hands",
+        "Participate in about 80%, but many hands let go in time by postflop board fit",
         "Always raise after opening"
       ],
       "explanation": "Opening wide means \"participate a lot, invest little\" — letting go in time by postflop board fit is the mature play."
     },
     "l4hu-bn-opening-q5": {
-      "question": "Facing a frequent 3-bettor (the BB), how should the button adjust its opening?",
+      "question": "BB's 3-bet rate is 25%. With Q♣8♣ in SB, the most reasonable adjustment is:",
       "options": [
-        "Keeping 80% unchanged",
-        "Narrowing the range, reducing marginal hands that only fold after a 3-bet",
-        "Opening to 100%",
-        "Stopping opening entirely"
+        "Open as usual; Q8s stays in range",
+        "Shove all-in",
+        "Widen to a 100% opening range",
+        "Tighten the opening range: reduce opens with marginal hands like Q8s that can only fold to a 3-bet, or switch to limp/fold"
       ],
-      "explanation": "High 3-bet frequency erodes steal EV and marginal hands only fold after a 3-bet. Narrowing is correct; stopping entirely overreacts."
+      "explanation": "Against frequent 3-bets, marginal hands that must fold to a 3-bet lose open EV; reduce opening them and keep hands that can call or 4-bet."
     },
     "l4hu-bn-opening-q6": {
-      "question": "You (SB) size the open up from a 2BB min-raise to 2.5BB. The break-even fold rate for the pure steal becomes:",
+      "question": "SB increases the open size from 2BB to 3.5BB. The break-even fold rate for a pure steal becomes:",
       "options": [
-        "about 57.1%",
-        "still 50%",
-        "about 62.5%",
-        "about 40%"
+        "66.7%",
+        "57.1%",
+        "62.5%",
+        "50%"
       ],
-      "explanation": "With the bigger size the SB adds 2BB, so break-even f = 2 / (1.5 + 2) = 2 / 3.5 = about 57.1%. 50% is the min-raise figure (1.5 / 3); 62.5% is the 3BB threshold (2.5 / 4)."
+      "explanation": "SB has already posted the 0.5BB small blind, so raising to 3.5BB means putting in 3BB more to win a 1.5BB pot: f* = 3 ÷ (3+1.5) = 66.7%."
     },
     "l4hu-bn-opening-q7": {
       "question": "The break-even fold rate for a pure steal when you open to 3BB is:",
       "options": [
-        "62.5%",
         "50%",
+        "62.5%",
         "57.1%",
         "75%"
       ],
@@ -136,9 +136,9 @@
     "l4hu-bn-opening-q8": {
       "question": "The BB only folds 35% against a min-raise. The EV of the pure steal is:",
       "options": [
-        "-0.45BB",
-        "+0.15BB",
         "0BB",
+        "+0.15BB",
+        "-0.45BB",
         "-0.15BB"
       ],
       "explanation": "With folding as the baseline: EV = f x 1.5 - (1-f) x 1.5 = 0.35 x 1.5 - 0.65 x 1.5 = 0.525 - 0.975 = -0.45BB. +0.15BB is the result at a 55% fold rate and 0BB is the 50% break-even point."
@@ -147,9 +147,9 @@
       "question": "The heads-up button still opens roughly 80%-100% of hands. The fundamental reason is:",
       "options": [
         "you get dealt better cards",
-        "only one opponent and acting last postflop amplify both the marginal-hand equity and the positional edge",
+        "the opponent will never 3-bet",
         "the rules let the button open more often",
-        "the opponent will never 3-bet"
+        "only one opponent and acting last postflop amplify both the marginal-hand equity and the positional edge"
       ],
       "explanation": "Range width comes from two things: only one opponent (no multiway dilution) and acting last postflop (positional edge). Luck and rules are not reasons, and whether the opponent 3-bets only shifts the frequency, not the source of the width."
     },
@@ -157,9 +157,9 @@
       "question": "The opponent fold rate sits exactly on the break-even point. The correct reading is:",
       "options": [
         "opening must lose money",
-        "the pure-steal segment has zero expectation, so the whole value of opening comes postflop",
+        "you should size up to chase the opponent away",
         "you should narrow the range to 10%",
-        "you should size up to chase the opponent away"
+        "the pure-steal segment has zero expectation, so the whole value of opening comes postflop"
       ],
       "explanation": "The break-even point means the steal segment is 0.5 x 1.5 - 0.5 x 1.5 = 0, so all the gain or loss from opening comes from postflop equity and position — which is why the range can stay wide but postflop discipline is mandatory."
     },
@@ -167,27 +167,27 @@
       "question": "The main difference between HU and full-ring EV calculation is:",
       "options": [
         "Completely different formulas",
-        "No multiway dilution, high dead-money share, wide opponent range — the EV numbers are amplified",
         "HU has no EV",
+        "No multiway dilution, high dead-money share, wide opponent range — the EV numbers are amplified",
         "HU EV is smaller"
       ],
       "explanation": "The EV formula is unchanged, but HU two-player pots have no dilution, the SB's dead money share is high, and the opponent's range is wide — turning more marginal calls +EV and amplifying the meaning."
     },
     "l4hu-ev-adjustments-q2": {
-      "question": "SB min-raises to 2BB (the BB already has 1BB in); the BB still has to call 1BB. Required equity is about:",
+      "question": "When calculating the EV of a current decision heads-up, how should SB's 0.5BB small blind already invested be treated?",
       "options": [
-        "33.3%",
-        "25%",
-        "40%",
-        "50%"
+        "As extra risk of the current decision, counted as a cost",
+        "As a sunk cost, excluded from the incremental cost of the current decision",
+        "Deducted from the pot before computing odds",
+        "Added to the opponent's risk"
       ],
-      "explanation": "Required equity = call ÷ (current pot + opponent's bet + your call) = 1 ÷ (1.5 + 1.5 + 1) = 1 ÷ 4 = 25%. The denominator must include the BB's own 1BB already in the pot (1/(2+1) ≈ 33.3% is exactly the value you get by omitting it). HU's dead-money share is high — cheaper than the full-ring BTN call at 40%."
+      "explanation": "Decisions compare incremental gain and risk from now on; the 0.5BB small blind already in the pot cannot be recovered either way, so it is a sunk cost that only affects pot size, not the cost of later actions."
     },
     "l4hu-ev-adjustments-q3": {
       "question": "The root reason the HU BB defends 60%+ is:",
       "options": [
-        "The BB has better cards",
         "The call bar is low vs the SB's wide range, and the BB's preflop final say adds information",
+        "The BB has better cards",
         "The BB must defend",
         "Rules require it"
       ],
@@ -197,21 +197,21 @@
       "question": "HU draw calls (like double-gutshots) rely on implied odds because:",
       "options": [
         "HU pots are bigger",
-        "The opponent's range is wide with high payment willingness — winning more when the draw hits",
         "Draw equity is higher",
+        "The opponent's range is wide with high payment willingness — winning more when the draw hits",
         "There are no implied odds"
       ],
       "explanation": "The HU opponent's range is wide with high payment willingness, so you win more when the draw hits (good implied odds), compensating for the single-street equity shortfall."
     },
     "l4hu-ev-adjustments-q5": {
-      "question": "HU positional value of about 0.5-1BB/hand means:",
+      "question": "You play 100 consecutive hands in SB (the button) in a 100BB heads-up game. Using a positional value of 0.5-1BB per hand, the positional edge over those 100 hands is about:",
       "options": [
-        "The BB wins 1BB more every flop",
-        "Over the long run the SB earns 0.5-1BB more expected value per hand than the BB",
-        "Preflop positional value",
-        "Only true in tournaments"
+        "5-10BB",
+        "500-1000BB",
+        "0.5-1BB",
+        "50-100BB"
       ],
-      "explanation": "Positional value is a long-run expectation gap: the SB acts last postflop holding IP, averaging 0.5-1BB extra per hand — a statistical expectation, not a per-hand guarantee."
+      "explanation": "0.5-1BB/hand × 100 hands = 50-100BB of long-run expected edge; this is a statistical positional edge, not a guarantee of winning every hand."
     },
     "l4hu-ev-adjustments-q6": {
       "question": "The flop pot is 6BB and the SB bets 2BB (1/3 pot). The BB required equity to call is about:",
@@ -226,8 +226,8 @@
     "l4hu-ev-adjustments-q7": {
       "question": "The pot is 4BB and the SB bets 2BB (half pot). The BB required equity to call is about:",
       "options": [
-        "25%",
         "20%",
+        "25%",
         "33.3%",
         "40%"
       ],
@@ -236,72 +236,72 @@
     "l4hu-ev-adjustments-q8": {
       "question": "Facing a half-pot bet (P=4, B=2) you estimate 30% equity. Using EV(call) = E x (P+B) - (1-E) x B, the call EV is:",
       "options": [
-        "+0.4BB",
-        "-1.4BB",
         "+1.8BB",
+        "-1.4BB",
+        "+0.4BB",
         "+1.4BB"
       ],
       "explanation": "EV = 0.30 x (4+2) - 0.70 x 2 = 1.8 - 1.4 = +0.4BB. +1.8BB counts only the winning half and forgets the cost of calling; -1.4BB counts only the cost."
     },
     "l4hu-ev-adjustments-q9": {
-      "question": "Heads-up draws lean on implied odds more often than in full-ring. The fundamental reason is:",
+      "question": "Heads-up, in which situation is implied odds most often overestimated?",
       "options": [
-        "heads-up pots are bigger",
-        "the opponent range is wide and willing to pay, so more chips come after you hit",
-        "draws complete more often heads-up",
-        "heads-up needs no pot odds"
+        "The opponent has a wide range and is a calling station who pays off",
+        "You are in position postflop",
+        "The pot odds are already good",
+        "The opponent is tight-weak and folds unimproved, so you win nothing extra when you hit"
       ],
-      "explanation": "Completion odds do not depend on the number of opponents (a flush draw is still about 35% across two streets); what differs is how many more chips you win after hitting against a wide range — implied odds fill the single-street equity gap."
+      "explanation": "Implied odds depend on winning extra chips after hitting; a tight-weak opponent folds when unimproved, so you collect no extra payment when you hit, and implied odds are overestimated."
     },
     "l4hu-ev-adjustments-q10": {
-      "question": "The statement \"position is worth about 0.5-1BB per hand to the SB\" means:",
+      "question": "What is the estimate \"SB positional value 0.5-1BB/hand\" best used for?",
       "options": [
-        "the SB is guaranteed 1BB more every hand",
-        "over the long run, acting last postflop lifts the SB expectation 0.5-1BB per hand above the BB",
-        "this is the preflop opening profit",
-        "the number only holds in tournaments"
+        "Guaranteeing a 1BB win on every SB hand",
+        "Replacing preflop range charts",
+        "Only computing pot odds for a single hand",
+        "Estimating positional edge when table-selecting, changing seats and evaluating long-run strategy"
       ],
-      "explanation": "Positional value is a long-run expectation difference, not a per-hand guarantee: it measures the average effect of acting last postflop in turning the same cards into more chips, and it holds in both cash games and tournaments."
+      "explanation": "Positional value is a long-run statistical expectation difference, not a per-hand guarantee; it is useful for estimating the long-run edge from table selection and position, but cannot replace pot-odds and EV calculations in a specific hand."
     },
     "l4hu-gto-basics-q1": {
-      "question": "The applicability of the Nash \"unexploitable\" guarantee in HU:",
+      "question": "Your heads-up strategy has been studied by an opponent who always picks the best counter. If your strategy is a Nash equilibrium strategy, the result after they counter is closest to:",
       "options": [
-        "Not applicable",
-        "Strictly holds (HU is a pure two-player zero-sum game)",
-        "Only preflop",
-        "Only in tournaments"
+        "You necessarily lose",
+        "You can still guarantee expectation no lower than the game value",
+        "You win every hand",
+        "It is entirely luck"
       ],
-      "explanation": "HU (ignoring rake) is a pure two-player zero-sum game, where the Nash unexploitable guarantee strictly holds. Multiway pots weaken under coalition effects."
+      "explanation": "Equilibrium is the minimax solution of a two-player zero-sum game: no matter how the opponent counters, your expectation will not fall below the game value; but that does not mean winning the most—exploiting leaks raises the ceiling."
     },
     "l4hu-gto-basics-q2": {
-      "question": "The equilibrium value:bluff ratio for a river full-pot bet is about:",
+      "question": "River pot is 10BB and you bet 5BB (half pot) with a polarized range. In equilibrium, the value-combo to bluff-combo ratio should be about:",
       "options": [
         "1:1",
         "2:1",
         "3:1",
         "4:1"
       ],
-      "explanation": "Bluff share f = 1/(1+2) = 1/3, so 2/3 value and 1/3 bluffs, value:bluff = 2:1. Exactly equals the opponent's required call equity of 33%."
+      "explanation": "The equilibrium bluff share for a half-pot bet = b/(1+2b) = 0.5/2 = 25%, so value:bluff = 3:1; only a full-pot bet gives 2:1."
     },
     "l4hu-gto-basics-q3": {
-      "question": "The main difference between HU GTO and full-ring GTO is:",
+      "question": "You copy your tight 6-max strategy straight into heads-up and only open 20% of hands. How will the opponent most directly exploit this?",
       "options": [
-        "HU GTO is tighter",
-        "HU ranges are extremely wide with high betting frequencies and bluff density",
-        "They're identical",
-        "HU has no GTO"
+        "Tighten up too and only play strong hands",
+        "Call and never raise",
+        "Fold every hand",
+        "Steal and 3-bet frequently, making you bleed chips in the blind battle"
       ],
-      "explanation": "HU ranges are wide (SB 80%, BB 60%+), so equilibrium comes with high betting frequencies and polarized ranges — not \"playing tight\"."
+      "explanation": "Heads-up SB equilibrium opens about 80%; opening only 20% means surrendering 0.5BB small blind on the other 80%, so the opponent can steal frequently and your blind cost is amplified."
     },
     "l4hu-gto-basics-q4": {
-      "question": "Why does the HU BB defend 60%+, far above the MDF floor (about 33%-38%)?",
+      "question": "When SB opens to 2BB, BB's MDF is about 50%; if SB opens to 3BB (2.5BB extra risk), BB's minimum MDF drops to about 37.5%. The reason is:",
       "options": [
-        "The BB has better cards every hand",
-        "The BB has the final say preflop, and its 1BB of dead money makes calling cheap",
-        "The BB must defend",
-        "The MDF formula doesn't apply preflop"
+        "The larger SB's open, the higher the extra risk, so BB needs to defend a smaller fraction",
+        "BB's cards get worse",
+        "The pot gets smaller",
+        "MDF is independent of bet size"
       ],
-      "explanation": "MDF only guarantees \"stopping pure-bluff auto-profit\"; the BB's positive call EV comes from having the final say preflop plus its dead-money odds, so it can defend above the floor and still profit. The over-100% equity-realization bonus belongs to the position-holding SB."
+      "explanation": "Under the incremental-risk model, the larger the extra risk R, the higher the fold rate SB needs to steal profitably: f* = R/(R+1.5), and BB's MDF = 1.5/(1.5+R) falls: 50% at 2BB, down to 1.5/4 = 37.5% at 3BB."
     },
     "l4hu-gto-basics-q5": {
       "question": "HU \"positional symmetry\" means:",
@@ -314,24 +314,24 @@
       "explanation": "In HU the two sides swap SB/BB every hand — the order flips (the SB opens first preflop and acts last postflop; the BB is the reverse); the GTO equilibrium includes positional strategies in both directions."
     },
     "l4hu-gto-basics-q6": {
-      "question": "Against a half-pot bet, the opponent minimum defence frequency (MDF) is:",
+      "question": "Against a 3/4-pot bet (b = 0.75), the defender's minimum defense frequency (MDF) is about:",
       "options": [
-        "66.7%",
-        "75%",
         "50%",
-        "33.3%"
+        "66.7%",
+        "57.1%",
+        "42.9%"
       ],
-      "explanation": "MDF = 1 / (1 + b) = 1 / 1.5 = about 66.7%. 75% is the 1/3-pot figure (1 / (1 + 1/3)) and 50% is the pot-sized figure."
+      "explanation": "MDF = 1/(1+b) = 1/(1+0.75) = 1/1.75 ≈ 57.1%. The larger the bet size, the lower the fraction you need to defend."
     },
     "l4hu-gto-basics-q7": {
-      "question": "The equilibrium bluff share for a half-pot bet is:",
+      "question": "In equilibrium, if you increase your bet size from half pot to full pot, how do the opponent's MDF and your equilibrium value:bluff ratio change?",
       "options": [
-        "25%",
-        "33.3%",
-        "20%",
-        "40%"
+        "MDF falls; value:bluff ratio rises",
+        "MDF rises; value:bluff ratio rises",
+        "Both stay unchanged",
+        "MDF falls; value:bluff ratio falls (bluff share rises)"
       ],
-      "explanation": "f = b / (1 + 2b) = 0.5 / 2 = 25%, so value:bluff = 3:1. 33.3% is the pot-sized figure (1 / 3) and 40% is the two-times-pot figure (2 / 5)."
+      "explanation": "MDF = 1/(1+b) falls with size (half pot 67% → full pot 50%); equilibrium bluff share b/(1+2b) rises (25% → 1/3), so value:bluff drops from 3:1 to 2:1."
     },
     "l4hu-gto-basics-q8": {
       "question": "For a two-times-pot shove (b = 2), MDF and the equilibrium bluff share are:",
@@ -344,114 +344,114 @@
       "explanation": "MDF = 1 / (1 + 2) = 33.3%; bluff share = 2 / (1 + 4) = 40%. The two numbers are not equal: MDF says how much the opponent must defend, bluff share says how much air you carry yourself."
     },
     "l4hu-gto-basics-q9": {
-      "question": "What positional symmetry actually demands from a learner is:",
+      "question": "Against a half-pot bet your MDF is about 66.7%. What is the most reasonable composition of the actual defending range?",
       "options": [
-        "only drill the button opening",
-        "every hand swaps the blinds, so both positional directions must be trained to equilibrium",
-        "position does not matter heads-up",
-        "only drill the big blind defence"
+        "Fill the whole 66.7% with calls",
+        "About 66.7% total, split between calls and raises based on board and ranges",
+        "Call only with top pair or better",
+        "Raise everything"
       ],
-      "explanation": "Every heads-up hand swaps the blinds, so position reverses and half your hands are in position while half are out of position; training one direction only leaves the other half permanently exploitable."
+      "explanation": "MDF constrains total defense (calls + raises); raises count as defense and let you mix strong hands with bluffs to protect the calling range, with the split depending on board and both ranges."
     },
     "l4hu-gto-basics-q10": {
-      "question": "Calling GTO a bulletproof vest means:",
+      "question": "The opponent shoves all-in on the river with any two cards every hand. You stick strictly to your GTO baseline calling range with no deviation. The most accurate long-run assessment is:",
       "options": [
-        "GTO promises the highest profit",
-        "GTO secures the floor of not being exploited; exploitation is what raises the ceiling",
-        "GTO only works in multiway pots",
-        "GTO equals playing tight"
+        "You guarantee an unexploitable floor but give up exploiting an obvious leak",
+        "You will be exploited",
+        "Your return is necessarily the highest",
+        "Your return equals that of targeted exploitation"
       ],
-      "explanation": "Equilibrium secures the floor of \"you do not lose however the opponent plays\"; the profit ceiling comes from exploiting leaks, at the cost of opening your own. The two are a division of labour, not substitutes."
+      "explanation": "The GTO baseline guarantees an unexploitable floor; against an obvious every-hand shove leak, targeted adjustment (widening the calling range) raises the ceiling, while rigidly staying on baseline avoids losing but earns less."
     },
     "l4hu-counter-strategies-q1": {
-      "question": "The correct basis for identifying a HU opponent's deviation is:",
+      "question": "You record that the opponent folded 44 times in 80 chances facing a C-bet. The opponent's fold rate to C-bets in this sample is about:",
       "options": [
-        "Single-hand impressions",
-        "50-100 hand frequency statistics",
-        "Opponent's appearance",
-        "Random guessing"
+        "45%",
+        "50%",
+        "55%",
+        "60%"
       ],
-      "explanation": "HU countering relies on 50-100 hand frequency statistics (fold rate/3-bet rate, etc.); single-hand impressions are noise, insufficient evidence."
+      "explanation": "44 ÷ 80 = 55%. An observed frequency is a deviation signal to verify, but you still need to weigh sample size and opponent type to judge whether it is significant."
     },
     "l4hu-counter-strategies-q2": {
-      "question": "Against an over-folding opponent, the correct counter is:",
+      "question": "The opponent folds 75% against C-bets (100-hand sample). With a 4BB pot you bet 1.33BB (1/3 pot). The EV of this pure bluff is about:",
       "options": [
-        "Attack less",
-        "Raise open/C-Bet frequency and add semi-bluffs",
-        "Only the nuts",
-        "Stop betting entirely"
+        "+2.67BB",
+        "+2.40BB",
+        "+1.87BB",
+        "+0.73BB"
       ],
-      "explanation": "An over-folding opponent makes steal and C-Bet fold rates automatic profit — raise open/C-Bet frequency and semi-bluff density."
+      "explanation": "EV = f×P − (1−f)×B = 0.75×4 − 0.25×1.33 = 3 − 0.3325 ≈ +2.67BB. The fold rate is far above the 25% break-even line, so you can bluff and steal more often."
     },
     "l4hu-counter-strategies-q3": {
-      "question": "Against a calling station who calls too loose, the correct counter is:",
+      "question": "The opponent folds only 25% to flop C-bets, but folds 60% to a turn second barrel. Your most reasonable flop exploit is:",
       "options": [
-        "Add pure bluffs",
-        "Cut bluffs and switch to value-bet thin value",
+        "C-bet air at high frequency",
+        "Only play the nuts and build a big pot",
         "Stop betting entirely",
-        "Only the nuts"
+        "Reduce flop pure bluffs, use more hands with backdoor equity, and save most bluffs for the high-fold turn node"
       ],
-      "explanation": "A station doesn't fold, so pure bluffs are useless; switch to value-bet thin value because he calls with worse hands."
+      "explanation": "A low flop fold rate means a wide calling range, so pure bluffs have poor EV; the turn's 60% fold rate is a high-fold node, so keep backdoor equity and draws and concentrate pressure on the turn."
     },
     "l4hu-counter-strategies-q4": {
-      "question": "The discipline of \"minimum necessary deviation\" is:",
+      "question": "The opponent's fold rate facing your C-bets rises from an equilibrium 40% to 55%, with a sufficient sample. Following the discipline of \"minimum necessary deviation\", you should:",
       "options": [
-        "Completely abandoning GTO",
-        "Aiming at the opponent's leak with minimal magnitude, ready to return to baseline anytime",
-        "Always countering harder",
-        "Completely copying GTO"
+        "Abandon the GTO baseline entirely",
+        "Increase C-bet frequency slightly based on sample evidence, and set a trigger for returning to baseline once the opponent adjusts",
+        "Max out bluffing frequency immediately",
+        "Stop all C-bets"
       ],
-      "explanation": "Deviations open your own leaks, so keep the magnitude controlled; aim at the leak, keep it minimal, and return to baseline when the opponent adjusts."
+      "explanation": "Minimum necessary deviation means aiming at the leak and keeping the size within a range you can return to baseline from; when the opponent corrects (e.g. their fold rate falls back near the threshold), return to GTO."
     },
     "l4hu-counter-strategies-q5": {
-      "question": "The role of node locking in countering is:",
+      "question": "Opponent folds to C-bets 62% over a 100-hand sample (baseline about 45%). To compute the optimal counter, which value does node locking fix as input?",
       "options": [
-        "Locking your own strategy",
-        "Locking the opponent's deviation as a fixed frequency and re-solving your optimal response",
-        "Preventing the solver from crashing",
-        "Locking preflop ranges"
+        "The opponent's fold rate facing C-bets, about 62%",
+        "Your C-bet frequency",
+        "The opponent's open rate",
+        "The rake percentage"
       ],
-      "explanation": "Node locking feeds \"how the opponent actually plays (deviation)\" into the solver and outputs the optimal counter against that bias — turning countering from feel into calculation."
+      "explanation": "Node locking fixes the opponent's action frequency at one node to the measured value and re-solves your best response; here it fixes the opponent's fold rate to C-bets at about 62%."
     },
     "l4hu-counter-strategies-q6": {
-      "question": "When the BB fold rate against a min-raise is exactly 50%, the pure steal EV is:",
+      "question": "SB raises to 2.5BB (2BB extra risk, 1.5BB pot) and the opponent folds 65%. The pure steal EV is about:",
       "options": [
+        "+0.65BB",
         "0BB",
-        "+0.15BB",
-        "-0.3BB",
-        "+0.3BB"
+        "+0.28BB",
+        "−0.70BB"
       ],
-      "explanation": "EV = 0.5 x 1.5 - 0.5 x 1.5 = 0BB, which is exactly the break-even point; +0.3BB corresponds to a 60% fold rate and -0.3BB to 40%."
+      "explanation": "EV = f×P − (1−f)×R = 0.65×1.5 − 0.35×2 = 0.975 − 0.7 = +0.275BB ≈ +0.28BB."
     },
     "l4hu-counter-strategies-q7": {
       "question": "When the opponent fold rate rises to 80%, the pure steal EV is:",
       "options": [
-        "+0.9BB",
+        "+1.2BB",
         "+0.6BB",
         "+0.3BB",
-        "+1.2BB"
+        "+0.9BB"
       ],
       "explanation": "EV = 0.8 x 1.5 - 0.2 x 1.5 = 1.2 - 0.3 = +0.9BB. +0.6BB is the result at a 70% fold rate (0.7 x 1.5 - 0.3 x 1.5)."
     },
     "l4hu-counter-strategies-q8": {
-      "question": "Pot 4BB, you bet 1.33BB (1/3 pot) and the opponent folds 55%. The EV of this street is about:",
+      "question": "With a 4BB pot and a 1.33BB (1/3-pot) bet, if the opponent's fold rate drops from 60% to 55%, the EV of this street decreases by about:",
       "options": [
-        "+1.60BB",
-        "+2.20BB",
-        "+0.73BB",
-        "+1.87BB"
+        "About 0.13BB",
+        "About 0.27BB",
+        "About 0.53BB",
+        "About 0.80BB"
       ],
-      "explanation": "EV = 0.55 x 4 - 0.45 x 1.33 = 2.20 - 0.60 = about +1.60BB. +2.20BB counts only the fold profit and drops the loss when called; +1.87BB is the result at a 60% fold rate."
+      "explanation": "EV = f×4 − (1−f)×1.33. At 60% it is about +1.87BB and at 55% about +1.60BB, a difference of about 0.27BB (each 1-point drop in fold rate costs about 0.053BB)."
     },
     "l4hu-counter-strategies-q9": {
-      "question": "Where node locking sits in the counter-strategy loop:",
+      "question": "You observe the opponent's flop C-bet frequency is only 25% (equilibrium about 70%). The most direct counter is:",
       "options": [
-        "it replaces sample statistics",
-        "it fixes the observed deviation as a solver input and re-solves the best response to it",
-        "it locks your own action frequencies",
-        "it raises the rake back"
+        "Attack/steal more often after they check, because their checking range is weak",
+        "Fold whenever they bet",
+        "Raise your own C-bet frequency",
+        "Only play the nuts"
       ],
-      "explanation": "Node locking changes the opponent branch of the tree (its fold and call rates are pinned) and the solver re-solves your best action; it cannot replace a sample and it does not change the limits on your own frequencies."
+      "explanation": "A very low C-bet frequency means much of their checking range is weak; the most direct counter is to attack their check nodes with more stealing and betting."
     },
     "l4hu-counter-strategies-q10": {
       "question": "The most concrete cost of over-exploiting is:",
@@ -957,10 +957,10 @@
       "Tell the statistical-expectation semantics of position value apart (the SB earns about 0.5-1BB more per hand in the long run, not a single-hand guarantee)"
     ],
     "l4hu-gto-basics": [
-      "Explain that heads-up (ignoring rake) is a pure two-player zero-sum game where the Nash equilibrium's \"unexploitable\" guarantee strictly holds",
-      "Compute the equilibrium bluff share of a full-pot river bet (b/(1+2b) = 1/3, value:bluff 2:1) and list the matching numbers for 25% at half pot and MDF = 1/(1+b)",
-      "Explain how heads-up GTO frequencies differ from full ring (wide ranges, high betting frequency, dense bluffs) and judge that \"GTO means playing tight\" is a misread",
-      "Judge the position symmetry of heads-up (SB/BB swap every hand) and state why you must play both SB and BB well"
+      "Explain, with reference to Theory Chapter T5 \"GTO Core Ideas\", that heads-up (ignoring rake) is a two-player zero-sum game and that GTO is the floor of not being exploited rather than the most profitable play",
+      "Recompute MDF and river bluff share on heads-up boards (half-pot MDF≈67%, pot MDF 50%, pot value:bluff 2:1) and list the matching values",
+      "Distinguish heads-up from full-ring frequencies (wider ranges, higher betting frequency, denser bluffs) and judge that \"GTO means playing tight\" is a misread",
+      "Judge positional symmetry at nodes where SB/BB swap, and state the practice reason you must play both SB and BB well"
     ],
     "l4hu-counter-strategies": [
       "Identify the four classes of heads-up deviation (over-folding, over-calling, over-3-betting, over-C-betting) and explain that identification relies on frequency stats over 50-100 hands",

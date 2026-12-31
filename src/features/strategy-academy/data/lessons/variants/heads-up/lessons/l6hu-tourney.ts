@@ -82,7 +82,7 @@ export const HEADS_UP_LESSON: Lesson = {
     '说明单挑 SNG 决赛桌 ICM 的特点（赢家拿全部奖金、压力相对满员桌低但仍影响决策），并判断深筹码领先时保守、落后时激进的取舍',
   ],
   variant: 'heads-up',
-  variantContext: { anteStructure: 'sb_ante', stackDepth: 40 },
+  variantContext: { anteStructure: 'no_ante', stackDepth: 40 },
   content: [
     ...L6HU_TOURNEY_U1_SECTIONS,
     ...L6HU_TOURNEY_U2_SECTIONS,

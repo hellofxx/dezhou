@@ -94,8 +94,8 @@
       "question": "The main difference between deep-stacked (100BB) and short-stacked (15BB) HU is:",
       "options": [
         "No difference",
-        "Deep stacks: wider ranges, more polarized betting, multi-street planning; short stacks: more frequent, more direct preflop all-ins",
         "Short stacks have wider ranges",
+        "Deep stacks: wider ranges, more polarized betting, multi-street planning; short stacks: more frequent, more direct preflop all-ins",
         "Deep stacks don't bet"
       ],
       "explanation": "Stack depth changes strategy: deep stacks have high SPR requiring multi-street planning and polarized betting; short stacks shove preflop more and play more directly."
@@ -104,9 +104,9 @@
       "question": "HU review should focus most on:",
       "options": [
         "How much this hand lost",
-        "Whether the decision process (range/EV/size/exploitation/emotion) was correct",
+        "How strong the opponent is",
         "How many hands were won",
-        "How strong the opponent is"
+        "Whether the decision process (range/EV/size/exploitation/emotion) was correct"
       ],
       "explanation": "Review only process (decision quality), not results (win/loss), turning every hand into training for continuous improvement."
     },
@@ -121,14 +121,14 @@
       "explanation": "Short stacks skip multi-street planning; KQs has about 60% equity vs a wide range, so shoving or small-raising to induce is the standard play."
     },
     "t9hu-mastery-q5": {
-      "question": "\"System stability\" matters more than \"every-hand perfection\" because:",
+      "question": "In heads-up training, the most direct sign of \"system stability\" is:",
       "options": [
-        "Perfection is impossible",
-        "A stable decision loop plus emotional discipline keeps long-term expectation climbing; chasing perfection causes overthinking and tilt",
-        "System stability is easier",
-        "Opponents prefer it"
+        "A steady learn-play-review rhythm, measuring progress by decision quality rather than single-session results",
+        "Every hand must follow the solver's optimal line",
+        "Winning proves the system works",
+        "Frequently switching styles to stay fresh"
       ],
-      "explanation": "Occasional mistakes are inevitable; a stable loop and discipline keep the long-term expectation curve climbing, while chasing \"every-hand perfection\" triggers overthinking and tilt."
+      "explanation": "The core of system stability is a sustainable process: a steady rhythm of study, play, and review, judging progress by decision quality rather than one session's results. Chasing every-hand perfection leads to overthinking and tilt and undermines long-term expectation."
     },
     "t9hu-pro-study-q1": {
       "question": "The core dividing line between top HU players and amateurs is:",
@@ -143,8 +143,8 @@
     "t9hu-pro-study-q2": {
       "question": "A pro facing a BB who folds too much adjusts preflop strategy by:",
       "options": [
-        "Opening less",
         "Raising opening frequency toward 100% and lowering sizes (min-raise) to maximize steal EV",
+        "Opening less",
         "Only playing the nuts",
         "Calling more"
       ],
@@ -154,9 +154,9 @@
       "question": "On a dry high board A♠8♦3♣, the raiser's C-Bet frequency should:",
       "options": [
         "Drop sharply",
-        "Bet the whole range at high frequency and small size",
+        "Only watch your own cards",
         "Check completely",
-        "Only watch your own cards"
+        "Bet the whole range at high frequency and small size"
       ],
       "explanation": "The raiser's range advantage is clear (lots of Ax) and the caller rarely hits an A, so a high-frequency small C-Bet over the whole betting range is correct."
     },
@@ -173,30 +173,30 @@
     "t9hu-pro-study-q5": {
       "question": "The most valuable way to study pro hand examples is:",
       "options": [
-        "Copying their moves",
         "Deconstructing layer by layer with the decision loop and distilling reusable principles",
+        "Copying their moves",
         "Only watching how much they win",
         "Imitating their luck"
       ],
       "explanation": "Layer-by-layer deconstruction (range/math/betting/exploitation/psychology) + comparing gaps + distilling principles converts the pro framework into your own system."
     },
     "t9hu-mastery-q6": {
-      "question": "Cash 100bb; the small blind min-raises to 2bb, the big blind calls, pot 4bb. The SPR is about:",
+      "question": "In a 100bb cash game, SB raises to 2.5bb and BB calls, making a 5bb pot. SPR is about:",
       "options": [
-        "2.0",
-        "4.5",
+        "9.5",
         "24.5",
-        "50.0"
+        "19.5",
+        "39"
       ],
-      "explanation": "SPR = (100 − 2) ÷ 4 = 24.5. Above an SPR of 20 the expectation of a hand is decided by multi-street planning."
+      "explanation": "Both put in 2.5bb, the pot is 5bb and each has 97.5bb behind; SPR = 97.5 ÷ 5 = 19.5."
     },
     "t9hu-mastery-q7": {
       "question": "At 15bb effective, KQs against a wide big-blind calling range has equity of about:",
       "options": [
         "about 45%",
         "about 50%",
-        "about 60%",
-        "about 75%"
+        "about 75%",
+        "about 60%"
       ],
       "explanation": "KQs has about 60% against a wide calling range, so shoving or min-raising to induce is executable; only deep stacks use it for multi-street mixing."
     },
@@ -213,9 +213,9 @@
     "t9hu-pro-study-q6": {
       "question": "The big blind folds 60% to small-blind opens; the small blind risks 1.5bb to win 1.5bb of dead money. Pure steal EV is:",
       "options": [
-        "+0.3bb",
-        "+0.9bb",
         "−0.3bb",
+        "+0.9bb",
+        "+0.3bb",
         "+1.5bb"
       ],
       "explanation": "EV = 0.6 × 1.5 − 0.4 × 1.5 = 0.9 − 0.6 = +0.3bb. The higher the fold rate, the more a wide range with small sizing earns."
@@ -224,9 +224,9 @@
       "question": "On a dry high-card board such as A♠8♦3♣, the raiser's case for high-frequency small continuation bets is:",
       "options": [
         "this particular hand must be strong",
-        "range advantage (many Ax in the betting range, few in the calling range), not the holding",
+        "rake is lower on this board",
         "the opponent will always fold",
-        "rake is lower on this board"
+        "range advantage (many Ax in the betting range, few in the calling range), not the holding"
       ],
       "explanation": "Range advantage drives frequency: the raiser's range is Ax-dense while the caller rarely hits an ace, so the whole range can bet small and often, regardless of the actual holding."
     },
@@ -243,8 +243,8 @@
     "t9hu-mop-q1": {
       "question": "The guarantee that an equilibrium (Nash) strategy provides is:",
       "options": [
-        "winning in every case",
         "no unilateral deviation can raise your expectation, so you are unexploitable",
+        "winning in every case",
         "the maximum possible profit",
         "the maximum payoff when the opponent errs"
       ],
@@ -253,9 +253,9 @@
     "t9hu-mop-q2": {
       "question": "Both players put in 50bb, pot 100bb, your equity is 60%. Your EV is:",
       "options": [
-        "+10bb",
-        "+6bb",
         "+60bb",
+        "+6bb",
+        "+10bb",
         "0bb"
       ],
       "explanation": "0.6 × 100 − 50 = +10bb, and the opponent is 0.4 × 100 − 50 = −10bb; the two sides sum to zero."
@@ -263,10 +263,10 @@
     "t9hu-mop-q3": {
       "question": "For a half-pot bet, α (the bluff break-even fold rate) and MDF are:",
       "options": [
-        "33.3% and 66.7%",
+        "25% and 75%",
         "50% and 50%",
         "66.7% and 33.3%",
-        "25% and 75%"
+        "33.3% and 66.7%"
       ],
       "explanation": "α = 5 ÷ (10 + 5) = 33.3% and MDF = 10 ÷ 15 = 66.7%; the two are complements."
     },
@@ -283,8 +283,8 @@
     "t9hu-mop-q5": {
       "question": "For a full-pot bet, the equilibrium bluff density (bluffs ÷ the whole betting range) is:",
       "options": [
-        "1/4",
         "1/3",
+        "1/4",
         "1/2",
         "2/3"
       ],
@@ -294,8 +294,8 @@
       "question": "The relation between equilibrium and the best response is:",
       "options": [
         "they are equivalent",
-        "equilibrium is a guaranteed lower bound, while the best response needs an opponent model",
         "the best response is a subset of equilibrium",
+        "equilibrium is a guaranteed lower bound, while the best response needs an opponent model",
         "equilibrium always earns more"
       ],
       "explanation": "Equilibrium needs no opponent model and therefore carries a guarantee; the best response requires knowing the opponent, earns more, and is punished when the model is wrong."
@@ -304,9 +304,9 @@
       "question": "A heads-up information set is smaller than a multiway one, so equilibrium play shows up as:",
       "options": [
         "more polarised and less mixed",
-        "more continuous frequencies and more mixing",
+        "identical to multiway",
         "fully deterministic",
-        "identical to multiway"
+        "more continuous frequencies and more mixing"
       ],
       "explanation": "One fewer unacted player means fewer branches, and the equilibrium solution shows continuous frequencies and more mixing rather than polarised pure strategies."
     },
@@ -333,9 +333,9 @@
     "t9hu-icm-q2": {
       "question": "With 60/40 chips and a 100/60 payout, your money EV is:",
       "options": [
-        "60",
-        "76",
         "84",
+        "76",
+        "60",
         "100"
       ],
       "explanation": "0.6 × 100 + 0.4 × 60 = 84; the opponent is 0.4 × 100 + 0.6 × 60 = 76, and the two sum to the 160 prize pool."
@@ -345,8 +345,8 @@
       "options": [
         "40%",
         "46.3%",
-        "50%",
-        "60%"
+        "60%",
+        "50%"
       ],
       "explanation": "Solving 100p + 68(1 − p) = 84 gives p = 50%; chip EV also solves to 50%, because the linear structure makes the two measures identical."
     },
@@ -383,8 +383,8 @@
     "t9hu-icm-q7": {
       "question": "On a heads-up final table, ICM pressure actually peaks:",
       "options": [
-        "inside heads-up",
         "on the hand before heads-up begins (three players becoming two)",
+        "inside heads-up",
         "independently of player count",
         "only in cash games"
       ],
@@ -403,8 +403,8 @@
     "t9hu-unified-q1": {
       "question": "The five steps of the unified loop are:",
       "options": [
-        "baseline → observation → significance test → bounded deviation → return to baseline after a counter",
         "adjust fully as soon as a deviation is seen",
+        "baseline → observation → significance test → bounded deviation → return to baseline after a counter",
         "always play the baseline and ignore the opponent",
         "play only exploitatively and skip the baseline"
       ],
@@ -424,9 +424,9 @@
       "question": "An opponent folds 45 times in a 100-hand sample. The standard error of that fold rate is about:",
       "options": [
         "about 2.5%",
-        "about 5.0%",
+        "about 11.1%",
         "about 9.8%",
-        "about 11.1%"
+        "about 5.0%"
       ],
       "explanation": "SE = √(0.45 × 0.55 ÷ 100) ≈ 5.0%; the 95% interval is about 45% ± 9.8%."
     },
@@ -464,9 +464,9 @@
       "question": "An observation sits 11.7 points above the baseline with a standard error of about 5.0%. How should you judge it:",
       "options": [
         "the gap is under two standard errors, so the sample cannot support a conclusion",
-        "it is about 2.3 standard errors, strong enough to set a deviation",
+        "you must deviate in full immediately",
         "the sample is completely useless",
-        "you must deviate in full immediately"
+        "it is about 2.3 standard errors, strong enough to set a deviation"
       ],
       "explanation": "11.7 ÷ 5.0 ≈ 2.3 standard errors, above the two-standard-error gate; a deviation is allowed, though the magnitude should still respect the interval's lower bound."
     },
@@ -481,21 +481,21 @@
       "explanation": "A deviation without a rollback is not exploitation but overfitting: once the opponent punishes it, the correct action is to return to baseline."
     },
     "t9hu-cash-vs-mtt-q1": {
-      "question": "Cash 100bb, pot 4bb after a min-raise. The SPR is about:",
+      "question": "In a 100bb cash game, both players put in 5bb preflop for a 10bb pot. SPR is about:",
       "options": [
+        "9.5",
         "4.5",
         "12.5",
-        "24.5",
-        "50.0"
+        "19"
       ],
-      "explanation": "SPR = (100 − 2) ÷ 4 = 24.5."
+      "explanation": "After both put in 5bb the pot is 10bb and each has 95bb behind; SPR = 95 ÷ 10 = 9.5."
     },
     "t9hu-cash-vs-mtt-q2": {
       "question": "Tournament 20bb with the same 4bb pot. The SPR is about:",
       "options": [
         "2.0",
-        "4.5",
         "5.0",
+        "4.5",
         "18.0"
       ],
       "explanation": "SPR = (20 − 2) ÷ 4 = 4.5; below an SPR of 4 multi-street planning basically disappears."
@@ -504,21 +504,21 @@
       "question": "At 10bb effective with a 4bb pot, the SPR is about:",
       "options": [
         "1.0",
-        "2.0",
+        "4.0",
         "2.5",
-        "4.0"
+        "2.0"
       ],
       "explanation": "SPR = (10 − 2) ÷ 4 = 2.0, where a hand is essentially a preflop decision plus one all-in."
     },
     "t9hu-cash-vs-mtt-q4": {
-      "question": "20bb, blinds 1/1, both ante 0.5bb. The big blind needs what equity to call the 19bb shove:",
+      "question": "A cash game at 20bb and a tournament final table at 20bb face the same all-in call spot. The effect of ICM on willingness to call is:",
       "options": [
-        "42.9%",
-        "45.0%",
-        "46.3%",
-        "47.5%"
+        "Calling is looser in cash games",
+        "Calling is tighter in tournaments, because elimination costs more than the linear chip value",
+        "They are identical",
+        "ICM only affects bet sizing, not calling"
       ],
-      "explanation": "Starting pot 3bb, final pot 41bb, so 19 ÷ 41 ≈ 46.3%."
+      "explanation": "Under ICM, chips have diminishing marginal value and elimination is amplified, creating a risk premium: at the same pot odds a tournament final table needs higher equity to call. In cash games you can rebuy, so linear chip EV applies."
     },
     "t9hu-cash-vs-mtt-q5": {
       "question": "A heads-up tournament with a 100 buy-in and a 10 fee pays the winner 200. The break-even win rate is:",
@@ -533,8 +533,8 @@
     "t9hu-cash-vs-mtt-q6": {
       "question": "The difference between heads-up cash and tournaments in the short-stack all-in zone is:",
       "options": [
-        "tournaments depend more on psychology",
         "the difference converges and play looks almost only at equity and pot odds",
+        "tournaments depend more on psychology",
         "cash is more mathematical",
         "tournaments have no dead money"
       ],
@@ -543,10 +543,10 @@
     "t9hu-cash-vs-mtt-q7": {
       "question": "Below an SPR of 4 the most obvious change is:",
       "options": [
-        "three-street postflop planning basically disappears and the weight shifts to preflop and one-shot decisions",
+        "rake falls",
         "you can slow-play more",
         "positional value rises",
-        "rake falls"
+        "three-street postflop planning basically disappears and the weight shifts to preflop and one-shot decisions"
       ],
       "explanation": "A low SPR means one street of betting can commit the stack, so multi-street polarised structure and positional value both compress."
     },

@@ -78,7 +78,7 @@ export const HEADS_UP_LESSON: Lesson = {
     '判断单挑纪律必须全程一致（赢钱后的松懈与输钱时的冲动同样危险）',
   ],
   variant: 'heads-up',
-  variantContext: { anteStructure: 'sb_ante' },
+  variantContext: { anteStructure: 'no_ante' },
   content: [...L5HU_FOCUS_U1_SECTIONS, ...L5HU_FOCUS_U2_SECTIONS, ...L5HU_FOCUS_U3_SECTIONS],
   quiz: [],
   examples: [

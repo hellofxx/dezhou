@@ -78,7 +78,7 @@ export const HEADS_UP_LESSON: Lesson = {
     '说明读取的可持续态度（承认「60% 把握」这类不确定性并折入胜率与赔率计算）',
   ],
   variant: 'heads-up',
-  variantContext: { anteStructure: 'sb_ante' },
+  variantContext: { anteStructure: 'no_ante' },
   content: [...L5HU_OPP_U1_SECTIONS, ...L5HU_OPP_U2_SECTIONS, ...L5HU_OPP_U3_SECTIONS],
   quiz: [],
   examples: [

@@ -68,8 +68,8 @@
       "question": "The core meaning of separating \"process vs result\" is:",
       "options": [
         "Only winning counts as playing right",
-        "Review only whether decision EV was correct, never change play because of results",
         "Adjust strategy after losses",
+        "Review only whether decision EV was correct, never change play because of results",
         "Process doesn't matter"
       ],
       "explanation": "A shove of AK vs 55 is +EV even when it loses. Review process (EV) rather than results (win/loss) to maintain long-term quality."
@@ -78,9 +78,9 @@
       "question": "Tilt's most typical damage to strategy is:",
       "options": [
         "Tightening the range",
-        "Opening looser, calling wider, chasing harder — all deviating from baseline",
+        "No effect",
         "Making play more conservative",
-        "No effect"
+        "Opening looser, calling wider, chasing harder — all deviating from baseline"
       ],
       "explanation": "Tilt distorts your range: opening too loose, calling too wide, chasing too aggressively — systematically deviating from the equilibrium baseline."
     },
@@ -97,8 +97,8 @@
     "t8hu-pressure-q5": {
       "question": "The correct statement about when tilt occurs is:",
       "options": [
-        "Only during losing streaks",
         "Relaxation after winning is equally dangerous",
+        "Only during losing streaks",
         "It never happens",
         "Only in tournaments"
       ],
@@ -117,8 +117,8 @@
     "t8hu-reads-q2": {
       "question": "The core of \"counter-reading (Balanced Play)\" is:",
       "options": [
-        "Hiding your strong hands",
         "Making actions not leak range information, keeping rhythm consistent",
+        "Hiding your strong hands",
         "Always betting instantly",
         "Making the opponent unable to guess hand strength"
       ],
@@ -128,9 +128,9 @@
       "question": "The correct attitude toward HU reads is treating them as:",
       "options": [
         "Certain facts",
-        "A probability (like \"60% sure\") folded into decisions",
+        "Ignorable noise",
         "Always-correct tools",
-        "Ignorable noise"
+        "A probability (like \"60% sure\") folded into decisions"
       ],
       "explanation": "Reads carry uncertainty; pros convert them into probabilities rather than certainties, then fold them into equity and pot-odds calculations — the sustainable strategy."
     },
@@ -157,9 +157,9 @@
     "t8hu-pressure-q6": {
       "question": "Variance budget in the Tendler framework: p=60%, pot 100, edge 20. Expectation and variance over 50 hands are about:",
       "options": [
-        "expectation 1000, variance 346",
-        "expectation 500, variance 346",
         "expectation 1000, variance 173",
+        "expectation 500, variance 346",
+        "expectation 1000, variance 346",
         "expectation 2000, variance 500"
       ],
       "explanation": "Expectation = 50 × 0.2 × 100 = 1000; single all-in σ = √(0.6×0.4) × 100 ≈ 49, so over 50 hands σ = 49 × √50 ≈ 346."
@@ -167,10 +167,10 @@
     "t8hu-pressure-q7": {
       "question": "0.45^8 is approximately:",
       "options": [
-        "0.17%",
+        "17%",
         "1.7%",
         "4.5%",
-        "17%"
+        "0.17%"
       ],
       "explanation": "0.45^8 ≈ 0.0017, about 0.17%. At 200+ hands per hour such streaks are background noise."
     },
@@ -188,8 +188,8 @@
       "question": "An opponent folded 18 times in a 40-hand sample facing continuation bets. The standard error of that fold rate is about:",
       "options": [
         "about 2.5%",
-        "about 7.9%",
         "about 12.5%",
+        "about 7.9%",
         "about 18%"
       ],
       "explanation": "p = 18 ÷ 40 = 45%, SE = √(0.45 × 0.55 ÷ 40) ≈ 7.9%; the 95% interval is about ±15.4 points, so this sample alone cannot support a conclusion."
@@ -198,9 +198,9 @@
       "question": "The statistical reason for treating a 50+ hand sample as the threshold for drawing conclusions is:",
       "options": [
         "50 hands is the rule",
-        "small samples have huge standard errors, so an observed frequency gap may be pure noise",
+        "opponents change their play after 50 hands",
         "50 hands covers every hand class",
-        "opponents change their play after 50 hands"
+        "small samples have huge standard errors, so an observed frequency gap may be pure noise"
       ],
       "explanation": "The smaller the sample the larger the standard error: at p=45% the SE is about 11.1% over 20 hands and about 5.0% over 100. A gap must exceed about two standard errors to be a real tendency."
     },
@@ -217,8 +217,8 @@
     "t8hu-tilt-types-q1": {
       "question": "The first purpose of separating Tilt types in heads-up is:",
       "options": [
-        "to pick the type that represents your personality",
         "to match the right intervention instead of vaguely telling yourself not to tilt",
+        "to pick the type that represents your personality",
         "to judge whether the opponent is tilting",
         "to track your own win rate"
       ],
@@ -239,8 +239,8 @@
       "options": [
         "10bb",
         "25bb",
-        "50bb",
-        "100bb"
+        "100bb",
+        "50bb"
       ],
       "explanation": "Per-hand gap 0.05 − (−0.20) = 0.25bb, times 200 hands gives 50bb, half a buy-in per hour."
     },
@@ -267,8 +267,8 @@
     "t8hu-tilt-types-q6": {
       "question": "Over 200 hands you voluntarily enter 120 normally and 170 when tilted. Under the VPIP definition the width increase is:",
       "options": [
-        "15 percentage points",
         "25 percentage points",
+        "15 percentage points",
         "35 percentage points",
         "50 percentage points"
       ],
@@ -277,9 +277,9 @@
     "t8hu-tilt-types-q7": {
       "question": "The probability that a 60% all-in loses six times in a row (0.4^6) is about:",
       "options": [
-        "about 0.41%",
-        "about 4.1%",
         "about 0.041%",
+        "about 4.1%",
+        "about 0.41%",
         "about 41%"
       ],
       "explanation": "0.4^6 ≈ 0.0041, about 0.41%. With a dozen such all-ins per hour a six-loss streak appears every month."
@@ -308,8 +308,8 @@
       "question": "With a standard deviation of 90bb per 100 hands, the per-hand σ is:",
       "options": [
         "0.9bb",
-        "9bb",
         "90bb",
+        "9bb",
         "900bb"
       ],
       "explanation": "Per-hand σ = per-100 σ ÷ 10 = 9bb, because standard deviation scales with √n."
@@ -319,8 +319,8 @@
       "options": [
         "about 41bb",
         "about 90bb",
-        "about 127bb",
-        "about 1800bb"
+        "about 1800bb",
+        "about 127bb"
       ],
       "explanation": "9 × √200 ≈ 9 × 14.1 ≈ 127bb, about 1.3 buy-ins of 100bb."
     },
@@ -347,9 +347,9 @@
     "t8hu-session-q6": {
       "question": "With the same μ and σ, dropping from 20 buy-ins (2000bb) to 15 (1500bb) makes the risk of ruin:",
       "options": [
-        "fall",
-        "stay the same",
         "rise from about 8.5% to about 15.7%",
+        "stay the same",
+        "fall",
         "fall from about 15.7% to about 8.5%"
       ],
       "explanation": "The exponent becomes −2 × 0.05 × 1500 ÷ 81 ≈ −1.85, so exp(−1.85) ≈ 15.7%. Stepping down lowers unit variance but not relative risk."
@@ -358,9 +358,9 @@
       "question": "As a session gets longer, variance and the attention cost relate as follows:",
       "options": [
         "variance grows linearly with N and attention is unchanged",
-        "variance grows with √N while attention decays over time",
+        "variance stops growing",
         "both grow with √N",
-        "variance stops growing"
+        "variance grows with √N while attention decays over time"
       ],
       "explanation": "Variance only grows with √N, while attention is a certain loss that decays monotonically, so extending a session is a negative choice."
     },

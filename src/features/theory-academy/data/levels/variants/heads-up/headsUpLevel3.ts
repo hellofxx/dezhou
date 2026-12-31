@@ -26,31 +26,42 @@ export const HEADS_UP_LEVEL_3: TheoryLevelInfo = {
       level: 3,
       order: 1,
       title: 'SB 位置策略',
-      subtitle: '翻前 limp 范围与强制 ante',
+      subtitle: '翻前 limp 范围与按钮位结构',
       duration: '15 min',
       eloDimension: 'preflop',
       objectives: [
-        '理解单挑 SB 的结构独特性——翻后即按钮位 + 0.5 强制 Ante 死钱，与满员桌 SB 完全相反',
-        '掌握 SB 开池尺度的数学：盈亏平衡弃牌率与 MDF，理解 min-raise 为何是单挑主武器',
+        '理解单挑 SB 的结构独特性——SB 兼按钮位、只放 0.5BB 小盲（不是额外 Ante），翻前先行动、翻后最后行动，与满员桌 SB 完全相反',
+        '掌握 SB 开池尺度的数学：按增量风险口径计算盈亏平衡弃牌率与 MDF，理解 min-raise 为何是单挑主武器',
         '学会划分 limp 叠与 raise 叠，理解单挑 limp 的 GTO 合理性及随对手的调整条件',
       ],
       content: [
-        { type: 'heading', content: '单挑 SB：翻后最后行动的唯一玩家' },
+        { type: 'heading', content: '从标准 6-max 到单挑：先校准这四条规则' },
         {
           type: 'text',
           content:
-            '满员桌的 SB 是全桌最惨的位置：翻前倒数第二个行动、翻后永远无位置、被迫投入盲注却几乎无翻后优势。单挑的 SB 则完全不同——你就是按钮位，且已投入的 0.5 兼具 Ante 性质：无论你最终是否参与，这 0.5 都已进入底池成为死钱。两个结构事实叠加，让单挑 SB 成为翻前最先表态、翻后却握着全部信息的位置：翻前你必须先行动，翻后每一街都是 BB 先动、你最后决定。理解这个双重身份，是本章所有策略的起点。（概念源自：《Heads-Up No-Limit Hold’em》Collin Moshman Ch.3 翻前策略；《Easy Game》Andrew Seidman Ch.4 位置）',
+            '标准 6-max 的通用工具可以直接带进单挑，但桌上的人数和位置结构变了，先把四条结构事实校准到位：① 盲注结构——每手只有 SB 放 0.5BB 小盲、BB 放 1BB 大盲，翻前底池 1.5BB；SB 兼按钮位，不另收 Ante。② 行动顺序——翻前 SB 先行动、BB 后行动；翻后每条街都是 BB 先行动、SB 最后行动（有位置）。③ 范围宽度——两人桌里每手不是 SB 就是 BB，只需打败一个对手；可玩起手牌从 6-max 的 15%-20% 放宽到 50% 以上，SB 开池约 80% 的手牌，BB 防守 60% 以上；对手的范围越宽，你的牌越该往前打。④ 每手牌权益——同一手牌在单挑里的胜率通常更高：少一个对手就少一份被压制、被反超的概率，Outs 更干净，成牌更常赢；但底池通常更小、支付密度更低。',
         },
         {
           type: 'key-point',
           content:
-            '单挑中 SB 的 0.5 是"强制 Ante"：它不是可以放弃的沉没成本，而是你与 BB 争夺的奖池的一部分。翻后你最后行动——这是满员桌 SB 梦寐以求的待遇，代价是翻前必须先表态（位置反转，详见本级『位置反转』章）。',
+            'L1/L2 的通用工具——EV 三分支、底池赔率、所需胜率、Outs 与波动公式——在单挑里全部继续有效；必须重估的只有位置与范围：位置看“翻前 SB 先、翻后 SB 最后”，范围看“对手只有一个人、范围宽得多”。每一章开打前，先回到这四条结构事实校准一次。',
+        },
+        { type: 'heading', content: '单挑 SB：翻后最后行动的唯一玩家' },
+        {
+          type: 'text',
+          content:
+            '满员桌的 SB 是全桌最惨的位置：翻前倒数第二个行动、翻后永远无位置、被迫投入盲注却几乎无翻后优势。单挑的 SB 则完全不同——SB 兼按钮位，只放 0.5BB 小盲（不是额外 Ante）；这 0.5BB 只按小盲收取，一旦投入就成为底池中已沉没的成本。两个结构事实叠加，让单挑 SB 成为翻前最先表态、翻后却握着全部信息的位置：翻前你必须先行动，翻后每一街都是 BB 先动、你最后决定。理解这个双重身份，是本章所有策略的起点。（概念源自：《Heads-Up No-Limit Hold’em》Collin Moshman Ch.3 翻前策略；《Easy Game》Andrew Seidman Ch.4 位置）',
+        },
+        {
+          type: 'key-point',
+          content:
+            '单挑中 SB 兼按钮位，放的是 0.5BB 小盲，不是额外 Ante；这 0.5BB 投入后就是底池的一部分，也是已沉没的成本。翻后你最后行动——这是满员桌 SB 梦寐以求的待遇，代价是翻前必须先表态（位置反转，详见本级『位置反转』章）。',
         },
         { type: 'heading', content: '开池尺度：min-raise 是主武器' },
         {
           type: 'formula',
           content:
-            'SB min-raise 到 2BB 的数学（SB 已投 0.5，额外风险 1.5BB；BB 已投 1，可弃牌或再补 1）：\n\n纯偷盲模型（以 SB 直接弃牌为基准，0.5 死钱已沉没）：SB 额外风险 1.5BB，BB 弃牌则赢得整个 1.5BB 底池\nEV(raise) = f×1.5 − (1−f)×1.5（f = BB 弃牌率）\n盈亏平衡：f×1.5 = (1−f)×1.5 → f = 50%\n即 BB 弃牌率超过 50% 时，SB 用任意两张牌 min-raise 的纯偷盲部分开始盈利；\n等价地，BB 的最小防守频率 MDF = 1 − 50% = 50%。\n\n开池尺度对比（SB 额外风险 → 盈亏平衡弃牌率）：\nmin-raise 2BB：1.5BB → 1.5÷3 = 50%\n2.5BB：2BB → 2÷3.5 ≈ 57.1%\n3BB：2.5BB → 2.5÷4 = 62.5%\n\n结论：尺度越小，自动盈利的门槛越低；单挑中 BB 实际防守 60%-70% 以上（弃牌仅 30%-40%），min-raise 的纯偷盲部分为负——盈利的大头在翻后。（概念源自：《Applications of No-Limit Hold’em》Matthew Janda Ch.3 盲注博弈；《Heads-Up No-Limit Hold’em》Collin Moshman Ch.3 翻前策略）',
+            'SB min-raise 到 2BB 的数学（SB 已投 0.5，额外风险 1.5BB；BB 已投 1，可弃牌或再补 1）：\n\n纯偷盲模型（以 SB 直接弃牌为基准，0.5BB 小盲已沉没）：SB 额外风险 1.5BB，BB 弃牌则赢得整个 1.5BB 底池\nEV(raise) = f×1.5 − (1−f)×1.5（f = BB 弃牌率）\n盈亏平衡：f×1.5 = (1−f)×1.5 → f = 50%\n即 BB 弃牌率超过 50% 时，SB 用任意两张牌 min-raise 的纯偷盲部分开始盈利；\n等价地，BB 的最小防守频率 MDF = 1 − 50% = 50%。\n\n开池尺度对比（SB 额外风险 → 盈亏平衡弃牌率）：\nmin-raise 2BB：1.5BB → 1.5÷3 = 50%\n2.5BB：2BB → 2÷3.5 ≈ 57.1%\n3BB：2.5BB → 2.5÷4 = 62.5%\n\n结论：尺度越小，自动盈利的门槛越低；单挑中 BB 实际防守 60%-70% 以上（弃牌仅 30%-40%），min-raise 的纯偷盲部分为负——盈利的大头在翻后。（概念源自：《Applications of No-Limit Hold’em》Matthew Janda Ch.3 盲注博弈；《Heads-Up No-Limit Hold’em》Collin Moshman Ch.3 翻前策略）',
         },
         {
           type: 'text',
@@ -75,7 +86,7 @@ export const HEADS_UP_LEVEL_3: TheoryLevelInfo = {
         {
           type: 'highlight',
           content:
-            '反直觉点："limp 是软弱行为、永远错误"是满员桌的教条，直接搬进单挑会持续损失 EV。单挑 SB 的 limp 拥有 GTO 依据：死钱赔率 25%、翻后按钮位不受影响、范围保护三合一。真正的错误不是 limp 本身，而是"limp 范围里没有强牌"——那才会被 BB 无脑 isolate。',
+            '反直觉点："limp 是软弱行为、永远错误"是满员桌的教条，直接搬进单挑会持续损失 EV。单挑 SB 的 limp 拥有 GTO 依据：补注赔率 25%（补 0.5BB 看 1.5BB 底池）、翻后按钮位不受影响、范围保护三合一。真正的错误不是 limp 本身，而是"limp 范围里没有强牌"——那才会被 BB 无脑 isolate。',
         },
         {
           type: 'pro-tip',
@@ -97,7 +108,7 @@ export const HEADS_UP_LEVEL_3: TheoryLevelInfo = {
       eloDimension: 'preflop',
       objectives: [
         '理解单挑 BB 的赔率优势如何把满员桌的亏损位变成盈利位，并认识翻后无位置所需的补偿',
-        '掌握 MDF 的计算，区分防守底线与最优防守频率，理解 60%+ 防守的数学依据',
+        '按增量风险口径掌握 MDF 的计算，区分防守底线与最优防守频率，理解 60%+ 防守的数学依据',
         '学会跟注防守与 3-bet 防守的划分，掌握面对 SB limp 的 isolate 策略',
       ],
       content: [
@@ -110,12 +121,12 @@ export const HEADS_UP_LEVEL_3: TheoryLevelInfo = {
         {
           type: 'formula',
           content:
-            'BB 面对 SB 开池 3BB 的防守底线（MDF）：\n\n口径一（死钱口径）：SB 总投入 3BB 为风险、双方盲注 1.5BB 为奖池\nSB 自动盈利所需弃牌率 f* = 3 ÷ (1.5+3) = 3 ÷ 4.5 ≈ 66.7%\nBB 的最小防守频率 MDF = 1 − 66.7% ≈ 33.3%\n\n口径二（加注额口径）：SB 加注额 2.5BB、下注前底池 1.5BB\nMDF = 1 − 2.5 ÷ (1.5+2.5) = 1 − 2.5 ÷ 4 = 37.5%\n\n两种口径给出同一结论：BB 的防守底线约 33%-38%——低于这个频率，SB 用任意两张牌开池都自动盈利。（概念源自：《Applications of No-Limit Hold’em》Matthew Janda Ch.3 盲注博弈与 MDF；《Heads-Up No-Limit Hold’em》Collin Moshman Ch.3 翻前赔率计算）',
+            'BB 面对 SB 开池的防守底线（MDF）：统一按增量风险口径\n\n单挑中 SB 已投 0.5BB 小盲，开池加注到 X BB 时 SB 的额外风险 R = X − 0.5；底池 1.5BB 是双方盲注之和。\nSB 自动盈利所需弃牌率 f* = 额外风险 ÷（额外风险 + 底池）= R ÷ (R + 1.5)\nBB 的最小防守频率 MDF = 1 − f* = 底池 ÷（底池 + 额外风险）= 1.5 ÷ (1.5 + R)\n\n逐一计算：\nSB 开池 2BB（min-raise，额外风险 1.5BB）：f* = 1.5 ÷ (1.5+1.5) = 50% → MDF = 50%\nSB 开池 2.5BB（额外风险 2BB）：f* = 2 ÷ (2+1.5) ≈ 57.1% → MDF ≈ 42.9%\nSB 开池 3BB（额外风险 2.5BB）：f* = 2.5 ÷ (2.5+1.5) = 62.5% → MDF = 37.5%\n\n结论：同一个增量风险模型覆盖所有开池尺度——SB 开池 2BB 时 BB 的防守底线是 50%、2.5BB 约 42.9%、3BB 是 37.5%，即底线随尺度从 50% 降到 37.5%（约 37.5%-50%）。低于这个底线，SB 用任意两张牌开池的纯偷盲部分就自动盈利。（概念源自：《Applications of No-Limit Hold’em》Matthew Janda Ch.3 盲注博弈与 MDF；《Heads-Up No-Limit Hold’em》Collin Moshman Ch.3 翻前赔率计算）',
         },
         {
           type: 'text',
           content:
-            '但 MDF 只是"阻止自动盈利"的底线，不是最优防守频率。求解器中单挑 BB 面对 SB 开池的实际防守约 60%-70%（跟注约 35%-50% + 3-bet 约 15%-25%），远高于 33%-38% 的底线，原因有三：(1) 死钱——SB 的 0.5 让跟注价格便宜，面对 min-raise 只需再跟 1BB，所需胜率 = 跟注额 ÷（当前底池 + 对手下注 + 跟注额）= 1 ÷ (1.5 + 1.5 + 1) = 1 ÷ 4 = 25%（当前底池 1.5 里含 BB 自己已投的 1BB，它是死钱但仍在分母中，不可剔除）；同一结论可由 t2hu 的 EV(call) = E×(P+B) − (1−E)×B 复算：P = 对手总投入 2BB、B = 你的跟注额 1BB，令 EV=0 得 E = B ÷ (P + 2B) = 1 ÷ (2 + 2) = 25%；(2) SB 范围宽且弱——单挑 SB 开池约 80% 的手牌，BB 的弱牌对宽范围的胜率天然高，压过 25% 的跟注线并不困难；(3) MDF 模型把"继续"的 EV 记为零，可 BB 只要在翻后利用先行动权（check-raise 与 check-call）实现一部分权益，跟注就转为正 EV。代价也写在结构里：BB 在翻后 OOP，权益要打折实现，所以防守要比满员桌更宽才划得来。MDF 回答"最少防守多少"，死钱与对手范围回答"还能多防守多少"——单挑 BB 的 60%+ 是这两者之和。',
+            '但 MDF 只是"阻止自动盈利"的底线，不是最优防守频率。求解器中单挑 BB 面对 SB 开池的实际防守约 60%-70%（跟注约 35%-50% + 3-bet 约 15%-25%），远高于面对对应尺度的 37.5%-50% 底线（2BB 为 50%、2.5BB 约 42.9%、3BB 为 37.5%），原因有三：(1) 底池里已注的钱——SB 已投的 0.5BB 小盲让跟注价格便宜，面对 min-raise 只需再跟 1BB，所需胜率 = 跟注额 ÷（当前底池 + 对手下注 + 跟注额）= 1 ÷ (1.5 + 1.5 + 1) = 1 ÷ 4 = 25%（当前底池 1.5 里含 BB 自己已投的 1BB，它是死钱但仍在分母中，不可剔除）；同一结论可由 t2hu 的 EV(call) = E×(P+B) − (1−E)×B 复算：P = 对手总投入 2BB、B = 你的跟注额 1BB，令 EV=0 得 E = B ÷ (P + 2B) = 1 ÷ (2 + 2) = 25%；(2) SB 范围宽且弱——单挑 SB 开池约 80% 的手牌，BB 的弱牌对宽范围的胜率天然高，压过 25% 的跟注线并不困难；(3) MDF 模型把"继续"的 EV 记为零，可 BB 只要在翻后利用先行动权（check-raise 与 check-call）实现一部分权益，跟注就转为正 EV。代价也写在结构里：BB 在翻后 OOP，权益要打折实现，所以防守要比满员桌更宽才划得来。MDF 回答"最少防守多少"，死钱与对手范围回答"还能多防守多少"——单挑 BB 的 60%+ 是这两者之和。',
         },
         {
           type: 'key-point',
@@ -126,7 +137,7 @@ export const HEADS_UP_LEVEL_3: TheoryLevelInfo = {
         {
           type: 'text',
           content:
-            '面对 SB 开池，BB 的防守范围分两叠。跟注叠：中小对子（22-TT）、同花连张（65s 以上）、弱 A 同花（A2s-A9s）、弱 K 同花（K6s-K9s）——这些牌靠便宜的赔率与隐含赔率实现权益，跟注不摊牌也能赢。3-bet 叠分两层：价值层（JJ+、AK，对 SB 宽范围领先明显，打价值也压缩 SB 的偷盲频率）与诈唬层（A5s、A4s、K8s 等带阻断牌的组合——阻断 AA/KK/AK，让 SB 更难反加）。面对 3-bet，SB 要么 4Bet 要么弃牌，所以诈唬层必须选择"被 4Bet 可以干净弃牌"的牌。Gap Concept 在单挑 BB 的修正：满员桌跟注加注需要更强牌（Gap），但单挑 BB 已投 1BB 死钱、跟注价格极低，可以大幅突破 Gap——这就是 BB 防守 60%+ 与满员桌 BB 防守 25%-50% 的差距来源。（概念源自：《The Theory of Poker》David Sklansky Ch.2-3 Gap Concept；《Heads-Up No-Limit Hold’em》Collin Moshman Ch.3 翻前策略）',
+            '面对 SB 开池，BB 的防守范围分两叠。跟注叠：中小对子（22-TT）、同花连张（65s 以上）、弱 A 同花（A2s-A9s）、弱 K 同花（K6s-K9s）——这些牌靠便宜的赔率与隐含赔率实现权益，跟注不摊牌也能赢。3-bet 叠分两层：价值层（JJ+、AK，对 SB 宽范围领先明显，打价值也压缩 SB 的偷盲频率）与诈唬层（A5s、A4s、K8s 等带阻断牌的组合——阻断 AA/KK/AK，让 SB 更难反加）。面对 3-bet，SB 可选择跟注（有位置、合适赔率时）、4-bet 或弃牌，视手牌与深度而定；因此 BB 的 3-bet 诈唬层应选被跟注也有可玩性、被 4-bet 能干净弃牌的组合，并按 SB 的跟注/4-bet 频率调整诈唬比例。Gap Concept 在单挑 BB 的修正：满员桌跟注加注需要更强牌（Gap），但单挑 BB 已投 1BB 死钱、跟注价格极低，可以大幅突破 Gap——这就是 BB 防守 60%+ 与满员桌 BB 防守 25%-50% 的差距来源。（概念源自：《The Theory of Poker》David Sklansky Ch.2-3 Gap Concept；《Heads-Up No-Limit Hold’em》Collin Moshman Ch.3 翻前策略）',
         },
         {
           type: 'example',

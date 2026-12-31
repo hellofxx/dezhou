@@ -79,7 +79,7 @@ export const HEADS_UP_LESSON: Lesson = {
     '判断 BB 的 check 语义（OOP 方保留 x/r 杠杆、把决策权交给 IP），并区分它与示弱的差异',
   ],
   variant: 'heads-up',
-  variantContext: { dealerButtonPosition: 'HU_SB', anteStructure: 'sb_ante', stackDepth: 100 },
+  variantContext: { dealerButtonPosition: 'HU_SB', anteStructure: 'no_ante', stackDepth: 100 },
   content: [...L3HU_SB_U1_SECTIONS, ...L3HU_SB_U2_SECTIONS, ...L3HU_SB_U3_SECTIONS],
   quiz: [],
   examples: [

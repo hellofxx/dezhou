@@ -87,7 +87,7 @@ export const HEADS_UP_LESSON: Lesson = {
     '说明节点锁定（Node Locking）的作用（把对手偏离锁定为固定频率重解最优应对），并判断反制过头的风险',
   ],
   variant: 'heads-up',
-  variantContext: { anteStructure: 'sb_ante', stackDepth: 100 },
+  variantContext: { anteStructure: 'no_ante', stackDepth: 100 },
   content: [...L4HU_CTR_U1_SECTIONS, ...L4HU_CTR_U2_SECTIONS, ...L4HU_CTR_U3_SECTIONS],
   quiz: [],
   examples: [

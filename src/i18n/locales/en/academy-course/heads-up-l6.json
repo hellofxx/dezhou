@@ -21,8 +21,8 @@
       "question": "The core difference between HU tournaments and cash is:",
       "options": [
         "No difference",
-        "Blinds rise, chips are finite, ICM pressure dominates",
         "HU tournaments deal bigger cards",
+        "Blinds rise, chips are finite, ICM pressure dominates",
         "Cash has higher blinds"
       ],
       "explanation": "HU tournaments have rising blinds, finite chips, and ICM pressure, with strategy adjusting dynamically by stack depth."
@@ -40,8 +40,8 @@
     "l6hu-tourney-q3": {
       "question": "The ICM characteristic of an HU SNG final table is:",
       "options": [
-        "Extremely high ICM pressure, near full ring",
         "The winner takes all; ICM pressure is relatively low but still affects decisions",
+        "Extremely high ICM pressure, near full ring",
         "No ICM",
         "ICM only exists on the bubble"
       ],
@@ -51,8 +51,8 @@
       "question": "The effect of rising blinds on HU tournament strategy is:",
       "options": [
         "No effect",
-        "Waiting costs spike — raise action frequency rather than waiting for cards",
         "Be more conservative",
+        "Waiting costs spike — raise action frequency rather than waiting for cards",
         "Only affects cash games"
       ],
       "explanation": "Rising blinds spike your waiting cost; the correct strategy is raising shove/steal frequency and acting before the blinds devour you."
@@ -61,9 +61,9 @@
       "question": "The strategy at the 20-40BB medium-stack stage of HU tournaments is:",
       "options": [
         "All shoves",
-        "Min-raise + postflop, balancing steal and postflop",
+        "Only the nuts",
         "Pure waiting",
-        "Only the nuts"
+        "Min-raise + postflop, balancing steal and postflop"
       ],
       "explanation": "The medium stage (20-40BB) balances steal and postflop — min-raise plus postflop is reasonable, differing from the shallow-stack shove-dominant approach."
     },
@@ -100,10 +100,10 @@
     "l6hu-tourney-q9": {
       "question": "The boundary between the 20-40BB and the sub-15BB stack tiers is:",
       "options": [
-        "20-40BB uses min-raise plus postflop, below 15BB shoves dominate",
+        "The shallower you are, the more you should wait for good cards",
         "Both tiers should shove almost everything",
         "Both tiers should stick to min-raises",
-        "The shallower you are, the more you should wait for good cards"
+        "20-40BB uses min-raise plus postflop, below 15BB shoves dominate"
       ],
       "explanation": "Shove chips EV depends on P/S and on E when called: the larger S is, the tighter the calling range and the lower E, which pushes the break-even fold rate up — hence min-raise survives at 20-40BB and shoves take over below 15BB."
     },
@@ -112,8 +112,8 @@
       "options": [
         "About 50%",
         "About 60%",
-        "About 75%",
-        "About 90%"
+        "About 90%",
+        "About 75%"
       ],
       "explanation": "With winner-takes-all, heads-up ICM is roughly linear in chips: 60 ÷ (60 + 20) = 75%. 50% is the split-it-evenly figure; 60% takes 60BB as a share and forgets to divide by the 80BB total."
     }

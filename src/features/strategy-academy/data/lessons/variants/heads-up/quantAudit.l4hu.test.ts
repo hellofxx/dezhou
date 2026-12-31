@@ -14,10 +14,10 @@ import type { Lesson, QuizQuestion } from '../../../../types';
  * - 两街成牌概率 = 1 − (未中/剩牌) × (未中/剩牌)
  *
  * ===================== 人工复核索引（题号即 q6-q10） =====================
- * [正确] bn-opening-q6/q7/q8：57.1%（2 ÷ 3.5）、62.5%（2.5 ÷ 4）、−0.45BB（0.35×1.5 − 0.65×1.5）
+ * [正确] bn-opening-q6/q7/q8：66.7%（3 ÷ 4.5，3.5BB 开池）、62.5%（2.5 ÷ 4）、−0.45BB（0.35×1.5 − 0.65×1.5）
  * [正确] ev-adjustments-q6/q7/q8：20%（2 ÷ 10）、25%（2 ÷ 8）、+0.4BB（0.30×6 − 0.70×2）
- * [正确] gto-basics-q6/q7/q8：66.7%（1 ÷ 1.5）、25%（0.5 ÷ 2）、MDF 33.3% 与诈唬 40%
- * [正确] counter-strategies-q6/q7/q8：0BB、+0.9BB（0.8×1.5 − 0.2×1.5）、+1.60BB（0.55×4 − 0.45×1.33）
+ * [正确] gto-basics-q2/q6/q7/q8：3:1（半池价值:诈唬）、57.1%（1 ÷ 1.75，3/4 池）、MDF 下降且价值:诈唬比下降、MDF 33.3% 与诈唬 40%
+ * [正确] counter-strategies-q6/q7/q8：+0.28BB（0.65×1.5 − 0.35×2）、+0.9BB（0.8×1.5 − 0.2×1.5）、约 0.27BB（1.87 − 1.60）
  * [定性] 各课 q9/q10：宽度来源、保本点、隐含赔率、位置语义、节点锁定、反制过头
  * [正确] p4 / ex2 / ex3：0.21BB、两街 35%、1.5 ÷ 5 = 30%、半池 25%、4 ÷ 9.3 ≈ 43%
  * ==========================================================================
@@ -110,10 +110,10 @@ describe('quantAudit L4HU：新增内容结构', () => {
     }
   });
 
-  it('variantContext 统一 sb_ante + 100BB，按钮位归属只落在 bn-opening', () => {
+  it('variantContext 统一 no_ante + 100BB，按钮位归属只落在 bn-opening', () => {
     for (const lessonId of LESSON_IDS) {
       const ctx = lessonOf(lessonId).variantContext;
-      expect(ctx?.anteStructure, `${lessonId} 前注结构`).toBe('sb_ante');
+      expect(ctx?.anteStructure, `${lessonId} 前注结构`).toBe('no_ante');
       expect(ctx?.stackDepth, `${lessonId} 筹码深度`).toBe(100);
       if (lessonId === 'l4hu-bn-opening') {
         expect(ctx?.dealerButtonPosition).toBe('HU_SB');
@@ -153,15 +153,19 @@ describe('quantAudit L4HU：新增数值题逐题复算', () => {
   const breakEven = (extra: number) => extra / (1.5 + extra);
   const required = (call: number, pot: number, bet: number) => call / (pot + bet + call);
 
-  it('l4hu-bn-opening：50% / 57.1% / 62.5% 三条保本线与 EV 代入', () => {
+  it('l4hu-bn-opening：50% / 57.1% / 62.5% 三条保本线、3.5BB 开池 66.7% 与 EV 代入', () => {
     expect(pct(breakEven(1.5))).toBe(50);
     expect(pct(breakEven(2))).toBe(57.1);
     expect(pct(breakEven(2.5))).toBe(62.5);
+    expect(pct(breakEven(3))).toBe(66.7);
     expect(stealEV(0.35)).toBeCloseTo(-0.45, 10);
     expect(stealEV(0.55)).toBeCloseTo(0.15, 10);
     expect(stealEV(0.57)).toBeCloseTo(0.21, 10);
 
-    expect(answerOf('l4hu-bn-opening', 'l4hu-bn-opening-q6')).toBe('约 57.1%');
+    expect(answerOf('l4hu-bn-opening', 'l4hu-bn-opening-q1')).toBe(
+      '开池（min-raise）：它属于约 80% 的参与范围，翻后按牌面适配',
+    );
+    expect(answerOf('l4hu-bn-opening', 'l4hu-bn-opening-q6')).toBe('66.7%');
     expect(answerOf('l4hu-bn-opening', 'l4hu-bn-opening-q7')).toBe('62.5%');
     expect(answerOf('l4hu-bn-opening', 'l4hu-bn-opening-q8')).toContain('0.45BB');
 
@@ -193,24 +197,29 @@ describe('quantAudit L4HU：新增数值题逐题复算', () => {
     expect(formula).toContain('0.30×6 − 0.70×2 = 1.8 − 1.4 = +0.4BB');
   });
 
-  it('l4hu-gto-basics：MDF 与诈唬占比四条尺度（1/3、半池、满池、2 倍池）', () => {
+  it('l4hu-gto-basics：MDF 与诈唬占比尺度（1/3、半池、3/4 池、满池、2 倍池）与 q2/q6/q7', () => {
     const mdf = (b: number) => 1 / (1 + b);
     const bluff = (b: number) => b / (1 + 2 * b);
     expect(pct(mdf(1 / 3))).toBe(75);
     expect(pct(mdf(0.5))).toBe(66.7);
     expect(pct(mdf(1))).toBe(50);
+    expect(pct(mdf(0.75))).toBe(57.1);
     expect(pct(mdf(2))).toBe(33.3);
     expect(pct(bluff(0.5))).toBe(25);
     expect(pct(bluff(2))).toBe(40);
 
-    expect(answerOf('l4hu-gto-basics', 'l4hu-gto-basics-q6')).toBe('66.7%');
-    expect(answerOf('l4hu-gto-basics', 'l4hu-gto-basics-q7')).toBe('25%');
+    expect(answerOf('l4hu-gto-basics', 'l4hu-gto-basics-q2')).toBe('3:1');
+    expect(answerOf('l4hu-gto-basics', 'l4hu-gto-basics-q6')).toBe('57.1%');
+    expect(answerOf('l4hu-gto-basics', 'l4hu-gto-basics-q7')).toBe(
+      'MDF 下降；价值:诈唬比下降（诈唬占比上升）',
+    );
     expect(answerOf('l4hu-gto-basics', 'l4hu-gto-basics-q8')).toBe('33.3% 与 40%');
 
     const formula = contentText('l4hu-gto-basics');
-    expect(formula).toContain('f = b/(1+2b) = 1/(1+2) = 1/3');
-    expect(formula).toContain('2 倍池（b=2）：f = 2/(1+4) = 40%');
-    expect(formula).toContain('1/3 池 → 75%');
+    expect(formula).toContain('BB 的 MDF = 1/(1+b) = 1/1.5 ≈ 67%');
+    expect(formula).toContain('Alpha = 1 − MDF ≈ 33%');
+    expect(formula).toContain('f = b/(1+2b) = 1/3');
+    expect(formula).toContain('价值:诈唬 = 2:1');
   });
 
   it('l4hu-counter-strategies：0 / +0.3 / +0.6 / +0.9 BB 与 1/3 池 C-Bet EV', () => {
@@ -222,9 +231,17 @@ describe('quantAudit L4HU：新增数值题逐题复算', () => {
     const cbetEV = 0.55 * 4 - 0.45 * 1.33;
     expect(cbetEV).toBeCloseTo(1.6015, 3);
 
-    expect(answerOf('l4hu-counter-strategies', 'l4hu-counter-strategies-q6')).toBe('0BB');
+    expect(answerOf('l4hu-counter-strategies', 'l4hu-counter-strategies-q1')).toBe('55%');
+    expect(answerOf('l4hu-counter-strategies', 'l4hu-counter-strategies-q2')).toBe('+2.67BB');
+    expect(answerOf('l4hu-counter-strategies', 'l4hu-counter-strategies-q5')).toBe(
+      '对手面对 C-Bet 的弃牌频率约 62%',
+    );
+    expect(answerOf('l4hu-counter-strategies', 'l4hu-counter-strategies-q6')).toBe('+0.28BB');
     expect(answerOf('l4hu-counter-strategies', 'l4hu-counter-strategies-q7')).toBe('+0.9BB');
-    expect(answerOf('l4hu-counter-strategies', 'l4hu-counter-strategies-q8')).toBe('+1.60BB');
+    expect(answerOf('l4hu-counter-strategies', 'l4hu-counter-strategies-q8')).toBe('约 0.27BB');
+    expect(answerOf('l4hu-counter-strategies', 'l4hu-counter-strategies-q9')).toBe(
+      '他过牌后更频繁地攻击/偷池，因为他的过牌范围偏弱',
+    );
 
     const formula = contentText('l4hu-counter-strategies');
     expect(formula).toContain('0.4×1.5 − 0.6×1.5 = −0.3BB');

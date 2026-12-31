@@ -55,8 +55,8 @@
     "t9sd-integration-q2": {
       "question": "The main strategic difference between deep-stacked and short-stacked short deck is:",
       "options": [
-        "No difference",
         "Deep stacks: wider ranges, aggressive draw chasing; short stacks: more frequent, more direct preflop all-ins",
+        "No difference",
         "Short stacks have wider ranges",
         "Deep stacks don't chase draws"
       ],
@@ -66,8 +66,8 @@
       "question": "Short-deck review should focus most on:",
       "options": [
         "How much this hand lost",
-        "Whether the decision process (range/EV/size/opponent/emotion) was correct",
         "How many hands were won",
+        "Whether the decision process (range/EV/size/opponent/emotion) was correct",
         "How strong the opponent is"
       ],
       "explanation": "Review only process (decision quality), not results (win/loss), turning every hand into training for continuous improvement."
@@ -76,9 +76,9 @@
       "question": "Short-deck short stack (20BB) holding AQs, the most reasonable play is:",
       "options": [
         "Complex multi-street betting",
-        "Shove directly or small raise to shorten the decision tree",
+        "Fold",
         "Check to see a flop",
-        "Fold"
+        "Shove directly or small raise to shorten the decision tree"
       ],
       "explanation": "With a short stack you don't plan multiple streets; AQ has solid equity against wide ranges — shove or small raise is the standard play."
     },
@@ -96,9 +96,9 @@
       "question": "The core dividing line between top short-deck players and amateurs is:",
       "options": [
         "Luck",
-        "Decision framework (short-deck thinking + frequency balance + discipline)",
+        "Chip count",
         "Talent",
-        "Chip count"
+        "Decision framework (short-deck thinking + frequency balance + discipline)"
       ],
       "explanation": "Pros rely on systems (short-deck thinking, frequency balance, discipline); amateurs rely on full-ring intuition."
     },
@@ -113,10 +113,10 @@
       "explanation": "Against a 3-bet-too-much opponent, marginal hands only fold after a 3-bet — narrow the opening range."
     },
     "t9sd-case-study-q3": {
-      "question": "A pro short-deck player holding an overpair on a wet board (9♦8♣3♥) should:",
+      "question": "A pro short-deck player holding an overpair on a wet board (9♦8♣6♥) should:",
       "options": [
-        "1/3-pot small bet",
         "2/3+ pot big bet for protection (short-deck draw density is high)",
+        "1/3-pot small bet",
         "Check",
         "Fold immediately"
       ],
@@ -126,8 +126,8 @@
       "question": "Top short-deck players deciding with the same framework after losing multiple all-ins reflects:",
       "options": [
         "Stubbornness",
-        "Emotional discipline — treating variance as an uncontrollable variable and controlling only decision quality",
         "Not caring about winning/losing",
+        "Emotional discipline — treating variance as an uncontrollable variable and controlling only decision quality",
         "Good luck"
       ],
       "explanation": "Top players treat variance as an external variable and control only decision quality — the ultimate form of \"process vs result\" separation."
@@ -136,17 +136,17 @@
       "question": "The most valuable way to study pro short-deck hands is:",
       "options": [
         "Copying the moves",
-        "Deconstructing layer by layer with the decision loop and distilling reusable principles",
+        "Imitating luck",
         "Only watching how much they win",
-        "Imitating luck"
+        "Deconstructing layer by layer with the decision loop and distilling reusable principles"
       ],
       "explanation": "Deconstruction + comparing gaps + distilling principles converts the pro framework into your own system."
     },
     "t9sd-tournament-structure-q1": {
       "question": "A six-handed table with a 0.1bb ante per player raises pre-flop dead money from 1.5bb to:",
       "options": [
-        "1.6bb",
         "2.1bb",
+        "1.6bb",
         "2.6bb",
         "6.0bb"
       ],
@@ -156,8 +156,8 @@
       "question": "The break-even fold rate for a 2.2bb open therefore becomes about:",
       "options": [
         "45.2%",
-        "51.2%",
         "59.5%",
+        "51.2%",
         "66.7%"
       ],
       "explanation": "Alpha = 2.2 / (2.1 + 2.2) = 51.2%; without antes it is 2.2 / 3.7 = 59.5%."
@@ -166,9 +166,9 @@
       "question": "Facing a 2.2bb open, the ante structure pulls the big blind call threshold from 24.5% down to about:",
       "options": [
         "18.0%",
-        "21.8%",
+        "27.3%",
         "25.0%",
-        "27.3%"
+        "21.8%"
       ],
       "explanation": "1.2 / (2.1 + 2.2 + 1.2) = 1.2 / 5.5 = 21.8%, 2.7 points below the no-ante figure."
     },

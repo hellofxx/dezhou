@@ -1,20 +1,20 @@
 {
   "lessonContent": {
     "l8hu-exploitative": [
-      "HU Exploitation: Not Abandoning GTO, Calibrating It",
-      "HU exploitative play profits from the opponent's deviations from equilibrium. But HU pros don't \"abandon\" GTO; they \"calibrate\" it: using equilibrium frequencies as the baseline and making minimum necessary deviations against the opponent's clear deviations. HU is the format where reading people is most valuable — facing one opponent, you can quickly identify his leaks and harvest with targeted strategies.",
-      "The right posture of exploitation: aim the direction at the opponent's leak (Maximally Exploitative), keep the magnitude minimal (Minimally Exploitative). Every deviation opens your own leaks, so keep the magnitude controlled and return to baseline when the opponent adjusts.",
-      "Frequency Reading: From Statistics to Exploitation",
-      "Frequency reading is the foundation of HU exploitation: identify the opponent's four-dimensional tendencies (open rate, fold rate vs C-Bets, 3-bet rate, showdown tendency), then harvest with targeted strategies. Folds too much → raise C-Bet/steal frequency; calls too loose (station) → value-bet thin value and cut pure bluffs; 3-bets too often → narrow the open and add 4Bet; C-Bets too often → raise x/r. Identification relies on 50-100 hand statistics; single-hand impressions don't count.",
-      "Example: You observe a HU opponent who folds to C-Bets at 62% (equilibrium ~45%). That's a clear over-folding leak. Exploit: raise your flop C-Bet frequency and bluff density overall, even adding weak hands that originally checked to the betting range. But cap it at \"I still don't lose if he tightens to 50%\" — keeping correction room. That's a \"directed, disciplined deviation\".",
-      "Example 2 (range polarization): Against a station who calls too loose, polarize your betting range — bet value with the nuts, semi-bluff with strong draws, check middle hands. Because the station calls with weak hands, your wide value range gets overpaid. Meanwhile cut pure bluffs (he doesn't fold) and convert bluffs to semi-bluffs or checks.",
-      "Example 3 (dynamic adjustment): After you raise steal frequency, the opponent starts 3-betting frequently — he's discovered your deviation. Now you must return to the GTO baseline (narrow the steal range, reduce pure bluffs), or your newly opened leaks get harvested in reverse. Exploitation is a dynamic game: deviate → get detected → return to baseline, looping.",
-      "Counterintuitive point: the biggest risk of exploitation isn't \"exploiting too little\" but \"over-exploiting and becoming the leak yourself\". HU pros always keep one hand on the GTO baseline wheel while harvesting — the moment the opponent adjusts, they snap back.",
-      "Exploitation execution in five steps: (1) HUD-collect enough samples to confirm the leak; (2) lock the node in a solver for the optimal response; (3) compare to baseline and mark the pushed-up frequencies and sizes; (4) execute live; (5) re-check the sample every 500 hands. A \"lock\" without data support is exploitation on paper.",
+      "Exercise 1: Put the Opponent on a Four-Dimension Frequency Sheet",
+      "Table exercise: open your last 100 heads-up hands and fill a four-box sheet per opponent — (1) open rate (2) fold-to-C-Bet rate (3) 3-bet rate (4) showdown tendency (WTSD or showdown win rate), each with a number + sample size. Example: 68-hand sample, opens 75%, folds to C-Bet 62%, 3-bets 8%, WTSD 38% → profile \"opens wide + overfolds to continued betting\". Theoretical basis (calibrating GTO, maximal direction / minimal magnitude) points back to Theory Chapter T7 \"Targeted Adjustments\" (t7hu-exploit); this lesson only covers logging and execution.",
+      "Exercise output: a one-line profile + one testable deviation direction + current sample size. Anything under 50 hands is marked \"observing\" and must not change strategy.",
+      "Exercise 2: Three Hand Drills — Overfolder, Calling Station, Counterattack",
+      "Drill 1 (overfolding): SB min-raises to 2BB and you observe BB folding 62% to opens. Pick three suited connectors you would otherwise fold (e.g. 8♣7♣, 9♦8♦, 7♥6♥) and open them, then recompute with the steal EV formula from Theory Chapter T7 \"Targeted Adjustments\": f×1.5 − (1−f)×1.5; f = 62% → 0.62×1.5 − 0.38×1.5 = +0.36BB, so the pure steal already profits. Write down that if the opponent fixes his fold rate to 50%, you drop those three hands again.",
+      "Hand (calling station): you are SB with K♦Q♦, min-raise to 2BB, BB calls; board Q♥8♣4♠, pot 4BB, BB checks. The opponent has a 60-hand sample with WTSD 41% and folds only 30% to C-Bets. Exercise: choose the bet size — bet 3BB (75% pot) against his weak pairs and draws, not a 1/3-pot small-bet template; if called, keep value betting a similar size on the turn and list the 8x, 4x and backdoor draws he will call with as your value sources.",
+      "Hand (counterattack): BB's 3-bet rate rises from the 10% baseline to 20%. Do you still min-raise J♠9♠ from SB? Recompute against the 50% break-even line: when his fold rate drops to 30%, EV = 0.3×1.5 − 0.7×1.5 = −0.6BB. Exercise: write the three actions for returning to baseline (tighten opens, remove J9s from your opens, cut pure bluffs), and set an observation window: deviate again only after the 3-bet rate falls back to 10%-12%.",
+      "Hand (sample noise): in a 20-hand sample the opponent folds only 30% to C-Bets, looking like a calling station, but the standard error √(0.30×0.70/20) ≈ 10.3 percentage points and the gap from the 45% equilibrium line is only about 1.5 standard errors. Exercise: play the baseline for now and write a reminder to \"check again at 100 hands\"; change frequencies only when the gap exceeds about 2 standard errors.",
+      "Exercise 3: Turn \"over-exploiting\" into a checkable list. Before each deviation write three lines: the evidence of the opponent's deviation (sample hands + frequency), your deviation action and size, and the frequency at which the opponent would adjust and you would return to baseline. If you can't write all three lines, don't deviate.",
+      "Lesson practice checklist: (1) update the four-box frequency sheet every 20 hands; (2) every deviation must trace back to the node-locking formula in Theory Chapter T7 \"Targeted Adjustments\"; (3) each week review 3 deviated hands for \"is the direction right, is the size too large\"; (4) return to baseline when counter-signals appear (changes in 3-bet rate or fold-to-C-Bet rate) — never double down out of stubbornness.",
       "The marginal gain of exploitation must price EV and noise together (P = pot, b = bet size, f = fold rate, p = observed frequency, n = sample size):\nOne-street EV = f × P − (1 − f) × b\nFrequency standard error = √(p(1−p)/n)\n\nThe same 1/3-pot C-Bet (P = 4BB, b = 1.33BB):\nEquilibrium f = 45%: EV = 0.45×4 − 0.55×1.33 = 1.80 − 0.73 ≈ +1.07BB\nOpponent f = 62%: EV = 0.62×4 − 0.38×1.33 = 2.48 − 0.51 ≈ +1.97BB\nMarginal +0.90BB — that is where the deviation direction comes from.\n\nSignificance: with p = 0.62 the standard error is √(0.62×0.38/100) ≈ 4.9 percentage points over 100 hands and ≈ 10.9 percentage points over 20 hands.\nThe 17-point gap between 62% and 45% is about 3.5 standard errors over 100 hands (deviate) but only about 1.6 over 20 hands (hold still).\n\nHow to read it: the EV sign gives the direction, the standard error gives the magnitude cap — only when both clear the bar does the deviation go into your strategy.",
-      "Theory support: when to tighten or widen and when you must return to baseline is Theory Academy T7 \"Targeted Adjustments\" — that chapter turns \"observe the deviation → capped adjustment → roll back when countered\" into an executable order, and this lesson's five-step loop is its strategy-side application.",
-      "Theory support: the open rate, fold-to-C-Bet and 3-bet rate cited here, with their definitions and HU baselines, are Theory Academy T7 \"Heads-Up Match Metrics\" — that chapter gives each metric's definition and sample-size requirement, and underpins the rule that \"62% is a deviation while 35% is noise\".",
-      "HU exploitation in three lines:\nUse equilibrium as the baseline — aim the direction at the leak, cap the magnitude, and demand enough evidence\nFolds too much → bet and bluff more; calls too much → bluff less and widen the value range with thin value bets\nOnce the opponent's frequencies change, return to baseline — exploitation is a \"deviate, get detected, reset\" loop, not a one-time setting"
+      "Theory Academy T7 \"Targeted Adjustments\": the sequence \"observe deviation → bounded adjustment → roll back after the opponent counters\", node locking and the steal EV formula in Exercise 2 and the hands all come from that chapter; first read it as a process, then come back to these drills.",
+      "Theory Academy T7 \"Heads-Up Match Metrics\": the definition, baseline value and sample-size requirement of each metric in the four-box sheet are in that chapter; the 68-hand / 100-hand sample judgements here also follow that chapter.",
+      "Lesson wrap-up: four-box frequency sheet → three hand drills (overfolder / calling station / counterattack) → use EV and standard error to size the deviation → return to baseline as soon as the opponent changes. Direction points back to t7hu-exploit; metric definitions point back to t7hu-stats."
     ]
   },
   "lessonQuiz": {
@@ -22,8 +22,8 @@
       "question": "The correct basis of HU exploitation is:",
       "options": [
         "Completely abandoning GTO",
-        "Using GTO as the baseline and making minimum necessary deviations against clear opponent deviations",
         "Only feel",
+        "Using GTO as the baseline and making minimum necessary deviations against clear opponent deviations",
         "Always maximum deviation"
       ],
       "explanation": "Exploitation is \"calibrating GTO\" rather than abandoning it: using equilibrium frequencies as the baseline and making directed, capped deviations against opponent deviations."
@@ -39,32 +39,32 @@
       "explanation": "An over-folding opponent makes steal and C-Bet fold rates automatic profit — raise C-Bet/steal frequency and bluff density."
     },
     "l8hu-exploitative-q3": {
-      "question": "Against a station who calls too loose, the correct exploitation is:",
+      "question": "Your opponent is a calling station: over 100 hands they fold only 30% to C-bets with a 41% showdown rate. You currently c-bet air frequently and get called too often. Next you should:",
       "options": [
-        "Add pure bluffs",
-        "Polarize the betting range, value-bet thin value, cut pure bluffs",
+        "Cut pure bluffs, shift to value betting with wider thin value, exploiting their over-calling",
+        "C-bet air even more",
         "Stop betting entirely",
-        "Only the nuts"
+        "Only open, never c-bet"
       ],
-      "explanation": "A station calls with weak hands so thin value bets get overpaid; pure bluffs are useless (he doesn't fold) — convert to semi-bluffs or checks."
+      "explanation": "When your opponent calls too loosely, bluffs have low fold equity; reduce pure bluffs and widen value bets and thin value, because they call with weaker hands and value bets have higher expectation."
     },
     "l8hu-exploitative-q4": {
-      "question": "After you raise steals, the opponent starts 3-betting frequently. The correct move is:",
+      "question": "You steal from SB with A5s, fold to BB's 3-bet as planned, then see BB show down a 72o 3-bet bluff. The most correct response is:",
       "options": [
-        "Keep increasing steals",
-        "Return to the GTO baseline and narrow the range",
-        "Stop opening entirely",
-        "Ignore the opponent's reaction"
+        "Immediately widen your calling range to all aces",
+        "Call 3-bets with any two cards",
+        "Don't adjust from one showdown; return to baseline, keep observing, and decide on a deviation only after 50-100 hands of frequency data",
+        "Never steal again"
       ],
-      "explanation": "The opponent detected your deviation and your newly opened leaks will be harvested in reverse — you must return to baseline. Exploitation is a \"deviate → get detected → return\" dynamic game."
+      "explanation": "One showdown is noise and does not prove the opponent's overall 3-bet range; exploitation discipline requires frequency evidence over 50-100 hands, otherwise you risk being counter-exploited."
     },
     "l8hu-exploitative-q5": {
       "question": "HU exploitation's frequency reading relies on:",
       "options": [
         "Single-hand impressions",
-        "50-100 hand statistics",
+        "Random guessing",
         "Opponent's appearance",
-        "Random guessing"
+        "50-100 hand statistics"
       ],
       "explanation": "Frequency reading relies on 50-100 hand statistics (open rate/fold rate/3-bet rate/showdown tendency); single-hand impressions are noise."
     },
@@ -81,8 +81,8 @@
     "l8hu-exploitative-q7": {
       "question": "In a 100-hand sample the opponent folds to C-Bets 62 times. The standard error of this frequency is about:",
       "options": [
-        "About 4.9 percentage points",
         "About 2.4 percentage points",
+        "About 4.9 percentage points",
         "About 17 percentage points",
         "About 0.6 percentage points"
       ],
@@ -92,8 +92,8 @@
       "question": "With only a 20-hand sample you see the opponent fold 62% (baseline 45%). By significance testing the correct action is:",
       "options": [
         "Double the C-Bet frequency right away",
-        "Keep sampling and hold off on deviating",
         "Cut the C-Bet frequency instead",
+        "Keep sampling and hold off on deviating",
         "Switch to maximum deviation immediately"
       ],
       "explanation": "Over 20 hands the standard error is √(0.62×0.38/20) ≈ 10.9 percentage points, so the 17-point gap is only about 1.6 standard errors — short of the 2-standard-error bar, and the observation may still be noise. The correct move is to gather more sample first; deviating hard on thin data turns you into the opponent's exploitation target."
@@ -101,20 +101,20 @@
     "l8hu-exploitative-q9": {
       "question": "A sound HU exploitative adjustment must have all of:",
       "options": [
-        "Direction, a magnitude cap and sample evidence",
+        "Magnitude only",
         "Direction only",
         "Sample size only",
-        "Magnitude only"
+        "Direction, a magnitude cap and sample evidence"
       ],
       "explanation": "All three gates are mandatory: direction (which way to deviate), magnitude (how far, measured as a frequency gap rather than a feeling) and evidence (whether the sample supports that direction). No direction is random play; no magnitude cap becomes a new leak once the opponent adjusts; no evidence is just \"I think he folds a lot\"."
     },
     "l8hu-exploitative-q10": {
       "question": "At the same node, opponent A folds to C-Bets 62% while opponent B folds only 30%. Your betting-range adjustment should be:",
       "options": [
-        "Raise bluff density against A; cut bluffs and widen the value range against B",
+        "Cut bluffs against A and raise them against B",
         "Raise bluff density against both",
         "Cut bluff density against both",
-        "Cut bluffs against A and raise them against B"
+        "Raise bluff density against A; cut bluffs and widen the value range against B"
       ],
       "explanation": "The exploitation direction follows the direction of the deviation: A over-folds → the fold rate pays you, so raise bluff density and betting frequency; B over-calls → pure bluffs stop working, so cut bluffs, widen the value range and add thin value bets. The two directions are opposite — using one set of frequencies against both simply gives away the exploit."
     }
@@ -244,10 +244,10 @@
   },
   "lessonObjectives": {
     "l8hu-exploitative": [
-      "Explain that heads-up exploitation means \"calibrating GTO\" rather than abandoning it (using equilibrium frequencies as the baseline and deviating minimally against clear deviations)",
-      "List the four reading dimensions (open rate, fold-to-C-Bet, 3-bet rate, showdown tendencies) and the exploitation direction matching each",
+      "Explain, with reference to Theory Chapter T7 \"Targeted Adjustments\", that heads-up exploitation is \"calibrating GTO\" (using equilibrium frequencies as the baseline and deviating minimally against clear deviations)",
+      "List the four reading dimensions (open rate, fold-to-C-Bet, 3-bet rate, showdown tendencies) and write one exploitation action for each",
       "Judge that against a calling station you should polarize your betting range (nuts for value plus strong-draw semi-bluffs, fewer pure bluffs)",
-      "Apply the five-step exploitation loop (confirm the leak with a HUD -> node lock -> compare to baseline -> execute -> recheck every 500 hands) and judge that you should return to the GTO baseline when the opponent counters"
+      "Apply the five-step exploitation loop and the 62% vs 45% sample-significance exercise, and judge that you should return to the GTO baseline when the opponent counters"
     ]
   },
   "unitTitle": {

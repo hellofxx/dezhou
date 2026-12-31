@@ -17,15 +17,15 @@ export const LEVEL_7HU_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l7hu-stakes-q2',
       question: 'HU 中以下哪类牌的价值提升最多？',
-      options: ['72o', '任何对子和 Ax', '同花连牌', '小对子'],
-      correctIndex: 1,
+      options: ['任何对子和 Ax', '72o', '同花连牌', '小对子'],
+      correctIndex: 0,
       explanation: 'HU 中任何对子都是强牌，Ax 都是强牌。这些牌的价值大幅提升。',
     },
     {
       id: 'l7hu-stakes-q3',
       question: 'HU 中面对紧弱型对手应该？',
-      options: ['减少 bluff', '频繁 C-Bet，多 bluff', '只打价值下注', '尊重对手'],
-      correctIndex: 1,
+      options: ['减少 bluff', '只打价值下注', '频繁 C-Bet，多 bluff', '尊重对手'],
+      correctIndex: 2,
       explanation: '面对紧弱型对手应该频繁 C-Bet 和 bluff，因为他们弃牌率高。',
     },
     {
@@ -38,16 +38,16 @@ export const LEVEL_7HU_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l7hu-stakes-q5',
       question: 'HU 中顶对弱踢脚的正确打法是？',
-      options: ['Check-Fold', '控制底池', '更宽的价值下注', 'All-in'],
-      correctIndex: 2,
+      options: ['更宽的价值下注', '控制底池', 'Check-Fold', 'All-in'],
+      correctIndex: 0,
       explanation: 'HU 中范围更宽，顶对弱踢脚也是强牌，应该更宽地价值下注。',
     },
     {
       id: 'l7hu-stakes-q6',
       question:
         '单挑 100BB：SB min-raise 2BB、BB 跟注，翻牌圈底池 4BB、双方身后 98BB。此刻的 SPR 约为：',
-      options: ['约 4.3', '约 12', '约 24.5', '约 98'],
-      correctIndex: 2,
+      options: ['约 4.3', '约 24.5', '约 12', '约 98'],
+      correctIndex: 1,
       explanation:
         'SPR = 有效筹码 ÷ 翻牌圈底池 = 98 ÷ 4 = 24.5。约 4.3 是 3-bet 底池（80 ÷ 18.5）的口径；约 12 用 100 ÷ 8 把双方翻前投入重复算进底池；约 98 只是有效筹码，忘了除以底池。',
     },
@@ -55,8 +55,8 @@ export const LEVEL_7HU_QUIZ_BANK: Record<string, QuizQuestion[]> = {
       id: 'l7hu-stakes-q7',
       question:
         '翻牌圈底池 4BB，你下注 2BB（半池）；对手弃牌率 40%，被跟注时你的胜率 70%。这手薄价值下注的 EV 约为：',
-      options: ['+3.76BB', '+1.60BB', '+2.16BB', '+0.60BB'],
-      correctIndex: 0,
+      options: ['+0.60BB', '+1.60BB', '+2.16BB', '+3.76BB'],
+      correctIndex: 3,
       explanation:
         'EV = f×P + (1−f)×[e×(P+b) − (1−e)×b] = 0.4×4 + 0.6×(0.7×6 − 0.3×2) = 1.60 + 0.6×3.60 = +3.76BB。+1.60 只算了弃牌分支；+2.16 只算了被跟注分支；+0.60 把净收益写成 (e−f)×b。',
     },

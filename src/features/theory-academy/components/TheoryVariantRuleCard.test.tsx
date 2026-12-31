@@ -76,7 +76,7 @@ describe('TheoryVariantRuleCard', () => {
       i18n.t('variant.headsUpRules.preflopFirstValue'),
       i18n.t('variant.headsUpRules.postflopFirstValue'),
       '0.5 / 1',
-      i18n.t('variant.headsUpRules.anteYes'),
+      i18n.t('variant.headsUpRules.anteNo'),
     ]);
   });
 

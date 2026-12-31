@@ -56,8 +56,8 @@
     "t6sd-sizing-q2": {
       "question": "Holding an overpair on a wet short-deck board (many draws), the correct size is:",
       "options": [
-        "1/3-pot small bet",
         "2/3+ pot big bet to protect the made hand",
+        "1/3-pot small bet",
         "Check",
         "Fold immediately"
       ],
@@ -66,9 +66,9 @@
     "t6sd-sizing-q3": {
       "question": "Holding top pair on a relatively dry short-deck board (K♠7♦J♣), the correct size is:",
       "options": [
-        "1/3-pot small thin-value bet",
-        "Overbet shove",
         "Check",
+        "Overbet shove",
+        "1/3-pot small thin-value bet",
         "Fold immediately"
       ],
       "explanation": "The opponent rarely hits a dry board; a 1/3-pot small thin-value bet works, getting wide-range weak hands to pay."
@@ -77,9 +77,9 @@
       "question": "Why do short-deck bet sizes trend larger overall?",
       "options": [
         "Bigger pots",
-        "Big pots + high draw density require big sizes to protect made hands and extract value",
+        "No reason",
         "Cards are dealt slowly",
-        "No reason"
+        "Big pots + high draw density require big sizes to protect made hands and extract value"
       ],
       "explanation": "Short-deck pots are big and draw density is high — big sizes are needed to protect made hands, charge draws, and extract value."
     },
@@ -97,8 +97,8 @@
       "question": "Why is consecutive value betting more frequent in short deck than standard hold'em?",
       "options": [
         "Pots are smaller",
-        "Made-hand value is high and strong made hands need multiple streets to extract",
         "Cards are dealt slowly",
+        "Made-hand value is high and strong made hands need multiple streets to extract",
         "No reason"
       ],
       "explanation": "Short-deck flushes/straights and similar made hands are highly valuable and need consecutive streets of betting to extract full value."
@@ -107,9 +107,9 @@
       "question": "Holding top pair on a relatively dry short-deck board (K♠7♦J♣→6♥→9♣), the correct betting line is:",
       "options": [
         "Bet only one street",
-        "Three barrels — the board stays dry and the opponent rarely hits",
+        "Big bets on turn and river",
         "Check everything",
-        "Big bets on turn and river"
+        "Three barrels — the board stays dry and the opponent rarely hits"
       ],
       "explanation": "On a dry board the turn/river don't improve the opponent's draws and your top pair stays ahead — three barrels collect full value."
     },
@@ -126,8 +126,8 @@
     "t6sd-barrel-q4": {
       "question": "Deep-stacked in short deck, consecutive betting with strong made hands requires:",
       "options": [
-        "Small bets for pot control",
         "Big sizes so the pot grows geometrically and the shove lands on the river",
+        "Small bets for pot control",
         "Checking",
         "Shoving immediately"
       ],
@@ -137,8 +137,8 @@
       "question": "\"The board changing hands matters more than your hand strength\" means:",
       "options": [
         "The board doesn't matter",
-        "When the turn/river completes the opponent's draws, lower frequency even if you're ahead",
         "Hand strength matters most",
+        "When the turn/river completes the opponent's draws, lower frequency even if you're ahead",
         "No need to watch the board"
       ],
       "explanation": "When the board changes hands, the combos beating you multiply — lower firing frequency even if you're still ahead."
@@ -148,8 +148,8 @@
       "options": [
         "2.1%",
         "2.6%",
-        "3.2%",
-        "4.3%"
+        "4.3%",
+        "3.2%"
       ],
       "explanation": "Only 31 cards remain unknown after a short-deck flop, so one out is 1 / 31 = 3.2%; holdem gives 1 / 47 = 2.1%."
     },
@@ -187,9 +187,9 @@
       "question": "Facing a pot-size bet on a short-deck flop with a flush draw, the correct read is:",
       "options": [
         "Call, since a flush is worth so much",
-        "The raw quote already fails: 30.1% is under the 33.3% threshold",
+        "Raise to double pot to make up the equity",
         "Fold, since you have zero outs",
-        "Raise to double pot to make up the equity"
+        "The raw quote already fails: 30.1% is under the 33.3% threshold"
       ],
       "explanation": "The pot-size threshold is 8 / 24 = 33.3% while the two-street quote is 30.1%, so the call is mispriced before any discount."
     }

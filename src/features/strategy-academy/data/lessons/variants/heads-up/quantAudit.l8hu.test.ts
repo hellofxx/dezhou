@@ -72,9 +72,9 @@ describe('quantAudit L8HU：结构与门禁字段', () => {
     expect(answerOf(`${LESSON_ID}-q5`)).toBe('跨 50-100 手的统计');
     expect(quizOf(`${LESSON_ID}-q5`).options).toEqual([
       '单手牌印象',
-      '跨 50-100 手的统计',
-      '对手外貌',
       '随机猜测',
+      '对手外貌',
+      '跨 50-100 手的统计',
     ]);
   });
 
@@ -142,10 +142,10 @@ describe('quantAudit L8HU：结构与门禁字段', () => {
     expect(p4?.options.find((o) => o.isCorrect)?.action).toBe('Bet 3BB（75% pot）');
   });
 
-  it('变体上下文为 sb_ante/100BB 且不引入 dealerButtonPosition', () => {
+  it('变体上下文为 no_ante/100BB 且不引入 dealerButtonPosition', () => {
     const context = lesson().variantContext;
     expect(lesson().variant).toBe('heads-up');
-    expect(context?.anteStructure).toBe('sb_ante');
+    expect(context?.anteStructure).toBe('no_ante');
     expect(context?.stackDepth).toBe(100);
     expect(context?.dealerButtonPosition).toBeUndefined();
   });

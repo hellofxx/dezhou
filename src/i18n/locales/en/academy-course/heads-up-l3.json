@@ -49,39 +49,39 @@
     "l3hu-bn-aggression-q1": {
       "question": "The core frequency advantage of the HU button (SB) is:",
       "options": [
-        "Acting last postflop (IP), one more piece of information on every street",
-        "Acting last preflop, one more piece of information every hand",
         "Seeing the flop for free every hand",
+        "Acting last preflop, one more piece of information every hand",
+        "Acting last postflop (IP), one more piece of information on every street",
         "Always having better starting cards"
       ],
       "explanation": "The SB is the button: it opens the action first preflop, and only after the flop does it get the final word — that is the real core advantage. \"Acting last preflop\" is full-ring button thinking, and bringing it into HU is exactly the trap here. C is the SB completing the blind to see the flop, not a positional advantage."
     },
     "l3hu-bn-aggression-q2": {
-      "question": "The typical HU button (SB) opening frequency is about:",
+      "question": "Heads-up button opens about 80% of hands, versus about 40%-50% for a full-ring BTN. What mainly makes the extra hands profitable?",
       "options": [
-        "About 30%",
-        "About 50%",
-        "About 80%",
-        "100%"
+        "Acting last postflop, plus thin value and steal equity from the wider range",
+        "A larger open size",
+        "Generally stronger absolute hand strength",
+        "Lower rake"
       ],
-      "explanation": "The HU SB opens about 80%: only one opponent, any pair and Ax are strong hands, and the SB holds position postflop. 100% is close but not GTO (some junk still folds)."
+      "explanation": "Heads-up you face only one opponent and the button (SB) acts last postflop; the extra hands profit from position, thin value and fold equity rather than raw hand strength."
     },
     "l3hu-bn-aggression-q3": {
-      "question": "On a dry high board (K♠7♦2♣), the HU button C-Bet tendency is:",
+      "question": "On a dry high-card flop K♠7♦2♣, SB c-bets small at high frequency against BB's wide defending range. The main benefit comes from:",
       "options": [
-        "1/3-pot small bets at high frequency (about 70%-80%)",
-        "Overbet shove",
-        "Check everything",
-        "Only bet the nuts"
+        "Getting all-in immediately with strong hands",
+        "High fold equity as many marginal hands can't continue, while small sizing keeps weaker hands in the calling range",
+        "Stopping the opponent from raising",
+        "Building a big pot to reach showdown"
       ],
-      "explanation": "The opponent rarely hits a dry high board; 1/3-pot small bets steal pots and bet thin value at high frequency — the standard play. Overbets/only-nuts waste the frequency advantage."
+      "explanation": "On a dry high-card board SB has a range advantage and many of BB's marginal hands have no reason to continue; a 1/3-pot bet applies pressure while preserving range advantage and pot control when called."
     },
     "l3hu-bn-aggression-q4": {
       "question": "The correct meaning of \"constant pressure\" on the HU button is:",
       "options": [
         "Bet mindlessly every street",
-        "Seize initiative with high-frequency opens and C-Bets, but mix checks on wet boards to keep the pot small",
         "Bet to the river forever",
+        "Seize initiative with high-frequency opens and C-Bets, but mix checks on wet boards to keep the pot small",
         "Only bluff, never value"
       ],
       "explanation": "Constant pressure is a frequency advantage, not mindless firing. On wet boards or when the turn changes hands, mix checks to keep the pot small and stay wary of the BB's check-raise counterattack."
@@ -89,35 +89,50 @@
     "l3hu-bn-aggression-q5": {
       "question": "The math basis for the HU button opening about 80% is:",
       "options": [
-        "Any pair and Ax are strong against one opponent",
+        "Bigger pots",
         "Cards are dealt better",
         "Rules allow more opens",
-        "Bigger pots"
+        "Any pair and Ax are strong against one opponent"
       ],
       "explanation": "HU faces only one opponent; any pair, Ax, and suited connectors have enough equity against a wide range, plus the SB holds position postflop — hence high-frequency opens."
     },
     "l3hu-bn-aggression-q6": {
       "question": "The pot is 4BB and you bet 1.33BB (1/3 pot) on a dry high board. The break-even fold rate of this C-Bet is about:",
-      "options": ["About 25%", "About 33%", "About 40%", "About 67%"],
+      "options": [
+        "About 25%",
+        "About 33%",
+        "About 40%",
+        "About 67%"
+      ],
       "explanation": "Break-even fold rate f = b ÷ (P + b) = 1.33 ÷ (4 + 1.33) ≈ 25%. The \"about 33%\" figure comes from dividing the bet by the pot (1.33 ÷ 4), which is the wrong denominator; a 2/3-pot bet is what needs about 40%."
     },
     "l3hu-bn-aggression-q7": {
-      "question": "The pot is 4BB, you bet 1.33BB, and the BB folds 60% of the time. The EV of this one-street C-Bet is about:",
-      "options": ["+1.87BB", "+2.40BB", "+1.07BB", "-0.53BB"],
-      "explanation": "EV = f × P − (1 − f) × b = 0.6 × 4 − 0.4 × 1.33 = 2.4 − 0.53 ≈ +1.87BB. +2.40 counts only the fold payoff and ignores the loss when called; +1.07 subtracts 1.33 once instead of multiplying it by 40%."
+      "question": "Pot is 4BB, you bet 1.33BB (1/3 pot), and your opponent folds 70% of the time. The EV of this street's C-bet is about:",
+      "options": [
+        "+1.87BB",
+        "+2.40BB",
+        "+3.00BB",
+        "−0.40BB"
+      ],
+      "explanation": "EV = f×P − (1−f)×B = 0.7×4 − 0.3×1.33 ≈ 2.8 − 0.4 = +2.40BB. Raising the fold rate from 60% to 70% adds about 0.53BB of expectation."
     },
     "l3hu-bn-aggression-q8": {
       "question": "Same 4BB pot, but now a wet board and a 2/3-pot bet (2.67BB). The break-even fold rate rises to:",
-      "options": ["About 25%", "About 40%", "About 50%", "About 67%"],
+      "options": [
+        "About 25%",
+        "About 50%",
+        "About 40%",
+        "About 67%"
+      ],
       "explanation": "f = 2.67 ÷ (4 + 2.67) ≈ 40%, 15 points above the 25% of a 1/3-pot bet. The same hand needs more folds on a wet board to break even — that is the arithmetic reason frequency has to come down."
     },
     "l3hu-bn-aggression-q9": {
       "question": "The math precondition for keeping 70%-80% C-Bet frequency on dry high boards is:",
       "options": [
-        "The opponent's fold rate stays above the 25% break-even line",
+        "Every street must be bet to the river",
         "The opponent never folds",
         "The opening range must tighten to 20%",
-        "Every street must be bet to the river"
+        "The opponent's fold rate stays above the 25% break-even line"
       ],
       "explanation": "At 1/3 pot a 25% fold rate already breaks even; while the BB's fold rate stays above that line, wide-range high-frequency C-Bets keep profiting. If the opponent almost never folds, tighten the range and raise the value density of your betting range instead of chasing frequency."
     },
@@ -125,9 +140,9 @@
       "question": "You make a small C-Bet on a dry board, the BB check-raises, and you hold ace-high with no pair and no draw. The right play is:",
       "options": [
         "Call with position and see the turn",
-        "Fold — don't prop up the pot with a zero-equity hand",
+        "Re-raise back",
         "Shove as a re-bluff",
-        "Re-raise back"
+        "Fold — don't prop up the pot with a zero-equity hand"
       ],
       "explanation": "The BB's x/r polarizes its range into strong hands and strong draws; ace-high with no pair has neither made-hand strength nor a draw, so position buys no equity. More chips only build a bigger pot inside the opponent's strong range."
     },
@@ -144,9 +159,9 @@
     "l3hu-sb-continuation-q2": {
       "question": "On a dry high board (K♠7♦2♣), the SB's (IP) C-Bet frequency tendency is:",
       "options": [
-        "High frequency (about 70%-80%) with 1/3-pot small bets",
-        "Check everything",
         "Low frequency, only the nuts",
+        "Check everything",
+        "High frequency (about 70%-80%) with 1/3-pot small bets",
         "Overbet shove"
       ],
       "explanation": "The SB's opening range holds plenty of Kx on a dry board — clear range advantage; 1/3-pot small bets at high frequency make the BB's weak hands fold or bet thin value."
@@ -155,9 +170,9 @@
       "question": "On a wet connected board (9♠8♥6♣), the SB's (IP) C-Bet frequency should:",
       "options": [
         "Stay high",
-        "Drop sharply (about 30%-40%) because the BB has nut advantage",
+        "Only overbets",
         "Stop entirely",
-        "Only overbets"
+        "Drop sharply (about 30%-40%) because the BB has nut advantage"
       ],
       "explanation": "The BB's defense range holds many straights/draws on wet boards with the nut advantage tilted to the BB — the SB should lower frequency and mix checks for pot control."
     },
@@ -174,22 +189,32 @@
     "l3hu-sb-continuation-q5": {
       "question": "The SB holding an overpair on a wet board (9♠8♥6♣) should:",
       "options": [
-        "Only 1/3-pot small bets",
         "2/3+ pot big bets to protect equity, while weak hands check for pot control",
+        "Only 1/3-pot small bets",
         "Fold directly",
         "Mindlessly check"
       ],
       "explanation": "An overpair on a wet board is ahead but easily outdrawn — use 2/3-pot big bets to protect; simultaneously weak hands in the range check to build a balanced bet/check structure."
     },
     "l3hu-sb-continuation-q6": {
-      "question": "The pot is 4BB and the SB C-Bets 1/3 pot. The BB's minimum defense frequency (MDF) is:",
-      "options": ["75%", "60%", "50%", "25%"],
-      "explanation": "MDF = P ÷ (P + b) = 1 ÷ (1 + 1/3) = 75%: against a 1/3-pot bet the BB must defend 75% so you cannot auto-profit with any two cards. Flipped around, your break-even fold rate is 25%."
+      "question": "Pot is 4BB, SB c-bets 1.33BB (1/3 pot), MDF is about 75%. If BB's calling range covers only 60% of combos, what share of combos must BB at least raise?",
+      "options": [
+        "40%",
+        "25%",
+        "15%",
+        "75%"
+      ],
+      "explanation": "Total defense must reach 75%; calling covers 60%, so the 15% gap (75% − 60%) must be filled by raises to stop the opponent's bluffs from profiting automatically."
     },
     "l3hu-sb-continuation-q7": {
-      "question": "With a 2/3-pot bet, the bluff density you can legally carry is about:",
-      "options": ["About 20%", "About 28.6%", "About 40%", "About 50%"],
-      "explanation": "Bluff density = b ÷ (1 + 2b) = 0.67 ÷ 2.33 ≈ 28.6% (20% at 1/3 pot). The bigger the size, the larger the bluff share of a balanced range — one more reason to pick hands carefully when sizing up on wet boards."
+      "question": "River pot is 10BB and SB bets 2/3 pot with a polarized range. With 10 value combos, the equilibrium number of bluff combos is about:",
+      "options": [
+        "10",
+        "2",
+        "6",
+        "4"
+      ],
+      "explanation": "The equilibrium bluff share for a 2/3-pot bet is b/(1+2b) = (2/3)/(7/3) ≈ 28.6%, value:bluff = 5:2; with 10 value combos that means 4 bluff combos (10×2/5)."
     },
     "l3hu-sb-continuation-q8": {
       "question": "On a neutral board with no range advantage, how should the SB build its betting range?",
@@ -204,8 +229,8 @@
     "l3hu-sb-continuation-q9": {
       "question": "Why is a check with position not weakness?",
       "options": [
-        "The SB acts last, so checking collects the pot, digests what the BB revealed, and makes a high-frequency C-Bet harder to x/r",
         "Because checking lets you see cards for free",
+        "The SB acts last, so checking collects the pot, digests what the BB revealed, and makes a high-frequency C-Bet harder to x/r",
         "Because the BB will always bet",
         "Because the rules require one check per street"
       ],
@@ -214,40 +239,40 @@
     "l3hu-sb-continuation-q10": {
       "question": "The opponent's check-raise frequency rises from 10% to 30%. How should you adjust your C-Bet strategy?",
       "options": [
-        "Keep firing at high frequency and ignore the opponent's tendencies",
         "Lower C-Bet frequency, narrow the betting range, check more, and price the x/r cost into the decision",
+        "Keep firing at high frequency and ignore the opponent's tendencies",
         "Shove every hand",
         "Only bet the river"
       ],
       "explanation": "The break-even fold rate for an x/r is f ≥ R ÷ (P + R): the more the opponent check-raises, the higher the implicit cost of betting. The answer is to bet less often, raise the value density of the betting range, and move more medium hands into the checking range."
     },
     "l3hu-bb-defense-q1": {
-      "question": "The typical HU BB defense frequency vs an SB open is about:",
+      "question": "SB opens to 2.5BB and you are in BB with K♠7♠. Against SB's ~80% opening range, the most reasonable default is:",
       "options": [
-        "15%-25%",
-        "30%-40%",
-        "60%-70%",
-        "85%-95%"
+        "Fold",
+        "Call: only 1.5BB more, and K7s has enough equity against a wide range",
+        "3-bet to 6BB as a pure bluff",
+        "Shove all-in"
       ],
-      "explanation": "The HU BB defends about 60%-70% (calls about 35%-50% + 3-bets about 15%-25%). 15%-25% is a tight full-ring magnitude; 85%-95% is a passive calling station."
+      "explanation": "Against a 2.5BB open BB only needs 1.5BB more to make a 4BB pot, about 30% required equity; K7s has clearly more than that against an ~80% range, so calling is the default."
     },
     "l3hu-bb-defense-q2": {
-      "question": "The math basis for the HU BB defending 60%+ is:",
+      "question": "If BB only defends 30% against SB's open (far below the equilibrium 60%-70%), the most direct consequence is:",
       "options": [
-        "The BB has better cards every hand",
-        "The BB has the final say preflop, and its 1BB of dead money brings pot odds",
-        "The BB must stop the SB from stealing with any cards",
-        "Rules require it"
+        "BB's equity realization improves",
+        "SB's strong hands get called more often",
+        "Stealing with any two cards becomes more profitable for SB, allowing more opens and bluffs",
+        "SB is unaffected"
       ],
-      "explanation": "The BB has the final say preflop, and the SB's 0.5 dead money makes calling cheap — so it can defend above the MDF floor and still profit. The over-100% equity-realization bonus belongs to the SB, who holds position; the BB compensates for acting first postflop with structure and odds."
+      "explanation": "When BB overfolds, SB's pure-steal EV rises and any two cards become more profitable; SB widens opens and bluffs while BB steadily bleeds blinds."
     },
     "l3hu-bb-defense-q3": {
       "question": "On a wet board (8♣5♦2♠), the BB holding a strong draw facing the SB's C-Bet should:",
       "options": [
         "Call passively",
-        "Check-raise (x/r) as a semi-bluff",
+        "Overbet shove",
         "Fold directly",
-        "Overbet shove"
+        "Check-raise (x/r) as a semi-bluff"
       ],
       "explanation": "A strong draw (double-gutshot + backdoor flush) is a standard x/r semi-bluff: the SB folding wins it directly, and when called there's improvement room while suppressing the SB's C-Bet frequency."
     },
@@ -264,21 +289,31 @@
     "l3hu-bb-defense-q5": {
       "question": "The difference between the HU BB's \"60%+ defense\" and a \"calling station\" is:",
       "options": [
-        "No difference",
         "The BB's defense consists of calls, 3-bet value, 3-bet bluffs, and x/r with structure; a station has none of these levers",
+        "No difference",
         "Stations defend wider",
         "The BB's defense is more passive"
       ],
       "explanation": "The BB's 60% is a \"structured choice\" (including 3-bet and x/r levers), while a station is passive \"reluctant to fold\". Defense width ≠ defense passivity."
     },
     "l3hu-bb-defense-q6": {
-      "question": "The SB opens to 4BB. The BB's required equity to call is:",
-      "options": ["25%", "37.5%", "40%", "50%"],
-      "explanation": "Calling 3BB more into an 8BB total pot (the 4BB open + your own 1BB in + the 3BB call) needs 3 ÷ 8 = 37.5%. 25% is the min-raise line, and 40% corresponds to a 5BB open."
+      "question": "SB opens to 4BB and BB 3-bets to 12BB. BB's break-even fold rate for this 3-bet is about:",
+      "options": [
+        "62.5%",
+        "75%",
+        "68.8%",
+        "57.1%"
+      ],
+      "explanation": "Before the 3-bet the pot is 5BB (SB 4 + BB 1); BB puts in 11BB more (1→12), so f* = 11 ÷ (11+5) = 68.75% ≈ 68.8%."
     },
     "l3hu-bb-defense-q7": {
       "question": "Pot 4BB, the SB C-Bets 1.3BB, and the BB check-raises to 4BB. The break-even fold rate is about:",
-      "options": ["About 25%", "About 43%", "About 57%", "About 75%"],
+      "options": [
+        "About 25%",
+        "About 75%",
+        "About 57%",
+        "About 43%"
+      ],
       "explanation": "f ≥ R ÷ (P + R) = 4 ÷ (5.3 + 4) ≈ 43%. That is the pure-bluff framing; a 12-out draw can run a lower fold rate because its two-street made-hand equity of about 45% keeps the play positive."
     },
     "l3hu-bb-defense-q8": {
@@ -294,8 +329,8 @@
     "l3hu-bb-defense-q9": {
       "question": "The SB raises its open size from 2BB to 5BB. The BB's defense range should:",
       "options": [
-        "Tighten, because the required equity rises from 25% to 40%",
         "Widen, because the pot is bigger",
+        "Tighten, because the required equity rises from 25% to 40%",
         "Stay the same — the rules don't allow adjusting",
         "Shove every hand"
       ],

@@ -82,7 +82,7 @@ export const HEADS_UP_LESSON: Lesson = {
     '区分位置价值的统计期望语义（SB 每手约多 0.5-1BB 长期期望，而非单手保证）',
   ],
   variant: 'heads-up',
-  variantContext: { anteStructure: 'sb_ante', stackDepth: 100 },
+  variantContext: { anteStructure: 'no_ante', stackDepth: 100 },
   content: [...L4HU_EV_U1_SECTIONS, ...L4HU_EV_U2_SECTIONS, ...L4HU_EV_U3_SECTIONS],
   quiz: [],
   examples: [

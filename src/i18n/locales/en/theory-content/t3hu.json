@@ -1,26 +1,29 @@
 {
   "content": {
     "t3hu-sb-strategy": [
+      "From Full-Ring 6-Max to Heads-Up: Calibrate These Four Rules First",
+      "The general tools from full-ring 6-max carry straight into heads-up, but the number of players and the position structure change — calibrate four structural facts first: (1) Blind structure — each hand only the SB posts the 0.5BB small blind and the BB posts the 1BB big blind, so the preflop pot is 1.5BB; the SB is also the button, and no separate ante is collected. (2) Order of action — preflop the SB acts first and the BB second; postflop the BB acts first on every street and the SB acts last (in position). (3) Range width — in a two-player game you are always either the SB or the BB and only need to beat one opponent; playable starting hands widen from 15%-20% in 6-max to over 50%, the SB opens about 80% of hands and the BB defends 60%+; the wider the opponent's range, the more hands you should play. (4) Equity per hand — the same hand usually wins more often in heads-up: one fewer opponent means one fewer way to be dominated or outdrawn, cleaner outs, and made hands hold up more often; but pots are usually smaller and you get paid less per hand.",
+      "The general tools from L1/L2 — the three-branch EV model, pot odds, required equity, outs and variance formulas — all remain valid in heads-up; only position and ranges must be re-estimated: position means “SB first preflop, SB last postflop”, ranges mean “only one opponent, and ranges are much wider”. Before every chapter, return to these four structural facts and recalibrate.",
       "The HU SB: The Only Player Who Closes Every Street",
-      "In full ring the SB is the worst seat: second-to-last preflop, permanently OOP postflop, forced to post a blind with almost no postflop advantage. The HU SB is completely different — you are the button, and your posted 0.5 also acts as an ante: whether or not you eventually participate, that 0.5 has entered the pot as dead money. These two structural facts make the HU SB the seat that must commit first preflop yet holds all the postflop information: preflop you act before seeing the BB's decision; postflop the BB moves first on every street and you decide last. Understanding this dual identity is the starting point of all strategies in this chapter. (Concepts from: Heads-Up No-Limit Hold'em, Collin Moshman Ch.3 preflop strategy; Easy Game, Andrew Seidman Ch.4 position)",
-      "The SB's 0.5 in heads-up is a \"forced ante\": it isn't an avoidable sunk cost but part of the prize pool you and the BB contest. You close every postflop street — the treatment the full-ring SB dreams of — at the price of committing first preflop (the position reversal, detailed in this level's “Position Reversal” chapter).",
+      "In full ring the SB is the worst seat: second-to-last preflop, permanently OOP postflop, forced to post a blind with almost no postflop advantage. The HU SB is completely different — the SB is also the button and posts only the 0.5BB small blind (not a separate ante); that 0.5BB is collected purely as the small blind and, once invested, becomes a sunk cost in the pot. These two structural facts make the HU SB the seat that must commit first preflop yet holds all the postflop information: preflop you act first, postflop the BB moves first on every street and you decide last. Understanding this dual identity is the starting point of all strategies in this chapter. (Concepts from: Heads-Up No-Limit Hold'em, Collin Moshman Ch.3 preflop strategy; Easy Game, Andrew Seidman Ch.4 position)",
+      "In heads-up the SB is also the button and posts the 0.5BB small blind, not a separate ante; once posted, that 0.5BB is part of the pot and a sunk cost. You act last postflop — the treatment the full-ring SB dreams of — at the price of committing first preflop (the position reversal, detailed in this level's “Position Reversal” chapter).",
       "Opening Size: Min-Raise Is the Main Weapon",
-      "The math of an SB min-raise to 2BB (SB already posted 0.5, extra risk 1.5BB; BB posted 1, can fold or complete 1):\n\nPure blind-steal model (baseline = SB folds immediately; the 0.5 dead money is sunk): SB extra risk 1.5BB, and if BB folds the SB wins the whole 1.5BB pot\nEV(raise) = f×1.5 − (1−f)×1.5 (f = BB fold rate)\nBreak-even: f×1.5 = (1−f)×1.5 → f = 50%\nSo if the BB folds more than 50%, the pure blind-steal part of the SB's min-raise with any two cards starts to profit;\nequivalently, the BB's minimum defense frequency MDF = 1 − 50% = 50%.\n\nOpening sizes compared (SB extra risk → break-even fold rate):\nmin-raise 2BB: 1.5BB → 1.5÷3 = 50%\n2.5BB: 2BB → 2÷3.5 ≈ 57.1%\n3BB: 2.5BB → 2.5÷4 = 62.5%\n\nConclusion: the smaller the size, the lower the automatic-profit bar; in heads-up the BB actually defends 60%-70%+ (folding only 30%-40%), so the min-raise's pure blind-steal part is negative — the real profit is postflop. (Concepts from: Applications of No-Limit Hold'em, Matthew Janda Ch.3 blind games; Heads-Up No-Limit Hold'em, Collin Moshman Ch.3 preflop strategy)",
+      "The math of an SB min-raise to 2BB (SB already posted 0.5, extra risk 1.5BB; BB posted 1, can fold or complete 1):\n\nPure blind-steal model (baseline = SB folds immediately; the 0.5BB small blind is sunk): SB extra risk 1.5BB, and if BB folds the SB wins the whole 1.5BB pot\nEV(raise) = f×1.5 − (1−f)×1.5 (f = BB fold rate)\nBreak-even: f×1.5 = (1−f)×1.5 → f = 50%\nSo if the BB folds more than 50%, the pure blind-steal part of the SB's min-raise with any two cards starts to profit;\nequivalently, the BB's minimum defense frequency MDF = 1 − 50% = 50%.\n\nOpening sizes compared (SB extra risk → break-even fold rate):\nmin-raise 2BB: 1.5BB → 1.5÷3 = 50%\n2.5BB: 2BB → 2÷3.5 ≈ 57.1%\n3BB: 2.5BB → 2.5÷4 = 62.5%\n\nConclusion: the smaller the size, the lower the automatic-profit bar; in heads-up the BB actually defends 60%-70%+ (folding only 30%-40%), so the min-raise's pure blind-steal part is negative — the real profit is postflop. (Concepts from: Applications of No-Limit Hold'em, Matthew Janda Ch.3 blind games; Heads-Up No-Limit Hold'em, Collin Moshman Ch.3 preflop strategy)",
       "Why min-raise dominates HU opening? Three points: (1) low steal bar — 2BB needs only 50% fold rate, while the real HU BB fold rate vs min-raise is only about 30%-40%, so pure blind-stealing barely profits; the open's value is postflop, and the smaller the size the easier postflop pot control; (2) big sizes in heads-up are \"self-punishment\" — the BB's calling range narrows with size, so spending 3BB only buys a stronger calling range; and although you hold postflop position, running a wide range into a big pot costs far more than in full ring; (3) frequency and balance — min-raise lets you open about 80% of hands, and only a wide enough range covers various flops. The full-ring wisdom \"steal blinds with bigger sizes\" must be reversed in heads-up: sizing serves postflop, not the steal.",
       "The HU SB limp is an exception to full-ring dogma. In full ring the SB almost never limps, because after a limp, facing a multiway raise loses position, enters passively, and gives up fold equity; but in heads-up three reasons make limping a GTO-reasonable option: (1) odds — completing 0.5 to see a 1.5 pot needs only 25% required equity, and any hand against the BB's wide range is close to or above that line; (2) structure — the BB has the final say preflop, so after a limp he can only check or raise (isolate), and your postflop button comes from the rules themselves — limping costs you no extra position; (3) range protection — mixing AA/KK into the limp range stops the BB from mindlessly isolating limps. Solvers show the HU SB limps about 20%-30% of the time (adjusting by stack depth and opponent), with min-raise the rest. (Concepts from: Modern Poker Theory, Michael Acevedo Ch.3 preflop play and limp mixing; Heads-Up No-Limit Hold'em, Collin Moshman Ch.3 preflop strategy)",
       "Example: HU 100BB deep, you (SB) hold A♠5♠. First tier the hand: strong made hands (JJ+, AK) go into the raise pile for both value and steal; speculative hands (small pairs, suited connectors, A5s-like) mix between the limp and raise piles; junk (K8o, Q6o) folds. A5s's home depends on the BB's 3-bet frequency: at a 15% BB 3-bet, A5s gets 3-bet about 15% of the time and usually must fold — the min-raise EV erodes about 0.15×1.5 ≈ 0.23BB, making the limp pile cheaper; below an 8% 3-bet, A5s's blocker value (fewer AA/AK for the opponent) and postflop nut-draw potential make min-raise the better choice. The same hand's home is decided by the opponent's 3-bet frequency — the first practical taste of \"ranges move with the opponent\".",
       "Example 2: You (SB) hold 7♥6♥, 100BB deep. Against a calling station (almost never folds postflop): min-raise steal EV = 0.35×1.5 − 0.65×1.5 ≈ −0.45BB (pure-steal basis), while after a limp 76s has about 43% equity vs the BB's random range, and deep-stacked your made straights/flushes get paid in full — limping into the flop (or even folding marginal hands) is clearly better than raising. Different opponent: BB is a nit (folds about 70%), min-raise steal EV = 0.7×1.5 − 0.3×1.5 = +0.6BB, and 76s is worth raising too. The same 76s: limp against a station, raise against a nit — the HU SB's sizes and actions aren't fixed but respond directly to the BB's defense frequency.",
-      "Counterintuitive point: \"limping is weak and always wrong\" is full-ring dogma; transplanting it into heads-up bleeds EV continuously. The HU SB limp has GTO backing: dead-money odds of 25%, an untouched postflop button, and range protection combined. The real error isn't limping itself but \"a limp range with no strong hands\" — that's what gets mindlessly isolated.",
-      "SB opening three-pile quick memory: raise pile (JJ+, AK, A5s-type blockers), limp pile (small/medium pairs, suited connectors, weak suited Ax), fold pile (junk below K8o). Every 50 hands check: does your limp pile have enough strong hands mixed in? Is the BB's 3-bet driving you out of the raise pile? Both answers decide the next round's frequency adjustments."
+      "Counterintuitive point: \"limping is weak and always wrong\" is full-ring dogma; transplanting it into heads-up bleeds EV continuously. The HU SB limp has GTO backing: completion odds of 25% (0.5BB to see a 1.5BB pot), an untouched postflop button, and range protection combined. The real error isn't limping itself but \"a limp range with no strong hands\" — that's what gets mindlessly isolated.",
+      "SB opening three-stack quick memory: raise pile (JJ+, AK, A5s-type blockers), limp pile (small/medium pairs, suited connectors, weak suited Ax), fold pile (junk below K8o). Every 50 hands check: does your limp pile have enough strong hands mixed in? Is the BB's 3-bet driving you out of the raise pile? Both answers decide the next round's frequency adjustments."
     ],
     "t3hu-bb-defense": [
       "BB: The Most Profitable Seat in Heads-Up",
       "The full-ring BB is a long-term losing seat: acting last preflop is the only comfort, and being permanently OOP postflop makes 85%-92% equity realization the norm. The HU BB keeps the final say preflop, and the 1BB it already posted is dead money that makes any call cheap; but postflop the BB speaks first while the SB has the last word as the button. So the HU BB profits from price and range width, not from postflop position: having the final preflop say buys no postflop position, and because the BB moves first on every street he needs the check-raise lever and a wider defense to compensate. (Concepts from: Heads-Up No-Limit Hold'em, Collin Moshman Ch.2 position and equity; Easy Game, Andrew Seidman Ch.4 position)",
-      "BB's defense floor vs an SB 3BB open (MDF):\n\nPerspective 1 (dead-money): SB's total 3BB is the risk, both blinds 1.5BB the prize\nSB automatic-profit fold rate f* = 3 ÷ (1.5+3) = 3 ÷ 4.5 ≈ 66.7%\nBB minimum defense frequency MDF = 1 − 66.7% ≈ 33.3%\n\nPerspective 2 (raise amount): SB's raise amount 2.5BB, pre-bet pot 1.5BB\nMDF = 1 − 2.5 ÷ (1.5+2.5) = 1 − 2.5 ÷ 4 = 37.5%\n\nBoth perspectives give the same conclusion: BB's defense floor is about 33%-38% — below this the SB auto-profits opening any two cards. (Concepts from: Applications of No-Limit Hold'em, Matthew Janda Ch.3 blind games and MDF; Heads-Up No-Limit Hold'em, Collin Moshman Ch.3 preflop odds calculation)",
-      "But MDF is only the floor that \"stops auto-profit\", not the optimal defense frequency. Solvers show the HU BB actually defends about 60%-70% against an SB open (calls ~35%-50% + 3-bets ~15%-25%), far above the 33%-38% floor, for three reasons: (1) dead money — the SB's 0.5 makes calls cheap: vs a min-raise the BB only needs 1BB more, required equity = call ÷ (current pot + opponent's bet + your call) = 1 ÷ (1.5 + 1.5 + 1) = 1 ÷ 4 = 25% (the current pot of 1.5 already contains the BB's own 1BB — dead money, yes, but still in the denominator, never drop it); the same result follows from t2hu's EV(call) = E×(P+B) − (1−E)×B with P = the opponent's total investment 2BB and B = your call 1BB: setting EV=0 gives E = B ÷ (P + 2B) = 1 ÷ (2 + 2) = 25%; (2) the SB's range is wide and weak — the HU SB opens about 80% of hands, so the BB's weak hands clear the 25% call line comfortably; (3) the MDF model scores \"continue\" as zero EV, but whenever the BB realizes part of his equity through his first-acting levers (check-raise and check-call), the call turns +EV. The cost is written into the structure too: postflop the BB is the out-of-position side, so his equity realizes at a discount and his defense must be wider than full ring to pay. MDF answers \"how little must I defend\"; dead money and the opponent's range answer \"how much more can I defend\" — the HU BB's 60%+ is the sum of the two.",
+      "BB's defense floor vs an SB open (MDF): one unified incremental-risk perspective\n\nIn heads-up the SB has already posted the 0.5BB small blind; when the SB opens to X BB the additional risk is R = X − 0.5, and the 1.5BB pot is the two blinds combined.\nThe SB's break-even fold rate f* = additional risk ÷ (additional risk + pot) = R ÷ (R + 1.5)\nThe BB's minimum defense frequency MDF = 1 − f* = pot ÷ (pot + additional risk) = 1.5 ÷ (1.5 + R)\n\nCalculating each size:\nSB opens 2BB (min-raise, additional risk 1.5BB): f* = 1.5 ÷ (1.5+1.5) = 50% → MDF = 50%\nSB opens 2.5BB (additional risk 2BB): f* = 2 ÷ (2+1.5) ≈ 57.1% → MDF ≈ 42.9%\nSB opens 3BB (additional risk 2.5BB): f* = 2.5 ÷ (2.5+1.5) = 62.5% → MDF = 37.5%\n\nConclusion: one incremental-risk model covers every open size — the BB's defense floor is 50% vs a 2BB open, about 42.9% vs 2.5BB and 37.5% vs 3BB, i.e. the floor falls from 50% to 37.5% as the size grows (about 37.5%-50%). Below this floor, the pure blind-steal part of the SB's open with any two cards auto-profits. (Concepts from: Applications of No-Limit Hold'em, Matthew Janda Ch.3 blind games and MDF; Heads-Up No-Limit Hold'em, Collin Moshman Ch.3 preflop odds calculation)",
+      "But MDF is only the floor that \"stops auto-profit\", not the optimal defense frequency. Solvers show the HU BB actually defends about 60%-70% against an SB open (calls ~35%-50% + 3-bets ~15%-25%), far above the 37.5%-50% floor for the matching size (50% at 2BB, about 42.9% at 2.5BB, 37.5% at 3BB), for three reasons: (1) money already in the pot — the 0.5BB small blind the SB has posted makes calls cheap: vs a min-raise the BB only needs 1BB more, required equity = call ÷ (current pot + opponent's bet + your call) = 1 ÷ (1.5 + 1.5 + 1) = 1 ÷ 4 = 25% (the current pot of 1.5 already contains the BB's own 1BB — dead money, yes, but still in the denominator, never drop it); the same result follows from t2hu's EV(call) = E×(P+B) − (1−E)×B with P = the opponent's total investment 2BB and B = your call 1BB: setting EV=0 gives E = B ÷ (P + 2B) = 1 ÷ (2 + 2) = 25%; (2) the SB's range is wide and weak — the HU SB opens about 80% of hands, so the BB's weak hands clear the 25% call line comfortably; (3) the MDF model scores \"continue\" as zero EV, but whenever the BB realizes part of his equity through his first-acting levers (check-raise and check-call), the call turns +EV. The cost is written into the structure too: postflop the BB is the out-of-position side, so his equity realizes at a discount and his defense must be wider than full ring to pay. MDF answers \"how little must I defend\"; dead money and the opponent's range answer \"how much more can I defend\" — the HU BB's 60%+ is the sum of the two.",
       "The HU BB's \"60%+ defense\" is defense bought by price: you hold the final preflop say and your posted blind is already dead money, so calling with marginal hands costs far less than in full ring. Transplanting the full-ring intuition \"BB must play tight\" into heads-up is throwing away that cheap calling line.",
       "Call vs 3-bet: The Two Legs of Defense",
-      "Against an SB open, the BB's defense range splits into two piles. The call pile: small/medium pairs (22-TT), suited connectors (65s+), weak suited Aces (A2s-A9s), weak suited Kings (K6s-K9s) — these realize equity through the cheap price and implied odds, winning without showdown. The 3-bet pile has two layers: value (JJ+, AK — clearly ahead of the SB's wide range, and also compress the SB's steal frequency) and bluff (blocker-bearing combos like A5s, A4s, K8s — blocking AA/KK/AK, making the SB harder to 4Bet). Facing a 3-bet the SB either 4Bets or folds, so the bluff layer must pick hands that \"can fold cleanly to a 4Bet\". The Gap Concept corrected for the HU BB: full ring requires stronger hands to call a raise (the gap), but the HU BB has already posted 1BB dead money, so his call price is tiny and he can push well past the gap — this is the source of the 60%+ BB defense vs the 25%-50% full-ring BB defense. (Concepts from: The Theory of Poker, David Sklansky Ch.2-3 Gap Concept; Heads-Up No-Limit Hold'em, Collin Moshman Ch.3 preflop strategy)",
+      "Against an SB open, the BB's defense range splits into two piles. The call pile: small/medium pairs (22-TT), suited connectors (65s+), weak suited Aces (A2s-A9s), weak suited Kings (K6s-K9s) — these realize equity through the cheap price and implied odds, winning without showdown. The 3-bet pile has two layers: value (JJ+, AK — clearly ahead of the SB's wide range, and also compress the SB's steal frequency) and bluff (blocker-bearing combos like A5s, A4s, K8s — blocking AA/KK/AK, making the SB harder to 4Bet). Facing a 3-bet, the SB can call (in position, when the price is right), 4-bet or fold, depending on hand and stack depth; the BB's 3-bet bluff layer should therefore pick combos that have playability when called and can fold cleanly when 4-bet, adjusting bluff frequency to the SB's calling/4-betting frequencies. The Gap Concept corrected for the HU BB: full ring requires stronger hands to call a raise (the gap), but the HU BB has already posted 1BB dead money, so his call price is tiny and he can push well past the gap — this is the source of the 60%+ BB defense vs the 25%-50% full-ring BB defense. (Concepts from: The Theory of Poker, David Sklansky Ch.2-3 Gap Concept; Heads-Up No-Limit Hold'em, Collin Moshman Ch.3 preflop strategy)",
       "Example: HU 100BB deep, SB min-raises to 2BB, you (BB) hold K♠7♠. K7s is a typical marginal hand in solver BB calling ranges: calling 1BB makes the total pot SB 2 + the BB's own 1 + your call 1 = 4BB, required equity = 1 ÷ 4 = 25% (general formula: call ÷ (current pot 1.5 + opponent's bet 1.5 + your call 1)); K7s vs the SB's ~80% open range wins about 48% — about 23 points of surplus. Postflop you act first (OOP): a K flop lets you lead thin value, flush/straight draws chase cheaply, and a complete miss can fold. Folding gives up 48% equity that can be contested at 25% odds — the most typical HU BB error: importing the full-ring memory \"K7s is a bad hand\". Facing a full-ring UTG open K7s is indeed a fold, but vs the HU SB's 80% range it's a +EV call.",
       "Example 2 (isolate): SB limps (completes 0.5), you (BB) hold A♠8♠, 100BB deep, and the SB folds to a raise about 55%. Isolate-raise to 4BB: EV ≈ 0.55×1.5 (win dead money on a fold) + 0.45×(+0.5) (initiative and range advantage about +0.5BB when called) ≈ +1.05BB; while checking is only about +0.7BB (small pot, letting the SB realize a weak range for free). Isolating earns about 0.35BB more than checking. But note: isolating isn't blind-stealing — the SB's limp already exposed a weak range, and your raise is \"punishing the weak range + seizing initiative\"; when called, A8s's showdown value leaves you comfortable postflop. The higher the opponent's limp-fold frequency, the higher your isolate frequency should be.",
       "Counterintuitive point: BB defending 60%+ isn't \"calling station\". A real station has no 3-bet pile and no isolating raises — while the HU BB's 60% consists of calls, 3-bet value, and 3-bet bluffs, each moving with the SB's tendencies. Defense width and defense passivity are two different things.",
@@ -42,14 +45,14 @@
   },
   "quiz": {
     "t3hu-sb-strategy-q1": {
-      "question": "The SB's 0.5 blind in heads-up is described as \"also acting as an ante\". The most accurate understanding is:",
+      "question": "In heads-up, which is the most accurate understanding of the SB's 0.5BB blind and the button?",
       "options": [
-        "It's invested dead money that stays in the prize pool whether or not the SB participates, giving limp and steal their mathematical basis",
-        "It's automatically returned to the SB at the end of preflop",
-        "It only applies when the BB also limps",
-        "It lets the SB see the flop for free without further investment"
+        "The SB's 0.5BB is a normal small blind, not a separate ante; the SB is also the button, acting first preflop and last postflop",
+        "The SB's 0.5BB is a separate ante; the SB acts first preflop and also first postflop",
+        "The SB's 0.5BB is a separate ante that entitles the BB to see the flop for free",
+        "The SB sees the flop without completing, because the 0.5BB has already gone to the prize pool"
       ],
-      "explanation": "The SB's 0.5 enters the pot whether or not he participates, with ante-like dead-money properties: limping completes 0.5 to see a 1.5 pot (25% required equity), and stealing contests it as a prize. Option B contradicts the rules, C confuses the ante's condition, and D ignores that the SB still completes the blind difference."
+      "explanation": "The SB is also the button and posts only the 0.5BB small blind, with no separate ante; once posted, the 0.5BB becomes a sunk part of the pot. Preflop the SB acts first and the BB last; postflop the BB acts first on every street and the SB last. When limping, the SB completes 0.5BB to see a 1.5BB pot, which needs 25% equity. Option B wrongly treats the 0.5BB as an ante and reverses the postflop order, C's ante claim is wrong, and D ignores that the SB still has to complete the 0.5BB difference."
     },
     "t3hu-sb-strategy-q2": {
       "question": "SB min-raises to 2BB; assuming the EV when called or 3-bet is zero, at what BB fold rate does the SB auto-profit with any two cards?",
@@ -59,25 +62,25 @@
         "About 60%",
         "About 75%"
       ],
-      "explanation": "Baseline = SB folds immediately (the 0.5 is sunk): f×1.5 = (1−f)×1.5 → f = 50% break-even. GTO BBs actually fold only about 30%-40%, so pure stealing is negative — the value of opening is postflop. 40%/60%/75% don't match the derivation."
+      "explanation": "Baseline = SB folds immediately (the 0.5BB small blind is sunk): f×1.5 = (1−f)×1.5 → f = 50% break-even. GTO BBs actually fold only about 30%-40%, so pure stealing is negative — the value of opening is postflop. 40%/60%/75% don't match the derivation."
     },
     "t3hu-sb-strategy-q3": {
       "question": "Why is the SB limp a GTO-reasonable option in heads-up but almost never in full ring?",
       "options": [
-        "The 0.5 completion price needs only 25% equity, and a limp never costs the SB the postflop button — after a limp the BB can only check or raise",
-        "HU pots are smaller, so limping's loss is negligible",
         "After a limp the BB cannot raise, so the SB sees the flop for free",
+        "HU pots are smaller, so limping's loss is negligible",
+        "The 0.5 completion price needs only 25% equity, and a limp never costs the SB the postflop button — after a limp the BB can only check or raise",
         "Full-ring rules forbid the SB from limping"
       ],
-      "explanation": "The core is structural: the HU SB has posted 0.5 dead money (completing 0.5 contests a 1.5 pot at 25% odds) and a limp never changes the postflop button he already holds; the full-ring SB is the second-to-last preflop actor, and after a limp a multiway raise costs him both position and initiative. Claiming the BB cannot raise after a limp ignores the rules, and the rest contradict the odds structure or full-ring play."
+      "explanation": "The core is structural: the HU SB has posted the 0.5BB small blind into the pot (completing 0.5BB contests a 1.5BB pot at 25% odds) and a limp never changes the postflop button he already holds; the full-ring SB is the second-to-last preflop actor, and after a limp a multiway raise costs him both position and initiative. Claiming the BB cannot raise after a limp ignores the rules, and the rest contradict the odds structure or full-ring play."
     },
     "t3hu-sb-strategy-q4": {
       "question": "The BB isolates your limp at 70% frequency; you (SB) hold K♠8♠ deep. The optimal adjustment is:",
       "options": [
         "Keep limping normally and rely on postflop",
-        "Drastically reduce limping — switch marginal hands to min-raise or direct fold, leaving only strong hands in the limp pile",
+        "Switch to 4x opening sizes",
         "Increase limping to fight back with more hands",
-        "Switch to 4x opening sizes"
+        "Drastically reduce limping — switch marginal hands to min-raise or direct fold, leaving only strong hands in the limp pile"
       ],
       "explanation": "A 70% isolate frequency means your limp almost always gets attacked: the 25%-odds plan to see a flop fails, and marginal hands must either fold or continue weak into a 3-bet pot. The correct adjustment is narrowing the limp pile and using min-raise to reclaim initiative; continuing to limp is being exploited, limping more amplifies the leak, and 4x sizes only make the BB fold weak hands and keep strong ones."
     },
@@ -92,24 +95,24 @@
       "explanation": "Solvers show the HU BB defends about 60%-70% (calls 35%-50% + 3-bets 15%-25%). 15%-25% is the full-ring vs a tight open magnitude, and 85%-95% is a passive calling station's magnitude — neither is GTO."
     },
     "t3hu-bb-defense-q2": {
-      "question": "SB opens 3BB (total 3). By the dead-money perspective, the BB's minimum defense frequency (MDF) is about:",
+      "question": "SB opens 3BB (additional risk 2.5BB). On the incremental-risk perspective, the BB's minimum defense frequency (MDF) is about:",
       "options": [
-        "About 20%",
-        "About 33%",
+        "About 37.5%",
+        "About 25%",
         "About 50%",
-        "About 67%"
+        "About 62.5%"
       ],
-      "explanation": "MDF = 1 − 3/(1.5+3) = 1 − 66.7% ≈ 33.3%. 67% is the BB fold rate the SB needs to auto-profit (f*); 20% and 50% don't match the derivation. Note MDF is only the floor; GTO actually defends 60%-70%, far above it."
+      "explanation": "f* = 2.5 ÷ (1.5 + 2.5) = 62.5%, so MDF = 1 − 62.5% = 37.5%. The 62.5% is the BB fold rate the SB needs to auto-profit (f*) — don't invert it; MDF is 50% vs a 2BB open and about 42.9% vs 2.5BB. Note MDF is only the floor; GTO actually defends 60%-70%, far above it."
     },
     "t3hu-bb-defense-q3": {
-      "question": "Why is the GTO HU BB defense frequency (60%-70%) far above the MDF floor (33%-38%)?",
+      "question": "Why is the GTO HU BB defense frequency (60%-70%) far above the MDF floor (37.5%-50%)?",
       "options": [
         "Because the BB's cards are better than the SB's",
-        "Because the SB's dead money makes the BB's call price tiny and his equity vs a wide range clears it, so calling is +EV",
+        "Because the BB must stop the SB from stealing with any cards",
         "Because the MDF formula doesn't apply preflop",
-        "Because the BB must stop the SB from stealing with any cards"
+        "Because the small blind the SB has already put in the pot makes the BB's call price tiny, and the BB's equity vs the SB's wide range exceeds the required equity, so calling is +EV"
       ],
-      "explanation": "MDF only guarantees \"stopping pure-bluff auto-profit\"; the BB's call +EV comes from the SB's 0.5 dead money, the SB's wide range, and the equity the BB realizes with his first-acting check-raise lever — allowing defense above the floor while still profiting. The missing postflop position is the price he pays, which is why the defense must be wide. The remaining choices conflict with dealing randomness, MDF's scope, or the floor/optimum distinction."
+      "explanation": "MDF only guarantees \"stopping pure-bluff auto-profit\"; the BB's call +EV comes from the 0.5BB small blind the SB has already put in the pot, the SB's wide range, and the equity the BB realizes with his first-acting check-raise lever — allowing defense above the floor while still profiting. The missing postflop position is the price he pays, which is why the defense must be wide. The remaining choices conflict with dealing randomness, MDF's scope, or the floor/optimum distinction."
     },
     "t3hu-bb-defense-q4": {
       "question": "After an SB limp, you (BB) hold A♠8♠ and the SB folds to a raise about 55%. The optimal action is:",
@@ -124,8 +127,8 @@
     "t3hu-position-reversal-q1": {
       "question": "The most accurate meaning of \"position reversal\" in heads-up is:",
       "options": [
-        "The BB has the final preflop say but moves first postflop; the SB must commit first preflop but closes every street",
         "The SB and BB swap the button every hand",
+        "The BB has the final preflop say but moves first postflop; the SB must commit first preflop but closes every street",
         "The BB bets first after the flop",
         "Positional advantage disappears on the river"
       ],
@@ -145,9 +148,9 @@
       "question": "Why does postflop OOP usually avoid donk betting?",
       "options": [
         "Donk betting is prohibited by the rules",
-        "The donk range is naturally strong, can't balance when raised, and gives up the check-raise lever",
+        "Donk betting only works in small pots",
         "OOP should always check-call",
-        "Donk betting only works in small pots"
+        "The donk range is naturally strong, can't balance when raised, and gives up the check-raise lever"
       ],
       "explanation": "A donk range is strong-heavy and can't balance when IP raises; it also forfeits the x/r lever, freely exposing range strength. It only appears as an exception on boards where OOP's range dominates (e.g. high two-pair/straight density in limp pots). A contradicts the rules, C is too absolute (OOP has the x/r lever), and D has no basis."
     },
@@ -175,8 +178,8 @@
       "question": "The BB 3-bets 15% of the time. What the SB loses when min-raising A5s and folding to the 3-bet is about:",
       "options": [
         "0.15BB",
-        "0.23BB",
         "0.45BB",
+        "0.23BB",
         "1.5BB"
       ],
       "explanation": "0.15×1.5 ≈ 0.23BB, since a 3-bet costs the extra 1.5BB invested. 0.45BB comes from using 30% as the 3-bet frequency, and 1.5BB assumes a 3-bet every time."
@@ -186,8 +189,8 @@
       "options": [
         "28.6%",
         "33.3%",
-        "35.7%",
-        "41.7%"
+        "41.7%",
+        "35.7%"
       ],
       "explanation": "The pot is 2+7 = 9 and the SB calls 5 more: 5/(9+5) ≈ 35.7%. The call size relative to the pot sets the threshold, so a larger 3-bet forces a tighter continuing range."
     },
@@ -204,30 +207,30 @@
     "t3hu-bb-defense-q5": {
       "question": "The SB opens to 4BB. The BB needs about what equity to call:",
       "options": [
-        "33.3%",
         "37.5%",
+        "33.3%",
         "40%",
         "42.9%"
       ],
       "explanation": "The pot is 4+1 = 5 and the BB calls 3 more: 3/(5+3) = 37.5%. 33.3% belongs to a 3BB open, and the threshold climbs with the size."
     },
     "t3hu-bb-defense-q6": {
-      "question": "The SB min-raises to 2BB. On the dead-money basis the BB minimum defence frequency (MDF) is about:",
+      "question": "The SB min-raises to 2BB (additional risk 1.5BB). On the incremental-risk perspective, the BB's minimum defence frequency (MDF) is about:",
       "options": [
         "37.5%",
         "42.9%",
         "50%",
         "57.1%"
       ],
-      "explanation": "The SB break-even fold rate is f* = 2/(1.5+2) ≈ 57.1%, so MDF = 1 − 57.1% ≈ 42.9%. The 57.1% belongs to the SB requirement, so do not invert the direction."
+      "explanation": "The SB's break-even fold rate is f* = 1.5 ÷ (1.5 + 1.5) = 50%, so MDF = 1 − 50% = 50%. 57.1% is the fold rate the SB needs when opening to 2.5BB; the MDF vs a 3BB open is 37.5%."
     },
     "t3hu-bb-defense-q7": {
       "question": "After an SB limp the BB raises to 4BB. The SB folds to a raise 70% of the time, and when called the BB postflop edge is about +0.5BB. The raise EV is about:",
       "options": [
         "+0.70BB",
         "+0.85BB",
-        "+1.20BB",
-        "+1.50BB"
+        "+1.50BB",
+        "+1.20BB"
       ],
       "explanation": "EV ≈ 0.7×1.5 + 0.3×0.5 = 1.05 + 0.15 = +1.20BB. The fold branch wins the 1.5BB of dead money and the called branch adds only the postflop edge, not the whole pot."
     },
@@ -244,8 +247,8 @@
     "t3hu-position-reversal-q5": {
       "question": "Using the street-by-street position value model (flop, turn, river at 0.05, 0.10 and 0.20BB), the turn accounts for about what share:",
       "options": [
-        "About 24%",
         "About 28.6%",
+        "About 24%",
         "About 33%",
         "About 41%"
       ],
@@ -254,9 +257,9 @@
     "t3hu-position-reversal-q6": {
       "question": "The pot is 8BB and the SB bets about 2.7BB (one third pot). The BB needs about what equity to call:",
       "options": [
-        "20%",
-        "25%",
         "28.6%",
+        "25%",
+        "20%",
         "33.3%"
       ],
       "explanation": "2.7/(8+2.7+2.7) ≈ 20.1%, matching the 20% one-third-pot threshold. 25% is half pot and 28.6% is two thirds pot."
@@ -264,10 +267,10 @@
     "t3hu-position-reversal-q7": {
       "question": "The BB checks, the SB checks behind, and no one bets the flop. What this choice really trades is:",
       "options": [
-        "The SB gives up an immediate pot win for a free turn card and a small pot",
+        "The pot shrinks to zero",
         "The SB loses the button",
         "The BB gains last action on every later street",
-        "The pot shrinks to zero"
+        "The SB gives up an immediate pot win for a free turn card and a small pot"
       ],
       "explanation": "Checking behind swaps winning the pot now for a free card and a small pot, which is how the in-position player controls the pot and realises equity. Position does not change with the bet, and the BB still acts first postflop."
     },
@@ -284,13 +287,13 @@
   },
   "chapterObjectives": {
     "t3hu-sb-strategy": [
-      "Understand the HU SB's structural uniqueness — holding the button and closing every postflop street, plus the 0.5 forced ante dead money, opposite to the full-ring SB",
-      "Master the math of SB opening sizes: break-even fold rate and MDF, understanding why min-raise is the HU main weapon",
+      "Understand the HU SB's structural uniqueness — the SB is also the button and posts only the 0.5BB small blind (not a separate ante), acting first preflop and last postflop, the opposite of the full-ring SB",
+      "Master the math of SB opening sizes: break-even fold rate and MDF under the incremental-risk perspective, understanding why min-raise is the HU main weapon",
       "Learn to split the limp and raise piles, understanding the GTO rationale for HU limping and its opponent-dependent adjustment conditions"
     ],
     "t3hu-bb-defense": [
       "Understand how the HU BB's price advantage turns a full-ring losing seat into a profitable one, and what compensation the missing postflop position requires",
-      "Master MDF calculation, distinguishing the defense floor from the optimal frequency, and understand the math of 60%+ defense",
+      "Master MDF calculation under the incremental-risk perspective, distinguishing the defense floor from the optimal frequency, and understand the math of 60%+ defense",
       "Learn the call-defense vs 3-bet-defense split and master the isolate strategy vs an SB limp"
     ],
     "t3hu-position-reversal": [

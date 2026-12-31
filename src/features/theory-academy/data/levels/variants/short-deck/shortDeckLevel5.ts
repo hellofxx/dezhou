@@ -93,32 +93,22 @@ export const SHORT_DECK_LEVEL_5: TheoryLevelInfo = {
         {
           id: 't5sd-gto-short-q2',
           question: '短牌河牌满池下注的均衡价值:诈唬比约为：',
-          options: ['1:1', '2:1', '3:1', '4:1'],
-          correctIndex: 1,
+          options: ['2:1', '1:1', '3:1', '4:1'],
+          correctIndex: 0,
           explanation: '诈唬占比 b/(1+2b) = 1/3，价值:诈唬 = 2:1。',
         },
         {
           id: 't5sd-gto-short-q3',
           question: '短牌 GTO 与标准德州的主要差异是：',
-          options: [
-            '短牌更紧',
-            '成牌价值更高、听牌常见，下注范围更极化、尺度可更大',
-            '完全相同',
-            '短牌无 GTO',
-          ],
-          correctIndex: 1,
+          options: ['短牌更紧', '完全相同', '成牌价值更高、听牌常见，下注范围更极化、尺度可更大', '短牌无 GTO'],
+          correctIndex: 2,
           explanation: '短牌同花/顺子价值高、听牌常见，下注范围更极化、尺度可更大，频率基准调整。',
         },
         {
           id: 't5sd-gto-short-q4',
           question: '你观察到短牌对手河牌面对大注只跟注 25%（均衡 50%），正确反制是：',
-          options: [
-            '无脑加诈唬',
-            '上调诈唬频率，但以"对手修正到 40% 你仍不亏"为限',
-            '减少下注',
-            '完全停手',
-          ],
-          correctIndex: 1,
+          options: ['无脑加诈唬', '完全停手', '减少下注', '上调诈唬频率，但以"对手修正到 40% 你仍不亏"为限'],
+          correctIndex: 3,
           explanation: '对手弃牌过多，上调诈唬频率，但幅度有纪律上限，保留回基线空间。',
         },
         {
@@ -197,13 +187,8 @@ export const SHORT_DECK_LEVEL_5: TheoryLevelInfo = {
         {
           id: 't5sd-bluff-q1',
           question: '短牌诈唬收益提升的主要原因是：',
-          options: [
-            '底池更大',
-            '成牌价值高、底池通常大，成功偷池收益高',
-            '牌发得慢',
-            '没有原因',
-          ],
-          correctIndex: 1,
+          options: ['底池更大', '没有原因', '牌发得慢', '成牌价值高、底池通常大，成功偷池收益高'],
+          correctIndex: 3,
           explanation: '短牌成牌（同花/顺子）价值高、底池大，成功偷池的收益高。',
         },
         {
@@ -221,37 +206,22 @@ export const SHORT_DECK_LEVEL_5: TheoryLevelInfo = {
         {
           id: 't5sd-bluff-q3',
           question: '半诈唬比纯空气诈唬 EV 高的原因是：',
-          options: [
-            '半诈唬更吓人',
-            '半诈唬被跟注后有改进空间（胜率 E_win > 0）',
-            '纯空气更好',
-            '没有区别',
-          ],
-          correctIndex: 1,
+          options: ['半诈唬被跟注后有改进空间（胜率 E_win > 0）', '半诈唬更吓人', '纯空气更好', '没有区别'],
+          correctIndex: 0,
           explanation: '半诈唬被跟注后有胜率（同花/顺子改进），EV 更高。',
         },
         {
           id: 't5sd-bluff-q4',
           question: '持 A♠ 在三张黑桃面对诈唬的意义是：',
-          options: [
-            '没有意义',
-            '阻断坚果同花，诈唬成功率上升',
-            '必须弃牌',
-            '对手一定有同花',
-          ],
-          correctIndex: 1,
+          options: ['没有意义', '必须弃牌', '阻断坚果同花，诈唬成功率上升', '对手一定有同花'],
+          correctIndex: 2,
           explanation: '持 A♠ 使对手坚果同花 A♠X♠ 组合为 0，最强的跟注牌被削减，诈唬成功率上升。',
         },
         {
           id: 't5sd-bluff-q5',
           question: '短牌纯空气诈唬风险高的原因是：',
-          options: [
-            '对手更紧',
-            '对手听牌密度高、跟注范围宽，易被意外跟中',
-            '底池更小',
-            '没有原因',
-          ],
-          correctIndex: 1,
+          options: ['对手更紧', '没有原因', '底池更小', '对手听牌密度高、跟注范围宽，易被意外跟中'],
+          correctIndex: 3,
           explanation: '短牌对手听牌密度高、跟注范围宽，纯空气诈唬容易被意外跟中甚至被听牌反超。',
         },
       ],
@@ -293,7 +263,7 @@ export const SHORT_DECK_LEVEL_5: TheoryLevelInfo = {
         {
           type: 'formula',
           content:
-            '短牌未知牌数 = 36 − 2 张手牌 − 3 张公共牌 = 31（转牌后 30），标准局为 47 / 46。\n同花听牌在短牌恒为 5 outs（每花色只有 9 张，牌面已见 4 张），标准局为 9 outs。\n\n双街精确权益（1 − 两街都不中的概率）：\n　短牌 5 outs：30.1%　　短牌 8 outs：45.6%\n　标准 9 outs：35.0%\n\n单街：\n　短牌 5 outs：16.1%　　短牌 8 outs：25.8%　　标准 9 outs：19.1%\n\n注意短牌的同花听牌在纯权益上比标准局更弱（少 4 个百分点），它换来的补偿在成牌价值一侧——同花压在葫芦之上。',
+            '短牌未知牌数 = 36 − 2 张手牌 − 3 张公共牌 = 31（转牌后 30），标准局为 47 / 46。\n同花听牌在短牌通常为 5 outs（手持 2 张 + 翻牌 2 张同花色，共已见 4 张；9 − 4 = 5），标准局同口径为 9 outs。\n\n双街精确权益（1 − 两街都不中的概率）：\n　短牌 5 outs：30.1%　　短牌 8 outs：45.6%\n　标准 9 outs：35.0%\n\n单街：\n　短牌 5 outs：16.1%　　短牌 8 outs：25.8%　　标准 9 outs：19.1%\n\n注意短牌的同花听牌在纯权益上比标准局更弱（少 4 个百分点），它换来的补偿在成牌价值一侧——同花压在葫芦之上。',
         },
         {
           type: 'example',
@@ -358,8 +328,8 @@ export const SHORT_DECK_LEVEL_5: TheoryLevelInfo = {
         {
           id: 't5sd-mixed-strategy-q2',
           question: '底池 8、对手下注 4，你跟注 4 后的门槛权益约为：',
-          options: ['16.7%', '20.0%', '25.0%', '33.3%'],
-          correctIndex: 2,
+          options: ['25.0%', '20.0%', '16.7%', '33.3%'],
+          correctIndex: 0,
           explanation: '需补额 ÷ 跟注后底池 = 4 ÷ 16 = 25.0%。',
         },
         {

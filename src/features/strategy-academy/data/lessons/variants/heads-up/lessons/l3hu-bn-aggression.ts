@@ -74,7 +74,7 @@ export const HEADS_UP_LESSON: Lesson = {
     '区分「持续施压」与「无脑开火」：判断湿润面或转牌牌面易手时应混合 check 控制底池、防范 BB 的 x/r 反打',
   ],
   variant: 'heads-up',
-  variantContext: { dealerButtonPosition: 'HU_SB', anteStructure: 'sb_ante', stackDepth: 100 },
+  variantContext: { dealerButtonPosition: 'HU_SB', anteStructure: 'no_ante', stackDepth: 100 },
   content: [...L3HU_BN_U1_SECTIONS, ...L3HU_BN_U2_SECTIONS, ...L3HU_BN_U3_SECTIONS],
   quiz: [],
   examples: [

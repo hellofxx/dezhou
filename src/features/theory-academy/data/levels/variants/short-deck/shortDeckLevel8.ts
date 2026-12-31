@@ -81,25 +81,15 @@ export const SHORT_DECK_LEVEL_8: TheoryLevelInfo = {
         {
           id: 't8sd-variance-q1',
           question: '承受短牌波动的核心是：',
-          options: [
-            '忍住不哭',
-            '把波动视为不可控变量，只控制决策质量',
-            '加注翻本',
-            '完全停手',
-          ],
-          correctIndex: 1,
+          options: ['忍住不哭', '加注翻本', '把波动视为不可控变量，只控制决策质量', '完全停手'],
+          correctIndex: 2,
           explanation: '波动是不可控的天气，决策质量是可控的能力。承受波动的关键是保持策略不扭曲。',
         },
         {
           id: 't8sd-variance-q2',
           question: '短牌连续输掉多个 50% 全下的正确理解是：',
-          options: [
-            '运气差到极点',
-            '高频对抗下的数学常态，应保持决策质量',
-            '打得不好',
-            '对手作弊',
-          ],
-          correctIndex: 1,
+          options: ['运气差到极点', '对手作弊', '打得不好', '高频对抗下的数学常态，应保持决策质量'],
+          correctIndex: 3,
           explanation: '短牌高频全下，0.5^N 的连败是数学常态，应保持决策质量而非怀疑水平。',
         },
         {
@@ -117,25 +107,15 @@ export const SHORT_DECK_LEVEL_8: TheoryLevelInfo = {
         {
           id: 't8sd-variance-q4',
           question: '短牌波动承受最难的情况是：',
-          options: [
-            '连续输牌',
-            '赢钱后的松懈（放松警惕玩边缘牌）',
-            '平局',
-            '牌发得慢',
-          ],
-          correctIndex: 1,
+          options: ['赢钱后的松懈（放松警惕玩边缘牌）', '连续输牌', '平局', '牌发得慢'],
+          correctIndex: 0,
           explanation: '赢钱后的松懈最危险——玩家放松警惕玩边缘牌，把优势送回去。短牌纪律须全程一致。',
         },
         {
           id: 't8sd-variance-q5',
           question: '短牌心理韧性的最佳复盘方式是：',
-          options: [
-            '只看输赢',
-            '用决策日志记录推理，只问 EV 不问结果',
-            '只复盘赢的牌',
-            '不复盘',
-          ],
-          correctIndex: 1,
+          options: ['只看输赢', '只复盘赢的牌', '用决策日志记录推理，只问 EV 不问结果', '不复盘'],
+          correctIndex: 2,
           explanation: '用决策日志记录每个关键决策的推理，只问 EV 不问结果，才能在波动中保持质量。',
         },
       ],
@@ -209,25 +189,15 @@ export const SHORT_DECK_LEVEL_8: TheoryLevelInfo = {
         {
           id: 't8sd-tilt-q2',
           question: 'tilt 对范围最典型的破坏是：',
-          options: [
-            '让范围收紧',
-            '开池过松、跟注过宽、追听过凶',
-            '让打法更保守',
-            '没有影响',
-          ],
-          correctIndex: 1,
+          options: ['让范围收紧', '让打法更保守', '开池过松、跟注过宽、追听过凶', '没有影响'],
+          correctIndex: 2,
           explanation: 'tilt 扭曲范围：开池过松、跟注过宽、追听过凶，系统性偏离均衡基线。',
         },
         {
           id: 't8sd-tilt-q3',
           question: '"过程 vs 结果"分离的核心是：',
-          options: [
-            '赢钱才算对',
-            '复盘只看决策 EV，不因结果改变打法',
-            '输钱就改策略',
-            '过程不重要',
-          ],
-          correctIndex: 1,
+          options: ['赢钱才算对', '过程不重要', '输钱就改策略', '复盘只看决策 EV，不因结果改变打法'],
+          correctIndex: 3,
           explanation: '复盘只看过程（决策 EV）而非结果（输赢），才能保持长期质量。',
         },
         {
@@ -336,15 +306,15 @@ export const SHORT_DECK_LEVEL_8: TheoryLevelInfo = {
         {
           id: 't8sd-bankroll-q1',
           question: '固定优势与目标破产率时，所需资金与什么成正比：',
-          options: ['与 σ 成正比', '与 σ² 成正比', '与 √σ 成正比', '与买入数本身成正比'],
-          correctIndex: 1,
+          options: ['与 σ 成正比', '与买入数本身成正比', '与 √σ 成正比', '与 σ² 成正比'],
+          correctIndex: 3,
           explanation: '由 ROR = exp(−2μB ÷ σ²)，固定 μ 与目标 ROR 就得 B ∝ σ²，门槛是方差的函数。',
         },
         {
           id: 't8sd-bankroll-q2',
           question: '标准局"σ=100 配 50 个买入"换算到 σ=150 的短牌，约需多少个买入：',
-          options: ['75 个', '113 个', '150 个', '242 个'],
-          correctIndex: 1,
+          options: ['113 个', '75 个', '150 个', '242 个'],
+          correctIndex: 0,
           explanation: '50 × (150÷100)² = 112.5 ≈ 113 个买入；σ=220 时才需要 242 个。',
         },
         {
@@ -357,8 +327,8 @@ export const SHORT_DECK_LEVEL_8: TheoryLevelInfo = {
         {
           id: 't8sd-bankroll-q4',
           question: '短牌 σ=150bb/100 时，一个 100 手单位的累计标准差约为：',
-          options: ['15bb', '50bb', '150bb', '450bb'],
-          correctIndex: 2,
+          options: ['15bb', '50bb', '450bb', '150bb'],
+          correctIndex: 3,
           explanation: '单手 σ = 150÷10 = 15bb，100 手累计 σ = 15 × √100 = 150bb。',
         },
         {

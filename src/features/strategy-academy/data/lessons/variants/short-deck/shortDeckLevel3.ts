@@ -4,35 +4,35 @@ export const SHORT_DECK_LEVEL_3_LESSONS: Lesson[] = [
   {
     id: 'l3sd-intro',
     level: 3,
-    order: 0,
+    order: 1,
     title: '短牌德州入门 (6+ Hold\'em)',
     subtitle: '掌握36张牌组的规则变化和策略调整',
     duration: '12 min',
     objectives: [
-      '复述短牌的核心规则差异（36 张牌组移除 2-5、三条>顺子与同花>葫芦两处牌级反转、前注制取代盲注）',
+      '复述短牌的核心规则差异（36 张牌组移除 2-5、三条>顺子与同花>葫芦两处牌级反转、全员 ante + BTN 额外 ante 的前注制）',
       '排列短牌牌型等级（高牌/一对/两对/顺子/三条/葫芦/同花/四条/同花顺/皇家同花顺），并指出与标准德州相反的两处',
-      '判断短牌手牌价值变化（口袋对与大高张价值上升、小对子 set mine 价值下降、同花价值显著提升），并说出最小顺子 A-6-7-8-9 的合法性',
+      '判断短牌手牌价值变化（口袋对与大高张价值上升、同花价值显著提升；小对子 set mine 命中率更高但实现价值下降、跟注需收紧），并说出最小顺子 A-6-7-8-9 的合法性',
       '计算短牌听牌 outs 的修正口径（同花 outs = 9 − 已见该花色张数），并判断直接套用标准德州 outs 表会系统性高估胜率',
     ],
     variant: 'short-deck',
     variantContext: { stackDepth: 100, anteStructure: 'both_ante' },
     content: [
-      { type: 'heading', content: '什么是短牌德州？' },
+      { type: 'heading', content: '短牌规则速览（回指理论 T1）' },
       {
         type: 'text',
         content:
-          '短牌德州（Short Deck / 6+ Hold\'em）是德州扑克的流行变体，使用36张牌（6-A），移除了2、3、4、5。这导致了游戏动态的显著变化：更多翻牌率、更多听牌、更多行动。',
+          '短牌（Short Deck / 6+ Hold\'em）规则速览——完整规则表与组合概率推导见理论课第一级「从 52 张到 36 张：组合世界的重排」开头的「短牌规则速览（先读）」，本课不再逐条重复：\n• 牌组：只用 6-A，共 36 张（移除 2-5），每花色 9 张。\n• 环境：动作更多、听牌更密、波动更大；短牌在亚洲高额桌与 Triton 系列赛流行，规则直觉必须换成 36 张牌口径。',
       },
       {
         type: 'key-point',
         content:
-          '短牌德州在亚洲高额桌和 Triton 系列赛中非常流行。相比标准德州，它的波动更大但行动更多。',
+          '先记住五件事再进练习：① 36 张牌；② 三条 > 顺子；③ 同花 > 葫芦；④ 最小顺子 A-6-7-8-9；⑤ 主流无盲注，全员 ante + BTN 额外 ante，翻前 BTN 先行动、翻后 BTN 最后行动。',
       },
       { type: 'heading', content: '核心规则差异（主流 6+ 口径）' },
       {
         type: 'text',
         content:
-          '1. 牌组：36张牌（6-A），移除2-5\n2. 牌型等级变化（与标准德州相反的两处）：\n   - 三条 > 顺子（标准德州中顺子 > 三条）\n   - 同花 > 葫芦（标准德州中葫芦 > 同花）\n3. 最小顺子：A-6-7-8-9（A 低用组成最小顺子）\n4. 前注（Ante）制：通常没有盲注，改用所有人投前注 + BTN 投额外 ante',
+          '1. 牌组：36张牌（6-A），移除2-5\n2. 牌型等级变化（与标准德州相反的两处）：\n   - 三条 > 顺子（标准德州中顺子 > 三条）\n   - 同花 > 葫芦（标准德州中葫芦 > 同花）\n3. 最小顺子：A-6-7-8-9（A 低用组成最小顺子）；最大顺子 T-J-Q-K-A\n4. 前注（Ante）制：通常没有盲注，改用所有人投前注 + BTN 投额外 ante；翻前 BTN 先行动、翻后 BTN 最后行动',
       },
       {
         type: 'example',
@@ -50,7 +50,7 @@ export const SHORT_DECK_LEVEL_3_LESSONS: Lesson[] = [
         content:
           '1. 手牌价值变化:\n' +
           '• 口袋对与大高张（AA/KK/QQ/AK）相对价值上升，AK 是最强的非对子起手牌\n' +
-          '• 小口袋对 set mine 价值下降——三条牌级低于葫芦/同花，隐含赔率变差\n' +
+          '• 小口袋对 set mine 不能简单说更值得：翻牌中三条概率约 17.1%（满员桌约 11.8%）虽更高，但三条只压顺子、会被葫芦/同花（以及更大的三条）反超，隐含赔率与位置成本上升，实现价值/摊牌胜率下降——靠 set mining 的跟注要收紧，优先主动进攻\n' +
           '• 同花连牌（JTs、98s 等）可玩性好、听牌机会多，但不属于顶级梯队，不能按“约等于标准德州 AKs”来对待\n' +
           '• 同花价值显著提升——短牌中同花 beats 葫芦\n\n' +
           '2. 翻牌率更高：\n' +
@@ -64,7 +64,7 @@ export const SHORT_DECK_LEVEL_3_LESSONS: Lesson[] = [
       {
         type: 'text',
         content:
-          '短牌每个花色只有 9 张牌，听牌 outs 必须重算：\n\n- 同花听牌 outs = 9 - 已见的该花色张数。例：手持 2 张红心、牌面有 2 张红心 → 同花 outs = 9 - 4 = 5（标准德州同口径为 13 - 4 = 9）\n- 2/4 法则仍可粗估胜率，但 outs 基数必须按 36 张牌组计算，直接套用标准德州的 outs 表会系统性高估胜率',
+          '短牌每个花色只有 9 张牌，听牌 outs 必须重算：\n\n- 同花听牌 outs = 9 - 已见的该花色张数。例：手持 2 张红心、牌面有 2 张红心 → 同花 outs = 9 - 4 = 5（标准德州同口径为 13 - 4 = 9）\n- 单街命中率 = outs ÷ 31（翻牌后未知牌 36 − 2 − 3 = 31）：5 outs ≈ 16% 单街、30% 双街；8 outs ≈ 26% 单街、46% 双街\n- 2/4 法则按 36 张牌修正：每张 out 单街约 3.2%，用 outs × 3 估单街、outs × 6 粗估双街；直接套用标准德州的 outs 表（同花当 9 outs、双街 ×4）会系统性高估胜率',
       },
       {
         type: 'pro-tip',
@@ -75,23 +75,28 @@ export const SHORT_DECK_LEVEL_3_LESSONS: Lesson[] = [
     quiz: [
       {
         id: 'l3sd-intro-q1',
-        question: '短牌德州使用多少张牌？',
-        options: ['40张', '36张', '32张', '48张'],
+        question: '短牌中你在 CO 持 7♠7♦，UTG 开池 2 ante。已知短牌翻牌中三条约 17.1%（满员桌约 11.8%），关于是否跟注 set mining，下列判断正确的是：',
+        options: [
+          '中三条概率更高，所以任何位置都应无条件跟注',
+          '三条只压顺子、会被葫芦/同花（以及更大的三条）反超，隐含赔率与位置成本上升；命中率更高但实现价值下降，应收紧跟注',
+          '短牌没有三条，set mining 无意义',
+          '短牌三条是坚果，跟注永远 +EV',
+        ],
         correctIndex: 1,
-        explanation: '短牌德州移除 2-5，使用 36 张牌（6-A，每个花色9张）。',
+        explanation: '短牌 36 张牌让翻牌中三条概率升到约 17.1%（满员桌约 11.8%），但三条 < 葫芦 < 同花，成牌后易被反超，且对手范围更宽、无位置成本更高。set mining 不是无条件更值得：要收紧跟注门槛，优先用加注/3-bet 主动进攻。',
       },
       {
         id: 'l3sd-intro-q2',
         question: '以下哪项符合主流短牌（6+）牌型规则？',
-        options: ['三条 > 顺子', '顺子 > 三条', '葫芦 > 同花', '与标准德州完全相同'],
-        correctIndex: 0,
+        options: ['葫芦 > 同花', '顺子 > 三条', '三条 > 顺子', '与标准德州完全相同'],
+        correctIndex: 2,
         explanation: '主流 6+ 规则中三条 beats 顺子、同花 beats 葫芦，两处均与标准德州相反。',
       },
       {
         id: 'l3sd-intro-q3',
         question: '短牌中最小的合法顺子是？',
-        options: ['A-2-3-4-5', 'A-6-7-8-9', '6-7-8-9-T', '2-3-4-5-6'],
-        correctIndex: 1,
+        options: ['A-2-3-4-5', '2-3-4-5-6', '6-7-8-9-T', 'A-6-7-8-9'],
+        correctIndex: 3,
         explanation: 'A-6-7-8-9 是短牌中最小的顺子（A 低用）。A-2-3-4-5 不合法因为 2-5 被移除了。',
       },
       {
@@ -99,7 +104,7 @@ export const SHORT_DECK_LEVEL_3_LESSONS: Lesson[] = [
         question: '短牌德州中，以下哪类牌价值相对提升最明显？',
         options: ['同花连牌', 'AK 等高牌', '小口袋对', '非同花小牌'],
         correctIndex: 1,
-        explanation: '口袋对与大高张在短牌中价值上升，AK 是除 AA/KK/QQ/JJ 等对子外最强的起手牌。同花连牌可玩性好但不属于顶级梯队，小口袋对 set mine 价值反而下降。',
+        explanation: '口袋对与大高张在短牌中价值上升，AK 是除 AA/KK/QQ 等对子外最强的非对子起手牌（对 66-QQ 已接近五五开）。同花连牌可玩性好但不属于顶级梯队；小口袋对 set mining 命中率约 17.1% 更高，但三条会被葫芦/同花（以及更大的三条）反超，实现价值下降、跟注需收紧。',
       },
       {
         id: 'l3sd-intro-q5',
@@ -149,16 +154,16 @@ export const SHORT_DECK_LEVEL_3_LESSONS: Lesson[] = [
         correctDecision: {
           action: 'Fold',
           reasoning: [
-            '77 在短牌中 set mine 价值大幅下降',
-            '短牌中三条牌级低于葫芦与同花，中了 set 也常被更强成牌压制',
-            '对手 UTG open 范围在短牌中仍然偏强',
-            '隐含赔率不足以支持 set mine',
+            '77 在短牌中 hit set 的概率更高（约 17.1%，满员桌约 11.8%），但不能因此多跟注',
+            '三条只压顺子，会被葫芦/同花（以及更大的三条）反超；成牌后的实现价值与摊牌胜率下降',
+            '对手 UTG open 范围在短牌中仍然偏强，且 CO 无位置、筹码不深，隐含赔率与位置成本上升',
+            '命中率更高不等于更值得 set mine：以主动进攻（加注/3-bet）为主，77 无位置被动跟注应弃牌',
           ],
         },
         commonMistake: {
           action: 'Call（set mine）',
           reasoning:
-            '在标准德州中 77 call UTG open 是标准 set mine。但短牌中三条不再是最强牌型之一（葫芦和同花都 beats 它），set mine 的隐含赔率大幅下降。',
+            '在标准德州中 77 call UTG open 是标准 set mine。但短牌三条只压顺子、会被葫芦/同花（以及更大的三条）反超，实现价值下降；命中率虽升至约 17.1%，隐含赔率与位置成本反而要求更紧的跟注，不能照搬满员桌被动的 set mine 思维。',
           evLoss: '-0.8 ante',
         },
       },
@@ -307,7 +312,7 @@ export const SHORT_DECK_LEVEL_3_LESSONS: Lesson[] = [
           },
           options: [
             { action: 'Check', isCorrect: false, explanation: '中了set应该下注保护，听牌很多。', evImpact: '-1.5 ante' },
-            { action: 'Raise 5 ante', isCorrect: true, explanation: '短牌中三条只压过顺子，输给葫芦与同花；牌面两张红心听牌很多，必须加注建立底池并保护手牌。', evImpact: '+2.0 ante' },
+            { action: 'Raise 5 ante', isCorrect: true, explanation: '短牌中三条只压过顺子，输给葫芦与同花；牌面 6♥9♥T♥ 三张红心，同花听牌与顺子听牌都很多，必须加注建立底池并保护手牌。', evImpact: '+2.0 ante' },
             { action: 'Fold', isCorrect: false, explanation: '中了set绝不能弃牌。', evImpact: '-4.0 ante' },
           ],
           relatedLessonId: 'l3sd-intro',
@@ -319,7 +324,7 @@ export const SHORT_DECK_LEVEL_3_LESSONS: Lesson[] = [
   {
     id: 'l3sd-cbet',
     level: 3,
-    order: 1,
+    order: 2,
     title: '短牌持续下注',
     subtitle: '干燥牌面的高频 C-Bet 与短牌特有的湿滑牌面处理',
     duration: '8 min',
@@ -370,25 +375,15 @@ export const SHORT_DECK_LEVEL_3_LESSONS: Lesson[] = [
       {
         id: 'l3sd-cbet-q1',
         question: '短牌干燥高牌面（K♠7♦J♣）上，C-Bet 的倾向是：',
-        options: [
-          '1/3 池小注高频',
-          '完全过牌',
-          '超池全下',
-          '低频只用坚果',
-        ],
-        correctIndex: 0,
+        options: ['超池全下', '完全过牌', '1/3 池小注高频', '低频只用坚果'],
+        correctIndex: 2,
         explanation: '干燥面对手难中牌，1/3 池小注高频 C-Bet 让宽范围弱牌弃牌或薄价值。',
       },
       {
         id: 'l3sd-cbet-q2',
         question: '短牌湿滑连接面（9♦8♣6♥）上，C-Bet 的正确处理是：',
-        options: [
-          '1/3 池小注高频',
-          '2/3 池以上大注低频，保护成牌',
-          '完全过牌',
-          '无脑全下',
-        ],
-        correctIndex: 1,
+        options: ['1/3 池小注高频', '无脑全下', '完全过牌', '2/3 池以上大注低频，保护成牌'],
+        correctIndex: 3,
         explanation: '湿滑面听牌密度高，小注给听牌太便宜，应用 2/3 池以上大注低频保护成牌。',
       },
       {
@@ -406,25 +401,15 @@ export const SHORT_DECK_LEVEL_3_LESSONS: Lesson[] = [
       {
         id: 'l3sd-cbet-q4',
         question: '短牌湿润面持超对（K♠K♦）在 9♦8♣6♥ 面，正确尺度是：',
-        options: [
-          '1/3 池小注',
-          '2/3 池以上大注保护',
-          '过牌',
-          '立即弃牌',
-        ],
-        correctIndex: 1,
+        options: ['2/3 池以上大注保护', '1/3 池小注', '过牌', '立即弃牌'],
+        correctIndex: 0,
         explanation: '湿润面超对易被反超、听牌密度高，用 2/3 池以上大注保护，让听牌付费。',
       },
       {
         id: 'l3sd-cbet-q5',
         question: '短牌 C-Bet 尺度的核心判断依据是：',
-        options: [
-          '牌面湿度',
-          '底池大小',
-          '自己心情',
-          '对手外貌',
-        ],
-        correctIndex: 0,
+        options: ['自己心情', '底池大小', '牌面湿度', '对手外貌'],
+        correctIndex: 2,
         explanation: '牌面越湿、越连，C-Bet 频率越低、尺度越大；干燥面高频小注。',
       },
     ],
@@ -536,7 +521,7 @@ export const SHORT_DECK_LEVEL_3_LESSONS: Lesson[] = [
   {
     id: 'l3sd-donk',
     level: 3,
-    order: 2,
+    order: 3,
     title: '短牌 Donk 下注',
     subtitle: '短牌翻牌率更高环境下的主动下注时机与频率',
     duration: '7 min',
@@ -599,37 +584,22 @@ export const SHORT_DECK_LEVEL_3_LESSONS: Lesson[] = [
       {
         id: 'l3sd-donk-q2',
         question: '短牌 6♠7♦9♣ 湿润连接面，BB（OOP）持顺子听牌，donk 合理的原因是：',
-        options: [
-          'BB 牌更强',
-          'BB 防守范围含大量两对/顺子/听牌，OOP 范围占优',
-          '底池更大',
-          '没有原因',
-        ],
-        correctIndex: 1,
+        options: ['BB 防守范围含大量两对/顺子/听牌，OOP 范围占优', 'BB 牌更强', '底池更大', '没有原因'],
+        correctIndex: 0,
         explanation: '湿润连接面 BB 防守范围含大量 6x/7x/顺子听牌，OOP 范围占优，donk 保护权益合理。',
       },
       {
         id: 'l3sd-donk-q3',
         question: '干燥高牌面（A♠K♦6♣）上 BB（OOP）持弱牌，donk 的风险是：',
-        options: [
-          '没有风险',
-          'OOP 范围劣势，被加注进退两难且放弃 x/r 杠杆',
-          '底池更小',
-          'donk 更好',
-        ],
-        correctIndex: 1,
+        options: ['没有风险', '底池更小', 'OOP 范围劣势，被加注进退两难且放弃 x/r 杠杆', 'donk 更好'],
+        correctIndex: 2,
         explanation: '干燥面 OOP 范围劣势，donk 被加注进退两难、放弃 x/r，是错误。应过牌让 IP 下注。',
       },
       {
         id: 'l3sd-donk-q4',
         question: '短牌 donk 范围天然偏强，这带来的问题是：',
-        options: [
-          '没有问题',
-          '被加注时无法平衡，且放弃 x/r 杠杆',
-          '更容易赢',
-          '范围更平衡',
-        ],
-        correctIndex: 1,
+        options: ['没有问题', '范围更平衡', '更容易赢', '被加注时无法平衡，且放弃 x/r 杠杆'],
+        correctIndex: 3,
         explanation: 'donk 范围偏强，被加注时无法平衡，且放弃 x/r 杠杆，所以是例外不是常态。',
       },
       {
@@ -753,7 +723,7 @@ export const SHORT_DECK_LEVEL_3_LESSONS: Lesson[] = [
   {
     id: 'l3sd-check-raise',
     level: 3,
-    order: 3,
+    order: 4,
     title: '短牌过牌加注',
     subtitle: '用 Check-Raise 构建范围、保护强牌并应对高频下注',
     duration: '8 min',
@@ -809,13 +779,8 @@ export const SHORT_DECK_LEVEL_3_LESSONS: Lesson[] = [
       {
         id: 'l3sd-check-raise-q1',
         question: '短牌 Check-Raise 的主要作用是什么？',
-        options: [
-          '只用强牌反击',
-          '构建两极化范围，压制对手下注频率、保护跟注范围',
-          '完全过牌',
-          '只诈唬',
-        ],
-        correctIndex: 1,
+        options: ['只用强牌反击', '只诈唬', '完全过牌', '构建两极化范围，压制对手下注频率、保护跟注范围'],
+        correctIndex: 3,
         explanation: '短牌 x/r 用强成牌 + 强听牌构建两极化范围，压制对手 C-Bet 频率、保护过牌跟注范围。',
       },
       {
@@ -833,37 +798,22 @@ export const SHORT_DECK_LEVEL_3_LESSONS: Lesson[] = [
       {
         id: 'l3sd-check-raise-q3',
         question: '短牌湿润面（9♦7♣6♠）OOP 持顶对 + 顺子听牌，x/r 的价值是：',
-        options: [
-          '没有价值',
-          '保护边缘成牌并压制对手 C-Bet 频率',
-          'x/r 永远错误',
-          '只该跟注',
-        ],
-        correctIndex: 1,
+        options: ['保护边缘成牌并压制对手 C-Bet 频率', '没有价值', 'x/r 永远错误', '只该跟注'],
+        correctIndex: 0,
         explanation: '湿润面 OOP 持顶对 + 顺子听牌，x/r 保护边缘成牌、压制对手 C-Bet 频率，半诈唬有改进空间。',
       },
       {
         id: 'l3sd-check-raise-q4',
         question: '短牌干燥面（A♠K♦6♣）持暗三，x/r 的作用是：',
-        options: [
-          '保护听牌',
-          '榨取价值，对手 Ax/Kx 会跟注',
-          'x/r 是错误',
-          '该弃牌',
-        ],
-        correctIndex: 1,
+        options: ['保护听牌', 'x/r 是错误', '榨取价值，对手 Ax/Kx 会跟注', '该弃牌'],
+        correctIndex: 2,
         explanation: '干燥面暗三是强牌，x/r 价值下注，对手范围含大量 Ax/Kx 会跟注。',
       },
       {
         id: 'l3sd-check-raise-q5',
         question: '"x/r 不是用强牌反击，而是两极化构建范围"的含义是：',
-        options: [
-          'x/r 只用强牌',
-          '范围里既要有强成牌也要有强听牌半诈唬，否则被对手猜透',
-          'x/r 只用听牌',
-          'x/r 无意义',
-        ],
-        correctIndex: 1,
+        options: ['x/r 只用强牌', 'x/r 无意义', 'x/r 只用听牌', '范围里既要有强成牌也要有强听牌半诈唬，否则被对手猜透'],
+        correctIndex: 3,
         explanation: 'x/r 范围必须两极化（强成牌 + 强听牌），否则只有坚果被弃牌、只有听牌被跟注。',
       },
     ],

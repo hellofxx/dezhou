@@ -70,8 +70,8 @@
       "question": "On a dry high board (like K♠7♦2♣), the optimal sizing tendency for top pair is:",
       "options": [
         "Full-pot big bet for pressure",
-        "1/3-pot small thin-value bet, avoiding a wide range only continuing with strong hands",
         "Check",
+        "1/3-pot small thin-value bet, avoiding a wide range only continuing with strong hands",
         "Overbet shove"
       ],
       "explanation": "The opponent rarely hits a dry board; a small bet already realizes thin value from weak hands and controls the pot. A big bet only leaves the BB with stronger hands, wasting the K's thin value."
@@ -80,9 +80,9 @@
       "question": "At SPR ≈ 19.5 (deep stacks) with a strong draw on the flop, the correct sizing strategy is:",
       "options": [
         "Small bets for pot control",
-        "Big bets to build the pot, paving the way for a turn/river all-in",
+        "Shove directly",
         "Check",
-        "Shove directly"
+        "Big bets to build the pot, paving the way for a turn/river all-in"
       ],
       "explanation": "At high SPR the pot must grow geometrically with big bets to complete an all-in on the river. Small bets grow the pot too slowly to get a deep stack in."
     },
@@ -97,21 +97,21 @@
       "explanation": "Medium hands don't seek to play for stacks; a small bet both realizes thin value and controls the risk of being raised. Overbets/full pots drag medium hands into awkward big pots."
     },
     "t6hu-sizing-optimal-q5": {
-      "question": "The equilibrium bluff share of a half-pot bet is about:",
+      "question": "On a wet connected flop of 8♠7♠6♥, SB holds AA. Compared with a dry high-card board like K♠7♦2♣, the correct bet size is:",
       "options": [
-        "20%",
-        "25%",
-        "33%",
-        "40%"
+        "Move up to 2/3 pot or larger to protect the made hand and charge draws",
+        "Keep betting 1/3 pot at high frequency with the whole range",
+        "Check and give up the pot",
+        "Probe with a tiny 1/5-pot bet"
       ],
-      "explanation": "f = 0.5/(1+1) = 0.25, value:bluff = 3:1. 33% is full pot, 20% is 1/3 pot, and 40% is 2× pot."
+      "explanation": "Wet connected boards have dense draws, and a 1/3-pot bet gives them too cheap a price; AA is ahead but vulnerable to straights and two pair, so go to 2/3 pot or larger to protect the made hand and charge draws — board texture decides sizing, so don't copy the dry-board small bet."
     },
     "t6hu-sizing-optimal-q6": {
       "question": "Pot 6BB, bet 2BB (1/3 pot). The minimum defence frequency that makes bluffing unprofitable is:",
       "options": [
-        "75%",
-        "67%",
         "50%",
+        "67%",
+        "75%",
         "80%"
       ],
       "explanation": "MDF = P/(P+B) = 6 / 8 = 75%, which matches a break-even fold rate of alpha = 2 / 8 = 25%. Defence frequency and the bluff threshold are complements."
@@ -120,9 +120,9 @@
       "question": "Heads-up flops are usually bet small at about 1/3 pot mainly because:",
       "options": [
         "Small bets make the opponent fold more often",
-        "The pot is small and the range wide, so a small bet already realises thin value and steals pots",
+        "Small bets hide hand strength",
         "Big bets always get called",
-        "Small bets hide hand strength"
+        "The pot is small and the range wide, so a small bet already realises thin value and steals pots"
       ],
       "explanation": "Small pot, wide opponent, large range advantage: a small bet charges weak hands and keeps stealing efficient, while a big bet compresses his range into two poles."
     },
@@ -139,8 +139,8 @@
     "t6hu-barrel-q1": {
       "question": "On a dry high board (like K♠7♦2♣→5♥→9♣), the correct betting line for top pair is:",
       "options": [
-        "Bet only the flop",
         "High-frequency triple barrel, because the opponent's range rarely hits and the board stays dry",
+        "Bet only the flop",
         "Check everything",
         "Big bets on both turn and river"
       ],
@@ -150,8 +150,8 @@
       "question": "On a wet connected board (9♠8♥4♣→7♦→6♣), the correct turn/river firing frequency is:",
       "options": [
         "Keep high-frequency barreling",
-        "Cut sharply, because the board changes hands and the opponent's straight combos multiply",
         "Must fire the turn, must fold the river",
+        "Cut sharply, because the board changes hands and the opponent's straight combos multiply",
         "Random"
       ],
       "explanation": "Wet boards easily complete straights/flushes; the turn/river board change weakens made hands like AA, so firing frequency must drop accordingly."
@@ -160,9 +160,9 @@
       "question": "Pot 5BB, high SPR. To shove all the chips by the river, the flop size should be:",
       "options": [
         "1/3-pot small bet",
-        "About 2/3 pot to grow the pot geometrically",
+        "Overbet shove",
         "Check",
-        "Overbet shove"
+        "About 2/3 pot to grow the pot geometrically"
       ],
       "explanation": "High SPR needs about 2/3 pot to grow the pot geometrically street by street and complete the all-in on the river; 1/3 pot grows too slowly to get a deep stack in."
     },
@@ -189,9 +189,9 @@
     "t6hu-barrel-q6": {
       "question": "Pot 8BB, half-pot bets on the turn and river, both called. The pot before the river bet is:",
       "options": [
-        "16BB",
-        "24BB",
         "32BB",
+        "24BB",
+        "16BB",
         "12BB"
       ],
       "explanation": "After the 4BB turn bet is called the pot is 8 + 4 + 4 = 16BB; only after the 8BB river bet is called does it reach 32BB."
@@ -199,10 +199,10 @@
     "t6hu-barrel-q7": {
       "question": "A triple barrel only stands when:",
       "options": [
-        "The board keeps missing the opponent's range and your betting range holds enough value",
+        "The pot is large enough",
         "Your hand is always the nuts",
         "The opponent is guaranteed to fold",
-        "The pot is large enough"
+        "The board keeps missing the opponent's range and your betting range holds enough value"
       ],
       "explanation": "Every street still has to keep the value-to-bluff ratio honest; when the board changes hands or the value section thins out, the third barrel turns into a donation."
     },
@@ -229,8 +229,8 @@
     "t6hu-bet-purpose-q2": {
       "question": "Pot 8BB, bet 2BB (1/4 pot). The thin-value break-even equity when called is:",
       "options": [
-        "16.7%",
         "20.0%",
+        "16.7%",
         "25.0%",
         "33.3%"
       ],
@@ -240,8 +240,8 @@
       "question": "With the same 30% equity when called, why does a half-pot bet profit while a full-pot bet loses?",
       "options": [
         "Because a full-pot bet bluffs more",
-        "Because the threshold rises from 25.0% to 33.3%, and 30% sits between them",
         "Because the opponent folds less to full pot",
+        "Because the threshold rises from 25.0% to 33.3%, and 30% sits between them",
         "Because full pot gets raised more often"
       ],
       "explanation": "The break-even line rises with size: half pot at 25.0% is below 30%, full pot at 33.3% is above it, so the same equity gives opposite answers."
@@ -269,9 +269,9 @@
     "t6hu-bet-purpose-q6": {
       "question": "When is checking better than any bet?",
       "options": [
-        "When no worse hand calls, no better hand folds, and the opponent's equity cannot be bought out",
-        "When you hold the nuts",
         "When the pot is small",
+        "When you hold the nuts",
+        "When no worse hand calls, no better hand folds, and the opponent's equity cannot be bought out",
         "After the opponent checks"
       ],
       "explanation": "With none of the three purposes available a bet only grows the pot, and a bigger pot forces marginal hands to keep paying on every street."
@@ -279,10 +279,10 @@
     "t6hu-bet-purpose-q7": {
       "question": "The equilibrium value:bluff ratio for a full-pot bet is:",
       "options": [
-        "2:1",
+        "1:1",
         "3:1",
         "4:1",
-        "1:1"
+        "2:1"
       ],
       "explanation": "f = 1/(1+2) = 1/3, so value:bluff = (2/3):(1/3) = 2:1. Half pot is 3:1 and 1/3 pot is 4:1."
     },
@@ -299,8 +299,8 @@
     "t6hu-equity-realization-q1": {
       "question": "Equity realisation is defined as:",
       "options": [
-        "The pot share you actually collect divided by paper equity",
         "Paper equity divided by the pot size",
+        "The pot share you actually collect divided by paper equity",
         "Hands won divided by total hands",
         "Your showdown equity divided by the opponent's"
       ],
@@ -309,9 +309,9 @@
     "t6hu-equity-realization-q2": {
       "question": "Holding a 9-out flush draw, the two-street equity from flop to river is about:",
       "options": [
-        "about 35.0%",
-        "about 19.1%",
         "about 31.5%",
+        "about 19.1%",
+        "about 35.0%",
         "about 17.4%"
       ],
       "explanation": "1 - (38/47) x (37/46) = 35.0%; 19.1% is the one-street 9/47, while 31.5% and 17.4% are the two-street and one-street figures for 8 outs."
@@ -319,10 +319,10 @@
     "t6hu-equity-realization-q3": {
       "question": "Half-pot threshold 25.0%, realisation 0.85. The minimum paper equity needed is about:",
       "options": [
-        "about 29.4%",
+        "about 31.3%",
         "about 25.0%",
         "about 21.3%",
-        "about 31.3%"
+        "about 29.4%"
       ],
       "explanation": "Threshold / realisation = 25.0 / 0.85 = 29.4%; 31.3% corresponds to 0.80 realisation, and 21.3% is the error of multiplying by the discount instead of dividing."
     },
@@ -349,9 +349,9 @@
     "t6hu-equity-realization-q6": {
       "question": "Against an 8-out open-ended straight draw, the chance the straight completes from flop to river is about:",
       "options": [
-        "about 31.5%",
-        "about 17.4%",
         "about 35.0%",
+        "about 17.4%",
+        "about 31.5%",
         "about 15.7%"
       ],
       "explanation": "1 - (39/47) x (38/46) = 31.5%; 17.4% is the turn-to-river one-street 8/46, and 35.0% is the two-street figure for 9 outs."
@@ -359,10 +359,10 @@
     "t6hu-equity-realization-q7": {
       "question": "Realisation above 100% happens when:",
       "options": [
-        "You can see free cards after the opponent checks and reach showdown with a wider range",
+        "The in-position side is always above 100%",
         "Your paper equity was computed wrong",
         "The opponent always folds",
-        "The in-position side is always above 100%"
+        "You can see free cards after the opponent checks and reach showdown with a wider range"
       ],
       "explanation": "Free cards and a wider path to showdown can lift the collected share above paper equity; position only raises realisation, it does not guarantee more than 100%."
     },

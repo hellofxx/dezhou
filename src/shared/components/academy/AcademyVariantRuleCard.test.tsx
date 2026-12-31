@@ -115,7 +115,7 @@ describe('AcademyVariantRuleCard', () => {
       'variant.headsUpRules.preflopFirstValue',
       'variant.headsUpRules.postflopFirstValue',
       '0.5 / 1',
-      'variant.headsUpRules.anteYes',
+      'variant.headsUpRules.anteNo',
     ]);
 
     const withContext = buildHeadsUpRuleRows(headsUpRules, {

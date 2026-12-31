@@ -9,7 +9,7 @@ export interface VariantRuleInfo {
     pairBeatsAnyAceKing?: true;     // 短牌核心：口袋对 > AKo
   };
   positionDynamics?: {
-    sbAnte?: boolean;               // 单挑：SB 强制 Ante
+    sbAnte?: boolean;               // 是否另收 SB Ante；单挑 false：SB 兼按钮位，只放 0.5BB 小盲，不另收 Ante
     sbFirstActionPreflop?: true;    // 单挑：翻前 SB（按钮位）先行动
     bbFirstActionPostflop?: true;   // 单挑：翻后 BB 先行动（SB/按钮位最后行动）
   };

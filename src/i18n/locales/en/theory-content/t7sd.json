@@ -5,10 +5,10 @@
       "Most short-deck players come from standard hold'em carrying full-ring mental inertia. These \"cognitive biases\" are an exploitable gold mine: calculating short-deck equity with the full-ring outs table, underrating flush value (thinking full house > flush), overrating AK, set-mining too loosely, and slow-playing wet boards. Recognizing these error patterns is the prerequisite for short-deck exploitation.",
       "The core of short-deck exploitation: identify the opponent's \"standard hold'em inertia\". Players who don't recalculate outs on 36 cards, underrate flush value, or set-mine too loosely are exploitable targets.",
       "Characterizing Common Errors and Exploiting Them",
-      "The four most common short-deck player errors: (1) wrong outs — using the full-ring outs table, treating a flush draw as 9 outs (actually 5 in short deck), overestimating equity; (2) underrating flushes — thinking full house > flush, using standard hold'em rankings, misjudging strength; (3) misjudging AK — short deck's \"flip inversion\": AK is a coin flip or better against 66-QQ and trails badly only against AA/KK; either full-ring memory misjudges it; (4) set-mining too loosely — using the full-ring threshold when short-deck trips are less valuable. Identify and exploit each.",
+      "The four most common short-deck player errors: (1) wrong outs — using the full-ring outs table, treating a flush draw as 9 outs (actually usually 5 in short deck), overestimating equity; (2) underrating flushes — thinking full house > flush, using standard hold'em rankings, misjudging strength; (3) misjudging AK — short deck's \"flip inversion\": AK is close to a coin flip against 66-QQ and trails badly only against AA/KK; either full-ring memory misjudges it; (4) set-mining too loosely — flopping trips is about 17.1%, higher, but trips only beats straights and can be overtaken by full houses/flushes (and larger trips), so realization falls; continuing to call on full-ring thresholds is too loose. Identify and exploit each.",
       "Example: You notice the opponent chases draws with the full-ring outs table (flush draw as 9 outs). His actual equity is overestimated, so he chases too loosely. Exploit: your value bets can be bigger and your calls tighter — his chases are expensive and rarely get there. After recognizing this cognitive bias, you can extract targeted value.",
       "Example 2 (underrating flushes): The opponent uses standard hold'em rankings and thinks full house > flush. When you make a flush and he makes a full house, he mistakenly thinks the full house is bigger and keeps calling your big bets. Exploit: your value bets on flush boards (which beat full houses) can be more aggressive because he misjudges strength.",
-      "Example 3 (misjudging AK): The opponent judges AK with full-ring memory (either believing AK dominates any pocket pair, or folding by the old rule), so his shove and defense frequencies drift. Exploit: trap-call with AA/KK — short-deck AA vs AK is about 70% and KK vs AK about 65%-68%, so his AK shove is badly behind big pairs. Recognizing his AK misjudgment turns your big-pair calls +EV.",
+      "Example 3 (misjudging AK): The opponent judges AK with full-ring memory (either believing AK dominates any pocket pair, or folding by the old rule), so his shove and defense frequencies drift. Exploit: trap-call with AA/KK — short-deck AA vs AK is about 81%-85% (AKs vs AA ≈ 18.6%, AKo ≈ 15%) and KK vs AK about 54%-56% (KK vs AKs ≈ 53.7%, vs AKo ≈ 56.4%), so his AK shove is badly behind big pairs. Recognizing his AK misjudgment turns your big-pair calls +EV.",
       "Counterintuitive point: \"the opponent using full-ring intuition\" is the most exploitable leak in short deck. Their outs are wrong, their hand rankings are wrong, and their starting-hand values are overestimated — these biases make your value bets more valuable and your calls more profitable. Identifying biases matters more than memorizing more GTO.",
       "Short-deck exploitation quick memory: watch four signals in opponents — do they chase with short-deck outs, misjudge strength on flush boards, shove AK too often, or set-mine too loosely? Each signal maps to an exploitation direction."
     ],
@@ -25,7 +25,7 @@
     ],
     "t7sd-hud": [
       "Short-Deck HUD: Same Formulas, Two Things to Reset",
-      "The standard-track chapter \"Statistical Metrics: VPIP / PFR / AF / WTSD\" supplies the definitions and the population bands. Not one word of those definitions changes in short deck. What has to be reset is twofold: where the baseline sits, and how many hands a reading actually needs. Moving the holdem band table over unchanged is the most common way transfer players fool themselves.",
+      "The standard-track chapter \"Statistical Metrics: VPIP / PFR / AF / WTSD / 3-bet% (five numbers that X-ray your opponent)\" supplies the definitions and the population bands. Not one word of those definitions changes in short deck. What has to be reset is twofold: where the baseline sits, and how many hands a reading actually needs. Moving the holdem band table over unchanged is the most common way transfer players fool themselves.",
       "Carry the definitions over verbatim (the computable version):\n\nVPIP = hands voluntarily in the pot / total hands   example: 35 / 150 = 23.3%\nAF = (bets + raises) / calls                        example: (60 + 30) / 30 = 3.0\n\nNeither expression contains a deck parameter such as 47 or 52, so neither belongs to the part short deck rewrites. What changes is the range structure behind the numerator: the same instinct about playable hands maps to a wider range on 36 cards.",
       "Why the baseline has to be re-stamped for the deck",
       "Count pairs alone and the short-deck deal frequency is already higher:\n\nShort deck pocket pairs = 9 rank tiers x C(4,2) = 54 combos out of C(36,2) = 630 -> 8.6%\nHoldem pocket pairs = 78 combos out of C(52,2) = 1326 -> 5.9%\n\nGap: 8.6% - 5.9% = 2.7 points.\nA player who changes nothing except always playing pairs has lifted their own VPIP floor by about 2.7 points, so the holdem bands of 22% / 28% / 35% cannot simply be moved over.",
@@ -75,19 +75,19 @@
     "t7sd-mistakes-q4": {
       "question": "The opponent frequently shoves AK (misjudging its preflop value). The correct response is:",
       "options": [
-        "Fold",
         "Call with big pairs like AA/KK — short-deck AK still trails them badly",
+        "Fold",
         "Call with worse non-pairs",
         "Mindlessly re-raise"
       ],
-      "explanation": "Short-deck AK vs 66-QQ is a coin flip or better, but AA vs AK is about 70% and KK vs AK about 65%-68% — an opponent misjudging AK is badly behind big pairs."
+      "explanation": "Short-deck AK vs 66-QQ is now close to a coin flip (AKs vs QQ ≈ 51.4%, the smaller the pair the more AK leads), but AA vs AK is about 81%-85% and KK vs AK about 54%-56% — an opponent misjudging AK is badly behind big pairs when he tangles with them."
     },
     "t7sd-mistakes-q5": {
       "question": "The foundation of short-deck exploitation is:",
       "options": [
         "Memorizing more GTO",
-        "Identifying the opponent's \"standard hold'em inertia\" cognitive biases",
         "Being more aggressive",
+        "Identifying the opponent's \"standard hold'em inertia\" cognitive biases",
         "Luck"
       ],
       "explanation": "Identifying the opponent's full-ring inertia biases (outs/rankings/starting hands) matters more than memorizing more GTO — it's the prerequisite for exploitation."
@@ -95,8 +95,8 @@
     "t7sd-adjustment-q1": {
       "question": "The most critical mindset shift from NLHE to short deck is:",
       "options": [
-        "Completely copy standard hold'em",
         "Reshuffle rankings, recalculate outs, re-evaluate starting hands, and be more conservative on variance",
+        "Completely copy standard hold'em",
         "Only change bet sizes",
         "No shift"
       ],
@@ -106,8 +106,8 @@
       "question": "The correct understanding of chasing a short-deck flush (5 outs) is:",
       "options": [
         "Fold because outs are few",
-        "Few outs but the made hand is the nuts — look at implied odds",
         "Flushes are worthless",
+        "Few outs but the made hand is the nuts — look at implied odds",
         "Chase mindlessly"
       ],
       "explanation": "Short-deck flushes have few outs (5) but made hands are the nuts (beat full houses) with excellent implied odds — judge by implied odds, not outs count alone."
@@ -116,11 +116,11 @@
       "question": "The correct judgment of AK facing a pocket-pair all-in in short deck is:",
       "options": [
         "AK is ahead",
-        "A coin flip or better against small-mid pairs, trailing badly against AA/KK — decide by range and pot odds",
+        "AK always loses",
         "AK wins easily",
-        "AK always loses"
+        "Close to a coin flip against small-mid pairs (the smaller the pair the more AK leads); trails badly against AA/KK (KK ≈ 46.3%/43.6%, AA ≈ 18.6%/15% for AKs/AKo) — decide by range and pot odds"
       ],
-      "explanation": "Short-deck AK vs 66-QQ is a coin flip or better (exact enumeration: AKs vs QQ ≈ 53.7%) and trails about 28%-35% against AA/KK — decide by the opponent's range and pot odds."
+      "explanation": "Short-deck AK vs 66-QQ is now close to a coin flip (exact enumeration: AKs vs QQ ≈ 51.4%, AKo ≈ 48.6%; the smaller the pair the more AK leads) and trails clearly to AA/KK (AKs/AKo: vs KK ≈ 46.3%/43.6%, vs AA ≈ 18.6%/15%) — decide by the opponent's range and pot odds."
     },
     "t7sd-adjustment-q4": {
       "question": "Why should short-deck bankroll management be more conservative than standard hold'em?",
@@ -135,8 +135,8 @@
     "t7sd-adjustment-q5": {
       "question": "The mark of a short-deck pro is:",
       "options": [
-        "Memorizing all the rules",
         "Always reminding yourself you're in short deck and re-evaluating every hand",
+        "Memorizing all the rules",
         "Using full-ring memory",
         "Being more aggressive"
       ],
@@ -146,8 +146,8 @@
       "question": "Compared with holdem, the formulas for VPIP and AF in short deck are:",
       "options": [
         "Completely different and must be redefined",
-        "Unchanged — what changes is the baseline and the sample needed",
         "VPIP must be renormalised for nine cards per suit",
+        "Unchanged — what changes is the baseline and the sample needed",
         "AF is meaningless in short deck"
       ],
       "explanation": "Neither formula contains a deck parameter; short deck resets where the baseline sits and how many hands a reading needs."
@@ -157,8 +157,8 @@
       "options": [
         "±3 points",
         "±5 points",
-        "±9 points",
-        "±13 points"
+        "±13 points",
+        "±9 points"
       ],
       "explanation": "SE = sqrt(0.3 x 0.7 / 100) = 4.58 points, so ±1.96 x SE is about ±9.0 points: the true value sits roughly between 21% and 39%."
     },

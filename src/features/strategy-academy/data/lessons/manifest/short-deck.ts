@@ -11,15 +11,15 @@ export const SHORT_DECK_LEVEL_SUMMARIES: LevelSummary[] = [
     "icon": "target",
     "unlockRequirement": "完成 Level 2 所有课程",
     "lessons": [
-      {"id":"l3sd-intro","level":3,"order":0,"title":"短牌德州入门 (6+ Hold'em)","subtitle":"掌握36张牌组的规则变化和策略调整","duration":"12 min","variant":"short-deck","hasPractice":true,"quizCount":5},
-      {"id":"l3sd-cbet","level":3,"order":1,"title":"短牌持续下注","subtitle":"干燥牌面的高频 C-Bet 与短牌特有的湿滑牌面处理","duration":"8 min","variant":"short-deck","hasPractice":true,"quizCount":5},
-      {"id":"l3sd-donk","level":3,"order":2,"title":"短牌 Donk 下注","subtitle":"短牌翻牌率更高环境下的主动下注时机与频率","duration":"7 min","variant":"short-deck","hasPractice":true,"quizCount":5},
-      {"id":"l3sd-check-raise","level":3,"order":3,"title":"短牌过牌加注","subtitle":"用 Check-Raise 构建范围、保护强牌并应对高频下注","duration":"8 min","variant":"short-deck","hasPractice":true,"quizCount":5},
+      {"id":"l3sd-intro","level":3,"order":1,"title":"短牌德州入门 (6+ Hold'em)","subtitle":"掌握36张牌组的规则变化和策略调整","duration":"12 min","variant":"short-deck","hasPractice":true,"quizCount":5},
+      {"id":"l3sd-cbet","level":3,"order":2,"title":"短牌持续下注","subtitle":"干燥牌面的高频 C-Bet 与短牌特有的湿滑牌面处理","duration":"8 min","variant":"short-deck","hasPractice":true,"quizCount":5},
+      {"id":"l3sd-donk","level":3,"order":3,"title":"短牌 Donk 下注","subtitle":"短牌翻牌率更高环境下的主动下注时机与频率","duration":"7 min","variant":"short-deck","hasPractice":true,"quizCount":5},
+      {"id":"l3sd-check-raise","level":3,"order":4,"title":"短牌过牌加注","subtitle":"用 Check-Raise 构建范围、保护强牌并应对高频下注","duration":"8 min","variant":"short-deck","hasPractice":true,"quizCount":5},
     ]
   },
   {
     "level": 4,
-    "id": "l4b",
+    "id": "l4",
     "title": "进阶思维 · 范围、EV 与 GTO",
     "description": "范围、EV 与 GTO 博弈的整合",
     "icon": "brain",
@@ -59,8 +59,8 @@ export const SHORT_DECK_LEVEL_SUMMARIES: LevelSummary[] = [
   {
     "level": 7,
     "id": "l7",
-    "title": "现金桌专项",
-    "description": "掌握现金桌独有的策略要素：深筹码、多人底池、Straddle",
+    "title": "短牌专项：深筹码与浅筹码",
+    "description": "掌握短牌深筹码（100BB+）的坚果对抗与浅筹码（30BB 以下）的 Push/Fold 策略",
     "icon": "coins",
     "unlockRequirement": "完成 Level 3（翻后策略）和 Level 5（职业素养）所有课程",
     "prerequisiteLevelIds": ["l3","l5"],
@@ -75,8 +75,8 @@ export const SHORT_DECK_LEVEL_SUMMARIES: LevelSummary[] = [
     "title": "高级剥削策略",
     "description": "掌握针对特定玩家池和对手类型的剥削调整策略",
     "icon": "microscope",
-    "unlockRequirement": "完成 Level 4B（GTO与博弈论）所有课程",
-    "prerequisiteLevelIds": ["l4b"],
+    "unlockRequirement": "完成 Level 4（范围、EV 与 GTO）所有课程",
+    "prerequisiteLevelIds": ["l4"],
     "lessons": [
       {"id":"l8sd-exploit-i","level":8,"order":1,"title":"短牌剥削（一）","subtitle":"针对短牌休闲玩家的范围剥削、下注尺度与频率调整","duration":"9 min","variant":"short-deck","hasPractice":true,"quizCount":5},
       {"id":"l8sd-exploit-ii","level":8,"order":2,"title":"短牌剥削（二）","subtitle":"高波动环境的牌桌动态利用与针对性反制","duration":"9 min","variant":"short-deck","hasPractice":true,"quizCount":5},

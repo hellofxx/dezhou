@@ -179,8 +179,8 @@ import type { TheoryChapter, TheoryQuizQuestion } from '../../../types';
  * [正确] t3hu-sb-strategy idx2/q2（修复后）：以弃牌为基准的偷盲模型 f×1.5=(1−f)×1.5→50%
  *        （原"目标奖池 1BB"口径 60% 与 t7hu 的 1.5/1.5 口径冲突，且把已沉没 0.5 重复计损）；
  *        尺度表 2.5BB→57.1%、3BB→62.5%；例二 −0.45/+0.6（修复后）
- * [正确] t3hu-bb-defense idx2：MDF 双口径 33.3%（全投入口径）与 37.5%（增量口径）并存，
- *        结论"33%-38%"区间诚实；BB 面对min-raise 再跟 1 → 1/4=25% ✓（含死钱口径单列，
+ * [正确] t3hu-bb-defense idx2（修复后）：统一增量风险口径 MDF 50%（2BB，额外风险 1.5）/42.9%（2.5BB，额外风险 2）/37.5%（3BB，额外风险 2.5）；原死钱口径 33.3% 与全文口径矛盾已删除；
+ *        结论"37.5%-50%"；BB 面对min-raise 再跟 1 → 1/4=25% ✓（底池 1.5 含双方盲注，
  *        无 33.3% 残留）；K7s 48% vs 需 25% 富余 23 个百分点 ✓
  * [正确] t3hu-bb-defense idx5（修复后）：isolate EV 1.05−0.7=0.35（原 0.8 算术误）
  * [正确] t3hu-position-reversal idx2/q2：0.05/0.10/0.20 → 0.35、河牌 0.2/0.35≈57% ✓；
@@ -236,9 +236,9 @@ describe('variant 量化断言审计：short-deck 组合与概率判分题复算
     expectAnswerIs('t1sd-combinatorics', 't1sd-combinatorics-q3', '约 8.6%');
   });
 
-  it('t1sd-combinatorics-q5：短牌 AKs 对 QQ ≈ 54% 领先（精确枚举 53.7%，满员桌反转为 46%）', () => {
+  it('t1sd-combinatorics-q5：短牌 AKs 对 QQ ≈ 51.4% 领先（36 张精确枚举，满员桌为落后）', () => {
     // 锁定权威锚点：不允许回退到"AK 对口袋对 43%-45% 落后"的满员桌旧口径
-    expectAnswerIs('t1sd-combinatorics', 't1sd-combinatorics-q5', '约 54%');
+    expectAnswerIs('t1sd-combinatorics', 't1sd-combinatorics-q5', '约 51.4%');
     const q = getQuiz('t1sd-combinatorics', 't1sd-combinatorics-q5');
     expect(q.question).toContain('AKs');
     expect(q.question).toContain('QQ');
@@ -282,10 +282,10 @@ describe('variant 量化断言审计：short-deck 组合与概率判分题复算
     expectAnswerIs('t2sd-implied', 't2sd-implied-q3', '约 17.1%');
   });
 
-  it('t3sd-rankings-q3：AK 对 KK ≈ 33%（精确枚举 32%-35%，原 25% 无依据）', () => {
-    expectAnswerIs('t3sd-rankings', 't3sd-rankings-q3', '约 33%');
-    // 权威锚点：AKs vs QQ 53.7%（对子压制口径不得回退）
-    expectAnswerIs('t3sd-rankings', 't3sd-rankings-q1', '约 54%');
+  it('t3sd-rankings-q3：AKs/AKo 对 KK ≈ 46.3%/43.6%（精确枚举）；q1：AKs 对 AA ≈ 18.6%', () => {
+    expectAnswerIs('t3sd-rankings', 't3sd-rankings-q3', '约 46.3% / 43.6%');
+    // 权威锚点：AKs vs AA 约 18.6%（精确枚举）
+    expectAnswerIs('t3sd-rankings', 't3sd-rankings-q1', '约 18.6%');
   });
 
   it('t3sd-suitedness-q4：A♥9♥ 配 K♥8♦6♣ 面 3 张已见红心 → 同花 outs = 6', () => {
@@ -626,13 +626,16 @@ describe('variant 量化断言审计：heads-up 判分题复算', () => {
     expectAnswerIs('t3hu-sb-strategy', 't3hu-sb-strategy-q2', '约 50%');
   });
 
-  it('t3hu-bb-defense：死钱口径 MDF≈33.3%、增量口径 37.5%、min-raise 跟注线 25%', () => {
-    expect(1 - 3 / (1.5 + 3)).toBeCloseTo(1 / 3, 10);
+  it('t3hu-bb-defense：统一增量风险口径 MDF 50%（2BB）/42.9%（2.5BB）/37.5%（3BB）、min-raise 跟注线 25%', () => {
+    // 额外风险 = 开池尺度 − 已投 0.5BB；f* = 额外风险 ÷（额外风险 + 1.5），MDF = 1 − f*
+    expect(1 - 1.5 / (1.5 + 1.5)).toBe(0.5);
+    expect(1 - 2 / (1.5 + 2)).toBeCloseTo(0.4286, 3);
     expect(1 - 2.5 / (1.5 + 2.5)).toBe(0.375);
-    // BB 面对 min-raise：再跟 1 / 终池 4 = 25%（含死钱，单列复算）
+    // BB 面对 min-raise：再跟 1 / 终池 4 = 25%（底池 1.5 含双方盲注，单列复算）
     expect(1 / (1.5 + 1.5 + 1)).toBe(0.25);
     expectAnswerIs('t3hu-bb-defense', 't3hu-bb-defense-q1', '60%-70%');
-    expectAnswerIs('t3hu-bb-defense', 't3hu-bb-defense-q2', '约 33%');
+    expectAnswerIs('t3hu-bb-defense', 't3hu-bb-defense-q2', '约 37.5%');
+    expectAnswerIs('t3hu-bb-defense', 't3hu-bb-defense-q6', '50%');
   });
 
   it('t3hu-position-reversal-q2：街间位置价值 0.05/0.10/0.20 → 河牌 57%', () => {
@@ -642,11 +645,11 @@ describe('variant 量化断言审计：heads-up 判分题复算', () => {
     expectAnswerIs('t3hu-position-reversal', 't3hu-position-reversal-q2', '约 57%');
   });
 
-  it('t4hu-polarization-q2：满池价值:诈唬 2:1（f=1/3 推导）', () => {
-    // 对手跟注站无差别：f×2P = (1−f)×P → f = 1/3
-    const f = 1 / 3;
-    expect(2 * f).toBeCloseTo(1 - f, 10);
-    expectAnswerIs('t4hu-polarization', 't4hu-polarization-q2', '2:1');
+  it('t4hu-polarization-q2：满池纯诈唬 f=40% 时 EV=−2BB（保本 α=50%）', () => {
+    // 纯诈唬 EV = f×P − (1−f)×B = 0.4×10 − 0.6×10 = −2BB
+    const ev = 0.4 * 10 - 0.6 * 10;
+    expect(ev).toBeCloseTo(-2, 10);
+    expectAnswerIs('t4hu-polarization', 't4hu-polarization-q2', '−2BB');
   });
 
   it('t4hu-blocking：三黑桃面剩余 10 张黑桃 → 坚果同花 10 种（非 12）', () => {

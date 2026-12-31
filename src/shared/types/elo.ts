@@ -109,7 +109,7 @@ export const VARIANT_CONFIG: Record<PokerVariant, VariantConfig> = {
     id: 'heads-up',
     name: 'Heads-Up Hold\'em',
     shortName: 'Heads-Up',
-    description: '单挑德州，2 人对战，SB 强制 Ante，翻后 BB 先行动',
+    description: '单挑德州，2 人对战，SB 兼按钮位（0.5BB 小盲，不另收 Ante），翻后 BB 先行动',
     color: 'var(--poker-frost)',
     deckSize: 52,
     maxPlayers: 2,

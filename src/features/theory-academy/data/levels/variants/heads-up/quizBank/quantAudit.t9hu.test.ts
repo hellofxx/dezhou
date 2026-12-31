@@ -152,13 +152,16 @@ describe('T9 量化审计：统一框架的偏离证据链', () => {
 });
 
 describe('T9 量化审计：SPR 与打平胜率', () => {
-  it('t9hu-mastery-q6 与 t9hu-cash-vs-mtt-q1/q2/q3：SPR = (stack−2)÷4', () => {
-    const spr = (stack: number): number => (stack - 2) / 4;
-    expect(spr(100)).toBe(24.5);
-    expect(spr(20)).toBe(4.5);
-    expect(spr(10)).toBe(2);
-    expect(answer('t9hu-mastery', 't9hu-mastery-q6')).toBe('24.5');
-    expect(answer('t9hu-cash-vs-mtt', 't9hu-cash-vs-mtt-q1')).toBe('24.5');
+  it('t9hu-mastery-q6 与 t9hu-cash-vs-mtt-q1/q2/q3：SPR = 剩余筹码 ÷ 底池', () => {
+    // q1：现金 100bb，双方各投 5bb → 底池 10bb、各剩 95bb → 9.5
+    expect(95 / 10).toBe(9.5);
+    // q2/q3：锦标赛 20bb / 10bb、3-bet 底池 4bb，各剩 stack−2
+    expect((20 - 2) / 4).toBe(4.5);
+    expect((10 - 2) / 4).toBe(2);
+    // mastery-q6：SB 2.5bb、BB 跟注 → 底池 5bb、各剩 97.5bb → 19.5
+    expect(97.5 / 5).toBe(19.5);
+    expect(answer('t9hu-mastery', 't9hu-mastery-q6')).toBe('19.5');
+    expect(answer('t9hu-cash-vs-mtt', 't9hu-cash-vs-mtt-q1')).toBe('9.5');
     expect(answer('t9hu-cash-vs-mtt', 't9hu-cash-vs-mtt-q2')).toBe('4.5');
     expect(answer('t9hu-cash-vs-mtt', 't9hu-cash-vs-mtt-q3')).toBe('2.0');
   });
@@ -169,11 +172,13 @@ describe('T9 量化审计：SPR 与打平胜率', () => {
     expect(answer('t9hu-pro-study', 't9hu-pro-study-q6')).toBe('+0.3bb');
   });
 
-  it('t9hu-cash-vs-mtt-q4/q5：全下门槛 46.3%、含 10% 服务费打平胜率 55%', () => {
+  it('t9hu-cash-vs-mtt-q4/q5：ICM 提高锦标赛跟注门槛、含 10% 服务费打平胜率 55%', () => {
     expect(percent1(requiredEquity(19, 41))).toBe(46.3);
     expect(percent2(110 / 200)).toBe(55);
     expect(percent2(220 / 400)).toBe(55);
-    expect(answer('t9hu-cash-vs-mtt', 't9hu-cash-vs-mtt-q4')).toBe('46.3%');
+    expect(answer('t9hu-cash-vs-mtt', 't9hu-cash-vs-mtt-q4')).toBe(
+      '锦标赛跟注门槛更高，因为出局损失大于筹码的线性价值',
+    );
     expect(answer('t9hu-cash-vs-mtt', 't9hu-cash-vs-mtt-q5')).toBe('55%');
   });
 });

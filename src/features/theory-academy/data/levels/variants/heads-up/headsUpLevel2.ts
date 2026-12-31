@@ -39,7 +39,7 @@ export const HEADS_UP_LEVEL_2: TheoryLevelInfo = {
         {
           type: 'text',
           content:
-            '单挑的盲注结构与满员桌有根本差异：SB 投入 0.5BB 且兼具 Ante 性质，BB 投入 1BB，翻前总底池仅 1.5BB，相对 100BB 有效筹码可忽略不计。关键点是：SB 的 0.5 是"死钱"，任何未投入的玩家（在本例中只有 BB）都可以免费看翻牌——因为 SB 已投了部分，只需补 0.5 即可凑成 1.5BB 的全额盲注。这导致单挑翻前的"争夺频率"远高于满员桌：你不必等待对手加注才能看到有利赔率，limp 就能以约 25% 的所需胜率进入翻牌圈。（概念源自：《Heads-Up No-Limit Hold’em》Collin Moshman Ch.2 翻前赔率结构；《Applications of No-Limit Hold’em》Matthew Janda Ch.3 盲注博弈）',
+            '单挑的盲注结构与满员桌有根本差异：SB 放 0.5BB 小盲（兼按钮位，不另收 Ante），BB 放 1BB，翻前总底池仅 1.5BB，相对 100BB 有效筹码可忽略不计。关键点是：SB 已投入的 0.5BB 小盲成为底池中的沉没成本（不是额外 Ante）；limp 的 SB 只需再补 0.5BB，就能以 1BB 的总投入去看 1.5BB 的底池。这导致单挑翻前的"争夺频率"远高于满员桌：你不必等待对手加注才能看到有利赔率，limp 就能以约 25% 的所需胜率进入翻牌圈。（概念源自：《Heads-Up No-Limit Hold’em》Collin Moshman Ch.2 翻前赔率结构；《Applications of No-Limit Hold’em》Matthew Janda Ch.3 盲注博弈）',
         },
         { type: 'key-point', content: '底池赔率只算数字，不看情绪。单挑中 SB 的死钱意味着每次 limped pot 都是自动正 EV 机会，只要你的牌力超过所需胜率即可。' },
         { type: 'heading', content: 'SB limp 后的跟注价格推导' },

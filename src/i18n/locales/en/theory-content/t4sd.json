@@ -5,7 +5,7 @@
       "The basic logic of range construction is unchanged in short deck (divide by hand strength into value/medium/bluffs), but the structure differs: pair density is higher (8.6% vs 5.9%), flush value rises, and the AK-vs-pair relationship shifts. Result: \"pairs and suited hands\" weigh more in short-deck ranges, while \"pure big high cards (offsuit AK/AQ)\" fall in relative value.",
       "Short-deck range feature: pairs and suited hands are more valuable; offsuit big high cards relatively devalue. When constructing ranges, allocate more combos to pairs/suited connectors and reduce reliance on \"offsuit AX\".",
       "Short-Deck Range Value Distribution",
-      "Short-deck preflop range tiers (adjusted from standard hold'em):\n\nTop: AA / KK / QQ (pairs are valuable and dominate AK)\nSecondary value: JJ-TT / AK (strongest non-pair) / big pairs\nSpeculative tier: 66-99 (set mining, trips value) / suited connectors JTs+ / suited Ax\n\nVersus standard hold'em:\nIn hold'em AK is upper-secondary value; in short deck AK is still secondary but below pairs\nIn hold'em suited connectors are the speculative tier; in short deck, with flush value up, they stay speculative but pay better\n\nPolarization: short-deck betting ranges are more polarized (nut pairs + flush draws/bluffs) because draw density is high and made-hand value is large. (Concept from: Short Deck Poker range construction and 6+ structure)",
+      "Short-deck preflop range tiers (adjusted from standard hold'em):\n\nTop: AA / KK / QQ (pairs are valuable and dominate AK)\nSecondary value: JJ-TT / AK (strongest non-pair; already close to a coin flip vs 66-QQ, AKs vs QQ ≈ 51.4%) / big pairs\nSpeculative tier: 66-99 (small pairs; set mining must tighten — flopping trips is about 17.1%, higher, but trips can be overtaken by full houses/flushes (and larger trips), lowering realization) / suited connectors JTs+ / suited Ax\n\nVersus standard hold'em:\nIn hold'em AK is upper-secondary value; in short deck AK is still secondary but below pairs\nIn hold'em suited connectors are the speculative tier; in short deck, with flush value up, they stay speculative but pay better\n\nPolarization: short-deck betting ranges are more polarized (nut pairs + flush draws/bluffs) because draw density is high and made-hand value is large. (Concept from: Short Deck Poker range construction and 6+ structure)",
       "Short-deck range practice differs: because draw density is high and made-hand value is large (flushes/straights), short-deck ranges can be more \"polarized\" — bet value with strong made hands (pairs/two pair/flushes), semi-bluff with strong draws (flush/straight draws), and check-control medium hands. Some \"medium hands\" in standard hold'em are better checked in short deck because their RIO is high.",
       "Example: Short deck, BTN opens and you (BB) hold T♠9♠. T9s belongs to the speculative tier in short-deck ranges: it can make a flush (beats full houses) and straights. Chase draws actively postflop. Holding A♠K♦ (offsuit) instead, it's secondary value — can make top pair, but with high pair density on the flop, top pair is worth less than in standard hold'em.",
       "Example 2 (polarized range): Short-deck flop 8♥7♥6♠, you (BTN IP) hold two pair (87) and a flush draw (A♥9♥). Two pair bets value (not the nuts in short deck but strong), the flush draw semi-bluffs. Medium hands (like 99) have high RIO on wet boards and are better checked. Short-deck range polarization makes the opponent hard to play against.",
@@ -41,8 +41,8 @@
       "question": "The main structural difference between short-deck and standard hold'em range construction is:",
       "options": [
         "No difference",
-        "Higher pair density, higher flush value, offsuit big high cards relatively devalue",
         "Narrower ranges",
+        "Higher pair density, higher flush value, offsuit big high cards relatively devalue",
         "Only play suited"
       ],
       "explanation": "Short deck has higher pair density (8.6%), higher flush value, and offsuit big high cards relatively devalue — different range structure."
@@ -51,11 +51,11 @@
       "question": "The speculative tier of a short-deck preflop range mainly includes:",
       "options": [
         "AA/KK",
-        "66-99 pairs + suited connectors JTs+ + suited Ax",
+        "Junk like 72o",
         "Offsuit AK/AQ",
-        "Junk like 72o"
+        "66-99 pairs + suited connectors JTs+ + suited Ax"
       ],
-      "explanation": "The short-deck speculative tier is small pairs (set mining) + suited connectors + suited Ax, exploiting trips and flush value."
+      "explanation": "The short-deck speculative tier is small pairs + suited connectors + suited Ax. Flopping trips with a small pair is about 17.1%, higher, but trips can be overtaken by full houses/flushes (and larger trips), so set-mining calls must tighten; suited connectors and suited Ax gain value from their nut potential in flushes/straights."
     },
     "t4sd-range-construction-q3": {
       "question": "Why are short-deck betting ranges more \"polarized\"?",
@@ -70,8 +70,8 @@
     "t4sd-range-construction-q4": {
       "question": "Holding a medium hand (99) on a short-deck 8♥7♥6♠ flop, the correct play is:",
       "options": [
-        "Bet for value",
         "Check for pot control — high RIO on a wet board",
+        "Bet for value",
         "Shove",
         "Bluff"
       ],
@@ -81,8 +81,8 @@
       "question": "The relative value of offsuit AK in short deck versus standard hold'em is:",
       "options": [
         "Higher",
-        "Lower (high pair density makes top-pair value worse than standard hold'em)",
         "Unchanged",
+        "Lower (high pair density makes top-pair value worse than standard hold'em)",
         "Completely useless"
       ],
       "explanation": "Short-deck pair density is high, so offsuit AK's top-pair value drops — relatively devalued."
@@ -90,8 +90,8 @@
     "t4sd-equity-q1": {
       "question": "The main manifestation of equity dilution in short-deck multiway pots is:",
       "options": [
-        "Equity increases",
         "Top pair/two pair win rates get carved up, and draw outs lose cleanliness",
+        "Equity increases",
         "No change",
         "Draws get stronger"
       ],
@@ -101,8 +101,8 @@
       "question": "A heads-up top pair is about 65%; three-way it may drop to:",
       "options": [
         "About 60%",
-        "About 35%-45%",
         "About 70%",
+        "About 35%-45%",
         "About 90%"
       ],
       "explanation": "Each extra opponent dilutes equity; three-way top pair may drop to 35%-45%."
@@ -111,9 +111,9 @@
       "question": "In short-deck multiway pots, the correct handling of strong hands is:",
       "options": [
         "Slow-play",
-        "Fast-play and bet for protection, avoiding giving multiple opponents free draws",
+        "Check",
         "Fold immediately",
-        "Check"
+        "Fast-play and bet for protection, avoiding giving multiple opponents free draws"
       ],
       "explanation": "Multiway, multiple opponents may chase draws — strong hands should fast-play and bet for protection, avoiding free chases."
     },
@@ -130,8 +130,8 @@
     "t4sd-equity-q5": {
       "question": "The correct play for marginal top pair weak kicker in short-deck multiway pots is:",
       "options": [
-        "Mindless value betting",
         "Tighten or pot-control — thin value is diluted",
+        "Mindless value betting",
         "Shove",
         "Always fold"
       ],
@@ -150,8 +150,8 @@
     "t4sd-blockers-q2": {
       "question": "Holding A♠ on a three-spade board affects the opponent's nut-flush combos by:",
       "options": [
-        "No effect",
         "Completely blocking them (A♠X♠ = 0), raising bluff success",
+        "No effect",
         "Increasing their combos",
         "Making the opponent stronger"
       ],
@@ -160,9 +160,9 @@
     "t4sd-blockers-q3": {
       "question": "For a preflop 3-bet bluff, why is A5s better than 76s?",
       "options": [
-        "A5s blocks AA/AK, lowering the 4Bet frequency",
-        "76s blocks more strong hands",
         "A5s is a stronger hand",
+        "76s blocks more strong hands",
+        "A5s blocks AA/AK, lowering the 4Bet frequency",
         "No difference"
       ],
       "explanation": "A5s's A blocks the opponent's AA/AK, lowering 4Bet frequency; 76s blocks no strong hands and runs into QQ+ more often."
@@ -171,9 +171,9 @@
       "question": "The applicability boundary of short-deck blockers is:",
       "options": [
         "Can overturn any base analysis",
-        "A marginal tool on edge spots, requiring a correct base range first",
+        "Only for calling",
         "Only preflop",
-        "Only for calling"
+        "A marginal tool on edge spots, requiring a correct base range first"
       ],
       "explanation": "Blockers adjust combo ratios, not rewrite ranges — icing when the base range is right, unable to save you when the base is wrong."
     },

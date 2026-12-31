@@ -18,9 +18,9 @@ import type { Lesson, QuizQuestion } from '../../../../types';
  * [正确] l5hu-focus-q8：0.45×4−0.55×1.33 ≈ +1.07 与 0.30×4−0.70×1.33 ≈ +0.27 的差 ≈ −0.80BB
  * [定性] l5hu-focus-q9/q10：疲劳劣化 vs 策略选择、波动预算处置，无新增数值
  * [正确] l5hu-opponent-psychology-q6：50 ÷ 200 = 0.25 小时 = 15 分钟
- * [正确] l5hu-opp-psychology-q7：0.5×4−0.5×1.33 ≈ +1.34BB
+ * [正确] l5hu-opp-psychology-q7：0.55×4−0.45×1.33 ≈ +1.60BB
  * [定性] l5hu-opp-psychology-q8/q10：反读取的代价、12 手样本不足以定为频率
- * [正确] l5hu-opp-psychology-q9：5 ÷ (10+5+5) = 25%
+ * [正确] l5hu-opp-psychology-q9：4 ÷ (10+4+4) ≈ 22.2%
  * [正确] l5hu-focus-ex2：1.33 ÷ 5.33 ≈ 25%（1/3 池）与 8 ÷ 12 ≈ 66.7%（2 倍超池）
  * [正确] l5hu-focus-ex3：8 ÷ (4+8+8) = 40%（2 倍底池的河牌跟注线）
  * [正确] l5hu-opp-psychology-ex2：9 ÷ (18+9+9) = 25%；EV = 0.45×27 − 0.55×9 = +7.2BB
@@ -145,10 +145,10 @@ describe('quantAudit L5HU：新增内容结构', () => {
     }
   });
 
-  it('variantContext：两课都补 sb_ante，且心态/心理课不写死 stackDepth', () => {
+  it('variantContext：两课都补 no_ante，且心态/心理课不写死 stackDepth', () => {
     for (const lessonId of LESSON_IDS) {
       const ctx = lessonOf(lessonId).variantContext;
-      expect(ctx?.anteStructure, `${lessonId} anteStructure`).toBe('sb_ante');
+      expect(ctx?.anteStructure, `${lessonId} anteStructure`).toBe('no_ante');
       expect(ctx?.stackDepth, `${lessonId} 不写 stackDepth`).toBeUndefined();
     }
   });
@@ -173,22 +173,20 @@ describe('quantAudit L5HU：新增数值题逐题复算', () => {
     expect(norm(answerOf('l5hu-focus', 'l5hu-focus-q8'))).toBe('约 -0.80BB');
   });
 
-  it('l5hu-opponent-psychology：50 手 ≈ 15 分钟、50% 弃牌率的 C-Bet ≈ +1.34BB', () => {
+  it('l5hu-opponent-psychology：50 手 ≈ 15 分钟、55% 弃牌率的 C-Bet ≈ +1.60BB', () => {
     expect((50 / 200) * 60).toBe(15);
     expect(answerOf('l5hu-opponent-psychology', 'l5hu-opponent-psychology-q6')).toBe('约 15 分钟');
 
-    const ev = 0.5 * 4 - 0.5 * 1.33;
-    expect(pct(ev)).toBe(133.5);
-    expect(norm(answerOf('l5hu-opponent-psychology', 'l5hu-opponent-psychology-q7'))).toBe(
-      '约 +1.34BB',
-    );
+    const ev = 0.55 * 4 - 0.45 * 1.33;
+    expect(ev).toBeCloseTo(1.6015, 10);
+    expect(norm(answerOf('l5hu-opponent-psychology', 'l5hu-opponent-psychology-q7'))).toBe('+1.60BB');
   });
 
-  it('l5hu-opponent-psychology-q9：跟注 5 进 20 只需 25%（禁混用 33.3%/20%）', () => {
-    const required = 5 / (10 + 5 + 5);
-    expect(required).toBe(0.25);
-    expect(5 / 15).toBeCloseTo(1 / 3, 10);
-    expect(answerOf('l5hu-opponent-psychology', 'l5hu-opponent-psychology-q9')).toBe('25%');
+  it('l5hu-opponent-psychology-q9：跟注 4 进 18 只需 22.2%（禁混用 25%）', () => {
+    const required = 4 / (10 + 4 + 4);
+    expect(required).toBeCloseTo(4 / 18, 10);
+    expect(pct(required)).toBe(22.2);
+    expect(answerOf('l5hu-opponent-psychology', 'l5hu-opponent-psychology-q9')).toBe('22.2%');
   });
 });
 

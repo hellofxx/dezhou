@@ -7,7 +7,8 @@ import type { VariantRuleContext, VariantRuleInfo } from '@/shared/types/variant
  * - 零 i18n：只产出 key（`labelKey` / `valueKey`）与语言中立值（`value`），
  *   翻译由包装层用显式字面量 key 完成，禁止在此拼模板（会绕过 staticKeyGuard）。
  * - 零 feature import：只依赖 shared 类型，包装层不反向依赖。
- * - 方向值数据驱动：谁先行动只由 `positionDynamics` 布尔派生，
+ * - 方向值数据驱动：谁先行动只由 `positionDynamics` 布尔派生（Ante 行同样由
+ *   `sbAnte` 是否另收 SB Ante 派生；单挑为 false → 无 Ante），
  *   不在本文件写死「翻前 SB 先 / 翻后 BB 先」这类散文（文案随 i18n 走）。
  */
 

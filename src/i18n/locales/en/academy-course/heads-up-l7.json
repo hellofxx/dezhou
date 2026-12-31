@@ -30,8 +30,8 @@
     "l7hu-stakes-q2": {
       "question": "Which hand type rises most in value in HU?",
       "options": [
-        "72o",
         "Any pair and Ax",
+        "72o",
         "Suited connectors",
         "Small pairs"
       ],
@@ -41,8 +41,8 @@
       "question": "Against a tight-passive opponent in HU you should:",
       "options": [
         "Bluff less",
-        "C-Bet frequently and bluff more",
         "Only value bet",
+        "C-Bet frequently and bluff more",
         "Respect the opponent"
       ],
       "explanation": "Against a tight-passive opponent C-Bet frequently and bluff more because their fold rate is high."
@@ -60,9 +60,9 @@
     "l7hu-stakes-q5": {
       "question": "The correct play for top pair weak kicker in HU is:",
       "options": [
-        "Check-Fold",
-        "Pot control",
         "Wider value betting",
+        "Pot control",
+        "Check-Fold",
         "All-in"
       ],
       "explanation": "HU ranges are wider, so top pair weak kicker is also a strong hand — value bet more widely."
@@ -71,8 +71,8 @@
       "question": "HU 100BB: the SB min-raises to 2BB, the BB calls; the flop pot is 4BB and both players have 98BB behind. The SPR here is about:",
       "options": [
         "About 4.3",
-        "About 12",
         "About 24.5",
+        "About 12",
         "About 98"
       ],
       "explanation": "SPR = effective stack ÷ flop pot = 98 ÷ 4 = 24.5. About 4.3 is the 3-bet-pot figure (80 ÷ 18.5); about 12 comes from 100 ÷ 8, double-counting both preflop investments into the pot; about 98 is just the effective stack with no division by the pot."
@@ -80,10 +80,10 @@
     "l7hu-stakes-q7": {
       "question": "The flop pot is 4BB and you bet 2BB (half pot); the opponent folds 40% and you have 70% equity when called. The EV of this thin value bet is about:",
       "options": [
-        "+3.76BB",
+        "+0.60BB",
         "+1.60BB",
         "+2.16BB",
-        "+0.60BB"
+        "+3.76BB"
       ],
       "explanation": "EV = f×P + (1−f)×[e×(P+b) − (1−e)×b] = 0.4×4 + 0.6×(0.7×6 − 0.3×2) = 1.60 + 0.6×3.60 = +3.76BB. +1.60 only counts the fold branch; +2.16 only counts the called branch; +0.60 writes the net gain as (e−f)×b."
     },

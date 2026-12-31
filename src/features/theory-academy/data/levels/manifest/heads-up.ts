@@ -46,7 +46,7 @@ export const HEADS_UP_LEVEL_SUMMARIES: TheoryLevelSummary[] = [
     "variant": "heads-up",
     "practiceRecommendations": {"lessons":[{"id":"l4hu-bn-opening","title":"按钮位开局加注"},{"id":"l3hu-bb-defense","title":"BB 防守"}]},
     "chapters": [
-      {"id":"t3hu-sb-strategy","level":3,"order":1,"title":"SB 位置策略","subtitle":"翻前 limp 范围与强制 ante","duration":"15 min","variant":"heads-up"},
+      {"id":"t3hu-sb-strategy","level":3,"order":1,"title":"SB 位置策略","subtitle":"翻前 limp 范围与按钮位结构","duration":"15 min","variant":"heads-up"},
       {"id":"t3hu-bb-defense","level":3,"order":2,"title":"BB 位置防守","subtitle":"应对 SB 的激进攻击","duration":"15 min","variant":"heads-up"},
       {"id":"t3hu-position-reversal","level":3,"order":3,"title":"位置反转","subtitle":"翻后 BB 先行动的影响","duration":"12 min","variant":"heads-up"},
     ]

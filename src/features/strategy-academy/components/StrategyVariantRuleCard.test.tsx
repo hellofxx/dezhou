@@ -26,6 +26,7 @@ const CONTEXT_TITLE = i18n.t('variant.headsUpRules.contextTitle');
 const PREFLOP_VALUE = i18n.t('variant.headsUpRules.preflopFirstValue');
 const POSTFLOP_VALUE = i18n.t('variant.headsUpRules.postflopFirstValue');
 const ANTE_YES = i18n.t('variant.headsUpRules.anteYes');
+const ANTE_NO = i18n.t('variant.headsUpRules.anteNo');
 const INTRO_TITLE = i18n.t('academy.lessonUnit.introTitle');
 
 /** 读取某行的整行文本（标签 + 值），行 id 由共享纯函数固定 */
@@ -75,7 +76,8 @@ describe('StrategyVariantRuleCard（策略学院单挑规则卡）', () => {
     expect(rowText(container, 'preflopFirst')).toContain(PREFLOP_VALUE);
     expect(rowText(container, 'postflopFirst')).toContain(POSTFLOP_VALUE);
     expect(rowText(container, 'blinds')).toContain('0.5 / 1');
-    expect(rowText(container, 'ante')).toContain(ANTE_YES);
+    // 单挑规则事实：SB 兼按钮位、不另收 Ante（sbAnte=false）
+    expect(rowText(container, 'ante')).toContain(ANTE_NO);
 
     // 本课上下文三行（值与 variantContext 一致）
     expect(screen.getByRole('heading', { name: CONTEXT_TITLE })).toBeTruthy();

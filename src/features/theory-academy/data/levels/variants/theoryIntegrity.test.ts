@@ -204,8 +204,8 @@ describe('variant theory integrity: 章节级实践推荐桥接', () => {
     const bad: string[] = [];
     for (const chapter of bridgeChapters) {
       for (const lesson of chapter.practiceRecommendations?.lessons ?? []) {
-        if (!/^l\d(hu|sd)-/.test(lesson.id) && !/^l\d-[a-z0-9-]+$/.test(lesson.id)) {
-          bad.push(`${chapter.id} → ${lesson.id}: 非 l<n>hu|sd- / l<n>- 前缀`);
+        if (!/^l\d(hu|sd)-/.test(lesson.id) && !/^l\d-[a-z0-9-]+$/.test(lesson.id) && !/^drill-[a-z0-9-]+$/.test(lesson.id)) {
+          bad.push(`${chapter.id} → ${lesson.id}: 非 l<n>hu|sd- / l<n>- / drill- 前缀`);
         }
         if (!lesson.title.trim()) bad.push(`${chapter.id} → ${lesson.id}: title 为空`);
       }

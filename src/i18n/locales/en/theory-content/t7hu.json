@@ -69,8 +69,8 @@
       "question": "An opponent opens 85% and folds to C-Bets 60%. The correct judgment is:",
       "options": [
         "He's a nit — bet less",
-        "He's \"wide range + weak defense\" — C-Bet at high frequency to steal",
         "He's a calling station",
+        "He's \"wide range + weak defense\" — C-Bet at high frequency to steal",
         "No leak to exploit"
       ],
       "explanation": "Wide open + many folds = wide range with weak defense. C-Bet at high frequency as the last actor to steal, and widen your defense from the BB — harvest two leaks at once."
@@ -79,9 +79,9 @@
       "question": "Against a calling station who almost never folds postflop, the correct exploitation is:",
       "options": [
         "Add pure bluffs",
-        "Value-bet thin value and reduce bluffs",
+        "Only play the nuts",
         "Stop betting entirely",
-        "Only play the nuts"
+        "Value-bet thin value and reduce bluffs"
       ],
       "explanation": "A station doesn't fold, so pure bluffs are useless; switch to thin value bets because he calls with worse hands."
     },
@@ -108,8 +108,8 @@
     "t7hu-patterns-q6": {
       "question": "The opponent folds to a half-pot continuation bet 72 times in 120 hands. What is the FCB and how does it compare with the half-pot threshold?",
       "options": [
-        "60.0%, above the 33.3% threshold, so bet more often",
         "45.0%, below the threshold",
+        "60.0%, above the 33.3% threshold, so bet more often",
         "60.0%, below the threshold",
         "50.0%, equal to the threshold"
       ],
@@ -118,10 +118,10 @@
     "t7hu-patterns-q7": {
       "question": "The opponent opens wide but rarely re-raises. The combined read is:",
       "options": [
-        "Wide and passive: bluff less, thin-value more",
+        "Nothing exploitable",
         "Narrow and aggressive: fold more",
         "Wide and aggressive: play only the nuts",
-        "Nothing exploitable"
+        "Wide and passive: bluff less, thin-value more"
       ],
       "explanation": "A wide range with few re-raises means plenty of weak calling hands: bluffs get called, thin value gets paid."
     },
@@ -156,30 +156,30 @@
       "explanation": "EV = 0.6×1.5 − 0.4×1.5 = +0.3BB, pure stealing already profits. The higher the opponent's fold rate, the more your steal frequency should rise."
     },
     "t7hu-exploit-q3": {
-      "question": "The purpose of node locking is:",
+      "question": "Heads-up, you observe the opponent folding 70% of the time when facing a 3-bet from BTN (far above equilibrium). To study the exploitation with node locking, the most reasonable approach is:",
       "options": [
-        "Locking your own strategy to prevent misclicks",
-        "Fixing the opponent's strategy to the observed tendency and solving the maximally exploitative response",
-        "Preventing the solver from crashing",
-        "Locking preflop ranges"
+        "Lock only your own 3-bet frequency to avoid being counter-exploited",
+        "Lock the opponent's fold rate back to equilibrium, then play standard strategy",
+        "Lock the opponent's fold rate at that node to 70% and re-solve to see the optimal adjustment to your 3-bet frequency",
+        "Label the opponent as \"folds too much\" and bluff more 3-bets on feel"
       ],
-      "explanation": "Node locking feeds \"how the opponent actually plays\" into the solver and outputs the optimal harvest scheme for that deviation — turning exploitation from feel into calculation."
+      "explanation": "Node locking writes the observed deviation (70% folds) into the tree and re-solves: when the opponent folds far above the break-even threshold, your 3-bet EV rises and the optimal frequency rises with it; but only if the 70% is backed by a sufficient sample — a locked value is not a slogan."
     },
     "t7hu-exploit-q4": {
-      "question": "Against a station who calls too loosely postflop, the exploitation adjustment is:",
+      "question": "Your opponent is a calling station: on the river they call your bet about 70% of the time (equilibrium is about 50%). With a 10BB pot and K♦Q♦ on Q♥8♣4♠2♦ for top pair with a good kicker, the most reasonable bet is:",
       "options": [
-        "Increase value bets and put thin-value hands into the betting range",
-        "Add pure bluffs",
-        "Bet less",
-        "Only play the nuts"
+        "Shove all-in as a bluff with any two cards",
+        "A small 1/3-pot pure bluff",
+        "Check, fearing a raise",
+        "A value bet of about 2/3 pot to full pot, sizing up for thin value"
       ],
-      "explanation": "The station calls with weak hands, so your wide value range gets overpaid — increase value-bet sizes and include thin-value hands in the betting range."
+      "explanation": "A calling station calls with many medium hands below the nuts, so value bets should be wider and larger; pure bluffs should be reduced, and top pair with a good kicker is a clear value bet."
     },
     "t7hu-exploit-q5": {
       "question": "After you raise steal frequency, the opponent starts 3-betting frequently. The correct move is:",
       "options": [
-        "Keep increasing steals",
         "Return to the GTO baseline and narrow the range",
+        "Keep increasing steals",
         "Stop opening entirely",
         "Ignore the opponent's reaction"
       ],
@@ -188,9 +188,9 @@
     "t7hu-exploit-q6": {
       "question": "Steal-raising to 2BB (with the 0.5 dead small blind already sunk), the opponent folds 45%. The expectation is:",
       "options": [
-        "-0.15BB",
-        "+0.15BB",
         "+0.30BB",
+        "+0.15BB",
+        "-0.15BB",
         "0.00BB"
       ],
       "explanation": "EV = 0.45 x 1.5 - 0.55 x 1.5 = 0.675 - 0.825 = -0.15BB; the break-even fold rate is 50%."
@@ -198,10 +198,10 @@
     "t7hu-exploit-q7": {
       "question": "What should cap the size of an exploitative adjustment?",
       "options": [
-        "You are still not losing if the opponent corrects back to around the break-even line",
+        "Your own intuition",
         "The bigger the better",
         "Until the opponent complains",
-        "Your own intuition"
+        "You are still not losing if the opponent corrects back to around the break-even line"
       ],
       "explanation": "Every deviation opens a hole of your own: cap it at the point where you still do not lose once he corrects, because anything beyond that gets harvested in reverse."
     },
@@ -218,8 +218,8 @@
     "t7hu-stats-q1": {
       "question": "VPIP is defined as:",
       "options": [
-        "Hands with voluntary money in divided by total hands",
         "Preflop raises divided by total hands",
+        "Hands with voluntary money in divided by total hands",
         "(bets + raises) divided by calls",
         "Pots won divided by total hands"
       ],
@@ -228,9 +228,9 @@
     "t7hu-stats-q2": {
       "question": "35 VPIP hands out of 150. What is the VPIP?",
       "options": [
-        "23.3%",
-        "35.0%",
         "26.7%",
+        "35.0%",
+        "23.3%",
         "18.7%"
       ],
       "explanation": "35 / 150 = 23.3%; with 28 preflop raises the PFR is 28 / 150 = 18.7%, a gap of 4.6 points."
@@ -238,10 +238,10 @@
     "t7hu-stats-q3": {
       "question": "60 bets, 30 raises and 30 calls. What is the aggression factor?",
       "options": [
-        "3.0",
+        "4.0",
         "2.0",
         "1.0",
-        "4.0"
+        "3.0"
       ],
       "explanation": "AF = (60 + 30) / 30 = 3.0; with zero calls AF is undefined and you have to fall back to the raw counts."
     },
@@ -258,8 +258,8 @@
     "t7hu-stats-q5": {
       "question": "With n = 100 and p = 0.45, the 95% interval half-width is about:",
       "options": [
-        "+/-9.8 points",
         "+/-5.0 points",
+        "+/-9.8 points",
         "+/-4.5 points",
         "+/-19.6 points"
       ],
@@ -268,9 +268,9 @@
     "t7hu-stats-q6": {
       "question": "To pull the half-width down to 2.5 points (p = 0.45), you need about:",
       "options": [
-        "about 1521 hands",
-        "about 384 hands",
         "about 100 hands",
+        "about 384 hands",
+        "about 1521 hands",
         "about 500 hands"
       ],
       "explanation": "n >= 1.96^2 x 0.45 x 0.55 / 0.025^2 = 1521; the half-width scales as 1/sqrt(n), so halving it takes four times the sample."
@@ -278,10 +278,10 @@
     "t7hu-stats-q7": {
       "question": "A high open rate plus a high fold rate to continuation bets reads as, and calls for:",
       "options": [
-        "A wide, weakly defended range: bet and steal more often",
+        "No leak: go back to baseline",
         "Tight-weak: attack less",
         "A calling station: value bet only",
-        "No leak: go back to baseline"
+        "A wide, weakly defended range: bet and steal more often"
       ],
       "explanation": "Wide but willing to fold is the softest fold equity available; still keep a hand free for his occasional strong holding instead of escalating a steal into a war."
     },
@@ -308,8 +308,8 @@
     "t7hu-hand-reading-q2": {
       "question": "River board KS 9S 4D 7C 2S, you hold AS KD. How many combos of KK can the opponent hold?",
       "options": [
-        "1 combo",
         "3 combos",
+        "1 combo",
         "6 combos",
         "2 combos"
       ],
@@ -318,9 +318,9 @@
     "t7hu-hand-reading-q3": {
       "question": "One 9 is on the board and you hold none. How many combos of 99 can the opponent hold?",
       "options": [
-        "3 combos",
-        "6 combos",
         "1 combo",
+        "6 combos",
+        "3 combos",
         "4 combos"
       ],
       "explanation": "C(3,2) = 3: one nine is on the board, so two are drawn from the remaining three."
@@ -328,18 +328,18 @@
     "t7hu-hand-reading-q4": {
       "question": "The equilibrium bluff share of a 1.5x pot bet is:",
       "options": [
-        "37.5%",
+        "28.6%",
         "33.3%",
         "40.0%",
-        "28.6%"
+        "37.5%"
       ],
       "explanation": "f = b/(1+2b) = 1.5 / 4 = 37.5%, so value:bluff is about 5:3. 33.3% is full pot and 28.6% is 2/3 pot."
     },
     "t7hu-hand-reading-q5": {
       "question": "The opponent's 1.5x river value range holds 20 combos. At equilibrium, how many bluffs should there be?",
       "options": [
-        "about 12",
         "about 8",
+        "about 12",
         "about 20",
         "about 15"
       ],
@@ -348,9 +348,9 @@
     "t7hu-hand-reading-q6": {
       "question": "A line of small flop bet, turn check, big river bet usually reads as:",
       "options": [
-        "Thin value on the flop, pressure abandoned on the turn, a polarised size on the river",
-        "Strong the whole way",
         "Pure air",
+        "Strong the whole way",
+        "Thin value on the flop, pressure abandoned on the turn, a polarised size on the river",
         "A probe on the flop and pot control on the river"
       ],
       "explanation": "The actions form a narrative: small thin value, no turn pressure, then a polarised river — not strength from start to finish."
@@ -368,10 +368,10 @@
     "t7hu-hand-reading-q8": {
       "question": "Why must your own betting line stay consistent with your range?",
       "options": [
-        "Otherwise the opponent's counter-narrative lands first and your line becomes free information",
+        "To save thinking time",
         "Because the rules require it",
         "To earn the opponent's respect",
-        "To save thinking time"
+        "Otherwise the opponent's counter-narrative lands first and your line becomes free information"
       ],
       "explanation": "You are being read too: when your line contradicts your range the opponent can price against the contradiction, and both your bluffs and your value get handled cheaply."
     }

@@ -2,15 +2,15 @@
   "content": {
     "t3sd-rankings": [
       "Short-Deck Starting Hands: Strength Reshuffled",
-      "Short-deck starting-hand strength differs fundamentally from standard hold'em, from two rule changes: (1) hand-ranking reshuffle — trips > straights, flushes > full houses; (2) pair density — pocket pairs rise from 5.9% to 8.6% of starting hands. Result: pocket pairs rise in value (easier to make trips, and trips is one of the strongest made hands), while big high-card hands like AK shift subtly in relative value.",
-      "Short-deck starting-hand rule: AA/KK remain top tier; AK is the \"strongest non-pair\", roughly a coin flip or better against small-mid pocket pairs preflop all-in; pocket pairs stand on their made-hand strength after flopping trips (about 17.1%).",
+      "Short-deck starting-hand strength differs fundamentally from standard hold'em, from two rule changes: (1) hand-ranking reshuffle — trips > straights, flushes > full houses; (2) pair density — pocket pairs rise from 5.9% to 8.6% of starting hands. Result: pocket pairs still matter (trips is more likely), but trips only outranks straights and can be overtaken by full houses/flushes — a higher hit rate does not raise the showdown value of trips proportionally; meanwhile big high cards like AK rise in relative value (already close to a coin flip vs small-mid pairs).",
+      "Short-deck starting-hand law: AA/KK remain top tier; AK is the \"strongest non-pair\", now close to a coin flip against small-mid pocket pairs preflop all-in (66-QQ ranges roughly 48%-59%, the smaller the pair the more AK leads); pocket pairs flop trips about 17.1% of the time, but trips only beats straights and two pair and can be beaten by full houses/flushes — so calling purely to set-mine must tighten.",
       "AK vs Pocket Pairs in Short Deck",
-      "Short-deck AK vs pocket-pair preflop all-in comparison (36-card deck, exact-enumeration magnitudes):\n\nAK vs small-mid pocket pairs (66-QQ): about 50%-56% (coin flip or better; AKs vs QQ ≈ 53.7%, AKo vs QQ ≈ 51.8%)\nAK vs KK: about 32%-35% (KK dominates)\nAK vs AA: about 28%-31% (badly behind)\nAK vs AK: about 50% (mostly split pots)\n\nWhy pocket pairs rise in value:\n1. Trips > straights in short deck, so making trips is a very strong hand\n2. High pair density means flopping trips is more likely (about 17.1%)\n3. Full-ring AK trails small pairs; short deck inverts it to slightly ahead — pairs lose their preflop equity edge and stand on made-hand strength after trips\n\nAK's value: still the strongest hand dominating other non-pairs, and it can flop top pair postflop. (Concept from: Short Deck Poker starting-hand strength and 6+ rules; equities are exact-enumeration magnitudes)",
-      "Practical meaning of the short-deck reshuffle: preflop all-in, AK is roughly a coin flip or better against small-mid pocket pairs — short deck's \"flip\" runs opposite to full ring (where AK slightly trails small pairs). Meanwhile, suited connectors (JTs, 98s) are playable because straights/flushes are valuable, but they belong to a secondary tier — they can win big pots (make nuts) yet are weaker preflop than pairs and AK.",
-      "Example: Short deck, you hold A♠K♠ and the opponent 3-bets all-in preflop. Your hand is the \"strongest non-pair\"; against a small-mid pocket pair (e.g. 88) you have about 50%-55% (slightly ahead), but a range containing AA/KK dominates you. The decision depends on pot odds and the opponent's range: if the range is mostly small-mid pairs and you need only ~45%, call is +EV; with lots of AA/KK, fold carefully. The key is short-deck-corrected equity (AK slightly ahead of small-mid pairs, behind AA/KK), not one full-ring intuition.",
-      "Example 2 (small-pair value): Short deck, you hold 7♠7♦ facing a raise preflop. In short deck 77 flops trips about 17.1% of the time (full ring 12%), and trips is a strong made hand (only loses to full houses/flushes). So small pairs (66-99) rise significantly in short-deck value — set mining still needs a higher threshold (T2), but the strength and frequency of made trips both support more calls.",
-      "Counterintuitive point: \"AK is strong\" in short deck needs the right reading. AK dominates all non-pairs and can flop top pair; it's roughly a coin flip or better against small-mid pairs and trails only AA/KK badly. Transplanting the full-ring memory \"AK trails pairs\" into short deck misjudges AK's preflop value.",
-      "Short-deck starting-hand quick memory: AA/KK top tier, other pairs next (trips value), AK strongest non-pair, suited connectors (JTs+) playable but secondary. For preflop all-ins, AK vs small-mid pairs is a slight favorite while pairs vs AA/KK clearly trail — drop both full-ring intuitions."
+      "Short-deck AK vs pocket-pair preflop all-ins (exact 36-card enumeration over C(32,5)=201376 board runouts):\n\nAK vs small-mid pocket pairs (66-QQ): about 48%-59% (the smaller the pair, the more AK leads)\n　AKs vs QQ ≈ 51.4% (AKo ≈ 48.6%)\n　AKs vs JJ ≈ 50.6% (AKo ≈ 47.7%)\n　AKs vs 66 ≈ 59% (AKo ≈ 57%)\nAK vs KK: AKs ≈ 46.3%, AKo ≈ 43.6% (KK dominates, but AK still has plenty of suck-out and split chance)\nAK vs AA: AKs ≈ 18.6%, AKo ≈ 15% (badly behind)\nAK vs AK: about 50% (mostly split pots)\n\nPocket pairs' real situation:\n1. Trips > straights in short deck, so making trips beats straights and two pair\n2. High pair density means flopping trips is about 17.1% (full ring about 11.8%) — the hit rate is indeed higher\n3. But trips < full house < flush: after making a hand it is more easily overtaken by full houses/flushes (and larger trips), raising implied-odds and position costs and lowering showdown equity and realization — set mining is not simply \"more worth it\"; tighten calls that rely on set mining and prefer taking the initiative\n\nAK's value: still the strongest hand dominating other non-pairs; it is close to a coin flip (slightly ahead) vs small-mid pairs and trails clearly only vs AA/KK. (Concept from: Short Deck Poker starting-hand strength and 6+ rules; equities from exact 36-card enumeration)",
+      "Practical meaning of the short-deck reshuffle: preflop all-in, AK is close to a coin flip against small-mid pocket pairs (AKs vs QQ ≈ 51.4%, the smaller the pair the more AK leads; in full ring AK clearly trails) — short deck's \"flip\" runs opposite to full ring. Meanwhile, suited connectors (JTs, 98s) are playable because straights/flushes are valuable, but they belong to a secondary tier — they can win big pots (make nuts) yet are weaker preflop than pairs and AK.",
+      "Example: Short deck, you hold A♠K♠ and the opponent 3-bets all-in preflop. Your hand is the \"strongest non-pair\"; against a small-mid pocket pair (e.g. 88) you have about 55%-56% (slightly ahead), but a range containing AA/KK dominates you (AKs vs KK ≈ 46.3%, vs AA ≈ 18.6%). The decision depends on pot odds and the opponent's range: if the range is mostly small-mid pairs and you need only ~45%, call is +EV; with lots of AA/KK, fold carefully. The key is short-deck-corrected equity (AK close to a coin flip vs small-mid pairs, behind AA/KK), not one full-ring intuition.",
+      "Example 2 (small pairs and set mining): Short deck, you hold 7♠7♦ facing a raise preflop. In short deck 77 flops trips about 17.1% of the time (full ring about 11.8%), a clearly higher hit rate; but trips only beats straights and two pair, and can still be overtaken by full houses/flushes (and larger trips) after you make it, while ranges are wider and position costs higher — implied odds and showdown realization fall. So the conclusion is not \"set mining is more worth it\" but \"a higher hit rate with lower realization\": tighten calls that rely on set mining (especially out of position with shallow stacks) and prefer taking the initiative (raising/3-betting) to win pots rather than passively calling to bink a set.",
+      "Counterintuitive point: \"AK is strong\" in short deck needs the right reading. AK dominates all non-pairs and can flop top pair; it is close to a coin flip against small-mid pairs (AKs vs QQ ≈ 51.4%, vs 66 ≈ 59%) and trails badly only against AA/KK (AKs vs KK ≈ 46.3%, vs AA ≈ 18.6%). Transplanting the full-ring memory \"AK trails pairs\" into short deck misjudges AK's preflop value.",
+      "Short-deck starting-hand quick memory: AA/KK top tier, other pairs next (trips beats straights but fears full houses/flushes — set mining must tighten), AK strongest non-pair, suited connectors (JTs+) playable but secondary. For preflop all-ins, read AK vs small-mid pairs as \"close to a coin flip, the smaller the pair the more AK leads\"; AK trails clearly only AA/KK — drop both full-ring intuitions."
     ],
     "t3sd-suitedness": [
       "Short Deck: The Rise of Flushes",
@@ -38,50 +38,50 @@
   },
   "quiz": {
     "t3sd-rankings-q1": {
-      "question": "The preflop all-in equity of AKs vs QQ in short deck is about:",
+      "question": "The preflop all-in equity of AKs vs AA in short deck is about:",
       "options": [
-        "About 46%",
         "About 54%",
-        "About 70%",
-        "About 35%"
+        "About 33%",
+        "About 18.6%",
+        "About 70%"
       ],
-      "explanation": "Exact enumeration: short-deck AKs vs QQ ≈ 53.7% (AK slightly ahead); full-ring AKs vs QQ ≈ 46% (trailing) — this \"flip inversion\" is a short-deck signature."
+      "explanation": "Exact 36-card enumeration: AKs vs AA ≈ 18.6% (AKo ≈ 15%) — AK wins roughly 1 hand in 5-6, via flushes, straights, two pair/trips suck-outs and a few splits; this is the pair AK badly trails."
     },
     "t3sd-rankings-q2": {
       "question": "The fundamental starting-hand reshuffle in short deck is:",
       "options": [
         "AK is the strongest",
-        "AK's equity vs small-mid pairs inverts (from trailing to slightly ahead); pairs stand on made-hand value",
+        "No change",
         "Suited connectors are the strongest",
-        "No change"
+        "AK's equity vs small-mid pairs inverts (from trailing to slightly ahead); pairs stand on made-hand value"
       ],
-      "explanation": "Short-deck AK vs 66-QQ is a coin flip or better (trailing in full ring); \"any pocket pair dominates AK\" doesn't hold. Pair value comes from made-hand strength after flopping trips (about 17.1%)."
+      "explanation": "Short-deck AK vs 66-QQ is now close to a coin flip (AKs vs QQ ≈ 51.4%, the smaller the pair the more AK leads; full-ring AK clearly trails), so \"any pocket pair dominates AK\" doesn't hold; but a higher trips hit rate of 17.1% does not mean higher realization value for trips."
     },
     "t3sd-rankings-q3": {
-      "question": "AK's equity against KK in short deck is about:",
+      "question": "The preflop all-in equity of AKs and AKo against KK in short deck is about:",
       "options": [
-        "About 15%",
-        "About 33%",
-        "About 55%",
-        "About 70%"
+        "About 18.6% / 15%",
+        "About 46.3% / 43.6%",
+        "About 54% / 52%",
+        "About 70% / 68%"
       ],
-      "explanation": "AK vs KK is about 32%-35% (exact-enumeration magnitude); KK dominates AK. Full ring is about 30%; short deck rises slightly with more live cards."
+      "explanation": "Exact 36-card enumeration: AKs vs KK ≈ 46.3%, AKo vs KK ≈ 43.6% — KK dominates AK, but AK is far from hopeless (flushes/straights/ace outs); 18.6%/15% is AK vs AA."
     },
     "t3sd-rankings-q4": {
-      "question": "Why do small pairs rise in short-deck value?",
+      "question": "Which statement about set mining with small pairs in short deck is correct?",
       "options": [
-        "Small pairs are more common",
-        "Trips outrank straights and flopping trips is more likely (about 17.1%)",
-        "Small pairs can make straights",
-        "No reason"
+        "Small pairs are more common, so set mining is always more profitable",
+        "Trips outranks straights and flopping trips is more likely, so set mining is worth calling more",
+        "Flopping trips is about 17.1% (above full ring's ~11.8%), but trips can be overtaken by full houses/flushes (and larger trips), so realization falls — tighten calls that rely on set mining",
+        "Trips only loses to a straight flush in short deck, so call freely"
       ],
-      "explanation": "In short deck trips > straights, and flopping trips is about 17.1% (full ring 12%), significantly raising small-pair value."
+      "explanation": "Trips > straights and flopping trips is about 17.1% (full ring ~11.8%), so the hit rate really is higher; but trips < full house < flush, so it is more easily overtaken by full houses/flushes (and larger trips); implied-odds and position costs rise and showdown equity falls. Set mining is not simply more worth it: tighten calls and prefer taking the initiative."
     },
     "t3sd-rankings-q5": {
       "question": "The positioning of suited connectors (JTs) in short deck is:",
       "options": [
-        "Top tier",
         "Playable but secondary — can win big pots but weaker preflop than pairs and AK",
+        "Top tier",
         "Completely useless",
         "The strongest starting hand"
       ],
@@ -91,9 +91,9 @@
       "question": "A flush beats a full house in short deck, meaning:",
       "options": [
         "Flush value drops",
-        "A flush is a top-tier made hand — chasing flush draws has excellent implied odds",
+        "No change",
         "A flush only beats a straight",
-        "No change"
+        "A flush is a top-tier made hand — chasing flush draws has excellent implied odds"
       ],
       "explanation": "Short-deck flush > full house; flushes are top-tier made hands with excellent implied odds, basically locking big pots when made."
     },
@@ -110,8 +110,8 @@
     "t3sd-suitedness-q3": {
       "question": "Suited Ax's value in short deck mainly comes from:",
       "options": [
-        "AX itself being strong",
         "Flush-draw nut potential + top pair of Aces",
+        "AX itself being strong",
         "Ax beating pairs",
         "No value"
       ],
@@ -121,8 +121,8 @@
       "question": "A♥9♥ on a K♥8♦6♣ board in short deck has ___ flush outs:",
       "options": [
         "9",
-        "6",
         "5",
+        "6",
         "4"
       ],
       "explanation": "Seen hearts A♥9♥K♥ = 3, so flush outs = 9 − 3 = 6."
@@ -131,9 +131,9 @@
       "question": "The correct attitude for short-deck suited connectors facing a big 3-bet is:",
       "options": [
         "Call mindlessly",
-        "Know when to let go — they're speculative hands",
+        "Only play suited connectors",
         "Always shove",
-        "Only play suited connectors"
+        "Know when to let go — they're speculative hands"
       ],
       "explanation": "Suited connectors are speculative; against strong preflop resistance (big 3-bet) they should let go — not top tier."
     },
@@ -151,8 +151,8 @@
       "question": "The BTN's (IP) tendency when chasing draws in short deck is:",
       "options": [
         "Tighten calls",
-        "Chase aggressively because equity is realized cheaply",
         "Always fold",
+        "Chase aggressively because equity is realized cheaply",
         "Only play the nuts"
       ],
       "explanation": "BTN/IP has position, realizes equity cheaply, and can chase draws more aggressively."
@@ -161,9 +161,9 @@
       "question": "The BB (OOP) holding top pair on a wet short-deck board should:",
       "options": [
         "Bet aggressively to seize the initiative",
-        "Pot control and stop-loss to avoid high RIO",
+        "Fold immediately",
         "Shove",
-        "Fold immediately"
+        "Pot control and stop-loss to avoid high RIO"
       ],
       "explanation": "OOP top pair on a wet board has high RIO and poor equity realization — pot control and stop-loss. Aggression tends to build big pots then get outdrawn."
     },

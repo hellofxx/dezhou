@@ -21,6 +21,7 @@ import {
   resolveTheoryLevelUnlock,
 } from '../utils/titleKeys';
 import { TheoryChapterChip } from './TheoryChapterChip';
+import { useAcademyLessonAccess } from '../hooks/useAcademyLessonAccess';
 import { Button } from '@/shared/components/ui/button';
 
 const TIER_LABEL_KEY: Record<TheoryTier, string> = {
@@ -84,6 +85,7 @@ export function TheoryLadder({
 }: TheoryLadderProps) {
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const access = useAcademyLessonAccess(levels[0]?.variant ?? 'standard');
   const activeId = findActiveTheoryLevelId(levels, completedChapters, isUnlocked);
   const [expandedId, setExpandedId] = useState<string | null>(activeId);
   // 意图预取：只加载当前活跃 Level；展开某 Level 后悬停其章节 chips 时再补该 Level
@@ -130,13 +132,19 @@ export function TheoryLadder({
           const credited = creditLevels.includes(level.id);
           const checkpoint = checkpoints[level.id];
 
-          // 理论→实践桥接：优先推荐轨道，无轨道则取首个推荐课程，派生策略学院链接
+          // 理论→实践桥接：优先定位首个未完成且当前可进入的推荐课；
+          // 无可进入推荐课时回退轨道 / 首个推荐课，轨道保留为次入口。
           const rec = level.practiceRecommendations;
-          const practiceTarget = rec.trackId
-            ? `/academy/tracks?track=${rec.trackId}`
-            : rec.lessons[0]
-              ? `/lesson/${rec.lessons[0].id}`
-              : null;
+          const trackTarget = rec.trackId ? `/academy/tracks?track=${rec.trackId}` : null;
+          const recommendedLesson = rec.lessons.find(
+            (lesson) =>
+              !access.completedLessonIds.has(lesson.id) &&
+              (access.accessibleLessonIds === null || access.accessibleLessonIds.has(lesson.id)),
+          );
+          const practiceTarget = recommendedLesson
+            ? `/lesson/${recommendedLesson.id}`
+            : trackTarget ?? (rec.lessons[0] ? `/lesson/${rec.lessons[0].id}` : null);
+          const showTrackLink = trackTarget !== null && practiceTarget !== trackTarget;
 
           return (
             <motion.div
@@ -307,14 +315,25 @@ export function TheoryLadder({
                     )}
 
                     {allCompleted && practiceTarget && (
-                      <Button variant="bare"
-                        type="button"
-                        onClick={() => navigate(practiceTarget, { state: theoryMapFrom() })}
-                        className="mt-3 ml-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--brass-bright)] hover:underline"
-                      >
-                        <Swords size={14} />
-                        {t('theory.ladder.applyPractice')}
-                      </Button>
+                      <>
+                        <Button variant="bare"
+                          type="button"
+                          onClick={() => navigate(practiceTarget, { state: theoryMapFrom() })}
+                          className="mt-3 ml-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--brass-bright)] hover:underline"
+                        >
+                          <Swords size={14} />
+                          {t('theory.ladder.applyPractice')}
+                        </Button>
+                        {showTrackLink && trackTarget && (
+                          <Link
+                            to={trackTarget}
+                            state={theoryMapFrom()}
+                            className={`mt-3 ml-3 inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-[var(--ivory-muted)] hover:underline rounded ${FOCUS_RING}`}
+                          >
+                            {t('theory.bridge.enterTrack')}
+                          </Link>
+                        )}
+                      </>
                     )}
                   </div>
                 )}

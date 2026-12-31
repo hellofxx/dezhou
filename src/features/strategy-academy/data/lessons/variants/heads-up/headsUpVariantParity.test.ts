@@ -9,7 +9,7 @@ import { HEADS_UP_STRATEGY_COURSES } from './index';
  * - 每课 10 题（q1–q5 保留 + q6–q10），4 选项、唯一正确；
  * - 每课 ≥3 个 HandExample、≥4 个 practice 题（l7 保持 5）、≥10 段正文、
  *   ≥2 条 theory-reference、≥2 个手写 units；
- * - 单挑上下文统一 anteStructure='sb_ante'，stackDepth 若声明必须为正；
+ * - 单挑上下文统一 anteStructure='no_ante'，stackDepth 若声明必须为正；
  * - theory-reference 只指向真实存在的 t*hu-* 章节（跨模块只传 id 字符串）。
  *
  * 题目正确性/数值复算由各 Level 的 quantAudit.l*hu.test.ts 负责；本文件只锁结构契约。
@@ -93,7 +93,7 @@ describe('单挑策略全量对齐契约', () => {
         bad.push(`${lesson.id}: without takeaway`);
       }
       if ((lesson.units?.length ?? 0) < 2) bad.push(`${lesson.id}: units<2`);
-      if (lesson.variantContext?.anteStructure !== 'sb_ante') {
+      if (lesson.variantContext?.anteStructure !== 'no_ante') {
         bad.push(`${lesson.id}: variantContext.anteStructure`);
       }
       if (lesson.variantContext?.stackDepth !== undefined && lesson.variantContext.stackDepth <= 0) {

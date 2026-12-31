@@ -7,7 +7,7 @@
   "description": {
     "standard": "Standard Texas Hold'em, 52 cards, up to 9 players",
     "short-deck": "Short Deck Hold'em, 36 cards (2-5 removed), Flush > Straight, Pair beats AKo",
-    "heads-up": "Heads-Up Hold'em, 1v1 duel, SB antes, BB acts first postflop"
+    "heads-up": "Heads-Up Hold'em, 1v1 duel, SB is the button (posts 0.5BB small blind, no separate ante), BB acts first postflop"
   },
   "title": "Game Variant",
   "switchHint": "Switching variants will automatically adjust training data and rules",

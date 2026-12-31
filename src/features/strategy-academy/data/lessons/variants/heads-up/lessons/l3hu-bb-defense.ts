@@ -79,7 +79,7 @@ export const HEADS_UP_LESSON: Lesson = {
     '判断强听牌面对 C-Bet 应 x/r 半诈唬、顶对顶踢脚在干燥面应跟注控池保留 SB 诈唬',
   ],
   variant: 'heads-up',
-  variantContext: { dealerButtonPosition: 'HU_BB', anteStructure: 'sb_ante', stackDepth: 100 },
+  variantContext: { dealerButtonPosition: 'HU_BB', anteStructure: 'no_ante', stackDepth: 100 },
   content: [...L3HU_BB_U1_SECTIONS, ...L3HU_BB_U2_SECTIONS, ...L3HU_BB_U3_SECTIONS],
   quiz: [],
   examples: [

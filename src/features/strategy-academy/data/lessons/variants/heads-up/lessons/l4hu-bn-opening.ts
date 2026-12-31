@@ -82,7 +82,7 @@ export const HEADS_UP_LESSON: Lesson = {
     '判断 SB（按钮位）面对 BB 高频 3-bet 时应收窄开池范围（剔除被 3-bet 后只能弃牌的边缘牌）',
   ],
   variant: 'heads-up',
-  variantContext: { dealerButtonPosition: 'HU_SB', anteStructure: 'sb_ante', stackDepth: 100 },
+  variantContext: { dealerButtonPosition: 'HU_SB', anteStructure: 'no_ante', stackDepth: 100 },
   content: [...L4HU_BN_U1_SECTIONS, ...L4HU_BN_U2_SECTIONS, ...L4HU_BN_U3_SECTIONS],
   quiz: [],
   examples: [

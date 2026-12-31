@@ -75,7 +75,7 @@ export const HEADS_UP_LESSON: Lesson = {
     '区分四类 HU 对手的应对（紧弱型高频 C-Bet 多 bluff、松被动型多价值少 bluff、松凶型平衡+陷阱、紧凶型避免过度冲突）',
   ],
   variant: 'heads-up',
-  variantContext: { dealerButtonPosition: 'HU_SB', anteStructure: 'sb_ante', stackDepth: 100 },
+  variantContext: { dealerButtonPosition: 'HU_SB', anteStructure: 'no_ante', stackDepth: 100 },
   content: [...L7HU_STAKES_U1_SECTIONS, ...L7HU_STAKES_U2_SECTIONS, ...L7HU_STAKES_U3_SECTIONS],
   quiz: [],
   examples: [

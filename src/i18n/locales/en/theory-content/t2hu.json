@@ -2,10 +2,10 @@
   "content": {
     "t2hu-odds": [
       "Why Heads-Up Pot Odds Are \"Different\"",
-      "Heads-up blind structure differs fundamentally from full ring: the SB posts 0.5BB (which also acts as an ante), the BB posts 1BB, and the preflop pot is only 1.5BB — negligible relative to a 100BB effective stack. The key point: the SB's 0.5 is \"dead money\", and any not-yet-invested player (here only the BB) can see the flop for free — because the SB already posted part, he only completes 0.5 to make the full 1.5BB. This makes the preflop \"contest frequency\" in heads-up far higher than full ring: you don't need to wait for a raise to see favorable odds — limping gets you into the flop at a required equity of about 25%. (Concepts from: Heads-Up No-Limit Hold'em, Collin Moshman Ch.2 preflop odds structure; Applications of No-Limit Hold'em, Matthew Janda Ch.3 blind games)",
+      "Heads-up blind structure differs fundamentally from full ring: the SB posts 0.5BB as the small blind (and is the button, with no separate ante), the BB posts 1BB, and the preflop pot is only 1.5BB — negligible relative to a 100BB effective stack. The key point: the SB's 0.5 is \"dead money\", and any not-yet-invested player (here only the BB) can see the flop for free — because the SB already posted part, he only completes 0.5 to make the full 1.5BB. This makes the preflop \"contest frequency\" in heads-up far higher than full ring: you don't need to wait for a raise to see favorable odds — limping gets you into the flop at a required equity of about 25%. (Concepts from: Heads-Up No-Limit Hold'em, Collin Moshman Ch.2 preflop odds structure; Applications of No-Limit Hold'em, Matthew Janda Ch.3 blind games)",
       "Pot odds are just numbers, not emotions. In heads-up the SB's dead money means every limped pot is an automatic +EV opportunity as long as your hand beats the required equity.",
       "Deriving the Call Price After an SB Limp",
-      "Preflop SB-limp scenario: SB has posted 0.5, BB has posted 1, pot 1.5BB. For the SB to complete to 1 (finish the blind) and see the flop, he must invest 0.5 more.\n\nRequired-equity formula:\nRequired equity = call ÷ (current pot + opponent bet + call)\n\nApplication:\n• Current pot = 1.5BB (includes the SB's 0.5, but that's already dead money)\n• Opponent bet = 0 (no one raised)\n• Call = 0.5BB (the SB's completion)\n• Required equity = 0.5 ÷ (1.5 + 0 + 0.5) = 0.5 ÷ 2.0 = 25%\n\nVerification: let equity be E. EV(call) = E×1.5 − (1−E)×0.5. At break-even: E×1.5 = (1−E)×0.5 → 1.5E = 0.5 − 0.5E → 2E = 0.5 → E = 25%. (Concept from: Harrington on Hold'em Vol.1 Ch.3 pot-odds formula, Dan Harrington / Bill Robertie)",
+      "Preflop SB-limp scenario: SB has posted 0.5, BB has posted 1, pot 1.5BB. For the SB to complete to 1 (finish the blind) and see the flop, he must invest 0.5 more.\n\nRequired-equity formula:\nRequired equity = call ÷ (current pot + opponent bet + call)\n\nApplication:\n• Current pot = 1.5BB (includes the SB's 0.5, already a sunk cost in the pot)\n• Opponent bet = 0 (no one raised)\n• Call = 0.5BB (the SB's completion)\n• Required equity = 0.5 ÷ (1.5 + 0 + 0.5) = 0.5 ÷ 2.0 = 25%\n\nVerification: let equity be E. EV(call) = E×1.5 − (1−E)×0.5. At break-even: E×1.5 = (1−E)×0.5 → 1.5E = 0.5 − 0.5E → 2E = 0.5 → E = 25%. (Concept from: Harrington on Hold'em Vol.1 Ch.3 pot-odds formula, Dan Harrington / Bill Robertie)",
       "Example: HU blinds 0.5/1, you hold Q♠J♠. Preflop SB limps (completes 0.5), you (BB) check. Flop T♦8♣3♥, you have a gutshot straight draw (a 9 makes 89TJQ; K is a backdoor broadway card). Turn A♠, pot 2.5BB, BB bets 1.25BB (half pot). You call 1.25; required equity = 1.25 ÷ (2.5+1.25+1.25) = 1.25÷5 = 25%. QJ on T83A has K+9 = 8 outs ≈ 17% (river only; pairing Q/J isn't reliably ahead and doesn't count as clean outs). Below 25% on one street — fold or check-raise. This example shows: even with cheap pot odds (25%), if your hand equity doesn't cover it, fold. Compute odds and equity separately rather than judging vaguely.",
       "Example 2: SB holds J♠T♠ and limps to see the flop (odds 25%). Flop J♣7♦2♠, top pair. BB bets 1BB (pot 2BB). Required equity to call = 1 ÷ (2+1+1) = 25%. Your top pair is far above 25% (wide range, you may be ahead) → easy call. Compare the same spot in full ring: 5-way pot of 5BB, bet 2.5BB (half pot), required equity still 25% (formula is size-independent) — but your actual equity is diluted by multiple opponents, possibly falling from 60% to 40%, while HU vs one opponent stays 60%. That's the essence of \"odds dilution\": the pot's price is unchanged, but equity must be recalibrated by player count.",
       "Call odds comparison facing a raise (open to 3BB):\n\nHeads-up scenario (BB defense):\n• SB opens to 3BB (total 3), BB has posted 1, pot = 4BB\n• BB must call 2BB (3−1)\n• Required equity = 2 ÷ (4+2) = 33.3%\n\nFull-ring scenario (BTN calls UTG's 3BB open):\n• UTG opens 3BB; SB/CO fold; BTN faces a pot of 4.5BB (UTG's 3 + SB 0.5 + BB 1)\n• BTN must call 3BB\n• Required equity = 3 ÷ (4.5+3) = 40%\n\nConclusion: for the same open size, the BB's call is cheaper (33.3% < 40%). Reason: the SB's 0.5 dead money lowers the call cost, and in HU the opponent's range is wide (usually >60%) so your equity is higher. Facing a full-ring UTG range (about 15%) your equity is lower, the required equity is higher, and marginal hands fold directly. (Concept from: Heads-Up No-Limit Hold'em, Collin Moshman Ch.3 preflop odds calculation)",
@@ -71,8 +71,8 @@
     "t2hu-odds-q4": {
       "question": "A wide opponent range (like 60% of starting hands) affects HU call decisions by:",
       "options": [
-        "Raising required equity (harder to win)",
         "Lowering the required-equity threshold, so more hands can call",
+        "Raising required equity (harder to win)",
         "Not affecting the math, only position",
         "Forcing players to tighten their calling ranges"
       ],
@@ -102,8 +102,8 @@
       "question": "HU positional value of about 0.5-1BB/hand means:",
       "options": [
         "The SB wins 1BB more on every flop",
-        "Over the long run the SB earns 0.5-1BB more expected value per hand than the BB",
         "Preflop positional value",
+        "Over the long run the SB earns 0.5-1BB more expected value per hand than the BB",
         "Only true in tournaments"
       ],
       "explanation": "Positional value is a long-run expectation gap: the SB's postflop information advantage averages 0.5-1BB extra per hand. Not a per-hand guarantee, but a statistical expectation."
@@ -112,19 +112,19 @@
       "question": "SB with Q♠J♠: limp EV = +0.29BB, raise 2.5BB EV = +0.53BB. The correct decision is:",
       "options": [
         "Limp (more conservative)",
-        "Raise (higher EV)",
+        "Random choice",
         "Depends on mood",
-        "Random choice"
+        "Raise (higher EV)"
       ],
       "explanation": "EV maximization is the core principle: raise (0.53) > limp (0.29). Even if limping is +EV, it isn't optimal. A pro's job is to pick the bigger number."
     },
     "t2hu-risk-q1": {
       "question": "Heads-up, who acts first postflop?",
       "options": [
-        "BB",
+        "Random",
         "SB",
         "Depends on button movement",
-        "Random"
+        "BB"
       ],
       "explanation": "Postflop the BB moves first and the SB closes the action — the SB is the button, so the BB carries the positional disadvantage and the SB the advantage. This basic HU rule decides all the math behind postflop decisions."
     },
@@ -141,8 +141,8 @@
     "t2hu-risk-q3": {
       "question": "Why might HU implied odds be lower than full ring?",
       "options": [
-        "Because opponents are always tight",
         "Because the opponent's range is wide, so payment density is low",
+        "Because opponents are always tight",
         "Because pots are too small",
         "Because positional advantage is bigger"
       ],
@@ -152,8 +152,8 @@
       "question": "At SPR > 12, the OOP side (BB) should tend toward:",
       "options": [
         "Aggressively playing for stacks with top pair",
-        "Pot control (small bet / check-back)",
         "Shoving directly",
+        "Pot control (small bet / check-back)",
         "Folding all non-nut hands"
       ],
       "explanation": "High SPR amplifies the positional disadvantage: you risk deep-pot tough decisions (especially when raised). The OOP side should pot-control, avoiding committing too many chips with marginal hands."
@@ -161,9 +161,9 @@
     "t2hu-odds-q5": {
       "question": "The pot is 3BB, your opponent bets 1BB (one third pot). You need about what equity to call:",
       "options": [
-        "20%",
-        "25%",
         "28.6%",
+        "25%",
+        "20%",
         "33.3%"
       ],
       "explanation": "Required equity = 1/(3+1+1) = 20%. 25% is the half-pot threshold and 28.6% is the two-thirds-pot threshold; smaller sizes offer better prices."
@@ -172,17 +172,17 @@
       "question": "Preflop the SB opens to 2.5BB. The BB needs about what equity to call:",
       "options": [
         "25%",
-        "30%",
+        "37.5%",
         "33.3%",
-        "37.5%"
+        "30%"
       ],
       "explanation": "The SB has 2.5 in, the BB has 1 in, so the pot is 3.5; the BB calls 1.5 more and needs 1.5/(3.5+1.5) = 30%. 33.3% corresponds to a 3BB open (2/6), so do not mix the two sizes."
     },
     "t2hu-odds-q7": {
       "question": "The SB limps and the BB checks, pot 2BB. On the turn the BB bets 1BB. The SB needs about what equity to call:",
       "options": [
-        "20%",
         "25%",
+        "20%",
         "33.3%",
         "40%"
       ],
@@ -191,9 +191,9 @@
     "t2hu-odds-q8": {
       "question": "A half-pot bet requires the same equity heads-up as in a full ring game. What this shows is:",
       "options": [
-        "Pot odds depend only on bet size and pot; the number of players changes your equity, not the price",
-        "Heads-up and full ring always produce the same equity",
         "Multiway pots require dividing the pot odds formula by the number of players",
+        "Heads-up and full ring always produce the same equity",
+        "Pot odds depend only on bet size and pot; the number of players changes your equity, not the price",
         "Heads-up pots are smaller, so the price is always better"
       ],
       "explanation": "Half pot is always 1/(2+1+1)=25%. Player count only affects how often your cards win against the combined ranges, which is the equity side; the price side is independent of it."
@@ -201,8 +201,8 @@
     "t2hu-ev-q5": {
       "question": "The pot is 8BB and you bet 2BB as a pure bluff (you always lose at showdown). The break-even fold rate is about:",
       "options": [
-        "20%",
         "25%",
+        "20%",
         "33.3%",
         "40%"
       ],
@@ -211,9 +211,9 @@
     "t2hu-ev-q6": {
       "question": "The pot is 6BB, your opponent bets 3BB, and you call with 40% equity. Your EV is about:",
       "options": [
-        "+1.8BB",
-        "−1.8BB",
         "+0.6BB",
+        "−1.8BB",
+        "+1.8BB",
         "−0.6BB"
       ],
       "explanation": "EV(call) = 0.4×(6+3) − 0.6×3 = 3.6 − 1.8 = +1.8BB. The winning branch includes the opponent bet, so omitting it produces the wrong +0.6BB."
@@ -222,9 +222,9 @@
       "question": "The SB min-raises to 2BB and the BB folds 50% of the time. Looking only at the steal component (calling branches valued at 0), the EV is about:",
       "options": [
         "−1.5BB",
-        "0BB",
+        "+1.5BB",
         "+0.75BB",
-        "+1.5BB"
+        "0BB"
       ],
       "explanation": "EV = 0.5×1.5 − 0.5×1.5 = 0. That 50% is exactly the break-even fold rate: below it the pure steal is negative, so the open must earn its value postflop."
     },
@@ -243,8 +243,8 @@
       "options": [
         "About 4.9",
         "About 12.5",
-        "About 16.2",
-        "About 33"
+        "About 33",
+        "About 16.2"
       ],
       "explanation": "SPR = remaining effective stack / pot = 97/6 ≈ 16.2, a deep-stack spot where the out-of-position player should control the pot. 4.9 is the 3-bet pot range, and 33 wrongly divides 100 by 3."
     },
@@ -261,9 +261,9 @@
     "t2hu-risk-q7": {
       "question": "Using a 20x call-size set-mining threshold, you call the SB 3BB open with 55. You need an effective stack of about:",
       "options": [
-        "30BB",
-        "45BB",
         "60BB",
+        "45BB",
+        "30BB",
         "90BB"
       ],
       "explanation": "20×3BB = 60BB. 45BB corresponds to 15x, the old full-ring threshold; heads-up ranges are wider and payoffs when you hit are thinner, so the threshold rises."
@@ -272,9 +272,9 @@
       "question": "SPR is about 16 and you hold top pair in the BB (out of position postflop). The most reasonable default is:",
       "options": [
         "Play top pair for all the chips across three streets",
-        "Control the pot with small bets and checks instead of building a big pot with a marginal top pair",
+        "Shove unconditionally to protect top pair",
         "Fold top pair and wait for the nuts",
-        "Shove unconditionally to protect top pair"
+        "Control the pot with small bets and checks instead of building a big pot with a marginal top pair"
       ],
       "explanation": "High SPR magnifies positional disadvantage: a raise makes top pair hard to continue with, and calls rarely pay three streets. Pot control keeps risk inside a controlled band and saves the remaining stack for stronger hands and bluffs."
     }

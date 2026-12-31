@@ -10,7 +10,7 @@ export const SHORT_DECK_LEVEL_4_LESSONS: Lesson[] = [
     duration: '9 min',
     objectives: [
       '分层构建短牌开池范围（顶级 AA/KK/QQ、次级 JJ-TT/AK、投机层小对子/同花连牌/同花 Ax），并说明对子与同花优先、非同花 AX 相对降值',
-      '判断 AK 在短牌的真实地位（最强非对子、翻前全下对 66-QQ 等口袋对五五开偏上，仅对 AA/KK 明显落后），并区分它与满员桌口径的差异',
+      '判断 AK 在短牌的真实地位（最强非对子、翻前全下对 66-QQ 等口袋对已接近五五开且对子越小越领先，仅对 AA/KK 明显落后），并区分它与满员桌口径的差异',
       '运用阻断牌选择 3-bet 诈唬层（A6s 阻断 AA/AK、被 4Bet 概率下降），并判断面对 3-bet 时小对子与同花连牌应收紧',
     ],
     variant: 'short-deck',
@@ -20,17 +20,17 @@ export const SHORT_DECK_LEVEL_4_LESSONS: Lesson[] = [
       {
         type: 'text',
         content:
-          '短牌 36 张牌环境下，起手牌价值被重排：口袋对价值上升（三条牌级高、中牌概率约 17.1%）、AK 是最强非对子但不击败对子、同花连牌可玩性好但次级。短牌翻前范围因此"对子与同花优先、非同花大高张相对降值"。',
+          '短牌 36 张牌环境下，起手牌价值被重排：口袋对价值上升（翻牌中三条概率约 17.1%，但三条只压顺子、会被葫芦/同花（以及更大的三条）反超，set mining 跟注要收紧）、AK 是最强非对子且对 66-QQ 已接近五五开、同花连牌可玩性好但次级。短牌翻前范围因此"对子与同花优先、非同花大高张相对降值"。',
       },
       {
         type: 'key-point',
-        content: '短牌翻前范围铁律：对子（含小对子）与同花牌优先，AK 次级，非同花 AX 相对降值。构建范围时把更多组合配给对子/同花连牌。',
+        content: '短牌翻前范围铁律：对子（大对子为主，小对子 set mining 要收紧）与同花牌优先，AK 次级，非同花 AX 相对降值。构建范围时把更多组合配给对子/同花连牌，并用主动进攻替代被动挖三条。',
       },
       { type: 'heading', content: '短牌开局范围的分层' },
       {
         type: 'text',
         content:
-          '短牌翻前开局范围分层：(1) 顶级——AA/KK/QQ（对子价值高，压制 AK）；(2) 次级价值——JJ-TT/AK（最强非对子）；(3) 投机层——66-99（set mining，三条价值高）/同花连牌 JTs+/同花 Ax。相比标准德州，短牌中小对子与同花连牌的比重上升，非同花 AX 的相对价值下降。',
+          '短牌翻前开局范围分层：(1) 顶级——AA/KK/QQ（对子价值高，压制 AK）；(2) 次级价值——JJ-TT/AK（最强非对子，对 66-QQ 已接近五五开）；(3) 投机层——66-99（小对子：中三条概率约 17.1% 更高，但三条会被葫芦/同花（以及更大的三条）反超，set mining 跟注要收紧）/同花连牌 JTs+/同花 Ax。相比标准德州，短牌中小对子与同花连牌的比重上升，非同花 AX 的相对价值下降。',
       },
       {
         type: 'example',
@@ -44,11 +44,11 @@ export const SHORT_DECK_LEVEL_4_LESSONS: Lesson[] = [
       },
       {
         type: 'highlight',
-        content: '反直觉点：短牌中 AK 的全下地位与满员桌不同。它压制所有非对子、翻后能中顶对，翻前全下对 66-QQ 等中等口袋对五五开偏上（精确枚举 AKs vs QQ 约 53.7% 领先），仅对 AA/KK 明显落后。把"AK 对口袋对 43%-45% 落后"的满员桌口径搬进短牌是最大误判。',
+        content: '反直觉点：短牌中 AK 的全下地位与满员桌不同。它压制所有非对子、翻后能中顶对，翻前全下对 66-QQ 已接近五五开（精确枚举：AKs vs QQ ≈ 51.4%、AKo vs QQ ≈ 48.6%，对子越小 AK 越领先），仅对 AA/KK 明显落后（AKs/AKo vs KK ≈ 46.3%/43.6%，vs AA ≈ 18.6%/15%）。把"AK 对口袋对 43%-45% 落后"的满员桌口径搬进短牌是最大误判。',
       },
       {
         type: 'pro-tip',
-        content: '短牌翻前范围速记：顶级对子（AA/KK/QQ）+ 次级 AK + 投机对子/同花连牌。开池约 50%-60%（BTN），对子与同花优先。面对 3-bet 时，小对子与同花连牌应收紧（投机价值需隐含赔率）。',
+        content: '短牌翻前范围速记：顶级对子（AA/KK/QQ）+ 次级 AK + 投机对子/同花连牌。开池约 50%-60%（BTN），对子与同花优先。面对 3-bet 时，小对子与同花连牌应收紧（set mining 命中率虽约 17.1% 更高，但三条实现价值下降，投机跟注需要更强的隐含赔率）。',
       },
     ],
     quiz: [
@@ -66,26 +66,21 @@ export const SHORT_DECK_LEVEL_4_LESSONS: Lesson[] = [
       },
       {
         id: 'l4sd-preflop-ranges-q2',
-        question: '短牌翻前范围中，投机层主要包括：',
+        question: '短牌翻前你在 BTN 开池，CO 用 3-bet 反击。关于小对子（66-99）能否靠 set mining 继续跟注，下列做法最合理的是：',
         options: [
-          'AA/KK',
-          '66-99 对子 + 同花连牌 JTs+ + 同花 Ax',
-          '非同花 AK/AQ',
-          '垃圾牌',
+          '任何小对子都无条件跟注，因为翻牌中三条约 17.1%',
+          '小对子一律 4-bet 全下，三条在短牌只输同花顺',
+          '收紧靠 set mining 的跟注：按位置、筹码深度与对手范围评估隐含赔率，优先主动进攻',
+          '小对子全部弃牌，短牌中三条毫无价值',
         ],
-        correctIndex: 1,
-        explanation: '短牌投机层是小对子（66-99，set mining）+ 同花连牌 + 同花 Ax，利用三条与同花价值。短牌无 2-5，22-55 不存在。',
+        correctIndex: 2,
+        explanation: '短牌无 2-5，小对子只有 66-99。三条命中率约 17.1%（满员桌约 11.8%）确实更高，但三条 < 葫芦 < 同花，成牌后易被葫芦/同花（以及更大的三条）反超，隐含赔率与位置成本上升、实现价值下降。不能简单说 set mining 更值得：应收紧跟注门槛，优先用加注/3-bet 主动进攻。',
       },
       {
         id: 'l4sd-preflop-ranges-q3',
         question: '短牌 BTN 面对短牌开池，T9s 的正确处理是：',
-        options: [
-          '弃牌',
-          '标准跟注/开池牌，能成同花与顺子',
-          '只 3-bet',
-          '完全没用',
-        ],
-        correctIndex: 1,
+        options: ['标准跟注/开池牌，能成同花与顺子', '弃牌', '只 3-bet', '完全没用'],
+        correctIndex: 0,
         explanation: 'T9s 短牌可玩性好（成同花/顺子），是标准跟注/开池牌。',
       },
       {
@@ -102,16 +97,21 @@ export const SHORT_DECK_LEVEL_4_LESSONS: Lesson[] = [
       },
       {
         id: 'l4sd-preflop-ranges-q5',
-        question: '短牌中 AKs 翻前全下对 QQ 的胜率约为：',
-        options: ['约 46%（落后）', '约 54%（领先）', '约 43%-45%（落后）', '约 35%'],
-        correctIndex: 1,
-        explanation: '短牌精确枚举（全量）AKs vs QQ ≈ 53.7%/46.3%——AK 对中等口袋对五五开偏上（AKo vs QQ 也有约 51.8%），仅对 AA/KK 明显落后。"AK 对口袋对 43%-45% 落后"是满员桌旧口径。',
+        question: '短牌现金桌，紧凶对手在 BTN 全下 100 ante，你在 BB 持 A♠K♠（AKs）。已知对手范围以 QQ、JJ、TT、66-99 为主，偶含 AA/KK。下列判断最合理的是：',
+        options: [
+          'AK 对所有对子都落后，应直接弃牌',
+          'AKs 对 AA 约 18.6%（AKo 约 15%），所以永远弃牌',
+          'AKs 对 QQ 约 51.4%、对 66 约 59%、对 KK 约 46.3%、对 AA 约 18.6%；范围以中小对子为主时跟注有利，含大量 AA/KK 时要谨慎',
+          'AKs 对 KK 约 70%，应无条件全下',
+        ],
+        correctIndex: 2,
+        explanation: '36 张牌精确枚举：AKs vs QQ ≈ 51.4%（AKo ≈ 48.6%）、vs KK ≈ 46.3%（AKo ≈ 43.6%）、vs AA ≈ 18.6%（AKo ≈ 15%），对 66 ≈ 59%。AK 对中小对子接近五五开、对子越小越领先，对 AA/KK 明显落后；跟注与否取决于对手范围里 AA/KK 的比重与底池赔率。',
       },
     ],
     examples: [
       {
         id: 'l4sd-preflop-ranges-ex1',
-        title: '短牌小对子的价值',
+        title: '短牌小对子的处理：优先主动进攻',
         heroHand: ['7s', '7c'],
         heroPosition: 'BB',
         previousActions: [
@@ -121,17 +121,18 @@ export const SHORT_DECK_LEVEL_4_LESSONS: Lesson[] = [
         effectiveStack: 100,
         potSize: 5,
         correctDecision: {
-          action: 'Call',
-          amount: '2 ante',
+          action: '3-bet',
+          amount: '6 ante',
           reasoning: [
-            '77 短牌 set mining 价值上升（三条牌级高）',
-            '中三条概率约 17.1%（满员桌约 12%）',
-            '面对 BTN 宽开池，隐含赔率足够，跟注',
+            '77 翻牌中三条概率约 17.1%（满员桌约 11.8%），但三条只压顺子、会被葫芦/同花（以及更大的三条）反超',
+            'BB 无位置被动跟注 set mining，隐含赔率与位置成本上升、实现价值下降——不能按满员桌习惯默认跟注',
+            '与其被动挖三条，不如 3-bet 主动进攻：77 有一定阻断、能直接拿下底池，被 4-bet 可弃牌',
+            '若读对手 3-bet 持续范围极紧或筹码很浅，则应直接弃牌；原则是收紧 set mining 跟注、优先主动进攻',
           ],
         },
         commonMistake: {
-          action: 'Fold（"77 太小"）',
-          reasoning: '短牌小对子 set mining 价值高于满员桌（三条牌级上升），fold 太紧。',
+          action: 'Call（跟注 set mine）',
+          reasoning: '满员桌 BB 对 BTN open 常用 77 跟注 set mine，但短牌三条实现价值下降、无位置成本更高；命中率 17.1% 更高不等于更值得跟注。',
           evLoss: '-1.0 ante',
         },
       },
@@ -154,9 +155,9 @@ export const SHORT_DECK_LEVEL_4_LESSONS: Lesson[] = [
             gameContext: { gameType: 'cash', tableDescription: '短牌现金桌' },
           },
           options: [
-            { action: 'Fold', isCorrect: false, explanation: '99 短牌 set mining 价值高，fold 太紧。', evImpact: '-1.0 ante', evLoss: 1 },
-            { action: 'Call', isCorrect: true, explanation: '99 小对子短牌价值上升，面对 BTN 宽开池跟注 set mining。', evImpact: '+1.0 ante', evLoss: 0 },
-            { action: '3-bet', isCorrect: false, explanation: '99 偏投机，跟注 set mining 更优，3-bet 可偶尔混合。', evImpact: '+0.3 ante', evLoss: 0.3 },
+            { action: 'Fold', isCorrect: false, explanation: '99 是小对子里较强的一手，直接弃牌太紧。', evImpact: '-1.0 ante', evLoss: 1 },
+            { action: 'Call', isCorrect: false, explanation: '无位置被动跟注 set mining 的实现价值下降：三条只压顺子，会被葫芦/同花（以及更大的三条）反超；仅当对手跟注范围极宽且筹码很深时才混合少量跟注。', evImpact: '+0.4 ante', evLoss: 0.6 },
+            { action: '3-bet', isCorrect: true, explanation: '与其无位置跟注挖三条（命中率 17.1% 更高但实现价值下降），不如 3-bet 主动进攻：争取直接拿下底池，被 4-bet 可弃牌。', evImpact: '+1.0 ante', evLoss: 0 },
           ],
           relatedLessonId: 'l4sd-preflop-ranges',
         },
@@ -178,7 +179,7 @@ export const SHORT_DECK_LEVEL_4_LESSONS: Lesson[] = [
           options: [
             { action: 'Fold', isCorrect: false, explanation: 'AK 是最强非对子，3-bet 后不应弃牌。', evImpact: '-2.0 ante', evLoss: 2 },
             { action: 'Call 4 ante', isCorrect: true, explanation: 'AK 面对 BTN 4Bet 范围，跟注看翻后（中顶对价值），或 5Bet 全下看对手。', evImpact: '+1.2 ante', evLoss: 0 },
-            { action: 'All-in', isCorrect: false, explanation: 'AK 对 66-QQ 五五开偏上但被跟注后无位置，若 BTN 4Bet 范围含 AA/KK 占比高，全下需谨慎。', evImpact: '-0.5 ante', evLoss: 0.5 },
+            { action: 'All-in', isCorrect: false, explanation: 'AKs 对 66-QQ 接近五五开（对子越小越领先），但对 AA/KK 明显落后（vs KK ≈ 46.3%、vs AA ≈ 18.6%）；被跟注后无位置，若 BTN 4Bet 范围含 AA/KK 占比高，全下需谨慎。', evImpact: '-0.5 ante', evLoss: 0.5 },
           ],
           relatedLessonId: 'l4sd-preflop-ranges',
         },
@@ -226,7 +227,7 @@ export const SHORT_DECK_LEVEL_4_LESSONS: Lesson[] = [
       {
         type: 'text',
         content:
-          '短牌中权益（Equity）计算的核心调整是 outs 按 36 张牌重算（每花色 9 张）。同花听牌 outs = 9 − 已见该花色数，单街命中率用"outs ÷ 31"估算（翻牌后未知牌 = 36 − 2 − 3 = 31 张）。短牌虽 outs 绝对数字低，但成牌价值高（同花/顺子常是坚果），追逐坚果的隐含赔率极佳。',
+          '短牌中权益（Equity）计算的核心调整是 outs 按 36 张牌重算（每花色 9 张）。同花听牌 outs = 9 − 已见该花色数，单街命中率用"outs ÷ 31"估算（翻牌后未知牌 = 36 − 2 − 3 = 31 张）。短牌虽 outs 绝对数字低，但同花成牌是坚果级（beats 葫芦，仅输四条/同花顺），而顺子只是中等成牌（输给三条及以上的成牌）——追同花的隐含赔率极佳，追顺子要看价格与成牌强度。',
       },
       {
         type: 'key-point',
@@ -236,12 +237,12 @@ export const SHORT_DECK_LEVEL_4_LESSONS: Lesson[] = [
       {
         type: 'formula',
         content:
-          '短牌 outs 与胜率修正：\n\n同花听牌 outs = 9 − 已见该花色数（手持 2 + 牌面 2 → 5）\n单街命中率 = outs ÷ 31（翻牌后未知牌 31 = 36 − 2 − 3）\n\n实例：同花听牌 5 outs → 单街 5/31 ≈ 16%，双街约 30%\n顺子听牌 8 outs → 单街 8/31 ≈ 26%，双街约 46%\n\n2/4 法则按 36 张修正：短牌每 outs 单街约 3.2%（1/31），用"outs × 3"估算单街；双街比例更高（8 outs → 约 46%），建议直接记基准表。\n\n成牌价值：同花（beats 葫芦）/顺子常是坚果 → 追逐的隐含赔率极佳。（概念源自：《Short Deck Poker》outs 与权益）',
+          '短牌 outs 与胜率修正：\n\n同花听牌 outs = 9 − 已见该花色数（手持 2 + 牌面 2 → 5）\n单街命中率 = outs ÷ 31（翻牌后未知牌 31 = 36 − 2 − 3）\n\n实例：同花听牌 5 outs → 单街 5/31 ≈ 16%，双街约 30%\n顺子听牌 8 outs → 单街 8/31 ≈ 26%，双街约 46%\n\n2/4 法则按 36 张修正：短牌每 outs 单街约 3.2%（1/31），用"outs × 3"估算单街；双街比例更高（8 outs → 约 46%），建议直接记基准表。\n\n成牌价值：同花是坚果级（beats 葫芦）；顺子强于两对但输给三条及以上 → 追同花隐含赔率极佳，追顺子仍需看价格与对子密度。（概念源自：《Short Deck Poker》outs 与权益）',
       },
       {
         type: 'text',
         content:
-          '短牌权益计算的实践：虽然短牌听牌胜率绝对数字低于满员桌（outs 少），但成牌价值高——同花/顺子常是坚果级。所以追坚果听牌（同花/顺子）的隐含赔率极佳，跟注与半诈唬都有利。关键是用短牌修正后的 outs，而非满员桌 outs 表。',
+          '短牌权益计算的实践：虽然短牌听牌胜率绝对数字低于满员桌（outs 少），但成牌价值高——同花是坚果级（beats 葫芦）。所以追同花听牌的隐含赔率极佳，跟注与半诈唬都有利；顺子听牌成牌后仅强于两对，输给三条及以上的成牌，不能当坚果追。关键是用短牌修正后的 outs，而非满员桌 outs 表。',
       },
       {
         type: 'example',
@@ -251,7 +252,7 @@ export const SHORT_DECK_LEVEL_4_LESSONS: Lesson[] = [
       {
         type: 'example',
         content:
-          '实例二（坚果追逐）：短牌你持 T♠J♠，翻牌 8♦9♣6♥。你听 7 或 Q 组成顺子（8 个 Outs，7/Q 各 4 张 = 8）。此顺子（7-8-9-T-J 或 9-T-J-Q-K）是短牌强顺，只输给葫芦/同花/三条。双街约 46%，且成顺后接近坚果。跟注与半诈唬都极佳。',
+          '实例二（坚果追逐）：短牌你持 T♠J♠，翻牌 8♦9♣6♥。你听 7 或 Q 组成顺子（8 个 Outs，7/Q 各 4 张 = 8）。此顺子（7-8-9-T-J 或 9-T-J-Q-K）只是中等成牌：短牌顺子 < 三条 < 葫芦 < 同花，只压两对与一对，任何三条及以上的成牌都能反超。双街约 46%，直接胜率不低、可跟注或半诈唬，但成牌后要控制底池、警惕葫芦/同花。',
       },
       {
         type: 'highlight',
@@ -259,21 +260,21 @@ export const SHORT_DECK_LEVEL_4_LESSONS: Lesson[] = [
       },
       {
         type: 'pro-tip',
-        content: '短牌权益速算：同花 5 outs ≈ 16% 单街、30% 双街；顺子 8 outs ≈ 26% 单街、46% 双街。背熟后结合"成牌是坚果"判断追不追。',
+        content: '短牌权益速算：同花 5 outs ≈ 16% 单街、30% 双街；顺子 8 outs ≈ 26% 单街、46% 双街。背熟后结合"成牌是同花坚果，还是只用两对/一对的顺子"判断追不追。',
       },
     ],
     quiz: [
       {
         id: 'l4sd-nuts-equity-q1',
-        question: '短牌同花听牌 outs 的正确计算是：',
+        question: '短牌翻牌圈你持 A♥K♥，牌面 9♥7♥6♣，对手下注半池。关于你同花听牌的 outs 与单街胜率，正确的一项是：',
         options: [
-          '恒为 9',
-          '9 − 已见该花色张数',
-          '13 − 已见该花色张数',
-          '恒为 5',
+          '13 − 4 = 9 个 outs，单街约 19%',
+          '恒为 5 个 outs，单街 5 ÷ 36 ≈ 14%',
+          '9 − 4 = 5 个 outs，单街 5 ÷ 31 ≈ 16%',
+          '9 − 2 = 7 个 outs，单街约 23%',
         ],
-        correctIndex: 1,
-        explanation: '短牌每花色仅 9 张，同花 outs = 9 − 已见该花色张数。',
+        correctIndex: 2,
+        explanation: '短牌每花色 9 张，已见红心 A♥K♥9♥7♥ 共 4 张，同花 outs = 9 − 4 = 5；翻牌后未知牌 31 张（36 − 2 − 3），单街 5/31 ≈ 16%，双街约 30%。',
       },
       {
         id: 'l4sd-nuts-equity-q2',
@@ -284,29 +285,34 @@ export const SHORT_DECK_LEVEL_4_LESSONS: Lesson[] = [
       },
       {
         id: 'l4sd-nuts-equity-q3',
-        question: '短牌顺子听牌（8 outs）双街命中率约为：',
-        options: ['约 26%', '约 46%', '约 30%', '约 55%'],
-        correctIndex: 1,
-        explanation: '短牌顺子 8 outs 双街约 46%（1−(23/31)×(22/30) ≈ 45.6%），远高于单街的 26%（8/31）。',
+        question: '短牌翻牌圈你用 8 outs 的两头顺听牌面对半池下注（需要 25% 胜率）。下列说法正确的是：',
+        options: [
+          '8 outs 双街约 46%、单街约 26%，跟注有直接胜率基础；但成顺后仍输三条及以上的成牌',
+          '8 outs 双街只有约 26%，应直接弃牌',
+          '8 outs 单街约 46%、双街约 26%，只能看一张',
+          '短牌 8 outs 双街约 17%，不如弃牌',
+        ],
+        correctIndex: 0,
+        explanation: '短牌 8 outs 单街 8/31 ≈ 26%，双街 1−(23/31)×(22/30) ≈ 45.6%。半池需要 25%，翻牌圈跟注成立；但短牌顺子 < 三条 < 葫芦 < 同花，成顺不是坚果，需防范对手三条及以上的成牌。',
       },
       {
         id: 'l4sd-nuts-equity-q4',
         question: '短牌同花听牌（5 outs）胜率低但价值高的原因是：',
-        options: [
-          '底池更大',
-          '成同花是坚果级（beats 葫芦），隐含赔率极佳',
-          'outs 更多',
-          '没有原因',
-        ],
-        correctIndex: 1,
+        options: ['底池更大', '没有原因', 'outs 更多', '成同花是坚果级（beats 葫芦），隐含赔率极佳'],
+        correctIndex: 3,
         explanation: '短牌同花 beats 葫芦，成牌后是接近坚果的强牌，隐含赔率极佳。',
       },
       {
         id: 'l4sd-nuts-equity-q5',
-        question: '短牌翻牌后单街命中率的口算基准是：',
-        options: ['outs ÷ 47', 'outs ÷ 31', 'outs ÷ 36', 'outs ÷ 52'],
-        correctIndex: 1,
-        explanation: '短牌翻牌后剩余 31 张（36 − 2 − 3），单街命中率用 outs ÷ 31 粗估。47 是满员桌的。',
+        question: '短牌现金桌，翻牌圈你持同花听牌（5 outs），对手下注半池。你用单街口径快速口算直接胜率，正确做法是：',
+        options: [
+          '5 ÷ 47 ≈ 11%，其余靠隐含赔率',
+          '5 ÷ 36 ≈ 14%，再判断是否跟注',
+          '5 ÷ 52 ≈ 10%，必须弃牌',
+          '5 ÷ 31 ≈ 16%，再结合双街约 30% 与隐含赔率判断',
+        ],
+        correctIndex: 3,
+        explanation: '短牌翻牌后未知牌 31 张（36 − 2 − 3），单街命中率 ≈ outs ÷ 31：5/31 ≈ 16%；看两街则约 30%（1 − 26/31 × 25/30）。47 是满员桌分母，36 没有排除底牌与翻牌。',
       },
     ],
     examples: [
@@ -383,7 +389,7 @@ export const SHORT_DECK_LEVEL_4_LESSONS: Lesson[] = [
           },
           options: [
             { action: 'Check-Fold', isCorrect: false, explanation: 'TJ 在 8-9-6 面有顺子听牌（7/Q 共 8 outs），fold 太弱。', evImpact: '-1.0 ante', evLoss: 1 },
-            { action: 'Check-Raise 半诈唬', isCorrect: true, explanation: '顺子听牌 8 outs 双街约 44%，x/r 半诈唬保护并施压。', evImpact: '+1.2 ante', evLoss: 0 },
+            { action: 'Check-Raise 半诈唬', isCorrect: true, explanation: '顺子听牌 8 outs 双街约 46%（单街约 26%），x/r 半诈唬保护并施压。', evImpact: '+1.2 ante', evLoss: 0 },
             { action: 'All-in', isCorrect: false, explanation: '听牌 All-in 过度，x/r 建立优势即可。', evImpact: '-1.2 ante', evLoss: 1.2 },
           ],
           relatedLessonId: 'l4sd-nuts-equity',
@@ -429,65 +435,55 @@ export const SHORT_DECK_LEVEL_4_LESSONS: Lesson[] = [
     variant: 'short-deck',
     variantContext: { stackDepth: 100 },
     content: [
-      { type: 'heading', content: '短牌阻断牌：强牌密集环境的价值' },
+      { type: 'heading', content: '短牌阻断牌实战：从数组合到做决策' },
       {
         type: 'text',
         content:
-          '阻断牌（Blocker）指你持有的牌减少对手特定组合数。短牌中阻断牌价值被放大：因为同花价值极高（beats 葫芦）且对子密度高，阻断对手的同花/对子组合对诈唬与跟注决策影响更大。持 A♠ 时对手的 A♠X♠ 坚果同花被完全阻断——这在短牌中价值极高。',
+          '把理论 T4〈挡牌效应〉的结论落到牌桌：短牌只有 36 张牌，你手里的两张牌占掉对手组合的比例比满员桌更大，所以同一手牌在短牌里“拿掉了什么”更值得算。实战里不必背结论，按固定动作走：先看自己手里有没有 A♠、有没有对子，再数对手范围里哪些强牌组合被你拿掉了，最后判断这些被拿掉的牌是否正好是对手用来跟注或反诈唬的牌。',
       },
       {
         type: 'key-point',
-        content: '短牌阻断牌铁律：持 A♠ 阻断坚果同花（对手 A♠X♠ 组合为 0）；持对子阻断对手对子。短牌同花/对子价值高，阻断它们对诈唬成功率影响巨大。',
+        content: '实战三步：① 找关键张（A♠、你持有的对子）→ ② 数被削掉的强组合 → ③ 判断对手范围还剩多少能跟注的牌。三张同花面持 A♠ 是最标准的练习场景。',
       },
-      { type: 'heading', content: '阻断牌诈唬的运用' },
+      { type: 'heading', content: '例一：三张黑桃面，AA 该不该抓' },
       {
         type: 'text',
         content:
-          '短牌阻断牌诈唬的运用：(1) 诈唬阻断——持 A♠ 时对手坚果同花 A♠X♠ 为 0，诈唬成功率上升；(2) 翻前 3-bet 选择——持 A 高阻断 AA/AK，被 4Bet 概率下降。短牌因同花/对子价值高，这些阻断效果被放大，诈唬选择要优先带阻断牌的牌。',
+          '牌例：翻牌 K♠9♠6♠，你持 A♦A♣（无黑桃 A）。问题不是“AA 很强”，而是“对手下注范围里还有多少同花”。先看自己的两张牌：既没有 A♠，也没有黑桃，对手的 A♠X♠ 组合全部保留；再看对手范围，同花组合没有被你削掉，下注范围偏强，AA 抓诈唬的价值下降，倾向弃牌。反过来若你持 A♠（例如 A♠6♦），A♠X♠ 组合归零，对手只剩下中小同花，诈唬成功率上升。',
       },
       {
         type: 'example',
         content:
-          '实例：短牌翻牌三张黑桃 K♠9♠6♠，你持 A♦A♣（无黑桃 A）。你不阻断任何同花，对手可能有 A♠X♠ 坚果同花或更小同花。你的 AA 抓诈唬价值下降，倾向弃牌。相反，若你持 A♠（无黑桃成牌），你阻断了坚果同花 A♠X♠ 全部组合，对手"最强牌"被证伪——你的诈唬或跟注成功率上升。',
+          '练习步骤（同一牌面换手牌重做）：牌面 K♠9♠6♠，对手在 BTN 下注。把 A♦A♣ 换成 A♠6♦，各问三个问题：我拿着 A♠ 吗？对手最强的同花组合还剩几个？对手范围内还有多少能跟注的牌？答案分别是“持 A♦A♣：没有，A♠X♠ 完整保留”“持 A♠6♦：拿着，A♠X♠ 为 0”。练习目标不是背“A♠ 好”，而是养成先数组合、再看下注范围的习惯。',
       },
       {
         type: 'example',
         content:
-          '实例二（翻前阻断）：短牌你（BB）面对 BTN 开池，考虑 3-bet 诈唬。持 A♦6♦ 与 7♦6♦ 的区别：A6s 的 A 阻断对手的 AA 与 AK（顶级强牌变少，被 4Bet 概率下降），且被 4Bet 后 A6s 可干净弃牌；76s 不阻断任何强牌，被 4Bet 时更常撞上 QQ+。短牌中对子密度高，A 高阻断价值更明显。',
+          '练习二（翻前 3-bet）：面对 BTN 开池，你（BB）考虑 3-bet 诈唬，比较 A♦6♦ 与 7♦6♦。逐项数：A♦6♦ 的 A 拿掉对手 AA 组合的一半（3 个 → 1 个），也拿掉一部分 AK，被 4-bet 时更少撞上最顶端的 AA/KK；7♦6♦ 不拿掉任何强组合，被 4-bet 更常遇到强牌。A6s 的优势来自阻断与可干净弃牌，不是牌力更强。',
       },
       {
         type: 'highlight',
-        content: '反直觉点：短牌阻断牌是边际工具，不是万能钥匙。持 A♠ 诈唬成功率上升，但不保证成功；用它推翻基础范围分析是滥用。短牌中价值大（同花/对子价值高），但仍是"基础范围对了之后"的锦上添花。',
+        content: '常见误区：把阻断牌当成“万能钥匙”。持 A♠ 只是削掉对手一条强牌组合，并不代表对手没有同花；对手范围里仍有中小同花与暗三条。阻断牌只能在基础范围分析对了之后做微调。',
       },
       {
         type: 'pro-tip',
-        content: '短牌阻断牌速记：三张同花面持 A♠ → 阻断坚果同花，诈唬/跟注加分；持对子 → 阻断对手对子。离桌练习：随机摆三张同花面，数"对手坚果同花"在你持 A♠ 与不持时的差异。',
+        content: '实战练习：每遇到两张以上同花公牌就花 10 秒数“自己手里是否握着该花色关键张”，并在复盘笔记里写下它改变了哪个决策。概念与完整推导回看理论 T4〈挡牌效应〉。',
       },
     ],
     quiz: [
       {
         id: 'l4sd-blocker-bluff-q1',
         question: '短牌中阻断牌的特殊价值源于：',
-        options: [
-          '底池更大',
-          '同花价值极高（beats 葫芦）且对子密度高',
-          '牌发得慢',
-          '没有原因',
-        ],
-        correctIndex: 1,
+        options: ['同花价值极高（beats 葫芦）且对子密度高', '底池更大', '牌发得慢', '没有原因'],
+        correctIndex: 0,
         explanation: '短牌同花价值极高（beats 葫芦）、对子密度高，阻断同花/对子的挡牌效果被放大。',
       },
       {
         id: 'l4sd-blocker-bluff-q2',
-        question: '三张黑桃面持 A♠，对对手坚果同花组合的影响是：',
-        options: [
-          '无影响',
-          '完全阻断（对手 A♠X♠ 为 0），诈唬成功率上升',
-          '增加对手组合',
-          '让对手更强',
-        ],
-        correctIndex: 1,
-        explanation: '持 A♠ 使对手 A♠X♠ 坚果同花组合数为 0，最强的跟注/反加牌被削减，诈唬成功率上升。',
+        question: '短牌三张黑桃面 K♠9♠6♠，你在 BB 持 A♠6♦，对手在 BTN 下注。与持 A♦A♣ 相比，A♠ 这手牌带来的实际变化是：',
+        options: ['对手的组合数没有变化', '对手完全不可能有同花', '你的 A 高张本身已经成同花', 'A♠X♠ 坚果同花组合降为 0，对手范围顶端变薄，抓诈唬/反加更有利'],
+        correctIndex: 3,
+        explanation: '持 A♠ 使对手 A♠X♠ 坚果同花组合为 0，下注范围顶端变薄，抓诈唬或反加成功率上升；但对手仍有中小同花与暗三条等，A 高不等于成牌。持 A♦A♣ 时不阻断同花，应更谨慎。',
       },
       {
         id: 'l4sd-blocker-bluff-q3',
@@ -515,15 +511,15 @@ export const SHORT_DECK_LEVEL_4_LESSONS: Lesson[] = [
       },
       {
         id: 'l4sd-blocker-bluff-q5',
-        question: '三张黑桃面持 A♦A♣（无黑桃 A），面对对手下注的正确倾向是：',
+        question: '短牌翻牌 K♠9♠6♠，你在 BB 持 A♦A♣（无黑桃 A），BTN 下注 2/3 池。按阻断牌逻辑，下列决策顺序最合理的是：',
         options: [
-          '无脑跟注',
-          '谨慎——不阻断同花，对手跟注范围偏强',
-          '加注诈唬',
-          '直接全下',
+          '先看自己有没有 A♠：没有 → 对手 A♠X♠ 组合完整保留 → AA 抓诈唬价值下降，倾向弃牌',
+          'AA 是超对 → 无条件加注全下',
+          '对手范围全是空气 → 无脑跟注三条街',
+          '阻断牌只对诈唬有用，与抓诈唬无关',
         ],
-        correctIndex: 1,
-        explanation: '不持 A♠ 时你不阻断同花，对手可能拿 A♠X♠ 坚果或更小同花，抓诈唬价值下降。',
+        correctIndex: 0,
+        explanation: '持 A♦A♣ 不握 A♠，对手 A♠X♠ 坚果同花组合全部保留，下注范围偏强；AA 只是对子，抓诈唬价值下降。阻断牌同时影响诈唬与跟注：能削掉对手强组合才利于跟注/加注。',
       },
     ],
     examples: [
@@ -629,7 +625,7 @@ export const SHORT_DECK_LEVEL_4_LESSONS: Lesson[] = [
       ],
     },
   },
-  // ===== L4B 进阶思维 · GTO 与博弈论 =====
+  // ===== GTO 与博弈论（短牌 L4 后半） =====
   {
     id: 'l4sd-gto-fundamentals',
     level: 4,
@@ -645,96 +641,86 @@ export const SHORT_DECK_LEVEL_4_LESSONS: Lesson[] = [
     variant: 'short-deck',
     variantContext: { stackDepth: 100 },
     content: [
-      { type: 'heading', content: '短牌 GTO：博弈树与频率的适配' },
+      { type: 'heading', content: '短牌 GTO 实战演练：用两个河牌牌例算频率' },
       {
         type: 'text',
         content:
-          '短牌 GTO（博弈论最优）与标准德州的核心差异在于博弈树结构与成牌分布：对子密度高、同花价值大、听牌常见，导致均衡的下注频率更高、极化更明显、下注尺度可更大。理解这些差异，是应用短牌 GTO 的前提。',
+          '理论 T5〈GTO 适配〉给出了平衡的推导，这一节只做一件事：把公式放进两个具体的河牌场景，自己算一遍，再去做练习。算完你应该能在桌上顺手给出：满池下注应有的诈唬占比、面对半池该守多少、看到对手偏离后该加多少诈唬。',
       },
       {
         type: 'key-point',
-        content: '短牌 GTO 定位是"防弹背心"：保证你不被剥削，但不承诺赚最多。面对漏洞对手，针对性剥削赚更多——代价是打开漏洞。短牌高手在"穿背心"与"换刀"间切换。',
+        content: '实战只记两条：满池下注价值:诈唬 = 2:1（诈唬 1/3），面对满池要守住 50%；半池下注价值:诈唬 = 3:1（诈唬 1/4），面对半池要守住 67%。数字算不准时先算底池赔率，再配诈唬。',
       },
-      { type: 'heading', content: '短牌频率基准的调整' },
+      { type: 'heading', content: '牌例一：河牌底池 100，你下注 100' },
       {
         type: 'formula',
         content:
-          '短牌价值:诈唬比与 MDF（公式不变，输入调整）：\n\n价值:诈唬比 = b/(1+2b)\n满池：1/3 诈唬（2:1）\n半池：1/4 诈唬（3:1）\n\nMDF = 1/(1+b)：半池防 67%、满池防 50%\n\n短牌调整点：\n1. 成牌价值高（同花/顺子）→ 价值下注可更大尺度\n2. 听牌常见 → 诈唬密度可略高（用强听牌半诈唬）\n3. 对子密度高 → 防守范围含更多对子，MDF 可支撑更高\n\n概念源自：《Short Deck Poker》GTO 频率与 6+ 结构',
+          '演练（满池下注 100 进 100）：\n\n对手跟注需要权益 = 100 ÷ (100 + 100 + 100) ≈ 33.3%\n让对手对跟注与弃牌无差别 → 下注范围中诈唬占 1/3、价值占 2/3（价值:诈唬 = 2:1）\n\n同一底池改为下注 50（半池）：\n对手跟注需要权益 = 50 ÷ (100 + 50 + 50) = 25%\n下注范围内价值:诈唬 = 3:1（诈唬占 1/4）\n\n反过来看防守：\n面对半池 MDF = 100 ÷ (100 + 50) ≈ 67%\n面对满池 MDF = 100 ÷ (100 + 100) = 50%\n\n（完整推导见理论 T5〈GTO 适配〉：v:b 比例中诈唬占 b/(1+2b)，MDF = 1/(1+b)。）',
       },
       {
         type: 'text',
         content:
-          '短牌 GTO 的实践：因为同花/顺子成牌价值高、听牌常见，短牌的下注范围更极化（强成牌 + 半诈唬听牌），且下注尺度可以更大（大注榨取成牌价值）。但频率平衡仍是核心——诈唬与价值的比例、防守的 MDF 都要合理，否则被对手反制。',
+          '演练步骤：在练习里遇到河牌下注，先写三行——底池多少、下注多少、对手跟注拿到的底池赔率；再写一行你下注范围里价值牌与诈唬牌各多少；最后检查诈唬占比是否等于对手跟注所需的赔率。重复两三次之后，比例会成为直觉。',
       },
       {
         type: 'example',
         content:
-          '实例：短牌河牌满池下注，均衡价值:诈唬比 2:1。你持同花（价值）与顺子听牌未中（诈唬）混合下注。若你只用同花下注（诈唬 0%），对手对你的满池全弃即可剥削你；若诈唬过半，对手全跟剥削你。均衡比例让对手左右为难。',
+          '练习实例（牌例一续）：河牌你持同花（价值牌，能被更差的同花/三条跟注）与未中的顺子听牌（天然诈唬牌）。若只拿同花下满池，对手可以弃掉所有抓诈牌，价值下注得不到支付；若拿所有未中听牌都下注，对手随手跟注就赚。按 2:1 配：每 2 手价值牌配 1 手诈唬牌。',
       },
       {
         type: 'example',
         content:
-          '实例二（最小必要偏离）：你观察到短牌对手河牌面对大注只跟注 25%（均衡约 50%）。据此你可整体上调河牌超池诈唬频率——但幅度以"他若修正到 40% 你仍不亏"为限。这就是"以 GTO 为基线、按可观测偏差做有纪律的偏离"。',
+          '练习二（对手只跟 25%）：河牌底池 100，你下注 100。对手理论上至少跟注 50% 才不让你随便诈唬；若他只跟 25%，你的诈唬有四分之三的时候直接拿下底池。训练动作：写出一个反制——提高诈唬比例（在原本 2:1 的范围里混入更多未中听牌），并设纪律上限：若对手把跟注率修正到 40%，你的下注组合仍然不亏，才继续加码。',
       },
       {
         type: 'highlight',
-        content: '反直觉点：短牌 GTO 不是"打得紧"，而是"让一切保持在对手无法反制的比例上"。短牌 GTO 充满高频下注、超池全下与半诈唬——只是因为成牌价值高、听牌常见，均衡频率看起来更"激进"。',
+        content: '实战提醒：短牌 GTO 不是“打得紧”的借口。对子密度高、同花成牌强，均衡里高频下注与半诈唬很常见；但频率只在具体底池赔率下成立，不能脱离尺度背数字。',
       },
       {
         type: 'pro-tip',
-        content: '短牌 GTO 学习路径：先用求解器理解均衡"形状"，再用节点锁定研究"对手常见漏洞的收割方案"，最后实战验证。基线给你不败之地，偏离给你利润空间。',
+        content: '练习路径：选一个短牌河牌节点，在求解器里只看三件事——下注尺度、下注范围里的价值:诈唬、过牌范围；然后关掉求解器，用 3 个自己的牌例重算一遍。完整概念与推导见理论 T5〈GTO 适配〉。',
       },
     ],
     quiz: [
       {
         id: 'l4sd-gto-fundamentals-q1',
         question: '短牌 GTO 与标准德州的核心差异是：',
-        options: [
-          '短牌更紧',
-          '成牌价值高、听牌常见，下注范围更极化、尺度可更大',
-          '完全相同',
-          '短牌无 GTO',
-        ],
-        correctIndex: 1,
+        options: ['短牌更紧', '完全相同', '成牌价值高、听牌常见，下注范围更极化、尺度可更大', '短牌无 GTO'],
+        correctIndex: 2,
         explanation: '短牌同花/顺子价值高、听牌常见，下注范围更极化、尺度可更大，频率基准调整。',
       },
       {
         id: 'l4sd-gto-fundamentals-q2',
-        question: '短牌河牌满池下注的均衡价值:诈唬比约为：',
-        options: ['1:1', '2:1', '3:1', '4:1'],
-        correctIndex: 1,
-        explanation: '诈唬占比 b/(1+2b) = 1/3，价值:诈唬 = 2:1。',
+        question: '短牌河牌底池 100，你计划下注 100（满池）。按均衡，你的下注范围中价值牌与诈唬牌应如何配比，才能让对手抓诈时无差别？',
+        options: ['价值:诈唬 = 1:1', '价值:诈唬 = 3:1（诈唬占 1/4）', '全部价值牌下注，不诈唬', '价值:诈唬 = 2:1（诈唬占 1/3）'],
+        correctIndex: 3,
+        explanation: '满池下注给对手 100÷300 ≈ 33.3% 的跟注权益；你下注范围中诈唬占 1/3、价值占 2/3（价值:诈唬 = 2:1）时对手抓诈无差别。半池才是 3:1（诈唬占 1/4）。',
       },
       {
         id: 'l4sd-gto-fundamentals-q3',
-        question: '面对半池下注，MDF（最小防御频率）约为：',
-        options: ['50%', '67%', '75%', '33%'],
+        question: '短牌河牌底池 100，对手下注 50（半池），你计划只用 40% 的范围继续防守。按 GTO，正确的调整是：',
+        options: ['范围合理：40% 正好是防守所需', '范围过窄：至少要用约 67% 的范围继续，否则对手任意诈唬自动盈利', '范围过宽：应把继续范围压缩到 33% 左右', '与 MDF 无关，只看自己这手牌的牌力'],
         correctIndex: 1,
-        explanation: 'MDF = 1/(1+0.5) = 2/3 ≈ 67%。',
+        explanation: 'MDF = 1/(1+0.5) = 2/3 ≈ 67%。只防守 40% 意味着弃牌 60%，远高于半池诈唬保本的 33.3%，对手任意两张牌诈唬都自动盈利；应把继续范围扩到约 67%。',
       },
       {
         id: 'l4sd-gto-fundamentals-q4',
-        question: '你观察到短牌对手河牌面对大注只跟注 25%（均衡 50%），正确反制是：',
+        question: '短牌河牌底池 100，你常下满池。观察对手面对大注只跟注 25%（均衡 50%）。按最小必要偏离纪律，你的正确处理是：',
         options: [
-          '无脑加诈唬',
-          '上调诈唬频率，但以"对手修正到 40% 你仍不亏"为限',
-          '减少下注',
-          '完全停手',
+          '假装没看见，坚持 2:1 的均衡比例',
+          '立刻把每手空气都下注——对手水平低，不需要纪律',
+          '减少下注，只在有同花时下注',
+          '上调满池诈唬比例，但以“对手把跟注修正到 40% 时你仍不亏”为上限',
         ],
-        correctIndex: 1,
-        explanation: '对手弃牌过多，上调诈唬频率，但幅度有纪律上限，保留回基线空间。',
+        correctIndex: 3,
+        explanation: '对手跟注不足、弃牌过多，你可以增收诈唬；但偏离幅度以对手修正后你仍不亏为限（例如跟注率回到 40% 时仍能盈利）。若把诈唬加到过半，对手全跟即可剥削你；均衡时让对手抓诈与弃牌无差别。',
       },
       {
         id: 'l4sd-gto-fundamentals-q5',
-        question: '"短牌 GTO 不是打得紧"的含义是：',
-        options: [
-          'GTO 就是紧',
-          '均衡包含高频下注与半诈唬，只是让一切保持对手无法反制的比例',
-          'GTO 就是松',
-          'GTO 无意义',
-        ],
-        correctIndex: 1,
-        explanation: '短牌 GTO 充满高频下注、超池与半诈唬，关键是比例平衡，不是"打得紧"。',
+        question: '短牌转牌湿润面，有人说“短牌 GTO 就是打得紧”。下列理解正确的是：',
+        options: ['GTO 就是翻前紧、翻后不诈唬', 'GTO 就是松，下注越多越好', '均衡包含高频下注与半诈唬，只是价值与诈唬保持对手无法反制的比例', '短牌听牌少，诈唬应比标准德州更少'],
+        correctIndex: 2,
+        explanation: '短牌对子密度高、同花成牌强、听牌不少，均衡下注范围更极化、尺度可更大；但本质仍是比例平衡，不是“打得紧”，也不是“随便松”。',
       },
     ],
     examples: [
@@ -755,7 +741,7 @@ export const SHORT_DECK_LEVEL_4_LESSONS: Lesson[] = [
           reasoning: [
             'T9s 短牌可玩性好（成同花/顺子），是均衡防守范围成员',
             '面对 BTN 宽开池，跟注 EV 为正',
-            'BB 有翻后位置，可便宜实现权益',
+            'BB 翻后无位置，因此更依赖 T9s 这类可玩性高的同花连牌，而非被支配的高张',
           ],
         },
         commonMistake: {
@@ -783,9 +769,9 @@ export const SHORT_DECK_LEVEL_4_LESSONS: Lesson[] = [
             gameContext: { gameType: 'cash', tableDescription: '短牌现金桌' },
           },
           options: [
-            { action: 'Fold', isCorrect: false, explanation: '99 短牌价值高，fold 太紧。', evImpact: '-1.0 ante', evLoss: 1 },
-            { action: 'Call', isCorrect: true, explanation: '99 小对子短牌 set mining 价值上升，均衡防守。', evImpact: '+1.0 ante', evLoss: 0 },
-            { action: '3-bet', isCorrect: false, explanation: '99 偏投机，跟注 set mining 更优，3-bet 可偶尔混合。', evImpact: '+0.3 ante', evLoss: 0.3 },
+            { action: 'Fold', isCorrect: false, explanation: '99 是小对子里较强的一手，对 BTN 均衡开池直接弃牌太紧。', evImpact: '-1.0 ante', evLoss: 1 },
+            { action: 'Call', isCorrect: true, explanation: '均衡防守：99 以最低成本跟注实现权益，但别把 17.1% 的命中率当成加钱理由——三条会被葫芦/同花（以及更大的三条）反超，实现价值下降，刻意 set mining 要收紧。', evImpact: '+1.0 ante', evLoss: 0 },
+            { action: '3-bet', isCorrect: false, explanation: '99 可少量 3-bet 混合，但面对 BTN 均衡开池以跟注为主；无位置加注需更强阻断与弃牌率支撑。', evImpact: '+0.3 ante', evLoss: 0.3 },
           ],
           relatedLessonId: 'l4sd-gto-fundamentals',
         },
@@ -893,25 +879,15 @@ export const SHORT_DECK_LEVEL_4_LESSONS: Lesson[] = [
       {
         id: 'l4sd-solver-readout-q1',
         question: '短牌 Solver 输出的常见特征是：',
-        options: [
-          '范围线性不极化',
-          '下注范围极化、尺度偏大、半诈唬频率高',
-          '尺度总是小注',
-          '从无半诈唬',
-        ],
-        correctIndex: 1,
+        options: ['下注范围极化、尺度偏大、半诈唬频率高', '范围线性不极化', '尺度总是小注', '从无半诈唬'],
+        correctIndex: 0,
         explanation: '短牌 Solver 输出范围极化、尺度偏大、半诈唬频率高，因成牌价值高、听牌常见。',
       },
       {
         id: 'l4sd-solver-readout-q2',
         question: '解读短牌 Solver 的核心是：',
-        options: [
-          '背每个频率',
-          '理解"为什么"（尺度/范围/街间逻辑）',
-          '只抄尺度',
-          '忽略频率',
-        ],
-        correctIndex: 1,
+        options: ['背每个频率', '忽略频率', '只抄尺度', '理解"为什么"（尺度/范围/街间逻辑）'],
+        correctIndex: 3,
         explanation: '背频率会忘记，理解结构（为什么用这个尺度/这手进下注范围）才能迁移到不同牌面。',
       },
       {
@@ -929,25 +905,15 @@ export const SHORT_DECK_LEVEL_4_LESSONS: Lesson[] = [
       {
         id: 'l4sd-solver-readout-q4',
         question: '短牌 Solver 在转牌完成对手听牌时，开火频率会：',
-        options: [
-          '上调',
-          '下调（牌面易手）',
-          '不变',
-          '消失',
-        ],
-        correctIndex: 1,
+        options: ['下调（牌面易手）', '上调', '不变', '消失'],
+        correctIndex: 0,
         explanation: '转牌完成对手听牌时（牌面易手），对手范围里能击败你的组合变多，Solver 下调开火频率。',
       },
       {
         id: 'l4sd-solver-readout-q5',
         question: '把 Solver 输出转化为实战的正确方式是：',
-        options: [
-          '照抄每个频率',
-          '提炼可复用原则（如湿润面大注保护）并实战验证',
-          '忽略 Solver',
-          '只看赢多少',
-        ],
-        correctIndex: 1,
+        options: ['照抄每个频率', '忽略 Solver', '提炼可复用原则（如湿润面大注保护）并实战验证', '只看赢多少'],
+        correctIndex: 2,
         explanation: '从 Solver 提炼"湿润面大注保护、听牌半诈唬、中等牌过牌"等原则并实战验证，是正确转化。',
       },
     ],

@@ -14,15 +14,15 @@
     ],
     "t2sd-implied": [
       "Short-Deck Implied Odds: The Polarization of Made-Hand Value",
-      "Implied odds ask \"how much more can I win in the future after calling now\". Short-deck implied odds are polarized: on one hand, flushes (beating full houses) and straights are super-strong once made, with excellent implied odds; on the other, sets (trips) have worse implied odds because their hand rank is below full houses and flushes. Understanding this polarization is the core of short-deck implied-odds decisions.",
-      "Short-deck implied-odds rule: chasing flushes/straights → excellent implied odds (nut-tier when made); chasing sets → worse implied odds (trips lose to full houses/flushes).",
+      "Implied odds ask \"how much more can I win in the future after calling now\". Short-deck implied odds are polarized: on one hand, a flush (beats full houses) is nut-tier and a straight beats two pair but loses to trips and above — both are strong made hands with good implied odds; on the other, sets (trips) have worse implied odds because their hand rank is below full houses and flushes. Understanding this polarization is the core of short-deck implied-odds decisions.",
+      "Short-deck implied-odds rule: chasing a flush → excellent implied odds (nut-tier when made); chasing a straight → beats two pair but loses to trips and above, good implied odds that depend on price and pair density; chasing trips (a set) → can still be beaten once made, worse implied odds.",
       "Set-Mining Threshold: Why Short Deck Demands More",
       "Short-deck set-mining threshold derivation:\n\nProbability of flopping trips with a pocket pair:\nEach rank has 4 cards; you hold 2, leaving 2 in the deck; at least 1 of your rank appears among the 3 flop cards\n= 1 − C(32,3)/C(34,3) ≈ 1 − 4960/5984 ≈ 17.1%\n(full ring ≈ 12%; same convention as full ring: 34 unseen cards = 36 − your 2 hole cards)\n\nBut short-deck trips drop in value: trips < full house < flush\n\nSo although the hit rate is higher (17.1% vs 12%), the required payoff ratio is higher:\nShort-deck set mining needs a ≥ 15-20× call-amount recovery threshold\n(full ring ≈ 10-12×)\n\nLogic: after making trips you lose to full houses/flushes more often, discounting implied odds, requiring a bigger multiple to compensate. (Concept from: Short Deck Poker set mining and 6+ math)",
-      "Why are the implied odds of chasing flushes/straights good in short deck? Because once made they're nuts or near-nuts: a flush beats full houses, a straight only loses to trips/full houses/flushes. When the opponent's range contains big pairs or strong hands, making your flush/straight extracts lots of chips. Chasing sets is the opposite — after making trips you can still lose to full houses/flushes, and opponents fold easily too (they know trips aren't the nuts).",
-      "Example: Short deck, you hold 7♥8♥ on a 9♦T♣K♠ flop (open-ended straight draw, 8 outs: 6 and J). The opponent bets half pot; you call 5 ante to see the turn. Your implied odds: if 6 or J makes your straight (6-7-8-9-T or 7-8-9-T-J), it's a strong short-deck straight that can beat the opponent's two pair or anything below trips. If his range has pairs/strong hands, you can win 10+ more ante when you get there. The call's implied odds are excellent.",
+      "Why are the implied odds of chasing flushes/straights good in short deck? Because once made they're strong hands: a flush beats full houses (nut-tier), a straight beats two pair but loses to trips/full houses/flushes. When the opponent's range contains big pairs or strong hands, making your flush/straight extracts lots of chips. Chasing sets is the opposite — after making trips you can still lose to full houses/flushes, and opponents fold easily too (they know trips aren't the nuts).",
+      "Example: Short deck, you hold 7♥8♥ on a 9♦T♣K♠ flop (open-ended straight draw, 8 outs: 6 and J). The opponent bets half pot; you call 5 ante to see the turn. Your implied odds: if 6 or J makes your straight (6-7-8-9-T or 7-8-9-T-J), it's a strong short-deck straight that beats the opponent's two pair and below, but loses to trips/full houses/flushes. If his range has pairs/strong hands, you can win 10+ more ante when you get there. The call's implied odds are excellent.",
       "Example 2 (set mining comparison): Short deck, you hold 6♠6♦ and call 2 ante preflop. Flop 6♣9♥K♦ — you make trips. It looks like a huge advantage, but in short deck trips lose to full houses (opponent's 99/K9) and flushes. And combos like 99/K9 are more common in short-deck ranges (higher pair density). So even making trips, you must watch for outdraws — exactly why short-deck set implied odds are poor.",
       "Counterintuitive point: \"making trips\" in short deck is nowhere near as happy as in full ring. Full-ring trips are hidden nuts; short-deck trips only beat straights and lose to full houses and flushes. On wet boards the opponent's stronger made hands can outdraw you at any time, heavily discounting trips' implied odds.",
-      "Short-deck implied-odds quick memory: chasing flushes/straights → nut-tier when made, chase freely; chasing sets → needs a higher threshold (15-20× the call), and stay alert for full houses/flushes after hitting. Always ask first \"is what I make the nuts\"."
+      "Short-deck implied-odds quick memory: chasing a flush → nut-tier when made, chase with confidence; chasing a straight → beats two pair but loses to trips and above, watch the price and implied odds; chasing trips → needs a higher threshold (15-20× the call), and watch out for full houses/flushes after hitting. Always ask first \"is what I make the nuts\"."
     ],
     "t2sd-reverse": [
       "Reverse Implied Odds: Short Deck's Hidden Trap",
@@ -41,9 +41,9 @@
       "question": "What betting structure does short deck usually use?",
       "options": [
         "Standard SB/BB blinds",
-        "An ante structure, with the BTN posting an extra ante",
+        "Only a BB blind",
         "No forced bets",
-        "Only a BB blind"
+        "An ante structure, with the BTN posting an extra ante"
       ],
       "explanation": "Short deck usually uses an ante structure: everyone posts the same ante and the BTN posts an extra ante — no traditional SB/BB."
     },
@@ -60,8 +60,8 @@
     "t2sd-potodds-q3": {
       "question": "A short-deck flush draw (5 outs) hits about ___ on one street:",
       "options": [
-        "About 19%",
         "About 16%",
+        "About 19%",
         "About 26%",
         "About 10%"
       ],
@@ -71,8 +71,8 @@
       "question": "When short-deck pots are big and odds cheap, the correct basis for a call decision is:",
       "options": [
         "Call mindlessly because odds are cheap",
-        "Judge with short-deck-corrected equity, combined with high made-hand value",
         "Always fold",
+        "Judge with short-deck-corrected equity, combined with high made-hand value",
         "Only look at pot size"
       ],
       "explanation": "Short-deck calls must correct equity on 36 cards and rely on the high value of flushes/straights when made. Cheap odds don't mean free."
@@ -81,9 +81,9 @@
       "question": "A short-deck straight draw (8 outs) hits about ___ on two streets:",
       "options": [
         "About 26%",
-        "About 46%",
+        "About 55%",
         "About 30%",
-        "About 55%"
+        "About 46%"
       ],
       "explanation": "Short-deck 8-outs straight hits 1 − (23/31)×(22/30) ≈ 46% on two streets, far above the single-street 26%."
     },
@@ -91,19 +91,19 @@
       "question": "The polarization of short-deck implied odds is shown by:",
       "options": [
         "All draws have poor implied odds",
-        "Chasing flushes/straights has excellent implied odds; chasing sets has worse implied odds",
         "All draws have good implied odds",
+        "Chasing flushes has excellent implied odds; chasing straights beats two pair but loses to trips and above; chasing sets has worse implied odds",
         "No difference"
       ],
-      "explanation": "Short-deck flushes/straights are nut-tier when made (good implied odds); trips lose to full houses/flushes (poor implied odds)."
+      "explanation": "Short-deck flushes are nut-tier when made and straights are strong made hands beating two pair but losing to trips and above (good implied odds); trips lose to full houses/flushes (poor implied odds)."
     },
     "t2sd-implied-q2": {
       "question": "Short-deck set mining needs a higher threshold than full ring because:",
       "options": [
         "Trips are harder to make in short deck",
-        "Short-deck trips rank below full houses/flushes, discounting implied odds",
+        "No reason",
         "Short-deck pots are smaller",
-        "No reason"
+        "Short-deck trips rank below full houses/flushes, discounting implied odds"
       ],
       "explanation": "Short-deck trips lose to full houses and flushes, reducing made-hand value and requiring a higher payoff ratio — hence the higher threshold."
     },
@@ -120,8 +120,8 @@
     "t2sd-implied-q4": {
       "question": "\"Making trips in short deck isn't as happy as full ring\" because:",
       "options": [
-        "Trips are weaker hands",
         "Trips lose to full houses and flushes, and high pair density makes outdraws more common",
+        "Trips are weaker hands",
         "Trips can't win money",
         "No reason"
       ],
@@ -131,8 +131,8 @@
       "question": "When chasing a short-deck flush draw, the core of judging call value is:",
       "options": [
         "Only look at current odds",
-        "Once made, a flush is nut-tier (beats full houses) with excellent implied odds",
         "Too few flush outs to be worth it",
+        "Once made, a flush is nut-tier (beats full houses) with excellent implied odds",
         "Always fold"
       ],
       "explanation": "Short-deck flushes beat full houses and are near-nuts when made, with excellent implied odds — few outs but high made value."
@@ -150,8 +150,8 @@
     "t2sd-reverse-q2": {
       "question": "Why is RIO amplified in short deck?",
       "options": [
-        "Pots are smaller",
         "The ranking reshuffle (flush>full house, trips>straight) and high pair density let marginal made hands be dominated more easily",
+        "Pots are smaller",
         "Cards are dealt slowly",
         "No reason"
       ],
@@ -161,8 +161,8 @@
       "question": "Holding top pair on a wet board (K♣9♦8♥), the correct play is:",
       "options": [
         "Slow-play all the way",
-        "Pot control or stay alert — avoid losing big pots to straights/two pair on later streets",
         "Shove",
+        "Pot control or stay alert — avoid losing big pots to straights/two pair on later streets",
         "Fold immediately"
       ],
       "explanation": "Top pair on a wet board has high RIO — pot control or cautious calling, avoiding slow-play and outdraws on later streets."
@@ -171,9 +171,9 @@
       "question": "The main risk of slow-playing strong hands (like trips of Aces) in short deck is:",
       "options": [
         "No risk",
-        "Handing the opponent a free flush/straight draw; short-deck draw density makes outdraws easy",
+        "Slow-playing makes more money",
         "Strong hands should fold",
-        "Slow-playing makes more money"
+        "Handing the opponent a free flush/straight draw; short-deck draw density makes outdraws easy"
       ],
       "explanation": "Short-deck draw density is high; slow-playing strong hands hands the opponent free draws, and the turn/river can outdraw you with flushes/full houses."
     },
