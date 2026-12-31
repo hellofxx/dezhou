@@ -67,12 +67,12 @@ describe('C4 数值题复算：SPR / 底池 / 隐含赔率', () => {
     expect(answerText('level7', 'l7-deepstack', 'l7-deep-q8')).toBe('约 $12,000');
   });
 
-  it('L7 Straddle 底池：0.5 + 1 + 5 + 5 = 11.5BB；SPR 50 ÷ 11.5 ≈ 4.3', () => {
+  it('L7 Straddle 底池：0.5 + 1 + 5 + 5 = 11.5BB；有效筹码仍 100BB，SPR 100 ÷ 11.5 ≈ 8.7', () => {
     const pot = 0.5 + 1 + 5 + 5;
     expect(pot).toBe(11.5);
-    expect(round(50 / pot)).toBe(4.3);
+    expect(round(100 / pot)).toBe(8.7);
     expect(answerText('level7', 'l7-straddle', 'l7-straddle-q6')).toBe('11.5BB');
-    expect(answerText('level7', 'l7-straddle', 'l7-straddle-q7')).toBe('约 4.3');
+    expect(answerText('level7', 'l7-straddle', 'l7-straddle-q7')).toBe('约 8.7');
   });
 
   it('L7 Rake 差异：(10 − 5) BB/100 × 10 = 50BB / 1000 手', () => {
@@ -80,9 +80,17 @@ describe('C4 数值题复算：SPR / 底池 / 隐含赔率', () => {
     expect(answerText('level7', 'l7-rake', 'l7-rake-q6')).toBe('50BB');
   });
 
-  it('本土 Limp 局 SPR：20 ÷ 5 = 4（落在 3-5 区间）', () => {
+  it('本土 Limp 局 SPR：20 ÷ 5 = 4 是浅筹特例；100BB 无前注常见 18-40', () => {
     expect(20 / 5).toBe(4);
+    expect(100 / 3.5).toBeGreaterThan(28);
+    expect(100 / 2.5).toBe(40);
+    expect(100 / 5.5).toBeGreaterThan(18);
     expect(answerText('local', 'local-limp-intro', 'local-limp-intro-q8')).toBe('4');
+    expect(getQuestion('local', 'local-limp-intro', 'local-limp-intro-q8').explanation).not.toContain('3-5 区间');
+    expect(answerText('local', 'local-limp-intro', 'local-limp-intro-q4')).toBe(
+      '约 18-40（100BB 无前注，小底池）',
+    );
+    expect(getQuestion('local', 'local-limp-intro', 'local-limp-intro-q4').explanation).toContain('28-40');
   });
 
   it('本土两人 Limp 底池：0.5 + 1 + 1 + 1 = 3.5BB', () => {
@@ -108,12 +116,18 @@ describe('C4 数值题复算：SPR / 底池 / 隐含赔率', () => {
     expect(answerText('local', 'local-ante', 'local-ante-q5')).toBe('4.5BB');
   });
 
-  it('本土深筹隐含赔率：EV = 0.12 × 500 − 0.88 × 8 ≈ +53BB', () => {
-    const ev = 0.12 * 500 - 0.88 * 8;
-    expect(round(ev)).toBe(53);
-    expect(answerText('local', 'local-deep-implied-odds', 'local-deep-implied-q5')).toBe('约 +53BB');
+  it('本土深筹隐含赔率：EV = 0.12 × 120 − 0.88 × 8 ≈ +7.4BB', () => {
+    const ev = 0.12 * 120 - 0.88 * 8;
+    expect(round(ev)).toBe(7.4);
+    expect(answerText('local', 'local-deep-implied-odds', 'local-deep-implied-q5')).toBe('约 +7.4BB');
     expect(getQuestion('local', 'local-deep-implied-odds', 'local-deep-implied-q5').explanation)
-      .toContain('0.12 × 500 − 0.88 × 8 = 60 − 7.04');
+      .toContain('0.12 × 120 − 0.88 × 8 = 14.4 − 7.04');
+  });
+
+  it('本土深筹隐含赔率：现实可赢 100-150BB ÷ 3BB ≈ 33:1-50:1', () => {
+    expect(round(100 / 3)).toBe(33.3);
+    expect(150 / 3).toBe(50);
+    expect(answerText('local', 'local-deep-implied-odds', 'local-deep-implied-q1')).toBe('约 33:1-50:1');
   });
 
   it('本土深筹保本赢额：(0.88 ÷ 0.12) × 8 ≈ 58.7BB → 约 59BB', () => {
@@ -130,9 +144,8 @@ describe('C4 数值题复算：SPR / 底池 / 隐含赔率', () => {
 });
 
 describe('C4 数值题复算：EV / Alpha / 剥削幅度', () => {
-  it('L8 安全偏离：30% × (1 − 0.2) = 24 个百分点', () => {
-    expect(round(0.3 * (1 - 0.2), 2) * 100).toBe(24);
-    expect(answerText('level8', 'l8-pool-tendencies', 'l8-pool-q6')).toBe('24 个百分点');
+  it('L8 Pool 剥削方向：针对弃牌过多的调整是提高诈唬与 C-Bet 频率（尤其增加无牌 C-Bet），不是提高弃牌率', () => {
+    expect(answerText('level8', 'l8-pool-tendencies', 'l8-pool-q6')).toBe('提高诈唬与 C-Bet 频率，尤其增加无牌 C-Bet');
   });
 
   it('L8 Pool 偏差：65% − 45% = +20 个百分点', () => {
@@ -140,17 +153,17 @@ describe('C4 数值题复算：EV / Alpha / 剥削幅度', () => {
     expect(answerText('level8', 'l8-population-analysis', 'l8-pop-q6')).toBe('+20 个百分点');
   });
 
-  it('L8 安全偏离：25% × (1 − 0.4) = 15 个百分点', () => {
-    expect(round(0.25 * (1 - 0.4), 2) * 100).toBe(15);
+  it('L8 剥削方向：对手 C-Bet 80% 过频时降低弃牌率、用更宽范围继续（跟注/加注），不是收缩价值范围', () => {
     expect(answerText('level8', 'l8-exploitative-adjustments', 'l8-exploit-q6')).toBe(
-      '约 15 个百分点',
+      '降低弃牌率，用更宽的范围继续（跟注/加注），并可用强牌过牌加注反制',
     );
   });
 
-  it('本土 GTO/剥削偏离：30% × (1 − 0.4) = 18 个百分点', () => {
-    expect(round(0.3 * (1 - 0.4), 2) * 100).toBe(18);
+  it('本土 GTO/剥削偏离：调整概率 20%→60% 时 30% × 0.8 = 24 降到 30% × 0.4 = 12 个百分点', () => {
+    expect(round(0.3 * (1 - 0.2), 2) * 100).toBe(24);
+    expect(round(0.3 * (1 - 0.6), 2) * 100).toBe(12);
     expect(answerText('local', 'local-gto-vs-exploit', 'local-gto-vs-exploit-q8')).toBe(
-      '约 18 个百分点',
+      '从约 24 降到约 12 个百分点',
     );
   });
 
@@ -163,13 +176,15 @@ describe('C4 数值题复算：EV / Alpha / 剥削幅度', () => {
     );
   });
 
-  it('Maniac 5-Bet 跟注 EV：0.75 × 113.5 − 0.25 × 69 ≈ +68BB', () => {
-    const potAtDecision = 1.5 + 3 + 12 + 28 + 69;
-    expect(potAtDecision).toBe(113.5);
-    const ev = 0.75 * potAtDecision - 0.25 * 69;
-    expect(ev).toBeGreaterThan(67.8);
-    expect(ev).toBeLessThan(68.1);
-    expect(answerText('local', 'local-exploit-maniac', 'local-exploit-man-q5')).toBe('约 +68BB');
+  it('Maniac 5-Bet 跟注 EV：底池 1.5 + 100 + 28 = 129.5，需再跟 72；0.75 × 129.5 − 0.25 × 72 ≈ +79.1BB', () => {
+    const potAtDecision = 0.5 + 1 + 100 + 28;
+    expect(potAtDecision).toBe(129.5);
+    expect(100 - 28).toBe(72);
+    const ev = 0.75 * potAtDecision - 0.25 * 72;
+    expect(round(ev)).toBe(79.1);
+    expect(ev).toBeGreaterThan(79.0);
+    expect(ev).toBeLessThan(79.3);
+    expect(answerText('local', 'local-exploit-maniac', 'local-exploit-man-q5')).toBe('约 +79.1BB');
   });
 
   it('Nit 偷盲 C-Bet EV：0.7 × 5.5 − 0.3 × 2 = +3.25BB', () => {
@@ -184,13 +199,19 @@ describe('C4 数值题复算：EV / Alpha / 剥削幅度', () => {
     );
   });
 
-  it('止损与手数：NL50 单日 5 × $50 = $250；3 × 500 = 1500 手', () => {
+  it('止损与时长：NL50 单日 5 × $50 = $250；90 + 120 = 210 分钟 ≈ 3.5 小时', () => {
     expect(5 * 50).toBe(250);
-    expect(3 * 500).toBe(1500);
+    expect(90 + 120).toBe(210);
+    expect(210 / 60).toBe(3.5);
     expect(answerText('local', 'local-mental-stop-loss', 'local-mental-stop-loss-q5')).toBe('$250');
     expect(answerText('local', 'local-mental-session-management', 'local-mental-session-q5')).toBe(
-      '1500 手',
+      '约 3.5 小时',
     );
+    expect(answerText('local', 'local-mental-session-management', 'local-mental-session-q2')).toBe(
+      '约 90-120 分钟',
+    );
+    expect(getQuestion('local', 'local-mental-stop-loss', 'local-mental-stop-loss-q1').explanation)
+      .toContain('休息 30 分钟');
   });
 });
 
@@ -205,10 +226,10 @@ describe('C4 数值题复算：多人底池乘法效应 / outs / 赔率', () => 
     expect(answerText('level7', 'l7-multiway', 'l7-multi-q7')).toBe('约 25%');
   });
 
-  it('本土 4 人底池 0.4³ = 6.4%；若有 4 个对手则 0.4⁴ ≈ 2.6%', () => {
-    expect(round(0.4 ** 3 * 100, 1)).toBe(6.4);
-    expect(round(0.4 ** 4 * 100, 1)).toBe(2.6);
-    expect(answerText('local', 'local-limp-multiway', 'local-limp-multiway-q8')).toBe('约 6.4%');
+  it('本土 5 人底池空气牌 C-Bet 成功率约 25%，频率降到 30-40%', () => {
+    expect(answerText('local', 'local-limp-multiway', 'local-limp-multiway-q2')).toBe('约 25%');
+    expect(getQuestion('local', 'local-limp-multiway', 'local-limp-multiway-q2').explanation)
+      .toContain('30-40%');
   });
 
   it('15 outs 单街 = 15 ÷ 47 ≈ 32%；两条街 ≈ 54%', () => {

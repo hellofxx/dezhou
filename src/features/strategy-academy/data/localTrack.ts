@@ -5,11 +5,12 @@ import type { LearningTrack } from '../types';
  *
  * 针对国内常见 Limp 局 / Straddle / 深筹 / 跟注站 等本土场景的实战策略学习路径。
  * 共 6 个模块（含模块 4.5 对手画像 Drill）、17 节课，预计 8-10 小时。
+ * 门禁：完成 L1–L3 核心课即可全部解锁，独立分支不依赖 L4/L5；local-mental-tilt-recognition 常开。
  */
 export const LOCAL_TRACK: LearningTrack = {
   id: 'track-local-cn',
   name: '本土低级别盈利路径',
-  description: '针对国内常见Limp局/Straddle/深筹/跟注站的实战策略',
+  description: '针对国内常见 Limp 局 / Straddle / 深筹 / 跟注站的实战策略（完成 L1–L3 核心课即可全部解锁，独立分支不依赖 L4/L5）',
   icon: 'mapPin',
   targetAudience: '活跃在国内低级别局的玩家',
   estimatedDuration: '8-10小时',

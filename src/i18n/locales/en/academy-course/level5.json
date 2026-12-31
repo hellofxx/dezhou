@@ -1,18 +1,18 @@
 {
   "lessonContent": {
     "l5-bankroll": [
-      "Why Is Bankroll Management So Important?",
-      "Even if you're a world-class player, without adequate bankroll management, one unlucky downswing can bankrupt you. Bankroll management is the safety net that protects you from variance.",
-      "Golden rule: at least 20-30 buy-ins for cash games, 50-100 buy-ins for tournaments.",
-      "Bankroll Management Rules",
-      "Cash games (NLH):\n- Minimum: 20 buy-ins\n- Recommended: 30-50 buy-ins\n- Pro standard: 50+ buy-ins\n\nExample: playing $1/$2 (buy-in $200), you need at least $4,000-$10,000 dedicated.",
-      "Never mix living expenses with your poker bankroll! Keeping them separate is the first principle of bankroll management.",
-      "Moving Up and Down",
-      "Move up: accumulate 30 buy-ins of the next stake in your current game\nMove down: decisively move down when your bankroll drops below 20 buy-ins of the current stake\n\nMoving down isn't shameful! Many world-class players moved down during downswings, then climbed back.",
-      "Bankroll management is one of the biggest differences between pros and recreational players. Without bankroll discipline, even great technique is just gambling.",
-      "Kelly Criterion formula:\nf* = (bp - q) / b\n\nWhere f* = optimal bankroll fraction\nb = net odds (win b times the bet)\np = win probability\nq = loss probability = 1-p\n\nPoker application:\nAssume you have a 60% win-rate edge at 1:1 odds\nf* = (1×0.6 - 0.4) / 1 = 0.2 = 20%\nThat is, never bet more than 20% of your total bankroll\n\nConservative (Half Kelly): f = f*/2 = 10%, further reducing ruin risk",
-      "Theory reference: the quantitative application of the Kelly Criterion to poker bankroll management is in Theory Academy T8 “Bankroll Management Psychology”, which fully covers bankroll methodology in poker psychology.",
-      "Counter-intuitive: the optimal betting fraction under the Kelly Criterion is far lower than intuition suggests. Even with a 60% win-rate edge, Kelly only recommends committing 20% of your bankroll. Most players actually commit far more than Kelly's recommended value — one of the main causes of ruin."
+      "Why must professional players manage their bankroll?",
+      "Risk of Ruin (ROR) is the probability that, if you keep playing at a fixed stake, variance eventually drains your bankroll until you can no longer continue. The lower your win rate, the higher your variance and the thinner your bankroll, the higher the ROR. Even a world-class player without adequate bankroll management can be ruined by one unlucky downswing.",
+      "Bankroll tiers (cash-game buy-ins):\n• 20-30 buy-ins: minimum safety line, suitable for recreational play and low stakes\n• 30-50 buy-ins: recommended range for regular cash games\n• 50+ buy-ins: safer for professionals and high-variance formats\nTournaments are more volatile; prepare using the 50+ tier.",
+      "ROR, Variance and Downswings",
+      "Variance is measured by the standard deviation per 100 hands: even if you are a long-term winner, you can lose many buy-ins in a row over the short term — downswings of 10-20 buy-ins are not rare.\n\nThe thinner your bankroll, the more likely the same downswing takes you to the move-down line or even to zero (higher ROR). Bankroll management cannot raise your win rate, but it keeps you from being eliminated by normal variance.\n\nProfessionals therefore treat bankroll management as risk management: first work out how large a drawdown you can suffer while still executing your strategy properly, then decide how high to play.",
+      "The first rule of professional bankroll management: keep poker money and living money completely separate. Set aside independent living funds (usually 3-6 months of expenses) and only play with money you can lose entirely without affecting your life.",
+      "Moving-Up and Moving-Down Rules",
+      "Move up when: you have accumulated 30 buy-ins of the next stake at your current level, and your records show a sufficient sample with stable decision quality.\nMove down when: your bankroll falls below 20 buy-ins of the current stake — move down decisively and never borrow to reload.\n\nMoving down is nothing to be ashamed of! Many world-class players have moved down during a downswing and climbed back. After moving down, rebuild your bankroll and move up again under the same rules.",
+      "Professionals decide from records, not feelings: keep tracking hands played, win rate (BB/100), drawdowns, stakes and monthly income swings; use the records to judge whether you are still within normal variance and when to move up or down. Bankroll management is one of the biggest differences between professionals and recreational players.",
+      "Cash-game buy-in tiers:\n• 20-30 buy-ins = minimum safety line (recreational and low stakes)\n• 30-50 buy-ins = recommended for regular cash games\n• 50+ buy-ins = safer for professional / high-variance play\nExample: $1/$2 with $200 buy-ins → minimum $4,000, recommended $6,000-$10,000, professional $10,000+\n\nKelly Criterion formula (for bet sizing):\nf* = (bp - q) / b\nwhere f* = optimal bankroll fraction, b = net odds (you win b times your bet), p = win probability, q = loss probability = 1-p\n\nExample: 60% win rate at 1:1 odds → f* = (1×0.6 - 0.4) / 1 = 0.2 = 20%\nConservative (Half Kelly): f = f*/2 = 10%, further reducing ruin risk",
+      "Theory link: for the quantitative application of the Kelly Criterion to poker bankroll management, see Theory Academy T8 “Bankroll Management Psychology”. T8 covers bankroll methodology in poker psychology in depth.",
+      "Counter-intuitive: the optimal Kelly betting fraction is much lower than intuition suggests. Even with a 60% win-rate edge, Kelly recommends committing only 20% of your bankroll. Most players in practice commit far more than Kelly's reasonable fraction — one of the main causes of ruin."
     ],
     "l5-tilt": [
       "What Is Tilt?",
@@ -65,16 +65,16 @@
     ],
     "l5-online-vs-live": [
       "Pace Differences",
-      "Online poker:\n- Fast pace, about 10-15 seconds per hand\n- About 60-80 hands per hour\n- Needs fast decision-making\n- Multi-tabling (MTT) boosts efficiency\n\nLive poker:\n- Slow pace, about 1-2 minutes per hand\n- About 25-35 hands per hour\n- More time to think\n- Needs patience and mental toughness",
+      "Online poker (1-2 cash tables, for example):\n- Fast pace, about 45-60 seconds per hand\n- About 60-80 hands per hour\n- Requires quick decision-making\n- You can multi-table for more hands: multi-tabling cash games or mass multi-tabling MTTs (MTT is a tournament format, not a synonym for multi-tabling)\n\nLive poker:\n- Slow pace, about 1.5-2.5 minutes per hand\n- About 25-35 hands per hour\n- More time to think\n- Requires patience and mental toughness",
       "Core difference: online profits from speed and volume; live profits from quality and patience. The two environments need different skills and mindsets.",
-      "Multi-Tabling (MTT)",
-      "Online multi-tabling tips:\n- Start with 2-4 tables, gradually increase\n- Choose tables at different positions (avoid acting simultaneously)\n- Use quick decisions, reduce thinking time\n- Note: multi-tabling lowers per-table focus — suited to standard hands\n\nLive single-table tips:\n- Focus on observing each opponent\n- More time to read tells and images\n- Suited to exploitative play",
-      "HUD Data Usage and Counter-HUD",
-      "The HUD (Heads-Up Display) is an online-specific tool:\n\nUsing the HUD:\n- Quickly identify opponent types (VPIP/PFR/3-bet%)\n- Find opponent leaks (e.g. excessive fold-to-C-Bet)\n- Make data-driven decisions\n\nCounter-HUD strategy:\n- Balance your data (don't let it get extreme)\n- Exploit opponents who over-rely on HUD (e.g. frequent 3-bets vs players the HUD shows as tight)\n- Vary your play regularly to make the data stale",
+      "Multi-Tabling Management (Cash Multi-Tabling / MTT Mass Multi-Tabling)",
+      "Online multi-tabling tips:\n- Start with 2-4 tables and add gradually\n- Pick tables in different seats (so you don't have to act at the same time)\n- Use quick decision rules to cut thinking time\n- Note: multi-tabling lowers per-table focus — best for standard lines\n- MTTs (multi-table tournaments) require playing many tables while handling ICM and stack depth — a different skill from cash-game multi-tabling\n\nLive single-table tips:\n- You can focus on observing every opponent\n- More time to gather behavioural samples and images of opponents\n- Suited to exploitative play",
+      "Using HUD Data and Counter-HUD",
+      "Using the HUD:\n- Quickly identify opponent types (VPIP/PFR/3-bet%)\n- Spot opponent leaks (e.g. excessive fold-to-C-Bet)\n- Make data-driven decisions\n\nCounter-HUD strategy:\n- Balance your stats (don't let them get extreme)\n- Exploit opponents' over-reliance on the HUD (e.g. 3-bet frequently against players the HUD shows as tight)\n- Vary your play regularly so the data goes stale",
       "Fast-Fold Poker (Zoom/Blitz)",
-      "Fast-fold poker features:\n- New table every hand, extremely fast pace\n- Can't adjust to specific opponents\n- Suited to GTO play\n- Needs fast decisions\n\nAdaptation strategy:\n- Simplify decision processes\n- Rely on standard play\n- Don't try to over-exploit in fast-fold",
+      "Fast-fold poker features:\n- A new table every hand, extremely fast pace\n- No way to adjust to specific opponents\n- Suited to GTO play\n- Requires quick decision-making\n\nAdaptation strategy:\n- Simplify decision processes\n- Rely on standard play\n- Don't try to over-exploit in fast-fold",
       "Live Tell Reading and Image Management",
-      "Live-specific skills:\n\nTell reading:\n- Observe betting actions, expressions, posture\n- Common tells: trembling hands (usually strong), hesitation (usually weak)\n- Note: don't over-read — combine with data\n\nImage management:\n- Build a stable image (tight/loose/aggressive/passive)\n- Exploit the image (e.g. bluff more with a tight image)\n- Stay consistent so opponents can't read your patterns",
+      "Live-specific skills:\n\nTell reading:\n- Observe opponents' betting actions, expressions and posture as frequency/sample clues: only raise confidence when the same behaviour appears repeatedly in the same opponent and is consistent with their history\n- Don't label a single behaviour with stereotypes like “trembling hands = strong, hesitation = weak”; the same action can mean the opposite in different opponents\n- With too small a sample, fall back on ranges, betting frequencies and pot odds — tells are only supporting evidence\n\nImage management:\n- Build a stable image (tight/loose/aggressive/passive)\n- Exploit your image (e.g. bluff more with a tight image)\n- Stay consistent so opponents can't read your patterns",
       "The best players stay profitable both online and live. Try both environments to build a complete skill set."
     ]
   },
@@ -90,14 +90,14 @@
       "explanation": "Minimum is 20 buy-ins = 20 × $200 = $4,000. Recommended 30 = $6,000."
     },
     "l5-br-q2": {
-      "question": "When should you move down?",
+      "question": "You have been playing NL200 for a month and your bankroll has fallen from 50 to 18 buy-ins, with the downswing still ongoing. Under L5's stakes-movement discipline, the most reasonable action is:",
       "options": [
-        "After 3 losing hands",
-        "When the bankroll drops below 20 buy-ins",
-        "When you don't feel like playing",
-        "When opponents are too strong"
+        "Keep playing NL200 and grind through the downswing",
+        "Borrow to top up to 30 buy-ins and stay at NL200",
+        "Move up to NL400 to win it back faster with a higher win rate",
+        "Move down to NL100 decisively to lower ROR, then return once the bankroll recovers"
       ],
-      "explanation": "When your bankroll drops below 20 buy-ins of the current stake, decisively move down to protect it."
+      "explanation": "Your bankroll has fallen below the 20-buy-in hard line for the current stake, so move down to NL100 decisively and lower ROR rather than grinding on or borrowing to top up. After dropping down, return to NL200 once you meet the 30-buy-in upgrade standard with a sufficient sample and stable decision quality."
     },
     "l5-br-q3": {
       "question": "How many buy-ins is the recommended cash-game bankroll?",
@@ -122,8 +122,8 @@
     "l5-br-q5": {
       "question": "Why not mix living expenses with poker bankroll?",
       "options": [
-        "Easier accounting",
         "Keeping them separate is the first bankroll principle",
+        "Easier accounting",
         "No reason",
         "Legal requirement"
       ],
@@ -133,9 +133,9 @@
       "question": "Under the Kelly criterion, what is the optimal bankroll fraction f* at a 55% win rate with 1:1 net odds?",
       "options": [
         "5%",
-        "10%",
+        "45%",
         "20%",
-        "45%"
+        "10%"
       ],
       "explanation": "f* = (bp − q) / b = (1×0.55 − 0.45) / 1 = 0.10, i.e. 10%."
     },
@@ -150,14 +150,14 @@
       "explanation": "f* = (bp − q) / b = (2×0.4 − 0.6) / 2 = 0.2 / 2 = 0.10, i.e. 10%. A win rate below 50% can still be worth betting because 2:1 odds compensate for it."
     },
     "l5-br-q8": {
-      "question": "For a $20 buy-in tournament, how much bankroll does this lesson's minimum requirement (50 buy-ins) demand?",
+      "question": "You are playing a $20 buy-in tournament (a high-variance format). Using the safer 50+ buy-in tier, how much bankroll do you need?",
       "options": [
         "$200",
         "$500",
         "$1,000",
         "$2,000"
       ],
-      "explanation": "Tournament minimum 50 buy-ins = 50 × $20 = $1,000; this lesson recommends 50-100 buy-ins for tournaments."
+      "explanation": "50 × $20 = $1,000. Tournaments are higher-variance, so prepare using the 50+ buy-in tier rather than the minimum safety line."
     },
     "l5-br-q9": {
       "question": "What is the main purpose of the Half Kelly (f = f*/2) sizing recommended in this lesson?",
@@ -173,8 +173,8 @@
       "question": "Playing $2/$5 cash (100BB buy-in = $500), how much bankroll do 30 buy-ins require?",
       "options": [
         "$5,000",
-        "$10,000",
         "$15,000",
+        "$10,000",
         "$30,000"
       ],
       "explanation": "30 buy-ins × $500 = $15,000. This lesson recommends 30-50 buy-ins for cash games, and 50+ buy-ins as the professional standard."
@@ -184,8 +184,8 @@
       "options": [
         "Immediately raise in revenge",
         "Play more hands to win back",
-        "Stop and check your emotions",
-        "Insult the opponent"
+        "Insult the opponent",
+        "Stop and check your emotions"
       ],
       "explanation": "The best move is to pause and check your emotional state. If angry or frustrated, stop the session."
     },
@@ -213,9 +213,9 @@
       "question": "When you catch yourself doing \"out-of-character\" actions, you should?",
       "options": [
         "Keep playing",
-        "Stop immediately",
+        "Change tables",
         "Raise more",
-        "Change tables"
+        "Stop immediately"
       ],
       "explanation": "Out-of-character actions are a tilt stop signal — stop immediately."
     },
@@ -253,9 +253,9 @@
       "question": "Which Tendler tilt profile matches \"negative emotion accumulated over a long downswing\"?",
       "options": [
         "Anger tilt",
-        "Frustration tilt",
+        "Revenge tilt",
         "Urgency tilt",
-        "Revenge tilt"
+        "Frustration tilt"
       ],
       "explanation": "Frustration tilt is negative emotion accumulated over a long downswing; anger tilt is triggered by a single bad beat, urgency tilt by time or money pressure, and revenge tilt targets one specific opponent."
     },
@@ -293,8 +293,8 @@
       "question": "How many hands of sample do you need to accurately assess your level?",
       "options": [
         "100 hands",
-        "1,000 hands",
         "10,000+ hands",
+        "1,000 hands",
         "10 hands"
       ],
       "explanation": "At least 10,000+ hands. Short-term results are too variance-affected to assess skill."
@@ -333,9 +333,9 @@
       "question": "What VPIP threshold does this lesson use to call a table \"full of recreational players\"?",
       "options": [
         "VPIP > 15%",
-        "VPIP > 30%",
+        "VPIP > 70%",
         "VPIP > 50%",
-        "VPIP > 70%"
+        "VPIP > 30%"
       ],
       "explanation": "This lesson's standard: a good table has a high share of recreational players, i.e. VPIP > 30%. They enter too many pots, which is exactly where your edge shows up."
     },
@@ -352,8 +352,8 @@
     "l5-game-q8": {
       "question": "You sit down and find that the whole table consists of long-term winning professionals. What is the most reasonable move?",
       "options": [
-        "Stay and outplay them to prove yourself",
         "Move to a table with recreational players",
+        "Stay and outplay them to prove yourself",
         "Move up in stakes to regain your edge",
         "Shove every hand to create variance"
       ],
@@ -393,9 +393,9 @@
       "question": "What should review focus on?",
       "options": [
         "Single-hand results",
-        "Decision quality, not results",
+        "Opponent expressions",
         "Only big pots",
-        "Opponent expressions"
+        "Decision quality, not results"
       ],
       "explanation": "Quality review focuses on whether the decision process was correct, not the single result."
     },
@@ -412,8 +412,8 @@
     "l5-sr-q4": {
       "question": "How many key hands should you mark per session?",
       "options": [
-        "All hands",
         "3-5 hands",
+        "All hands",
         "1 hand",
         "None"
       ],
@@ -434,8 +434,8 @@
       "options": [
         "30 minutes",
         "45 minutes",
-        "60 minutes",
-        "120 minutes"
+        "120 minutes",
+        "60 minutes"
       ],
       "explanation": "This lesson's rules: no more than 60 minutes per session, a 5-minute break every 30 minutes, and an immediate stop at any C-grade signal."
     },
@@ -462,9 +462,9 @@
     "l5-sr-q9": {
       "question": "In the five-step review method, what is step 3?",
       "options": [
-        "Tag the key hands",
-        "Analyze the decision points",
         "Compare against GTO",
+        "Analyze the decision points",
+        "Tag the key hands",
         "Record what was learned"
       ],
       "explanation": "The five steps are: tag the key hands → analyze the decision points → compare against GTO → record what was learned → build an improvement plan. Step 3 checks the optimal line with a solver."
@@ -472,8 +472,8 @@
     "l5-sr-q10": {
       "question": "Why does this lesson call a winning session \"possibly the worst learning opportunity\"?",
       "options": [
-        "Hand quality is higher when winning, so there is nothing to analyze",
         "Winning hides bad decisions and makes you believe you played well",
+        "Hand quality is higher when winning, so there is nothing to analyze",
         "You are too excited after winning to review",
         "Hand data from winning sessions cannot be imported into tools"
       ],
@@ -483,17 +483,17 @@
       "question": "A big VPIP/PFR gap indicates?",
       "options": [
         "Playing too tight",
-        "Calling too much, raising too little",
+        "Bluffing too much",
         "Playing great",
-        "Bluffing too much"
+        "Calling too much, raising too little"
       ],
       "explanation": "VPIP far above PFR means too much passive calling — raise or fold instead."
     },
     "l5-dd-q2": {
       "question": "Which leak type should you prioritize fixing?",
       "options": [
-        "River spots",
         "Preflop spots (highest frequency)",
+        "River spots",
         "Tournament spots",
         "All at once"
       ],
@@ -503,8 +503,8 @@
       "question": "C-Bet % < 50% indicates?",
       "options": [
         "Playing too loose",
-        "Not aggressive enough postflop",
         "Playing great",
+        "Not aggressive enough postflop",
         "Bluffing too much"
       ],
       "explanation": "C-Bet below 50% means not aggressive enough postflop."
@@ -513,9 +513,9 @@
       "question": "Showdown % > 35% indicates?",
       "options": [
         "Playing too tight",
-        "Calling down to the river too often",
+        "Playing great",
         "Bluffing too much",
-        "Playing great"
+        "Calling down to the river too often"
       ],
       "explanation": "A too-high showdown % means calling down to the river too often."
     },
@@ -542,8 +542,8 @@
     "l5-dd-q7": {
       "question": "Your win rate varies noticeably by position. What is the most reasonable reading?",
       "options": [
-        "It is pure luck and can be ignored",
         "Some positions have strategic problems",
+        "It is pure luck and can be ignored",
         "Opponents are cheating against you",
         "The sample is large enough to move up"
       ],
@@ -554,8 +554,8 @@
       "options": [
         "Every day",
         "Every week",
-        "Every month",
-        "Every year"
+        "Every year",
+        "Every month"
       ],
       "explanation": "Export your stats monthly and compare them with last month and with the targets. Progress is the steady shrinking of leaks, and only a fixed rhythm makes the trend visible."
     },
@@ -594,8 +594,8 @@
       "options": [
         "Analyze postflop strategy",
         "Track history",
-        "Calculate a hand's equity vs a range",
-        "Manage bankroll"
+        "Manage bankroll",
+        "Calculate a hand's equity vs a range"
       ],
       "explanation": "Equilab is a free equity calculator for hand-vs-range analysis."
     },
@@ -622,9 +622,9 @@
     "l5-tools-q5": {
       "question": "Which tool-use suggestion is WRONG?",
       "options": [
-        "Start with simple spots",
-        "Focused understanding of one spot beats skimming 100",
         "Open multiple tools at once for efficiency",
+        "Focused understanding of one spot beats skimming 100",
+        "Start with simple spots",
         "Understand principle before verifying"
       ],
       "explanation": "Opening multiple tools at once lowers learning efficiency. Focus on one spot and analyze deeply."
@@ -633,9 +633,9 @@
       "question": "What does this lesson recommend for learning PioSOLVER / GTO+?",
       "options": [
         "Start with complex multiway scenarios",
-        "Start with simple scenarios such as heads-up flops and add complexity gradually",
+        "Memorize the frequencies of every range first",
         "Only analyze single river decisions",
-        "Memorize the frequencies of every range first"
+        "Start with simple scenarios such as heads-up flops and add complexity gradually"
       ],
       "explanation": "The learning path for solvers moves from simple scenarios (e.g. a heads-up flop) to more complexity; starting with hard multiway spots only produces output you cannot interpret."
     },
@@ -652,8 +652,8 @@
     "l5-tools-q8": {
       "question": "What is the point of repeatedly running equity calculations on common ranges in Equilab?",
       "options": [
-        "To replace in-game decisions",
         "To internalize the equities of common ranges and build intuition",
+        "To replace in-game decisions",
         "To generate GTO strategy charts",
         "To track opponents' historical data"
       ],
@@ -662,9 +662,9 @@
     "l5-tools-q9": {
       "question": "After analyzing a hand, what happens if you only take the \"correct action\" without understanding the logic?",
       "options": [
-        "Learning efficiency drops and the lesson fails to transfer to other spots",
-        "Nothing, as long as the conclusion matches",
         "Your decision speed improves",
+        "Nothing, as long as the conclusion matches",
+        "Learning efficiency drops and the lesson fails to transfer to other spots",
         "You move up in stakes faster"
       ],
       "explanation": "The mistake shown in this lesson's example is exactly \"only looking at results, not the process\": memorizing the conclusion without the reason does not transfer once the parameters change, so learning efficiency drops."
@@ -672,28 +672,28 @@
     "l5-tools-q10": {
       "question": "How does this lesson position analysis tools overall?",
       "options": [
-        "Tools can replace understanding the theory",
         "Tools are powerful learning aids, but over-reliance blocks intuition",
+        "Tools can replace understanding the theory",
         "Tools are only for professionals",
         "The more tools you run, the faster you learn"
       ],
       "explanation": "Tools help you verify intuition, find leaks, learn GTO and track progress; over-reliance blocks intuition, so the right approach is to understand the theory first and then verify it with tools."
     },
     "l5-online-vs-live-q1": {
-      "question": "How many hands per hour does online poker have?",
+      "question": "About how many hands per hour do you play at 1-2 online cash tables?",
       "options": [
-        "25-35",
-        "60-80",
-        "100-120",
-        "150+"
+        "25-35 hands",
+        "150+ hands",
+        "100-120 hands",
+        "60-80 hands"
       ],
-      "explanation": "Online is fast — about 60-80 hands per hour."
+      "explanation": "At 1-2 online cash tables you play about 60-80 hands per hour, roughly 45-60 seconds per hand; more tables raise your total hands per hour but compress the time per table."
     },
     "l5-online-vs-live-q2": {
       "question": "What is the main use of a HUD?",
       "options": [
-        "Calculate equity",
         "Quickly identify opponent types and data",
+        "Calculate equity",
         "Analyze postflop strategy",
         "Manage bankroll"
       ],
@@ -703,8 +703,8 @@
       "question": "What strategy suits fast-fold poker (Zoom/Blitz)?",
       "options": [
         "Exploitative",
-        "GTO",
         "Tell reading",
+        "GTO",
         "Image management"
       ],
       "explanation": "Fast-fold changes tables every hand, so you can't target specific opponents — play GTO."
@@ -713,9 +713,9 @@
       "question": "What is the advantage of live poker?",
       "options": [
         "Fast pace",
-        "Can observe tells and images",
+        "More hands per hour",
         "Can multi-table",
-        "More hands per hour"
+        "Can observe tells and images"
       ],
       "explanation": "Live is slow-paced with more time to observe opponent tells and build images."
     },
@@ -737,14 +737,14 @@
         "100-120 hands",
         "150+ hands"
       ],
-      "explanation": "Live poker takes about 1-2 minutes per hand, i.e. roughly 25-35 hands per hour; online takes about 10-15 seconds per hand, i.e. roughly 60-80 hands per hour."
+      "explanation": "Live poker takes about 1.5-2.5 minutes per hand, roughly 25-35 hands per hour; at 1-2 online tables a hand takes about 45-60 seconds, roughly 60-80 hands per hour. Live pace is about 2-3 times slower."
     },
     "l5-online-vs-live-q7": {
       "question": "How does this lesson summarize the difference in profit sources between online and live?",
       "options": [
         "Online relies on quality and patience, live on speed and volume",
-        "Online relies on speed and volume, live on quality and patience",
         "Both rely only on luck of the deal",
+        "Online relies on speed and volume, live on quality and patience",
         "Both rely only on reading tells"
       ],
       "explanation": "Online is fast and supports multi-tabling, so profit comes from volume and speed; live is slow, so profit comes from decision quality, tell reading and patience. The skills and mindset differ accordingly."
@@ -753,21 +753,21 @@
       "question": "How many tables does this lesson suggest starting with when multi-tabling online?",
       "options": [
         "1 table",
-        "2-4 tables",
+        "16 or more tables",
         "8-12 tables",
-        "16 or more tables"
+        "2-4 tables"
       ],
       "explanation": "Start with 2-4 tables and add gradually; multi-tabling lowers focus per table, suits standard spots and is the wrong environment for complex decisions."
     },
     "l5-online-vs-live-q9": {
-      "question": "According to the live tell examples in this lesson, shaking hands while betting usually means?",
+      "question": "Which approach to live tells is correct?",
       "options": [
-        "A strong hand",
-        "A weak hand",
-        "Pure nervousness with no information",
-        "A fake-out to induce a call"
+        "Shaking hands always means a strong hand",
+        "Treat a single tell as a universal rule",
+        "Only use it as a secondary clue when observed repeatedly in the same opponent and combined with their history and frequencies",
+        "Completely ignore all behavioural information"
       ],
-      "explanation": "The common tells listed in this lesson: shaking hands usually lean strong, hesitation usually leans weak; do not over-read them, and combine them with data and the opponent's image."
+      "explanation": "Tells are only probabilistic clues about frequencies and samples: the same action can mean opposite things in different opponents, and with a small sample you should fall back on ranges, betting frequencies and pot odds rather than stereotypes such as trembling = strong."
     },
     "l5-online-vs-live-q10": {
       "question": "What is the most important rule of live image management?",
@@ -892,17 +892,17 @@
       "option": [
         {
           "action": "Continue at the current stake",
-          "explanation": "You play NL10 with a bankroll of $350 = 35 buy-ins. Plenty of bankroll — continue accumulating at the current stake.",
+          "explanation": "You play NL10 with a bankroll of $350 = 35 buy-ins, inside the regular recommended range. You should keep building at the current stake.",
           "evImpact": "0"
         },
         {
           "action": "Move up to NL25",
-          "explanation": "NL25 needs 30 buy-ins = $750; you only have $350. Moving up without enough bankroll is gambling.",
+          "explanation": "NL25 needs 30 buy-ins = $750 and you only have $350. Moving up without enough bankroll is gambling.",
           "evImpact": "Bankruptcy risk +200%"
         },
         {
           "action": "Move down to NL5",
-          "explanation": "You have 35 buy-ins — plenty. Moving down is over-conservative and slows progress.",
+          "explanation": "You have 35 buy-ins — plenty of bankroll, so there is no need to move down. Being over-conservative slows progress.",
           "evImpact": "-Learning speed"
         }
       ]
@@ -911,13 +911,13 @@
       "option": [
         {
           "action": "Continue at NL50",
-          "explanation": "You play NL50 with $800 = 16 buy-ins — below the 20 buy-in minimum. Should move down.",
+          "explanation": "You play NL50 with a bankroll of $800 = 16 buy-ins. That is already below the 20 buy-in minimum safety line — you should move down.",
           "evImpact": "Bankruptcy risk +150%"
         },
         {
           "action": "Move down to NL25",
-          "explanation": "Bankroll dropped below 20 buy-ins — decisively move down. At NL25 (buy-in $25) you have 32 buy-ins, safer.",
-          "evImpact": "Protects bankroll"
+          "explanation": "Your bankroll has dropped below 20 buy-ins, so move down decisively. NL25 has a $25 buy-in and you would have 32 buy-ins — safer.",
+          "evImpact": "Protects your bankroll"
         },
         {
           "action": "All-in to win it back",
@@ -929,18 +929,18 @@
     "l5-bankroll-p3": {
       "option": [
         {
-          "action": "Use poker bankroll for rent",
-          "explanation": "Never mix poker bankroll with living expenses! Keeping them separate is the first bankroll principle.",
-          "evImpact": "Bankruptcy risk +100%"
+          "action": "Keep playing NL100: 20 buy-ins is already the professional standard",
+          "explanation": "20 buy-ins is only the minimum safety line (recreational and low stakes), not the professional standard; professional and high-variance play are safer with 50+ buy-ins. Playing NL100 with $2,000 carries a high ROR.",
+          "evImpact": "Ruin risk rises significantly"
         },
         {
-          "action": "Keep funds separate and keep playing",
-          "explanation": "Poker bankroll and living expenses must be fully separate. Only play with dedicated poker funds.",
-          "evImpact": "0"
+          "action": "Drop to NL50: the bankroll becomes 40 buy-ins, closer to the recommended range",
+          "explanation": "NL50 has a $50 buy-in; $2,000 = 40 buy-ins, inside the regular recommended 30-50 range. Moving down significantly lowers ROR while still letting you execute your strategy normally.",
+          "evImpact": "Protects your bankroll"
         },
         {
-          "action": "Borrow money to play",
-          "explanation": "Never borrow to play! It leads to irrational decisions under pressure.",
+          "action": "Borrow to top up to 50 buy-ins and keep playing NL100",
+          "explanation": "Never borrow to play or reload! Debt distorts bankroll management and pushes you into irrational decisions under pressure.",
           "evImpact": "Bankruptcy risk +300%"
         }
       ]
@@ -948,19 +948,19 @@
     "l5-bankroll-p4": {
       "option": [
         {
-          "action": "Use poker bankroll for daily expenses",
-          "explanation": "Poker bankroll is only for playing — mixing destroys bankroll management.",
-          "evImpact": "Bankruptcy risk +200%"
+          "action": "Move up to NL50 immediately because this month's win rate is positive",
+          "explanation": "A 12,000-hand sample is still short; short-term win rate doesn't represent long-term skill. Move up by bankroll criteria, not feelings.",
+          "evImpact": "-1 BB/100"
         },
         {
-          "action": "Keep the bankroll fully separate",
-          "explanation": "Poker bankroll and living expenses must be fully separate — a basic bankroll principle.",
+          "action": "Keep playing NL25 and record hands, win rate and drawdowns; move up when the bankroll reaches 30 buy-ins of NL50 ($1,500)",
+          "explanation": "Records give an objective read: the current 40 buy-ins ($1,000) is still short of the 30 buy-ins of NL50 ($1,500). Keep recording and building — consistent with the moving-up rules.",
           "evImpact": "0"
         },
         {
-          "action": "Occasionally borrow from the bankroll",
-          "explanation": "Borrowing from the poker bankroll breaks its integrity.",
-          "evImpact": "Bankruptcy risk +150%"
+          "action": "Give up on moving up forever because of an 8 buy-in drawdown this month",
+          "explanation": "An 8 buy-in drawdown is within normal variance; judge by records and bankroll criteria, not one drawdown, and don't abandon a long-term plan.",
+          "evImpact": "-Learning speed"
         }
       ]
     },
@@ -968,7 +968,7 @@
       "option": [
         {
           "action": "Bankroll $1800 — continue at NL50",
-          "explanation": "NL50 needs 20 buy-ins = $1000; you have $1800 = 36 buy-ins. Plenty — continue.",
+          "explanation": "NL50 needs 20 buy-ins = $1000; you have $1800 = 36 buy-ins, within the recommended range. Bankroll is sufficient — continue.",
           "evImpact": "0"
         },
         {
@@ -1496,7 +1496,7 @@
         },
         {
           "action": "Ignore tells, only play GTO",
-          "explanation": "Live tells are an important information source — don't ignore them.",
+          "explanation": "Behavioural clues can be a secondary source of information, but they depend on the sample and the opponent's history; do not judge a single behaviour with stereotypes such as trembling = strong.",
           "evImpact": "-0.5 BB/100"
         }
       ],
@@ -1737,10 +1737,10 @@
   },
   "lessonObjectives": {
     "l5-bankroll": [
-      "Compute the minimum and recommended bankroll for a given stake and buy-in (e.g. $1/$2 with $200 buy-ins means a floor of 20 buy-ins = $4,000)",
-      "Judge the quantitative moving rules: move up only with 30 buy-ins at the next stake, move down as soon as you fall below 20 buy-ins at the current stake",
-      "Spot dangerous bankroll habits (mixing living money, borrowing to play, refusing to move down) and give replacements such as a fully separate poker bankroll",
-      "Compute the optimal bankroll fraction with the Kelly formula f* = (bp − q) / b (60% edge at even money gives 20%) and explain why Half Kelly is more conservative"
+      "Explain Risk of Ruin (ROR) and its relationship to variance and downswings, and state the bankroll tiers: 20-30 buy-ins is the minimum safety line (recreational and low stakes), 30-50 is recommended for regular cash games, and 50+ is safer for professional and high-variance play",
+      "Judge the quantitative rules for moving up and down (move up only with 30 buy-ins of the next stake, move down as soon as you fall below 20 buy-ins of the current stake), and explain how to control risk after moving down",
+      "Distinguish poker money from independent living funds, explain why professionals reserve living cash and keep the two strictly separate, and why they never borrow to reload",
+      "Use the Kelly formula f* = (bp − q) / b to compute the optimal bankroll fraction (60% win rate at 1:1 odds → 20%), and explain how records (hands, win rate, drawdown, stakes) feed moving-up/down decisions and risk management"
     ],
     "l5-tilt": [
       "Identify the four tilt types (anger, fear, revenge, desperation) and the triggers of the Tendler 7-type tilt profiles",
@@ -1771,9 +1771,9 @@
       "Judge the right way to use tools (understand the principle first, then verify with the tool) and spot misuse such as running many tools at once or reading outputs without the logic"
     ],
     "l5-online-vs-live": [
-      "Compare online and live pacing (about 60-80 hands per hour versus 25-35) and their profit logics (speed and volume online, quality and patience live)",
-      "Judge what a HUD is for (rapidly reading opponent types and leaks) and the core of anti-HUD play (balancing your own stats so they cannot be used against you)",
-      "Judge that fast-fold poker suits GTO strategies (no specific opponent to exploit) while live play can exploit through tell reading and image management"
+      "Compare online and live pace (1-2 online tables: about 60-80 hands per hour, about 45-60 seconds per hand; live: about 25-35 hands per hour) and each environment's profit logic (speed and volume online, quality and patience live)",
+      "Judge what a HUD is for (rapidly identifying opponent types and leaks) and the core of counter-HUD play (balancing your own stats so opponents cannot exploit them)",
+      "Explain that tells are only probabilistic frequency/sample clues (requiring repeated observation of the same opponent alongside their history, never universal rules like trembling hands = strong), and how live play combines position, frequencies and image for exploitation"
     ],
     "drill-l5-session": [
       "Judge the right session-management decisions (stop-loss after losing big pots in a row, table-changing from a full TAG lineup, ending or resting when fatigued)",

@@ -5,49 +5,46 @@ export const STANDARD_LEVEL_5_LESSONS: Lesson[] = [
         id: 'l5-bankroll',
         level: 5,
         order: 1,
-        title: '资金管理',
+        title: '职业资金管理：ROR、升降级与记录',
         subtitle: '没有资金管理，技术再好也会破产',
         duration: '7 min',
         objectives: [
-          '计算给定级别与买入额下的最低与推荐资金（如 $1/$2 买入 $200 → 最低 20 个买入 = $4,000）',
-          '判断升级与降级的量化条件（资金达下一级 30 个买入才升级、降至当前级 20 个买入即降级）',
-          '识别危险资金行为（混用生活费、借钱打牌、拒绝降级），并给出专款专用等替代做法',
-          '用 Kelly 公式 f* = (bp − q) / b 计算最优资金比例（60% 胜率 1:1 赔率 → 20%），并说明 Half Kelly 更保守',
+          '解释 ROR（破产风险）与波动/下风期的关系，并说出资金分级：20-30 个买入是最低安全线（娱乐与低级别）、30-50 个是常规现金局推荐、50+ 个对职业与高波动玩法更稳妥',
+          '判断升级与降级的量化条件（资金达下一级 30 个买入才升级、降至当前级 20 个买入即降级），并说明降级后如何控制风险',
+          '区分扑克资金与独立生活资金，说明职业牌手为何要预留生活现金、专款专用，以及为何绝不借钱补仓',
+          '用 Kelly 公式 f* = (bp − q) / b 计算最优资金比例（60% 胜率 1:1 赔率 → 20%），并说明记录（手数、赢率、回撤、级别）如何用于升降级与风险管理',
         ],
         content: [
-          { type: 'heading', content: '为什么资金管理如此重要？' },
+          { type: 'heading', content: '职业牌手为什么必须做资金管理？' },
           {
             type: 'text',
-            content:
-              '即使你是世界级水平的牌手，没有足够的资金管理（Bankroll Management），一次倒霉的下风期就可能让你破产。资金管理是保护你免受方差影响的安全网。',
+            content: '破产风险（ROR，Risk of Ruin）指的是：在持续以固定级别打下去的前提下，你的资金最终被波动耗尽、无法继续的概率。赢率越低、波动越大、资金越薄，ROR 越高。即使你是世界级水平的牌手，没有足够的资金管理（Bankroll Management），一次倒霉的下风期就可能让你破产。',
           },
           {
             type: 'key-point',
-            content: '黄金法则：现金局至少需要 20-30 个买入（Buy-in）的资金。锦标赛至少需要 50-100 个买入。',
+            content: '资金分级（现金局买入）：\n• 20-30 个买入：最低安全线，适合娱乐与低级别\n• 30-50 个买入：常规现金局推荐区间\n• 50+ 个买入：职业牌手与高波动玩法更稳妥\n锦标赛波动更大，应参照 50+ 这档准备。',
           },
-          { type: 'heading', content: '资金管理规则' },
+          { type: 'heading', content: 'ROR、波动与下风期' },
           {
             type: 'text',
-            content:
-              '现金局（NLH）：\n- 最低要求：20个买入\n- 推荐：30-50个买入\n- 职业标准：50+个买入\n\n例：打$1/$2（买入$200），你需要至少 $4,000-$10,000 的专用资金。',
+            content: '波动（方差）用每百手标准差衡量：即使你长期是赢家，短期内也可能连续输掉很多个买入——下风期连输 10-20 个买入并不罕见。\n\n资金越薄，同样的下风期就越可能把你打到降级线甚至清零（ROR 越高）。资金管理不能提高你的赢率，但能保证你在正常波动中被淘汰。\n\n职业牌手因此把资金管理当成风险管理：先算清楚自己能在多大回撤下仍然正常执行策略，再决定打多高。',
           },
           {
             type: 'highlight',
-            content: '永远不要把生活费和扑克资金混在一起！专款专用是资金管理的第一原则。',
+            content: '职业资金管理的第一原则：扑克资金与生活资金完全分离。预留独立的生活资金（通常 3-6 个月的生活费），只用完全亏光也不影响生活的钱打牌。',
           },
-          { type: 'heading', content: '升级和降级' },
+          { type: 'heading', content: '升级和降级规则' },
           {
             type: 'text',
-            content:
-              '升级条件：在当前级别积累到下一级30个买入\n降级条件：资金降至当前级别20个买入以下时果断降级\n\n降级不丢人！很多世界顶级牌手都曾因下风而降级，然后又打回来。',
+            content: '升级条件：在当前级别积累到下一级 30 个买入，并且记录显示样本足够、决策质量稳定\n降级条件：资金降至当前级别 20 个买入以下时果断降级，不借钱补仓\n\n降级不丢人！很多世界顶级牌手都曾因下风而降级，然后又打回来。降级后重新积累资金，按同样规则再升级。',
           },
           {
             type: 'pro-tip',
-            content: '资金管理是职业牌手和娱乐玩家最大的区别之一。没有资金管理纪律的人，即使技术再好，也只是在赌博。',
+            content: '职业牌手靠记录做决策，而不是靠感觉：持续记录手数、赢率（BB/100）、回撤、级别与月收入波动；用记录评估自己是否还在正常波动内、何时该升降级。资金管理是职业牌手和娱乐玩家最大的区别之一。',
           },
           {
             type: 'formula',
-            content: 'Kelly 准则公式：\nf* = (bp - q) / b\n\n其中 f* = 最优资金比例\nb = 净赔率（赢时获得 b 倍下注）\np = 胜率\nq = 败率 = 1-p\n\n扑克场景应用：\n假设你有 60% 胜率优势，赔率 1:1\nf* = (1×0.6 - 0.4) / 1 = 0.2 = 20%\n即每次下注不超过总资金的 20%\n\n保守策略（Half Kelly）：f = f*/2 = 10%，进一步降低破产风险',
+            content: '现金局买入分级：\n• 20-30 个买入 = 最低安全线（娱乐与低级别）\n• 30-50 个买入 = 常规现金局推荐\n• 50+ 个买入 = 职业/高波动更稳妥\n例：$1/$2 买入 $200 → 最低 $4,000、推荐 $6,000-$10,000、职业 $10,000+\n\nKelly 准则公式（下注比例参考）：\nf* = (bp - q) / b\n其中 f* = 最优资金比例，b = 净赔率（赢时获得 b 倍下注），p = 胜率，q = 败率 = 1-p\n\n示例：60% 胜率、1:1 赔率 → f* = (1×0.6 - 0.4) / 1 = 0.2 = 20%\n保守策略（Half Kelly）：f = f*/2 = 10%，进一步降低破产风险',
           },
           {
             type: 'theory-reference',
@@ -132,9 +129,9 @@ export const STANDARD_LEVEL_5_LESSONS: Lesson[] = [
                 effectiveStack: 100,
               },
               options: [
-                { action: '继续打当前级别', isCorrect: true, explanation: '你打NL10，资金$350 = 35个买入。资金充足，应该继续在当前级别积累。', evImpact: '0' },
-                { action: '升级到NL25', isCorrect: false, explanation: 'NL25需要30个买入=$750，你只有$350。资金不足就升级是赌博行为。', evImpact: '破产风险+200%' },
-                { action: '降级到NL5', isCorrect: false, explanation: '你有35个买入，资金充足，不需要降级。过度保守会减慢进步速度。', evImpact: '-学习速度' },
+                { action: '继续打当前级别', isCorrect: true, explanation: '你打 NL10，资金 $350 = 35 个买入，处在常规推荐区间。应该继续在当前级别积累。', evImpact: '0' },
+                { action: '升级到 NL25', isCorrect: false, explanation: 'NL25 需要 30 个买入 = $750，你只有 $350。资金不足就升级是赌博行为。', evImpact: '破产风险+200%' },
+                { action: '降级到 NL5', isCorrect: false, explanation: '你有 35 个买入，资金充足，不需要降级。过度保守会减慢进步速度。', evImpact: '-学习速度' },
               ],
               relatedLessonId: 'l5-bankroll',
             },
@@ -153,8 +150,8 @@ export const STANDARD_LEVEL_5_LESSONS: Lesson[] = [
                 effectiveStack: 100,
               },
               options: [
-                { action: '继续打NL50', isCorrect: false, explanation: '你打NL50，资金$800 = 16个买入。已经低于20个买入的最低线，应该降级。', evImpact: '破产风险+150%' },
-                { action: '降级到NL25', isCorrect: true, explanation: '资金降至20个买入以下，应该果断降级。NL25的买入$25，你有32个买入，更安全。', evImpact: '保护资金安全' },
+                { action: '继续打 NL50', isCorrect: false, explanation: '你打 NL50，资金 $800 = 16 个买入。已经低于 20 个买入的最低安全线，应该降级。', evImpact: '破产风险+150%' },
+                { action: '降级到 NL25', isCorrect: true, explanation: '资金降至 20 个买入以下，应该果断降级。NL25 的买入 $25，你有 32 个买入，更安全。', evImpact: '保护资金安全' },
                 { action: 'All-in 赢回来', isCorrect: false, explanation: '“赢回来”心态是典型的 tilt + 没有资金管理。这会让你更快破产。', evImpact: '破产风险+500%' },
               ],
               relatedLessonId: 'l5-bankroll',
@@ -175,15 +172,32 @@ export const STANDARD_LEVEL_5_LESSONS: Lesson[] = [
                 effectiveStack: 100,
               },
               options: [
-                { action: '用扑克资金交房租', isCorrect: false, explanation: '绝对不要把扑克资金和生活费混在一起！专款专用是资金管理的第一原则。', evImpact: '破产风险+100%' },
-                { action: '保持资金分离，继续打', isCorrect: true, explanation: '扑克资金和生活费必须完全分离。只用专门的扑克资金打牌。', evImpact: '0' },
-                { action: '借钱打牌', isCorrect: false, explanation: '永远不要借钱打牌！这会让你在有压力时做出非理性决策。', evImpact: '破产风险+300%' },
+                { action: '继续打 NL100：20 个买入已经是职业标准', isCorrect: false, explanation: '20 个买入只是最低安全线（娱乐与低级别），不是职业标准；职业与高波动玩法需要 50+ 个买入更稳妥。$2,000 打 NL100 的 ROR 偏高。', evImpact: '破产风险显著上升' },
+                { action: '降到 NL50：资金变成 40 个买入，更符合推荐区间', isCorrect: true, explanation: 'NL50 买入 $50，$2,000 = 40 个买入，落在 30-50 的常规推荐区间；降低级别能显著降低 ROR，同时保持正常执行策略。', evImpact: '保护资金安全' },
+                { action: '借钱补到 50 个买入继续打 NL100', isCorrect: false, explanation: '永远不要借钱打牌或补仓！借款会让资金管理失真，并在压力下做出非理性决策。', evImpact: '破产风险+300%' },
               ],
               relatedLessonId: 'l5-bankroll',
             },
-          
-            { id: 'l5-bankroll-p4', difficulty: 'intermediate', scenario: { heroHand: ['Ks', 'Qs'], heroPosition: 'BTN', previousActions: [{ player: 'CO', action: 'fold' }], street: 'preflop', potSize: 1.5, effectiveStack: 100 }, options: [{ action: '用扑克资金支付日常开销', isCorrect: false, explanation: '扑克资金只能用于打牌，混用会破坏资金管理。', evImpact: '破产风险+200%' }, { action: '保持资金完全分离', isCorrect: true, explanation: '扑克资金和生活费必须完全分离，这是资金管理的基本原则。', evImpact: '0' }, { action: '偶尔借用扑克资金', isCorrect: false, explanation: '借用扑克资金会破坏资金管理的完整性。', evImpact: '破产风险+150%' }], relatedLessonId: 'l5-bankroll' },
-            { id: 'l5-bankroll-p5', difficulty: 'advanced', scenario: { heroHand: ['Ad', 'Kd'], heroPosition: 'CO', previousActions: [{ player: 'UTG', action: 'fold' }], street: 'preflop', potSize: 1.5, effectiveStack: 100 }, options: [{ action: '资金$1800，继续打NL50', isCorrect: true, explanation: 'NL50的20个买入=$1000，你还有$1800=36个买入。资金充足，可以继续。', evImpact: '0' }, { action: '资金$900，果断降级到NL25', isCorrect: false, explanation: '当前$1800=36个买入，资金充足不需要降级。', evImpact: '-学习速度' }, { action: '借钱继续打NL50', isCorrect: false, explanation: '永远不要借钱打牌！', evImpact: '破产风险+500%' }], relatedLessonId: 'l5-bankroll' },],
+            {
+              id: 'l5-bankroll-p4',
+              difficulty: 'intermediate',
+              scenario: {
+                heroHand: ['Ks', 'Qs'],
+                heroPosition: 'BTN',
+                previousActions: [{ player: 'CO', action: 'fold' }],
+                street: 'preflop',
+                potSize: 1.5,
+                effectiveStack: 100,
+              },
+              options: [
+                { action: '立刻升级 NL50，因为本月赢率是正的', isCorrect: false, explanation: '12,000 手的样本仍偏短，短期赢率不代表长期水平；升级要按资金标准而非感觉。', evImpact: '-1 BB/100' },
+                { action: '继续打 NL25 并记录手数、赢率、回撤；资金达到 NL50 的 30 个买入（$1,500）再升级', isCorrect: true, explanation: '记录用于客观评估：当前 40 个买入 ($1,000) 还不到 NL50 的 30 个买入 ($1,500)。继续记录并积累，符合升降级规则。', evImpact: '0' },
+                { action: '因为本月回撤 8 个买入，永久放弃升级', isCorrect: false, explanation: '8 个买入的回撤在正常波动范围内；应按记录与资金标准评估，而不是因一次回撤放弃长期计划。', evImpact: '-学习速度' },
+              ],
+              relatedLessonId: 'l5-bankroll',
+            },
+            { id: 'l5-bankroll-p5', difficulty: 'advanced', scenario: { heroHand: ['Ad', 'Kd'], heroPosition: 'CO', previousActions: [{ player: 'UTG', action: 'fold' }], street: 'preflop', potSize: 1.5, effectiveStack: 100 }, options: [{ action: '资金$1800，继续打NL50', isCorrect: true, explanation: 'NL50 的 20 个买入=$1000，你还有 $1800=36 个买入，位于推荐区间。资金充足，可以继续。', evImpact: '0' }, { action: '资金$900，果断降级到NL25', isCorrect: false, explanation: '当前 $1800=36 个买入，资金充足不需要降级。', evImpact: '-学习速度' }, { action: '借钱继续打NL50', isCorrect: false, explanation: '永远不要借钱打牌！', evImpact: '破产风险+500%' }], relatedLessonId: 'l5-bankroll' },
+          ],
         },
       },
       {
@@ -922,26 +936,26 @@ export const STANDARD_LEVEL_5_LESSONS: Lesson[] = [
         subtitle: '适应不同环境，成为全能型牌手',
         duration: '8 min',
         objectives: [
-          '比较线上与线下的节奏差异（每小时约 60-80 手 vs 25-35 手）与各自的盈利逻辑（线上靠速度与数量、线下靠质量与耐心）',
+          '比较线上与线下的节奏差异（线上 1-2 桌约 60-80 手/时、约 45-60 秒/手；线下约 25-35 手/时）与各自的盈利逻辑（线上靠速度与数量、线下靠质量与耐心）',
           '判断 HUD 的用途（快速识别对手类型与漏洞）与反 HUD 策略核心（平衡自己的数据不让对手利用）',
-          '判断速度扑克适合 GTO 策略（无法针对特定对手调整），而线下可利用 Tell 阅读与形象管理做剥削',
+          '说明 Tell 只是频率与样本意义上的概率线索（需在同一对手身上多次观察并结合其历史行动，不能当作手抖=强牌之类的普适规律），以及线下如何结合位置、频率与形象做剥削',
         ],
         content: [
           { type: 'heading', content: '节奏差异' },
           {
             type: 'text',
             content:
-              '线上扑克：\n- 节奏快，每手牌约 10-15 秒\n- 每小时约 60-80 手牌\n- 需要快速决策能力\n- 可以使用多表（MTT）提高效率\n\n线下扑克：\n- 节奏慢，每手牌约 1-2 分钟\n- 每小时约 25-35 手牌\n- 有更多时间思考\n- 需要耐心和心理素质',
+              '线上扑克（以 1-2 桌现金为例）：\n- 节奏快，每手牌约 45-60 秒\n- 每小时约 60-80 手牌\n- 需要快速决策能力\n- 可以多桌提高手数：现金局多桌或 MTT 多开（MTT 是锦标赛赛制，不是多桌的同义词）\n\n线下扑克：\n- 节奏慢，每手牌约 1.5-2.5 分钟\n- 每小时约 25-35 手牌\n- 有更多时间思考\n- 需要耐心和心理素质',
           },
           {
             type: 'key-point',
             content: '核心差异：线上靠速度和数量盈利，线下靠质量和耐心盈利。两种环境需要不同的技能和心态。',
           },
-          { type: 'heading', content: '多桌管理（MTT）' },
+          { type: 'heading', content: '多桌管理（现金多桌 / MTT 多开）' },
           {
             type: 'text',
             content:
-              '线上多桌技巧：\n- 从 2-4 桌开始，逐步增加\n- 选择不同位置的桌子（避免都在同一时间行动）\n- 使用快捷决策，减少思考时间\n- 注意：多桌会降低每桌的专注度，适合打标准牌\n\n线下单桌技巧：\n- 可以专注观察每个对手\n- 有更多时间阅读 Tell 和形象\n- 适合打剥削策略',
+              '线上多桌技巧：\n- 从 2-4 桌开始，逐步增加\n- 选择不同位置的桌子（避免都在同一时间行动）\n- 使用快捷决策，减少思考时间\n- 注意：多桌会降低每桌的专注度，适合打标准牌\n- MTT（多桌锦标赛）需要同时开多桌并处理 ICM/筹码深度，和现金局多桌是两种不同的能力\n\n线下单桌技巧：\n- 可以专注观察每个对手\n- 有更多时间积累对手的行为样本与形象\n- 适合打剥削策略',
           },
           { type: 'heading', content: 'HUD 数据利用与反 HUD' },
           {
@@ -959,7 +973,7 @@ export const STANDARD_LEVEL_5_LESSONS: Lesson[] = [
           {
             type: 'text',
             content:
-              '线下特有的技能：\n\nTell 阅读：\n- 观察对手的下注动作、表情、姿态\n- 常见 Tell：手抖（通常是强牌）、犹豫（通常是弱牌）\n- 注意：不要过度解读，结合数据判断\n\n形象管理：\n- 建立稳定的形象（紧/松/激进/被动）\n- 利用形象剥削对手（如紧形象时多 bluff）\n- 保持一致性，不要让对手读出你的模式',
+              '线下特有的技能：\n\nTell 阅读：\n- 观察对手的下注动作、表情、姿态，把它们当作频率/样本线索：只有在同一对手身上多次出现、且与其历史行动一致时才提高可信度\n- 不要用“手抖=强牌、犹豫=弱牌”这类刻板印象给单次行为贴标签；同一个动作在不同对手身上含义可能相反\n- 样本不足时回到范围、下注频率与底池赔率做决策，Tell 只作辅助\n\n形象管理：\n- 建立稳定的形象（紧/松/激进/被动）\n- 利用形象剥削对手（如紧形象时多 bluff）\n- 保持一致性，不要让对手读出你的模式',
           },
           {
             type: 'pro-tip',
@@ -1037,7 +1051,7 @@ export const STANDARD_LEVEL_5_LESSONS: Lesson[] = [
               options: [
                 { action: '观察对手 Tell，结合数据决策', isCorrect: true, explanation: '线下扑克可以利用 Tell 阅读辅助决策。', evImpact: '+1.0 BB/100' },
                 { action: '只看 HUD 数据', isCorrect: false, explanation: '线下没有 HUD，需要结合 Tell 和形象判断。', evImpact: '-0.5 BB/100' },
-                { action: '忽略 Tell，只打 GTO', isCorrect: false, explanation: '线下 Tell 是重要信息来源，不应该忽略。', evImpact: '-0.5 BB/100' },
+                { action: '忽略 Tell，只打 GTO', isCorrect: false, explanation: '线下行为线索可以作辅助信息，但要看样本与对手历史，不要用手抖=强牌之类的刻板印象判断单次行为。', evImpact: '-0.5 BB/100' },
               ],
               relatedLessonId: 'l5-online-vs-live',
             },
@@ -1117,7 +1131,7 @@ export const STANDARD_LEVEL_5_LESSONS: Lesson[] = [
       {
         id: 'drill-l5-session',
         level: 5,
-        order: 10,
+        order: 9,
         title: 'Session 管理 Drill',
         subtitle: '游戏选择、止损与 Session 规划',
         duration: '3 min',

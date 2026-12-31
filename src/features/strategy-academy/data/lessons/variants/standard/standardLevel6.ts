@@ -310,7 +310,7 @@ export const STANDARD_LEVEL_6_LESSONS: Lesson[] = [
           },
           {
             type: 'formula',
-            content: 'ICM Bubble Factor 定义：\nBF = call 所需 equity / 现金局所需 equity\n\n解释：泡沫期（bubble）存活权重 > 即时 EV，Bubble Factor 通常 1.5-3.0x。意味着你需要更高的胜率才能 call：跟注失败即被淘汰（$EV = 0），而弃牌仍保留晋级的 $EV。\n\n示例：4 人 SNG 泡沫期（奖金结构 50%/30%/20%）\n- 筹码分布：你 40%, MP 35%, CO 20%, BTN 5%\n- 你的 $EV(fold) = 35% (确保第二名)\n- 你的 $EV(call, win) = 50%\n- 你的 $EV(call, lose) = 0\n- 盈亏平衡：35 <= p×50% + (1-p)×0 → p >= 70%\n- 现金局所需胜率（本例取 43%）＝示意值：它不由上面任何一行推出，只用于说明 BF 的量级。真实值须按那一手的具体底池与跟注额现算，口径为「跟注额 ÷（已含对手本次下注的底池 + 跟注额）」（见 L4B 跟注所需胜率；本课 l6-pushfold-p5 的 9 ÷ (12 + 9) ≈ 43% 即是一例可复算取值）\n- Bubble Factor ≈ 70%/43% ≈ 1.6x（分母沿用上面的示意值，故该 1.6x 同为量级示意，不是这一手的精确均衡结论）',
+            content: 'ICM Bubble Factor 定义：\nBF = call 所需 equity / 现金局所需 equity\n\n解释：泡沫期（bubble）存活权重 > 即时 EV，Bubble Factor 通常 1.5-3.0x。意味着你需要更高的胜率才能 call：跟注失败即被淘汰（$EV = 0），而弃牌仍保留晋级的 $EV。\n\n示例：4 人 SNG 泡沫期（奖金结构 50%/30%/20%）\n- 筹码分布：你 40%, MP 35%, CO 20%, BTN 5%\n- 你的 $EV(fold) = 35%（保底第二名）\n- 你的 $EV(call, win) = 50%\n- 你的 $EV(call, lose) = 0\n- 盈亏平衡：35% <= p×50% + (1-p)×0 → p >= 70%\n- 现金局所需胜率按跟注额 ÷（含对手本次下注的底池 + 跟注额）现算；本例取其量级约 43%\n- Bubble Factor ≈ 70% ÷ 43% ≈ 1.6x（量级示意；真实值须按那一手的具体底池与跟注额现算）',
           },
           {
             type: 'formula',
@@ -386,7 +386,7 @@ export const STANDARD_LEVEL_6_LESSONS: Lesson[] = [
                 'SB 的 push 范围很宽（50-55%）',
                 'A8s 对抗宽范围有很好的胜率（~55%）',
                 'A 的阻断效果减少对手有 Ax 的概率',
-                '底池赔率（前提：盲注 SB 0.5 / BB 1，无前注）：SB push 10BB，底池 = 10 + 1 = 11BB，hero BB 已投入 1BB、追加 call 成本 9BB，跟注后总底池 20BB。所需胜率 = 9 ÷ 20 = 45%',
+                '底池赔率：SB 全下 10BB，加上 BB 已投入的 1BB，底池 11BB；BB 还需跟 9BB，跟注后总底池 20BB，所需胜率 = 9 ÷ 20 = 45%',
                 '即使没有 ICM 压力，这也是明显的 call',
               ],
             },
@@ -450,7 +450,7 @@ export const STANDARD_LEVEL_6_LESSONS: Lesson[] = [
                   { player: 'SB', action: 'fold' },
                 ],
                 street: 'preflop',
-                potSize: 12,
+                potSize: 11.5,
                 effectiveStack: 10,
                 gameContext: {
                   gameType: 'mtt',
@@ -461,8 +461,8 @@ export const STANDARD_LEVEL_6_LESSONS: Lesson[] = [
                 },
               },
               options: [
-                { action: 'Call', isCorrect: false, explanation: '纯筹码 EV 上 77 领先 BTN 的宽 push 范围：底池 12BB、你还需跟 10 - 1 = 9BB，保本所需胜率 = 9 ÷ (12 + 9) ≈ 43%。但泡沫期 ICM 压力让 call 的 $EV 为负，让 2 个更短筹码先被淘汰。', evImpact: '-$20' },
-                { action: 'Fold', isCorrect: true, explanation: '泡沫期 ICM 压力极大。你是中等筹码（12BB），桌上还有 2 个 5BB 短筹码，弃牌的上位价值高于跟注的筹码增益，Fold 77 是正确的 ICM 决策。底池 12BB 的前提口径（与本课「盲注 SB 0.5 / BB 1、无前注」一致）：BTN 全下 10 + SB 弃牌留下的 0.5 + 你 BB 已投入的 1 = 11.5BB，题面取整为 12；你还需跟 10 - 1 = 9BB ⇒ 保本所需胜率 = 9 ÷ (12 + 9) ≈ 43%，这一筹码门槛 77 本来能达到（约 52%），被否决的原因是 ICM 而非赔率。', evImpact: '+$15' },
+                { action: 'Call', isCorrect: false, explanation: '纯筹码 EV 上 77 领先 BTN 的宽 push 范围：底池 11.5BB、你还需跟 10 - 1 = 9BB，保本所需胜率 = 9 ÷ (11.5 + 9) ≈ 44%。但泡沫期 ICM 压力让 call 的 $EV 为负，让 2 个更短筹码先被淘汰。', evImpact: '-$20' },
+                { action: 'Fold', isCorrect: true, explanation: '泡沫期 ICM 压力极大。你是中等筹码（12BB），桌上还有 2 个 5BB 短筹码，弃牌的上位价值高于跟注的筹码增益，Fold 77 是正确的 ICM 决策。底池 11.5BB（BTN 全下 10 + SB 弃牌留下的 0.5 + 你 BB 已投入的 1）；你还需跟 10 - 1 = 9BB ⇒ 保本所需胜率 = 9 ÷ (11.5 + 9) ≈ 44%，77 对抗 BTN 宽范围本可达到（约 52%），被否决的原因是 ICM 而非赔率。', evImpact: '+$15' },
                 { action: 'Re-raise all-in', isCorrect: false, explanation: '你没有足够的筹码做 3-bet，而且 ICM 压力不支持这样做。', evImpact: '-$25' },
               ],
               relatedLessonId: 'l6-pushfold',
@@ -496,8 +496,8 @@ export const STANDARD_LEVEL_6_LESSONS: Lesson[] = [
               relatedLessonId: 'l6-pushfold',
             },
           
-            { id: 'l6-pushfold-p4', difficulty: 'intermediate', scenario: { heroHand: ['Ks', 'Kc'], heroPosition: 'CO', previousActions: [{ player: 'UTG', action: 'fold' }, { player: 'MP', action: 'fold' }], street: 'preflop', potSize: 1.5, effectiveStack: 12, gameContext: { gameType: 'mtt', tableDescription: 'MTT中期，你12BB' } }, options: [{ action: 'Fold', isCorrect: false, explanation: 'KK在12BB是顶级强牌，不能fold。', evImpact: '-3BB' }, { action: 'Push all-in', isCorrect: true, explanation: 'KK在12BB是顶级强牌，全下获取最大价值。底池 1.5BB 的前提口径：盲注 SB 0.5 + BB 1，无前注，且 UTG/MP 均已弃牌（无人加注，故底池只有 1.5BB）。', evImpact: '+2BB' }, { action: 'Min-raise 2BB', isCorrect: false, explanation: '12BB时min-raise没有意义，被3-bet很尴尬。直接push。', evImpact: '+0.5BB' }], relatedLessonId: 'l6-pushfold' },
-            { id: 'l6-pushfold-p5', difficulty: 'advanced', scenario: { heroHand: ['Ad', 'Jd'], heroPosition: 'BB', previousActions: [{ player: 'BTN', action: 'raise all-in 10BB' }, { player: 'SB', action: 'fold' }], street: 'preflop', potSize: 12, effectiveStack: 10, gameContext: { gameType: 'mtt', icmPressure: 'low', tableDescription: 'MTT早期，距奖金圈远' } }, options: [{ action: 'Fold', isCorrect: false, explanation: 'AJs对抗BTN 10BB push范围（40%+）胜率足够。没有ICM压力，明显call。底池 12BB 的前提口径（同本课「盲注 SB 0.5 / BB 1、无前注」）：BTN 全下 10 + SB 弃牌留下的 0.5 + 你 BB 已投入的 1 = 11.5BB，题面取整为 12。', evImpact: '-2BB' }, { action: 'Call', isCorrect: true, explanation: 'AJs对抗宽push范围胜率约60%。你还需跟 10 - 1 = 9BB ⇒ 保本所需胜率 = 9 ÷ (12 + 9) ≈ 43%，60% 远高于该线，且无 ICM 压力（距奖金圈远），标准 call。', evImpact: '+2BB' }], relatedLessonId: 'l6-pushfold' },],
+            { id: 'l6-pushfold-p4', difficulty: 'intermediate', scenario: { heroHand: ['Ks', 'Kc'], heroPosition: 'CO', previousActions: [{ player: 'UTG', action: 'fold' }, { player: 'MP', action: 'fold' }], street: 'preflop', potSize: 1.5, effectiveStack: 12, gameContext: { gameType: 'mtt', tableDescription: 'MTT中期，你12BB' } }, options: [{ action: 'Fold', isCorrect: false, explanation: 'KK在12BB是顶级强牌，不能fold。', evImpact: '-3BB' }, { action: 'Push all-in', isCorrect: true, explanation: 'KK在12BB是顶级强牌，全下获取最大价值。底池 1.5BB（SB 0.5 + BB 1，UTG/MP 均已弃牌）。', evImpact: '+2BB' }, { action: 'Min-raise 2BB', isCorrect: false, explanation: '12BB时min-raise没有意义，被3-bet很尴尬。直接push。', evImpact: '+0.5BB' }], relatedLessonId: 'l6-pushfold' },
+            { id: 'l6-pushfold-p5', difficulty: 'advanced', scenario: { heroHand: ['Ad', 'Jd'], heroPosition: 'BB', previousActions: [{ player: 'BTN', action: 'raise all-in 10BB' }, { player: 'SB', action: 'fold' }], street: 'preflop', potSize: 11.5, effectiveStack: 10, gameContext: { gameType: 'mtt', icmPressure: 'low', tableDescription: 'MTT早期，距奖金圈远' } }, options: [{ action: 'Fold', isCorrect: false, explanation: 'AJs对抗BTN 10BB push范围（40%+）胜率足够。没有ICM压力，明显call。底池 11.5BB（BTN 全下 10 + SB 弃牌留下的 0.5 + 你 BB 已投入的 1）。', evImpact: '-2BB' }, { action: 'Call', isCorrect: true, explanation: 'AJs对抗宽push范围胜率约60%。你还需跟 10 - 1 = 9BB ⇒ 保本所需胜率 = 9 ÷ (11.5 + 9) ≈ 44%，60% 远高于该线，且无 ICM 压力（距奖金圈远），标准 call。', evImpact: '+2BB' }], relatedLessonId: 'l6-pushfold' },],
         },
       },
       {
@@ -1006,7 +1006,7 @@ export const STANDARD_LEVEL_6_LESSONS: Lesson[] = [
       {
         id: 'drill-l6-icm',
         level: 6,
-        order: 7,
+        order: 6,
         title: 'ICM 计算 Drill',
         subtitle: '锦标赛 ICM 决策',
         duration: '3 min',
@@ -1138,7 +1138,7 @@ export const STANDARD_LEVEL_6_LESSONS: Lesson[] = [
       {
         id: 'drill-l6-pushfold',
         level: 6,
-        order: 8,
+        order: 7,
         title: 'Push/Fold 决策 Drill',
         subtitle: '短筹码全下/弃牌',
         duration: '3 min',

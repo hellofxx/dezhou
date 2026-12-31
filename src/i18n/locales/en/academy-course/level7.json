@@ -25,28 +25,28 @@
       "Postflop Adjustments",
       "Multiway postflop strategy:\n\n1. Lower C-Bet frequency:\n   - Heads-up: C-Bet 60-70%\n   - 3-way pot: C-Bet 40-50%\n   - 4+ way pot: C-Bet 30-40%\n\n2. Higher value bar:\n   - Heads-up: top pair can value bet 3 streets\n   - Multiway: top pair may only be worth 1-2 streets of value\n\n3. Bluff frequency drops sharply:\n   - Higher chance someone has a strong hand\n   - Bluff success = probability ALL opponents fold (multiplicative effect)",
       "Position Importance in Multiway Pots",
-      "Position is even more critical multiway:\n\n- In position (BTN): can see all opponents' actions before deciding\n- Out of position (UTG/MP): very difficult vs multiple opponents, tighter ranges\n- Squeezed position (CO): toughest spot, multiple opponents still to act behind\n\nPractical tip: lean check in multiway pots out of position, lean bet in position.",
+      "Position is even more critical multiway:\n\n- In position (BTN): you can see all opponents' actions before deciding\n- Out of position (UTG/MP and other early seats): very difficult vs multiple opponents, tighter ranges\n- Blinds (SB/BB): act first postflop, the worst spots\n- Late position (CO/BTN): the later the better, and the BTN can see everyone act before deciding; only when you are \"sandwiched between the raiser and players yet to act\" (e.g. UTG raises and you are in MP with CO/BTN/SB/BB still behind) is it a squeezed spot — the CO usually has only the BTN and the blinds behind, so it is not a squeezed position\n\nPractical tip: lean check in multiway pots out of position, lean bet in position.",
       "Multiway golden rule: if you're not sure your hand is strong enough, check. Mistakes cost far more multiway than heads-up.",
       "Many winning players lose money in multiway pots because they use heads-up thinking. Remember: a 3-way pot isn't 3 heads-up pots — it's a completely different game.",
-      "Multiway equity dilution formula:\nHeads-up pot: top pair equity ≈ 70-80%\n3-way pot: top pair equity ≈ 40-50%\n4-way pot: top pair equity ≈ 25-35%\n\nEach additional opponent dilutes your equity to roughly 60-70% of before\n\nMultiway betting adjustments:\n- Value bets need stronger hands (at least two pair+)\n- Bluff frequency drops sharply (need all opponents to fold)\n- Flush-draw value drops (multiple opponents drawing to the same flush is more likely)",
+      "Multiway equity dilution formula:\nHeads-up pot: top pair equity ≈ 70-80%\n3-way pot: top pair equity ≈ 40-50%\n4-way pot: top pair equity ≈ 25-35%\n\nEach additional opponent dilutes your equity to roughly 60-70% of before\n\nMultiway betting adjustments:\n- The value-betting standard rises: top pair top kicker on a dry board usually makes only 1-2 streets of small thin value betting; two pair or better suits large sizing and multi-street value betting\n- Bluff frequency drops sharply (need all opponents to fold)\n- Flush-draw value drops (multiple opponents drawing to the same flush is more likely)",
       "Theory reference: multiway equity distribution and strategy adjustments are in Theory Academy T9 “Multiway Pot Theory”, including multiway equity tables and the \"Nash equilibrium applicability boundary in multiway pots\" warning.",
       "Counter-intuitive: your equity is diluted in a 3-way pot, but your pot odds improve. When facing a bet in a 3-way pot, the dead money of another player makes your odds better. But note: your hand must beat two opponents, and equity can fall faster than odds improve."
     ],
     "l7-straddle": [
       "What Is a Straddle?",
-      "A straddle is an optional extra blind posted by the UTG (or BTN) player before the deal, usually 2BB (twice the big blind).\n\nEffects of a straddle:\n- Effective stack halves: 100BB becomes 50BB effective (relative to the straddle)\n- Bigger pot: preflop pot goes from 1.5BB to 3.5BB\n- Lower SPR: less stack depth relative to the pot\n- Action-order change: the straddler acts last preflop",
-      "Core effect of the straddle: the effective stack halves. 100BB in a straddle game is equivalent to 50BB — adjust strategy accordingly.",
+      "A straddle is an optional extra blind posted by the UTG (or BTN) player before the deal, usually 2BB (twice the big blind).\n\nWhat a straddle really does:\n- Effective stacks unchanged: 100BB is still 100BB (the 2BB straddle is a forced investment, it does not halve your stack)\n- Bigger pot: the preflop pot goes from 1.5BB to 3.5BB (SB 0.5 + BB 1 + straddle 2)\n- Lower SPR: 100 ÷ 3.5 ≈ 28.6 (100 ÷ 1.5 ≈ 66.7 without a straddle) — the pot is larger relative to the stacks, but the effective stacks themselves are unchanged\n- Higher preflop price: opens must scale up off the straddle, so speculative hands pay more to see the flop\n- Action order: the straddler acts last preflop and in normal seat order postflop",
+      "Core effect of the straddle: it adds only a forced investment and enlarges the pot; it does not change the effective stacks. 100BB is still 100BB, but the SPR falls from about 66.7 to about 28.6 and the preflop price rises.",
       "Strategy Adjustments",
-      "Strategy changes in straddle games:\n\n1. Tighten ranges:\n   - Less stack depth = less speculative-hand value\n   - Small pocket pairs and suited connectors drop in value (set-mining doesn't pay)\n   - Strong hands (AA-JJ, AK) gain relative value\n\n2. Raise-size adjustment:\n   - Baseline is the straddle: 2x straddle = 4BB\n   - Standard open becomes 4-5BB (instead of 2.5BB)\n   - 3-bets grow accordingly\n\n3. Exploit the straddler's positional disadvantage:\n   - The straddler acts last preflop but first postflop\n   - You can pressure the straddler postflop",
+      "Strategy changes in straddle games:\n\n1. Tighten ranges:\n   - Effective stacks are unchanged (still 100BB), but the pot is bigger, the SPR lower and the open size rises to 4-5BB\n   - Small pocket pairs and suited connectors lose value: seeing the flop costs more (an open of 5BB instead of 2.5BB), so the implied odds of set-mining and flush draws worsen\n   - Strong hands (AA-JJ, AK) gain relative value: a bigger pot and lower SPR let strong hands build the pot faster\n\n2. Raise-size adjustment:\n   - Based on the straddle: 2x straddle = 4BB\n   - The standard open becomes 4-5BB (instead of 2.5BB)\n   - 3-bets grow accordingly (about 3x the open)\n\n3. Exploit the straddler's positional disadvantage:\n   - The straddler acts last preflop but first postflop\n   - You can pressure the straddler postflop",
       "Mississippi Straddle vs BTN Straddle",
       "Two common straddle forms:\n\nMississippi Straddle (UTG straddle):\n- UTG posts 2BB\n- Action: starts at UTG+1, straddler acts last preflop\n- Postflop: straddler acts first (positional disadvantage)\n\nBTN Straddle:\n- BTN posts 2BB\n- Action: starts at SB, BTN acts last preflop\n- Postflop: BTN still acts last (positional advantage retained)\n- The BTN straddle favors the BTN (keeps positional advantage)",
       "Practical Advice",
-      "Practical straddle-game tips:\n\n- Don't over-adjust: the straddle just changes stack depth; the basic framework stays\n- Track effective stacks: always compute effective stacks relative to the straddle\n- Use position: if the straddler is OOP postflop, pressure him\n- Avoid big pots: don't stack off in straddle pots unless you have a strong hand\n- Observe opponents: some players play looser and more aggressively after straddling",
-      "The essence of a straddle game: it's a 50BB game (not 100BB). Play with 50BB thinking, not 100BB.",
-      "The biggest mistake many players make in straddle pots: using 100BB thinking in a 50BB game. Remember, the effective stack halved — adjust your strategy accordingly.",
-      "Preflop range adjustments under a straddle:\nStraddle = 2x the big blind (usually 2BB)\nEffective-stack adjustment:\nApparent 100BB → actual effective = 100BB/2BB = 50 straddles\n\nPreflop range adjustments:\n- Tighten the opening range accordingly (the straddle adds dead money to the pot, so effective stacks are relatively shallower)\n- 3-bet sizing should adjust to 4-5x the straddle\n- The straddle-position player's defense range should widen (already posted 2BB)\n\nNote: the straddle isn't an extra bet but an expansion of the blind — effective stacks are computed in Big Blinds, not straddles",
-      "Theory reference: the theoretical basis of position-value changes and preflop range adjustments under straddle structures is in Theory Academy T3 “Where Position Value Comes From”.",
-      "Counter-intuitive: a straddle isn't extra chips invested — it's a temporary expansion of the blind. Effective stacks are still computed by the big blind, not the straddle amount. That means actual stack depth in a straddle game is shallower than it appears, with lower SPR."
+      "Practical straddle-game tips:\n\n- Don't over-adjust: a straddle only enlarges the pot and the preflop price; the basic strategy framework stays\n- Track effective stacks: always compute effective stacks from 100BB — don't mistake it for 50BB; what changes is the pot/SPR and preflop sizing\n- Use position: if the straddler is out of position postflop, pressure him\n- Avoid big pots: unless you have a strong hand, don't stack off in the enlarged straddle pot\n- Observe opponents: some players play looser and more aggressively after straddling",
+      "The essence of a straddle game: effective stacks are still 100BB, but the pot goes from 1.5BB to 3.5BB and the SPR falls from about 66.7 to about 28.6. Adjust for 'bigger pot, lower SPR, higher preflop price' — don't treat it as a 50BB game.",
+      "The biggest mistake many players make in straddle pots: thinking the effective stack is halved and playing 100BB like 50BB. The right approach: the stacks don't change; the pot, SPR and preflop price do — open sizes go up, speculative hands cost more, and strong hands can build the pot faster.",
+      "Key numbers under a straddle (100BB buy-in, SB 0.5 / BB 1, UTG straddle 2):\nStraddle = 2x the big blind (usually 2BB)\nEffective stack = 100BB (unchanged)\nInitial pot = 0.5 + 1 + 2 = 3.5BB (1.5BB without a straddle)\nSPR = 100 ÷ 3.5 ≈ 28.6 (100 ÷ 1.5 ≈ 66.7 without a straddle)\n\nPreflop sizing and ranges:\n- Standard open = 2-2.5x straddle = 4-5BB\n- 3-bet sizing grows accordingly (about 3x the open)\n- The opening range should tighten accordingly (more dead money from the straddle in the pot, lower SPR, higher preflop price)\n- The straddle-position player has already put in 2BB and only needs to make up the difference against an open, so their defending range can be wider\n\nNote: a straddle is a forced investment, not a halving of your stack — effective stacks are computed from your actual chips and remain 100BB.",
+      "Theory support: the theoretical basis of position-value changes and preflop range adjustments under straddle structures is in Theory Academy T3 “Where Position Value Comes From”.",
+      "Counter-intuitive: a straddle adds a forced investment but does not change your effective stack — 100BB is still 100BB. What really changes is the pot (3.5BB), the SPR (about 28.6) and the preflop price (open 4-5BB), so speculative hands lose value because \"the cost is higher and the SPR lower\", not because \"the stack is halved\"."
     ],
     "l7-rake": [
       "What Is Rake and Why Does It Matter?",
@@ -61,16 +61,16 @@
       "Choosing a table with fish (weak players) can boost your win rate more than months of technical practice. Pros spend a lot of time on table selection — nothing shameful about it.",
       "Good-table markers:\n• High average pot (Avg Pot)\n• High players/flop share (Players/Flop % > 30%)\n• Obvious weak players (high VPIP, low PFR)\n• Not multiple known strong players",
       "Live Table-Selection Tips",
-      "Live table selection matters even more:\n• Observe 5-10 minutes before sitting\n• Look for drinking/chatty/emotional players\n• Choose a seat to the left of weak players (to have position on them more often)\n• Don't show pride — if the whole table is REGs, skip this table",
-      "Your win rate = your skill edge × opponent weakness. Even if you're the world's 10th best player, if the table is all top-9, you're still the weakest at the table."
+      "Table selection matters even more in live cash games:\n• Observe for 5-10 minutes before sitting down\n• Look for players who are drinking, chatting or emotional\n• Take the seat to the left of weak players (so you have position on them more often)\n• Don't force it — if the whole table is REGs, leave this table",
+      "Your win rate = your skill edge × opponents' weaknesses. Even if you are the world's 10th best player, if the table is all top-9, you're still the weakest at the table."
     ]
   },
   "lessonQuiz": {
     "l7-deep-q1": {
       "question": "At deep stacks (200BB), which hand type gains the most value?",
       "options": [
-        "AKo",
         "Small pocket pairs and suited connectors",
+        "AKo",
         "AQo",
         "KQo"
       ],
@@ -80,8 +80,8 @@
       "question": "What is the correct way to play TPTK at deep stacks?",
       "options": [
         "Stack off immediately",
-        "Control pot size, don't build oversized pots",
         "Always all-in",
+        "Control pot size, don't build oversized pots",
         "Fold immediately"
       ],
       "explanation": "At 200BB, TPTK is no longer an \"absolute strong hand\". Control the pot — don't stack off 200BB with just top pair."
@@ -90,9 +90,9 @@
       "question": "Why are deep-stack bluffs more powerful than standard-stack bluffs?",
       "options": [
         "Opponents fold easier",
-        "You can apply more chip pressure",
+        "No difference",
         "Deep-stack opponents are weaker",
-        "No difference"
+        "You can apply more chip pressure"
       ],
       "explanation": "Deep-stack bluffs apply more chip pressure (opponents face losing 200BB). But being called costs more too."
     },
@@ -130,8 +130,8 @@
       "question": "Holding top pair in a 4-way pot, what is the correct value-bet strategy?",
       "options": [
         "Bet 3 streets like heads-up",
-        "Reduce value streets (1-2)",
         "Always all-in",
+        "Reduce value streets (1-2)",
         "Never value bet"
       ],
       "explanation": "Top pair's value drops multiway. Heads-up it's 3 streets of value, but multiway it may only be worth 1-2 streets."
@@ -140,9 +140,9 @@
       "question": "Why does bluff success drop in multiway pots?",
       "options": [
         "Opponents are stronger",
-        "All opponents must fold (multiplicative effect)",
+        "Position doesn't matter",
         "Pots are too small",
-        "Position doesn't matter"
+        "All opponents must fold (multiplicative effect)"
       ],
       "explanation": "A bluff needs all opponents to fold. In a 3-way pot, even at 50% fold each, the probability all fold is only 50%×50% = 25%."
     },
@@ -169,12 +169,12 @@
     "l7-straddle-q1": {
       "question": "How does a straddle affect the effective stack?",
       "options": [
-        "No effect",
-        "Effective stack halves",
-        "Effective stack doubles",
-        "Only postflop"
+        "Effective stacks halved",
+        "Effective stacks unchanged, still 100BB",
+        "Effective stacks doubled",
+        "Only affects postflop"
       ],
-      "explanation": "A straddle (2BB) halves the effective stack. 100BB in a straddle game is 50BB effective — tighten strategy accordingly."
+      "explanation": "A straddle adds only a 2BB forced investment and does not change the effective stacks: 100BB is still 100BB. What changes is the pot (1.5BB → 3.5BB), the SPR (about 66.7 → 28.6) and the preflop price (open 4-5BB)."
     },
     "l7-straddle-q2": {
       "question": "In a straddle game, which hand type drops in value?",
@@ -184,15 +184,15 @@
         "Small pocket pairs and suited connectors",
         "AQ"
       ],
-      "explanation": "The straddle halves the effective stack, so small pocket pairs (set-mining) and suited connectors (big-pot potential) drop in value due to worse implied odds. Strong hands gain relative value."
+      "explanation": "A straddle does not change the effective stack (still 100BB), but the preflop price is higher (open 4-5BB), the pot is bigger and the SPR lower, so the implied odds of small pocket pairs (set-mining) and suited connectors worsen and they lose value; strong hands gain relative value."
     },
     "l7-straddle-q3": {
       "question": "What is the advantage of a BTN straddle over a UTG straddle?",
       "options": [
         "More chips",
-        "Keeps postflop positional advantage",
+        "No difference",
         "Can bluff more",
-        "No difference"
+        "Keeps postflop positional advantage"
       ],
       "explanation": "After a BTN straddle, the BTN still acts last postflop (position retained). After a UTG straddle, the straddler acts first postflop (disadvantage)."
     },
@@ -219,8 +219,8 @@
     "l7-rake-q1": {
       "question": "How should you adjust in a high-rake environment?",
       "options": [
-        "Play looser",
         "Play tighter, reduce calls",
+        "Play looser",
         "Bluff more",
         "Unaffected"
       ],
@@ -240,9 +240,9 @@
       "question": "What should you increase under high rake?",
       "options": [
         "Calls",
-        "Iso-raises and 3-bets",
+        "Multiway pots",
         "Bluffs",
-        "Multiway pots"
+        "Iso-raises and 3-bets"
       ],
       "explanation": "Increase iso-raises and 3-bets to reduce multiway pots — multiway pots have the highest rake cost."
     },
@@ -259,8 +259,8 @@
     "l7-rake-q5": {
       "question": "What is the rake at mid-stakes (NL25-NL100)?",
       "options": [
-        "1-2 BB/100",
         "4-6 BB/100",
+        "1-2 BB/100",
         "8-12 BB/100",
         "20 BB/100"
       ],
@@ -290,8 +290,8 @@
       "question": "How long should you observe before sitting at a live table?",
       "options": [
         "No need",
-        "5-10 minutes",
         "1 hour",
+        "5-10 minutes",
         "Sit immediately"
       ],
       "explanation": "Observe 5-10 minutes before sitting to find weak players."
@@ -300,17 +300,17 @@
       "question": "What does your win rate equal?",
       "options": [
         "Your skill",
-        "Your skill edge × opponent weakness",
+        "Rake",
         "Luck",
-        "Rake"
+        "Your skill edge × opponent weakness"
       ],
       "explanation": "Win rate = skill edge × opponent weakness. Both are indispensable."
     },
     "l7-ts-q5": {
       "question": "If the whole table is REGs, you should?",
       "options": [
-        "Keep playing",
         "Skip this table",
+        "Keep playing",
         "Try harder",
         "Change strategy"
       ],
@@ -329,10 +329,10 @@
     "l7-deep-q7": {
       "question": "At 200BB deep you call 4BB from the BB to set mine, and you flop a set about 12% of the time. How much must you win on average to break even?",
       "options": [
-        "About 29BB",
+        "About 50BB",
         "About 12BB",
         "About 4BB",
-        "About 50BB"
+        "About 29BB"
       ],
       "explanation": "Break-even win = (miss rate ÷ hit rate) × call size = (0.88 ÷ 0.12) × 4 ≈ 29.3BB. At 200BB deep the opponent has far more behind than that, which is what makes set mining profitable."
     },
@@ -359,9 +359,9 @@
     "l7-multi-q7": {
       "question": "In a 3-way pot with 20BB in the middle, an opponent bets 10BB (half pot). What equity do you need to call?",
       "options": [
-        "About 25%",
-        "About 50%",
         "About 33%",
+        "About 50%",
+        "About 25%",
         "About 20%"
       ],
       "explanation": "Required equity = b ÷ (P + 2b) = 10 ÷ (20 + 20) = 25%. That is only the price line; in a 3-way pot your real equity is diluted, and the better price often does not keep up with the drop in equity."
@@ -369,10 +369,10 @@
     "l7-multi-q8": {
       "question": "You hold a weak-kicker top pair in a 4-way limped pot and are unsure whether it is strong enough. What is correct?",
       "options": [
-        "Check and control the pot",
+        "Check-raise as a bluff",
         "Bet 2/3 pot for value",
         "Shove for pressure",
-        "Check-raise as a bluff"
+        "Check and control the pot"
       ],
       "explanation": "The multiway golden rule: when unsure, check. Mistakes in 4-way pots cost far more than heads-up, so keep the pot small with medium strength."
     },
@@ -387,14 +387,14 @@
       "explanation": "0.5 (SB) + 1 (BB) + 5 (your open) + 5 (the straddler matching your open) = 11.5BB."
     },
     "l7-straddle-q7": {
-      "question": "Continuing the previous hand: effective stacks are 50BB (100BB buy-in ÷ 2BB straddle) and the flop pot is 11.5BB. What is the SPR?",
+      "question": "Continuing the previous hand: the effective stack is still 100BB (a straddle does not change stack size) and the flop pot is 11.5BB. What is the approximate SPR?",
       "options": [
         "About 4.3",
-        "About 8.7",
+        "About 11.5",
         "About 2.2",
-        "About 11.5"
+        "About 8.7"
       ],
-      "explanation": "SPR = effective stack ÷ pot = 50 ÷ 11.5 ≈ 4.3. Around SPR 4 a top pair can comfortably play for stacks, so no deep-stack street control is needed."
+      "explanation": "SPR = effective stack ÷ pot = 100 ÷ 11.5 ≈ 8.7. An SPR of 8-9 is still fairly deep; top pair needs pot control and should not casually stack off 100BB."
     },
     "l7-straddle-q8": {
       "question": "In a Mississippi (UTG) straddle game, when does the straddler act after the flop?",
@@ -409,9 +409,9 @@
     "l7-rake-q6": {
       "question": "Rake is about 10 BB/100 at the micros versus about 5 BB/100 at mid stakes. Over 1000 hands, how many BB does the rake difference alone cost?",
       "options": [
-        "50BB",
-        "5BB",
         "500BB",
+        "5BB",
+        "50BB",
         "15BB"
       ],
       "explanation": "1000 hands equals ten blocks of 100 hands; at 5BB difference per block that is 5 × 10 = 50BB, part of why the same play wins more as you move up."
@@ -419,10 +419,10 @@
     "l7-rake-q7": {
       "question": "In high-rake games, why do passive calls lose more than iso-raises or 3-bets?",
       "options": [
-        "Thin calls already have near-zero EV, so rake turns them negative",
+        "Calling makes opponents fold more",
         "Calling triggers extra rake",
         "Calling makes the pot smaller",
-        "Calling makes opponents fold more"
+        "Thin calls already have near-zero EV, so rake turns them negative"
       ],
       "explanation": "Rake is a percentage of the pot. A thin call is already close to break-even, so one rake bite makes it negative; a raise lifts EV through fold equity and initiative, which survives rake better."
     },
@@ -439,9 +439,9 @@
     "l7-ts-q6": {
       "question": "Table A: 22% players per flop, 30BB average pot. Table B: 45% players per flop, 90BB average pot. Which one does this lesson tell you to pick?",
       "options": [
-        "Table B (more players per flop, bigger pots)",
-        "Table A (tighter opponents, easier steals)",
         "They are equivalent",
+        "Table A (tighter opponents, easier steals)",
+        "Table B (more players per flop, bigger pots)",
         "Play A first, then decide"
       ],
       "explanation": "A good table shows more than 30% players per flop and big average pots. Table B satisfies both, meaning more weak players and bigger pots to win."
@@ -449,10 +449,10 @@
     "l7-ts-q7": {
       "question": "A player runs VPIP 55% and PFR 4%. What does he mean for your table?",
       "options": [
-        "A typical weak player (calling-station profile), a reason to stay",
+        "A maniac, so tighten up",
         "A strong regular, so change tables",
         "A nit, easy to steal from",
-        "A maniac, so tighten up"
+        "A typical weak player (calling-station profile), a reason to stay"
       ],
       "explanation": "High VPIP with very low PFR means lots of calling and little raising, the classic calling station. Stay and sit on his left to profit."
     },
@@ -536,14 +536,14 @@
       "correctAction": "Raise",
       "correctAmount": "5BB (2.5x straddle)",
       "reasoning": [
-        "After the straddle the effective stack = 50BB (100BB / 2BB straddle)",
-        "AK at 50BB depth is an extremely strong hand (like AA at 100BB)",
-        "Open size is based on the straddle: 2.5x = 5BB",
-        "AK at 50BB can comfortably stack off (no deep-stack concerns)",
-        "Standard open range tightens, but AK is clearly in it"
+        "The effective stack after the straddle is still 100BB (the 2BB straddle is a forced investment that does not change stack size)",
+        "The initial pot is 3.5BB (SB 0.5 + BB 1 + straddle 2), SPR = 100 ÷ 3.5 ≈ 28.6",
+        "AK at 100BB depth is a very strong hand and clearly in the open range facing a UTG straddle",
+        "Open sizes are based on the straddle: 2.5x = 5BB",
+        "The standard open range tightens because the preflop price rises, but AK is clearly in it"
       ],
       "mistakeAction": "Open 2.5BB (using the normal size)",
-      "mistakeReasoning": "After the straddle the pot is already 3.5BB — opening 2.5BB is too small (less than the pot). Base the open on the straddle: 4-5BB.",
+      "mistakeReasoning": "After the straddle the pot is already 3.5BB — opening 2.5BB is too small (about 1.25x the straddle). Base the open on the straddle: 4-5BB.",
       "mistakeEvLoss": "-0.3 BB/100",
       "tableDesc": "UTG straddle 2BB; 100BB buy-in"
     },
@@ -551,14 +551,14 @@
       "title": "Folding speculative hands in a straddle game",
       "correctAction": "Fold",
       "reasoning": [
-        "65s vs a CO open can call at normal 100BB (good implied odds)",
-        "But after the straddle the effective stack is only 50BB — set-mining/flush implied odds worsen",
-        "At 50BB calling 5BB = 10% of the stack; hitting wins at most 50BB (not enough compensation)",
-        "Speculative hands drop sharply in value at shallow stacks",
+        "65s can call a CO 2.5BB open at 100BB without a straddle (good implied odds)",
+        "After the straddle the effective stack is still 100BB, but the CO open rises to 5BB, doubling the cost of seeing the flop",
+        "The pot is 8.5BB and the SPR is lower; calling 5BB needs about 5 ÷ (8.5+5) ≈ 37% equity, and implied odds are relatively worse",
+        "Speculative hands lose value at a higher preflop price and lower SPR",
         "Fold and wait for a better spot"
       ],
       "mistakeAction": "Call (using 100BB thinking)",
-      "mistakeReasoning": "Calling 65s is standard at 100BB, but after the straddle you only have 50BB effective. Implied odds can't compensate the call cost.",
+      "mistakeReasoning": "At 100BB without a straddle, calling 65s vs a 2.5BB open is standard; but in a straddle game the open rises to 5BB, the pot is bigger and the SPR lower, so implied odds no longer compensate for the cost of the call.",
       "mistakeEvLoss": "-0.5 BB/100",
       "tableDesc": "UTG straddle 2BB; 100BB buy-in"
     }
@@ -767,13 +767,13 @@
       "option": [
         {
           "action": "Call 2BB",
-          "explanation": "QQ at 50BB depth is an extremely strong hand. Only calling (limping) is too passive — open-raise to build the pot.",
+          "explanation": "QQ at 100BB depth is an extremely strong hand. Only calling (limping) is too passive — open-raise to build the pot.",
           "evImpact": "-0.5 BB/100"
         },
         {
           "action": "Raise",
           "amount": "5BB",
-          "explanation": "QQ at 50BB is a premium hand. Opening 5BB (2.5x straddle) is the standard size. At 50BB QQ can comfortably stack off without deep-stack concerns.",
+          "explanation": "QQ at 100BB depth is a premium hand. Opening 5BB (2.5x straddle) is the standard size. The pot is 3.5BB and the SPR about 28.6, so QQ should build the pot.",
           "evImpact": "+2.0 BB/100"
         },
         {
@@ -799,7 +799,7 @@
         {
           "action": "Raise",
           "amount": "15BB",
-          "explanation": "After a BTN straddle you have positional advantage (act last postflop). A5s has the A blocker — a 3-bet bluff fits. At 50BB, 3-betting to 15BB is the standard size.",
+          "explanation": "After a BTN straddle you have positional advantage (act last postflop). A5s has the A blocker — a 3-bet bluff fits. At 100BB depth, 3-betting to 15BB (3x the CO's 5BB open) is the standard size.",
           "evImpact": "+1.5 BB/100"
         }
       ]
@@ -808,13 +808,13 @@
       "option": [
         {
           "action": "Fold",
-          "explanation": "99 at 50BB is still a decent hand. Though set-mining value drops, 99 has showdown value.",
+          "explanation": "99 at 100BB depth is still a decent hand. Though set-mining value drops because the preflop price rises, 99 has showdown value.",
           "evImpact": "-0.3 BB/100"
         },
         {
           "action": "Raise",
           "amount": "5BB",
-          "explanation": "99 at 50BB can open. Although set-mining value drops, 99 still has decent equity at 50BB. Standard open 5BB (2.5x straddle).",
+          "explanation": "99 can open at 100BB. Although set-mining value drops because the preflop price rises, 99 still has decent equity. Standard open 5BB (2.5x straddle).",
           "evImpact": "+1.0 BB/100"
         },
         {
@@ -828,12 +828,12 @@
       "option": [
         {
           "action": "Fold",
-          "explanation": "AK at 50BB depth is a premium hand. You should 3-bet.",
+          "explanation": "AK at 100BB depth is a premium hand. You should 3-bet.",
           "evImpact": "-1 BB/100"
         },
         {
           "action": "Raise 15BB",
-          "explanation": "AK at 50BB is a premium hand. 3-bet to 15BB (3x CO open, 7.5x straddle) is the standard size.",
+          "explanation": "AK at 100BB is a premium hand. 3-bet to 15BB (3x the CO's 5BB open) is the standard size.",
           "evImpact": "+2 BB/100"
         },
         {
@@ -847,12 +847,12 @@
       "option": [
         {
           "action": "Fold",
-          "explanation": "65s drops in value at 50BB vs an MP open. Implied odds worsen after the straddle — fold.",
+          "explanation": "65s drops in value at 100BB vs an MP open. After the straddle the preflop price is higher and the SPR lower, so implied odds worsen — fold.",
           "evImpact": "0 BB/100"
         },
         {
           "action": "Call 5BB",
-          "explanation": "At 50BB calling 5BB = 10% of the stack; hitting wins at most 50BB. Implied odds are insufficient.",
+          "explanation": "Calling 5BB needs about 37% equity; at the lower SPR the implied odds are insufficient.",
           "evImpact": "-0.5 BB/100"
         },
         {
@@ -1231,10 +1231,10 @@
       "Compute the equity dilution in multiway pots (top pair: 70-80% heads-up, 40-50% three-way, 25-35% four-way) and judge that hand standards must rise sharply",
       "Judge the multiway postflop adjustments: falling C-bet frequencies (40-50% three-way, 30-40% four-way plus) and top pair shrinking to 1-2 value streets",
       "Compute multiway bluff success with the multiplicative effect (at 40% folds each, three players all folding is only 6.4%) and judge against C-betting pure air",
-      "Judge positional value in multiway pots (BTN best, squeezed seats worst) and apply the golden rule of checking when unsure"
+      "Judge positional value in multiway pots (the BTN is most advantageous; out-of-position seats and the blinds are worst) and apply the golden rule of checking when unsure"
     ],
     "l7-straddle": [
-      "Compute the straddle's effect on effective stacks (100BB becomes 50BB) and judge that speculative hands (small pairs, suited connectors) lose value while strong hands gain it",
+      "Understand the real effect of a straddle: it only adds a forced investment and does not change the effective stack (100BB is still 100BB), but the preflop pot goes from 1.5BB to 3.5BB and the SPR falls from about 66.7 to about 28.6; speculative hands get worse implied odds at the scaled-up open size, while strong hands gain relative value",
       "Compute the standard open size after a straddle (2-2.5x the straddle = 4-5BB) and judge that 3-bets grow accordingly",
       "Tell Mississippi straddle and BTN straddle apart by position (the straddler acts first postflop versus BTN keeping position) and pressure the straddler who is out of position postflop"
     ],

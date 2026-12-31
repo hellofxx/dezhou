@@ -284,13 +284,20 @@ describe('standard 量化断言审计：MDF / Alpha / 诈唬占比复算', () =>
     expect(correct[0]?.text, `${questionId} 复算后的正确选项`).toBe(answer);
   };
 
-  it('跟注所需胜率表（b/(P+2b)）：1/3 池 20%、半池 25%、2/3 池 28.6%、满池 33.3%', () => {
+  it('L2 翻前加注尺度（l2-raise-sizing 已改为翻前尺度主题）：3-bet 有位置 ≈ 3×open、无位置 ≈ 4×open、4-bet ≈ 2.2–2.5×3-bet', () => {
+    expect(2.5 * 3).toBeCloseTo(7.5, 10);
+    expect(2.5 * 4).toBeCloseTo(10, 10);
+    expect(3 * 2.2).toBeCloseTo(6.6, 10);
+    expect(3 * 2.5).toBeCloseTo(7.5, 10);
+    const text = contentText('l2-raise-sizing');
+    expect(text).toContain('3-bet：有位置 ≈ 3 × open；无位置 ≈ 4 × open');
+    expect(text).toContain('4-bet：有位置 ≈ 2.2–2.5 × 3-bet');
+    // 翻后底池赔率教学归理论 t2-pot-odds：所需胜率 b/(P+2b) 仍按公式复算
     const required = (b: number) => b / (1 + 2 * b);
     expect(Math.round(required(1 / 3) * 100)).toBe(20);
     expect(required(0.5)).toBe(0.25);
     expect(Math.round(required(2 / 3) * 1000) / 10).toBeCloseTo(28.6, 1);
     expect(required(1)).toBeCloseTo(1 / 3, 10);
-    expect(contentText('l2-raise-sizing')).toContain('2/3 池下注 → 28.6%');
   });
 
   it('MDF = P/(P+b)：半池 67%、满池 50%、80% 池 56%、150% 池 40%', () => {
@@ -356,10 +363,13 @@ describe('standard 量化断言审计：锦标赛与资金管理复算', () => {
     expect(contentText('l7-deepstack')).toContain('SPR = 13.3');
   });
 
-  it('L8 安全偏离幅度：20%×(1−0.3)=14%、20%×(1−0.5)=10%', () => {
-    expect(0.2 * (1 - 0.3)).toBeCloseTo(0.14, 10);
-    expect(0.2 * (1 - 0.5)).toBeCloseTo(0.1, 10);
-    expect(contentText('l8-pool-tendencies')).toContain('安全偏离幅度 = 20% × (1-0.3) = 14%');
-    expect(contentText('l8-exploitative-adjustments')).toContain('安全偏离幅度 = 20% × (1-0.5) = 10%');
+  it('L8 剥削原则（已删除伪定量安全偏离公式）：按对手频率误差方向 + 底池赔率定性判断，不再用固定公式换算幅度', () => {
+    const pool = contentText('l8-pool-tendencies');
+    const exploit = contentText('l8-exploitative-adjustments');
+    expect(pool).not.toContain('安全偏离幅度 =');
+    expect(exploit).not.toContain('安全偏离幅度 =');
+    expect(pool).toContain('对手弃牌率高于均衡 → 提高诈唬与 C-Bet 频率');
+    expect(pool).toContain('对手跟注过多 → 扩大价值下注、收缩诈唬');
+    expect(exploit).toContain('最小必要偏离');
   });
 });

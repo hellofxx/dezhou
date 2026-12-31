@@ -163,22 +163,22 @@
   },
   "lessonContent": {
     "l2-raise-sizing": [
-      "Standard Raise Size",
-      "In online 6-max cash games, the standard preflop raise size is 2.5BB (2.5 times the big blind). For example, at $1/$2 the standard raise is $5.",
-      "Never use different raise sizes that expose your hand strength. Whether you hold AA or 76s, you should raise the same size.",
-      "The Impact of Raise Size",
-      "Bigger raise → bigger pot → higher opponent fold rate → your range should be stronger\nSmaller raise → smaller pot → higher opponent call rate → you can use a wider range",
-      "Pro players use a uniform raise size to hide information. If you raise $8 with strong hands and $5 with weak hands, opponents will quickly spot your pattern.",
-      "Pot-odds formula derivation:\nRequired equity = call amount ÷ (current pot + opponent bet + call amount)\n\nExample: pot 100, opponent bets 50 → required equity = 50÷(100+50+50) = 25%\n\nRequired equity by common bet size:\n1/3 pot bet → 20%\n1/2 pot bet → 25%\n2/3 pot bet → 28.6%\nFull pot bet → 33.3%",
-      "Theory reference: the complete definition and derivation of pot odds is in Theory Academy T2 Chapter 2 \"Pot Odds: The Price Tag of a Call\", including the required-equity formula derivation from the EV=0 break-even point.",
-      "Counter-intuitive: the bigger your raise, the more opponents fold — but your success rate isn't necessarily higher. A larger raise makes calling more expensive, but it also risks more to win a limited pot. 2.5BB is the optimized balance point."
+      "Preflop Raise Sizing: One Baseline, Then Small Adjustments",
+      "In online 6-max cash games (100BB, no ante), the standard preflop open size is 2.2–3BB, with 2.2–2.5BB the most common. For example, at $1/$2, 2.5BB is $5.\n\nThe core purpose of a uniform size: whether you hold AA or 76s, you open with the same baseline size, so opponents cannot read your hand strength from your bet size. A small size makes the pot easier to control, puts less 3-bet pressure on you, and lowers your risk when opening a wider range.",
+      "Open baseline 2.2–3BB; the later the position, the closer to 2.2–2.5BB, and the SB uses about 3BB to compensate for its postflop positional disadvantage; increase it with an ante or limpers already in front. Size is determined by position, antes, number of players and stack depth, not by your hand strength.",
+      "Position, Antes and Number of Players: When to Raise More or Less",
+      "Position: UTG/HJ usually 2.5–3BB (stronger early ranges, out of position postflop, slightly larger to reduce multiway pots); CO/BTN 2.2–2.5BB (positional edge lets you use a smaller size to steal blinds); SB about 3BB (acts first postflop, needs more fold equity).\n\nAntes: when each player posts an ante of 0.1–0.25BB, the pot already has extra dead money, so open overall at 2.5–3BB; the bigger the ante, the higher the reward for stealing blinds, so the size is slightly larger.\n\nNumber of players: each additional limper in front calls for about +1BB of isolation sizing. One limper → 3.5–4BB, two limpers → 4.5–5BB, and so on.\n\nStack depth: short stacks (<40BB) open 2–2.5BB to avoid putting in too much; deep stacks (>150BB) can use 2.5–3BB to leave room for later 3-bet/4-bet play.",
+      "Pro players use a uniform size to hide information and only fine-tune when conditions change: raising $8 with strong hands and $5 with weak hands lets opponents read you quickly. The same applies to 3-bet sizing: about 3× the open in position (facing a 2.5BB open → 7.5–8BB), about 4× out of position (→10BB); an in-position 4-bet is about 2.2–2.5× the 3-bet.",
+      "Preflop raise sizing quick reference:\n• Open baseline: 2.2–3BB (online 6-max without an ante commonly 2.2–2.5BB)\n• Position: UTG/HJ 2.5–3BB | CO/BTN 2.2–2.5BB | SB about 3BB\n• Antes: with an ante, overall 2.5–3BB (slightly larger with bigger antes)\n• Number of players: about +1BB per extra limper (1 → 3.5–4BB; 2 → 4.5–5BB)\n• 3-bet: in position ≈ 3 × open; out of position ≈ 4 × open\n  Example: CO opens 2.5BB → BTN 3-bets 7.5–8BB; SB/BB 3-bets about 10BB\n• 4-bet: in position ≈ 2.2–2.5 × 3-bet (3-bet 8BB → about 18–20BB; out of position about 22–24BB)\n• Short stack <40BB: open 2–2.5BB; deep stack >150BB: 2.5–3BB",
+      "Theory support: 3-bet/4-bet sizing and preflop structure are covered in Theory Academy T4 \"Preflop Structural Theory: 3-bet / 4-bet and Constructing Defending Ranges\"; the economic effects of antes, rake and structure on sizing are in T4 \"Structural Economics: Rake, Antes and Straddle\".",
+      "Counter-intuitive: the bigger the raise, the more opponents fold, but your success rate is not necessarily higher — a bigger raise charges callers more but also risks more to win a limited pot, and makes it easier for opponents with strong hands to 3-bet you. Opening 2.2–2.5BB is an optimized balance point; a min-raise (2BB), by contrast, gives opponents far too good a price, letting weak hands see the flop cheaply."
     ],
     "l2-3bet-basics": [
       "A 3-bet is a re-raise against an open raise preflop. The \"3\" comes from the blinds counting as the first bet, the open raise as the second, and the re-raise as the third.",
       "1. Value: build a big pot with strong hands (AA/KK/QQ/AKs)\n2. Fold equity: force folds and win the pot directly\n3. Initiative: take control of postflop betting (initiative)\n4. Isolation: play heads-up against a specific opponent, avoiding multiway pots",
       "Beginners should start with a \"linear 3-bet range\" (3-betting only strong hands), then add a \"polarized 3-bet range\" (strong hands + some weak hands as bluffs) once comfortable.",
       "3-bet frequency is a key indicator of aggression. Being too passive (rarely 3-betting) loses value; being too aggressive lets opponents exploit you.",
-      "3-bet range combinatorics:\nOpponent 3-bet range = {AA, KK, QQ, AKs, A5s}\nAA = 6, KK = 6, QQ = 6, AKs = 4, A5s = 4\nTotal = 26 combinations\n\nBlocker effect: when you hold A♠,\nAA drops from 6 to 3, AKs from 4 to 1, A5s from 4 to 1\nThe 3-bet range drops from 26 to 17",
+      "3-bet range combinatorics:\\nOpponent 3-bet range = {AA, KK, QQ, AKs, A5s}\\nAA = 6, KK = 6, QQ = 6, AKs = 4, A5s = 4\\nTotal = 26 combinations\\n\\nBlocker effect: when you hold A♠,\\nAA drops from 6 to 3 (3 remaining aces choose 2), AKs from 4 to 3 (only A♠K♠ removed), A5s from 4 to 3 (only A♠5♠ removed)\\n3-bet range combos: 3 + 6 + 6 + 3 + 3 = 21 (down from 26 to 21)",
       "Theory reference: 3-bet range construction and combinatorics are detailed in Theory Academy T4 Chapter 2 \"Combinatorics and Blockers\", with a full derivation of Blocker applications in preflop 3-bet/4Bet spots.",
       "Counter-intuitive: when you 3-bet holding A5s, AA drops from 6 to 3 combinations (blocked by your A), but the K count is completely unaffected. That means holding A5s halves the probability your opponent has AA — the mathematical basis for 3-bet bluffing with A5s."
     ],
@@ -237,22 +237,22 @@
   },
   "lessonQuiz": {
     "l2-raise-q1": {
-      "question": "What is the standard preflop raise size in 6-max?",
+      "question": "What is the baseline preflop open size in online 6-max games without an ante?",
       "options": [
-        "1BB",
-        "2.5BB",
-        "5BB",
+        "0.5BB",
+        "2.2–3BB",
+        "5–6BB",
         "10BB"
       ],
-      "explanation": "The standard preflop raise is 2.5BB — the mainstream size in modern online poker."
+      "explanation": "Online 6-max without an ante commonly uses 2.2–2.5BB, with an overall baseline range of 2.2–3BB; fine-tune by position, antes and number of players, not by hand strength."
     },
     "l2-raise-q2": {
       "question": "Why should you raise a uniform size?",
       "options": [
         "Looks more professional",
-        "Hides hand strength",
+        "Required by the rules",
         "Saves chips",
-        "Required by the rules"
+        "Hides hand strength"
       ],
       "explanation": "A uniform raise size hides your hand strength and stops opponents from reading your hand from your bet sizing."
     },
@@ -267,64 +267,64 @@
       "explanation": "The bigger the raise, the weaker the calling hands and the lower the call rate — but the pot also grows."
     },
     "l2-raise-q4": {
-      "question": "How should raise size vary by position?",
+      "question": "Which statement about open sizing by position is correct?",
       "options": [
-        "Bigger in early position",
-        "Bigger in late position",
-        "Uniform size",
-        "Random variation"
+        "Early positions and the SB usually open slightly larger than the BTN (SB about 3BB), while BTN/CO can use 2.2–2.5BB",
+        "Late positions must open significantly larger than early positions",
+        "All positions must use exactly the same size with no adjustment",
+        "Random variation is fine"
       ],
-      "explanation": "Modern strategy recommends a uniform raise size regardless of position — it hides hand strength."
+      "explanation": "The later the position, the closer to 2.2–2.5BB; early positions and the SB use slightly larger sizes (UTG/HJ 2.5–3BB, SB about 3BB) to compensate for their out-of-position disadvantage. What is uniform is the baseline; small adjustments are allowed when conditions change."
     },
     "l2-raise-q5": {
-      "question": "What is the main purpose of the standard 2.5BB raise?",
+      "question": "What is the main benefit of uniformly opening 2.2–2.5BB?",
       "options": [
-        "Looks professional",
-        "Balance risk and reward",
-        "Required by the rules",
-        "Saves time"
+        "It looks professional",
+        "It builds the pot at lower cost, reduces 3-bet pressure and lets you open a wider range while hiding hand strength",
+        "The rules require it",
+        "It saves time"
       ],
-      "explanation": "2.5BB balances risk and reward: big enough to fold weak hands, small enough not to risk too much."
+      "explanation": "A small open makes the pot easier to control, puts less 3-bet pressure on you, lets you open a wider range, and a uniform size does not reveal your hand strength."
     },
     "l2-raise-q6": {
-      "question": "The pot is 100, an opponent bets 50 and you call 50. What equity do you need?",
+      "question": "CO opens 2.5BB and the BTN 3-bets in position. What is the standard size?",
       "options": [
-        "20%",
-        "25%",
-        "28.6%",
-        "33.3%"
+        "5BB",
+        "12BB",
+        "7.5–8BB",
+        "20BB"
       ],
-      "explanation": "Required equity = call ÷ (pot + bet + call) = 50 ÷ (100+50+50) = 25%."
+      "explanation": "An in-position 3-bet is about 3× the open: 3 × 2.5 = 7.5BB, commonly 7.5–8BB in practice."
     },
     "l2-raise-q7": {
-      "question": "Facing a 1/3-pot bet, what equity does a call require?",
+      "question": "CO opens 2.5BB and the SB or BB 3-bets out of position. What is the standard size?",
       "options": [
-        "20%",
-        "25%",
-        "28.6%",
-        "33.3%"
+        "5BB",
+        "7.5BB",
+        "10BB",
+        "25BB"
       ],
-      "explanation": "With b = 1/3 pot: required equity = (1/3) ÷ (1 + 2×1/3) ≈ 20%."
+      "explanation": "An out-of-position 3-bet is about 4× the open: 4 × 2.5 = 10BB; the worse your position, the larger the size needed to discourage opponents from calling wide."
     },
     "l2-raise-q8": {
-      "question": "Facing a pot-sized bet, what equity does a call require?",
+      "question": "There are already 2 limpers in front. What is the CO isolation raise size?",
       "options": [
-        "20%",
-        "25%",
-        "28.6%",
-        "33.3%"
+        "4.5–5BB",
+        "3BB",
+        "2.2–2.5BB",
+        "10BB"
       ],
-      "explanation": "With b = 1 pot: required equity = 1 ÷ (1 + 2×1) = 1/3 ≈ 33.3%."
+      "explanation": "About +1BB per extra limper: 2 limpers → 4.5–5BB, isolating weak hands and building the pot."
     },
     "l2-raise-q9": {
-      "question": "Facing a 2/3-pot bet, what equity does a call require?",
+      "question": "With an ante (0.1–0.25BB per player), how should the open size be adjusted?",
       "options": [
-        "20%",
-        "25%",
-        "28.6%",
-        "33.3%"
+        "Keep it at 1BB",
+        "Raise it overall to 2.5–3BB",
+        "Shrink it to 1.5BB",
+        "Only all-in is allowed"
       ],
-      "explanation": "With b = 2/3 pot: required equity = (2/3) ÷ (1 + 4/3) ≈ 28.6%."
+      "explanation": "Antes add dead money to the pot and make stealing blinds more rewarding, so open overall at 2.5–3BB; the bigger the ante, the slightly larger the size."
     },
     "l2-raise-q10": {
       "question": "What is the main problem with a min-raise (2BB)?",
@@ -350,9 +350,9 @@
       "question": "What type of 3-bet range should beginners use?",
       "options": [
         "Polarized",
-        "Linear",
+        "AA only",
         "Random",
-        "AA only"
+        "Linear"
       ],
       "explanation": "Beginners should start with a linear range (3-betting only strong hands), then learn the polarized range."
     },
@@ -369,9 +369,9 @@
     "l2-3bet-q4": {
       "question": "Against a UTG open, which hand is best to 3-bet?",
       "options": [
-        "76s",
-        "KJs",
         "AA",
+        "KJs",
+        "76s",
         "A5s"
       ],
       "explanation": "AA is the strongest starting hand — 3-bet for value against any open."
@@ -380,8 +380,8 @@
       "question": "How big is a standard 3-bet relative to the original raise?",
       "options": [
         "1.5x",
-        "2x",
         "3x",
+        "2x",
         "5x"
       ],
       "explanation": "The standard 3-bet is about 3x the original raise — e.g. 3-bet to 7.5BB against a 2.5BB open."
@@ -391,8 +391,8 @@
       "options": [
         "16",
         "22",
-        "26",
-        "32"
+        "32",
+        "26"
       ],
       "explanation": "AA/KK/QQ are 6 each (18 total) + AKs 4 + A5s 4 = 26 combinations."
     },
@@ -409,8 +409,8 @@
     "l2-3bet-q8": {
       "question": "What makes up a polarized 3-bet range?",
       "options": [
-        "Strong hands only",
         "Strong hands plus some weak hands as bluffs",
+        "Strong hands only",
         "Weak hands only",
         "Pocket pairs only"
       ],
@@ -440,9 +440,9 @@
       "question": "Which hand is best as a 4-Bet Bluff?",
       "options": [
         "KQo",
-        "A5s",
+        "JTs",
         "99",
-        "JTs"
+        "A5s"
       ],
       "explanation": "A5s has an A blocker (reducing the odds of AA/AK) plus postflop playability (flush/straight potential) — the classic 4-Bet Bluff hand."
     },
@@ -499,8 +499,8 @@
     "l2-4bet-q7": {
       "question": "The opponent 4-bet bluff needs a 57.4% fold rate. What minimum defense frequency must you keep?",
       "options": [
-        "About 25%",
         "About 42.6%",
+        "About 25%",
         "About 57.4%",
         "About 75%"
       ],
@@ -511,8 +511,8 @@
       "options": [
         "10-12BB",
         "13-15BB",
-        "16-19BB",
-        "22-25BB"
+        "22-25BB",
+        "16-19BB"
       ],
       "explanation": "The 4-bet is 2.2-2.5x the 3-bet: 7.5 × 2.2 ≈ 16.5 up to 7.5 × 2.5 ≈ 18.75, i.e. 16-19BB."
     },
@@ -551,8 +551,8 @@
       "options": [
         "5-6BB",
         "7.5-8BB",
-        "10-12BB",
-        "15-18BB"
+        "15-18BB",
+        "10-12BB"
       ],
       "explanation": "A Squeeze is usually 4-5x the Open, increasing with Callers. 2.5BB Open → 10-12BB Squeeze."
     },
@@ -569,8 +569,8 @@
     "l2-squeeze-q4": {
       "question": "What is the best time to Squeeze?",
       "options": [
-        "UTG Open + Call",
         "BTN Open + Call",
+        "UTG Open + Call",
         "CO Open + 2 Calls",
         "SB Open + Call"
       ],
@@ -591,8 +591,8 @@
       "options": [
         "1.5-2x",
         "2.2-2.5x",
-        "4-5x",
-        "8-10x"
+        "8-10x",
+        "4-5x"
       ],
       "explanation": "A squeeze is 4-5x the open: 2.5 × 4 = 10BB up to 2.5 × 5 = 12.5BB, i.e. the usual 10-12BB."
     },
@@ -620,8 +620,8 @@
       "question": "Which spot is best for a squeeze bluff?",
       "options": [
         "A tight UTG open plus a strong caller",
-        "A wide open (CO/BTN) plus a weak caller",
         "A four-way limped pot",
+        "A wide open (CO/BTN) plus a weak caller",
         "BB facing a UTG open"
       ],
       "explanation": "The best timing is a wide opener plus a weak caller; avoid squeeze bluffs against a tight UTG open."
@@ -639,9 +639,9 @@
     "l2-bb-q1": {
       "question": "Facing a BTN Open to 2.5BB, which defense tier should the BB use?",
       "options": [
-        "Tightest tier — strong hands only",
-        "One step tighter than average",
         "Widest tier, including many medium-strength hands",
+        "One step tighter than average",
+        "Tightest tier — strong hands only",
         "Never fold anything"
       ],
       "explanation": "The BTN is the widest opening position at a 6-max table, and the BB has already posted 1BB with excellent odds to top up — so this is the widest defense tier of all positions."
@@ -651,8 +651,8 @@
       "options": [
         "0.5BB",
         "1BB",
-        "1.5BB",
-        "2.5BB"
+        "2.5BB",
+        "1.5BB"
       ],
       "explanation": "The BB has 1BB invested, so against a 2.5BB Open it only needs 1.5BB to call — excellent pot odds."
     },
@@ -690,9 +690,9 @@
       "question": "BB faces a 2.5BB open and must call 1.5BB. What equity does that call need?",
       "options": [
         "About 21%",
-        "About 27%",
+        "About 38%",
         "About 33%",
-        "About 38%"
+        "About 27%"
       ],
       "explanation": "The pot already holds 1.5 (blinds) + 2.5 (open) = 4BB; calling 1.5BB needs 1.5 ÷ (4 + 1.5) ≈ 27.3%."
     },
@@ -720,8 +720,8 @@
       "question": "The earlier the opener position, how should the BB defense range change?",
       "options": [
         "Wider",
-        "Tighter",
         "Unchanged",
+        "Tighter",
         "3-bet only"
       ],
       "explanation": "Tightest against UTG, tighter against HJ, looser against CO, widest against BTN — a stronger opener range means tighter defense."
@@ -741,8 +741,8 @@
       "options": [
         "As tight as an early-position open",
         "Only the strong-hand tier",
-        "A very wide tier (about 35%)",
-        "Almost any two cards"
+        "Almost any two cards",
+        "A very wide tier (about 35%)"
       ],
       "explanation": "The SB only needs to beat one opponent, so its opening belongs to a very wide tier (about 35%); the exact composition is defined by the Range Trainer module and the GTO strategy chart."
     },
@@ -769,10 +769,10 @@
     "l2-blind-q4": {
       "question": "What strategy should the SB use when opening?",
       "options": [
-        "Raise or Fold",
+        "Random strategy",
         "Limp or Fold",
         "Raise or Call",
-        "Random strategy"
+        "Raise or Fold"
       ],
       "explanation": "The SB should use a raise-or-fold strategy, avoiding limps. Limping gives the BB a free flop and loses initiative."
     },
@@ -800,8 +800,8 @@
       "question": "Which action dominates the BB defense structure against an SB open?",
       "options": [
         "3-bet",
-        "Call",
         "Fold",
+        "Call",
         "Limp"
       ],
       "explanation": "Calling is the bulk of the defense range, 3-bets are only a small slice (strong value plus light bluffs), and only the weakest hands fold."
@@ -809,10 +809,10 @@
     "l2-blind-q8": {
       "question": "What is the main problem with limping from the SB in a blind battle?",
       "options": [
-        "It lets the BB see a free flop and gives up the initiative",
+        "It makes the pot too large",
         "It gives the opponent extra chips",
         "It breaks the betting rules",
-        "It makes the pot too large"
+        "It lets the BB see a free flop and gives up the initiative"
       ],
       "explanation": "Modern SB play is raise-or-fold: a limp lets the BB see a cheap flop while the SB is out of position and hard-pressed postflop."
     },
@@ -840,9 +840,9 @@
       "question": "What strategy should you use at ≤20BB?",
       "options": [
         "Small raises + calls",
-        "Push/Fold",
+        "Same as 100BB",
         "Only AA/KK",
-        "Same as 100BB"
+        "Push/Fold"
       ],
       "explanation": "Below 20BB the strategy simplifies to Push or Fold — there's no middle ground."
     },
@@ -860,8 +860,8 @@
       "question": "How should the Open size adjust at 30-50BB?",
       "options": [
         "3BB",
-        "2-2.2BB",
         "4BB",
+        "2-2.2BB",
         "All-in"
       ],
       "explanation": "Shallower stacks call for a smaller Open size of 2-2.2BB, lowering risk while keeping postflop maneuver room."
@@ -871,8 +871,8 @@
       "options": [
         "Suited connectors",
         "Small pairs",
-        "Big pairs (AA/KK)",
-        "Suited Ax"
+        "Suited Ax",
+        "Big pairs (AA/KK)"
       ],
       "explanation": "The shallower the stack, the more the big pairs' raw equity advantage shows. Suited connectors' playability can't work."
     },
@@ -899,8 +899,8 @@
     "l2-short-q7": {
       "question": "Why do suited connectors lose value in short-stack play?",
       "options": [
-        "Their playability (implied odds) cannot be realized and their raw-equity deficit shows",
         "Suited connectors cannot make straights",
+        "Their playability (implied odds) cannot be realized and their raw-equity deficit shows",
         "Suited connectors turn into pairs when short",
         "Because opponents fold"
       ],
@@ -909,10 +909,10 @@
     "l2-short-q8": {
       "question": "What is the real mistake in calling a 3-bet with 98s at 35BB?",
       "options": [
-        "Playing short stacks with 100BB thinking",
+        "You should shove instead",
         "98s should never open",
         "The 3-bet size is too small",
-        "You should shove instead"
+        "Playing short stacks with 100BB thinking"
       ],
       "explanation": "At short stacks suited connectors lack implied odds, so calling a 3-bet with deep-stack thinking is the classic error."
     },
@@ -1791,13 +1791,13 @@
       "Explain how the \"3\" in 3-bet is counted: the blinds are bet 1, the open raise is bet 2, the re-raise is bet 3",
       "List the four purposes of a 3-bet: value, fold equity, initiative and isolation",
       "Compare a linear 3-bet range with a polarized 3-bet range, and state the order beginners should adopt them in",
-      "Count the combos in a 3-bet range and explain the blocker effect: {AA,KK,QQ,AKs,A5s} is 26 combos, dropping to 17 when you hold A-spades"
+      "Count the combos in a 3-bet range and explain the blocker effect: {AA,KK,QQ,AKs,A5s} is 26 combos, dropping to 21 when you hold A-spades"
     ],
     "l2-raise-sizing": [
-      "State the standard online 6-max preflop open size (2.5BB) and explain how a single uniform open size hides hand strength",
-      "Use required equity = call ÷ (pot + opponent bet + call) to compute the break-even equity against a half-pot bet (25%)",
-      "List the required equity for common bet sizes (1/3 pot 20%, 1/2 pot 25%, 2/3 pot 28.6%, pot 33.3%)",
-      "Judge how bet size affects the opponent's calling frequency, and explain why a min-raise gives the opponent too good a price"
+      "State the baseline preflop open size for online 6-max cash games (2.2–3BB; 2.2–2.5BB is most common without an ante) and explain how a uniform size hides hand strength",
+      "Adjust the open size by position, antes and the number of callers: later positions trend toward 2.2–2.5BB, the SB about 3BB; with an ante or each extra caller, increase it moderately",
+      "Give the 3-bet sizing rules (about 3× the open in position, about 4× out of position) and judge the adjustment direction for short stacks (<40BB) and deep stacks (>150BB)",
+      "Explain the isolation size against limpers (about +1BB per limper, e.g. one limper 3.5–4BB, two limpers 4.5–5BB) and why a min-raise gives opponents too good a price"
     ],
     "l2-4bet-strategy": [
       "Tell value 4-bets (AA/KK/QQ/AKs) and 4-bet bluffs (A5s-type) apart, and explain how an A blocker cuts the chance the opponent holds AA/AK",

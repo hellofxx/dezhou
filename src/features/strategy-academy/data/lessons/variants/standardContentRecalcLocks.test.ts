@@ -70,7 +70,7 @@ describe('标准德州内容复算回归锁：L4', () => {
     expect(ev).not.toContain('AKs 对 QQ 单口约 43%');
     expect(ev).toContain('底池赔率约 26%');
     const realCases = text('l4-ev-real-cases');
-    expect(realCases).toContain('~54% by river');
+    expect(realCases).toContain('被跟注后到河牌的胜率约 54%');
     expect(realCases).toContain('+7.7BB');
     expect(realCases).toContain('5.4BB');
     const blockers = text('l4-blockers');
@@ -101,9 +101,9 @@ describe('标准德州内容复算回归锁：L4', () => {
     expect(overbet).not.toContain('QJ 是错过的坚果同花听牌');
     const mdf = text('l4-mdf-real-cases');
     expect(mdf).toContain('+4.8BB');
-    expect(mdf).toContain('Flop: J-7-3');
+    expect(mdf).toContain('翻牌 J-7-3');
     expect(mdf).not.toContain('Flop: JJJ');
-    expect(mdf).toContain('AA, KK, JJ, KJ');
+    expect(mdf).toContain('AA、KK、JJ、KJ');
     expect(mdf).not.toContain('QQ loses to 95%');
   });
 });
@@ -145,7 +145,7 @@ describe('标准德州内容复算回归锁：L5-L7', () => {
     expect(multi).toContain('4 人底池，Q♥J♥ 只有 Q 高同花听牌');
     expect(multi).not.toContain('3人底池QJ高牌');
     const straddle = text('l7-straddle');
-    expect(straddle).toContain('7.5x straddle');
+    expect(straddle).toContain('2-2.5 倍 straddle = 4-5BB');
     expect(straddle).not.toContain('3x straddle）标准大小');
   });
 

@@ -2,10 +2,10 @@
   "lessonContent": {
     "local-limp-intro": [
       "What Is a Limp-Heavy Game?",
-      "The most common structure at domestic live clubs and low-stakes online (NL2-NL25) is the limp-heavy game: preflop many players just call the big blind instead of raising, producing multiway pots, shallow stacks, and complex decisions. This is completely different from the \"open-3-bet-fold\" heads-up scenarios assumed in GTO teaching.\n\nTypical scene: UTG limps, MP limps, CO limps, BTN limps, and you in the big blind only need to complete one blind to see a 5-way flop.",
-      "Core features of a limp-heavy game: ① high frequency of multiway pots; ② medium pots with SPR usually 3-5 (medium-low), suited to implied-odds games; ③ passive players who rarely raise; ④ relatively high rake share. These features require you to significantly adjust standard GTO strategy.",
+      "The most common structure at domestic live clubs and low-stakes online (NL2-NL25) is the limp-heavy game: preflop many players just call the big blind instead of raising, producing multiway pots, a pot small relative to effective stacks (high SPR), and complex decisions. This is completely different from the \"open-3-bet-fold\" heads-up scenarios assumed in GTO teaching.\n\nTypical scene: UTG limps, MP limps, CO limps, BTN limps, and you in the big blind only need to complete one blind to see a 5-way flop.",
+      "Core features of a limp-heavy game: ① high frequency of multiway pots; ② small pot with usually high SPR (100BB, no ante: a single limper's ~2.5-3.5BB pot gives SPR ~28-40; 3-5 limpers, ~3.5-5.5BB pot gives ~18-28), suited to implied-odds play; ③ passive players who rarely raise; ④ relatively high rake share. These features require you to significantly adjust standard GTO strategy.",
       "Where the Profit Comes From in a Limp Game",
-      "In a limp-heavy game, profit mainly comes from three sources:\n\n1. Isolating with strong hands: compress multiway pots into heads-up and make limpers pay\n2. Seeing flops cheaply with speculative hands: suited connectors and small pairs have higher implied odds in multiway pots\n3. Precise postflop exploitation: limpers are usually passive postflop, so you can C-Bet or value-bet more frequently",
+      "In a limp-heavy game, profit mainly comes from three sources:\n\n1. Isolating with strong hands: compress multiway pots into heads-up and make limpers pay\n2. Seeing flops cheaply with speculative hands: suited connectors and small pairs have higher implied odds in multiway pots\n3. Precise postflop exploitation: limpers are usually passive postflop, so value-bet more and bluff less (they call wide and fold little)",
       "Common Mistakes",
       "The most common errors domestic low-stakes players make in limp games:\n\n• Calling limps with too wide a range (completing with junk like K5o, 96o)\n• Not isolating with strong hands — limping along with AA/KK and getting outdrawn in multiway pots\n• Betting off top pair weak kicker in multiway pots, ignoring how top pair devalues multiway\n• Ignoring rake, letting it eat you over small long-run pots",
       "The most deadly limp-game error: treating a multiway pot like heads-up. In multiway pots, top pair top kicker (TPTK) drops sharply in value — you must tighten your value range.",
@@ -19,21 +19,21 @@
       "Isolation sizing in domestic limp games needs to be bigger than standard GTO:\n\n• One limper: raise to 4-5BB (standard is 3-4BB)\n• Two limpers: raise to 6-7BB\n• Three limpers: raise to 8-10BB\n\nReason: limpers have too-wide calling ranges for a small raise to drive them out. Bigger sizing both reduces callers and builds a bigger pot for value with strong hands.",
       "Example hand: NL25 cash, 100BB effective\nUTG limps (a VPIP-45 calling station), MP limps, CO folds\nYou're on the BTN with A♠K♥\n\nCorrect play: raise to 6BB (isolating the two limpers)\n• UTG calls (wide range, common)\n• MP folds (ideal result)\n• Postflop heads-up, you C-Bet from the BTN with AK\n\nWrong play: limp along and see a 5-way flop, diluting AK's value",
       "Isolation Range",
-      "Hands suited for isolating:\n• Value range: TT+, AQ+, KQs (strong hands that want to build pots)\n• Shape range: A2s-A5s, 56s-9Ts (speculative but with flush potential)\n\nHands NOT suited for isolating:\n• Medium strength: AT, KJ, QT (disadvantaged after a 4-Bet or call)\n• Junk: K5o, 96o, 72o (no reason to raise)",
+      "Hands suited for isolating:\n• Value range: TT+, AQ+, KQs (strong hands that want to build pots)\n• Shape range: A2s-A5s, 56s-9Ts (speculative but with flush potential)\n\nHands NOT suited for isolating:\n• Medium strength: AT, KJ, QT (disadvantaged after a 4-bet or call)\n• Junk: K5o, 96o, 72o (no reason to raise)",
       "When isolation fails: if you've isolated three times in a row and been called multiway each time, the table is too loose — tighten the isolation range, size up, or switch to a limp-behind strategy to see flops cheaply with speculative hands.",
-      "After isolating, if the flop misses (like AK on 7♠8♦2♣), still C-Bet at high frequency. Limpers fold postflop often; a single C-Bet's EV is far better than passively checking and exposing your range."
+      "After isolating, if the flop misses (like AK on 7♠8♦2♣), don't default to a high-frequency C-Bet. Limpers are often calling stations (Fold to C-Bet only 15-25%), so bluffs lose long-term; check to keep a free card, or only bet 1/3 pot against tight-weak players who can fold."
     ],
     "local-limp-multiway": [
       "The Fundamental Shift in Multiway Pots",
-      "When 4-5 people see a flop, fundamental changes happen:\n\n• Top pair drops sharply in value: about 60% win rate 3-way, dropping to 35% 5-way\n• Draws rise in value: flush/straight draws have great odds in multiway pots\n• C-Bet success plummets: about 50% heads-up, dropping to 25% 5-way\n• Strong combos more likely: the probability of \"two pair+\" among many opponents rises significantly",
+      "When 4-5 people see a flop, fundamental changes happen:\n\n• Top pair drops sharply in value: about 40-50% win rate 3-way, dropping to about 20-25% 5-way\n• Draws rise in value: flush/straight draws have great odds in multiway pots\n• C-Bet success plummets: about 50% heads-up, dropping to 25% 5-way\n• Strong combos more likely: the probability of \"two pair+\" among many opponents rises significantly",
       "Multiway pot principles: ① tighten the value range (top pair no longer worth three streets); ② reduce C-Bet bluffs (low success); ③ see flops cheaply with draws (good implied odds).",
       "C-Bet Strategy Adjustments",
-      "C-Bet frequency in multiway pots should drop sharply (about 30-40%, vs 60-70% heads-up):\n\nScenarios to C-Bet:\n• You hold a genuinely strong hand (two pair+) → value C-Bet\n• Dry board (like K82r) and you hit top pair → value C-Bet\n• You're the preflop raiser and heads-up in position → selective C-Bet\n\nScenarios not to C-Bet:\n• Wet board (like T♥9♥8♠) multiway → too easily raised\n• You completely missed with multiple stations behind → low bluff success\n• Medium strength (top pair weak kicker) multiway → pot control is better",
+      "C-Bet frequency in multiway pots should drop sharply (about 30-40% with 4+ players, 40-50% 3-way, about 60-70% heads-up):\n\nScenarios to C-Bet:\n• You hold a genuinely strong hand (two pair+) → value C-Bet\n• Dry board (like K82r) and you hit top pair → value C-Bet\n• You're the preflop raiser and heads-up in position → selective C-Bet\n\nScenarios not to C-Bet:\n• Wet board (like T♥9♥8♠) multiway → too easily raised\n• You completely missed with multiple stations behind → low bluff success\n• Medium strength (top pair weak kicker) multiway → pot control is better",
       "Example hand: NL10, 4-way pot, BB limped behind preflop\nYou hold 8♠9♠ in the BB; UTG/MP/BTN all limp, you check\nFlop: 7♠T♠2♦\n\nAnalysis:\n• You have an OESD + flush draw (15 outs total: straight 6s/Js 4 each + 9 spades, without double-counting 6♠/J♠)\n• 4-way pot, low C-Bet value (you're not the preflop raiser)\n• But you can check-raise to steal the pot\n\nCorrect play: check; if someone bets 1/2 pot, raise (semi-bluff backed by tons of outs)\nWrong play: donk bet, exposing your hand and facing multiway raise risk",
       "Value-Bet Range Adjustments",
       "The hand-strength bar for value betting in multiway pots:\n• 4-way pot: two pair and up can multi-street value bet\n• 5+ way pot: trips and up worth multi-street value\n• Top pair top kicker: one street of value on the flop only; pot control after the turn\n• Made draws: after making a flush/straight, can multi-street value bet\n\nRemember: \"weird two pairs\" (like 87s on an 8-7-2 flop) are very common multiway — TPTK is no longer safe.",
       "The golden rule of multiway limp pots: when someone actively raises, you can almost be sure they hold two pair or better. Domestic limpers rarely bluff — a raise means strength.",
-      "In multiway pots, draws have excellent implied odds. If you hold 5♠6♠ in the BB after 4 limps, completing 1BB to see a 5BB pot can win 30-50BB when the flush hits — a far better payoff ratio than heads-up."
+      "In multiway pots, draws have excellent implied odds. If you hold 5♠6♠ in the BB, UTG/MP/CO limp and SB folds, you only need to check and complete 1BB to see a 4.5BB pot (0.5+1+3); hitting the flush can win 30-50BB — a far better payoff ratio than heads-up."
     ],
     "local-straddle": [
       "What Is a Straddle?",
@@ -44,7 +44,7 @@
       "Example hand: NL50, BTN straddle (2BB), 100BB effective\nYou're UTG with A♣K♦\n\nAnalysis:\n• The straddle is a voluntary extra 2BB blind; the effective stack is still ~100BB. Only the preflop action rules change; the straddler himself has 98BB left.\n• The preflop pot grows from 1.5BB to 3.5BB (0.5+1+2), lowering SPR and worsening implied odds for speculative hands\n• AK is an extremely strong hand in a low-SPR environment\n• UTG opens to 5BB (standard 3-4BB, but straddle games need bigger)\n• BTN straddler calls (wide range, common)\n• About 93BB effective postflop; the pot already contains straddle dead money, so AK can build a big pot on top pair\n\nWrong play: UTG opens only 3BB, gets multiway calls, diluting AK's value",
       "Range Adjustments in Straddle Games",
       "The straddle lowers SPR (preflop pot 3.5BB), so strategy should tighten overall:\n\nHands that rise in value:\n• Big pairs (QQ+): can confidently build big pots at low SPR\n• AK/AQ: can get it in on top pair, no deep-stack maneuvering needed\n\nHands that drop in value:\n• Small pairs (22-77): set-mine implied odds worsen (low SPR — hard to win a full deep stack when the set hits)\n• Suited connectors: big-pot potential drops\n• Weak Ax: easily dominated",
-      "The most common straddle-game error: still using no-straddle sizing and ranges. With the preflop pot growing from 1.5BB to 3.5BB, small pairs and suited connectors lose implied odds and should be cut dramatically, and strong hands should 3-bet/4-Bet more aggressively.",
+      "The most common straddle-game error: still using no-straddle sizing and ranges. With the preflop pot growing from 1.5BB to 3.5BB, small pairs and suited connectors lose implied odds and should be cut dramatically, and strong hands should 3-bet/4-bet more aggressively.",
       "If you're the straddler (BTN position), you can mix: mostly check to see a free flop, occasionally check-raise with strong hands (KK/AA) to trap the raiser's chips."
     ],
     "local-ante": [
@@ -55,17 +55,17 @@
       "Under the ante structure, widen ranges overall:\n\n• Opening range: every position widens one tier above standard (UTG stays the tightest tier)\n• Steal range: the BTN widens further above its already-widest opening tier (about 35%)\n• 3-bet range: slightly wider, but value-oriented\n• Big blind defense: widen the calling range (better odds)\n\nKey formula: the bigger the ante, the better the pot odds, and the wider the call/defense ranges should be.",
       "Example: 6-handed, 0.2BB ante, NL100\nWithout ante: pot = SB 0.5 + BB 1 = 1.5BB\nWith ante: pot = SB 0.5 + BB 1 + antes 1.2 = 2.7BB\n\nBTN steal raises 2.5BB (the BB's 1BB already in is dead money yet still belongs in the denominator):\n• No ante: pot before the call is 4BB (0.5+2.5+1), call 1.5 → required equity 1.5/(4+1.5) ≈ 27.3%\n• With ante: pot before the call is 5.2BB (2.7+2.5), call 1.5 → required equity 1.5/(5.2+1.5) ≈ 22.4%\n\nConclusion: in ante games the BB's defense range should widen noticeably (required equity drops from about 27.3% to about 22.4%).",
       "Steal Strategy in Ante Games",
-      "The ante makes stealing more profitable:\n• The stolen pot is bigger (includes antes)\n• The BB's defense range is wider but the average hand is weaker\n• CO/BTN/SB should all raise steal frequency\n\nBut note: the ante also makes 3-bet-stealing players' ranges wider, so you can counter with strong-hand 4-Bets.",
+      "The ante makes stealing more profitable:\n• The stolen pot is bigger (includes antes)\n• The BB's defense range is wider but the average hand is weaker\n• CO/BTN/SB should all raise steal frequency\n\nBut note: the ante also makes 3-bet-stealing players' ranges wider, so you can counter with strong-hand 4-bets.",
       "The most common ante-game error: still playing the tight no-ante ranges. Under an ante structure you should clearly widen, especially steals and big-blind defense.",
       "The bigger the ante, the more aggressive you should be. In big-ante games (like 0.5BB+), the BTN opens well beyond its standard widest tier because the pot odds are excellent."
     ],
     "local-deep-implied-odds": [
       "The Implied-Odds Revolution of Deep Stacks",
-      "In domestic club deep-stack games (200-500BB effective), implied odds change qualitatively:\n\n• 100BB depth: call 3BB, make a set and win 100BB (33:1)\n• 500BB depth: call 3BB, make a set and win 500BB (166:1)\n\nThis means small pairs and suited connectors rise sharply in value at deep stacks — even when your \"immediate odds\" are insufficient, implied odds are enough to justify calling.",
+      "In domestic club deep-stack games (200-500BB effective), implied odds change qualitatively — but not as \"deeper effective stacks mean winning more\":\n\n• 100BB deep: call 3BB, make a set and win about 100BB (about 33:1)\n• 500BB deep: call 3BB, make a set and realistically win about 100-150BB (about 33:1-50:1)\n\n500BB effective does not mean you can win 500BB: opponents won't pay off all 500BB with one pair. Deep stacks give you more room, but actual winnings are capped by opponents' hand strength and willingness to pay.",
       "Implied-odds formula: implied odds = (current pot + expected future-street winnings) : call amount. Deep stacks hugely raise \"expected future-street winnings\", turning many seemingly unprofitable calls +EV.",
       "How Hand Values Change at Deep Stacks",
-      "Hands that rise sharply:\n• Small pairs (22-88): set-mining value is excellent; making a set can win all the deep chips\n• Suited connectors (54s-T9s): big straight/flush potential; can win all chips deep\n• Suited Ax (A2s-A5s): nut-flush potential, extremely valuable deep\n• Big suited connectors (JTs/QTs): straight potential + top-pair potential\n\nHands that relatively drop:\n• Top pair top kicker (AK/AQ hitting top pair): no longer an \"absolute strong hand\" deep\n• Medium pairs (99-TT): easily outdrawn by small-pair sets\n• Weak two pair: easily outdrawn by straights/flushes deep",
-      "Example hand: domestic club NL200, 500BB effective\nUTG opens 8BB (deep-stack games size up), you're CO with 7♠7♣\n\nAnalysis:\n• Immediate odds: calling 8BB to win only about 9.5BB of existing pot (about 1.2:1, unfavorable)\n• Implied odds: set probability about 12%; can win 500BB when set hits\n• Expected value: 0.12 × 500 - 0.88 × 8 = 60 - 7 = +53BB\n\nCorrect play: call. Deep-stacked 77 has excellent implied odds\nWrong play: fold \"it's just a small pair\", wasting deep-stack implied-odds advantage",
+      "Hands that rise sharply:\n• Small pairs (22-88): set-mining value is excellent; making a set can win the large amount an opponent is willing to pay (realistically about 100-150BB)\n• Suited connectors (54s-T9s): big straight/flush potential; can win big payments deep\n• Suited Ax (A2s-A5s): nut-flush potential, extremely valuable deep\n• Big suited connectors (JTs/QTs): straight potential + top-pair potential\n\nHands that relatively drop:\n• Top pair top kicker (AK/AQ hitting top pair): no longer an \"absolute strong hand\" deep\n• Medium pairs (99-TT): easily outdrawn by small-pair sets\n• Weak two pair: easily outdrawn by straights/flushes deep",
+      "Example hand: domestic club NL200, 500BB effective\nUTG opens 8BB (deep-stack games size up), you're CO with 7♠7♣\n\nAnalysis:\n• Immediate odds: calling 8BB to win only about 9.5BB of existing pot (about 1.2:1, unfavorable)\n• Implied odds: set probability about 12%; once you hit, you realistically win about 100-150BB (use 120BB)\n• Expected value: 0.12 × 120 − 0.88 × 8 = 14.4 − 7.04 ≈ +7.4BB\n• Break-even: to break even you must win back (0.88 ÷ 0.12) × 8 ≈ 58.7BB after hitting; the realistic winnable amount is above that line\n\nCorrect play: call. Deep-stacked 77 still has positive implied odds, but the edge is nowhere near as huge as \"winning 500BB\"\nWrong play: fold \"it's just a small pair\", or blindly assume you can win 500BB",
       "Reverse Implied Odds",
       "Deep stacks also demand caution about reverse implied odds:\n\n• Weak Ax (like A7o): hits top pair A but gets dominated by AT/AJ, potentially losing 500BB deep\n• Weak suited hands (like 92s): makes a flush but gets dominated by a bigger flush, costly deep\n• Top pair weak kicker: easily outdrawn by better kickers or two pair deep\n\nPrinciple: deep-stacked, avoid \"medium strength getting dominated\" spots; prefer speculative hands that \"either miss or make a big hand\".",
       "The most deadly deep-stack error: getting 500BB in with top pair top kicker. Deep, top pair is \"medium strength\" — pot control; only two pair, trips, straights+ support deep-stack shoves.",
@@ -73,14 +73,14 @@
     ],
     "local-deep-suited-connectors": [
       "Why Are Suited Connectors So Valuable Deep?",
-      "Suited connectors (like 76s, T9s) are \"high-EV speculative hands\" at deep stacks because:\n\n• Straight potential: can make 4 straights (e.g. 76s makes 7-8-9-T-J, 6-7-8-9-T, 5-6-7-8-9, 4-5-6-7-8)\n• Flush potential: can make the nut flush (you're the nuts if the flush A is in your hand)\n• Hidden value: straights/flushes are hard for opponents to spot, winning big pots\n• Double draws: the flop often gives OESD + flush draw (15-16 outs)\n\nDeep stacks amplify these potentials — making a big hand can win all the deep chips.",
+      "Suited connectors (like 76s, T9s) are \"high-EV speculative hands\" at deep stacks because:\n\n• Straight potential: can make 4 straights (counting both hole cards as part of the straight — e.g. 76s makes 3-4-5-6-7, 4-5-6-7-8, 5-6-7-8-9, 6-7-8-9-T; 7-8-9-T-J uses only the 7 and doesn't count)\n• Flush potential: can make the nut flush (if the flush A is in your hand you have the nuts)\n• Hidden value: straights/flushes are hard for opponents to spot, winning big pots\n• Double draws: the flop often gives OESD + flush draw (15-16 outs)\n\nDeep stacks amplify these potentials — making a big hand can win the large amount an opponent is willing to pay (realistically about 100-150BB).",
       "Suited-connector EV formula (simplified): EV = P(make straight/flush) × average win - P(miss) × investment. Deep stacks hugely raise \"average win\", so even at only 5-8% P(make), overall EV is positive.",
       "Position and Range for Suited Connectors",
-      "Recommended deep-stack suited-connector ranges:\n\n• UTG: 54s-T9s (only the strongest, about 6 combos)\n• MP: 43s-JTs (expanded to 10 combos)\n• CO: 32s-QJs (widest, about 12 combos)\n• BTN: all suited connectors + one-gappers (like 86s, 97s)\n\nKey: suited connectors need positional advantage. BTN/CO play the widest; UTG tightens up.",
-      "Example hand: NL200, 500BB effective, BTN holds 8♠7♠\nCO opens 8BB, you call on the BTN (deep + position; 76s/87s etc. are all +EV)\n\nFlop: 6♠9♠T♦\n• You have an OESD (7-8-9-T or 5-6-7-8-9) + flush draw\n• 15 outs total (9 flush + 6 straight, minus the duplicate 5♠/J♠)\n• Make probability: about 32% (one street, 15/47) or 54% (two streets)\n\nCorrect play:\n• CO C-Bets 6BB → you call (excellent implied odds)\n• Turn 5♠ → you make the straight-flush; CO keeps betting → you raise or call to induce a river shove\n\nWrong play: raising the flop exposes your hand, lets CO fold weak hands, and loses deep value",
+      "Recommended deep-stack suited-connector ranges:\n\n• UTG: 54s-T9s (only the strongest suited connectors, about 6 combos)\n• MP: 43s-JTs (expanded to 8 combos)\n• CO: 32s-QJs (widest, about 10 combos)\n• BTN: all suited connectors + one-gappers (like 86s, 97s)\n\nKey: suited connectors need positional advantage. BTN/CO play the widest; UTG tightens up.",
+      "Example hand: NL200, 500BB effective, BTN holds 8♠7♠\nCO opens 8BB, you call on the BTN (deep + position; 76s/87s etc. are all +EV)\n\nFlop: 9♠6♠2♦\n• You have an OESD (7-8-9-T or 5-6-7-8-9) + flush draw\n• 15 outs total (9 flush + 6 straight, minus the duplicate 5♠/J♠)\n• Make probability: about 32% (one street, 15/47) or 54% (two streets)\n\nCorrect play:\n• CO C-Bets 6BB → you call (excellent implied odds)\n• Turn 5♠ → you make the straight flush; CO keeps betting → you raise or call to induce a river shove\n\nWrong play: raising the flop exposes your hand, lets CO fold weak hands, and loses deep value",
       "Postflop Strategy for Suited Connectors",
       "Deep-stack suited-connector postflop keys:\n\n• Hit a strong hand (straight/flush/two pair+): don't rush to raise — let the opponent keep betting to build the pot\n• Hit a draw: call rather than raise (good implied odds and hidden value)\n• Complete miss: fold, don't hang on\n• Hit top pair: pot control; top pair devalues deep\n\nCore mindset: suited connectors either make a big hand and win a big pot, or miss and fold. Avoid tangling with medium strength like top pair deep.",
-      "The hidden nature of suited connectors is key: when you make a straight (like 76s on a 4-5-8 flop), opponents rarely put you on it and keep value-betting two pair/trips, letting you win all the deep chips.",
+      "The hidden nature of suited connectors is key: when you make a straight (like 76s on a 4-5-8 flop), opponents rarely put you on it and keep value-betting two pair/trips, letting you win the large amount they are willing to pay.",
       "Deep-stacked \"double-barreling draws\" is a high-EV strategy: call the flop C-Bet, and if the turn brings extra outs (like flush draw plus straight draw) keep calling — deep implied odds support this aggressive calling."
     ],
     "local-exploit-calling-station": [
@@ -100,10 +100,10 @@
       "The Maniac is the second most common opponent type at domestic low stakes, with these features:\n\n• VPIP 40-55% (extremely loose)\n• PFR 30-45% (crazy raising)\n• AF 5.0+ (extremely aggressive)\n• 3-bet 12-20% (frequent 3-bets)\n\nTypical behavior: crazy raising/3-betting preflop; high-frequency C-Bet, double barrel, triple barrel postflop; frequent bluff all-ins; volatile emotions.",
       "Core maniac traits: loose, aggressive, high-frequency bluffs. Exploitation principles — tighten your range, trap with strong hands, never bluff him, control the pot.",
       "Exploitation Strategy: Tight-Aggressive Traps",
-      "The profit formula vs a maniac: patiently wait for strong hands and let him feed you chips.\n\nPreflop strategy:\n• Tighten your opening range (don't tangle with him using junk)\n• 4-Bet for value with QQ+/AK (he 5-Bet all-ins)\n• Medium hands (JJ/TT/AQ) can call and let him bluff postflop\n\nPostflop strategy:\n• Hit strong (two pair+): don't rush to raise — call to induce more bluffs\n• Medium strength (top pair): call 1-2 streets, but be cautious on big river bets\n• Draws: can call (the maniac bets big, good odds)\n\nNever bluff the maniac:\n• He doesn't fold — bluffing is −EV\n• No donk bets (let him lead)\n• No check-raise bluffs (he re-raise all-ins)",
-      "Example hand: NL25, maniac (VPIP 50/PFR 40), 100BB\nYou're CO with K♠K♦, open 3BB\nManiac 3-bets to 12BB on the BTN\nYou 4-Bet to 28BB\nManiac 5-Bet all-in 100BB\n\nAnalysis:\n• The maniac's 5-Bet all-in range is extremely wide (may include 88+/AQ+/even KQ/bluffs)\n• KK is 75%+ vs that range\n\nCorrect play: call the all-in\nEV analysis (at the call decision point): you've already invested 31BB (3+28) and must call 69BB more (100BB effective, the excess returned); pot at the decision point = 1.5+3+12+28+69 = 113.5BB\nEV = 0.75 × 113.5 - 0.25 × 69 ≈ +68BB (the 113.5 net win excludes your own further investment — no double counting)\n\nWrong play: fold \"afraid of AA\", wasting the maniac's wide-range advantage",
+      "The profit formula vs a maniac: patiently wait for strong hands and let him feed you chips.\n\nPreflop strategy:\n• Tighten your opening range (don't tangle with him using junk)\n• 4-bet for value with QQ+/AK (he 5-bet all-ins)\n• Medium hands (JJ/TT/AQ) can call and let him bluff postflop\n\nPostflop strategy:\n• Hit strong (two pair+): don't rush to raise — call to induce more bluffs\n• Medium strength (top pair): call 1-2 streets, but be cautious on big river bets\n• Draws: can call (the maniac bets big, good odds)\n\nNever bluff the maniac:\n• He doesn't fold — bluffing is −EV\n• No donk bets (let him lead)\n• No check-raise bluffs (he re-raise all-ins)",
+      "Example hand: NL25, maniac (VPIP 50/PFR 40), 100BB\nYou're CO with K♠K♦, open 3BB\nManiac 3-bets to 12BB on the BTN\nYou 4-bet to 28BB\nManiac 5-bet all-in 100BB\n\nAnalysis:\n• The maniac's 5-bet all-in range is extremely wide (may include 88+/AQ+/even KQ/bluffs)\n• KK is 75%+ vs that range\n\nCorrect play: call the all-in\nEV analysis (at the call decision point): you've already invested 28BB (3+28); the maniac's 100BB already includes his 12BB 3-bet — don't double count; you must call 72BB more (100BB effective, excess returned); pot at the decision point = SB 0.5 + BB 1 + maniac 100 + your 28 = 129.5BB\nEV = 0.75 × 129.5 - 0.25 × 72 = 97.125 - 18 ≈ +79.1BB (the 129.5 net win excludes your own further investment — no double counting)\n\nWrong play: fold \"afraid of AA\", wasting the maniac's wide-range advantage",
       "When to Use Trap Plays",
-      "The most profitable play vs a maniac is the \"strong-hand trap\":\n\n• Preflop: call his 3-bet with AA/KK (rather than 4-Bet), letting him keep bluffing postflop\n• Postflop: check-call when you hit a set/nuts rather than raising\n• Let him \"feed\" you the chips\n\nTrap timing:\n• When you have positional advantage (BTN/CO)\n• When effective stacks are deep (100BB+, giving him more bluff room)\n• On dry boards (like AK2r, he won't believe you hit)\n\nAvoid trapping:\n• Multiway pots (others may outdraw)\n• Wet boards (like T♠9♠8♠, your top pair may already be outdrawn)",
+      "The most profitable play vs a maniac is the \"strong-hand trap\":\n\n• Preflop: call his 3-bet with AA/KK (rather than 4-bet), letting him keep bluffing postflop\n• Postflop: check-call when you hit a set/nuts rather than raising\n• Let him \"feed\" you the chips\n\nTrap timing:\n• When you have positional advantage (BTN/CO)\n• When effective stacks are deep (100BB+, giving him more bluff room)\n• On dry boards (like AK2r, he won't believe you hit)\n\nAvoid trapping:\n• Multiway pots (others may outdraw)\n• Wet boards (like T♠9♠8♠, your top pair may already be outdrawn)",
       "The most common maniac-exploitation error: getting pulled into his aggression and \"bluff-warring\" with him. That's exactly what the maniac wants — his range is wide but you're also bluffing, and long-term you lose worse.",
       "Emotion management is critical vs a maniac. He'll frequently bad-beat you (hitting miracles with junk), but long-term his chips flow to you. Stay patient, don't tilt."
     ],
@@ -122,25 +122,25 @@
     "local-exploit-lag": [
       "Identifying the LAG",
       "The LAG (Loose Aggressive) is the hardest opponent type at domestic mid-stakes, with these features:\n\n• VPIP 25-35% (loose but not excessive)\n• PFR 20-28% (high-frequency raising)\n• AF 3.5-4.5 (aggressive)\n• 3-bet 8-12% (frequent 3-bets)\n• Fold to 3-bet 35-45% (won't easily fold)\n\nDifference from the maniac: the LAG's range is wide but logical and he folds; the maniac's range is wide and illogical and never folds. The LAG is harder to exploit because he combines aggression with judgment.",
-      "Core LAG traits: loose, aggressive, logical, folds. Exploitation principles — 4-Bet with strong hands, call with medium hands, pressure with position, avoid being dragged into his rhythm.",
-      "Exploitation Strategy: 4-Bets and Calling Traps",
-      "The profit formula vs a LAG: fight his raises with strong hands and pressure his wide range with position.\n\nPreflop 4-Bet value:\n• The LAG 3-bets frequently (8-12%); your TT+/AQ+ should 4-Bet actively\n• The 4-Bet range can widen to 88+/AJ+ (he 5-Bet all-ins or folds with a wide range)\n• Occasionally 4-Bet bluff (with blockers like A2s-A5s)\n\nCalling traps:\n• Call his 3-bet with AA/KK (rather than 4-Bet), letting him keep attacking postflop\n• Check-call when you hit strong rather than raising\n• The LAG keeps C-Bet/double-barreling; calling lets him build the pot\n\nPositional advantage:\n• The LAG clearly plays worse out of position\n• You can call his 3-bet on the BTN/CO (position + strong hand)\n• Use the positional information edge to exploit his wide range",
-      "Example hand: NL100, LAG in CO (VPIP 30/PFR 25), you're BTN with Q♠Q♦\n\nPreflop:\n• LAG CO opens 3BB\n• You BTN 3-bet to 10BB\n• LAG 4-Bets to 24BB\n\nAnalysis:\n• The LAG's 4-Bet range is wide (includes AQ+/JJ+/bluffs)\n• QQ is about 70% vs that range\n• Deep-stacked you can 5-Bet all-in or call as a trap\n\nCorrect play: call (trap, letting him keep C-Bet-bluffing postflop)\n• He C-Bets 80% postflop\n• You hit a Q and can call/raise for value\n\nWrong play: instantly 5-Bet all-in, letting him fold AQ/JJ that you dominate",
+      "Core LAG traits: loose, aggressive, logical, folds. Exploitation principles — 4-bet with strong hands, call with medium hands, pressure with position, avoid being dragged into his rhythm.",
+      "Exploitation Strategy: 4-bets and Calling Traps",
+      "The profit formula vs a LAG: fight his raises with strong hands and pressure his wide range with position.\n\nPreflop 4-bet value:\n• The LAG 3-bets frequently (8-12%); your TT+/AQ+ should 4-bet actively\n• The 4-bet range can widen to 88+/AJ+ (he 5-bet all-ins or folds with a wide range)\n• Occasionally 4-bet bluff (with blockers like A2s-A5s)\n\nCalling traps:\n• Call his 3-bet with AA/KK (rather than 4-bet), letting him keep attacking postflop\n• Check-call when you hit strong rather than raising\n• The LAG keeps C-Bet/double-barreling; calling lets him build the pot\n\nPositional advantage:\n• The LAG clearly plays worse out of position\n• You can call his 3-bet on the BTN/CO (position + strong hand)\n• Use the positional information edge to exploit his wide range",
+      "Example hand: NL100, LAG in CO (VPIP 30/PFR 25), you're BTN with Q♠Q♦\n\nPreflop:\n• LAG CO opens 3BB\n• You BTN 3-bet to 10BB\n• LAG 4-bets to 24BB\n\nAnalysis:\n• The LAG's 4-bet range is wide (includes AQ+/JJ+/bluffs)\n• QQ is about 70% vs that range\n• Deep-stacked you can 5-bet all-in or call as a trap\n\nCorrect play: call (trap, letting him keep C-Bet-bluffing postflop)\n• He C-Bets 80% postflop\n• You hit a Q and can call/raise for value\n\nWrong play: instantly 5-bet all-in, letting him fold AQ/JJ that you dominate",
       "Postflop Keys Against the LAG",
       "Postflop strategy vs a LAG:\n\nHit strong (two pair+):\n• Don't rush to raise — call to induce more C-Bet/double barrels\n• River raise for extra value\n\nHit top pair:\n• Call 1-2 streets (LAG's range is wide; top pair still has value)\n• Be cautious on big river bets (LAG triple-barrel bluffs but also has strong hands)\n\nComplete miss:\n• Don't fold easily (LAG C-Bets at high frequency; your blind is already invested)\n• Call one street to probe the turn\n• Fold when he double-barrels the turn (LAG double barrels usually have a hand)\n\nDraws:\n• The LAG bets big, so draw odds are good — call\n• Raise when you hit (LAG's range is wide; he calls your strong hands)",
       "The most common LAG-exploitation error: getting scared by his raise frequency and over-folding. The LAG's range is wide; your top pair/medium pairs still have significant value — call selectively rather than folding everything.",
       "The key vs a LAG: maintain positional advantage. Sit to his left, call his opens from BTN/CO, and use the positional information edge to judge his range strength. Out of position, tighten your range to avoid being dragged into his rhythm."
     ],
     "local-gto-vs-exploit": [
-      "💡 This lesson connects to Level 4's \"GTO Basics\" (l4-gto-basics) and \"Frequency Balance\" (l4-frequency-balance) — finish those first. Here we apply GTO thinking to low-stakes games, focusing on the practical decision of when (and how much) to deviate.",
+      "💡 Further reading: compare Level 4's \"GTO Basics\" (l4-gto-basics) and \"Frequency Balance\" (l4-frequency-balance). This lesson is independent of L4/L5 — finishing L1–L3 is enough to take it. It focuses on the practical decision of when to deviate in domestic live low-stakes games.",
       "The Nature of GTO vs Exploitation",
       "GTO (Game Theory Optimal): the game-theoretically optimal strategy whose goal is \"not being exploited\". When you don't know the opponent's tendencies, GTO is the best default.\n\nExploitative: adjusting strategy against a specific opponent weakness, with the goal of \"maximizing EV\". When you know the opponent's tendencies, exploitation makes more money than GTO.\n\nKey insight: GTO isn't the \"strongest strategy\" but the \"strategy no strategy can beat\". Against an opponent with weaknesses, pure GTO actually has lower EV than targeted exploitation.",
       "Decision framework: opponent data sufficient + clear weakness → exploit; data insufficient or opponent is high-level → GTO. They aren't opposites but dynamically switchable.",
       "When to Use GTO",
       "Stick with GTO in these scenarios:\n\n• Unknown opponent: without data to back exploitation, GTO is the safest default\n• Strong REG opponent: high-level opponents leave little exploitation room and high reverse-exploitation risk\n• Multiway pots: exploiting a single opponent is already complex; GTO is steadier multiway\n• Online mid-high stakes (NL200+): the player pool approaches GTO, narrowing exploitation room\n• Tournament bubble: under ICM pressure, GTO + ICM adjustments are safest\n\nGTO advantages: stable, hard to counter-exploit, predictable long-term EV.",
-      "Example: first encounter with an unknown opponent\nYou're BTN with A♠5♠, open 2.5BB\nUnknown opponent 3-bets to 10BB from the BB\n\nGTO response: mixed strategy — 70% fold / 25% call / 5% 4-Bet bluff\n• A5s is a standard 4-Bet-bluff hand (A blocker + flush potential)\n• But against an unknown you don't need to use the mix immediately\n• In practice, simplify to: fold (conservative) or 4-Bet bluff (probe the opponent's reaction)\n\nWrong play: deciding by \"feel\" with no strategic framework. First observe the opponent's reactions, accumulate data, then exploit.",
+      "Example: first encounter with an unknown opponent\nYou're BTN with A♠5♠, open 2.5BB\nUnknown opponent 3-bets to 10BB from the BB\n\nGTO response: mixed strategy — 70% fold / 25% call / 5% 4-bet bluff\n• A5s is a standard 4-bet-bluff hand (A blocker + flush potential)\n• But against an unknown you don't need to use the mix immediately\n• In practice, simplify to: fold (conservative) or 4-bet bluff (probe the opponent's reaction)\n\nWrong play: deciding by \"feel\" with no strategic framework. First observe the opponent's reactions, accumulate data, then exploit.",
       "When to Use Exploitation",
-      "Switch to exploitation in these scenarios:\n\n• Opponent data sufficient (>100 hands): VPIP/PFR/AF/Fold to C-Bet are reliable\n• Clear opponent tendencies: e.g. Fold to C-Bet 70%+ (add C-Bet bluffs)\n• Online low stakes (NL2-NL50): the pool broadly deviates from GTO, big exploitation room\n• Live clubs: distinct player types (many stations/maniacs), high exploitation returns\n• Heads-up: 1v1 exploits a single opponent most directly\n\nExploitation advantages: higher EV ceiling than GTO, squeezing opponent weaknesses.",
+      "Switch to exploitation in these scenarios:\n\n• Sufficient opponent data (at least 50 hands, 100+ more reliable): VPIP/PFR/AF/Fold to C-Bet are reliable\n• Clear opponent tendencies: e.g. Fold to C-Bet 70%+ (add C-Bet bluffs)\n• Online low stakes (NL2-NL50): the pool broadly deviates from GTO, big exploitation room\n• Live clubs: distinct player types (many stations/maniacs), high exploitation returns\n• Heads-up: 1v1 exploits a single opponent most directly\n\nExploitation advantages: higher EV ceiling than GTO, squeezing opponent weaknesses.",
       "The core GTO-vs-exploitation tradeoff: GTO has a high floor (won't lose badly) and low ceiling (won't win much); exploitation has a low floor (can be counter-exploited) and high ceiling (can win a lot). The less data, the more you lean GTO; the more data, the more you lean exploitation.",
       "In practice: keep GTO as the default baseline to protect yourself, and deviate only on opponent leaks that are backed by enough hands and point in one clear direction. Size the deviation as “observable deviation × (1 - opponent adjustment probability)” — the more likely the opponent is to adjust, the smaller the deviation. There is no universally valid fixed GTO/exploitation split; it follows from sample size and opponent type."
     ],
@@ -149,7 +149,7 @@
       "Deviating from GTO isn't \"by feel\" but based on the opponent's statistical deviations. The criteria:\n\n1. Sufficient data: at least 50 hands of sample (100+ is better)\n2. Significant deviation: a statistic deviates 20%+ from its reference baseline\n3. One-directional deviation: the opponent's deviation is \"one-way\" (e.g. always calls too much, not random)\n\nReference baselines (two different sources — don't conflate them):\n• VPIP/PFR: about 22/18 (6-max) — a common population stat for regulars (REG), not a Nash equilibrium output\n• Fold to C-Bet: about 45-50% (typical equilibrium range)\n• 3-bet: about 7-9% (typical equilibrium range)\n• Fold to 3-bet: about 55% (typical equilibrium range)",
       "Deviation principle: adjust in the \"opposite direction\" of the opponent's deviation. Opponent calls a lot → more value, less bluff; opponent folds a lot → more bluff, less value.",
       "Common Deviation Scenarios",
-      "Scenario 1: opponent Fold to C-Bet 65%+ (common equilibrium band about 45-50%)\n• Deviation: folds too much (+15-20%)\n• Adjust: increase C-Bet frequency (including bluffs), reduce C-Bet size\n• Extreme: 100% C-Bet 1/3 pot with almost any two cards\n\nScenario 2: opponent Fold to C-Bet under 25% (common equilibrium band about 45-50%)\n• Deviation: calls too much (-20%)\n• Adjust: cut C-Bet bluffs, only value C-Bet, size up\n• Extreme: pure value 2/3 pot+, never bluff\n\nScenario 3: opponent 3-bet 15%+ (common equilibrium band about 7-9%)\n• Deviation: 3-bets too much (+6-8%)\n• Adjust: tighten the opening range, 4-Bet value with strong hands\n• Extreme: open only premium hands, making his 3-bet bluffs worthless\n\nScenario 4: opponent Fold to 3-bet 75%+ (common equilibrium band about 55%)\n• Deviation: folds too much (+20%)\n• Adjust: increase 3-bet bluff frequency (with blockers like A2s-A5s, K9s)\n• Extreme: widen the 3-bet range markedly (with plenty of bluffs)",
+      "Scenario 1: opponent Fold to C-Bet 65%+ (common equilibrium band about 45-50%)\n• Deviation: folds too much (+15-20%)\n• Adjust: increase C-Bet frequency (including bluffs), reduce C-Bet size\n• Extreme: 100% C-Bet 1/3 pot with almost any two cards\n\nScenario 2: opponent Fold to C-Bet under 25% (common equilibrium band about 45-50%)\n• Deviation: calls too much (-20%)\n• Adjust: cut C-Bet bluffs, only value C-Bet, size up\n• Extreme: pure value 2/3 pot+, never bluff\n\nScenario 3: opponent 3-bet 15%+ (common equilibrium band about 7-9%)\n• Deviation: 3-bets too much (+6-8%)\n• Adjust: tighten the opening range, 4-bet value with strong hands\n• Extreme: open only premium hands, making his 3-bet bluffs worthless\n\nScenario 4: opponent Fold to 3-bet 75%+ (common equilibrium band about 55%)\n• Deviation: folds too much (+20%)\n• Adjust: increase 3-bet bluff frequency (with blockers like A2s-A5s, K9s)\n• Extreme: widen the 3-bet range markedly (with plenty of bluffs)",
       "Example hand: opponent sample 200 hands, Fold to C-Bet 68% (well above the typical equilibrium range)\nYou're BTN with 8♣9♦ (weak, missed), open 2.5BB, opponent calls from the BB\nFlop: K♠5♦2♥ (dry, you completely missed)\nOpponent checks\n\nBalanced strategy (illustrative, not a solver output): C-Bet at a fairly high frequency (mixing value and bluffs)\nExploitation strategy: 100% C-Bet 1/3 pot (2BB)\n\nEV analysis (recomputed only from the numbers given in this example):\n• Opponent Fold to C-Bet 68%, C-Bet success 68%\n• EV = 0.68 × 5.5 - 0.32 × 2 = 3.74 - 0.64 = +3.10BB\n• Comparison baseline: assume the mixed-strategy EV of this C-Bet decision under equilibrium is about +1.5BB (an illustrative figure used to show the order of magnitude of the gain from deviating — not a solver output)\n• Against that illustrative baseline, the exploitative line gains roughly (3.10 - 1.5) / 1.5 ≈ +107%\n\nConclusion: the opponent folds far more than the typical equilibrium range — clearly deviate from GTO toward exploitation",
       "The Risks and Boundaries of Deviation",
       "Deviating from GTO isn't unlimited; watch out for:\n\n• Data sample: statistics under 50 hands are unreliable — avoid premature deviation\n• Opponent adaptation: strong opponents detect your deviation and counter-exploit — check periodically\n• Multiway spots: deviation risk is higher multiway, be more conservative\n• Your own balance: still keep some balance when deviating, avoiding being read to death\n\nDeviation check: re-examine the opponent's statistics every 50-100 hands to confirm the deviation persists. If the opponent adjusts, return to GTO or re-deviate.",
@@ -157,15 +157,15 @@
       "When using a HUD, watch the \"sample size\" indicator. VPIP/PFR are reliable after about 20 hands, but Fold to C-Bet/3-bet need 100+ hands to stabilize. Don't use under-threshold statistics as a basis for deviation."
     ],
     "local-mental-tilt-recognition": [
-      "💡 This lesson connects to Level 5's \"Tilt Control\" (l5-tilt); finish that first. It targets low-stakes games in our local player pools, focusing on real in-session tilt triggers and responses, plus stop-loss discipline.",
+      "💡 Further reading: compare Level 5's \"Tilt Control\" (l5-tilt); this lesson does not depend on L4/L5 — finishing L1–L3 is enough to take it. It focuses on tilt triggers and responses at domestic live clubs, plus stop-loss discipline.",
       "What Is Tilt?",
       "Tilt is a poker player's biggest enemy. It refers to emotional swings from negative events (bad beats, losing streaks, opponent provocation, etc.) that lead to irrational decisions.\n\nDomestic low-stakes players tilt especially easily: high rake, large variance, and lucky opponents (stations hitting miracles with junk) all trigger emotional loss of control.\n\nKey insight: tilt won't make you \"feel\" out of control; it makes you \"think\" you're making correct decisions while actually deviating from optimal strategy.",
       "The nature of tilt: the emotional system hijacks the rational decision system. You're not \"deliberately\" playing badly — your brain auto-selects a suboptimal strategy under emotional pressure.",
       "Early Tilt Signals",
       "Recognize tilt's physical and behavioral signals:\n\nPhysical signals:\n• Racing heart, shallow breathing\n• Blushing, sweating, muscle tension (especially jaw/shoulders)\n• Posture changes: leaning forward, clenching fists, bouncing legs\n• Narrowed vision (tunnel vision)\n\nBehavioral signals:\n• Opening range clearly widens (opening with junk like K5o, 96o)\n• Bet sizes grow (sudden overbets or all-ins)\n• Frequent bluffs (retaliatory attacks)\n• Calling down to the river (\"I have to see what he has\")\n• Inability to fold (insisting on getting top pair in)\n\nMental signals:\n• \"I have to win it back\"\n• \"This table's luck is terrible, I need to change tables\"\n• \"This opponent is annoying, I need to teach him a lesson\"\n• \"One more hand and I'll quit\"",
-      "Example scenario: tilt after consecutive bad beats\n\nHand 1: your AA all-in loses to KK (river K)\nHand 2: your KK all-in loses to QQ (river Q)\nHand 3: your AK top pair loses to 72 (river two pair)\n\nTilt signals:\n• Racing heart, shallow breathing\n• Hand 4: you open K9o (you normally wouldn't)\n• Hand 5: you call a 3-bet with 87o (you normally wouldn't)\n• Hand 6: you river all-in bluff (retaliatory)\n\nCorrect response:\n• Immediately stand up and leave the table for 5-10 minutes\n• Breathe deeply 10 times (4s inhale, 7s hold, 8s exhale)\n• Drink water, walk around, use the restroom\n• Assess: can you still make rational decisions? If not, stop for today\n\nWrong response: keep playing, \"win it back\" — this usually leads to bigger losses",
+      "Example scenario: tilt after consecutive bad beats at a local club cash game\n\nHand 1: your AA all-in loses to an opponent's KK (river K)\nHand 2: your KK all-in loses to an opponent's QQ (river Q)\nHand 3: your AK top pair loses to a calling station's 72 (river two pair)\n\nTilt signals:\n• Racing heart, shallow breathing\n• Hand 4: you open K9o (you normally wouldn't)\n• Hand 5: you call a 3-bet with 87o (you normally wouldn't)\n• Hand 6: you river all-in bluff (retaliatory)\n\nCorrect response:\n• Immediately stand up and leave the table for 5-10 minutes\n• Breathe deeply 10 times (4s inhale, 7s hold, 8s exhale)\n• Drink water, walk around, use the restroom\n• Assess: can you still make rational decisions? If not, stop for today\n\nWrong response: keep playing, \"win it back\" — this usually leads to bigger losses",
       "Tilt Types and Responses",
-      "Different tilt types need different responses:\n\n1. Loss tilt (most common): wanting to \"chase back\" after consecutive losses\n• Response: leave the table and review decisions (not results)\n\n2. Injustice tilt: feeling \"unfair\" after bad beats\n• Response: remember variance is poker's nature; long-term skill wins\n\n3. Helplessness tilt: feeling you can't affect results\n• Response: drop to a lower stake for a few hands to regain control\n\n4. Revenge tilt: wanting to \"teach a specific opponent a lesson\"\n• Response: change tables and avoid tangling with him\n\n5. Fatigue tilt: decision quality drops after long sessions\n• Response: rest regularly; sessions no longer than 2 hours",
+      "Different tilt types need different responses:\n\n1. Loss tilt (most common): wanting to \"chase back\" after consecutive losses\n• Response: leave the table and review decisions (not results)\n\n2. Injustice tilt: feeling \"unfair\" after bad beats\n• Response: remember variance is poker's nature; long-term skill wins\n\n3. Helplessness tilt: feeling you can't affect results\n• Response: drop to a lower stake for a few hands to regain control\n\n4. Revenge tilt: wanting to \"teach a specific opponent a lesson\"\n• Response: change tables and avoid tangling with him\n\n5. Fatigue tilt: decision quality drops after long sessions\n• Response: take scheduled breaks; keep each session within 90–120 minutes",
       "The most deadly tilt cognitive error: thinking \"I can control myself\". Tilt is the subconscious taking over decisions — you feel rational but are actually out of control. The best response is \"prevention\" — set hard stop-losses and leave on schedule.",
       "Use a session log to record emotional states: after each session mark \"today's mood (1-5)\" and correlate with profit/loss. Long-term data reveals that \"poor mood correlates with heavy losses\", building emotional-management awareness."
     ],
@@ -174,22 +174,22 @@
       "Poker is a high-variance game; even with an edge, short-term losses can be large. A stop-loss is a hard rule protecting bankroll and mindset: you must stop when reaching the loss threshold, regardless of \"feelings\".\n\nDomestic low-stakes players' most common problem: no stop-loss, continuing to \"chase back\" after losses — small losses become big losses, big losses become bust.\n\nKey insight: a stop-loss isn't \"admitting failure\" but \"protecting your future self\". Today's loss has already happened; the stop-loss prevents tomorrow's bigger loss.",
       "The nature of a stop-loss: replacing emotional decisions with preset rules. In an emotional state you always feel \"one more hand and I'm even\"; a hard stop-loss forcibly cuts this loop.",
       "Setting Stop-Loss Rules",
-      "Recommended stop-loss rules:\n\nBy buy-in:\n• Single-session stop-loss: 3 buy-ins (e.g. NL100 stop at 300BB)\n• Single-day stop-loss: 5 buy-ins (500BB)\n• Single-week stop-loss: 10 buy-ins (1000BB)\n\nBy emotional state:\n• Down 2 buy-ins consecutively: pause 15 minutes, assess emotions\n• Down 3 buy-ins consecutively: force-stop the day's session\n• Feeling tilt: stop immediately, win or lose\n\nBy time:\n• Session no longer than 2 hours (fatigue stop-loss)\n• Day no longer than 6 hours (cumulative fatigue stop-loss)\n• 3 consecutive losing days: rest 1 day (deep stop-loss)",
-      "Example: an NL50 player's stop-loss rules (buy-in = 100BB = $50)\n\nSingle-session stop-loss: 3 × 100BB = 300BB ($150)\nSingle-day stop-loss: 5 × 100BB = 500BB ($250)\nSingle-week stop-loss: 10 × 100BB = 1000BB ($500)\n\nScenario: Monday session loses 300BB (triggers the single-session stop-loss)\n• Correct: immediately stop Monday's session\n• Wrong: change tables and keep playing \"to change the luck\"\n\nScenario: Monday to Wednesday cumulative loss 800BB\n• Assess: near the weekly stop-loss (1000BB); how are the emotions?\n• If stable: Thursday can continue, but tighten the session stop-loss to 200BB\n• If unstable: rest Thursday and Friday, restart next week\n\nScenario: single session down 200BB but feeling tilt\n• Correct: stop immediately (emotional stop-loss outranks amount stop-loss)\n• Wrong: \"not at 300BB yet, keep playing\"",
+      "Recommended stop-loss rules:\n\nBy buy-in (unified):\n• Per-session stop-loss: 3 buy-ins (e.g. NL100 stop at 300BB)\n• After triggering: rest at least 30 minutes, or end the day outright\n• Extended tiers: 5 buy-ins per day, 10 per week (cap reminders only; they do not replace the 3-buy-in per-session stop)\n\nBy emotional state:\n• 2 buy-ins lost consecutively: pause 15 minutes, assess emotions\n• 3 buy-ins lost consecutively: force-stop the day's session\n• Feeling tilt: stop immediately, win or lose\n\nBy time:\n• Each session recommended no longer than 90–120 minutes (fatigue stop-loss)\n• Day no longer than 6 hours (cumulative fatigue stop-loss)\n• 3 consecutive losing days: rest 1 day (deep stop-loss)",
+      "Example: an NL50 player's stop-loss rules (buy-in = 100BB = $50)\n\nPer-session stop-loss: 3 × 100BB = 300BB ($150)\nSingle-day stop-loss: 5 × 100BB = 500BB ($250)\nSingle-week stop-loss: 10 × 100BB = 1000BB ($500)\n\nScenario: Monday session loses 300BB (triggers the per-session stop-loss)\n• Correct: stop this session immediately and rest at least 30 minutes; end the day if emotions haven't settled\n• Wrong: change tables and keep playing \"to change the luck\"\n\nScenario: Monday to Wednesday cumulative loss 800BB\n• Assess: near the weekly stop-loss (1000BB); how are the emotions?\n• If stable: Thursday can continue, but tighten the stop-loss to 200BB per session\n• If unstable: rest Thursday and Friday, restart next week\n\nScenario: single session down 200BB but feeling tilt\n• Correct: stop immediately (emotional stop-loss outranks amount stop-loss)\n• Wrong: \"not at 300BB yet, keep playing\"",
       "Psychological Obstacles to Executing the Stop-Loss",
       "Common psychological obstacles when executing a stop-loss:\n\n1. \"One more hand and I'm even\"\n• Truth: every hand is independent; the loss has happened; \"one more hand\" has negative expectation (you're already tilting)\n• Response: preset automatic stops (timer, amount alarm)\n\n2. \"Today's luck is bad, tomorrow will be better\"\n• Truth: luck doesn't \"owe\" you; tomorrow may be worse\n• Response: decide on long-term EV, not short-term luck expectations\n\n3. \"I'm technically better than the opponent, I should win\"\n• Truth: an edge only shows long-term; short-term variance dominates\n• Response: accept short-term losses as the cost of a winning technique\n\n4. \"A stop-loss is admitting defeat\"\n• Truth: a stop-loss protects bankroll and mindset — professional discipline\n• Response: view it as \"cost control\", not \"admitting defeat\"",
       "The most deadly stop-loss error: \"breaking the rule\" and continuing after the stop-loss triggers. Once you break it, the rule loses meaning and becomes even harder to follow next time. Adhere to the \"zero exceptions\" principle.",
-      "Use an app or timer to support the stop-loss: set a 2-hour single-session timer and force-stop on schedule. Use a bankroll-tracking sheet to record daily profit/loss and force rest when the weekly stop-loss threshold is hit."
+      "Use an app or timer to support the stop-loss: set a 90-120 minute session timer and force a break when it rings; once the 3-buy-in per-session stop triggers, first leave the table for at least 30 minutes or end the day outright. Use a bankroll sheet to record daily profit/loss."
     ],
     "local-mental-session-management": [
       "The Core Principles of Session Management",
       "A single session's profit/loss doesn't matter; long-term accumulated EV is the root of profit. Session management's goals: maintain decision quality, control fatigue, and accumulate long-term advantage.\n\nDomestic low-stakes players' most common problems: overlong sessions (4-6 hours or all-night), fatigued decisions, and emotional raising. All erode long-term EV.\n\nKey insight: poker isn't \"play more, win more\" but \"decision quality × hand count = long-term profit\". Fatigue and emotion significantly reduce decision quality.",
-      "Session management = decision-quality protection. The optimal session length varies by person; decision quality typically drops noticeably after 90-120 minutes — rest regularly.",
+      "Session management = decision-quality protection. Keep each session within 90-120 minutes and take scheduled breaks; end early when your state declines.",
       "Session Planning and Execution",
-      "Recommended session flow:\n\nBefore the session (10 minutes):\n• Assess current emotional and physical state (1-5; don't play under 3)\n• Set this session's goals (hands / duration / stop-loss)\n• Confirm bankroll sufficiency (at least 30 buy-ins)\n• Choose good tables (HUD data, table selection)\n\nDuring the session:\n• Rest 5 minutes every 60 (stand, walk, drink)\n• Deep rest 10 minutes every 90 (breathe, restroom, snack)\n• Sessions no longer than 2 hours\n• Stop immediately when the stop-loss triggers\n\nAfter the session (5 minutes):\n• Record profit/loss, hands, duration\n• Mark the emotional state (1-5)\n• Record key hands (especially erroneous decisions)\n• Assess whether to continue (at least 1 hour between sessions)",
-      "Example: a pro's daily session schedule\n\nMorning 10:00-12:00 (2 hours)\n• Main session, most energetic\n• Goal: 500 hands, focused decisions\n• 12:00-13:00 lunch break\n\nAfternoon 14:00-16:00 (2 hours)\n• Second session\n• Goal: 500 hands\n• 16:00-19:00 long break (exercise, dinner)\n\nEvening 20:00-22:00 (2 hours)\n• Third session (optional)\n• Assess the first two sessions' state; skip if fatigued\n\nDaily total: 6 hours / 1500 hands\n• Rest 1-2 days weekly (prevent fatigue accumulation)\n• Monthly review (identify patterns, adjust strategy)\n\nContrast with common amateur errors:\n• All-night 8-10 hour sessions (decision quality plummets)\n• No fixed schedule (emotional starts)\n• No review (repeating mistakes)",
+      "Recommended session flow:\n\nBefore the session (10 minutes):\n• Assess current emotional and physical state (1-5; don't play under 3)\n• Set this session's goals (hands / duration / stop-loss)\n• Confirm bankroll sufficiency (at least 30 buy-ins)\n• Choose good tables (HUD data, table selection)\n\nDuring the session:\n• Rest 5-10 minutes every 60 (stand, walk, drink)\n• Deep rest 10 minutes every 90 (breathe, restroom, snack)\n• Each session recommended no longer than 90-120 minutes\n• 3-buy-in per-session stop triggered: stop immediately, rest at least 30 minutes or end the day\n\nAfter the session (5 minutes):\n• Record profit/loss, hands, duration\n• Mark the emotional state (1-5)\n• Record key hands (especially erroneous decisions)\n• Assess whether to continue (at least 1 hour between sessions)",
+      "Example: a local live club player's weekend plan\n\nSaturday session 1, 14:00-15:30 (90 minutes)\n• Best state, focused decisions\n• Leave the table and rest at least 30 minutes afterwards\n\nSaturday session 2, 16:00-18:00 (within 120 minutes, optional)\n• Self-assess before playing; skip if under 3 or the 3-buy-in stop-loss has already triggered\n• Both sessions total about 3.5 hours at the table (90 + 120 minutes), not an all-night 8 hours\n\nSunday: rest, or at most 1-2 more sessions; rest at least 1-2 days every week\n• Monthly review (identify patterns, adjust strategy)\n\nContrast with common errors at local clubs:\n• Sitting for 8-10 hours straight all night (decision quality plummets)\n• No fixed schedule (emotional starts)\n• No review (repeating mistakes)",
       "Table Selection and Opponent Filtering",
-      "80% of session profit comes from table selection:\n\nSigns of a good table:\n• High Players/Flop% (>40% means loose)\n• Large average pots (>80BB)\n• 1-2 clearly weak players (stations/maniacs)\n• You have positional advantage (seated left of the weak player)\n\nSigns of a bad table:\n• All REGs (VPIP < 25%)\n• Small average pots (<40BB)\n• No weak players\n• No positional advantage\n\nPrinciple: rather than not playing at all, don't play bad tables. Waiting for a good table is more worthwhile than struggling on a bad one.",
+      "80% of session profit comes from table selection:\n\nSigns of a good table:\n• High Players/Flop% (>40% means loose)\n• Large average pots (>80BB)\n• 2+ clearly weak regulars/recreational players (stations/maniacs)\n• You have positional advantage (seated left of the weak player)\n\nSignals to change tables:\n• Most players at the table are strong regulars/pros\n• Small average pots (<40BB), no obvious weak players\n• No positional advantage for you\n\nPrinciple: stay at tables with \"2+ clearly weak regulars/recreational players\"; change tables when most are strong regulars/pros. Better not to play at all than to play a bad table. Waiting for a good table is more worthwhile than struggling on a bad one.",
       "The Mindset of Long-Term Profit",
       "Core mindsets for long-term poker profit:\n\n1. Focus on decisions, not results\n• Good decisions can lose (variance); bad decisions can win (luck)\n• Long-term, decision quality determines profit/loss\n• In review, ask \"was my decision right\" rather than \"did I win\"\n\n2. Accept variance\n• Even at 80% win rate, there's a 20% chance of losing\n• Losing 10 hands in a row to luck is normal\n• Don't let variance affect decisions\n\n3. Keep learning\n• Review 5-10 key hands weekly\n• Learn new strategies (GTO/exploitation/math)\n• Discuss with strong players\n\n4. Bankroll management\n• Keep 30-50 buy-ins\n• Immediately move down below 20 buy-ins\n• Don't play with living expenses",
       "The most deadly long-term-profit error: chasing \"short-term windfalls\" rather than \"long-term stability\". Today's 5 buy-in loss doesn't matter; what matters is how many correct decisions you made today. Long-term, correct decisions bring steady profit.",
@@ -211,8 +211,8 @@
       "question": "How does top pair top kicker (TPTK) value in a limp game?",
       "options": [
         "As strong as heads-up",
-        "Drops sharply",
         "Completely worthless",
+        "Drops sharply",
         "Stronger than a full house"
       ],
       "explanation": "Top pair devalues badly in multiway pots — in a 3-5 way pot the probability someone holds two pair+ rises significantly. TPTK is no longer an \"absolute strong hand\"."
@@ -221,9 +221,9 @@
       "question": "What is the main profit source in a limp game?",
       "options": [
         "Frequent bluffing",
-        "Isolation + speculative-hand implied odds + postflop exploitation",
+        "Winning big pots by luck",
         "Only AA/KK",
-        "Winning big pots by luck"
+        "Isolation + speculative-hand implied odds + postflop exploitation"
       ],
       "explanation": "Limp-game profit comes from three sources: isolating with strong hands, seeing flops cheaply with speculative hands, and postflop exploitation of passive players. Frequent bluffing is a losing strategy in station-heavy limp games."
     },
@@ -241,8 +241,8 @@
       "question": "Which hand type is best suited for isolation?",
       "options": [
         "K5o",
-        "TT and AQ+",
         "96o",
+        "TT and AQ+",
         "23o"
       ],
       "explanation": "TT+ and AQ+ are strong hands suited to isolating — building pots and compressing opponents. K5o, 96o, 23o are junk and shouldn't raise."
@@ -260,30 +260,30 @@
     "local-limp-multiway-q1": {
       "question": "How valuable is top pair top kicker (TPTK) in a 5-way pot?",
       "options": [
-        "Nuts — can get it in",
-        "Devalues badly — only one street",
+        "The nuts — can get it in",
+        "Devalues badly — worth only one street",
         "Completely useless",
         "Stronger than two pair"
       ],
-      "explanation": "TPTK wins only about 35% in a 5-way pot — devalued badly. Pot control; at most one street of value on the flop, then control after the turn."
+      "explanation": "In a 5-way pot TPTK wins only about 20-25% — devalued badly. Pot control; at most one street of value on the flop, then control after the turn; in a 3-way pot it's about 40-50%, clearly more valuable."
     },
     "local-limp-multiway-q2": {
-      "question": "How should C-Bet frequency adjust in multiway limp pots?",
+      "question": "In a 5-way pot, how often does an air-ball C-Bet get everyone to fold?",
       "options": [
-        "Raise to 80%",
-        "Lower to 30-40%",
-        "Keep at 60%",
-        "Always 100% C-Bet"
+        "About 80%",
+        "About 60%",
+        "About 25%",
+        "About 100%"
       ],
-      "explanation": "Multiway C-Bet success plummets (about 25% in a 5-way pot), so lower frequency to 30-40%. C-Bet only with strong hands or on dry boards."
+      "explanation": "In a 5-way pot C-Bet success drops to about 25%, so lower multiway C-Bet frequency to 30-40% and bet only with strong hands or on dry boards."
     },
     "local-limp-multiway-q3": {
       "question": "How valuable are draws in multiway pots?",
       "options": [
         "Devalue (easily raised)",
-        "Rise (good implied odds)",
+        "Completely useless",
         "Unchanged",
-        "Completely useless"
+        "Rise (good implied odds)"
       ],
       "explanation": "Multiway draws have excellent implied odds — see flops cheaply and win multiple stacks when hitting. Suited connectors are high +EV speculative hands multiway."
     },
@@ -298,34 +298,34 @@
       "explanation": "Domestic limpers rarely bluff; an active multiway raise is almost always two pair+. Fold medium strength like top pair immediately when raised."
     },
     "local-straddle-q1": {
-      "question": "What is the core advantage of a BTN straddle vs an UTG straddle?",
+      "question": "100BB effective, BTN straddle 2BB, no raises preflop (SB completes, BB calls). What is the SPR?",
       "options": [
-        "More chips",
-        "Acts last both preflop and postflop",
-        "Can bluff more",
-        "No difference"
+        "About 66.7",
+        "About 28.6",
+        "About 50",
+        "About 3.5"
       ],
-      "explanation": "A BTN straddle makes the BTN act last preflop (straddle right) + last postflop (positional advantage) — \"double positional advantage\"."
+      "explanation": "SPR = effective stack ÷ pot = 100 ÷ 3.5 ≈ 28.6 (without a straddle, 100 ÷ 1.5 ≈ 66.7). A straddle doesn't change effective stacks but enlarges the pot, clearly lowering SPR."
     },
     "local-straddle-q2": {
-      "question": "In a straddle game (preflop pot 1.5→3.5BB), which hand type drops most in value?",
+      "question": "Why do small pairs' set-mining implied odds get worse in a straddle game?",
       "options": [
-        "AA/KK",
-        "Small pairs and suited connectors",
-        "AK",
-        "AQ"
+        "Effective stacks are halved",
+        "The straddler's range is tighter",
+        "The straddle pre-loads the pot, lowering SPR and raising the preflop price",
+        "Rake increases"
       ],
-      "explanation": "The straddle halves effective stacks, worsening implied odds for small pairs (set mining) and suited connectors (big-pot potential) — their value drops."
+      "explanation": "A straddle doesn't change effective stacks (still 100BB), but the preflop pot goes from 1.5BB to 3.5BB and SPR falls from about 66.7 to about 28.6. The preflop calling price rises, worsening implied odds for small pairs and suited connectors."
     },
     "local-straddle-q3": {
-      "question": "How should opening raise size adjust in a straddle game?",
+      "question": "What is the main problem with UTG opening for 3BB in a straddle game?",
       "options": [
-        "Reduce to 2BB",
-        "Keep 3BB",
-        "Increase to 4-5BB",
-        "Always all-in"
+        "You should just shove in a straddle game",
+        "The open is too big and folds out everyone",
+        "AK shouldn't raise",
+        "The open is too small and easily called multiway, diluting strong-hand value"
       ],
-      "explanation": "The straddle game pot is bigger (already includes the 2BB straddle), so opening raises should increase to 4-5BB to avoid multiway calls diluting strong-hand value."
+      "explanation": "The straddle already pre-loads the pot to 3.5BB, so a 3BB open is too small relative to the pot and gets called multiway, diluting strong hands; open 4-5BB instead."
     },
     "local-ante-q1": {
       "question": "How does the ante structure affect pot odds?",
@@ -341,8 +341,8 @@
       "question": "How should the BTN steal range adjust in ante games?",
       "options": [
         "Tighten it",
-        "Widen it",
         "Keep it unchanged",
+        "Widen it",
         "Never steal"
       ],
       "explanation": "The ante makes stealing more profitable (bigger pot), so the BTN steal range should widen further above its standard widest tier."
@@ -351,21 +351,21 @@
       "question": "On a 0.2BB-ante 6-handed table, after the BTN raises 2.5BB, the BB's call odds are about:",
       "options": [
         "About 27.3% (no-ante level)",
-        "About 22.4% (better odds)",
+        "15%",
         "50%",
-        "15%"
+        "About 22.4% (better odds)"
       ],
       "explanation": "With the ante the pot before the call is 5.2BB and you call 1.5BB — required equity 1.5/6.7 ≈ 22.4%, clearly better than the no-ante 27.3%, so widen the defense range."
     },
     "local-deep-implied-q1": {
-      "question": "At 500BB deep, a small pair's set-mining implied odds are about:",
+      "question": "In a 500BB deep heads-up pot, a small pair calls 3BB to set mine. Under this lesson's \"realistically winnable\" framing, the implied odds are about:",
       "options": [
-        "33:1 (same as 100BB)",
-        "166:1",
-        "10:1",
-        "500:1"
+        "About 166:1",
+        "About 33:1-50:1",
+        "About 10:1",
+        "About 500:1"
       ],
-      "explanation": "At 500BB depth, calling 3BB and winning 500BB on a set gives implied odds of about 166:1 — far better than 100BB's 33:1."
+      "explanation": "This lesson counts a realistic 100-150BB win: 100-150 ÷ 3 ≈ 33:1-50:1. Taking 500 ÷ 3 = 166:1 treats the whole effective stack as winnable, but opponents won't pay 500BB with one pair."
     },
     "local-deep-implied-q2": {
       "question": "Which hand type relatively drops in value at deep stacks?",
@@ -382,8 +382,8 @@
       "options": [
         "Set mining with 55",
         "Suited connector 87s",
-        "Hitting top pair A with A7o",
-        "Straight draw with 76s"
+        "Straight draw with 76s",
+        "Hitting top pair A with A7o"
       ],
       "explanation": "A7o hitting top pair A is easily dominated by AT/AJ, potentially losing 500BB deep — a classic reverse implied odds trap."
     },
@@ -401,29 +401,29 @@
       "question": "The core reason suited connectors rise in value at deep stacks is:",
       "options": [
         "Higher win rate",
-        "Winning all the deep chips when making a big hand (implied odds)",
+        "Winning opponents' large payments when making a big hand (implied odds)",
         "Weaker opponents",
         "Lower rake"
       ],
-      "explanation": "Suited connectors can win the opponent's entire deep stack when making a straight/flush — excellent implied odds, the core reason their value rises deep."
+      "explanation": "When suited connectors make a straight/flush they can win the large amount an opponent is willing to pay — excellent implied odds, which is the core reason their value rises deep. But deeper effective stacks don't automatically mean winning more."
     },
     "local-deep-sc-q2": {
       "question": "The recommended UTG suited-connector range at deep stacks is:",
       "options": [
         "All suited connectors",
-        "54s-T9s (only the strongest)",
         "Don't play suited connectors",
+        "54s-T9s (only the strongest)",
         "32s+"
       ],
-      "explanation": "UTG has no positional advantage, so only play the strongest suited connectors (54s-T9s). BTN/CO can widen to all suited connectors."
+      "explanation": "UTG has no positional edge, so play only the strongest suited connectors (54s-T9s, 6 combos); MP up to 43s-JTs (8), CO up to 32s-QJs (10), and only BTN widens to all suited connectors plus one-gappers. The later the position, the wider the range."
     },
     "local-deep-sc-q3": {
       "question": "How should you play after making a straight at deep stacks?",
       "options": [
         "Immediately all-in",
-        "Call or small-raise to induce more bets",
+        "Fold",
         "Immediately big raise",
-        "Fold"
+        "Call or small-raise to induce more bets"
       ],
       "explanation": "Deep-stacked, keep the straight hidden — call or small-raise to induce more value bets, letting the opponent feed you the chips."
     },
@@ -451,8 +451,8 @@
       "question": "How should C-Bet size adjust against a station?",
       "options": [
         "Reduce to 1/3 pot",
-        "Increase to 2/3 pot or bigger",
         "Don't C-Bet",
+        "Increase to 2/3 pot or bigger",
         "Always pot size"
       ],
       "explanation": "A station doesn't fold, so increase C-Bet size to 2/3 pot or bigger for more value. Small sizes only \"win less\"."
@@ -461,21 +461,21 @@
       "question": "A station raising on the river usually represents:",
       "options": [
         "A bluff",
-        "The nuts or an extremely strong hand",
+        "A failed draw",
         "Top pair",
-        "A failed draw"
+        "The nuts or an extremely strong hand"
       ],
       "explanation": "Stations rarely raise; a river raise is almost always the nuts or an extremely strong hand. Fold two pair and below."
     },
     "local-exploit-cs-q4": {
-      "question": "What should the bluff strategy be against a station?",
+      "question": "You keep value-betting a calling station, and he grumbles \"why do you always bet?\" but keeps calling. What should you do?",
       "options": [
-        "High-frequency bluffs",
-        "Almost never bluff",
-        "Only triple barrel",
-        "Only river bluffs"
+        "Keep value-betting; adjust only when he actually changes his calling habits (starts folding or raising)",
+        "Stop betting immediately so you don't annoy him",
+        "Switch to high-frequency bluffing",
+        "Leave the table immediately"
       ],
-      "explanation": "A station's Fold to C-Bet is only 15-25%; bluffing is −EV. Almost never bluff — pure value betting."
+      "explanation": "A complaint is not an adjustment signal; actions are. The station's Fold to C-Bet is still only 15-25%, so keep betting value hands; narrow your value range only when his fold rate clearly rises or he starts raising."
     },
     "local-exploit-man-q1": {
       "question": "The core statistical feature of a Maniac is:",
@@ -491,19 +491,19 @@
       "question": "How should you play KK preflop against a maniac?",
       "options": [
         "Fold fearing AA",
-        "4-Bet for value or call as a trap",
         "Only call, never raise",
+        "4-bet for value or call as a trap",
         "Only all-in"
       ],
-      "explanation": "KK is 75%+ vs the maniac's wide range — 4-Bet for value or call as a trap to let him bluff."
+      "explanation": "KK is 75%+ vs the maniac's wide range — 4-bet for value or call as a trap to let him bluff."
     },
     "local-exploit-man-q3": {
       "question": "Which action should you avoid against a maniac?",
       "options": [
         "Trapping with strong hands",
-        "Bluff-warring with him",
+        "Controlling pot size",
         "Tightening the opening range",
-        "Controlling pot size"
+        "Bluff-warring with him"
       ],
       "explanation": "The maniac doesn't fold; bluff-warring with him is −EV. Patiently wait for strong hands and let him feed you the chips."
     },
@@ -520,8 +520,8 @@
     "local-exploit-nit-q1": {
       "question": "The core statistical feature of a Nit is:",
       "options": [
-        "VPIP 8-12%/Fold to Steal 70%+",
         "VPIP 45/PFR 5",
+        "VPIP 8-12%/Fold to Steal 70%+",
         "VPIP 50/PFR 40",
         "VPIP 20/PFR 18"
       ],
@@ -531,8 +531,8 @@
       "question": "Against a nit in the BB, what should the CO steal range be?",
       "options": [
         "Tighten the steal range",
-        "Widen the steal range substantially",
         "Keep it unchanged",
+        "Widen the steal range substantially",
         "Only AA"
       ],
       "explanation": "The nit's Fold to Steal is 70%+, so the CO should widen the steal range as far as it can — almost any two cards can steal."
@@ -541,9 +541,9 @@
       "question": "A nit raising postflop usually represents:",
       "options": [
         "A bluff",
-        "A set or stronger",
+        "A draw",
         "Top pair",
-        "A draw"
+        "A set or stronger"
       ],
       "explanation": "Nits raise very rarely; a postflop raise usually represents a set or stronger. Fold medium strength like top pair and two pair."
     },
@@ -560,8 +560,8 @@
     "local-exploit-lag-q1": {
       "question": "The core difference between a LAG and a Maniac is:",
       "options": [
-        "The LAG's range is wide but logical, and he folds",
         "The LAG doesn't raise",
+        "The LAG's range is wide but logical, and he folds",
         "The maniac is tighter",
         "No difference"
       ],
@@ -571,19 +571,19 @@
       "question": "Against a LAG's frequent 3-bets, how should TT/AQ+ respond?",
       "options": [
         "Fold",
-        "4-Bet for value",
         "Only call",
+        "4-bet for value",
         "Only all-in"
       ],
-      "explanation": "The LAG 3-bets 8-12%; TT+/AQ+ have a significant edge against his wide range — 4-Bet for value actively."
+      "explanation": "The LAG 3-bets 8-12%; TT+/AQ+ have a significant edge against his wide range — 4-bet for value actively."
     },
     "local-exploit-lag-q3": {
       "question": "How should you play top pair postflop against a LAG?",
       "options": [
         "Fold immediately",
-        "Call 1-2 streets, be cautious on the river",
+        "Only check",
         "Always all-in",
-        "Only check"
+        "Call 1-2 streets, be cautious on the river"
       ],
       "explanation": "The LAG's range is wide, so top pair still has value. Call 1-2 streets; be cautious on big river bets (the LAG may triple-barrel bluff or hold a strong hand)."
     },
@@ -608,24 +608,24 @@
       "explanation": "GTO's goal is \"not being exploited by any strategy\" — defensively optimal. Against an opponent with weaknesses, targeted exploitation has higher EV."
     },
     "local-gto-vs-exploit-q2": {
-      "question": "Which scenario should prioritize GTO?",
+      "question": "You've only played 15 hands at a local club and notice an opponent with VPIP 60%. What does this lesson suggest?",
       "options": [
-        "A known calling station",
-        "An unknown or strong-REG opponent",
-        "Online NL10",
-        "Live clubs"
+        "Immediately deviate hard from GTO and pure-exploit him",
+        "Only play AA and fold everything else",
+        "Stick mainly to the GTO baseline; 15 hands is too small a sample to deviate much on",
+        "Move up to higher stakes immediately"
       ],
-      "explanation": "Use GTO as the default when the opponent is unknown (no data for exploitation) or a strong REG (little exploitation room)."
+      "explanation": "15 hands is far too small to confirm a leak; VPIP-type stats need at least 100+ hands to stabilize. Use GTO as the default baseline, keep observing to build the sample, then make targeted deviations."
     },
     "local-gto-vs-exploit-q3": {
-      "question": "Against an opponent with Fold to C-Bet 70%+, how should you adjust?",
+      "question": "Why are exploitation returns higher at domestic live clubs than at online mid/high stakes?",
       "options": [
-        "C-Bet less",
-        "Increase C-Bet frequency (exploit his over-folding)",
-        "Keep GTO",
-        "Only value bet"
+        "You can't use a HUD live so anything goes",
+        "Live players are all close to GTO",
+        "Live games have no rake",
+        "Player types are more distinct (many stations/maniacs), so deviations get paid more often"
       ],
-      "explanation": "Fold to C-Bet 70%+ means he folds too much — increase C-Bet frequency (including bluffs) to exploit the over-folding."
+      "explanation": "Live low-stakes player types are distinct with stable leaks, so deviations targeting calling stations or tight-weak players cash in more easily; online mid/high pools are closer to GTO with less room to exploit."
     },
     "local-gto-vs-exploit-q4": {
       "question": "Which statement about deviating between GTO and exploitation is correct?",
@@ -648,34 +648,34 @@
       "explanation": "Deviating from GTO is based on the opponent's statistical deviations, not his fame. The criteria are sufficient data, significant deviation, and one-directional deviation."
     },
     "local-when-to-deviate-q2": {
-      "question": "Opponent Fold to C-Bet 65%+ (common equilibrium band about 50%); how should you deviate?",
+      "question": "An opponent has Fold to C-Bet below 25% (common equilibrium band about 45-50%). How should you deviate?",
       "options": [
-        "C-Bet less",
         "Increase C-Bet frequency (including bluffs)",
+        "Bluff C-Bet less; value-bet only and size up",
         "Keep GTO",
-        "Only value bet"
+        "Only make 1/3 pot small bluffs"
       ],
-      "explanation": "He folds too much — increase C-Bet frequency (including bluffs) to exploit the over-folding, and reduce the size to 1/3 pot."
+      "explanation": "He calls too much, so bluffs rarely succeed; bluff C-Bet less and value-bet only, sizing up (e.g. 2/3 pot+). This is the opposite direction of \"folds too much → bluff more\"."
     },
     "local-when-to-deviate-q3": {
       "question": "Opponent 3-bet 15%+ (common equilibrium band about 7-9%); how should you deviate?",
       "options": [
         "Widen the opening range",
-        "Tighten the opening range, 4-Bet value with strong hands",
+        "Only all-in",
         "No adjustment",
-        "Only all-in"
+        "Tighten the opening range, 4-bet value with strong hands"
       ],
-      "explanation": "He 3-bets too much — tighten the opening range (reducing hands that fold to 3-bets) and 4-Bet value with strong hands to make his wide range pay."
+      "explanation": "He 3-bets too much — tighten the opening range (reducing hands that fold to 3-bets) and 4-bet value with strong hands to make his wide range pay."
     },
     "local-when-to-deviate-q4": {
-      "question": "The main risk of deviating from GTO is:",
+      "question": "You deviate from GTO with a high-frequency 1/3-pot C-Bet to exploit an opponent; two hours later he starts check-raising frequently. What does this most likely mean?",
       "options": [
-        "Winning too much",
-        "Strong opponents counter-exploiting",
-        "No risk",
-        "Getting kicked off the table"
+        "He has adjusted; reduce deviation and return to the GTO baseline",
+        "His luck turned; bluff more",
+        "You should move up immediately",
+        "Bluffing always works"
       ],
-      "explanation": "Deviation from GTO is unbalanced — strong opponents detect it and counter-exploit. Periodically check whether the opponent adjusted, and return or re-deviate accordingly."
+      "explanation": "Exploitation targets a current leak; his check-raising shows he is countering, so the deviation has vanished or reversed. Reduce deviation, return to the GTO baseline and observe again."
     },
     "local-mental-tilt-q1": {
       "question": "The nature of tilt is:",
@@ -690,9 +690,9 @@
     "local-mental-tilt-q2": {
       "question": "Which is a behavioral tilt signal?",
       "options": [
-        "Opening range clearly widens",
-        "Racing heart",
         "Shallow breathing",
+        "Racing heart",
+        "Opening range clearly widens",
         "Blushing"
       ],
       "explanation": "Behavioral signals include a widened opening range, growing bet sizes, and frequent bluffs. Racing heart, shallow breathing, and blushing are physical signals."
@@ -701,9 +701,9 @@
       "question": "The correct response after consecutive bad beats is:",
       "options": [
         "Keep playing to \"win it back\"",
-        "Leave the table for 5-10 minutes",
+        "Change tables and continue",
         "Move up stakes",
-        "Change tables and continue"
+        "Leave the table for 5-10 minutes"
       ],
       "explanation": "After consecutive bad beats, immediately leave the table for 5-10 minutes, breathe deeply, walk around, and assess whether you can stay rational. If not, stop the session."
     },
@@ -718,21 +718,21 @@
       "explanation": "Tilt is the subconscious taking over — you feel rational but are actually out of control. Thinking \"I can control myself\" is the deadliest error; set hard stop-losses."
     },
     "local-mental-stop-loss-q1": {
-      "question": "The recommended single-session stop-loss is:",
+      "question": "What is the recommended per-session stop-loss?",
       "options": [
         "1 buy-in",
         "3 buy-ins",
         "10 buy-ins",
-        "Unlimited"
+        "No limit"
       ],
-      "explanation": "Recommended: 3 buy-ins per session, 5 per day, 10 per week — a rule balancing protection and profit room."
+      "explanation": "This lesson's unified rule: recommended per-session stop-loss is 3 buy-ins; once triggered, rest at least 30 minutes or end the day. The 5-per-day and 10-per-week limits are extended-tier reminders and do not replace the 3-buy-in per-session stop."
     },
     "local-mental-stop-loss-q2": {
       "question": "The nature of a stop-loss is:",
       "options": [
         "Admitting failure",
-        "Replacing emotional decisions with preset rules",
         "Guaranteeing profit",
+        "Replacing emotional decisions with preset rules",
         "Revenge against opponents"
       ],
       "explanation": "A stop-loss replaces emotional decisions with preset rules; in an emotional state you always feel \"one more hand and I'm even\", and a hard stop-loss forcibly cuts the loop."
@@ -741,9 +741,9 @@
       "question": "The \"one more hand and I'm even\" psychology after a stop-loss trigger is:",
       "options": [
         "Correct persistence",
-        "Typical tilt psychology",
+        "GTO strategy",
         "Rational calculation",
-        "GTO strategy"
+        "Typical tilt psychology"
       ],
       "explanation": "\"One more hand and I'm even\" is typical tilt psychology — every hand is independent, the loss has happened, and you're already tilting with negative expectation."
     },
@@ -768,22 +768,22 @@
       "explanation": "Session management's core is protecting decision quality. Decision quality × hand count = long-term profit; fatigue and emotion significantly reduce decision quality."
     },
     "local-mental-session-q2": {
-      "question": "The recommended maximum single-session length is:",
+      "question": "What is the recommended maximum length of a single session?",
       "options": [
-        "1 hour",
-        "2 hours",
         "4 hours",
+        "30 minutes",
+        "About 90-120 minutes",
         "8 hours"
       ],
-      "explanation": "Recommended no more than 2 hours per session. Decision quality typically drops noticeably after 90-120 minutes — rest regularly."
+      "explanation": "This lesson and the standard course share one rule: keep each session within 90-120 minutes, with a 5-10 minute break every 60 minutes; decision quality plunges once fatigued."
     },
     "local-mental-session-q3": {
       "question": "80% of session profit comes from:",
       "options": [
         "Skill",
         "Luck",
-        "Table selection",
-        "Bankroll"
+        "Bankroll",
+        "Table selection"
       ],
       "explanation": "80% of session profit comes from table selection — choosing good tables with weak players matters more than refining skill. Rather than not playing, don't play bad tables."
     },
@@ -795,7 +795,7 @@
         "Weekly review",
         "Keeping 30+ buy-ins"
       ],
-      "explanation": "Chasing \"short-term windfalls\" is the deadliest error. Today's 5 buy-in loss doesn't matter; what matters is how many correct decisions you made. Long-term, correct decisions bring steady profit."
+      "explanation": "Chasing \"short-term windfalls\" is the deadliest error. Today's paper loss (e.g. 5 buy-ins) doesn't matter; what matters is how many correct decisions you made. Long-term, correct decisions bring steady profit."
     },
     "local-limp-intro-q4": {
       "question": "What SPR range is typical of a limped game?",
@@ -803,9 +803,9 @@
         "3-5 (medium-low)",
         "10-15 (very deep)",
         "Below 1",
-        "Above 20"
+        "About 18-40 (100BB, no ante, small pot)"
       ],
-      "explanation": "Limped pots are medium sized with many players, so SPR usually sits at 3-5: one or two streets gets stacks in, which favors implied odds over deep multi-street play."
+      "explanation": "SPR = effective stack ÷ pot. At 100BB with no ante, a single limper's pot of ~2.5-3.5BB gives SPR ~28-40; 3-5 limpers, a ~3.5-5.5BB pot gives ~18-28. The common range is 18-40; \"3-5\" mistakes a short-stack/big-pot special case for the norm."
     },
     "local-limp-intro-q5": {
       "question": "Why can you not grind out profit purely from small pots in a limped game?",
@@ -820,8 +820,8 @@
     "local-limp-intro-q6": {
       "question": "Which of these is one of the most common limped-game mistakes?",
       "options": [
-        "Limping along with AA/KK and getting outdrawn in a multiway pot",
         "Isolating with strong hands",
+        "Limping along with AA/KK and getting outdrawn in a multiway pot",
         "Exploiting passive players postflop",
         "Seeing flops cheaply with speculative hands"
       ],
@@ -830,9 +830,9 @@
     "local-limp-intro-q7": {
       "question": "Why is position worth more in a limped game?",
       "options": [
-        "BTN/CO can limp behind and act last postflop against passive players",
-        "Blinds are cheaper late in the order",
         "Late positions can peek at opponents' cards",
+        "Blinds are cheaper late in the order",
+        "BTN/CO can limp behind and act last postflop against passive players",
         "Early positions must post extra blinds"
       ],
       "explanation": "Acting last is worth most in multiway pots. BTN/CO can limp behind to see a cheap flop and then use position against passive limpers."
@@ -845,7 +845,7 @@
         "10",
         "0.25"
       ],
-      "explanation": "SPR = effective stack ÷ pot = 20 ÷ 5 = 4, right inside the 3-5 range typical of limped games where stacks go in within one or two streets."
+      "explanation": "SPR = effective stack ÷ pot = 20 ÷ 5 = 4. This is a 20BB short-stack special case — at 20BB effective and a 5BB pot you really only have 1-2 streets to play. But a typical 100BB no-ante limp pot has SPR around 18-40; don't mistake the special case for the norm."
     },
     "local-limp-isolate-q4": {
       "question": "Against a single limper, what isolation size does this lesson recommend?",
@@ -860,8 +860,8 @@
     "local-limp-isolate-q5": {
       "question": "Against three limpers, what isolation size should you use?",
       "options": [
-        "8-10BB",
         "3-4BB",
+        "8-10BB",
         "5-6BB",
         "20BB or more"
       ],
@@ -870,20 +870,20 @@
     "local-limp-isolate-q6": {
       "question": "Which hands are NOT suitable for isolation raises?",
       "options": [
-        "Medium hands such as AT, KJ, QT",
-        "TT+ and AQ+",
         "A2s-A5s",
+        "TT+ and AQ+",
+        "Medium hands such as AT, KJ, QT",
         "56s-9Ts"
       ],
-      "explanation": "Medium hands face kicker trouble when called and must fold to a 4-bet. Isolate with strong value hands (TT+/AQ+/KQs) and clearly defined speculative hands (A2s-A5s, 56s-9Ts)."
+      "explanation": "Medium hands face kicker trouble when called and must fold to a 4-bet. Isolate instead with strong value hands (TT+/AQ+/KQs) and clearly defined speculative hands (A2s-A5s, 56s-9Ts)."
     },
     "local-limp-isolate-q7": {
       "question": "Your last three isolation raises all went multiway. What does that tell you and what should you change?",
       "options": [
-        "The table is too loose: tighten your isolation range, size up, or limp behind instead",
+        "Go back to min-raises",
         "Your hands were just too weak, keep the same size",
         "Abandon isolating entirely",
-        "Go back to min-raises"
+        "The table is too loose: tighten your isolation range, size up, or limp behind instead"
       ],
       "explanation": "Three multiway calls in a row means the table's calling threshold is very low. Drop marginal hands from your isolation range, size up, or limp behind for cheap flops with speculative hands."
     },
@@ -910,9 +910,9 @@
     "local-limp-multiway-q6": {
       "question": "In a 5-way or larger pot, what is the minimum strength for multi-street value betting?",
       "options": [
-        "Three of a kind or better",
-        "Two pair or better",
         "Top pair or better",
+        "Two pair or better",
+        "Three of a kind or better",
         "A flush draw"
       ],
       "explanation": "With many players, odd two pairs and stronger hands show up constantly. Three of a kind is the floor for multi-street value in 5+ way pots, and even two pair should start controlling the pot."
@@ -920,22 +920,22 @@
     "local-limp-multiway-q7": {
       "question": "A 15-out draw on the flop: what is the chance it completes on the turn alone?",
       "options": [
-        "About 32% (15/47)",
+        "About 60%",
         "About 54%",
         "About 15%",
-        "About 60%"
+        "About 32% (15/47)"
       ],
       "explanation": "One street ≈ outs ÷ unseen cards = 15/47 ≈ 32%. Two streets is about 54%; the rule-of-four estimate of 60% is a high rough approximation."
     },
     "local-limp-multiway-q8": {
-      "question": "In a 4-way pot (three opponents) where each folds 40% of the time, what is the chance your c-bet takes it down?",
+      "question": "You call a 4-way limp pot from the BB and flop 7♠T♠2♦ holding 8♠9♠. What is the main problem with leading donk-betting here?",
       "options": [
-        "About 6.4%",
-        "About 40%",
-        "About 12%",
-        "About 2.6%"
+        "You're not the preflop aggressor and face 3 opponents, so leading is easily raised; check and check-raise depending on the action",
+        "You are the preflop aggressor and should C-Bet 2/3 pot",
+        "Betting is always better than checking",
+        "Just fold"
       ],
-      "explanation": "0.4 × 0.4 × 0.4 = 0.064, about 6.4%. Note there are only three opponents here; with four it would be 0.4⁴ ≈ 2.6%."
+      "explanation": "8♠9♠ has 15 outs, but in a 4-way pot you're not the preflop aggressor; donking exposes your hand strength and may get raised. Checking keeps a free card; if someone bets, consider a check-raise semi-bluff."
     },
     "local-straddle-q4": {
       "question": "In a game with a 2BB button straddle, how big is the preflop pot to start?",
@@ -950,19 +950,19 @@
     "local-straddle-q5": {
       "question": "With a 100BB buy-in and a 2BB straddle, how many straddles is your effective stack?",
       "options": [
-        "50",
         "100",
+        "50",
         "25",
         "2"
       ],
-      "explanation": "100BB ÷ 2BB = 50 straddles. Treat a straddle game as a 50BB game, not a 100BB game."
+      "explanation": "100BB ÷ 2BB = 50 straddles; but effective stacks don't change with the straddle — still 100BB. With the pot pre-loaded from 1.5BB to 3.5BB, think \"100BB stack ÷ 3.5BB pot\" (SPR ≈ 28.6), not \"100BB ÷ 2BB\"."
     },
     "local-straddle-q6": {
       "question": "Why can you 3-bet a button straddler with a wider range?",
       "options": [
-        "He already has 2BB invested and defends wide, so your 3-bet has more fold equity",
-        "The button has more chips",
         "Straddlers are not allowed to fold",
+        "The button has more chips",
+        "He already has 2BB invested and defends wide, so your 3-bet has more fold equity",
         "The button pays less rake"
       ],
       "explanation": "The straddler already invested 2BB, so he defends a wide range. A 3-bet both earns fold equity and isolates his weak hands preflop."
@@ -970,10 +970,10 @@
     "local-straddle-q7": {
       "question": "If you are the button straddler, what mixed strategy does this lesson recommend?",
       "options": [
-        "Mostly check to see free flops, occasionally check-raise KK/AA",
+        "Only raise small pairs",
         "Raise every time to build a pot",
         "Fold every time",
-        "Only raise small pairs"
+        "Mostly check to see free flops, occasionally check-raise KK/AA"
       ],
       "explanation": "As the straddler you already have 2BB in, so checking usually gets you a free look. Saving KK/AA for a check-raise punishes opponents who try to steal."
     },
@@ -1000,8 +1000,8 @@
     "local-ante-q5": {
       "question": "In a 6-handed game with a 0.5BB ante each, how big is the preflop pot to start?",
       "options": [
-        "4.5BB",
         "2.5BB",
+        "4.5BB",
         "3.5BB",
         "6.5BB"
       ],
@@ -1010,9 +1010,9 @@
     "local-ante-q6": {
       "question": "Which of these is NOT one of the four ranges you should widen with antes?",
       "options": [
-        "Lowering your open size to save chips",
-        "Your open range",
         "Your steal range",
+        "Your open range",
+        "Lowering your open size to save chips",
         "Your big-blind defend range"
       ],
       "explanation": "Antes change pot odds and steal value. The four ranges to widen are opens, steals, 3-bets and big-blind defends; open sizing is not one of them."
@@ -1020,10 +1020,10 @@
     "local-ante-q7": {
       "question": "How should your 3-bet range change with antes?",
       "options": [
-        "Widen it slightly while keeping it value heavy",
+        "Drop 3-betting altogether",
         "Widen it to any two cards",
         "Leave it unchanged",
-        "Drop 3-betting altogether"
+        "Widen it slightly while keeping it value heavy"
       ],
       "explanation": "Antes fatten the pot so 3-bets win more, which allows a slightly wider range; but opponents widen too, so value hands must stay the core."
     },
@@ -1040,30 +1040,30 @@
     "local-deep-implied-q5": {
       "question": "NL200, 500BB deep: UTG opens 8BB and you call with 77 in the CO. Using a 12% set-mining rate, what is the EV?",
       "options": [
+        "About +7.4BB",
         "About +53BB",
-        "About +8BB",
         "About −7BB",
         "About +500BB"
       ],
-      "explanation": "EV = 0.12 × 500 − 0.88 × 8 = 60 − 7.04 ≈ +53BB, counting the 500BB you can win when you flop a set and not counting your own call twice."
+      "explanation": "Counting a realistic 120BB win: EV = 0.12 × 120 − 0.88 × 8 = 14.4 − 7.04 ≈ +7.4BB (the net win excludes your own 8BB call). If you wrongly assume you win 500BB you'd get +53BB, an unrealistic payment assumption."
     },
     "local-deep-implied-q6": {
       "question": "With the same 12% set rate and an 8BB call, how much must you win when you hit just to break even?",
       "options": [
-        "About 59BB",
-        "About 8BB",
         "About 12BB",
+        "About 8BB",
+        "About 59BB",
         "About 100BB"
       ],
-      "explanation": "Break-even win = (0.88 ÷ 0.12) × 8 ≈ 58.7BB. At 500BB deep the opponent has far more behind, which is what creates the implied odds."
+      "explanation": "Break-even win = (0.88 ÷ 0.12) × 8 ≈ 58.7BB, about 59BB. At 500BB deep the opponent has far more behind, but the realistic winnable ceiling is about 100-150BB — still above break-even, so calling is +EV, just nowhere near +53BB."
     },
     "local-deep-implied-q7": {
       "question": "Which is the most typical reverse-implied-odds spot at deep stacks?",
       "options": [
-        "Hitting a flush with 92s and losing to a bigger flush",
+        "Hitting a straight with 87s",
         "Stacking off after flopping a set with 55",
         "Hitting the nut flush with A5s",
-        "Hitting a straight with 87s"
+        "Hitting a flush with 92s and losing to a bigger flush"
       ],
       "explanation": "A weak flush can still lose to a bigger one; at deep stacks this hit-and-lose scenario is magnified several times over, the textbook reverse-implied-odds case."
     },
@@ -1090,9 +1090,9 @@
     "local-deep-sc-q6": {
       "question": "A flush draw (9 outs) and an open-ended straight draw (8 outs) overlap on two cards. How many outs is the combo draw?",
       "options": [
-        "15 outs (9 + 8 − 2)",
-        "17 outs",
         "9 outs",
+        "17 outs",
+        "15 outs (9 + 8 − 2)",
         "8 outs"
       ],
       "explanation": "The two overlapping cards complete both draws, so they must be counted once: 9 + 8 − 2 = 15 outs, about 54% over two streets."
@@ -1100,12 +1100,12 @@
     "local-deep-sc-q7": {
       "question": "At deep stacks, how wide can suited connectors go in the CO/BTN?",
       "options": [
-        "32s-QJs (about 12 combos) plus one-gappers",
+        "Any two suited cards",
         "Only 54s-T9s",
         "Only AKs/AQs",
-        "Any two suited cards"
+        "32s-QJs (10 combos); BTN adds one-gappers"
       ],
-      "explanation": "The later the position, the wider: UTG keeps to 54s-T9s, MP up to 43s-JTs, CO up to 32s-QJs, and BTN can add one-gappers. Position is what makes suited connectors live."
+      "explanation": "The later the position, the wider: UTG only 54s-T9s (6 combos), MP 43s-JTs (8), CO 32s-QJs (10), and only BTN widens to all suited connectors plus one-gappers. Position is the lifeline of suited connectors."
     },
     "local-deep-sc-q8": {
       "question": "When a deep-stack suited connector flops a draw, what does this lesson recommend?",
@@ -1130,8 +1130,8 @@
     "local-exploit-cs-q6": {
       "question": "What does a preflop raise from a calling station usually mean?",
       "options": [
-        "A very narrow strong range such as AA/KK/QQ/AK",
         "Any two suited cards",
+        "A very narrow strong range such as AA/KK/QQ/AK",
         "A medium pair",
         "A draw"
       ],
@@ -1140,9 +1140,9 @@
     "local-exploit-cs-q7": {
       "question": "Against a calling station, how many streets of value is a weak-kicker top pair worth?",
       "options": [
-        "Three streets, because he keeps calling with worse",
-        "Only the flop",
         "None",
+        "Only the flop",
+        "Three streets, because he keeps calling with worse",
         "Only the nuts can bet"
       ],
       "explanation": "A calling station calls far wider than a normal opponent, so a weak-kicker top pair can be bet for value on all three streets; against a regular it is worth only one or two."
@@ -1150,40 +1150,40 @@
     "local-exploit-cs-q8": {
       "question": "What table-selection and position advice does this lesson give for calling stations?",
       "options": [
-        "Prefer tables with calling stations and sit on their left",
+        "Sit directly across from them",
         "Avoid tables with calling stations",
         "Sit on their right",
-        "Sit directly across from them"
+        "Prefer tables with calling stations and sit on their left"
       ],
       "explanation": "Calling stations are the most reliable profit source at low stakes. Sitting on their left means you routinely have position and can value bet wider."
     },
     "local-exploit-man-q5": {
-      "question": "100BB effective, you already have 31BB in, and a maniac 5-bet shoves. Assuming 75% equity, what is the EV of calling?",
+      "question": "100BB effective, you already have 28BB in, and a maniac 5-bet shoves. With 75% equity, what is the EV of calling?",
       "options": [
-        "About +68BB",
+        "About +79.1BB",
         "About +100BB",
         "About −25BB",
         "About +31BB"
       ],
-      "explanation": "You must call 69BB more and the pot at the decision point is 113.5BB; EV = 0.75 × 113.5 − 0.25 × 69 ≈ 85.1 − 17.3 ≈ +68BB, not counting your own call as profit."
+      "explanation": "You must call 72BB more; the pot at the decision point = 1.5 + 100 + 28 = 129.5BB (the maniac's 12BB 3-bet is already included in his 100BB, no double count); EV = 0.75 × 129.5 − 0.25 × 72 = 97.125 − 18 ≈ +79.1BB (the net win excludes your own further investment)."
     },
     "local-exploit-man-q6": {
       "question": "Against a maniac, what does this lesson say about medium hands such as JJ/TT/AQ?",
       "options": [
-        "Call and let him keep bluffing postflop",
         "Fold them straight away",
+        "Call and let him keep bluffing postflop",
         "4-bet and then fold",
         "Only play them in position"
       ],
-      "explanation": "A maniac's betting range is far wider than these medium hands, so calling lets him keep firing with air postflop and donate chips to you."
+      "explanation": "A maniac's betting range is far wider than these medium hands, so calling lets him keep firing with air postflop, donating chips to you."
     },
     "local-exploit-man-q7": {
       "question": "What does this lesson recommend for draws against a maniac?",
       "options": [
-        "You can call, since his big bets give you a good price",
+        "You can only check-raise",
         "You must fold",
         "You can only shove",
-        "You can only check-raise"
+        "You can call, since his big bets give you a good price"
       ],
       "explanation": "A maniac bets big, which actually gives draws a better price; once you hit, his wide range keeps paying. Calling with draws is fine."
     },
@@ -1210,8 +1210,8 @@
     "local-exploit-nit-q6": {
       "question": "What is a nit's preflop 3-bet range, roughly?",
       "options": [
-        "AA/KK (occasionally QQ)",
         "Any two cards",
+        "AA/KK (occasionally QQ)",
         "All pocket pairs",
         "All suited aces"
       ],
@@ -1220,10 +1220,10 @@
     "local-exploit-nit-q7": {
       "question": "What is the risk of over-stealing against a nit?",
       "options": [
-        "He occasionally 3-bets back, and then you must fold immediately",
+        "There is no risk",
         "He suddenly becomes a maniac",
         "Rake goes up",
-        "There is no risk"
+        "He occasionally 3-bets back, and then you must fold immediately"
       ],
       "explanation": "Nits rarely fight back, but when they do 3-bet their range is very strong. Steal as much as you like, but keep the discipline to fold."
     },
@@ -1238,7 +1238,7 @@
       "explanation": "Position plus a fold-happy opponent means steals and c-bet bluffs both profit. Nits are low-risk, high-reward opponents worth hunting."
     },
     "local-exploit-lag-q5": {
-      "question": "Facing a LAG's 3-bet, what trap does this lesson recommend with AA/KK?",
+      "question": "Facing a LAG's 3-bet, what trapping line does this lesson recommend with AA/KK?",
       "options": [
         "Call to trap and let him keep firing postflop",
         "5-bet shove immediately",
@@ -1250,9 +1250,9 @@
     "local-exploit-lag-q6": {
       "question": "You completely miss the flop against a LAG. What does this lesson recommend?",
       "options": [
-        "Call one street to probe, then fold if he double barrels the turn",
-        "Fold to the flop bet immediately",
         "Call all the way to the river",
+        "Fold to the flop bet immediately",
+        "Call one street to probe, then fold if he double barrels the turn",
         "Shove the river as a bluff"
       ],
       "explanation": "A LAG c-bets often, so folding the flop outright is too exploitable. Call one street, then fold when he double barrels the turn."
@@ -1260,10 +1260,10 @@
     "local-exploit-lag-q7": {
       "question": "In which situation does a LAG play visibly worse?",
       "options": [
-        "Out of position",
+        "Heads-up",
         "Deep stacked",
         "In position",
-        "Heads-up"
+        "Out of position"
       ],
       "explanation": "A LAG profits from positional pressure. Put him out of position, or take the seat on his left so you have position, and his wide range becomes a liability."
     },
@@ -1275,7 +1275,7 @@
         "About 50%",
         "About 95%"
       ],
-      "explanation": "A LAG's 4-bet range holds AQ+/JJ+/bluffs, against which QQ has about 70% equity, so you can either call to trap or 5-bet shove when deep."
+      "explanation": "A LAG's 4-bet range holds AQ+/JJ+/bluffs, against which QQ has about 70% equity, so you can either call to trap or, when deep, 5-bet shove."
     },
     "local-gto-vs-exploit-q5": {
       "question": "Which statement about the EV structure of GTO versus exploitation is correct?",
@@ -1288,61 +1288,61 @@
       "explanation": "GTO cannot be exploited, so the floor is high and the ceiling low; exploitation targets leaks, so the ceiling is high but the floor drops when you get countered. With little data, lean GTO."
     },
     "local-gto-vs-exploit-q6": {
-      "question": "What minimum sample does this lesson require before switching to exploitation?",
+      "question": "Which kind of stat needs a 100+ hand sample before it's suitable as a basis for large deviations?",
       "options": [
-        "More than 100 hands",
-        "5 hands",
-        "20 hands",
-        "No sample needed"
+        "A rough VPIP/PFR profile",
+        "Frequency stats like Fold to C-Bet / 3-bet",
+        "The opponent's screen name",
+        "The current hand"
       ],
-      "explanation": "VPIP/PFR has some signal at about 20 hands, but fold-to-c-bet and 3-bet stats need 100+ hands to be stable, otherwise you get counter-exploited on noise."
+      "explanation": "VPIP/PFR carries some signal at about 20 hands, but Fold to C-Bet, 3-bet and similar frequency stats swing widely and need 100+ hands to stabilize; below that, stick to the GTO baseline."
     },
     "local-gto-vs-exploit-q7": {
       "question": "In which spot should you stick to GTO first?",
       "options": [
-        "Multiway pots",
+        "An opponent who folds to 75% of c-bets",
         "A known calling station",
         "A live club",
-        "An opponent who folds to 75% of c-bets"
+        "Multiway pots"
       ],
       "explanation": "Exploiting one player in a multiway pot is complex and multiway counterplay is risky, so GTO is safer; the other three are clearly exploitable spots."
     },
     "local-gto-vs-exploit-q8": {
-      "question": "With a 30 percentage point observed deviation and a 40% chance the opponent adjusts, what is the safe deviation?",
+      "question": "Observed deviation is 30 percentage points, and the opponent's adjustment probability rises from 20% to 60%. Under the safe-deviation formula, how does the allowed deviation change?",
       "options": [
-        "About 18 percentage points",
-        "About 30 percentage points",
-        "About 12 percentage points",
-        "About 40 percentage points"
+        "From about 24 to about 12 percentage points",
+        "From about 18 up to about 30 percentage points",
+        "Stays at 18 percentage points",
+        "From about 12 up to about 24 percentage points"
       ],
-      "explanation": "Safe deviation = observed deviation × (1 − adjustment probability) = 30% × (1 − 0.4) = 18 percentage points; the likelier he adjusts, the smaller your deviation."
+      "explanation": "Safe deviation = observed deviation × (1 − adjustment probability): at 20% adjustment, 30% × 0.8 = 24 percentage points; at 60%, 30% × 0.4 = 12 percentage points. The more likely he adjusts, the smaller your allowed deviation."
     },
     "local-when-to-deviate-q5": {
       "question": "An opponent folds to c-bets 68% of the time and you c-bet 2BB into 5.5BB. Following this lesson's example, what is the EV?",
       "options": [
-        "About +3.10BB",
         "About +5.5BB",
+        "About +3.10BB",
         "About −0.64BB",
         "About +1.5BB"
       ],
       "explanation": "EV = 0.68 × 5.5 − 0.32 × 2 = 3.74 − 0.64 = +3.10BB, where the win is the 5.5BB pot and not your own 2BB bet."
     },
     "local-when-to-deviate-q6": {
-      "question": "An opponent folds to 3-bets 75%+ of the time (baseline about 55%). Which way do you deviate?",
+      "question": "An opponent folds to 3-bets 75%+. Which hands does this lesson suggest for adding 3-bet bluffs?",
       "options": [
-        "Add more 3-bet bluffs",
-        "3-bet less often",
-        "Only 3-bet for value",
-        "Stop 3-betting entirely"
+        "Blockers like A2s-A5s, K9s",
+        "AA/KK",
+        "Any two cards like 72o",
+        "3-bet only value hands"
       ],
-      "explanation": "Over-folding means the fold equity of a 3-bet is underpriced, so add blocked hands such as A2s-A5s and K9s as 3-bet bluffs."
+      "explanation": "With a 75% fold rate, 3-bet bluffs are very profitable; prefer blockers like A2s-A5s and K9s (reducing the chance he holds a strong hand), and keep frequency controlled."
     },
     "local-when-to-deviate-q7": {
       "question": "What sample size does this lesson require before deviating from GTO?",
       "options": [
-        "At least 50 hands, ideally 100+",
-        "10 hands is enough",
         "One hand tells you",
+        "10 hands is enough",
+        "At least 50 hands, ideally 100+",
         "No sample needed"
       ],
       "explanation": "Stats under 50 hands are unreliable. Fold-to-c-bet and 3-bet style stats need 100+ hands to stabilize, so do not deviate below that threshold."
@@ -1350,10 +1350,10 @@
     "local-when-to-deviate-q8": {
       "question": "After deviating, how often should you recheck the opponent's stats?",
       "options": [
-        "Every 50-100 hands",
+        "Never",
         "Every single hand",
         "Never after the session ends",
-        "Never"
+        "Every 50-100 hands"
       ],
       "explanation": "Opponents adjust and leaks disappear. Recheck every 50-100 hands to confirm the leak is still there; if it is fixed, return to GTO or re-aim your deviation."
     },
@@ -1370,9 +1370,9 @@
     "local-mental-tilt-q6": {
       "question": "What are the emergency steps after a string of bad beats?",
       "options": [
-        "Leave the table for 5-10 minutes, do ten 4-7-8 breaths, then judge whether you can still decide rationally",
-        "Keep playing to win it back",
         "Shove once to change your luck",
+        "Keep playing to win it back",
+        "Leave the table for 5-10 minutes, do ten 4-7-8 breaths, then judge whether you can still decide rationally",
         "Move up in stakes"
       ],
       "explanation": "Inhale for 4 seconds, hold for 7, exhale for 8, ten times, which quickly lowers physiological arousal. Leaving, breathing and self-assessing are the standard three steps."
@@ -1380,38 +1380,38 @@
     "local-mental-tilt-q7": {
       "question": "Which of these is a physical tilt signal?",
       "options": [
-        "Tunnel vision (narrowed field of view)",
+        "Thinking \"I have to win it back\"",
         "Opening K5o",
         "Revenge bluffing",
-        "Thinking \"I have to win it back\""
+        "Tunnel vision (narrowed field of view)"
       ],
       "explanation": "Tunnel vision is a physical signal; widening your opens and revenge bluffing are behavioral signals; \"I have to win it back\" is a psychological signal."
     },
     "local-mental-tilt-q8": {
       "question": "What is the recommended fix for fatigue tilt?",
       "options": [
-        "Take scheduled breaks and keep sessions under 2 hours",
+        "Take scheduled breaks and keep each session within 90-120 minutes",
         "Drink coffee and keep playing",
         "Move to a faster table",
         "Increase your bet sizes"
       ],
-      "explanation": "Fatigue tilt comes from declining decision quality, so only rest fixes it. Keep sessions under two hours and take scheduled breaks."
+      "explanation": "Fatigue tilt comes from declining decision quality, so only rest fixes it. Keep sessions within 90-120 minutes and take a 5-10 minute break every 60 minutes."
     },
     "local-mental-stop-loss-q5": {
-      "question": "At NL50 (100BB buy-in = $50) you use a 5 buy-in daily stop-loss. What dollar amount is that?",
+      "question": "An NL50 player (100BB buy-in = $50) uses a 5-buy-in daily stop-loss. What dollar amount is that?",
       "options": [
         "$250",
         "$150",
         "$500",
         "$50"
       ],
-      "explanation": "5 × $50 = $250, compared with $150 for a 3 buy-in session stop and $500 for a 10 buy-in weekly stop."
+      "explanation": "5 × $50 = $250; compare the 3-buy-in per-session stop of $150 — once triggered, first leave the table for at least 30 minutes or end the day."
     },
     "local-mental-stop-loss-q6": {
       "question": "You are below your money stop but clearly tilting. What should you do?",
       "options": [
-        "Stop immediately: the emotional stop comes before the money stop",
         "Keep playing until you reach the money stop",
+        "Stop immediately: the emotional stop comes before the money stop",
         "Change tables and keep playing",
         "Keep playing with smaller bets"
       ],
@@ -1420,10 +1420,10 @@
     "local-mental-stop-loss-q7": {
       "question": "What is the correct rebuttal to \"I ran bad today, tomorrow will be better\"?",
       "options": [
-        "Luck owes you nothing and may stay bad, so decide by long-term EV",
+        "Running bad means your skill is lacking",
         "Tomorrow you will definitely win it back",
         "Running bad means you must move down",
-        "Running bad means your skill is lacking"
+        "Luck owes you nothing and may stay bad, so decide by long-term EV"
       ],
       "explanation": "Hands are independent and bad luck creates no compensation. Decide by long-term EV and stop by the rules, not by a forecast about luck."
     },
@@ -1438,34 +1438,34 @@
       "explanation": "A rule is only worth what its enforcement is worth. Replace in-the-moment judgment with external tools and hold the zero-exception line, otherwise the rule is decorative."
     },
     "local-mental-session-q5": {
-      "question": "Following this lesson's sample schedule with 3 sessions of 500 hands, how many hands is that per day?",
+      "question": "According to this lesson's weekend example, about how many hours does Saturday's two sessions total?",
       "options": [
-        "1500 hands",
-        "500 hands",
-        "1000 hands",
-        "3000 hands"
+        "About 3.5 hours",
+        "About 8 hours",
+        "About 1 hour",
+        "About 12 hours"
       ],
-      "explanation": "3 × 500 = 1500 hands, about six hours. Beyond that you are usually paying in decision quality."
+      "explanation": "First session 90 minutes + second session 120 minutes = 210 minutes ≈ 3.5 hours; rest at least 30 minutes off the table between sessions — not an all-night 8 hours."
     },
     "local-mental-session-q6": {
       "question": "On a 1-5 self-rating before a session, below what score should you skip playing?",
       "options": [
-        "Below 3",
-        "Below 1",
         "Below 5",
+        "Below 1",
+        "Below 3",
         "No self-rating is needed"
       ],
       "explanation": "This lesson rates mood and energy from 1 to 5 and says do not play below 3: bad state lowers decision quality and turns long-term EV negative."
     },
     "local-mental-session-q7": {
-      "question": "Which of these marks a bad table?",
+      "question": "Which of these is a signal to change tables?",
       "options": [
-        "Average pot under 40BB with no obvious weak players",
-        "45% players per flop",
-        "90BB average pot",
-        "Two calling stations seated"
+        "Two calling stations at the table",
+        "Players/Flop 45%",
+        "Average pot 90BB",
+        "Most players at the table are strong regulars/pros"
       ],
-      "explanation": "A bad table has small average pots, all regulars, no weak players and no positional edge for you. Better not to play than to play a bad table."
+      "explanation": "Table-change signals: mostly strong regulars/pros, small average pot, no obvious weak players, no positional edge. Conversely, a table with 2+ clearly weak regulars/recreational players should be kept in preference."
     },
     "local-mental-session-q8": {
       "question": "What bankroll floor does this lesson set?",
@@ -1480,7 +1480,7 @@
   },
   "lessonObjectives": {
     "local-limp-intro": [
-      "Recite the four core traits of a limp pot (high multiway frequency, SPR typically 3-5, passive players who rarely raise, relatively high rake share)",
+      "Recite the four core traits of a limp-heavy game (high multiway frequency, SPR about 18-40 at 100BB with no ante, passive players who rarely raise, relatively high rake share)",
       "Judge why top-pair top-kicker (TPTK) devalues sharply in multiway pots, and state why treating a multiway pot as heads-up is the deadliest mistake",
       "List the three profit sources in limp pots (isolating with strong hands, cheap looks with speculative hands, precise postflop exploitation of passive players)",
       "Identify the four most common mistakes in low-stakes limp pots (calling too wide, failing to isolate with strong hands, stacking off with TPTK, ignoring rake)"
@@ -1492,8 +1492,8 @@
       "Judge the adjustment after three consecutive isolations get called multiway (tighten the isolation range, size up, or switch to limping behind)"
     ],
     "local-limp-multiway": [
-      "Compare TPTK value between 3-way pots (about 60% equity) and 5-way pots (about 35%), and judge that value ranges must tighten in multiway pots",
-      "Give the multiway C-Bet frequency band (about 30-40% vs 60-70% heads-up) and distinguish scenarios where you should and should not C-Bet",
+      "Compare TPTK's value in a 3-way pot (about 40-50% equity) vs a 5-way pot (about 20-25%), and conclude value ranges must tighten multiway",
+      "Give multiway C-Bet frequency bands (about 30-40% with 4+ players, 40-50% 3-way, 60-70% heads-up) and distinguish when to C-Bet and when not to",
       "List the hand-strength thresholds for multi-street value betting in multiway pots (two pair or better in 4-way pots, trips or better in 5-way pots, TPTK worth only one street)",
       "Apply the golden rule that a raise almost always means two pair plus, judging what local passive limpers' raises mean in multiway pots, and state why draw implied odds are excellent multiway"
     ],
@@ -1510,14 +1510,14 @@
       "Judge that bigger antes mean better pot odds, and explain that with big antes BTN opens well above the standard widest band"
     ],
     "local-deep-implied-odds": [
-      "Calculate the set-mining implied-odds difference between 100BB and 500BB depths (33:1 vs 166:1), and judge that speculative hands gain massive value deep",
-      "Apply the implied-odds formula (current pot + expected later-street winnings : call amount) to recompute the example's EV of calling 77 at 500BB deep (0.12 × 500 − 0.88 × 8 ≈ +53BB)",
+      "Calculate the set-mining implied-odds difference between 100BB and 500BB depths (33:1 vs a realistic winnable 33:1-50:1), and judge that speculative-hand value rises deep but is capped by opponents' willingness to pay",
+      "Apply the implied-odds formula (current pot + expected later-street winnings : call amount) to recompute the example's EV of calling 77 at 500BB deep in the CO (0.12 × 120 − 0.88 × 8 ≈ +7.4BB)",
       "Distinguish hands that gain value deep (small pairs, suited connectors, suited Ax, double high connectors) from those that lose it (TPTK, mid pairs, weak two pair)",
       "Identify reverse-implied-odds traps (weak Ax getting dominated, weak flushes outrun), and judge that only the nuts or near-nuts supports stacking off deep"
     ],
     "local-deep-suited-connectors": [
       "List the four sources of suited connectors' deep-stack value (straight potential, nut-flush potential, disguise, combo draws)",
-      "Give the recommended suited-connector ranges by position (UTG only 54s-T9s, MP up to 43s-JTs, BTN all plus one-gappers) and explain their dependence on position",
+      "Give recommended suited-connector ranges by position (UTG only 54s-T9s, 6 combos; MP 43s-JTs, 8; CO 32s-QJs, 10; BTN all plus one-gappers) and explain their dependence on position",
       "Calculate the make probability of a 15-out combo draw (about 32% one street, about 54% two streets) and compare the 2-4 rule's rough 60% with the precise value",
       "Judge how to play suited connectors postflop (slow-play strong made hands with disguise, call draws instead of raising, fold complete misses, control the pot with top pair)"
     ],
@@ -1529,8 +1529,8 @@
     ],
     "local-exploit-maniac": [
       "Identify the four statistical markers of a Maniac (VPIP 40-55%, PFR 30-45%, AF 5.0+, 3-bet 12-20%)",
-      "Calculate the EV of calling a Maniac's 5-Bet All-in with KK (about 75% equity, EV ≈ +68BB) and judge that calling beats folding out of fear of AA",
-      "Explain the tight-aggressive trap play against a Maniac (tighten opening ranges, 4-Bet QQ+/AK for value, check-call strong made hands to keep him bluffing)",
+      "Calculate the EV of calling a Maniac's 5-bet all-in with KK (about 75% equity, EV ≈ +79.1BB) and judge that calling beats folding out of fear of AA",
+      "Explain the tight-aggressive trap play against a Maniac (tighten opening ranges, 4-bet QQ+/AK for value, check-call strong made hands to keep him bluffing)",
       "Judge the best timing for trap play (position, deep stacks, dry boards) and identify the three scenarios to avoid (multiway pots, wet boards, trading bluffs with him)"
     ],
     "local-exploit-nit": [
@@ -1541,25 +1541,25 @@
     "local-exploit-lag": [
       "Distinguish LAG from Maniac (LAG is loose but logical and folds; Maniac is loose and illogical and never folds), and judge why LAG is harder to exploit",
       "Identify a LAG's statistical markers (VPIP 25-35%, PFR 20-28%, 3-bet 8-12%, Fold to 3-bet 35-45%)",
-      "Explain the counter package against a LAG (4-Bet TT+/AQ+ for value, trap with AA/KK by calling 3-bets, sit to his left and press with position)",
+      "Explain the counter package against a LAG (4-bet TT+/AQ+ for value, trap with AA/KK by calling 3-bets, sit to his left and press with position)",
       "Judge postflop play against a LAG (call one or two streets with top pair and caution on big river bets, call one probe street on complete misses then fold to turn barrels, use his big bets for draw odds)"
     ],
     "opp-drill": [
       "Identify opponent types from VPIP/PFR/AF/3-bet stats (calling station, Maniac, Nit, LAG, TAG, unknown)",
       "Compare the core differences between similar types (LAG folds logically while Maniac never does; TAG plays near equilibrium), and judge the type behind given data",
-      "Give the optimal exploitation strategy per type (pure value vs calling stations, tight-aggressive traps vs Maniacs, steals and bluffs vs Nits, 4-Bets and position vs LAGs)",
+      "Give the optimal exploitation strategy per type (pure value vs calling stations, tight-aggressive traps vs Maniacs, steals and bluffs vs Nits, 4-bets and position vs LAGs)",
       "Judge that with insufficient sample sizes (tens of hands) you should default to GTO and accumulate data rather than exploit prematurely"
     ],
     "local-gto-vs-exploit": [
       "Distinguish the essence of GTO (never being exploited) from exploitation (maximizing EV), and judge the EV tradeoff (GTO has a high floor and low ceiling; exploitation is the reverse)",
       "List the scenarios that call for GTO (unknown opponents, strong regs, multiway pots, mid-to-high-stakes pools, tournament bubbles)",
-      "List the scenarios that call for exploitation (100+ hand samples, clear tendencies, low-stakes pools, live clubs, heads-up play)",
+      "List the scenarios that call for exploitation (50+ hand samples, 100+ more reliable; clear tendencies; low-stakes pools; live clubs; heads-up play)",
       "Apply the deviation-size formula 'observable deviation × (1 − opponent adjustment probability)' to judge that deviations shrink as adjustment probability rises, and state that deviation requires a sufficient sample and a clear leak"
     ],
     "local-when-to-deviate": [
       "List the three criteria for deviating from GTO (50+ hand samples, deviations over 20% off baseline, one-directional bias)",
       "Calculate the exploitation EV of a 1/3-pot C-Bet against 68% Fold to C-Bet (0.68 × 5.5 − 0.32 × 2 = +3.10BB) and judge that deviating from GTO is warranted",
-      "Distinguish the deviation direction for each bias (over-folding → more C-Bet bluffs, over-calling → pure value big bets, over-3-betting → tighten opens and 4-Bet strong hands, over-folding to 3-bets → more 3-bet bluffs)",
+      "Distinguish the deviation direction for each bias (over-folding → more C-Bet bluffs, over-calling → pure value big bets, over-3-betting → tighten opens and 4-bet strong hands, over-folding to 3-bets → more 3-bet bluffs)",
       "Judge the risk boundaries of deviation (samples under 50 hands are unreliable, strong opponents re-exploit, multiway pots warrant caution), and state the need to recheck stats every 50-100 hands"
     ],
     "local-mental-tilt-recognition": [
@@ -1569,15 +1569,15 @@
       "Apply the emergency steps after consecutive bad beats (leave the table 5-10 minutes, ten 4-7-8 breathing cycles, assess whether you can still decide rationally)"
     ],
     "local-mental-stop-loss": [
-      "Give the three buy-in-based stop-loss tiers (3 buy-ins per session, 5 per day, 10 per week) and judge that emotional stop-losses override monetary ones",
+      "Give the stop-loss rules (3 buy-ins per session; after triggering, rest at least 30 minutes or end the day; 5 per day / 10 per week are extended tiers), and judge that emotional stop-losses outrank monetary ones",
       "Explain the essence of a stop-loss (replacing emotional decisions with preset rules that cut off the 'one more hand to get even' loop)",
       "Identify the four psychological obstacles to executing stop-losses (one more hand to get even, tomorrow will be better, my skill should win, stopping means admitting defeat) and give the rebuttal to each",
       "Judge that 'just this once' continuation after a triggered stop-loss is the deadliest error, and apply timers and bankroll trackers to enforce the zero-exception principle"
     ],
     "local-mental-session-management": [
-      "Explain the core session-management formula (decision quality × hands = long-term profit), and judge the necessity of 2-hour session caps and scheduled breaks",
-      "List the key actions before/during/after a session (before: rate state 1-5 and skip if under 3, set goals; during: 5-minute breaks every 60 minutes; after: record results and mood score, review key hands)",
-      "Judge table-selection quality from the markers of a good table (Players/Flop 40%+, average pot 80BB+, one or two obvious weak players, position on them), and state that 80% of session profit comes from table selection",
+      "Explain the core session-management formula (decision quality × hands = long-term profit), and judge the need for a 90–120 minute session cap and scheduled breaks",
+      "List key actions before/during/after a session (before: rate state 1-5 and skip if under 3, set goals; during: 5-10 minute breaks every 60 minutes; after: record results and mood score, review key hands)",
+      "Judge table-selection quality from good-table markers (Players/Flop 40%+, average pot 80BB+, 2+ clearly weak regulars/recreational players, positional edge), and state that 80% of session profit comes from table selection; switch tables when most players are strong regulars/pros",
       "Distinguish the two long-term mindsets of focusing on decisions over results and accepting variance, and judge that reviews should ask 'were my decisions right' rather than 'did I win'"
     ]
   }

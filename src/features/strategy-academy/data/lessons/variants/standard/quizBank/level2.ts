@@ -6,16 +6,16 @@ export const LEVEL_2_QUIZ_BANK: Record<string, QuizQuestion[]> = {
   'l2-raise-sizing': [
     {
       id: 'l2-raise-q1',
-      question: '6人桌标准翻前加注大小是？',
-      options: ['1BB', '2.5BB', '5BB', '10BB'],
+      question: '线上 6 人桌无前注时，翻前开池的基准尺度是？',
+      options: ['0.5BB', '2.2–3BB', '5–6BB', '10BB'],
       correctIndex: 1,
-      explanation: '标准翻前加注为2.5BB。这是现代线上扑克的主流大小。',
+      explanation: '线上 6-max 无前注常用 2.2–2.5BB，整体基准区间 2.2–3BB；按位置、前注与人数微调，而不是按手牌强度改变。',
     },
     {
       id: 'l2-raise-q2',
       question: '为什么应该用统一大小加注？',
-      options: ['看起来更专业', '隐藏手牌强度', '节省筹码', '规则要求'],
-      correctIndex: 1,
+      options: ['看起来更专业', '规则要求', '节省筹码', '隐藏手牌强度'],
+      correctIndex: 3,
       explanation: '统一加注大小可以隐藏你的手牌强度，防止对手通过你的下注大小读出你的牌力。',
     },
     {
@@ -27,45 +27,45 @@ export const LEVEL_2_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     },
     {
       id: 'l2-raise-q4',
-      question: '在不同位置加注大小应该？',
-      options: ['前位更大', '后位更大', '统一大小', '随机变化'],
-      correctIndex: 2,
-      explanation: '现代策略建议统一加注大小，不因位置变化。这隐藏了手牌强度。',
+      question: '关于不同位置的开池尺度，正确的是？',
+      options: ['前位与 SB 通常比 BTN 略大（SB 约 3BB），BTN/CO 可用 2.2–2.5BB', '后位开池必须显著大于前位', '所有位置必须完全一致，不能调整', '随机变化即可'],
+      correctIndex: 0,
+      explanation: '位置越靠后越接近 2.2–2.5BB；前位和 SB 用稍大尺度（UTG/HJ 2.5–3BB、SB 约 3BB）补偿无位置劣势。统一的是“基准”，条件变化时允许小幅调整。',
     },
     {
       id: 'l2-raise-q5',
-      question: '标准加注2.5BB的主要目的是？',
-      options: ['看起来专业', '平衡风险和回报', '规则要求', '节省时间'],
+      question: '统一用 2.2–2.5BB 小注开池的主要好处是？',
+      options: ['看起来专业', '用较低代价建立底池、降低 3-bet 压力并用更宽范围开池，同时隐藏牌力', '规则要求', '节省时间'],
       correctIndex: 1,
-      explanation: '2.5BB平衡了风险和回报：足够大让弱牌弃牌，又不会冒太多风险。',
+      explanation: '小注开池让底池更易控制、3-bet 压力更小、可以用更宽范围开池，且统一尺度不会暴露手牌强度。',
     },
     {
       id: 'l2-raise-q6',
-      question: '底池 100，对手下注 50，你跟注 50 所需胜率是多少？',
-      options: ['20%', '25%', '28.6%', '33.3%'],
-      correctIndex: 1,
-      explanation: '所需胜率 = 跟注额 ÷ (当前底池 + 对手下注 + 跟注额) = 50 ÷ (100+50+50) = 25%。',
+      question: 'CO 开池 2.5BB，BTN 有位置 3-bet，标准尺度约为？',
+      options: ['5BB', '12BB', '7.5–8BB', '20BB'],
+      correctIndex: 2,
+      explanation: '有位置 3-bet 约为开池的 3 倍：3 × 2.5 = 7.5BB，实战常用 7.5–8BB。',
     },
     {
       id: 'l2-raise-q7',
-      question: '面对 1/3 池下注，跟注所需胜率约为？',
-      options: ['20%', '25%', '28.6%', '33.3%'],
-      correctIndex: 0,
-      explanation: 'b = 1/3 池：所需胜率 = (1/3) ÷ (1 + 2×1/3) ≈ 20%。',
+      question: 'CO 开池 2.5BB，SB 或 BB 无位置 3-bet，标准尺度约为？',
+      options: ['5BB', '7.5BB', '10BB', '25BB'],
+      correctIndex: 2,
+      explanation: '无位置 3-bet 约为开池的 4 倍：4 × 2.5 = 10BB；位置越差，需要越大尺度减少对手用宽范围跟注。',
     },
     {
       id: 'l2-raise-q8',
-      question: '面对满池下注，跟注所需胜率约为？',
-      options: ['20%', '25%', '28.6%', '33.3%'],
-      correctIndex: 3,
-      explanation: 'b = 1 池：所需胜率 = 1 ÷ (1 + 2×1) = 1/3 ≈ 33.3%。',
+      question: '前面已有 2 个 limper，CO 的隔离加注尺度约为？',
+      options: ['4.5–5BB', '3BB', '2.2–2.5BB', '10BB'],
+      correctIndex: 0,
+      explanation: '每多 1 个 limper 约加 1BB：2 个 limper 用 4.5–5BB，既隔离弱牌又建立底池。',
     },
     {
       id: 'l2-raise-q9',
-      question: '面对 2/3 池下注，跟注所需胜率约为？',
-      options: ['20%', '25%', '28.6%', '33.3%'],
-      correctIndex: 2,
-      explanation: 'b = 2/3 池：所需胜率 = (2/3) ÷ (1 + 4/3) ≈ 28.6%。',
+      question: '有前注（每人 0.1–0.25BB）时，开池尺度应该如何调整？',
+      options: ['维持 1BB', '整体加到 2.5–3BB', '缩小到 1.5BB', '只能全下'],
+      correctIndex: 1,
+      explanation: '前注让底池多了死钱，偷盲收益更高，开池尺度整体加到 2.5–3BB；前注越大尺度略大。',
     },
     {
       id: 'l2-raise-q10',
@@ -86,8 +86,8 @@ export const LEVEL_2_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l2-3bet-q2',
       question: '初学者应该使用什么类型的3-bet范围？',
-      options: ['极化范围', '线性范围', '随机范围', '只用AA'],
-      correctIndex: 1,
+      options: ['极化范围', '只用AA', '随机范围', '线性范围'],
+      correctIndex: 3,
       explanation: '初学者应先用线性范围（只用强牌3-bet），熟练后再学习极化范围。',
     },
     {
@@ -100,22 +100,22 @@ export const LEVEL_2_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l2-3bet-q4',
       question: '面对UTG open，哪个手牌最适合3-bet？',
-      options: ['76s', 'KJs', 'AA', 'A5s'],
-      correctIndex: 2,
+      options: ['AA', 'KJs', '76s', 'A5s'],
+      correctIndex: 0,
       explanation: 'AA是最强的起手牌，面对任何open都应该3-bet获取价值。',
     },
     {
       id: 'l2-3bet-q5',
       question: '3-bet大小通常是原始加注的多少倍？',
-      options: ['1.5倍', '2倍', '3倍', '5倍'],
-      correctIndex: 2,
+      options: ['1.5倍', '3倍', '2倍', '5倍'],
+      correctIndex: 1,
       explanation: '标准3-bet大小是原始加注的3倍左右。例如面对2.5BB open，3-bet到7.5BB。',
     },
     {
       id: 'l2-3bet-q6',
       question: '3-bet 范围 {AA, KK, QQ, AKs, A5s} 一共多少种组合？',
-      options: ['16 种', '22 种', '26 种', '32 种'],
-      correctIndex: 2,
+      options: ['16 种', '22 种', '32 种', '26 种'],
+      correctIndex: 3,
       explanation: 'AA/KK/QQ 各 6 种（共 18）+ AKs 4 种 + A5s 4 种 = 26 种。',
     },
     {
@@ -128,8 +128,8 @@ export const LEVEL_2_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l2-3bet-q8',
       question: '极化（Polarized）3-bet 范围的构成是？',
-      options: ['只用强牌', '强牌 + 部分弱牌作为诈唬', '只用弱牌', '只用口袋对子'],
-      correctIndex: 1,
+      options: ['强牌 + 部分弱牌作为诈唬', '只用强牌', '只用弱牌', '只用口袋对子'],
+      correctIndex: 0,
       explanation: '极化范围 = 强牌（价值）+ 部分弱牌（诈唬），中间牌型被排除；线性范围才只用强牌。',
     },
     {
@@ -151,8 +151,8 @@ export const LEVEL_2_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l2-4bet-q1',
       question: '以下哪手牌最适合作为 4-Bet Bluff？',
-      options: ['KQo', 'A5s', '99', 'JTs'],
-      correctIndex: 1,
+      options: ['KQo', 'JTs', '99', 'A5s'],
+      correctIndex: 3,
       explanation: 'A5s 有 A blocker（降低对手持 AA/AK 概率）+ 翻后可玩性（同花/顺子潜力），是经典 4-Bet Bluff 手牌。',
     },
     {
@@ -193,15 +193,15 @@ export const LEVEL_2_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l2-4bet-q7',
       question: '对手 4-Bet bluff 的保本弃牌率为 57.4%，你至少应以多少频率继续防御？',
-      options: ['约 25%', '约 42.6%', '约 57.4%', '约 75%'],
-      correctIndex: 1,
+      options: ['约 42.6%', '约 25%', '约 57.4%', '约 75%'],
+      correctIndex: 0,
       explanation: '你弃牌率必须低于 57.4%，即继续防御频率至少约 42.6%（1 − 57.4%）。',
     },
     {
       id: 'l2-4bet-q8',
       question: 'Open 2.5BB → 3-bet 7.5BB 后，标准 4-Bet 大小是？',
-      options: ['10-12BB', '13-15BB', '16-19BB', '22-25BB'],
-      correctIndex: 2,
+      options: ['10-12BB', '13-15BB', '22-25BB', '16-19BB'],
+      correctIndex: 3,
       explanation: '4-Bet 为 3-bet 额的 2.2-2.5 倍：7.5 × 2.2 ≈ 16.5 到 7.5 × 2.5 ≈ 18.75，即 16-19BB。',
     },
     {
@@ -230,8 +230,8 @@ export const LEVEL_2_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l2-squeeze-q2',
       question: 'Open 2.5BB + 1 Call 后，标准 Squeeze 大小是？',
-      options: ['5-6BB', '7.5-8BB', '10-12BB', '15-18BB'],
-      correctIndex: 2,
+      options: ['5-6BB', '7.5-8BB', '15-18BB', '10-12BB'],
+      correctIndex: 3,
       explanation: 'Squeeze 通常为 Open 额的 4-5x，有 Caller 时适当增加。2.5BB Open → 10-12BB Squeeze。',
     },
     {
@@ -244,8 +244,8 @@ export const LEVEL_2_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l2-squeeze-q4',
       question: 'Squeeze的最佳时机是？',
-      options: ['UTG Open + Call', 'BTN Open + Call', 'CO Open + 2 Calls', 'SB Open + Call'],
-      correctIndex: 1,
+      options: ['BTN Open + Call', 'UTG Open + Call', 'CO Open + 2 Calls', 'SB Open + Call'],
+      correctIndex: 0,
       explanation: 'BTN Open范围宽+Call者范围弱，Squeeze弃牌率最高。避免对紧UTG Open做Squeeze bluff。',
     },
     {
@@ -258,8 +258,8 @@ export const LEVEL_2_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l2-squeeze-q6',
       question: '面对 2.5BB Open，Squeeze 的常见尺度是 Open 额的多少倍？',
-      options: ['1.5-2 倍', '2.2-2.5 倍', '4-5 倍', '8-10 倍'],
-      correctIndex: 2,
+      options: ['1.5-2 倍', '2.2-2.5 倍', '8-10 倍', '4-5 倍'],
+      correctIndex: 3,
       explanation: 'Squeeze 为 Open 额的 4-5 倍：2.5 × 4 = 10BB 到 2.5 × 5 = 12.5BB，即常见的 10-12BB。',
     },
     {
@@ -279,8 +279,8 @@ export const LEVEL_2_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l2-squeeze-q9',
       question: '以下哪个场景最适合做 Squeeze bluff？',
-      options: ['紧的 UTG Open + 强跟注者', '宽 Open（CO/BTN）+ 弱 Caller', '四家入池的多人底池', 'BB 面对 UTG Open'],
-      correctIndex: 1,
+      options: ['紧的 UTG Open + 强跟注者', '四家入池的多人底池', '宽 Open（CO/BTN）+ 弱 Caller', 'BB 面对 UTG Open'],
+      correctIndex: 2,
       explanation: '最佳时机是 Open 者范围宽 + Call 者是弱玩家；应避免对紧 UTG Open 做 Squeeze bluff。',
     },
     {
@@ -295,15 +295,15 @@ export const LEVEL_2_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l2-bb-q1',
       question: 'BB 面对 BTN Open 2.5BB，防守范围应处于哪一档？',
-      options: ['最紧一档，只留强牌', '偏紧一档', '最宽一档，含大量中等牌力', '几乎不弃牌'],
-      correctIndex: 2,
+      options: ['最宽一档，含大量中等牌力', '偏紧一档', '最紧一档，只留强牌', '几乎不弃牌'],
+      correctIndex: 0,
       explanation: 'BTN 是 6 人桌开池最宽的位置，BB 又已投入 1BB、补差额赔率极好，因此这是各位置中防守最宽的一档。',
     },
     {
       id: 'l2-bb-q2',
       question: 'BB 面对 Open 2.5BB，Call 需要补多少？',
-      options: ['0.5BB', '1BB', '1.5BB', '2.5BB'],
-      correctIndex: 2,
+      options: ['0.5BB', '1BB', '2.5BB', '1.5BB'],
+      correctIndex: 3,
       explanation: 'BB 已投入 1BB，面对 2.5BB Open 只需补 1.5BB 即可 Call，底池赔率极好。',
     },
     {
@@ -330,8 +330,8 @@ export const LEVEL_2_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l2-bb-q6',
       question: 'BB 面对 2.5BB Open 时，跟注 1.5BB 所需胜率约为？',
-      options: ['约 21%', '约 27%', '约 33%', '约 38%'],
-      correctIndex: 1,
+      options: ['约 21%', '约 38%', '约 33%', '约 27%'],
+      correctIndex: 3,
       explanation: '底池已有 1.5（盲注）+ 2.5（Open）= 4BB，跟注 1.5BB，所需胜率 = 1.5 ÷ (4 + 1.5) ≈ 27.3%。',
     },
     {
@@ -351,8 +351,8 @@ export const LEVEL_2_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l2-bb-q9',
       question: '对手开池位置越靠前，BB 的防守范围应该？',
-      options: ['越宽', '越紧', '保持不变', '只做 3-bet'],
-      correctIndex: 1,
+      options: ['越宽', '保持不变', '越紧', '只做 3-bet'],
+      correctIndex: 2,
       explanation: '面对 UTG 最紧、面对 HJ 更紧、面对 CO 次之、面对 BTN 最宽——对手范围越强，防守越紧。',
     },
     {
@@ -367,8 +367,8 @@ export const LEVEL_2_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l2-blind-q1',
       question: 'SB vs BB 单挑时，SB 的标准 Open 范围应处于哪一档？',
-      options: ['与前位开池一样紧', '只开强牌一档', '很宽一档（约三成半）', '几乎任意两张牌'],
-      correctIndex: 2,
+      options: ['与前位开池一样紧', '只开强牌一档', '几乎任意两张牌', '很宽一档（约三成半）'],
+      correctIndex: 3,
       explanation: 'SB 只需击败 BB 一个对手，因此开池属于很宽的一档（约三成半）；精确构成见范围训练模块与 GTO 策略表。',
     },
     {
@@ -388,8 +388,8 @@ export const LEVEL_2_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l2-blind-q4',
       question: 'SB Open时应该采用什么策略？',
-      options: ['Raise or Fold', 'Limp or Fold', 'Raise or Call', '随机策略'],
-      correctIndex: 0,
+      options: ['随机策略', 'Limp or Fold', 'Raise or Call', 'Raise or Fold'],
+      correctIndex: 3,
       explanation: 'SB应该用raise-or-fold策略，避免limp。Limp让BB免费看牌，丧失主动权。',
     },
     {
@@ -409,15 +409,15 @@ export const LEVEL_2_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l2-blind-q7',
       question: 'BB 面对 SB Open 的防御结构中占比最大的是？',
-      options: ['3-bet', 'Call', 'Fold', 'Limp'],
-      correctIndex: 1,
+      options: ['3-bet', 'Fold', 'Call', 'Limp'],
+      correctIndex: 2,
       explanation: 'Call 是防御范围的主体，3-bet 只占一小部分（强价值 + 轻型诈唬），仅弃最弱的牌。',
     },
     {
       id: 'l2-blind-q8',
       question: 'SB 在盲注战中使用 limp 的主要问题是？',
-      options: ['让 BB 免费看牌并丧失主动权', '会给对手额外筹码', '违反了下注规则', '会把底池做得过大'],
-      correctIndex: 0,
+      options: ['会把底池做得过大', '会给对手额外筹码', '违反了下注规则', '让 BB 免费看牌并丧失主动权'],
+      correctIndex: 3,
       explanation: '现代策略中 SB 采用 raise-or-fold：limp 让 BB 便宜看翻牌，SB 又没有位置，翻后极难打。',
     },
     {
@@ -439,8 +439,8 @@ export const LEVEL_2_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l2-short-q1',
       question: '筹码 ≤20BB 时应采用什么策略？',
-      options: ['小加注+跟注', 'Push/Fold', '仅打AA/KK', '和100BB一样'],
-      correctIndex: 1,
+      options: ['小加注+跟注', '和100BB一样', '仅打AA/KK', 'Push/Fold'],
+      correctIndex: 3,
       explanation: '20BB以下策略简化为Push或Fold，没有中间地带。',
     },
     {
@@ -453,15 +453,15 @@ export const LEVEL_2_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l2-short-q3',
       question: '30-50BB时Open尺度应调整为？',
-      options: ['3BB', '2-2.2BB', '4BB', '全下'],
-      correctIndex: 1,
+      options: ['3BB', '4BB', '2-2.2BB', '全下'],
+      correctIndex: 2,
       explanation: '筹码较浅时减小Open尺度到 2-2.2BB，降低风险同时保留翻后操作空间。',
     },
     {
       id: 'l2-short-q4',
       question: '短筹码时哪手牌价值上升最多？',
-      options: ['同花连牌', '小对子', '大对子(AA/KK)', '同花Ax'],
-      correctIndex: 2,
+      options: ['同花连牌', '小对子', '同花Ax', '大对子(AA/KK)'],
+      correctIndex: 3,
       explanation: '筹码越浅，大对子的原始胜率优势越明显。同花连牌的可打性无法发挥。',
     },
     {
@@ -481,15 +481,15 @@ export const LEVEL_2_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l2-short-q7',
       question: '短筹码下同花连牌价值下降的原因是？',
-      options: ['可打性（隐含赔率）无法兑现，原始胜率劣势更明显', '同花连牌无法成顺子', '同花连牌在短筹码时变为对子', '因为对手会弃牌'],
-      correctIndex: 0,
+      options: ['同花连牌无法成顺子', '可打性（隐含赔率）无法兑现，原始胜率劣势更明显', '同花连牌在短筹码时变为对子', '因为对手会弃牌'],
+      correctIndex: 1,
       explanation: '筹码越浅翻后决策越少，可打性不再值钱，而同花连牌原始胜率低，所以价值下降。',
     },
     {
       id: 'l2-short-q8',
       question: '35BB 时用 98s 跟注 3-bet 的错误本质是？',
-      options: ['用 100BB 的思维打短筹码', '因为 98s 不应该开牌', '因为 3-bet 尺度太小', '因为应该立刻全下'],
-      correctIndex: 0,
+      options: ['因为应该立刻全下', '因为 98s 不应该开牌', '因为 3-bet 尺度太小', '用 100BB 的思维打短筹码'],
+      correctIndex: 3,
       explanation: '短筹码时同花连牌的隐含赔率不足，用深筹码思维跟注 3-bet 是最典型的错误。',
     },
     {

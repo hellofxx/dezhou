@@ -16,10 +16,10 @@ export const LEVEL_5_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     },
     {
       id: 'l5-br-q2',
-      question: '什么时候应该降级？',
-      options: ['连输3手牌', '资金降至20个买入以下', '不想打了', '对手太强'],
-      correctIndex: 1,
-      explanation: '当你的资金降至当前级别20个买入以下时，应该果断降级以保护资金安全。',
+      correctIndex: 3,
+      question: '你在 NL200 已经打了一个月，资金从 50 个买入跌到 18 个买入，下风期仍在持续。按 L5 的升降级纪律，最合理的做法是：',
+      options: ['继续打 NL200，硬扛到下风期结束', '借钱补到 30 个买入，继续留在 NL200', '升级到 NL400，用更高赢率快速回本', '果断降级到 NL100，把 ROR 降下来，资金恢复后再按升级标准打回来'],
+      explanation: '资金已跌破当前级别 20 个买入的降级硬线，应果断降级到 NL100、把 ROR 降下来，而不是硬扛或借钱补仓；降级后按下一级 30 个买入且样本、决策质量稳定的标准再升级。',
     },
     {
       id: 'l5-br-q3',
@@ -38,15 +38,15 @@ export const LEVEL_5_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l5-br-q5',
       question: '为什么不能把生活费和扑克资金混在一起？',
-      options: ['方便计算', '专款专用是资金管理第一原则', '没有原因', '法律规定'],
-      correctIndex: 1,
+      options: ['专款专用是资金管理第一原则', '方便计算', '没有原因', '法律规定'],
+      correctIndex: 0,
       explanation: '专款专用是资金管理的第一原则，混合使用会导致在有压力时做出非理性决策。',
     },
     {
       id: 'l5-br-q6',
       question: 'Kelly 准则下，胜率 55%、净赔率 1:1 时的最优资金比例 f* 是多少？',
-      options: ['5%', '10%', '20%', '45%'],
-      correctIndex: 1,
+      options: ['5%', '45%', '20%', '10%'],
+      correctIndex: 3,
       explanation: 'f* = (bp − q) / b = (1×0.55 − 0.45) / 1 = 0.10，即 10%。',
     },
     {
@@ -59,10 +59,10 @@ export const LEVEL_5_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     },
     {
       id: 'l5-br-q8',
-      question: '打 $20 买入的锦标赛，按本课的最低要求（50 个买入）需要多少资金？',
+      question: '打 $20 买入的锦标赛（高波动玩法），按 50+ 买入的更稳妥档需要多少资金？',
       options: ['$200', '$500', '$1,000', '$2,000'],
       correctIndex: 2,
-      explanation: '锦标赛最低 50 个买入 = 50 × $20 = $1,000；本课建议锦标赛用 50-100 个买入。',
+      explanation: '50 × $20 = $1,000。锦标赛波动更大，应参照 50+ 买入这一档准备，而不是按最低安全线。',
     },
     {
       id: 'l5-br-q9',
@@ -75,8 +75,8 @@ export const LEVEL_5_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l5-br-q10',
       question: '打 $2/$5 现金局（100BB 买入 = $500），按推荐下限 30 个买入需要多少资金？',
-      options: ['$5,000', '$10,000', '$15,000', '$30,000'],
-      correctIndex: 2,
+      options: ['$5,000', '$15,000', '$10,000', '$30,000'],
+      correctIndex: 1,
       explanation: '30 个买入 × $500 = $15,000。本课推荐现金局 30-50 个买入，职业标准 50+ 个买入。',
     },
   ],
@@ -84,8 +84,8 @@ export const LEVEL_5_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l5-tilt-q1',
       question: '被bad beat后最好的做法是？',
-      options: ['立即加注报复', '继续打更多手牌赢回来', '停下来检查自己的情绪', '骂对手'],
-      correctIndex: 2,
+      options: ['立即加注报复', '继续打更多手牌赢回来', '骂对手', '停下来检查自己的情绪'],
+      correctIndex: 3,
       explanation:
         '最好的做法是暂停，检查自己的情绪状态。如果感到愤怒或沮丧，应该停止当前的session。',
     },
@@ -107,8 +107,8 @@ export const LEVEL_5_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l5-tilt-q4',
       question: '发现自己在做"不像自己"的行动时应该？',
-      options: ['继续打', '立即停止', '加注更多', '换桌子'],
-      correctIndex: 1,
+      options: ['继续打', '换桌子', '加注更多', '立即停止'],
+      correctIndex: 3,
       explanation: '发现自己在做不像自己的行动时，这是tilt的停止信号，应该立即停止。',
     },
     {
@@ -137,8 +137,8 @@ export const LEVEL_5_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l5-tilt-q8',
       question: '「长期下风期积累的负面情绪」对应 Tendler 的哪一型 Tilt？',
-      options: ['愤怒型 Tilt', '沮丧型 Tilt', '急迫型 Tilt', '报复型 Tilt'],
-      correctIndex: 1,
+      options: ['愤怒型 Tilt', '报复型 Tilt', '急迫型 Tilt', '沮丧型 Tilt'],
+      correctIndex: 3,
       explanation:
         '沮丧型 Tilt 是长期下风期积累的负面情绪；愤怒型由单次 bad beat 触发，急迫型源于时间或资金压力，报复型针对特定对手。',
     },
@@ -170,8 +170,8 @@ export const LEVEL_5_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l5-game-q2',
       question: '至少需要多少手牌的样本量才能准确评估你的水平？',
-      options: ['100手', '1,000手', '10,000手以上', '10手'],
-      correctIndex: 2,
+      options: ['100手', '10,000手以上', '1,000手', '10手'],
+      correctIndex: 1,
       explanation: '至少需要10,000+手牌，短期的结果受方差影响太大，无法准确评估技术水平。',
     },
     {
@@ -198,8 +198,8 @@ export const LEVEL_5_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l5-game-q6',
       question: '本课判断「休闲玩家比例高」所用的 VPIP 门槛是多少？',
-      options: ['VPIP > 15%', 'VPIP > 30%', 'VPIP > 50%', 'VPIP > 70%'],
-      correctIndex: 1,
+      options: ['VPIP > 15%', 'VPIP > 70%', 'VPIP > 50%', 'VPIP > 30%'],
+      correctIndex: 3,
       explanation:
         '本课口径：桌上有高比例的休闲玩家，即 VPIP > 30%。这类玩家入池过多，正好是你的技术优势所在。',
     },
@@ -214,8 +214,8 @@ export const LEVEL_5_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l5-game-q8',
       question: '你落座后发现全桌都是长期盈利的职业牌手，最合理的做法是？',
-      options: ['坐下硬打，用技术证明自己', '换一张有休闲玩家的桌子', '加大级别找回优势', '把把全押制造波动'],
-      correctIndex: 1,
+      options: ['换一张有休闲玩家的桌子', '坐下硬打，用技术证明自己', '加大级别找回优势', '把把全押制造波动'],
+      correctIndex: 0,
       explanation:
         '游戏选择优先于技术发挥：全桌职业牌手意味着技术优势被抹平，换桌寻找弱玩家是+EV 的选择，硬打只会消耗时间与信心。',
     },
@@ -247,8 +247,8 @@ export const LEVEL_5_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l5-sr-q2',
       question: '复盘时应该关注什么？',
-      options: ['单手牌的输赢结果', '决策质量而非结果', '只看大底池', '对手的表情'],
-      correctIndex: 1,
+      options: ['单手牌的输赢结果', '对手的表情', '只看大底池', '决策质量而非结果'],
+      correctIndex: 3,
       explanation: '质量复盘关注的是决策过程是否正确，而非单次结果。',
     },
     {
@@ -262,8 +262,8 @@ export const LEVEL_5_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l5-sr-q4',
       question: '每次Session应标记几手关键牌？',
-      options: ['所有手牌', '3-5手', '1手', '不标记'],
-      correctIndex: 1,
+      options: ['3-5手', '所有手牌', '1手', '不标记'],
+      correctIndex: 0,
       explanation: '每次Session结束后标记3-5手"不确定"的牌。',
     },
     {
@@ -276,8 +276,8 @@ export const LEVEL_5_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l5-sr-q6',
       question: '本课的 Session 管理原则规定，单次训练不应超过多少分钟？',
-      options: ['30 分钟', '45 分钟', '60 分钟', '120 分钟'],
-      correctIndex: 2,
+      options: ['30 分钟', '45 分钟', '120 分钟', '60 分钟'],
+      correctIndex: 3,
       explanation: '本课原则：单次训练不超过 60 分钟、每 30 分钟休息 5 分钟，出现 C 档信号立即结束。',
     },
     {
@@ -299,16 +299,16 @@ export const LEVEL_5_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l5-sr-q9',
       question: '复盘五步法中，第 3 步是？',
-      options: ['标记关键手牌', '分析决策点', '对比 GTO', '记录得失'],
-      correctIndex: 2,
+      options: ['对比 GTO', '分析决策点', '标记关键手牌', '记录得失'],
+      correctIndex: 0,
       explanation:
         '五步法顺序：标记关键手牌 → 分析决策点 → 对比 GTO → 记录得失 → 制定改进计划。第 3 步是用求解器核对最优策略。',
     },
     {
       id: 'l5-sr-q10',
       question: '为什么本课说「赢钱的 session 可能是最差的学习机会」？',
-      options: ['赢钱时手牌质量更高，没有分析价值', '赢钱容易掩盖错误决策，让人误以为自己打得很好', '赢钱后情绪太激动无法复盘', '赢钱的牌局数据无法导入工具'],
-      correctIndex: 1,
+      options: ['赢钱容易掩盖错误决策，让人误以为自己打得很好', '赢钱时手牌质量更高，没有分析价值', '赢钱后情绪太激动无法复盘', '赢钱的牌局数据无法导入工具'],
+      correctIndex: 0,
       explanation:
         '赢钱会制造「我打得很好」的错觉，即使实际是靠运气赢；真正的学习发生在输钱的 session —— 那是你发现并修正错误的机会。',
     },
@@ -317,29 +317,29 @@ export const LEVEL_5_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l5-dd-q1',
       question: 'VPIP/PFR 差距过大说明什么？',
-      options: ['打得太紧', '跟注太多、加注太少', '打得很好', 'bluff太多'],
-      correctIndex: 1,
+      options: ['打得太紧', 'bluff太多', '打得很好', '跟注太多、加注太少'],
+      correctIndex: 3,
       explanation: 'VPIP远大于PFR说明你被动跟注太多，应该要么加注要么弃牌。',
     },
     {
       id: 'l5-dd-q2',
       question: '修复漏洞应优先关注哪类？',
-      options: ['河牌场景', '翻前场景（频率最高）', '锦标赛场景', '全部同时修'],
-      correctIndex: 1,
+      options: ['翻前场景（频率最高）', '河牌场景', '锦标赛场景', '全部同时修'],
+      correctIndex: 0,
       explanation: '翻前决策每手牌都会发生，修复翻前漏洞的收益最大。',
     },
     {
       id: 'l5-dd-q3',
       question: 'C-Bet % < 50% 说明什么？',
-      options: ['打得太松', '翻后不够激进', '打得很好', 'bluff太多'],
-      correctIndex: 1,
+      options: ['打得太松', '打得很好', '翻后不够激进', 'bluff太多'],
+      correctIndex: 2,
       explanation: 'C-Bet低于50%说明翻后不够激进。',
     },
     {
       id: 'l5-dd-q4',
       question: 'Showdown % > 35% 说明什么？',
-      options: ['打得太紧', '跟注太多到河牌', 'bluff太多', '打得很好'],
-      correctIndex: 1,
+      options: ['打得太紧', '打得很好', 'bluff太多', '跟注太多到河牌'],
+      correctIndex: 3,
       explanation: 'Showdown%过高说明跟注太多到河牌。',
     },
     {
@@ -360,16 +360,16 @@ export const LEVEL_5_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l5-dd-q7',
       question: '各位置的赢率差异明显偏大，最合理的解读是？',
-      options: ['纯粹是运气问题，不用管', '某些位置的策略存在问题', '对手在针对你作弊', '样本量已经足够，可以升级'],
-      correctIndex: 1,
+      options: ['某些位置的策略存在问题', '纯粹是运气问题，不用管', '对手在针对你作弊', '样本量已经足够，可以升级'],
+      correctIndex: 0,
       explanation:
         '总体赢率会掩盖位置差异；分位置看差异偏大，通常指向某些位置（常见是盲注位）的开池与防守策略有漏洞。',
     },
     {
       id: 'l5-dd-q8',
       question: '本课建议多久做一次「数据体检」？',
-      options: ['每天', '每周', '每月', '每年'],
-      correctIndex: 2,
+      options: ['每天', '每周', '每年', '每月'],
+      correctIndex: 3,
       explanation:
         '每月导出各项统计、对比上月与目标值。进步就是漏洞不断缩小的过程，只有固定的体检节奏才能看见趋势。',
     },
@@ -401,8 +401,8 @@ export const LEVEL_5_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l5-tools-q2',
       question: 'Equilab 的主要功能是？',
-      options: ['分析翻后策略', '追踪历史数据', '计算手牌对阵范围的胜率', '管理资金'],
-      correctIndex: 2,
+      options: ['分析翻后策略', '追踪历史数据', '管理资金', '计算手牌对阵范围的胜率'],
+      correctIndex: 3,
       explanation: 'Equilab 是免费的胜率计算器，用于分析手牌对阵范围的胜率。',
     },
     {
@@ -422,15 +422,15 @@ export const LEVEL_5_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l5-tools-q5',
       question: '关于工具使用的建议，以下哪项是错误的？',
-      options: ['从简单场景开始学习', '专注理解一个场景比快速浏览100个更有效', '同时开多个工具提高效率', '先理解原理再验证'],
-      correctIndex: 2,
+      options: ['同时开多个工具提高效率', '专注理解一个场景比快速浏览100个更有效', '从简单场景开始学习', '先理解原理再验证'],
+      correctIndex: 0,
       explanation: '同时开多个工具会降低学习效率。应该专注理解一个场景，深入分析。',
     },
     {
       id: 'l5-tools-q6',
       question: '本课对 PioSOLVER / GTO+ 的学习建议是？',
-      options: ['直接从多人底池的复杂场景入手', '从单挑翻牌圈等简单场景开始，逐步增加复杂度', '只分析河牌圈的单一决策', '先背下所有范围的频率'],
-      correctIndex: 1,
+      options: ['直接从多人底池的复杂场景入手', '先背下所有范围的频率', '只分析河牌圈的单一决策', '从单挑翻牌圈等简单场景开始，逐步增加复杂度'],
+      correctIndex: 3,
       explanation:
         '求解器的学习路径是从简单场景（如单挑翻牌圈）开始，理解原理后再逐步增加复杂度；直接上复杂场景只会得到看不懂的输出。',
     },
@@ -445,24 +445,24 @@ export const LEVEL_5_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l5-tools-q8',
       question: '用 Equilab 反复计算常用范围胜率的目的是？',
-      options: ['替代实战决策', '熟悉常用范围的胜率，培养直觉', '生成 GTO 策略表', '统计对手的历史数据'],
-      correctIndex: 1,
+      options: ['熟悉常用范围的胜率，培养直觉', '替代实战决策', '生成 GTO 策略表', '统计对手的历史数据'],
+      correctIndex: 0,
       explanation:
         'Equilab 用于翻前范围与胜率计算；反复算常用范围是为了把胜率变成直觉，实战中不查表也能大致判断强弱。',
     },
     {
       id: 'l5-tools-q9',
       question: '用工具分析完一手牌，只看「正确动作」却不理解背后的逻辑，后果是？',
-      options: ['学习效率降低，换个场景就失效', '不影响，只要结论一致就行', '会提高决策速度', '能更快提升级别'],
-      correctIndex: 0,
+      options: ['会提高决策速度', '不影响，只要结论一致就行', '学习效率降低，换个场景就失效', '能更快提升级别'],
+      correctIndex: 2,
       explanation:
         '本课例题的错误做法正是「只看结果不分析过程」：记住结论却不知道原因，参数一变就无法迁移，学习效率因此降低。',
     },
     {
       id: 'l5-tools-q10',
       question: '本课对分析工具的整体定位是？',
-      options: ['工具能替代理解原理', '工具是辅助学习的利器，过度依赖会阻碍直觉培养', '工具只适合职业牌手', '工具开得越多学得越快'],
-      correctIndex: 1,
+      options: ['工具是辅助学习的利器，过度依赖会阻碍直觉培养', '工具能替代理解原理', '工具只适合职业牌手', '工具开得越多学得越快'],
+      correctIndex: 0,
       explanation:
         '工具的价值在于验证直觉、发现漏洞、学习 GTO 与追踪进步；过度依赖会阻碍直觉培养，正确姿势是先理解原理再用工具验证。',
     },
@@ -470,30 +470,30 @@ export const LEVEL_5_QUIZ_BANK: Record<string, QuizQuestion[]> = {
   'l5-online-vs-live': [
     {
       id: 'l5-online-vs-live-q1',
-      question: '线上扑克每小时约多少手牌？',
-      options: ['25-35手', '60-80手', '100-120手', '150+手'],
-      correctIndex: 1,
-      explanation: '线上扑克节奏快，每小时约 60-80 手牌。',
+      question: '线上现金局 1-2 桌时，每小时约多少手牌？',
+      options: ['25-35手', '150+手', '100-120手', '60-80手'],
+      correctIndex: 3,
+      explanation: '线上 1-2 桌约 60-80 手/时，折合约 45-60 秒一手；多桌会增加每小时总手数，但每桌时间被压缩。',
     },
     {
       id: 'l5-online-vs-live-q2',
       question: 'HUD 的主要用途是？',
-      options: ['计算胜率', '快速识别对手类型和数据', '分析翻后策略', '管理资金'],
-      correctIndex: 1,
+      options: ['快速识别对手类型和数据', '计算胜率', '分析翻后策略', '管理资金'],
+      correctIndex: 0,
       explanation: 'HUD 可以快速显示对手的 VPIP/PFR/3-bet% 等数据，帮助识别对手类型。',
     },
     {
       id: 'l5-online-vs-live-q3',
       question: '速度扑克（Zoom/Blitz）适合打什么策略？',
-      options: ['剥削策略', 'GTO 策略', 'Tell 阅读', '形象管理'],
-      correctIndex: 1,
+      options: ['剥削策略', 'Tell 阅读', 'GTO 策略', '形象管理'],
+      correctIndex: 2,
       explanation: '速度扑克每手牌换桌，无法针对特定对手调整，适合打 GTO 策略。',
     },
     {
       id: 'l5-online-vs-live-q4',
       question: '线下扑克的优势是？',
-      options: ['节奏快', '可以观察 Tell 和形象', '可以多桌', '每小时手牌多'],
-      correctIndex: 1,
+      options: ['节奏快', '每小时手牌多', '可以多桌', '可以观察 Tell 和形象'],
+      correctIndex: 3,
       explanation: '线下扑克节奏慢，有更多时间观察对手的 Tell 和建立形象。',
     },
     {
@@ -509,31 +509,31 @@ export const LEVEL_5_QUIZ_BANK: Record<string, QuizQuestion[]> = {
       options: ['25-35 手', '60-80 手', '100-120 手', '150 手以上'],
       correctIndex: 0,
       explanation:
-        '线下每手牌约 1-2 分钟，每小时约 25-35 手；线上每手约 10-15 秒，每小时约 60-80 手。',
+        '线下每手牌约 1.5-2.5 分钟，每小时约 25-35 手；线上 1-2 桌每手约 45-60 秒，每小时约 60-80 手。两者节奏差约 2-3 倍。',
     },
     {
       id: 'l5-online-vs-live-q7',
       question: '本课如何概括线上与线下的盈利来源差异？',
-      options: ['线上靠质量与耐心，线下靠速度与数量', '线上靠速度与数量，线下靠质量与耐心', '两者都只靠发牌运气', '两者都只靠 Tell 阅读'],
-      correctIndex: 1,
+      options: ['线上靠质量与耐心，线下靠速度与数量', '两者都只靠发牌运气', '线上靠速度与数量，线下靠质量与耐心', '两者都只靠 Tell 阅读'],
+      correctIndex: 2,
       explanation:
         '线上节奏快、可多桌，靠数量与速度盈利；线下节奏慢，靠决策质量、Tell 阅读与耐心盈利，因此需要的技能与心态不同。',
     },
     {
       id: 'l5-online-vs-live-q8',
       question: '本课建议线上多桌从几张桌开始？',
-      options: ['1 桌', '2-4 桌', '8-12 桌', '16 桌以上'],
-      correctIndex: 1,
+      options: ['1 桌', '16 桌以上', '8-12 桌', '2-4 桌'],
+      correctIndex: 3,
       explanation:
         '本课建议从 2-4 桌开始、逐步增加；多桌会降低每桌的专注度，适合打标准牌，不适合复杂决策。',
     },
     {
       id: 'l5-online-vs-live-q9',
-      question: '按本课的线下 Tell 举例，对手下注时手抖通常代表？',
-      options: ['强牌', '弱牌', '纯粹的紧张，没有信息', '诱导你跟注的伪装'],
-      correctIndex: 0,
+      question: '关于线下 Tell，以下哪种做法正确？',
+      options: ['手抖一定代表强牌', '把单一 Tell 当成普适规律', '只在同一对手身上多次观察到、并结合其历史行动与频率时才作为辅助线索', '完全忽视所有行为信息'],
+      correctIndex: 2,
       explanation:
-        '本课列举的常见 Tell：手抖通常偏强牌、犹豫通常偏弱牌；但不要过度解读，要结合数据与对手形象判断。',
+        'Tell 只是频率与样本意义上的概率线索：同一动作在不同对手身上可能含义相反，样本不足时应回到范围、下注频率与底池赔率做决策，而不是用手抖=强牌之类的刻板印象。',
     },
     {
       id: 'l5-online-vs-live-q10',

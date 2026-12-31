@@ -123,8 +123,8 @@
       "question": "How big should you C-Bet on a dry board (K-7-2 rainbow)?",
       "options": [
         "100% pot",
-        "33-50% pot",
         "200% pot",
+        "33-50% pot",
         "Don't bet"
       ],
       "explanation": "Use a smaller C-Bet (33-50% pot) on dry boards, because opponents rarely have strong hands to resist with."
@@ -142,9 +142,9 @@
     "l3-cbet-q4": {
       "question": "When should you NOT C-Bet?",
       "options": [
-        "Dry board",
-        "When you have range advantage",
         "When the board favors the opponent's range",
+        "When you have range advantage",
+        "Dry board",
         "When in position"
       ],
       "explanation": "When the board favors the opponent's range (e.g. wet-connected boards), Check instead of C-Bet."
@@ -162,10 +162,10 @@
     "l3-cbet-q6": {
       "question": "The pot is 6BB and you C-Bet 3BB (1/2 pot). Villain folds 50% of the time and you have 25% equity when called. What is the EV of this C-Bet?",
       "options": [
-        "+3.0BB",
+        "0BB",
         "+1.5BB",
         "-0.75BB",
-        "0BB"
+        "+3.0BB"
       ],
       "explanation": "Net win = new pot (6+3+3) - your 3BB bet = 9BB; EV = 0.5×6 + 0.5×(0.25×9 - 0.75×3) = 3.0 + 0 = +3.0BB."
     },
@@ -192,9 +192,9 @@
     "l3-cbet-q9": {
       "question": "What is the main purpose of a 2/3-pot C-Bet on a J-T-9 two-tone board?",
       "options": [
-        "Make draws pay",
-        "Save chips",
         "Induce folds from strong hands",
+        "Save chips",
+        "Make draws pay",
         "Keep the pot small"
       ],
       "explanation": "Wet boards carry many draws, so a larger size raises the cost of continuing while protecting your made hands."
@@ -202,8 +202,8 @@
     "l3-cbet-q10": {
       "question": "You bluff 1/2 pot. What minimum fold rate does villain need for the bluff to break even?",
       "options": [
-        "25%",
         "33%",
+        "25%",
         "50%",
         "67%"
       ],
@@ -214,17 +214,17 @@
       "options": [
         "4",
         "6",
-        "9",
-        "12"
+        "12",
+        "9"
       ],
       "explanation": "A flush draw has 9 outs (13 suited cards - 4 known = 9 unseen suited cards)."
     },
     "l3-draw-q2": {
       "question": "What is the recommended way for beginners to play a flush draw?",
       "options": [
-        "All-in",
-        "Big raise",
         "Call to see a card",
+        "Big raise",
+        "All-in",
         "Instant fold"
       ],
       "explanation": "Beginners should use passive play (calling) to see the next card at minimum cost. Semi-bluffing comes later."
@@ -233,8 +233,8 @@
       "question": "How many outs does an open-ended straight draw (OESD) have?",
       "options": [
         "4",
-        "6",
         "8",
+        "6",
         "12"
       ],
       "explanation": "An OESD can complete at either end, 4 cards each — 8 outs total."
@@ -243,9 +243,9 @@
       "question": "Using the 2/4 rule, what hit rate do 9 outs have from flop to turn?",
       "options": [
         "9%",
-        "18%",
+        "45%",
         "35%",
-        "45%"
+        "18%"
       ],
       "explanation": "2/4 rule: flop to turn uses ×2, 9×2=18%, actual about 19%."
     },
@@ -262,9 +262,9 @@
     "l3-draw-q6": {
       "question": "What is the actual hit rate of 9 outs from flop to river (two streets)?",
       "options": [
-        "About 19%",
-        "About 31.5%",
         "About 35%",
+        "About 31.5%",
+        "About 19%",
         "About 45%"
       ],
       "explanation": "1 - (38/47)×(37/46) ≈ 34.97%, about 35%; the rule of 4 (9×4 = 36%) is close."
@@ -282,10 +282,10 @@
     "l3-draw-q8": {
       "question": "The pot is 10BB and villain bets 5BB. You hold an open-ended straight draw (8 outs, about 31.5% over two streets). What should you do?",
       "options": [
-        "Call: 31.5% beats the 25% break-even equity",
+        "Raise to 20BB",
         "Fold: 25% beats 31.5%",
         "Shove for pressure",
-        "Raise to 20BB"
+        "Call: 31.5% beats the 25% break-even equity"
       ],
       "explanation": "Calling 5BB creates a 20BB pot, so break-even equity is 5/20 = 25%; 31.5% > 25%, so calling is +EV."
     },
@@ -313,9 +313,9 @@
       "question": "What is the core of multi-street thinking?",
       "options": [
         "Only look at the current street",
-        "Plan the turn/river while deciding the flop",
+        "Decide from opponent's expression",
         "Always play three streets",
-        "Decide from opponent's expression"
+        "Plan the turn/river while deciding the flop"
       ],
       "explanation": "Multi-street thinking requires planning the turn/river during the flop decision, not one street at a time."
     },
@@ -333,8 +333,8 @@
       "question": "What are the best conditions for a Triple Barrel bluff?",
       "options": [
         "Opponent is a Calling Station",
-        "Polarized range + Blockers",
         "The board is all draws",
+        "Polarized range + Blockers",
         "The opponent never folds"
       ],
       "explanation": "A Triple Barrel bluff needs a polarized range + Blockers to force tough decisions."
@@ -343,9 +343,9 @@
       "question": "When is a Delayed C-Bet appropriate?",
       "options": [
         "When the flop suits a C-Bet",
-        "When the flop doesn't suit a C-Bet",
+        "Never",
         "Always",
-        "Never"
+        "When the flop doesn't suit a C-Bet"
       ],
       "explanation": "A Delayed C-Bet fits when the flop isn't suited to a C-Bet, e.g. when the board favors the opponent's range."
     },
@@ -372,8 +372,8 @@
     "l3-multi-q7": {
       "question": "At an SPR below 4, what is the standard plan with top pair?",
       "options": [
-        "Fold and leave the table",
         "You can commit your stack",
+        "Fold and leave the table",
         "Call one street only",
         "You must check"
       ],
@@ -383,9 +383,9 @@
       "question": "At an SPR near 6, roughly what fraction of the pot must you bet on each street to get all-in by the river?",
       "options": [
         "About 25% pot",
-        "About 60-70% pot",
+        "About 200% pot",
         "About 114% pot",
-        "About 200% pot"
+        "About 60-70% pot"
       ],
       "explanation": "SPR 5-7 maps to about 60-70% pot per street; at SPR 17 it takes about 114% per street."
     },
@@ -423,9 +423,9 @@
       "question": "What is the standard BB vs C-Bet Check-Raise frequency?",
       "options": [
         "2-5%",
-        "10-15%",
+        "40-50%",
         "25-30%",
-        "40-50%"
+        "10-15%"
       ],
       "explanation": "BB vs C-Bet Check-Raise frequency is about 10-15%, with a balanced range (value + Bluffs)."
     },
@@ -442,8 +442,8 @@
     "l3-cr-q4": {
       "question": "How big is a typical Check-Raise relative to the C-Bet?",
       "options": [
-        "1-1.5x",
         "2.5-3x",
+        "1-1.5x",
         "4-5x",
         "6-7x"
       ],
@@ -453,8 +453,8 @@
       "question": "When should you NOT Check-Raise bluff on a dry board?",
       "options": [
         "Wet boards",
-        "When the opponent's C-Bet range is strong",
         "When the opponent folds a lot",
+        "When the opponent's C-Bet range is strong",
         "When you have a combo draw"
       ],
       "explanation": "On dry boards the opponent's C-Bet range is strong (e.g. K-7-2 rainbow) — the Check-Raise fold rate is low, so bluffing doesn't work."
@@ -463,9 +463,9 @@
       "question": "Villain C-Bets 6BB. What is a standard check-raise size?",
       "options": [
         "9BB",
-        "15-18BB",
+        "30BB",
         "24BB",
-        "30BB"
+        "15-18BB"
       ],
       "explanation": "A check-raise is usually 2.5-3x the bet faced, so 6BB becomes 15-18BB."
     },
@@ -482,8 +482,8 @@
     "l3-cr-q8": {
       "question": "Which hands are the best candidates for a value check-raise?",
       "options": [
-        "Bottom pair",
         "Two pair or a set, especially on wet boards",
+        "Bottom pair",
         "Ace high",
         "Pure air"
       ],
@@ -493,8 +493,8 @@
       "question": "What should a balanced check-raise range contain?",
       "options": [
         "Only strong hands",
-        "Strong hands plus strong draws such as combo draws",
         "Only bluffs",
+        "Strong hands plus strong draws such as combo draws",
         "Completely random hands"
       ],
       "explanation": "A value part (sets, two pair, strong top pair) plus a bluff part (combo draws) leaves villain no profitable adjustment."
@@ -523,8 +523,8 @@
       "question": "When is a Probe Bet appropriate?",
       "options": [
         "After the opponent C-Bets the flop",
-        "When the preflop raiser checks the flop, you bet the turn",
         "After the opponent goes all-in",
+        "When the preflop raiser checks the flop, you bet the turn",
         "At the river showdown"
       ],
       "explanation": "Probe Bet = after the preflop raiser checks the flop, you bet the turn to steal the pot."
@@ -552,8 +552,8 @@
     "l3-fp-q5": {
       "question": "What is the main difference between Probe Bet and Float?",
       "options": [
-        "No difference",
         "Probe is betting the turn after the opponent checks the flop",
+        "No difference",
         "Probe is raising the flop",
         "Probe is a river bet"
       ],
@@ -562,10 +562,10 @@
     "l3-fp-q6": {
       "question": "What is the core precondition for a float to work?",
       "options": [
-        "You have position and villain often gives up on the turn",
+        "Villain is a calling station",
         "You hold the nuts",
         "You are out of position",
-        "Villain is a calling station"
+        "You have position and villain often gives up on the turn"
       ],
       "explanation": "Floating relies on positional information plus turn fold equity; out of position or against players who never fold it loses money."
     },
@@ -593,8 +593,8 @@
       "question": "What bet size is common when floating to steal on the turn?",
       "options": [
         "About 10% pot",
-        "About 2/3 pot",
         "Full pot",
+        "About 2/3 pot",
         "Twice the pot"
       ],
       "explanation": "About 2/3 pot (60-75%) applies enough fold pressure without excessive risk."
@@ -612,9 +612,9 @@
     "l3-bs-q1": {
       "question": "What bet size should you use on a dry board (e.g. K-7-2 rainbow)?",
       "options": [
-        "Small (25-33% pot)",
-        "Medium (50-66% pot)",
         "Large (75-100% pot)",
+        "Medium (50-66% pot)",
+        "Small (25-33% pot)",
         "Overbet (150% pot)"
       ],
       "explanation": "On dry boards you have a big range advantage — a small bet folds weak hands and gets value from strong ones."
@@ -622,9 +622,9 @@
     "l3-bs-q2": {
       "question": "When is an Overbet most appropriate?",
       "options": [
-        "Dry flop board",
-        "Turn draw board",
         "River with nut advantage",
+        "Turn draw board",
+        "Dry flop board",
         "Preflop open"
       ],
       "explanation": "The Overbet is best when you have the nut advantage on the river (e.g. flush-completing board), applying maximum pressure with a polarized range."
@@ -643,9 +643,9 @@
       "question": "When is a medium bet (50-66% pot) appropriate?",
       "options": [
         "Very dry board",
-        "Standard value betting",
+        "River nut advantage",
         "Very wet board",
-        "River nut advantage"
+        "Standard value betting"
       ],
       "explanation": "A medium bet (50-66% pot) is the standard value-bet size for medium-strength hands like top pair/overpair."
     },
@@ -682,8 +682,8 @@
     "l3-bs-q8": {
       "question": "Facing a 1/2-pot bet, what are MDF and Alpha respectively?",
       "options": [
-        "33% and 67%",
         "67% and 33%",
+        "33% and 67%",
         "50% and 50%",
         "75% and 25%"
       ],
@@ -723,9 +723,9 @@
       "question": "Which hand is the best Semi-Bluff candidate?",
       "options": [
         "A-high (no draw)",
-        "Combo flush+open-ended draw",
+        "Pure air",
         "Bottom pair",
-        "Pure air"
+        "Combo flush+open-ended draw"
       ],
       "explanation": "Combo draws (flush+straight) have the most outs (about 15) and high improving odds even when called — the best Semi-Bluff hands."
     },
@@ -763,9 +763,9 @@
       "question": "The pot is 10BB, you bet 10BB as a pure bluff and villain folds 50% of the time. What is the EV?",
       "options": [
         "+5BB",
-        "0BB",
+        "+10BB",
         "-5BB",
-        "+10BB"
+        "0BB"
       ],
       "explanation": "Bluff EV = fold rate×pot - call rate×bet = 0.5×10 - 0.5×10 = 0BB, exactly break-even."
     },
@@ -802,9 +802,9 @@
     "l3-bluff-q10": {
       "question": "What is the key difference between a semi-bluff and a pure bluff?",
       "options": [
-        "A semi-bluff still has equity when called",
-        "A semi-bluff is always +EV",
         "A semi-bluff needs no fold equity",
+        "A semi-bluff is always +EV",
+        "A semi-bluff still has equity when called",
         "There is no difference"
       ],
       "explanation": "A semi-bluff earns from both fold equity and draw equity, so it can still win when called."
@@ -812,8 +812,8 @@
     "l3-texture-q1": {
       "question": "Which of these is a \"dry board\"?",
       "options": [
-        "9♠8♠7♣",
         "K♠7♦2♣",
+        "9♠8♠7♣",
         "J♠T♠9♠",
         "Q♠J♠8♠"
       ],
@@ -823,9 +823,9 @@
       "question": "How should bet size adjust on a wet board?",
       "options": [
         "Smaller (1/4 pot)",
-        "Bigger (2/3-full pot)",
+        "All-in",
         "Don't bet",
-        "All-in"
+        "Bigger (2/3-full pot)"
       ],
       "explanation": "On wet boards opponents have many draws — bet big to make them pay to continue."
     },
@@ -842,8 +842,8 @@
     "l3-texture-q4": {
       "question": "What are the three dimensions of board texture?",
       "options": [
-        "Size/suit/number",
         "Connectivity/suit distribution/high-low",
+        "Size/suit/number",
         "Wet-dry/fast-slow/high-low",
         "Flush/straight/trips"
       ],
@@ -853,8 +853,8 @@
       "question": "Who does a low-card wet board (e.g. 876ss) favor?",
       "options": [
         "The preflop raiser",
-        "The caller",
         "Both equally",
+        "The caller",
         "The dealer"
       ],
       "explanation": "Low-card wet boards favor the caller, because such boards hit the caller's range more."
@@ -864,8 +864,8 @@
       "options": [
         "K♠7♦2♣",
         "A♣8♦3♥",
-        "9♠8♠7♣",
-        "K♥K♦4♣"
+        "K♥K♦4♣",
+        "9♠8♠7♣"
       ],
       "explanation": "9♠8♠7♣ offers both straight connectivity and a flush draw, the classic wettest texture."
     },
@@ -882,8 +882,8 @@
     "l3-texture-q8": {
       "question": "The flop was wet and the turn is a blank such as 2♦. As the preflop raiser you should usually?",
       "options": [
-        "Keep betting to maintain pressure",
         "Give up immediately",
+        "Keep betting to maintain pressure",
         "Definitely shove",
         "Definitely check"
       ],
@@ -892,9 +892,9 @@
     "l3-texture-q9": {
       "question": "A paired board such as K-K-4 is closer to?",
       "options": [
-        "Dry: few draws and a clear range advantage",
-        "Extremely wet",
         "Unrelated to texture",
+        "Extremely wet",
+        "Dry: few draws and a clear range advantage",
         "Always favorable to the caller"
       ],
       "explanation": "Paired boards carry few draws, and the preflop raiser holds far more K combos than the caller, giving a clear range advantage."
@@ -903,8 +903,8 @@
       "question": "On a three-flush board such as 7♥5♥2♥ with none of that suit in your hand, the strategy is closer to?",
       "options": [
         "High-frequency small bets",
-        "Lowering bet frequency and controlling the pot",
         "Full-pot shoves",
+        "Lowering bet frequency and controlling the pot",
         "Bluffing without limit"
       ],
       "explanation": "Without the suit, villain's range holds many flushes, so the range advantage is theirs; lower the frequency and control the pot."
@@ -914,8 +914,8 @@
       "options": [
         "Only weak hands",
         "Only strong hands",
-        "A mix of strong+medium+weak hands",
-        "Only draws"
+        "Only draws",
+        "A mix of strong+medium+weak hands"
       ],
       "explanation": "A balanced checking range mixes hand strengths so opponents can't easily read your strategy."
     },
@@ -932,8 +932,8 @@
     "l3-check-range-q3": {
       "question": "How should the OOP checking range compare to IP?",
       "options": [
-        "Narrower than IP",
         "Wider than IP",
+        "Narrower than IP",
         "Same as IP",
         "Never check"
       ],
@@ -943,9 +943,9 @@
       "question": "What are the strong hands in the checking range for?",
       "options": [
         "No purpose",
-        "Check-Raise traps or slowplay",
+        "Betting",
         "Folding",
-        "Betting"
+        "Check-Raise traps or slowplay"
       ],
       "explanation": "Strong hands in the checking range serve Check-Raise traps or slowplay, stopping opponents from easily reading your strategy."
     },
@@ -982,10 +982,10 @@
     "l3-check-range-q8": {
       "question": "What is the main purpose of checking a medium hand such as second pair?",
       "options": [
-        "Pot control",
+        "Showing strength",
         "Bluffing immediately",
         "Inducing folds",
-        "Showing strength"
+        "Pot control"
       ],
       "explanation": "Checking medium hands keeps the pot within a range you can handle and lets you keep observing on later streets."
     },
@@ -1013,9 +1013,9 @@
       "question": "What SPR range do 3-bet pots usually have?",
       "options": [
         "1-2",
-        "3-6",
+        "20+",
         "10-15",
-        "20+"
+        "3-6"
       ],
       "explanation": "Because the preflop pot is bigger, the SPR in a 3-bet pot is usually 3-6, far below a single-raised pot."
     },
@@ -1032,9 +1032,9 @@
     "l3-3bet-pf-q3": {
       "question": "What should AA do on a J-T-9 two-tone board in a 3-bet pot?",
       "options": [
-        "All-in to protect",
-        "C-Bet 75% pot",
         "Check to control the pot",
+        "C-Bet 75% pot",
+        "All-in to protect",
         "Fold"
       ],
       "explanation": "J-T-9 two-tone is an overconnected board that strongly favors the defender. AA is an overpair but should Check to control the pot and avoid being trapped by two pair/straights."
@@ -1043,9 +1043,9 @@
       "question": "Which board favors the 3-better most?",
       "options": [
         "J♠T♠9♣",
-        "A♠7♣2♦",
+        "Q♥T♥9♠",
         "8♥7♥6♣",
-        "Q♥T♥9♠"
+        "A♠7♣2♦"
       ],
       "explanation": "A-7-2 rainbow is a dry board that most favors the 3-better's range (many high Ax) — C-Bet frequently."
     },
@@ -1093,9 +1093,9 @@
       "question": "In a 3-bet pot with SPR near 4 you hold top pair with a good kicker and face a check-raise. The standard tendency is?",
       "options": [
         "Fold",
-        "Continue and prepare to play for stacks",
+        "Fold immediately",
         "Call one street then fold",
-        "Fold immediately"
+        "Continue and prepare to play for stacks"
       ],
       "explanation": "At low SPR top pair already reaches the stack-off threshold, so a single raise should not make you abandon it."
     },

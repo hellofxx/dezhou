@@ -18,10 +18,10 @@
       "In Texas Hold'em, position refers to where you sit at the table relative to the dealer button. Players acting later have a huge advantage because they can see the actions of everyone before them before deciding.",
       "Golden rule: the button (BTN) is the best position — you act last and have the most information.",
       "Early: UTG — acts first with the least information, needs the strongest hands\nMiddle: HJ — middle position, can widen slightly\nLate: CO, BTN — act late with the most information, widest range\nBlinds: SB, BB — have chips committed, but act first postflop",
-      "The same hand is worth far more on the BTN than in UTG. For example, KJo is a standard open on the BTN but should usually fold in UTG — UTG opens only the very strongest slice of hands.",
+      "The same hand is worth far more on the BTN than in UTG. For example, KJo is a standard open on the BTN but should fold in UTG — UTG opens only the very strongest slice of hands, KJo is easily dominated by AK, KQ and AJ, and it has no position postflop.",
       "Pro players strictly adjust their starting-hand range by position. Only a few hands (AA/KK/QQ/AKs) are playable \"in any position\"; everything else must be adjusted by position.",
       "1. Preflop: late position can steal blinds and open a wider range\n2. Postflop: late position controls pot size and makes more precise value bets\n3. Information edge: decide after seeing opponents' actions, reducing error rate\n\nThe exact composition and mixing frequencies of every position's range are defined by the Range Trainer module and the GTO strategy chart (the single source of truth for preflop).",
-      "Relative opening width by position (6-max, 100bb, no ante): UTG opens only the very strongest slice of hands (beginner simplification ~15%, standard 19%), HJ is slightly wider (beginner 18%, standard 22%), CO widens noticeably (beginner nearly 30%, standard 32%), the BTN is the widest opening position at a 6-max table (beginner ~35%, standard 44%), and the SB is in the same tier as the BTN (beginner ~35%, standard 38%).\n\nEquity realization: the BTN has position postflop and realizes its equity better; UTG is out of position postflop, realizing only about 80-90%.\n\nRule: the later your position, the wider you may open and the better your postflop equity realization — but the width steps between adjacent positions are not uniform: they stay tight up front and only widen markedly at CO/BTN.",
+      "Relative opening width by position (6-max, 100bb, no ante): UTG opens only the very strongest slice of hands (beginner simplification ~15%, standard 19%), HJ is slightly wider (beginner 18%, standard 22%), CO widens noticeably (beginner nearly 30%, standard 32%), the BTN is the widest opening position at a 6-max table (beginner ~35%, standard 44%), and the SB is a blind position (beginner ~25%, standard ~30%): even though it has already posted the blind, it acts first postflop and is often squeezed by the BB, so its range should be tighter than the BTN's.\n\nEquity realization: the BTN has position postflop and realizes its equity better; UTG is out of position postflop, realizing only about 80-90%.\n\nRule: the later your position, the wider you may open and the better your postflop equity realization — but the width steps between adjacent positions are not uniform: they stay tight up front and only widen markedly at CO/BTN.",
       "Theory reference: quantitative analysis of position value is in Theory Academy T3 “Where Position Value Comes From”, and how equity is realised across position and board texture in T6 “Board Texture and Equity Realization”; the modern revision of the Gap Concept is in T3 “Starting Hand Theory and the Gap Concept”; Sklansky's Fundamental Theorem is in T3 “Sklansky’s Fundamental Theorem and Initiative”.",
       "Counter-intuitive: BTN's positional advantage is mainly postflop, not preflop. Preflop BTN only acts last; but postflop BTN acts last on every street — meaning you can see all opponents' actions before deciding, which is a huge information advantage."
     ],
@@ -41,15 +41,15 @@
     ],
     "l1-bankroll": [
       "Why Is Bankroll Management So Important?",
-      "Bankroll management is the foundation of every successful poker player. No matter how good your skills are, without sound bankroll management, variance will eventually bankrupt you.",
-      "Golden rule: never sit at a table with more than 5% of your total bankroll. For cash games, keep 20-30 buy-ins; for tournaments, keep 50-100 buy-ins.",
-      "Bankroll Requirements by Stake",
-      "Cash game NL10 (BB $0.10):\n  Minimum: 20 × $10 = $200\n  Recommended: 30 × $10 = $300\n\nCash game NL50 (BB $0.50):\n  Minimum: 20 × $50 = $1,000\n  Recommended: 30 × $50 = $1,500\n\nTournament $11 buy-in:\n  Minimum: 50 × $11 = $550\n  Recommended: 100 × $11 = $1,100",
-      "Moving Up and Down Rules",
-      "When your bankroll grows to the next stake's standard line, you can try moving up:\n• Move up: bankroll reaches 30 buy-ins of the higher stake\n• Move down: bankroll drops below 20 buy-ins of the current stake\n• Moving down isn't shameful — protecting your bankroll is what long-term winners do",
-      "Completely separate your poker bankroll from living expenses. Never play with money you \"can't afford to lose\", because it seriously damages your decision quality.",
-      "Kelly Criterion (optimal betting fraction in bankroll management):\nf* = (bp - q) / b\nwhere f* = optimal bankroll fraction, b = odds (net odds), p = win probability, q = loss probability = 1-p\n\nCash game requirement: 20-30 buy-ins (minimum-recommended)\nTournament requirement: 50-100 buy-ins (minimum-recommended)\n\nExample: NL10 table, each buy-in $10, recommended bankroll = 30 × $10 = $300",
-      "Theory reference: the quantitative model of bankroll management and the Kelly Criterion in poker are covered in Theory Academy T8 “Bankroll Management Psychology”, which fully covers poker psychology's bankroll management methodology."
+      "Bankroll management is the foundation of every successful poker player. No matter how good your skills are, without sound bankroll management, variance will eventually bankrupt you. The essence of bankroll management: survive normal swings and never make decisions with borrowed money or living-expense money.",
+      "Starting principle: for cash games, set aside at least 20-30 buy-ins as the minimum safety line (suitable for recreational play and low stakes); 30-50 buy-ins is the recommended standard for regular cash games; 50+ buy-ins is safer for professionals and high-variance formats. Never play with living expenses or borrowed money.",
+      "Why Do You Need Multiple Buy-Ins?",
+      "A buy-in is the stack you bring to a table: the standard cash-game buy-in is 100BB. At NL10 (blinds $0.05/$0.10), one buy-in is $10.\n\nOne buy-in is just \"one chance to sit at the table\", not \"a budget you can afford to lose\":\n• Losing several buy-ins in a downswing is common; 20-30 buy-ins let you keep playing your correct strategy through normal swings\n\nNL10 cash game (buy-in $10):\n  Minimum safety line: 20 × $10 = $200\n  Standard recommendation: 30 × $10 = $300\n  Safer for pros / high variance: 50 × $10 = $500\n\nNL50 cash game (buy-in $50):\n  Minimum safety line: 20 × $50 = $1,000\n  Standard recommendation: 30 × $50 = $1,500\n  Safer for pros / high variance: 50 × $50 = $2,500",
+      "Keep It Separate: Poker Bankroll vs. Living Expenses",
+      "• Your poker bankroll must be spare money whose complete loss would not affect your life\n• Never play with rent, grocery or loan-repayment money, and never borrow to play or to chase losses\n• Keep your poker bankroll in a separate account, physically apart from salary and living expenses\n• If your bankroll drops below 20 buy-ins for your current stake, move down or pause instead of adding \"rescue money\"",
+      "Bringing \"money you can't afford to lose\" to the table distorts every decision. Secure your living expenses first, then talk about your poker bankroll.",
+      "Buy-ins and bankroll:\nBuy-in = 100BB × big blind\nMinimum safety line = 20-30 buy-ins (recreational & low stakes)\nStandard cash-game recommendation = 30-50 buy-ins\nSafer for pros / high variance = 50+ buy-ins\n\nExample: NL10 ($0.05/$0.10), buy-in $10, 30 buy-ins = $300",
+      "Theory support: the quantitative models of bankroll management and the Kelly criterion in poker are covered in Theory Academy T8 \"Bankroll Management Psychology\", which fully covers bankroll management methodology in poker psychology."
     ],
     "l1-leaks": [
       "Why Is Identifying Errors More Important Than Learning Techniques?",
@@ -57,7 +57,7 @@
       "Leak #1: Playing Too Many Hands (VPIP Too High)",
       "Beginners are usually involved in 40-60% of deals, while winning players keep it to about 20-25%.\n\nHow to fix: stick strictly to your preflop ranges (the Range Trainer and the GTO strategy tables are the source of truth for each position's exact composition and frequencies) — only play hands worth playing.",
       "Leak #2: Missing Position Awareness",
-      "Playing too many hands from bad position and ignoring positional advantage.\n\nFix: UTG and HJ open only the very strongest slice of hands (standard 19%/22%), CO widens noticeably (beginner nearly 30%, standard 32%), the BTN is the widest opening position at a 6-max table (beginner ~35%, standard 44%), and the SB is standard ~38%. The exact composition of each position's range is defined by the Range Trainer module and the GTO strategy chart.",
+      "Playing too many hands from bad position and ignoring positional advantage.\n\nFix: UTG and HJ open only the very strongest slice of hands (standard 19%/22%), CO widens noticeably (beginner nearly 30%, standard 32%), the BTN is the widest opening position at a 6-max table (beginner ~35%, standard 44%), and the SB is a blind position (standard ~30%, tighter than the BTN, acting first postflop). The exact composition of each position's range is defined by the Range Trainer module and the GTO strategy chart.",
       "Leak #3: Passive Calling (Too Many Calls, Too Few Raises)",
       "\"Call is the weakest action\" — most of the time you should raise or fold instead of passively calling.",
       "Leak #4: Poor Bet Sizing",
@@ -115,17 +115,17 @@
       "question": "How many combinations does a pocket pair (e.g. AA) have?",
       "options": [
         "4",
-        "6",
+        "16",
         "12",
-        "16"
+        "6"
       ],
       "explanation": "A pocket pair is C(4,2) = 6 combinations — any two of the four cards of that rank."
     },
     "l1-basics-q6": {
       "question": "How many combinations does suited AKs have?",
       "options": [
-        "4",
         "6",
+        "4",
         "12",
         "16"
       ],
@@ -165,19 +165,19 @@
       "question": "What should you do with KJo in UTG?",
       "options": [
         "Raise open",
-        "Call",
         "Fold",
+        "Call",
         "All-in"
       ],
-      "explanation": "KJo in UTG is a marginal hand (right at the upper edge of the UTG opening range); modern strategy allows a loose open, but conservative play still suggests folding."
+      "explanation": "KJo should be folded in UTG: UTG opens only the very strongest slice of hands, and KJo is easily dominated by AK, KQ and AJ and will be out of position postflop. KJo is only an open from late position such as the BTN."
     },
     "l1-pos-q3": {
       "question": "What is the biggest advantage of late position?",
       "options": [
         "More chips",
         "Better cards",
-        "More information",
-        "Better luck"
+        "Better luck",
+        "More information"
       ],
       "explanation": "Late position's biggest advantage is information — you decide after seeing all previous actions."
     },
@@ -194,9 +194,9 @@
     "l1-pos-q5": {
       "question": "In 6-max, after UTG acts, how many players still have to act?",
       "options": [
-        "3",
-        "4",
         "5",
+        "4",
+        "3",
         "6"
       ],
       "explanation": "In a 6-max game UTG acts first, then HJ, CO, BTN, SB and BB — 5 players still to act."
@@ -205,8 +205,8 @@
       "question": "Which position segment do CO and BTN belong to?",
       "options": [
         "Early",
-        "Middle",
         "Late",
+        "Middle",
         "Blinds"
       ],
       "explanation": "Early is UTG, middle is HJ, late is CO and BTN, and the blinds are SB and BB."
@@ -215,9 +215,9 @@
       "question": "Where does the BTN positional edge mainly show up?",
       "options": [
         "Acting first preflop",
-        "Acting last on every postflop street",
+        "Posting fewer blinds",
         "Seeing opponents hole cards",
-        "Posting fewer blinds"
+        "Acting last on every postflop street"
       ],
       "explanation": "BTN acts last preflop and also last on every postflop street — the edge is mainly postflop, where you decide after seeing all actions."
     },
@@ -235,9 +235,9 @@
       "question": "In 6-max, what's the ideal VPIP?",
       "options": [
         "10%",
-        "20-25%",
+        "60%",
         "40%",
-        "60%"
+        "20-25%"
       ],
       "explanation": "In 6-max you should only play about 20-25% of hands. Playing too many hands is the most common beginner mistake."
     },
@@ -255,9 +255,9 @@
       "question": "What does \"s\" mean in AKs?",
       "options": [
         "small",
-        "suited",
+        "straight",
         "strong",
-        "straight"
+        "suited"
       ],
       "explanation": "s = suited, meaning both cards are the same suit. AKs is a suited Ace and King."
     },
@@ -285,8 +285,8 @@
       "question": "Which hand belongs to the top tier (playable from any position)?",
       "options": [
         "JTs",
-        "AQs",
         "AKs",
+        "AQs",
         "T9s"
       ],
       "explanation": "The top tier is AA/KK/QQ/AKs — playable from any position. JTs is tier-3, AQs is tier-2 and T9s is tier-3."
@@ -295,9 +295,9 @@
       "question": "How much more is a suited hand worth than its offsuit counterpart?",
       "options": [
         "About 0.5%",
-        "About 2-3%",
+        "Almost no difference",
         "About 10%",
-        "Almost no difference"
+        "About 2-3%"
       ],
       "explanation": "Suited hands are worth about 2-3% more than offsuit ones, which is why AKs and AKo are classified separately."
     },
@@ -312,14 +312,14 @@
       "explanation": "K3o has a very weak kicker and is offsuit, so hands like KQo or KJo dominate it — it is a trash hand."
     },
     "l1-bankroll-q1": {
-      "question": "How much bankroll is the recommended minimum for NL10 cash games?",
+      "question": "How much bankroll should you have at minimum for NL10 cash games?",
       "options": [
         "$50",
         "$100",
-        "$200",
-        "$500"
+        "$500",
+        "$200"
       ],
-      "explanation": "20 buy-ins × $10/buy-in = $200 is the minimum; $300 (30 buy-ins) is recommended."
+      "explanation": "20 buy-ins × $10/buy-in = $200 is the minimum safety line (recreational and low stakes); $300 (30 buy-ins) is the standard cash-game recommendation."
     },
     "l1-bankroll-q2": {
       "question": "When should you move down?",
@@ -336,60 +336,60 @@
       "options": [
         "Separate poker bankroll from living expenses",
         "Set a stop-loss",
-        "Borrow money to chase losses",
-        "Record every session result"
+        "Record every session result",
+        "Borrow money to chase losses"
       ],
       "explanation": "Borrowing money to chase losses is the most dangerous practice — it leads to tilt and bigger losses."
     },
     "l1-bankroll-q4": {
-      "question": "How many buy-ins does tournament bankroll management usually require?",
+      "question": "Which tier is the recommended number of buy-ins for regular cash games?",
       "options": [
-        "5-10",
-        "20-30",
-        "50-100",
-        "More than 200"
+        "5-10 buy-ins",
+        "20-30 buy-ins",
+        "30-50 buy-ins",
+        "More than 200 buy-ins"
       ],
-      "explanation": "Cash games call for 20-30 buy-ins; tournaments swing more, so 50-100 buy-ins are recommended."
+      "explanation": "20-30 buy-ins is the minimum safety line (recreational and low stakes), 30-50 buy-ins is the standard recommendation for regular cash games, and 50+ buy-ins is safer for professionals and high-variance play."
     },
     "l1-bankroll-q5": {
       "question": "For NL50 (a $50 buy-in), what bankroll do 30 buy-ins give?",
       "options": [
         "$500",
         "$1,000",
-        "$1,500",
-        "$3,000"
+        "$3,000",
+        "$1,500"
       ],
       "explanation": "30 × $50 = $1,500; the 20-buy-in minimum is $1,000."
     },
     "l1-bankroll-q6": {
-      "question": "In the Kelly formula f* = (bp − q) / b, what does b stand for?",
+      "question": "Why should you not bring only 1 buy-in to a cash game?",
       "options": [
-        "Pot size",
-        "The odds (net payout)",
-        "Win rate",
-        "Number of buy-ins"
+        "The rules require at least 10 buy-ins",
+        "More buy-ins make you win more easily",
+        "Normal downswings can cost several buy-ins in a row; you need enough buy-ins to survive the swings and keep playing your correct strategy",
+        "It makes it easier to play higher stakes"
       ],
-      "explanation": "b is the odds (net payout), p the win probability, q = 1 − p the loss probability, and f* the optimal fraction of bankroll."
+      "explanation": "One buy-in is just \"one chance to sit at the table\". Losing several buy-ins in a downswing is common; only a minimum safety line of 20-30 buy-ins lets you keep playing through normal swings without letting bankroll pressure change your decisions."
     },
     "l1-bankroll-q7": {
-      "question": "With a 60% win rate and 1:1 net odds, what is the Kelly optimal fraction f*?",
+      "question": "What is the correct way to handle your poker bankroll and living expenses?",
       "options": [
-        "10%",
-        "20%",
-        "40%",
-        "60%"
+        "Mix them but keep careful records",
+        "Top up with living-expense money",
+        "Borrow from friends to chase losses",
+        "Keep them completely separate and only play with spare money whose complete loss would not affect your life"
       ],
-      "explanation": "f* = (1×0.6 − 0.4) ÷ 1 = 0.2 = 20%; practitioners often use half of it (Half Kelly ≈ 10%) to be safer."
+      "explanation": "Your poker bankroll must be spare money whose complete loss would not affect your life, kept completely separate from living expenses; never play with living-expense money, borrow to play, or borrow to chase losses."
     },
     "l1-bankroll-q8": {
-      "question": "How does Half Kelly differ from full Kelly?",
+      "question": "What should you do when your bankroll drops below 20 buy-ins for your current stake?",
       "options": [
-        "It halves the stake fraction, trading growth for safety",
-        "It doubles the stake fraction",
-        "It is identical to full Kelly",
-        "It only applies to tournaments"
+        "Borrow money and keep playing",
+        "Move down to a lower stake or pause to protect your remaining bankroll",
+        "Increase your buy-ins to win it back",
+        "Ignore it and keep playing"
       ],
-      "explanation": "Half Kelly divides f* by 2, giving up some growth for smaller variance and drawdowns."
+      "explanation": "Dropping below 20 buy-ins for your current stake means you are below the minimum safety line; move down or pause instead of borrowing to top up or increasing buy-ins to \"win it back\"."
     },
     "l1-leaks-q1": {
       "question": "What VPIP range do winning players typically have?",
@@ -404,8 +404,8 @@
     "l1-leaks-q2": {
       "question": "Which of these is NOT a common beginner mistake?",
       "options": [
-        "Playing too many hands",
         "Strictly following range charts",
+        "Playing too many hands",
         "Always calling and never raising",
         "Ignoring position"
       ],
@@ -415,9 +415,9 @@
       "question": "What is the standard flop bet size?",
       "options": [
         "1/4 pot",
-        "1/3 to 2/3 pot",
+        "2x pot",
         "Full pot",
-        "2x pot"
+        "1/3 to 2/3 pot"
       ],
       "explanation": "The standard flop bet is 1/3 to 2/3 of the pot, adjusted by board texture and range advantage."
     },
@@ -434,8 +434,8 @@
     "l1-leaks-q5": {
       "question": "Per this lesson, about how much win rate does fixing one leak add?",
       "options": [
-        "About 0.1 BB/100",
         "About 1-3 BB/100",
+        "About 0.1 BB/100",
         "About 10-20 BB/100",
         "It cannot be quantified, so fixing leaks is pointless"
       ],
@@ -445,8 +445,8 @@
       "question": "What does this lesson say about passive calling?",
       "options": [
         "Calling is the strongest action",
-        "Most of the time you should choose between raising and folding instead of calling",
         "Calling always beats folding",
+        "Most of the time you should choose between raising and folding instead of calling",
         "The more you call the better"
       ],
       "explanation": "Leak #3 is calling too much: most spots are a choice between raising and folding, and passive calling hands the initiative to the opponent."
@@ -456,8 +456,8 @@
       "options": [
         "The decision must be wrong",
         "The EV math must be wrong",
-        "The decision can still be correct — single results are governed by variance",
-        "You should switch to always folding"
+        "You should switch to always folding",
+        "The decision can still be correct — single results are governed by variance"
       ],
       "explanation": "EV only guarantees the long-run average; single outcomes are governed by variance. Decision quality and one-off results are different things."
     },
@@ -503,8 +503,8 @@
       "title": "Same hand, different position: KJo in UTG vs BTN",
       "correctAction": "Fold",
       "reasoning": [
-        "KJo in UTG is a marginal hand (right at the upper edge of the UTG opening range) — an open is loose; conservative play still suggests folding",
-        "Acting first means you have the least information, and 5 more players behind can raise",
+        "KJo should fold in UTG: UTG only opens the very strongest slice of hands. KJo is easily dominated by AK, KQ and AJ, and you will be out of position postflop.",
+        "Acting early means you have the least information, with 5 players still to act behind who may raise",
         "KJo is easily dominated (opponents may hold AK, KQ, AJ)",
         "In early position, only the very strongest slice of hands gets played"
       ],
@@ -763,10 +763,10 @@
       "Judge whether a given hand is worth opening at a given position, citing high-card value, connectivity, suitedness and domination"
     ],
     "l1-bankroll": [
-      "Compute the minimum and recommended bankroll for a given stake and buy-in (e.g. NL10 with $10 buy-ins means $200-$300)",
-      "Tell cash-game (20-30 buy-ins) and tournament (50-100 buy-ins) bankroll requirements apart, and state the moving-down line (below 20 buy-ins at the current stake)",
-      "Judge dangerous practices such as borrowing to chase losses or playing with living money, and give replacements (a dedicated bankroll, a stop-loss)",
-      "Plug win rate and odds into the Kelly formula f* = (bp − q) / b to compute the optimal bankroll fraction, and explain why Half Kelly is more conservative"
+      "Explain why you need multiple buy-ins: normal variance and downswings can cost several buy-ins in a row, and a single buy-in cannot support correct decisions",
+      "State the starting standards and compute the amounts: 20-30 buy-ins is the minimum safety line (recreational and low stakes), 30-50 buy-ins is the standard cash-game recommendation, and 50+ buy-ins is safer for professionals and high-variance play (e.g. NL10 with $10 buy-ins → minimum $200, recommended $300)",
+      "Separate your poker bankroll from living expenses, judge dangerous practices such as borrowing to chase losses or using living-expense money, and give alternatives (a dedicated bankroll, spare money only, a stop-loss line)",
+      "State the move-down line: when your bankroll drops below 20 buy-ins for your current stake, move down or pause instead of borrowing to top up"
     ],
     "l1-leaks": [
       "List the first five of the top-10 beginner leaks (playing too many hands, missing position, passive calling, bad bet sizing, ignoring pot size)",

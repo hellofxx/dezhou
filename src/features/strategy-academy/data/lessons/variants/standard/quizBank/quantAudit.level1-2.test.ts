@@ -101,13 +101,11 @@ describe('L1 复算：组合数学 / 资金 / 位置 / 认知', () => {
     expect(answer('l1-hand-q7')).toBe('约 2-3%');
   });
 
-  it('资金管理：NL50 30 个买入 = $1,500；Kelly 60%/1:1 → f* = 20%', () => {
+  it('资金管理：NL50 20/30 个买入 = $1,000/$1,500；l1 聚焦资金与生活费隔离（只用完全亏光也不影响生活的闲钱）', () => {
     expect(30 * 50).toBe(1500);
     expect(20 * 50).toBe(1000);
-    const fStar = (1 * 0.6 - 0.4) / 1;
-    expect(percent(fStar)).toBe('20%');
     expect(answer('l1-bankroll-q5')).toBe('$1,500');
-    expect(answer('l1-bankroll-q7')).toBe('20%');
+    expect(answer('l1-bankroll-q7')).toBe('完全分开，只用完全亏光也不影响生活的闲钱打牌');
   });
 
   it('6-max 行动顺序：UTG 之后还有 6−1=5 位；翻后 SB 先行动；UTG 权益实现率 80-90%', () => {
@@ -126,16 +124,16 @@ describe('L1 复算：组合数学 / 资金 / 位置 / 认知', () => {
 });
 
 describe('L2 复算：跟注所需胜率 / BB 防守 / 4-Bet / 组合与尺度', () => {
-  it('跟注所需胜率 = b/(P+2b)：半池 25%、1/3 池 20%、2/3 池 28.6%、满池 33.3%', () => {
+  it('跟注所需胜率 = b/(P+2b) 公式复算（底池赔率教学归理论 t2-pot-odds）；l2-raise 题改为翻前尺度', () => {
     expect(50 / (100 + 50 + 50)).toBe(0.25);
     expect(percent(callEquity(1 / 3))).toBe('20%');
     expect(percent(callEquity(0.5))).toBe('25%');
     expect(percent(callEquity(2 / 3), 1)).toBe('28.6%');
     expect(percent(callEquity(1), 1)).toBe('33.3%');
-    expect(answer('l2-raise-q6')).toBe('25%');
-    expect(answer('l2-raise-q7')).toBe('20%');
-    expect(answer('l2-raise-q8')).toBe('33.3%');
-    expect(answer('l2-raise-q9')).toBe('28.6%');
+    expect(answer('l2-raise-q6')).toBe('7.5–8BB');
+    expect(answer('l2-raise-q7')).toBe('10BB');
+    expect(answer('l2-raise-q8')).toBe('4.5–5BB');
+    expect(answer('l2-raise-q9')).toBe('整体加到 2.5–3BB');
   });
 
   it('BB 面对 2.5BB open 的死钱口径：1.5 ÷ (4 + 1.5) ≈ 27.3% → 约 27%', () => {

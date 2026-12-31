@@ -34,8 +34,8 @@
       "Tournament vs Cash Push/Fold Differences",
       "Cash games:\n- Push/Fold rarely used (except extremely short)\n- Can use min-raise to keep postflop playability\n\nTournaments:\n- ICM pressure widens push ranges (opponents call tighter)\n- Push ranges can be wider than Nash on the bubble\n- Push wider when final-table pay jumps are big",
       "Push/Fold is the core short-stack skill in tournaments. Remember: at 10BB the BTN can push 40%+ of hands — much wider than most people's intuition.",
-      "ICM Bubble Factor definition:\nBF = required equity to call / required equity in cash\n\nExplanation: on the bubble, survival weight > immediate EV, so the Bubble Factor is usually 1.5-3.0x. You need higher equity to call: losing an all-in busts you ($EV = 0), while folding still keeps your in-the-money $EV.\n\nExample: 4-player SNG bubble (prizes 50%/30%/20%)\n- Chip distribution: you 40%, MP 35%, CO 20%, BTN 5%\n- Your $EV(fold) = 35% (securing 2nd)\n- Your $EV(call, win) = 50%\n- Your $EV(call, lose) = 0\n- Break-even: 35 <= p×50% + (1-p)×0 → p >= 70%\n- Cash-game required equity (taken as 43% here) is an ILLUSTRATIVE value: it follows from none of the lines above and only conveys the order of magnitude of BF. A real number has to be recomputed from that hand's actual pot and call amount, using call ÷ (pot that already includes the opponent's bet + call) (see L4B required-to-call equity; this lesson's own l6-pushfold-p5 is a recomputable instance: 9 ÷ (12 + 9) ≈ 43%)\n- Bubble Factor ≈ 70%/43% ≈ 1.6x (the denominator is that illustrative value, so this 1.6x is likewise order-of-magnitude only, not the exact equilibrium for the hand)",
-      "Nash Push/Fold equilibrium ranges (10BB spot):\nSB Push range (vs BB):\n- All pairs 22+\n- All Ax\n- All suited Kx\n- KTo+\n- Q9s+, QTo+\n- J9s+, JTo\n- T9s, 98s\n- The list above is a core-hand example, not exhaustive; the full Nash range is about 50-55%\n\nBB Call range (vs SB Push):\n- All pairs 44+\n- A7o+, A4s+\n- KTo+, K9s+\n- QJo, QTs+\n- The list above is a core-hand example, not exhaustive; the full range is about 35-40%\n\nBreak-even calculation (premise: 10BB effective stacks, blinds SB 0.5 / BB 1, no ante):\nAfter SB shoves 10BB the pot = SB's 10 + BB's dead 1 = 11BB\nBB already has 1BB in, so the extra call costs 10 - 1 = 9BB\nRequired equity = 9 ÷ (11 + 9) = 9/20 = 45%",
+      "ICM Bubble Factor definition:\nBF = required equity to call / required equity in cash\n\nExplanation: on the bubble, survival weight > immediate EV, so the Bubble Factor is usually 1.5-3.0x. You need higher equity to call: losing an all-in busts you ($EV = 0), while folding still keeps your in-the-money $EV.\n\nExample: 4-player SNG bubble (prizes 50%/30%/20%)\n- Chip distribution: you 40%, MP 35%, CO 20%, BTN 5%\n- Your $EV(fold) = 35% (securing 2nd)\n- Your $EV(call, win) = 50%\n- Your $EV(call, lose) = 0\n- Break-even: 35% <= p×50% + (1-p)×0 → p >= 70%\n- Cash-game required equity is call ÷ (pot that already includes the opponent's bet + call); take about 43% as the order of magnitude here\n- Bubble Factor ≈ 70% ÷ 43% ≈ 1.6x (order of magnitude; the real value must be recomputed from that hand's actual pot and call amount)",
+      "Nash Push/Fold equilibrium ranges (10BB spot):\nSB Push range (vs BB):\n- All pairs 22+\n- All Ax\n- All suited Kx\n- KTo+\n- Q9s+, QTo+\n- J9s+, JTo\n- T9s, 98s\n- The list above is a core-hand example, not exhaustive; the full Nash range is about 50-55%\n\nBB Call range (vs SB Push):\n- All pairs 44+\n- A7o+, A4s+\n- KTo+, K9s+\n- QJo, QTs+\n- The list above is a core-hand example, not exhaustive; the full range is about 35-40%\n\nBreak-even calculation (10BB effective stacks, blinds SB 0.5 / BB 1):\nAfter SB shoves 10BB the pot = SB's 10 + BB's dead 1 = 11BB\nBB already has 1BB in, so the extra call costs 10 - 1 = 9BB\nRequired equity = 9 ÷ (11 + 9) = 9/20 = 45%",
       "Theory reference: the full derivation of Nash Push/Fold equilibrium ranges is in Theory Academy T9 Chapter 2 \"ICM Theory\". Tournament ICM pressure and Push/Fold decisions are closely related.",
       "Counter-intuitive: SB's push range at 10BB is about 50-55%, much wider than many players expect, while UTG's is only about 20-25%. Many players conflate the two — the later your position and the fewer players left to act, the wider you can push; folding lets the blinds get eaten, while pushing captures fold equity."
     ],
@@ -83,9 +83,9 @@
     "l6-icm-q1": {
       "question": "What is the core concept of ICM?",
       "options": [
-        "Chip value is linear",
-        "In tournaments Chip EV = $EV",
         "Chip value in tournaments ≠ money value",
+        "In tournaments Chip EV = $EV",
+        "Chip value is linear",
         "ICM only applies to cash games"
       ],
       "explanation": "ICM's core is that chip real value ($EV) in tournaments doesn't equal chip count (Chip EV), because of the prize structure."
@@ -94,9 +94,9 @@
       "question": "On the bubble, medium stacks should?",
       "options": [
         "Clash with big stacks",
-        "Avoid clashing with big stacks",
+        "Shove immediately",
         "Call all-ins with any hand",
-        "Shove immediately"
+        "Avoid clashing with big stacks"
       ],
       "explanation": "Medium stacks should avoid clashing with big stacks on the bubble, because the elimination loss (losing prizes) far exceeds the doubling gain."
     },
@@ -113,8 +113,8 @@
     "l6-icm-q4": {
       "question": "Big stacks on the bubble can?",
       "options": [
-        "Push with a tighter range",
         "Push short stacks with a wider range",
+        "Push with a tighter range",
         "Only play premium hands",
         "Avoid all conflict"
       ],
@@ -124,8 +124,8 @@
       "question": "Which stage has the highest ICM pressure?",
       "options": [
         "Start of the tournament",
-        "The bubble",
         "After the final table",
+        "The bubble",
         "Blind period"
       ],
       "explanation": "The bubble has the highest ICM pressure, because 1-3 more eliminations enter the money."
@@ -135,8 +135,8 @@
       "options": [
         "10%",
         "25%",
-        "40%",
-        "60%"
+        "60%",
+        "40%"
       ],
       "explanation": "In the simplified method the win probability is approximately the stack share: 40 ÷ 100 = 40%. That is step one of this lesson's example."
     },
@@ -163,8 +163,8 @@
     "l6-icm-q9": {
       "question": "Per the core ICM conclusion, the $EV of a short stack holding 10% of the chips is usually?",
       "options": [
-        "Below its chip share",
         "Above its chip share",
+        "Below its chip share",
         "Exactly equal to its chip share",
         "Necessarily zero"
       ],
@@ -174,8 +174,8 @@
       "question": "A player in a four-player SNG finishes first 40% of the time, second 32% and third 20% (prizes 50/30/20 dollars). What is their $EV?",
       "options": [
         "$20.0",
-        "$28.0",
         "$33.6",
+        "$28.0",
         "$40.0"
       ],
       "explanation": "$EV = 0.4×50 + 0.32×30 + 0.2×20 = 20 + 9.6 + 4 = $33.6, the result of step three in this lesson's ICM example."
@@ -185,8 +185,8 @@
       "options": [
         "< 30BB",
         "< 20BB",
-        "< 15BB",
-        "< 5BB"
+        "< 5BB",
+        "< 15BB"
       ],
       "explanation": "When the stack drops below 15BB, consider Push/Fold mode. Below 10BB you must use it."
     },
@@ -204,8 +204,8 @@
       "question": "Your push range on the bubble should be?",
       "options": [
         "Tighter than Nash",
-        "Same as Nash",
         "Wider than Nash",
+        "Same as Nash",
         "Only premium hands"
       ],
       "explanation": "On the bubble, ICM pressure makes opponents call tighter, so you can push wider than Nash."
@@ -215,8 +215,8 @@
       "options": [
         "Very wide (50%+)",
         "Medium (30-35%)",
-        "Tight (15-20%)",
-        "Only AA/KK"
+        "Only AA/KK",
+        "Tight (15-20%)"
       ],
       "explanation": "UTG's push range is tight (usually strong), so BB should call with a tight range (15-20%)."
     },
@@ -238,7 +238,7 @@
         "50-55%",
         "70% or more"
       ],
-      "explanation": "This lesson's standard: the BTN push range narrows to about 25-30% at 15BB (it is 40-45% at 10BB) because 15BB keeps enough playability postflop."
+      "explanation": "At 15BB the BTN push range narrows to about 25-30% (it is 40-45% at 10BB) because 15BB keeps enough playability postflop."
     },
     "l6-pushfold-q7": {
       "question": "Facing a 10BB push from the BTN, what is the approximate calling range for the BB?",
@@ -255,8 +255,8 @@
       "options": [
         "33%",
         "40%",
-        "45%",
-        "50%"
+        "50%",
+        "45%"
       ],
       "explanation": "After the SB shove the pot is 10 + 1 = 11BB; the BB calls 9BB more into a 20BB final pot ⇒ required equity = 9 ÷ 20 = 45%."
     },
@@ -268,7 +268,7 @@
         "Wait until 5BB to push",
         "Only play AA/KK"
       ],
-      "explanation": "This lesson's thresholds: consider push/fold below 15BB, you must use it below 10BB, and below 8BB you should look for a push from almost any position. Waiting only lets the blinds eat your stack."
+      "explanation": "Consider push/fold below 15BB, you must use it below 10BB, and below 8BB you should look for a push from almost any position. Waiting only lets the blinds eat your stack."
     },
     "l6-pushfold-q10": {
       "question": "What is the difference between push/fold in cash games and tournaments?",
@@ -283,8 +283,8 @@
     "l6-bubble-q1": {
       "question": "What is the bubble?",
       "options": [
-        "Start of the tournament",
         "1-3 eliminations from the money",
+        "Start of the tournament",
         "The final table",
         "Middle stage"
       ],
@@ -294,9 +294,9 @@
       "question": "Big stacks on the bubble should?",
       "options": [
         "Play tight",
-        "Pressure aggressively with wide opens/3-bets",
+        "Avoid all conflict",
         "Only premium hands",
-        "Avoid all conflict"
+        "Pressure aggressively with wide opens/3-bets"
       ],
       "explanation": "Big stacks should exploit ICM pressure and open/3-bet wide, especially against medium stacks."
     },
@@ -313,8 +313,8 @@
     "l6-bubble-q4": {
       "question": "Short stacks on the bubble should?",
       "options": [
-        "Wait passively",
         "Actively seek push spots (10-15BB)",
+        "Wait passively",
         "Only play AA",
         "Fold everything"
       ],
@@ -324,8 +324,8 @@
       "question": "After the bubble bursts, ICM pressure?",
       "options": [
         "Increases",
-        "Drops sharply",
         "Unchanged",
+        "Drops sharply",
         "Disappears"
       ],
       "explanation": "After the bubble bursts everyone has min-cashed, so ICM pressure drops sharply."
@@ -334,9 +334,9 @@
       "question": "With 100 entrants and 15 paid places, when is the bubble according to this lesson's example?",
       "options": [
         "15-16 players left",
-        "16-18 players left",
+        "30-40 players left",
         "20-25 players left",
-        "30-40 players left"
+        "16-18 players left"
       ],
       "explanation": "This lesson's example: with 100 entrants and 15 paid places, the bubble is when 16-18 players remain, i.e. 1-3 eliminations away from the money."
     },
@@ -364,8 +364,8 @@
       "question": "Why should a short stack not wait until below 5BB to push?",
       "options": [
         "Hand quality is necessarily worse at 5BB",
-        "The stack is too shallow for fold equity, and the odds force opponents to call",
         "You cannot shove at 5BB",
+        "The stack is too shallow for fold equity, and the odds force opponents to call",
         "The blinds increase at 5BB"
       ],
       "explanation": "A push earns money through fold equity; the shallower the stack, the better the pot odds for the caller and the lower the fold equity. This lesson recommends pushing at 10-15BB while fold equity still exists."
@@ -374,8 +374,8 @@
       "question": "After the bubble bursts (someone reaches the money), how should your play change?",
       "options": [
         "Keep the ultra-tight bubble ranges",
-        "Return to play closer to cash games while still respecting payout jumps",
         "Immediately shove any two cards",
+        "Return to play closer to cash games while still respecting payout jumps",
         "Drop all exploitative adjustments"
       ],
       "explanation": "Once in the money everyone has at least min-cashed, so ICM pressure drops sharply and ranges widen, bringing play closer to cash games; the next payout jump still leaves some ICM effect."
@@ -384,9 +384,9 @@
       "question": "Final-table pay jumps mean?",
       "options": [
         "ICM pressure disappears",
-        "Every elimination has a significant prize change",
+        "Short stacks wait passively",
         "Everyone plays loose",
-        "Short stacks wait passively"
+        "Every elimination has a significant prize change"
       ],
       "explanation": "Final-table pay jumps are big — every elimination changes prizes significantly, so ICM pressure remains strong."
     },
@@ -415,8 +415,8 @@
       "options": [
         "30-40%",
         "50-60%",
-        "70-80%",
-        "90%+"
+        "90%+",
+        "70-80%"
       ],
       "explanation": "In Heads-Up the SB (BTN) opens about 70-80% — an extremely wide range."
     },
@@ -453,10 +453,10 @@
     "l6-finaltable-q8": {
       "question": "What is the hand-selection principle for a re-steal?",
       "options": [
-        "Prefer Ax blockers and suited playability; avoid dominated hands such as KJ/QT",
+        "Any two cards will do",
         "Only use AA/KK",
         "Only use offsuit broadway",
-        "Any two cards will do"
+        "Prefer Ax blockers and suited playability; avoid dominated hands such as KJ/QT"
       ],
       "explanation": "A re-steal needs both fold equity and playability when called: Ax blocks the opponent's Ax combos and suited hands play well postflop, while easily dominated hands such as KJ/QT should be avoided."
     },
@@ -484,17 +484,17 @@
       "question": "How much of an opponent's bounty do you get in PKO?",
       "options": [
         "All",
-        "Half",
+        "None",
         "A quarter",
-        "None"
+        "Half"
       ],
       "explanation": "In PKO you get half the opponent's bounty; the other half is added to your own head."
     },
     "l6-bounty-q2": {
       "question": "When covering short stacks, how should you adjust?",
       "options": [
-        "More conservative",
         "Significantly widen ranges",
+        "More conservative",
         "Same as a normal tournament",
         "Only AA/KK"
       ],
@@ -504,8 +504,8 @@
       "question": "When your bounty is big in PKO, opponents will?",
       "options": [
         "Be more conservative",
-        "Raise at you more aggressively",
         "Fold more",
+        "Raise at you more aggressively",
         "No change"
       ],
       "explanation": "When your bounty is big, opponents raise at you more aggressively to win it."
@@ -514,9 +514,9 @@
       "question": "When covered, how should you play?",
       "options": [
         "More conservative",
-        "Play normally, don't get excited by 3-bets",
+        "Fold all hands",
         "Shove all hands",
-        "Fold all hands"
+        "Play normally, don't get excited by 3-bets"
       ],
       "explanation": "When covered, play normally — don't get emotional from opponents' aggression."
     },
@@ -533,8 +533,8 @@
     "l6-bounty-q6": {
       "question": "An opponent has a $20 bounty and holds 5,000 chips out of 50,000 in play; under this lesson's simplified method, what is the bounty $EV of eliminating them?",
       "options": [
-        "$0.2",
         "$2",
+        "$0.2",
         "$10",
         "$20"
       ],
@@ -544,8 +544,8 @@
       "question": "When computing the \"bounty-adjusted effective odds\", what should be added to the numerator?",
       "options": [
         "The opponent's full bounty",
-        "Half of the opponent's bounty",
         "Your own bounty",
+        "Half of the opponent's bounty",
         "The total of all bounties at the table"
       ],
       "explanation": "Effective odds = (pot + opponent's bounty / 2) : call amount. In a PKO you only collect half of an opponent's bounty, so only half of it can count toward this hand's return."
@@ -553,10 +553,10 @@
     "l6-bounty-q8": {
       "question": "Why should your calling range tighten against an opponent carrying a big bounty?",
       "options": [
-        "Big-bounty opponents usually have more chips, so elimination is unlikely and the bounty $EV is limited",
+        "Rules forbid chasing bounties",
         "Big-bounty opponents have better hands",
         "A big bounty worsens your pot odds",
-        "Rules forbid chasing bounties"
+        "Big-bounty opponents usually have more chips, so elimination is unlikely and the bounty $EV is limited"
       ],
       "explanation": "This lesson's counter-intuitive point: bounty $EV = bounty × elimination probability, and big-bounty players usually hold big stacks, so chasing them produces -EV calls."
     },
@@ -637,7 +637,7 @@
         "SB's push range is wide (50-55%)",
         "A8s has great equity vs a wide range (~55%)",
         "The A blocker reduces the chance the opponent has Ax",
-        "Pot odds (premise: blinds SB 0.5 / BB 1, no ante): SB pushes 10BB, so the pot is 10 + 1 = 11BB; hero BB already has 1BB in and must call 9BB more, making the total pot 20BB after the call. Required equity = 9 ÷ 20 = 45%",
+        "Pot odds: SB shoves 10BB, plus the 1BB BB already has in, so the pot is 11BB; BB must call 9BB more, making the total pot 20BB after the call. Required equity = 9 ÷ 20 = 45%",
         "Even without ICM pressure this is a clear call"
       ],
       "mistakeAction": "Fold",
@@ -832,12 +832,12 @@
       "option": [
         {
           "action": "Call",
-          "explanation": "In pure chip EV, 77 is ahead of BTN's wide push range: pot 12BB, you must call 10 - 1 = 9BB, so break-even equity = 9 ÷ (12 + 9) ≈ 43%. But bubble ICM pressure makes the call's $EV negative — let the 2 shorter stacks be eliminated first.",
+          "explanation": "In pure chip EV, 77 is ahead of BTN's wide push range: pot 11.5BB, you must call 10 - 1 = 9BB, so break-even equity = 9 ÷ (11.5 + 9) ≈ 44%. But bubble ICM pressure makes the call's $EV negative — let the 2 shorter stacks be eliminated first.",
           "evImpact": "-$20"
         },
         {
           "action": "Fold",
-          "explanation": "Bubble ICM pressure is extreme. You are the medium stack (12BB) with 2 players at 5BB behind you, so the ICM value of staying alive outweighs the chip gain of calling — folding 77 is the correct ICM decision. Premise behind the 12BB pot (same caliber as this lesson's \"blinds SB 0.5 / BB 1, no ante\"): BTN's 10 shove + the 0.5 SB leaves behind after folding + the 1 you already have in BB = 11.5BB, rounded to 12 in the question data; you must call 10 - 1 = 9BB ⇒ break-even equity = 9 ÷ (12 + 9) ≈ 43%, a chip-EV bar 77 actually clears (about 52%) — what vetoes the call is ICM, not the price.",
+          "explanation": "Bubble ICM pressure is extreme. You are the medium stack (12BB) with 2 players at 5BB behind you, so the ICM value of staying alive outweighs the chip gain of calling — folding 77 is the correct ICM decision. The pot is 11.5BB (BTN's 10 shove + the 0.5 SB leaves behind after folding + the 1 you already have in BB); you must call 10 - 1 = 9BB ⇒ break-even equity = 9 ÷ (11.5 + 9) ≈ 44%. 77 clears the chip-EV bar (about 52%); what vetoes the call is ICM, not the price.",
           "evImpact": "+$15"
         },
         {
@@ -879,7 +879,7 @@
         },
         {
           "action": "Push all-in",
-          "explanation": "KK is a premium hand at 12BB — shove for maximum value. Premise behind the 1.5BB pot: blinds SB 0.5 + BB 1, no ante, and UTG/MP have both folded, so no one has raised and the pot is only 1.5BB.",
+          "explanation": "KK is a premium hand at 12BB — shove for maximum value. The pot is 1.5BB (SB 0.5 + BB 1, UTG/MP have both folded).",
           "evImpact": "+2BB"
         },
         {
@@ -894,12 +894,12 @@
       "option": [
         {
           "action": "Fold",
-          "explanation": "AJs has enough equity vs BTN's 10BB push range (40%+). Without ICM pressure, it's a clear call. Premise behind the 12BB pot (same caliber as this lesson's \"blinds SB 0.5 / BB 1, no ante\"): BTN's 10 shove + the 0.5 SB leaves behind after folding + the 1 you already have in BB = 11.5BB, rounded to 12 in the question data.",
+          "explanation": "AJs has enough equity vs BTN's 10BB push range (40%+). Without ICM pressure, it's a clear call. The pot is 11.5BB (BTN's 10 shove + the 0.5 SB leaves behind after folding + the 1 you already have in BB).",
           "evImpact": "-2BB"
         },
         {
           "action": "Call",
-          "explanation": "AJs has about 60% equity vs a wide push range. You must call 10 - 1 = 9BB ⇒ break-even equity = 9 ÷ (12 + 9) ≈ 43%, and 60% sits far above that line; with no ICM pressure (far from the money) this is a standard call.",
+          "explanation": "AJs has about 60% equity vs a wide push range. You must call 10 - 1 = 9BB ⇒ break-even equity = 9 ÷ (11.5 + 9) ≈ 44%, and 60% sits far above that line; with no ICM pressure (far from the money) this is a standard call.",
           "evImpact": "+2BB"
         }
       ],

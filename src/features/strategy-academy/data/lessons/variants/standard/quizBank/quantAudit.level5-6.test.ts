@@ -78,18 +78,19 @@ describe('L5 数值题复算：Kelly / 资金管理', () => {
     expectContent('l5-bankroll', 'Half Kelly');
   });
 
-  it('资金管理：20/30 个买入、50 个锦标赛买入、30 个 $2/$5 买入', () => {
+  it('资金管理分级：20-30 最低安全线 / 30-50 常规现金局推荐 / 50+ 职业与高波动；$2/$5 推荐下限 30 个 = $15,000', () => {
     const cashMin = 20 * 200;
     const cashRecommended = 30 * 200;
     expect(cashMin).toBe(4000);
     expect(cashRecommended).toBe(6000);
     expect(answerOf('l5-br-q1')).toContain('$4,000');
-    expectContent('l5-bankroll', '至少需要 20-30 个买入');
-    expectContent('l5-bankroll', '推荐：30-50个买入');
+    expectContent('l5-bankroll', '20-30 个买入：最低安全线，适合娱乐与低级别');
+    expectContent('l5-bankroll', '30-50 个买入：常规现金局推荐区间');
+    expectContent('l5-bankroll', '50+ 个买入：职业牌手与高波动玩法更稳妥');
 
     expect(50 * 20).toBe(1000);
     expect(answerOf('l5-br-q8')).toBe('$1,000');
-    expectContent('l5-bankroll', '锦标赛至少需要 50-100 个买入');
+    expectContent('l5-bankroll', '锦标赛波动更大，应参照 50+ 这档准备');
 
     expect(30 * 500).toBe(15000);
     expect(answerOf('l5-br-q10')).toBe('$15,000');

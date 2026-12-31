@@ -10,16 +10,16 @@ export const LEVEL_6_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l6-icm-q1',
       question: 'ICM 的核心概念是什么？',
-      options: ['筹码价值是线性的', '锦标赛中 Chip EV = $EV', '锦标赛中筹码价值不等于钱', 'ICM 只适用于现金局'],
-      correctIndex: 2,
+      options: ['锦标赛中筹码价值不等于钱', '锦标赛中 Chip EV = $EV', '筹码价值是线性的', 'ICM 只适用于现金局'],
+      correctIndex: 0,
       explanation:
         'ICM 的核心是锦标赛中筹码的真实价值（$EV）与筹码数量（Chip EV）不相等，因为奖金结构的存在。',
     },
     {
       id: 'l6-icm-q2',
       question: '在泡沫期，中筹码玩家应该？',
-      options: ['与大筹码对抗', '避免与大筹码冲突', '用任何牌 call all-in', '立即全押'],
-      correctIndex: 1,
+      options: ['与大筹码对抗', '立即全押', '用任何牌 call all-in', '避免与大筹码冲突'],
+      correctIndex: 3,
       explanation:
         '中筹码在泡沫期应该避免与大筹码对抗，因为被淘汰的损失（失去奖金）远大于翻倍筹码的收益。',
     },
@@ -34,23 +34,23 @@ export const LEVEL_6_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l6-icm-q4',
       question: '大筹码在泡沫期可以？',
-      options: ['用更紧的范围 push', '用更宽的范围 push 短筹码', '只打超强牌', '避免任何冲突'],
-      correctIndex: 1,
+      options: ['用更宽的范围 push 短筹码', '用更紧的范围 push', '只打超强牌', '避免任何冲突'],
+      correctIndex: 0,
       explanation:
         '大筹码可以利用 ICM 压力，用更宽的范围 push 短筹码，因为短筹码需要用更强的牌才能 call。',
     },
     {
       id: 'l6-icm-q5',
       question: 'ICM压力最大的阶段是？',
-      options: ['比赛开始', '泡沫期', '决赛桌后', '盲注期'],
-      correctIndex: 1,
+      options: ['比赛开始', '决赛桌后', '泡沫期', '盲注期'],
+      correctIndex: 2,
       explanation: '泡沫期是ICM压力最大的阶段，因为再淘汰1-3人进入奖金圈。',
     },
     {
       id: 'l6-icm-q6',
       question: '4 人 SNG 筹码分布为 40/30/20/10（共 100），按本课的简化算法，持 40 筹码的玩家夺冠概率约为？',
-      options: ['10%', '25%', '40%', '60%'],
-      correctIndex: 2,
+      options: ['10%', '25%', '60%', '40%'],
+      correctIndex: 3,
       explanation: '简化算法下夺冠概率约等于筹码占比：40 ÷ 100 = 40%，这是本课算例的第一步。',
     },
     {
@@ -72,16 +72,16 @@ export const LEVEL_6_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l6-icm-q9',
       question: '按 ICM 的核心结论，持有 10% 筹码的短筹码玩家，其 $EV 通常？',
-      options: ['低于筹码占比', '高于筹码占比', '正好等于筹码占比', '必然为零'],
-      correctIndex: 1,
+      options: ['高于筹码占比', '低于筹码占比', '正好等于筹码占比', '必然为零'],
+      correctIndex: 0,
       explanation:
         '筹码边际价值递减带来两个方向：大筹码的 $EV 低于筹码占比，短筹码的 $EV 高于筹码占比（生存价值），本课示例为 10% 筹码约 15% 的 $EV。',
     },
     {
       id: 'l6-icm-q10',
       question: '某玩家在 4 人 SNG 中夺冠概率 40%、亚军 32%、第三 20%（奖金 50/30/20 美元），他的 $EV 约为？',
-      options: ['$20.0', '$28.0', '$33.6', '$40.0'],
-      correctIndex: 2,
+      options: ['$20.0', '$33.6', '$28.0', '$40.0'],
+      correctIndex: 1,
       explanation:
         '$EV = 0.4×50 + 0.32×30 + 0.2×20 = 20 + 9.6 + 4 = $33.6，即本课「ICM 计算示例」第三步的结果。',
     },
@@ -90,8 +90,8 @@ export const LEVEL_6_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l6-pushfold-q1',
       question: '通常何时应该进入 Push/Fold 模式？',
-      options: ['< 30BB', '< 20BB', '< 15BB', '< 5BB'],
-      correctIndex: 2,
+      options: ['< 30BB', '< 20BB', '< 5BB', '< 15BB'],
+      correctIndex: 3,
       explanation: '当筹码降到 15BB 以下时，应该考虑进入 Push/Fold 模式。< 10BB 时必须使用。',
     },
     {
@@ -105,15 +105,15 @@ export const LEVEL_6_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l6-pushfold-q3',
       question: '泡沫期你的 push 范围应该？',
-      options: ['比 Nash 更紧', '与 Nash 相同', '比 Nash 更宽', '只 push 超强牌'],
-      correctIndex: 2,
+      options: ['比 Nash 更紧', '比 Nash 更宽', '与 Nash 相同', '只 push 超强牌'],
+      correctIndex: 1,
       explanation: '泡沫期 ICM 压力让对手 call 更紧，所以你可以用比 Nash 更宽的范围 push。',
     },
     {
       id: 'l6-pushfold-q4',
       question: '面对 UTG 的 10BB push，BB 的 call 范围应该？',
-      options: ['非常宽（50%+）', '中等（30-35%）', '很紧（15-20%）', '只 call AA/KK'],
-      correctIndex: 2,
+      options: ['非常宽（50%+）', '中等（30-35%）', '只 call AA/KK', '很紧（15-20%）'],
+      correctIndex: 3,
       explanation: 'UTG 的 push 范围很紧（通常是强牌），所以 BB 应该用很紧的范围 call（15-20%）。',
     },
     {
@@ -129,7 +129,7 @@ export const LEVEL_6_QUIZ_BANK: Record<string, QuizQuestion[]> = {
       options: ['25-30%', '40-45%', '50-55%', '70% 以上'],
       correctIndex: 0,
       explanation:
-        '本课口径：15BB 时 BTN push 收窄到约 25-30%（10BB 时才是 40-45%），因为 15BB 的筹码仍保有翻后价值。',
+        '15BB 时 BTN push 收窄到约 25-30%（10BB 时才是 40-45%），因为 15BB 的筹码仍保有翻后价值。',
     },
     {
       id: 'l6-pushfold-q7',
@@ -142,8 +142,8 @@ export const LEVEL_6_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l6-pushfold-q8',
       question: 'SB 全下 10BB（盲注 SB 0.5 / BB 1，无前注），BB 已投入 1BB、还需跟 9BB，跟注保本所需胜率是？',
-      options: ['33%', '40%', '45%', '50%'],
-      correctIndex: 2,
+      options: ['33%', '40%', '50%', '45%'],
+      correctIndex: 3,
       explanation:
         'SB 全下后底池 = 10 + 1 = 11BB，BB 还需跟 9BB，跟注后总底池 20BB ⇒ 所需胜率 = 9 ÷ 20 = 45%。',
     },
@@ -153,7 +153,7 @@ export const LEVEL_6_QUIZ_BANK: Record<string, QuizQuestion[]> = {
       options: ['只在前位 push', '几乎任何位置都应该寻找 push 机会', '等到 5BB 再 push', '只打 AA/KK'],
       correctIndex: 1,
       explanation:
-        '本课阈值：< 15BB 开始考虑、< 10BB 必须使用 push/fold、< 8BB 几乎任何位置都应寻找 push 机会。等待只会让盲注继续蚕食筹码。',
+        '< 15BB 开始考虑、< 10BB 必须使用 push/fold、< 8BB 几乎任何位置都应寻找 push 机会。等待只会让盲注继续蚕食筹码。',
     },
     {
       id: 'l6-pushfold-q10',
@@ -168,15 +168,15 @@ export const LEVEL_6_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l6-bubble-q1',
       question: '泡沫期是指？',
-      options: ['比赛刚开始', '距离奖金圈 1-3 人淘汰', '决赛桌', '比赛中间阶段'],
-      correctIndex: 1,
+      options: ['距离奖金圈 1-3 人淘汰', '比赛刚开始', '决赛桌', '比赛中间阶段'],
+      correctIndex: 0,
       explanation: '泡沫期是指距离奖金圈只剩 1-3 人淘汰的阶段，是 ICM 压力最大的时候。',
     },
     {
       id: 'l6-bubble-q2',
       question: '大筹码在泡沫期应该？',
-      options: ['打得很紧', '激进施压，用宽范围 open/3-bet', '只打超强牌', '避免任何冲突'],
-      correctIndex: 1,
+      options: ['打得很紧', '避免任何冲突', '只打超强牌', '激进施压，用宽范围 open/3-bet'],
+      correctIndex: 3,
       explanation: '大筹码应该利用 ICM 压力激进施压，用宽范围 open/3-bet，尤其是针对中筹码。',
     },
     {
@@ -189,22 +189,22 @@ export const LEVEL_6_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l6-bubble-q4',
       question: '短筹码在泡沫期应该？',
-      options: ['被动等待', '主动寻找push机会（10-15BB时）', '只打AA', '弃牌所有手牌'],
-      correctIndex: 1,
+      options: ['主动寻找push机会（10-15BB时）', '被动等待', '只打AA', '弃牌所有手牌'],
+      correctIndex: 0,
       explanation: '短筹码应在10-15BB时主动push，等到5BB就没有弃牌率了。',
     },
     {
       id: 'l6-bubble-q5',
       question: '泡沫爆裂后ICM压力？',
-      options: ['增大', '骤降', '不变', '消失'],
-      correctIndex: 1,
+      options: ['增大', '不变', '骤降', '消失'],
+      correctIndex: 2,
       explanation: '泡沫爆裂后所有人都已min-cash，ICM压力骤降。',
     },
     {
       id: 'l6-bubble-q6',
       question: '100 人参赛、前 15 名有奖金，按本课算例泡沫期是剩下多少人时？',
-      options: ['15-16 人', '16-18 人', '20-25 人', '30-40 人'],
-      correctIndex: 1,
+      options: ['15-16 人', '30-40 人', '20-25 人', '16-18 人'],
+      correctIndex: 3,
       explanation:
         '本课算例：100 人参赛、前 15 名有奖金，只剩 16-18 人（距奖金圈 1-3 人淘汰）时就是泡沫期。',
     },
@@ -227,16 +227,16 @@ export const LEVEL_6_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l6-bubble-q9',
       question: '短筹码为什么不应该等到 5BB 以下再 push？',
-      options: ['5BB 时手牌质量必然更差', '筹码太浅已没有弃牌率，跟注的赔率让对手无法弃牌', '5BB 时不能再全下', '盲注会在 5BB 时上涨'],
-      correctIndex: 1,
+      options: ['5BB 时手牌质量必然更差', '5BB 时不能再全下', '筹码太浅已没有弃牌率，跟注的赔率让对手无法弃牌', '盲注会在 5BB 时上涨'],
+      correctIndex: 2,
       explanation:
         'Push 的价值来自弃牌率；筹码越浅，对手跟注的底池赔率越好，弃牌率随之消失。本课建议在 10-15BB 还有弃牌率时主动 push。',
     },
     {
       id: 'l6-bubble-q10',
       question: '泡沫爆裂（有人进入奖金圈）后，打法应该如何调整？',
-      options: ['继续维持泡沫期的极紧范围', '回归更接近现金局的打法，但仍注意 payout 跳跃', '立刻用任何两张牌全下', '放弃所有剥削调整'],
-      correctIndex: 1,
+      options: ['继续维持泡沫期的极紧范围', '立刻用任何两张牌全下', '回归更接近现金局的打法，但仍注意 payout 跳跃', '放弃所有剥削调整'],
+      correctIndex: 2,
       explanation:
         '进圈后所有人都已 min-cash，ICM 压力骤降、范围整体放宽，打法回归更接近现金局；但下一档 payout 跳跃仍会留下一定的 ICM 效应。',
     },
@@ -245,8 +245,8 @@ export const LEVEL_6_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l6-finaltable-q1',
       question: '决赛桌的 payout 跳跃意味着？',
-      options: ['ICM 压力消失', '每次淘汰都有显著奖金变化', '所有人都打得很松', '短筹码应该被动等待'],
-      correctIndex: 1,
+      options: ['ICM 压力消失', '短筹码应该被动等待', '所有人都打得很松', '每次淘汰都有显著奖金变化'],
+      correctIndex: 3,
       explanation: '决赛桌 payout 跳跃大，每次淘汰都有显著的奖金变化，所以 ICM 压力仍然很大。',
     },
     {
@@ -267,8 +267,8 @@ export const LEVEL_6_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l6-finaltable-q4',
       question: 'Heads-Up中SB(BTN)的open范围约？',
-      options: ['30-40%', '50-60%', '70-80%', '90%+'],
-      correctIndex: 2,
+      options: ['30-40%', '50-60%', '90%+', '70-80%'],
+      correctIndex: 3,
       explanation: 'Heads-Up中SB(BTN)open约70-80%的范围，范围极宽。',
     },
     {
@@ -297,8 +297,8 @@ export const LEVEL_6_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l6-finaltable-q8',
       question: 'Re-steal 时的手牌选择原则是？',
-      options: ['优先 Ax 阻断牌与同花可玩性，避免 KJ/QT 这类被压制牌', '只用 AA/KK', '只用非同花高张', '任何两张牌都可以'],
-      correctIndex: 0,
+      options: ['任何两张牌都可以', '只用 AA/KK', '只用非同花高张', '优先 Ax 阻断牌与同花可玩性，避免 KJ/QT 这类被压制牌'],
+      correctIndex: 3,
       explanation:
         'Re-steal 同时需要弃牌率与被跟注后的可玩性：Ax 阻断对手的 Ax 组合，同花牌有翻后可玩性；KJ/QT 这类容易被压制的牌应避开。',
     },
@@ -323,29 +323,29 @@ export const LEVEL_6_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l6-bounty-q1',
       question: 'PKO 中淘汰对手可获得其多少赏金？',
-      options: ['全部', '一半', '四分之一', '没有'],
-      correctIndex: 1,
+      options: ['全部', '没有', '四分之一', '一半'],
+      correctIndex: 3,
       explanation: 'PKO中淘汰对手获得其一半赏金，另一半加到自己头上。',
     },
     {
       id: 'l6-bounty-q2',
       question: '覆盖短筹码时应该怎么调整？',
-      options: ['更保守', '大幅放宽范围', '和普通赛一样', '只打AA/KK'],
-      correctIndex: 1,
+      options: ['大幅放宽范围', '更保守', '和普通赛一样', '只打AA/KK'],
+      correctIndex: 0,
       explanation: '覆盖短筹码时赏金价值高，应大幅放宽跟注/加注范围。',
     },
     {
       id: 'l6-bounty-q3',
       question: 'PKO中你的赏金很大时，对手会？',
-      options: ['更保守', '更激进地向你加注', '弃牌更多', '没有变化'],
-      correctIndex: 1,
+      options: ['更保守', '弃牌更多', '更激进地向你加注', '没有变化'],
+      correctIndex: 2,
       explanation: '你的赏金大时，对手为了获得赏金会更激进地向你加注。',
     },
     {
       id: 'l6-bounty-q4',
       question: '被覆盖时应该怎么打？',
-      options: ['更保守', '正常打法，不因3-bet开心', '全下所有手牌', '弃牌所有手牌'],
-      correctIndex: 1,
+      options: ['更保守', '弃牌所有手牌', '全下所有手牌', '正常打法，不因3-bet开心'],
+      correctIndex: 3,
       explanation: '被覆盖时正常打法，不要因为对手的激进而情绪化。',
     },
     {
@@ -358,24 +358,24 @@ export const LEVEL_6_QUIZ_BANK: Record<string, QuizQuestion[]> = {
     {
       id: 'l6-bounty-q6',
       question: '对手赏金 $20、他持有 5000 筹码、全场共 50000 筹码；按本课的简化算法，淘汰他能带来的赏金 $EV 是？',
-      options: ['$0.2', '$2', '$10', '$20'],
-      correctIndex: 1,
+      options: ['$2', '$0.2', '$10', '$20'],
+      correctIndex: 0,
       explanation:
         '淘汰概率 ≈ 筹码占比 5000/50000 = 10%，赏金贡献 = 0.1 × $20 = $2。这正是本课公式块的算例。',
     },
     {
       id: 'l6-bounty-q7',
       question: '计算「赏金调整后的有效赔率」时，分子应该加上什么？',
-      options: ['对手的完整赏金', '对手赏金的一半', '你自己的赏金', '桌上所有赏金之和'],
-      correctIndex: 1,
+      options: ['对手的完整赏金', '你自己的赏金', '对手赏金的一半', '桌上所有赏金之和'],
+      correctIndex: 2,
       explanation:
         '有效赔率 =（底池 + 对手赏金/2）: 跟注金额。PKO 中淘汰对手只拿到其一半赏金，因此只有一半能计入你这一手的收益。',
     },
     {
       id: 'l6-bounty-q8',
       question: '为什么面对头上有大赏金的对手，跟注范围反而应该收紧？',
-      options: ['大赏金对手筹码通常更多，淘汰概率低，赏金贡献的 $EV 有限', '大赏金对手的手牌质量更好', '大赏金会让底池赔率变差', '规则禁止追大赏金'],
-      correctIndex: 0,
+      options: ['规则禁止追大赏金', '大赏金对手的手牌质量更好', '大赏金会让底池赔率变差', '大赏金对手筹码通常更多，淘汰概率低，赏金贡献的 $EV 有限'],
+      correctIndex: 3,
       explanation:
         '本课的反直觉点：赏金 $EV = 赏金 × 淘汰概率，而大赏金玩家往往筹码多、淘汰概率低，盲目追赏金会做出 -EV 的跟注。',
     },

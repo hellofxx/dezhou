@@ -11,7 +11,7 @@ export const STRADDLE_LESSONS: Lesson[] = [
   {
     id: 'local-straddle',
     level: 7,
-    order: 9,
+    order: 11,
     title: 'Straddle 局策略',
     subtitle: '按钮位 Straddle 改变位置优势',
     duration: '9 min',
@@ -40,7 +40,7 @@ export const STRADDLE_LESSONS: Lesson[] = [
   {
     id: 'local-ante',
     level: 7,
-    order: 10,
+    order: 12,
     title: 'Ante 结构的翻前调整',
     subtitle: 'Ante 局如何放宽范围与激进打法',
     duration: '8 min',

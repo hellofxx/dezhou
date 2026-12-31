@@ -4,6 +4,36 @@ import { LOCAL_TRACK } from './localTrack';
 // 前置判定已迁至摘要层（utils/trackMeta），此处保留 re-export 兼容既有消费方。
 export { getPrerequisiteHint, isTrackPrerequisiteMet } from '../utils/trackMeta';
 
+// 轨道按实战 Level 门禁顺序自洽：进入下一 Level 需要上一 Level 全部核心课（含 Drill）完成。
+// 以下核心课清单与各 Level 的 lessonIds（原文顺序）保持一致，供主题轨道复用，避免遗漏前置。
+const L1_CORE_LESSON_IDS = [
+  'l1-basics', 'l1-position', 'l1-hand-selection', 'l1-bankroll', 'l1-leaks',
+  'drill-hand-ranking', 'drill-position', 'drill-outs', 'drill-pot-odds',
+];
+
+const L2_CORE_LESSON_IDS = [
+  'l2-raise-sizing', 'l2-3bet-basics', 'l2-4bet-strategy', 'l2-squeeze', 'l2-bb-defense',
+  'l2-blind-war', 'l2-short-stack', 'drill-l2-3bet', 'drill-l2-position-range',
+];
+
+const L3_CORE_LESSON_IDS = [
+  'l3-cbet', 'l3-draws', 'l3-multistreet', 'l3-checkraise', 'l3-float-probe',
+  'l3-bet-sizing', 'l3-bluffing', 'l3-texture', 'l3-check-range', 'l3-3bet-postflop',
+  'drill-l3-cbet', 'drill-l3-odds',
+];
+
+const L4_CORE_LESSON_IDS = [
+  'l4-range-thinking', 'l4-ev-thinking', 'l4-ev-real-cases', 'l4-opponent-reading', 'l4-blockers',
+  'drill-l4-range-id', 'drill-l4-ev', 'l4-gto-basics', 'l4-game-tree', 'l4-frequency-balance',
+  'l4-mdf', 'l4-mdf-real-cases', 'l4-overbet', 'l4-range-construction', 'l4-bluffcatching',
+  'drill-l4-gto', 'drill-l4b-frequency',
+];
+
+const L5_CORE_LESSON_IDS = [
+  'l5-bankroll', 'l5-tilt', 'l5-game-selection', 'l5-session-review', 'l5-data-driven',
+  'drill-l5-tilt', 'l5-tools', 'l5-online-vs-live', 'drill-l5-session',
+];
+
 export const LEARNING_TRACKS: LearningTrack[] = [
   {
     id: 'track-beginner',
@@ -35,24 +65,12 @@ export const LEARNING_TRACKS: LearningTrack[] = [
     icon: 'coins',
     targetAudience: '想在线上/线下现金桌盈利的玩家',
     estimatedDuration: '15-20 小时',
+    // L2→L3→L4→L5 全部核心课（满足各 Level 解锁），再进入 L7 现金桌专项（L7 需 L3+L5 完成）。
     lessonIds: [
-      'l2-raise-sizing',
-      'l2-3bet-basics',
-      'l2-4bet-strategy',
-      'l2-squeeze',
-      'l2-bb-defense',
-      'l2-blind-war',
-      'l2-short-stack',
-      'l3-cbet',
-      'l3-draws',
-      'l3-multistreet',
-      'l3-checkraise',
-      'l3-float-probe',
-      'l3-bet-sizing',
-      'l3-bluffing',
-      'l3-texture',
-      'l3-check-range',
-      'l3-3bet-postflop',
+      ...L2_CORE_LESSON_IDS,
+      ...L3_CORE_LESSON_IDS,
+      ...L4_CORE_LESSON_IDS,
+      ...L5_CORE_LESSON_IDS,
       'l7-deepstack',
       'l7-multiway',
       'l7-straddle',
@@ -69,20 +87,17 @@ export const LEARNING_TRACKS: LearningTrack[] = [
     icon: 'trophy',
     targetAudience: '想参加线上/线下锦标赛的玩家',
     estimatedDuration: '10-12 小时',
+    // L2→L3→L4→L5 全部核心课（L6 需 L5 完成），再进入 L6 锦标赛核心课。
     lessonIds: [
-      'l2-raise-sizing',
-      'l2-3bet-basics',
-      'l2-4bet-strategy',
-      'l2-short-stack',
-      'l3-cbet',
-      'l3-draws',
-      'l4-range-thinking',
+      ...L2_CORE_LESSON_IDS,
+      ...L3_CORE_LESSON_IDS,
+      ...L4_CORE_LESSON_IDS,
+      ...L5_CORE_LESSON_IDS,
       'l6-icm',
       'l6-pushfold',
       'l6-bubble',
       'l6-finaltable',
       'l6-bounty',
-      'l5-online-vs-live',
     ],
     color: 'var(--poker-indigo-bright)',
     relatedTrackIds: ['track-cash-game'],
@@ -94,16 +109,13 @@ export const LEARNING_TRACKS: LearningTrack[] = [
     icon: 'brain',
     targetAudience: '有基础但想提升理论深度的进阶玩家',
     estimatedDuration: '12-15 小时',
+    // 先 L3 核心全链（保持既有入口 l3-bet-sizing 在前，补全缺失核心课），再 L4 全链（L4 GTO 全链 + 解锁 L5/L8 的前置）。
     lessonIds: [
-      'l3-bet-sizing',
-      'l3-bluffing',
-      'l3-texture',
-      'l3-check-range',
-      'l4-range-thinking',
-      'l4-opponent-reading',
+      'l3-bet-sizing', 'l3-bluffing', 'l3-texture', 'l3-check-range',
+      'l3-cbet', 'l3-draws', 'l3-multistreet', 'l3-checkraise', 'l3-float-probe', 'l3-3bet-postflop',
+      'drill-l3-cbet', 'drill-l3-odds',
+      ...L4_CORE_LESSON_IDS,
       'l5-tilt',
-      'l4-game-tree',
-      'l4-frequency-balance',
       'l5-tools',
       'l8-pool-tendencies',
       'l8-population-analysis',
@@ -115,13 +127,25 @@ export const LEARNING_TRACKS: LearningTrack[] = [
   {
     id: 'track-leak-fix',
     name: '实战弱点修补',
-    description: '基于你的能力评估，针对性训练最薄弱的环节。完成评估后将动态推荐课程',
+    description: '从基础漏洞排查到对手剥削，按 Level 门禁系统补齐核心课，集中修补最影响盈利的打法弱点',
     icon: 'wrench',
-    targetAudience: '有经验但遇到瓶颈的玩家',
-    estimatedDuration: '动态调整',
-    lessonIds: [], // 动态根据能力评估填充
+    targetAudience: '有基础但打法存在系统性漏洞的玩家',
+    estimatedDuration: '20-25 小时',
+    // 完整前置链（L1→L5 全部核心课，满足 L8 需 L4 完成的解锁），最终落到 L8 高级剥削策略。
+    lessonIds: [
+      ...L1_CORE_LESSON_IDS,
+      ...L2_CORE_LESSON_IDS,
+      ...L3_CORE_LESSON_IDS,
+      ...L4_CORE_LESSON_IDS,
+      ...L5_CORE_LESSON_IDS,
+      'l8-pool-tendencies',
+      'l8-population-analysis',
+      'l8-exploitative-adjustments',
+      'drill-l8-exploit',
+      'drill-l8-pool',
+    ],
     color: 'var(--danger-text)',
-    relatedTrackIds: ['track-beginner'],
+    relatedTrackIds: ['track-beginner', 'track-cash-game'],
   },
   // 理论学院（2026-07）：通用「理论→实践」入口轨道。
   // P1F-05 定性（专批 A，2026-07-31）：theory-academy 各 Level 的 practiceRecommendations
