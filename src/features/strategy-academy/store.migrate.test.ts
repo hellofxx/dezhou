@@ -358,7 +358,7 @@ describe('strategy-academy store migrate (v6 → v7)', () => {
 });
 
 describe('strategy-academy store migrate (v9 → v10)', () => {
-  it('定位免修与推荐起点中的旧 L4A/L4B id 归一为 l4，去重且不触碰完成态', async () => {
+  it('旧 15–16 分存档：推荐起点归一为 l4，旧 L4A 部分免修被丢弃而非扩大为整级 L4 免修', async () => {
     vi.resetModules();
     const storageStub = createLocalStorageStub({
       'strategy-academy-progress': buildPersistPayload(
@@ -389,9 +389,46 @@ describe('strategy-academy store migrate (v9 → v10)', () => {
 
     expect(state.placement).toMatchObject({
       recommendedLevelId: 'l4',
-      creditLevels: ['l1', 'l2', 'l3', 'l4'],
+      creditLevels: ['l1', 'l2', 'l3'],
     });
+    // 合并后的 L4 不能被旧部分免修直接免修；L5 仍要求实际完成 L4 全部课程
+    expect(state.placement?.creditLevels).not.toContain('l4');
+    expect(state.isLevelEntryUnlocked('l5')).toBe(false);
     expect(state.progress.completedLessons).toEqual(['l1-basics']);
+  });
+
+  it('旧 12–14 分存档：推荐起点 l4a 归一为 l4，原有 L1–L3 免修保持不变', async () => {
+    vi.resetModules();
+    const storageStub = createLocalStorageStub({
+      'strategy-academy-progress': buildPersistPayload(
+        {
+          progress: {
+            completedLessons: [],
+            quizScores: {},
+            currentLesson: null,
+            startedAt: 1700000000000,
+            completedUnits: {},
+          },
+          placement: {
+            recommendedLevelId: 'l4a',
+            creditLevels: ['l1', 'l2', 'l3'],
+            correct: 13,
+            total: 16,
+            takenAt: 1700000000000,
+          },
+        },
+        9
+      ),
+    });
+    vi.stubGlobal('localStorage', storageStub);
+    vi.stubGlobal('window', { localStorage: storageStub });
+
+    const { useAcademyStore } = await import('./store');
+    const state = useAcademyStore.getState();
+    expect(state.placement).toMatchObject({
+      recommendedLevelId: 'l4',
+      creditLevels: ['l1', 'l2', 'l3'],
+    });
   });
 });
 

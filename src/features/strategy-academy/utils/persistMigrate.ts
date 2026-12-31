@@ -36,16 +36,24 @@ const EMPTY_PROGRESS: AcademyProgress = {
 };
 
 /**
- * L4 合并前写入的定位免修条目 id：'l4a' / 'l4b' → 'l4'（v9 → v10）。
- * 合并后 L4 只有一个条目，旧 L4B 的「免修 L4A」与旧 L4A 的推荐起点都归到 l4。
+ * L4 合并前写入的「定位推荐起点」id：'l4a' / 'l4b' → 'l4'（v9 → v10）。
+ * 只作用于 recommendedLevelId；原因见下方 creditLevels 处理。
  */
-const LEGACY_LEVEL_ID_MAP: Readonly<Record<string, string>> = {
+const LEGACY_RECOMMENDED_LEVEL_MAP: Readonly<Record<string, string>> = {
   l4a: 'l4',
   l4b: 'l4',
 };
 
-function normalizeLegacyLevelId(levelId: string): string {
-  return LEGACY_LEVEL_ID_MAP[levelId] ?? levelId;
+/**
+ * 旧版 creditLevels 中的 L4A/L4B 条目不能映射成合并后的 l4。
+ * 旧口径 15–16 分只免修 L4A（credit 含 l4a，不含 L4B 的 GTO 内容），
+ * 映射为 l4 会把免修扩大为整个合并后的 L4，与新版定位口径（15–16 分仅免修 L1–L3、
+ * 推荐从 L4 起步）不一致，因此迁移时直接丢弃旧的部分 L4 免修条目。
+ */
+const LEGACY_L4_CREDIT_IDS: ReadonlySet<string> = new Set(['l4a', 'l4b']);
+
+function normalizeLegacyRecommendedLevelId(levelId: string): string {
+  return LEGACY_RECOMMENDED_LEVEL_MAP[levelId] ?? levelId;
 }
 
 /** strategy-academy persist v0 → v10 迁移（纯函数，便于单测）。 */
@@ -152,14 +160,17 @@ export function migrateStrategyAcademyState(
     delete next.dailyPlan;
   }
 
-  // v9 → v10：标准 L4A/L4B 合并为单一 L4 条目，定位免修与推荐起点中的旧 id 归一。
+  // v9 → v10：标准 L4A/L4B 合并为单一 L4 条目。推荐起点中的旧 id 归一为 l4；
+  // 旧的 L4A/L4B 免修条目按部分免修丢弃（不扩大为整个合并 L4 的免修）。
   if (fromVersion < 10 && next.placement) {
     const placement = next.placement;
     next.placement = {
       ...placement,
-      recommendedLevelId: normalizeLegacyLevelId(placement.recommendedLevelId),
+      recommendedLevelId: normalizeLegacyRecommendedLevelId(placement.recommendedLevelId),
       creditLevels: [
-        ...new Set((placement.creditLevels ?? []).map(normalizeLegacyLevelId)),
+        ...new Set(
+          (placement.creditLevels ?? []).filter((id) => !LEGACY_L4_CREDIT_IDS.has(id)),
+        ),
       ],
     };
   }
