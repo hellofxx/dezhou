@@ -446,7 +446,7 @@ export const useAcademyStore = create<AcademyStore>()(
     }),
     {
       name: 'strategy-academy-progress',
-      version: 10,
+      version: 11,
       migrate: (persistedState: unknown, fromVersion: number) =>
         migrateStrategyAcademyState(persistedState, fromVersion) as AcademyStore,
     }

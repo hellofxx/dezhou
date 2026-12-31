@@ -56,7 +56,7 @@ function normalizeLegacyRecommendedLevelId(levelId: string): string {
   return LEGACY_RECOMMENDED_LEVEL_MAP[levelId] ?? levelId;
 }
 
-/** strategy-academy persist v0 → v10 迁移（纯函数，便于单测）。 */
+/** strategy-academy persist v0 → v11 迁移（纯函数，便于单测）。 */
 export function migrateStrategyAcademyState(
   persistedState: unknown,
   fromVersion: number,
@@ -170,6 +170,24 @@ export function migrateStrategyAcademyState(
       creditLevels: [
         ...new Set(
           (placement.creditLevels ?? []).filter((id) => !LEGACY_L4_CREDIT_IDS.has(id)),
+        ),
+      ],
+    };
+  }
+
+  // v10 → v11：修复带缺陷的 v9→v10 迁移已写入存档的整级 L4 免修。
+  // 新版定位口径下推荐起点最高为 L4，creditLevels 只包含推荐起点之前的 L1–L3，
+  // 正常流程不会产生 'l4'；v10 存档中的 'l4' 只可能来自旧 l4a/l4b 被误归一为 l4
+  // （或异常残留），清除它以免整个合并后的 L4 被误判为免修。
+  if (fromVersion < 11 && next.placement) {
+    const placement = next.placement;
+    next.placement = {
+      ...placement,
+      creditLevels: [
+        ...new Set(
+          (placement.creditLevels ?? []).filter(
+            (id) => id !== 'l4' && !LEGACY_L4_CREDIT_IDS.has(id),
+          ),
         ),
       ],
     };
