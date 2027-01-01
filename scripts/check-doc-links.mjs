@@ -21,6 +21,7 @@ const ROOT_FILES = new Set([
   'tsconfig.e2e.json', 'vite.config.ts', 'vitest.config.ts', 'playwright.config.ts',
   'eslint.config.js', 'components.json', '.nvmrc', '.gitattributes', '.gitignore',
 ]);
+const REQUIRED_STATUS_DOCS = ['README.md', 'AGENTS.md'];
 const IGNORED_INLINE_PATH_PREFIXES = [
   '.qoder/', '.archive/', '.claude/', '.codebuddy/', '.codegraph/', '.solomd/',
   '.visual-check/', '.impeccable/', 'node_modules/', 'dist/', 'coverage',
@@ -288,9 +289,12 @@ function checkStatuses(rootDocs, dirReadmes, errors) {
   for (const doc of rootDocs.filter((item) => item !== 'docs/CHANGELOG.md')) {
     expectStatus(doc, /状态：Current/, errors);
   }
+  for (const doc of REQUIRED_STATUS_DOCS) {
+    expectStatus(doc, /状态：Current/, errors);
+  }
   expectStatus('docs/CHANGELOG.md', /状态：Historical/, errors);
   for (const doc of dirReadmes) {
-    expectStatus(doc, /状态：(Current|Generated|Snapshot|Historical)/, errors);
+    expectStatus(doc, /状态：(Current|Generated|Historical)/, errors);
   }
 }
 
@@ -407,7 +411,12 @@ function checkFreshness(files, errors) {
     if (isHistorical(file) || !isGovernedDoc(file)) continue;
     const header = readText(file).split(/\r?\n/).slice(0, 8).join('\n');
     const match = header.match(/(?:最后复核|最后更新)：\s*(\d{4}-\d{2}-\d{2})/);
-    if (!match) continue;
+    if (!match) {
+      if (REQUIRED_STATUS_DOCS.includes(file)) {
+        errors.push(`${file}: 文件头缺少「最后复核：YYYY-MM-DD」`);
+      }
+      continue;
+    }
     const committed = lastCommitDate(file);
     if (!committed) continue;
     if (match[1] < committed) {
