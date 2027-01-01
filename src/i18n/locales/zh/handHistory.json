@@ -15,6 +15,12 @@
     "avgLossPerHand": "平均每手损失 {{evLoss}}BB",
     "worstOnStreet": "，最差决策出现在 {{street}}",
     "partialUnavailable": "{{unavailable}}/{{total}} 条决策不可用，统计仅基于可用决策",
+    "learning": {
+      "title": "下一步：先补{{street}}",
+      "body": "本手最值得先补的决策在{{street}}，先看关联课程，再去 GTO 专项练习巩固。",
+      "lessonCta": "学习关联课程",
+      "practiceCta": "GTO 专项练习"
+    },
     "unavailable": {
       "title": "分析暂不可用",
       "description": "分析引擎不可用或超时，本次不提供评级与 EV 结论。",

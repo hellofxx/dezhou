@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import type { HandHistory } from '../types';
 import {
   analyzeHandDeviations,
@@ -9,6 +10,8 @@ import {
   type DeviationSummary,
 } from '../utils/gtoDeviation';
 import { Target, TrendingDown, CircleCheck, TriangleAlert, CircleX, LoaderCircle } from 'lucide-react';
+import { Button } from '@/shared/components/ui/button';
+import { getGtoLessonIdForStreet } from '@/shared/utils/gtoStreetLesson';
 
 interface GtoDeviationPanelProps {
   hand: HandHistory;
@@ -28,6 +31,14 @@ const GRADE_CONFIG: Record<string, { labelKey: string; color: string; icon: type
 };
 
 const DEFAULT_GRADE = GRADE_CONFIG.best!;
+
+// 学习入口的街名复用 handHistory.streets.* 文案；未知街名退回原始值，不伪造翻译。
+const STREET_LABEL_KEYS: Record<string, string> = {
+  preflop: 'handHistory.streets.preflop',
+  flop: 'handHistory.streets.flop',
+  turn: 'handHistory.streets.turn',
+  river: 'handHistory.streets.river',
+};
 
 // 紧凑内联指标（不是统计卡）：text-sm 数值 + px-3/py-2 内边距塞进 4 列小格子，
 // 与 shared StatCard 的 sm(text-lg)/p-3 档位与布尔 accent 语义都不同，故保留本地实现。
@@ -100,6 +111,9 @@ export function GtoDeviationPanel({ hand, heroName }: GtoDeviationPanelProps) {
   // 统计分母只含可用决策：不可用项既不进最优率，也不进平均 / 最差 EV
   const optimalPct = availableTotal > 0 ? Math.round((optimalCount / availableTotal) * 100) : 0;
   const hasAvailable = availableTotal > 0;
+  const worstStreet = worstDecision?.street ?? '';
+  const worstStreetLabelKey = STREET_LABEL_KEYS[worstStreet.trim().toLowerCase()];
+  const worstStreetLabel = worstStreetLabelKey ? t(worstStreetLabelKey) : worstStreet;
 
   return (
     <div className="space-y-3">
@@ -195,6 +209,30 @@ export function GtoDeviationPanel({ hand, heroName }: GtoDeviationPanelProps) {
             {t('handHistory.deviation.avgLossPerHand', { evLoss: averageEvLoss })}
             {worstDecision && t('handHistory.deviation.worstOnStreet', { street: worstDecision.street })}
           </span>
+        </div>
+      )}
+
+      {/* 下一步学习入口（安静提示组）：仅可用且确有 EV 损失时渲染，每手只给一门按最差偏差街映射的课 */}
+      {hasAvailable && averageEvLoss > 0 && worstDecision && worstDecision.evLoss > 0 && (
+        <div className="space-y-2 px-2.5 py-2 rounded-lg bg-[var(--walnut-raised)]/30 border border-[var(--walnut-border)]/60">
+          <div className="space-y-0.5">
+            <p className="text-xs font-semibold text-[var(--ivory-dim)]">
+              {t('handHistory.deviation.learning.title', { street: worstStreetLabel })}
+            </p>
+            <p className="text-xs leading-relaxed text-[var(--ivory-muted)]">
+              {t('handHistory.deviation.learning.body', { street: worstStreetLabel })}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <Button asChild variant="quiet" size="sm" className="min-h-11">
+              <Link to={`/lesson/${getGtoLessonIdForStreet(worstDecision.street)}`}>
+                {t('handHistory.deviation.learning.lessonCta')}
+              </Link>
+            </Button>
+            <Button asChild variant="link" size="sm" className="min-h-11 px-2.5">
+              <Link to="/gto-simulator">{t('handHistory.deviation.learning.practiceCta')}</Link>
+            </Button>
+          </div>
         </div>
       )}
     </div>

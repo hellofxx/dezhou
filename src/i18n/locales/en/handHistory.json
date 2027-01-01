@@ -15,6 +15,12 @@
     "avgLossPerHand": "Avg loss per hand {{evLoss}}BB",
     "worstOnStreet": ", worst decision on {{street}}",
     "partialUnavailable": "{{unavailable}}/{{total}} decisions unavailable; stats cover available decisions only",
+    "learning": {
+      "title": "Next step: fix {{street}} first",
+      "body": "The decision worth fixing first in this hand is on {{street}}. Review the linked lesson, then reinforce it with GTO practice.",
+      "lessonCta": "Open linked lesson",
+      "practiceCta": "GTO practice drills"
+    },
     "unavailable": {
       "title": "Analysis temporarily unavailable",
       "description": "The analysis engine was unavailable or timed out, so no grade or EV conclusion is provided.",

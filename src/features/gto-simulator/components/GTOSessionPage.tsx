@@ -14,6 +14,7 @@ import { GTOFeedback } from './GTOFeedback';
 import { DecisionTree } from './DecisionTree';
 import type { TrainingRecord } from '@/shared/types/training';
 import { cn } from '@/shared/utils/cn';
+import { getGtoLessonIdForStreet } from '@/shared/utils/gtoStreetLesson';
 import { getOptimalAction } from '../utils/strategyCompare';
 // P2-5.4: Session 止损守卫（progress 展示入口 ui.ts）
 import { SessionLimitGuard, useSessionLimitReached } from '@/features/progress/sessionLimit';
@@ -93,11 +94,8 @@ export default function GTOSessionPage() {
   const recommendedAction = recommended
     ? `${recommended.action}${recommended.amount ? ` ${recommended.amount}BB` : ''}`
     : undefined;
-  const relatedLessonId = activeStreet === 'preflop'
-    ? 'l4-gto-basics'
-    : activeStreet === 'flop'
-      ? 'l3-cbet'
-      : 'l3-multistreet';
+  // 按街映射关联课程单源（与 hand-history 偏差面板的学习入口共用）
+  const relatedLessonId = getGtoLessonIdForStreet(activeStreet);
   const calibratedFeedback = calibration === 'calibrated' && feedback
     ? buildGtoFeedback(feedback, recommendedAction ?? '', relatedLessonId)
     : null;
