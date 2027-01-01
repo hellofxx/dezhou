@@ -29,6 +29,15 @@
   "questionCountLabel": "Default Question Count",
   "questionCountHint": "Default questions per quiz",
   "unitQuestion": "questions",
+  "onboardingReset": {
+    "title": "Replay Onboarding",
+    "description": "Walk through the welcome, placement test, first micro drill and daily goal again without clearing training records.",
+    "action": "Restart Guide",
+    "confirmTitle": "Restart onboarding?",
+    "confirmBody": "The 5-step guide restarts from the welcome step (welcome, placement test, first micro drill, celebration and daily goal), and you will choose a new daily goal at the end. Training records, ELO ranks, review queue, academy progress, hand history and personal settings are kept.",
+    "cancel": "Cancel",
+    "confirm": "Restart Guide"
+  },
   "data": "Data Management",
   "dataHint": "Export, import or clear training data",
   "dataScopeNote": "Export is a complete learning archive (ELO, review queue, academy and puzzle progress, preferences and hand history). Import validates and previews the backup first: choose full restore (replace learning archive, records and hands) or merge records and hands only.",

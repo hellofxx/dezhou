@@ -1,5 +1,15 @@
 import { useTranslation } from 'react-i18next';
-import { Clock, Hash, ShieldAlert, SlidersHorizontal, Volume2, VolumeX } from 'lucide-react';
+import { useState } from 'react';
+import { Clock, GraduationCap, Hash, RotateCcw, ShieldAlert, SlidersHorizontal, Volume2, VolumeX } from 'lucide-react';
+import { Button } from '@/shared/components/ui/button';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/shared/components/ui/dialog';
 import { useProgressStore } from '../../../store';
 import { SegmentedControl, SettingRow, SettingsSection, SwitchToggle } from '../primitives';
 import type { SegmentOption } from '../primitives';
@@ -14,6 +24,8 @@ export function TrainingSection() {
   const updateSettings = useProgressStore((s) => s.updateSettings);
   const dailyQuestionLimit = useProgressStore((s) => s.emotion.dailyQuestionLimit);
   const setDailyQuestionLimit = useProgressStore((s) => s.setDailyQuestionLimit);
+  const resetOnboarding = useProgressStore((s) => s.resetOnboarding);
+  const [resetDialogOpen, setResetDialogOpen] = useState(false);
 
   const secondUnit = t('settings.unitSecond', { defaultValue: '秒' });
   const questionUnit = t('settings.unitQuestion', { defaultValue: '题' });
@@ -111,6 +123,53 @@ export function TrainingSection() {
           ariaLabel={t('sessionLimit.settingLabel', { defaultValue: '每日题量上限' })}
         />
       </SettingRow>
+
+      <SettingRow
+        label={t('settings.onboardingReset.title', { defaultValue: '重看新手引导' })}
+        description={t('settings.onboardingReset.description', {
+          defaultValue: '重新走一遍欢迎、定位测试、首次微练习与每日目标；不会清除训练记录。',
+        })}
+        icon={<GraduationCap size={16} />}
+      >
+        <Button
+          variant="outline"
+          size="sm"
+          className="min-h-11 gap-1"
+          onClick={() => setResetDialogOpen(true)}
+        >
+          <RotateCcw size={16} aria-hidden="true" />
+          {t('settings.onboardingReset.action', { defaultValue: '重新开始引导' })}
+        </Button>
+      </SettingRow>
+
+      <Dialog open={resetDialogOpen} onOpenChange={setResetDialogOpen}>
+        <DialogContent className="border-[var(--walnut-border)] bg-[var(--surface)]">
+          <DialogHeader>
+            <DialogTitle className="text-[var(--ivory)]">
+              {t('settings.onboardingReset.confirmTitle', { defaultValue: '重新开始新手引导？' })}
+            </DialogTitle>
+            <DialogDescription>
+              {t('settings.onboardingReset.confirmBody', {
+                defaultValue:
+                  '将从欢迎步骤重新走完 5 步引导（欢迎、定位测试、首次微练习、庆祝与每日目标），最后一步会重新选择每日目标；训练记录、ELO 段位、复习队列、学院进度、牌局复盘与个人设置都会保留。',
+              })}
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter className="gap-2">
+            <Button variant="outline" onClick={() => setResetDialogOpen(false)}>
+              {t('settings.onboardingReset.cancel', { defaultValue: '取消' })}
+            </Button>
+            <Button
+              onClick={() => {
+                resetOnboarding();
+                setResetDialogOpen(false);
+              }}
+            >
+              {t('settings.onboardingReset.confirm', { defaultValue: '重新开始引导' })}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </SettingsSection>
   );
 }
