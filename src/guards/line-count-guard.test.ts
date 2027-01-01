@@ -34,12 +34,12 @@ type OversizedEntry = {
 };
 
 /**
- * 逐文件 allowlist（Phase 2 拆分前临时豁免）。
+ * 逐文件 allowlist（登记即行数棘轮长期上限；progress/store.ts 依 ADR-0003 长期豁免、不拆分）。
  * maxLines 必须用与守卫相同的 countLines 逻辑（content.split('\n').length）登记，禁止用 wc -l 口径。
  */
 const LEGACY_OVERSIZED_FILES: Record<string, OversizedEntry> = {
   'features/puzzle-trainer/data/puzzleBank.ts': { maxLines: 3632, reason: '题库数据（非课程内容文件，仍受行数约束）' },
-  'features/progress/store.ts': { maxLines: 1183, reason: 'Phase 2 拆分待执行（跨模块状态中枢；2026-12-20 抽出默认状态后收紧）' },
+  'features/progress/store.ts': { maxLines: 1183, reason: 'ADR-0003：行数棘轮长期豁免，不拆分（跨模块状态中枢；2026-12-20 抽出默认状态后收紧）' },
   'features/strategy-academy/components/PracticeDrill.tsx': { maxLines: 898, reason: 'Phase 2 拆分待执行' },
   'features/strategy-academy/components/ConceptGraph.tsx': { maxLines: 549, reason: 'Phase 2 拆分待执行' },
   'features/pot-odds/components/PotOddsQuizPage.tsx': { maxLines: 536, reason: '页面级组件' },

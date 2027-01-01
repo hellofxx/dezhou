@@ -64,10 +64,10 @@ export type GradeIconId =
   | 'triangle-alert';
 
 // 各级别显示配置
-// 颜色以 globals.css 的 .grade-* 组件类为唯一样式事实源（DESIGN.md §2.2 低饱和牌室化语义色）：
+// 颜色以 components-core.css 的 .grade-* 组件类为唯一样式事实源（DESIGN.md §2.2 低饱和牌室化语义色）：
 // 苔藓绿/黄铜/陶土红低透底 + 左侧色条，禁止 Tailwind 霓虹色板类（§1.3 反 SaaS 饱和色禁令）与纯白文字（§1.2）。
 export const GRADE_DISPLAY_CONFIG: Record<DecisionGrade, {
-  color: string;       // globals.css .grade-* 类（背景 + 左侧色条 + 基础文字色）
+  color: string;       // components-core.css .grade-* 类（背景 + 左侧色条 + 基础文字色）
   textColor: string;   // token 文字色类（供单独消费 textColor 的场景，如 PuzzleCard）
   iconId: GradeIconId; // 图标语义 id（交互 UI 一律 Lucide，禁止 emoji）
   titleKey: string;    // i18n key

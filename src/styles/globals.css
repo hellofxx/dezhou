@@ -55,7 +55,7 @@
   /* Typography stacks — Tailwind v4 turns --font-* into font-* utilities.
      The .font-display class is hand-defined below with optical sizing and
      variation settings, so we don't expose it here to avoid a clash. */
-  /* Eyebrow utilities: 9–10px reserved for decorative eyebrows; functional micro text stays >= 11px */
+  /* Eyebrow utilities: 10px reserved for decorative eyebrows; functional micro text stays >= 11px */
   --text-2xs: 11px;
   --text-2xs--line-height: 1.2;
   --text-3xs: 10px;
@@ -64,7 +64,9 @@
   --font-sans: 'Inter Tight', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace;
 
-  /* shadcn radius scale → DESIGN.md §4.1 圆角刻度（sm 4 / md 8 / lg 12 / xl 16） */
+  /* shadcn/Tailwind 圆角实际映射：sm 4 / md 8 / lg 8 / xl 12（--radius-lg 复用 --poker-radius-md，
+     --radius-xl 复用 --poker-radius-lg），比原始刻度紧致一档，纸签手感为有意保留，勿按刻度“修正”。
+     原始刻度（DESIGN.md §4.1）：--poker-radius-sm / md / lg / xl = 4 / 8 / 12 / 16。 */
   --radius-lg: var(--poker-radius-md);
   --radius-md: var(--poker-radius-md);
   --radius-sm: var(--poker-radius-sm);

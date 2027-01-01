@@ -7,7 +7,7 @@ import { readCssSources } from '../test-utils/cssSources';
  * 浅色主题组件补丁守卫（DESIGN.md §2.8 白天牌室）。
  *
  * 目标：light 主题只改 token 与「物理物件」白名单，不再逐个组件写 surface 补丁。
- * 现状保留 16 个 light 选择器（说明文字、FAQ/概念卡、模块卡、推荐项、streak rail、
+ * 现状仅保留 3 个 light 选择器（.felt-ambient、body::after、body::before；
  * 环境光与纸张边界），全部登记在 ALLOWED_LIGHT_SELECTORS；新增补丁必须先删一个或
  * 在设计文档登记理由。黄铜字面 rgba 已清零，黑色字面 rgba 按 41 条棘轮锁定。
  *
