@@ -294,7 +294,7 @@ export default function TheoryChapterView() {
             nextChapterState={location.state}
             onRetry={() => { setResult(null); setRetryCount((c) => c + 1); setPhase('quiz'); }}
             onBackToChapters={() => navigate(back.to, { state: stateForBackTarget(back) })}
-            backLabel={t(back.labelKey)}
+            backLabel={t(back.labelKey)} onTransferPractice={() => navigate('/quick?quick=true&mode=mixed')}
           />
         ) : null}
           </>

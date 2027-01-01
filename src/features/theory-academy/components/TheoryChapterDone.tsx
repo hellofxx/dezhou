@@ -28,6 +28,8 @@ interface TheoryChapterDoneProps {
   nextChapterState?: unknown;
   onRetry: () => void;
   onBackToChapters: () => void;
+  /** 5 题迁移速训入口（仅通过/已掌握且有成绩时由 TheoryChapterView 注入路由）；缺省时不渲染 */
+  onTransferPractice?: () => void;
   /** 来源感知返回文案（nav.* 已解析）；缺省沿用章节目录文案 */
   backLabel?: string;
 }
@@ -49,12 +51,16 @@ export function TheoryChapterDone({
   nextChapterState,
   onRetry,
   onBackToChapters,
+  onTransferPractice,
   backLabel,
 }: TheoryChapterDoneProps) {
   const { t } = useTranslation();
   const masteryState = result ? getMasteryState(firstScore ?? result.score) : 'untested';
   const isMastered = masteryState === 'mastered';
   const isRetake = attemptCount > 1;
+  // 检索练习 / 跨情境迁移：只给通过或已掌握的完成态安静入口；待复习与未测不展示。
+  const showTransferPractice =
+    Boolean(result) && Boolean(onTransferPractice) && (masteryState === 'passing' || masteryState === 'mastered');
   const OutcomeIcon =
     masteryState === 'mastered' ? Trophy : masteryState === 'passing' ? CircleCheck : TriangleAlert;
   const outcomeIconClass =
@@ -199,6 +205,13 @@ export function TheoryChapterDone({
           {nextFirst ? null : nextNav}
         </div>
       </div>
+      {showTransferPractice && onTransferPractice ? (
+        <div className="flex justify-center">
+          <Button variant="quiet" onClick={onTransferPractice} className="min-h-11 max-w-full whitespace-normal">
+            {t('theory.chapterView.transferPractice', { defaultValue: '5 题速训：换个情境检验' })}
+          </Button>
+        </div>
+      ) : null}
       {/* 检查点入口：本级核心章读完后可自查（不解锁下一级、不发证） */}
       {levelCompleted ? (
         <div className="max-w-3xl mx-auto">

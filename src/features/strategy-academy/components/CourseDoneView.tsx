@@ -63,6 +63,8 @@ export interface CourseDoneViewProps {
   onNext: () => void;
   /** 直接重练小测（CourseView 传入 handleRetryQuiz：清空本轮成绩/错题/回执并进入 quiz）；缺省时不渲染重练按钮 */
   onRetryQuiz?: () => void;
+  /** 5 题迁移速训入口（仅通过/已掌握且非训练课、有 lessonId 时由 CourseView 注入路由）；缺省时不渲染 */
+  onTransferPractice?: () => void;
   onRestart: (target?: 'units' | 'practice') => void;
   onNavigateToTrack: (trackId: string) => void;
 }
@@ -87,6 +89,7 @@ export default function CourseDoneView({
   backLabel,
   onNext,
   onRetryQuiz,
+  onTransferPractice,
   onRestart,
   onNavigateToTrack,
 }: CourseDoneViewProps) {
@@ -97,6 +100,12 @@ export default function CourseDoneView({
   const isRetake = attemptCount > 1;
   const retryQuizLabel = t('academy.courseView.retryQuiz', { defaultValue: '重练小测' });
   const showRetryQuiz = !isDrill && Boolean(onRetryQuiz);
+  // 检索练习 / 跨情境迁移：只在已通过（passing/mastered）的正式课时给出安静入口；待复习与训练课不展示。
+  const showTransferPractice =
+    !isDrill &&
+    Boolean(lessonId) &&
+    Boolean(onTransferPractice) &&
+    (masteryState === 'passing' || masteryState === 'mastered');
   const nextIsPrimary = !isDrill && masteryState !== 'needsReview' && Boolean(nextLesson);
   const retryIsPrimary = showRetryQuiz && (masteryState === 'needsReview' || !nextIsPrimary);
   const restartIsPrimary = isDrill || (!nextIsPrimary && !retryIsPrimary);
@@ -287,6 +296,13 @@ export default function CourseDoneView({
             </Button>
           ))}
         </div>
+        {showTransferPractice && onTransferPractice ? (
+          <div className="mt-4">
+            <Button variant="quiet" onClick={onTransferPractice} className="min-h-11 max-w-full whitespace-normal">
+              {t('academy.courseView.transferPractice', { defaultValue: '5 题速训：换个情境检验' })}
+            </Button>
+          </div>
+        ) : null}
       </div>
 
       {(hasRelationBridge || hasLegacyBridge) && (

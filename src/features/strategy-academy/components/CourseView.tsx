@@ -14,6 +14,7 @@ import { useAcademyLessonsForLesson } from '../hooks/useAcademyLessons';
 import { deriveAcademyCourseFilesForLesson } from '@/i18n/academyCourse';
 import { useAcademyStore } from '../store';
 import { completeCourse } from '../utils/completeCourse';
+import { transferPracticeRoute } from '../utils/transferPractice';
 import {
   findLessonSummaryById, findLevelSummaryByLessonId,
   getLessonProgressSummary, getNextLessonSummary, isLocalBranchLessonId,
@@ -349,6 +350,7 @@ export default function CourseView() {
               onNext={goNextLesson}
               onRestart={handleRestart}
               onRetryQuiz={handleRetryQuiz}
+              onTransferPractice={() => navigate(transferPracticeRoute(lesson.id))}
               onNavigateToTrack={(trackId) => navigate(`/academy/tracks?track=${trackId}`, { state: academyMapFrom() })}
             />
         ))}

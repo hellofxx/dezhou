@@ -28,7 +28,8 @@ let root: Root;
 type MountOverrides = {
   backLabel?: string;
   onRetry?: () => void;
-  result?: { score: number; correct: number; total: number };
+  onTransferPractice?: () => void;
+  result?: { score: number; correct: number; total: number } | null;
   firstScore?: number;
   attemptCount?: number;
   wrongQuestionIds?: readonly string[];
@@ -41,7 +42,7 @@ async function mount(overrides: MountOverrides = {}) {
     root.render(
       <MemoryRouter>
         <TheoryChapterDone
-          result={overrides.result ?? { score: 80, correct: 4, total: 5 }}
+          result={overrides.result === undefined ? { score: 80, correct: 4, total: 5 } : overrides.result}
           chapter={chapter}
           level={level}
           levelCompleted
@@ -49,6 +50,7 @@ async function mount(overrides: MountOverrides = {}) {
           nextChapterUnlocked={overrides.nextChapterUnlocked ?? false}
           onRetry={overrides.onRetry ?? (() => {})}
           onBackToChapters={() => {}}
+          {...(overrides.onTransferPractice === undefined ? {} : { onTransferPractice: overrides.onTransferPractice })}
           {...(overrides.backLabel === undefined ? {} : { backLabel: overrides.backLabel })}
           {...(overrides.firstScore === undefined ? {} : { firstScore: overrides.firstScore })}
           {...(overrides.attemptCount === undefined ? {} : { attemptCount: overrides.attemptCount })}
@@ -260,5 +262,58 @@ describe('TheoryChapterDone 本轮错题复盘', () => {
 
     await mount({ wrongQuestionIds: ['missing-question'] });
     expect(container.querySelector('[data-mistake-review]')).toBeNull();
+  });
+});
+
+describe('TheoryChapterDone 5 题迁移速训入口', () => {
+  const TRANSFER_LABEL = '5 题速训：换个情境检验';
+
+  it.each([
+    { score: 60, state: 'passing' },
+    { score: 80, state: 'mastered' },
+  ])('$state（$score 分）显示安静入口并触发回调，不抢主 CTA', async ({ score, state }) => {
+    let called = 0;
+    await mount({
+      result: { score, correct: 4, total: 5 },
+      firstScore: score,
+      nextChapter: NEXT_CHAPTER,
+      nextChapterUnlocked: true,
+      onTransferPractice: () => { called += 1; },
+    });
+    expect(container.querySelector('[data-mastery-state]')?.getAttribute('data-mastery-state')).toBe(state);
+    const entry = buttons().find((b) => (b.textContent ?? '').includes(TRANSFER_LABEL));
+    expect(entry).toBeDefined();
+    expect(entry?.className).toContain('btn-quiet');
+    expect(entry?.className).not.toContain('btn-brass');
+    expect(entry?.className).toContain('min-h-11');
+    expect(entry?.className).toContain('whitespace-normal');
+    // 下一章仍是唯一主 CTA；安静入口排在主按钮组（重考）之后
+    expect(buttons().find((b) => (b.textContent ?? '').includes('下一章'))?.className).toContain('btn-brass');
+    const labels = buttons().map((b) => b.textContent ?? '');
+    expect(labels.findIndex((text) => text.includes(i18n.t('theory.retryQuiz'))))
+      .toBeLessThan(labels.findIndex((text) => text.includes(TRANSFER_LABEL)));
+    await act(async () => {
+      entry?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    });
+    expect(called).toBe(1);
+  });
+
+  it('待复习（59 分）不显示迁移入口', async () => {
+    await mount({
+      result: { score: 59, correct: 3, total: 5 },
+      firstScore: 59,
+      onTransferPractice: () => {},
+    });
+    expect(buttons().some((b) => (b.textContent ?? '').includes(TRANSFER_LABEL))).toBe(false);
+  });
+
+  it('未注入回调时不显示迁移入口', async () => {
+    await mount({ result: { score: 80, correct: 4, total: 5 }, firstScore: 80 });
+    expect(buttons().some((b) => (b.textContent ?? '').includes(TRANSFER_LABEL))).toBe(false);
+  });
+
+  it('没有成绩（未测）时不显示迁移入口', async () => {
+    await mount({ result: null, onTransferPractice: () => {} });
+    expect(buttons().some((b) => (b.textContent ?? '').includes(TRANSFER_LABEL))).toBe(false);
   });
 });

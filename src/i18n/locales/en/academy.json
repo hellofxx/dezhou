@@ -120,6 +120,7 @@
     "restartLesson": "Restart Lesson",
     "restartPractice": "Restart Practice",
     "retryQuiz": "Retake Quiz",
+    "transferPractice": "5-question quick drill: test it in a new spot",
     "nextLesson": "Next Lesson: {{title}}",
     "recommendedNext": "Recommended Next",
     "trackInfo": "{{count}} lessons · {{duration}}",

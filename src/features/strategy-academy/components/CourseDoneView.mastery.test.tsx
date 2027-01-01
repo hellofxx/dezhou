@@ -237,3 +237,55 @@ describe('CourseDoneView 掌握度反馈', () => {
     expect(container.textContent).not.toContain('错题复盘');
   });
 });
+
+describe('CourseDoneView 5 题迁移速训入口', () => {
+  const TRANSFER_LABEL = '5 题速训：换个情境检验';
+
+  it.each([
+    { score: 60, state: 'passing' },
+    { score: 80, state: 'mastered' },
+  ])('$state（$score 分）显示安静入口并触发回调，不抢主 CTA', ({ score, state }) => {
+    const onTransferPractice = vi.fn();
+    render({ quizScore: score, firstScore: score, lessonId: 'l1-bankroll', onTransferPractice, onRetryQuiz: () => {} });
+    expect(primaryPanel()?.getAttribute('data-mastery-state')).toBe(state);
+    const entry = button(TRANSFER_LABEL);
+    expect(entry).toBeDefined();
+    expect(entry?.className).toContain('btn-quiet');
+    expect(entry?.className).not.toContain('btn-brass');
+    expect(entry?.className).toContain('min-h-11');
+    expect(entry?.className).toContain('whitespace-normal');
+    // 主 CTA 层级不变：下一课仍是唯一主按钮，安静入口排在主按钮组（重学本课）之后
+    expect(button(NEXT_LABEL)?.className).toContain('btn-brass');
+    const labels = buttons().map((item) => item.textContent ?? '');
+    expect(labels.findIndex((text) => text.includes('重学本课'))).toBeLessThan(labels.findIndex((text) => text.includes(TRANSFER_LABEL)));
+    act(() => entry?.click());
+    expect(onTransferPractice).toHaveBeenCalledTimes(1);
+  });
+
+  it('待复习（59 分）不显示迁移入口', () => {
+    render({ quizScore: 59, firstScore: 59, lessonId: 'l1-bankroll', onTransferPractice: () => {} });
+    expect(button(TRANSFER_LABEL)).toBeUndefined();
+  });
+
+  it('Drill 训练课即使传入回调也不显示迁移入口', () => {
+    render({
+      isDrill: true,
+      quizScore: 80,
+      firstScore: 80,
+      drillResult: { correct: 4, total: 5, timeTaken: 1000 },
+      lessonId: 'drill-position',
+      onTransferPractice: () => {},
+    });
+    expect(button(TRANSFER_LABEL)).toBeUndefined();
+  });
+
+  it('未注入回调时不显示迁移入口', () => {
+    render({ quizScore: 80, firstScore: 80, lessonId: 'l1-bankroll' });
+    expect(button(TRANSFER_LABEL)).toBeUndefined();
+  });
+
+  it('缺少 lessonId 时不显示迁移入口', () => {
+    render({ quizScore: 80, firstScore: 80, onTransferPractice: () => {} });
+    expect(button(TRANSFER_LABEL)).toBeUndefined();
+  });
+});
