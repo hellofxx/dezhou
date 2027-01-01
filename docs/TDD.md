@@ -693,8 +693,8 @@ interface DailyRecommendation {
 | 层 | 文件 | 职责 |
 |----|------|------|
 | components | RangeTrainerHome, RangeGrid, RangeSelector, TrainingSession 等（`RangeCell` 是 `types.ts` 的数据类型，不是组件） | 13×13 网格渲染、学习/测验界面 |
-| hooks | useQuizEngine / useTimer 2 个 | 测验引擎 / 计时器 |
-| utils | handClassifier 等 2 个 | 手牌分类、格式转换 |
+| hooks | useQuizEngine / useRangeVariantSync / useTimer 3 个 | 测验引擎 / 变体同步 / 计时器 |
+| utils | presetI18n / questionGenerator / quizResultDetails / rangeCombos 4 个（handClassifier 源码在 shared/utils，模块内仅保留测试） | 预设文案 i18n、出题、结果明细、范围组合与占比换算 |
 | store | store.ts | 学习状态 + 测验状态管理 |
 | constants | constants.ts | `PRESET_RANGES` 预设范围数据（数据源定性见下方「预置范围数据源」） |
 
