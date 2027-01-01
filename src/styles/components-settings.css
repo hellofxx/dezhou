@@ -112,19 +112,6 @@
 }
 .mentor-card.active .mentor-tone { color: var(--brass); background: color-mix(in srgb, var(--brass) 8%, transparent); }
 
-/* ---- Mood Button ---- */
-.mood-btn {
-  width: 44px; height: 44px; border-radius: 50%;
-  background: var(--walnut); border: 1px solid var(--walnut-raised); /* token: #1a130a ≈ --walnut, #2d2214 ≈ --walnut-raised */
-  display: flex; align-items: center; justify-content: center;
-  cursor: pointer; transition: all 0.2s;
-  color: var(--ivory-muted);
-}
-.mood-btn:hover { transform: translateY(-2px); border-color: var(--walnut-border); }
-.mood-btn.mood-good.active  { background: rgba(127,184,131,0.15); border-color: var(--poker-success); box-shadow: 0 0 12px rgba(127,184,131,0.22); color: var(--poker-success); }
-.mood-btn.mood-meh.active   { background: color-mix(in srgb, var(--brass) 15%, transparent); border-color: var(--brass); box-shadow: 0 0 12px color-mix(in srgb, var(--brass) 22%, transparent); color: var(--brass); }
-.mood-btn.mood-bad.active   { background: rgba(194,90,76,0.15); border-color: var(--poker-danger); box-shadow: 0 0 12px rgba(194,90,76,0.22); color: var(--danger-text); }
-
 /* ---- Tilt Warning ---- */
 .tilt-warning {
   background: linear-gradient(90deg, rgba(194,90,76,0.08), rgba(194,90,76,0.04));

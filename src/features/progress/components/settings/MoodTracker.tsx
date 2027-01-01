@@ -46,19 +46,19 @@ export default function MoodTracker() {
       value: 'good',
       label: t('mood.good', { defaultValue: '好' }),
       icon: <Smile size={20} />,
-      activeClass: 'border-[var(--success)] bg-[var(--success)]/15 text-[var(--success)] ring-1 ring-[var(--success)]/40',
+      activeClass: 'border-[var(--success)] bg-[var(--success)]/8 text-[var(--success)] ring-1 ring-[var(--success)]',
     },
     {
       value: 'neutral',
       label: t('mood.neutral', { defaultValue: '一般' }),
       icon: <Meh size={20} />,
-      activeClass: 'border-[var(--brass-bright)] bg-[var(--brass-bright)]/15 text-[var(--brass-bright)] ring-1 ring-[var(--brass-bright)]/40',
+      activeClass: 'border-[var(--brass-bright)] bg-[var(--brass-bright)]/8 text-[var(--brass-bright)] ring-1 ring-[var(--brass-bright)]',
     },
     {
       value: 'bad',
       label: t('mood.bad', { defaultValue: '差' }),
       icon: <Frown size={20} />,
-      activeClass: 'border-[var(--danger)] bg-[var(--danger)]/15 text-[var(--danger-text)] ring-1 ring-[var(--danger)]/40',
+      activeClass: 'border-[var(--danger)] bg-[var(--danger)]/8 text-[var(--danger-text)] ring-1 ring-[var(--danger)]',
     },
   ], [t]);
 

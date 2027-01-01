@@ -11,7 +11,9 @@ import { toLocalDateKey } from '@/shared/utils/toLocalDateKey';
  * 契约：
  * - 三档情绪按钮写入 store 的 emotion.todayMood + moodDate（今日才回显选中）；
  * - 今日正确率只在 dailyQuestionsDate 是今天时展示，否则「暂无数据」；
- * - 情绪与正确率的关联文案按四支渲染（好+高 / 差+低 / 差+高 / 其他）。
+ * - 情绪与正确率的关联文案按四支渲染（好+高 / 差+低 / 差+高 / 其他）；
+ * - 选中态对齐 DESIGN.md §5.14：8% 透底 + 2px 同色环（1px border + 1px 满色 ring-1）、
+ *   同色图标/文字，无外发光。
  */
 
 const TODAY = toLocalDateKey(Date.now());
@@ -105,5 +107,37 @@ describe('MoodTracker 今日情绪', () => {
     const { container } = render(<MoodTracker />);
 
     expect(container.textContent).toContain('记录持续累积后可发现情绪与正确率的关联');
+  });
+
+  it('选中态为 8% 透底 + 2px 满色同色环，且无外发光', () => {
+    const cases = [
+      { mood: 'good', label: '好', token: '--success', textToken: '--success' },
+      { mood: 'neutral', label: '一般', token: '--brass-bright', textToken: '--brass-bright' },
+      { mood: 'bad', label: '差', token: '--danger', textToken: '--danger-text' },
+    ] as const;
+
+    for (const c of cases) {
+      seedEmotion({ todayMood: c.mood, moodDate: TODAY });
+      const { container, unmount } = render(<MoodTracker />);
+      const selected = Array.from(container.querySelectorAll('button')).find((b) =>
+        b.textContent?.includes(c.label),
+      );
+      expect(selected, c.mood).toBeTruthy();
+      expect(selected!.getAttribute('aria-pressed')).toBe('true');
+
+      const cls = selected!.className.split(/\s+/);
+      // 8% 透底（Tailwind v4 的 /8 编译为 color-mix 8% alpha）
+      expect(cls, c.mood).toContain(`bg-[var(${c.token})]/8`);
+      expect(cls, c.mood).not.toContain(`bg-[var(${c.token})]/15`);
+      // 2px 同色环 = 1px border + 1px 满色 ring（无半透明 ring、无 shadow / glow）
+      expect(cls, c.mood).toContain('border');
+      expect(cls, c.mood).toContain('ring-1');
+      expect(cls, c.mood).toContain(`border-[var(${c.token})]`);
+      expect(cls, c.mood).toContain(`ring-[var(${c.token})]`);
+      expect(cls, c.mood).toContain(`text-[var(${c.textToken})]`);
+      expect(cls.some((k) => k.startsWith('ring-') && k.includes('/')), c.mood).toBe(false);
+      expect(cls.some((k) => k.includes('shadow') || k.includes('blur')), c.mood).toBe(false);
+      unmount();
+    }
   });
 });
