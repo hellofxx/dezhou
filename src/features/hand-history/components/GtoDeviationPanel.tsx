@@ -207,7 +207,7 @@ export function GtoDeviationPanel({ hand, heroName }: GtoDeviationPanelProps) {
           <TrendingDown size={14} className="text-[var(--clay-text)] shrink-0" />
           <span>
             {t('handHistory.deviation.avgLossPerHand', { evLoss: averageEvLoss })}
-            {worstDecision && t('handHistory.deviation.worstOnStreet', { street: worstDecision.street })}
+            {worstDecision && t('handHistory.deviation.worstOnStreet', { street: worstStreetLabel })}
           </span>
         </div>
       )}

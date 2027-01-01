@@ -193,8 +193,9 @@ describe('GtoDeviationPanel', () => {
     expect(text).toContain('-5BB');
     expect(text).toContain(i18n.t('handHistory.deviation.avgLossPerHand', { evLoss: 3.88 }));
     expect(text).toContain(
-      i18n.t('handHistory.deviation.worstOnStreet', { street: 'river' }),
+      i18n.t('handHistory.deviation.worstOnStreet', { street: i18n.t('handHistory.streets.river') }),
     );
+    expect(text).not.toContain(i18n.t('handHistory.deviation.worstOnStreet', { street: 'river' }));
 
     // 学习入口：最差在河牌 → 多街课程 + GTO 专项练习，各一个链接
     const lessonLinks = screen.getAllByRole('link', { name: i18n.t('handHistory.deviation.learning.lessonCta') });
