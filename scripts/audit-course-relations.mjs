@@ -276,7 +276,11 @@ async function main() {
   try {
     server = await createServer({
       root: ROOT,
-      server: { middlewareMode: true },
+      // 只读体检不需要应用插件与文件监听：跳过 vite.config.ts 的构建插件，
+      // 并关闭 HMR / watcher，避免每次 CLI 启动都全仓扫描（原本约 8–14s）。
+      configFile: false,
+      resolve: { alias: { '@': path.join(ROOT, 'src') } },
+      server: { middlewareMode: true, hmr: false, watch: null },
       appType: 'custom',
       logLevel: 'silent',
     });
