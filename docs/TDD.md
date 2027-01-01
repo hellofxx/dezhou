@@ -1,6 +1,6 @@
 # 德州扑克训练平台 — 技术设计文档 (TDD)
 
-> 状态：Current · 最后复核：2026-12-31
+> 状态：Current · 最后复核：2027-01-01
 
 ## 1. 文档信息
 
@@ -8,7 +8,7 @@
 |------|------|
 | 文档版本 | 不单独维护；以文件头最后复核日期与 git 历史为准 |
 | 作者 | 开发团队 |
-| 最后复核 | 2026-12-31 |
+| 最后复核 | 2027-01-01 |
 | 状态 | Current；承接 PRD 职责分离回归（从 PRD 迁入 Streak/ELO/SRS/反馈补救/Drill 题库等技术实现细节） |
 
 > **文档职责**：本文件描述技术实现细节（How）。产品规格见 `PRD.md`，版本演进与执行历史见 `CHANGELOG.md`。
@@ -139,9 +139,9 @@ src/
 │
 ├── features/                     # 功能模块（Feature-First）
 │   ├── range-trainer/            # 范围训练模块
-│   │   ├── components/           # UI 组件
-│   │   ├── hooks/                # 自定义 hooks（2个）
-│   │   ├── utils/                # 工具函数（2个）
+│   │   ├── components/           # UI 组件（RangeCell 不是组件，而是 types.ts 的 RangeCell 类型）
+│   │   ├── hooks/                # useQuizEngine / useRangeVariantSync / useTimer
+│   │   ├── utils/                # presetI18n / questionGenerator / quizResultDetails / rangeCombos（handClassifier 源码在 shared/utils，模块内仅保留测试）
 │   │   ├── constants.ts          # 预设范围常量
 │   │   ├── index.ts              # 公共导出
 │   │   ├── store.ts              # Zustand store
@@ -149,8 +149,8 @@ src/
 │   │
 │   ├── pot-odds/                 # 赔率计算模块
 │   │   ├── components/           # UI 组件
-│   │   ├── hooks/                # 计算 hooks（2个）
-│   │   ├── utils/                # 工具函数
+│   │   ├── hooks/                # 计算 hooks（useOddsCalculation）
+│   │   ├── utils/                # oddsMath / oddsSrs / pokerMath / quizOrder（薄包装 shared 选项排序）
 │   │   ├── constants.ts          # 默认状态常量
 │   │   ├── index.ts
 │   │   ├── store.ts
@@ -161,7 +161,8 @@ src/
 │   │   ├── hooks/                # 场景引擎 hooks（2个）
 │   │   ├── utils/                # 策略比较工具
 │   │   ├── data/                 # 预计算策略数据（JSON）
-│   │   │   └── preflop-ranges.json
+│   │   │   ├── preflop-ranges.json
+│   │   │   └── postflop-ranges.json
 │   │   ├── index.ts
 │   │   ├── store.ts
 │   │   └── types.ts
@@ -180,8 +181,8 @@ src/
 │   │   └── types.ts
 │   │
 │   └── progress/                 # 进度追踪模块
-│       ├── components/           # UI 组件（按功能分组）
-│       │   ├── dashboard/        # Dashboard / ModuleStatsPanel / ModuleStatsPage / AccuracyChart
+│       ├── components/           # UI 组件（按功能分组；顶层有 PersistErrorNotice.tsx，无 Dashboard.tsx）
+│       │   ├── dashboard/        # ModuleGrid / ModuleStatsPanel / ModuleStatsPage / AccuracyChart
 │       │   ├── stats/            # GTOStatsPage / RangeStatsPage / WeaknessAnalysis / DifficultyIndicator
 │       │   ├── streak/           # StreakTracker / StreakCelebration / StreakRail
 │       │   ├── achievement/      # AchievementWall / DailyChallenge / Leaderboard
@@ -192,13 +193,14 @@ src/
 │       │   ├── training/         # DailyTrainingPlan / FeltArena
 │       │   └── replay/           # ProgressReplay / ProgressPage
 │       ├── data/
-│       │   └── achievements.ts   # 成就定义数据（26 个成就）
-│       ├── hooks/                # 统计 hooks
-│       ├── utils/                # 聚合/连击/SRS/每日计划（共 8 个，含测试）
+│       │   ├── achievements.ts   # 成就定义数据
+│       │   └── moduleLabels.ts   # 模块标签
+│       ├── hooks/                # 统计与公共数据源 hooks（useProgress / useAcademyDataSource / useDirectReviewOpen / useModuleLabel / useReviewSessionResume / useTheoryPlanRevision）
+│       ├── utils/                # 聚合/连击/每日计划/迁移等纯函数（25 个非测试文件；SM-2 调度在 shared/utils/spacedRepetition.ts，本模块无 spacedRepetition.ts）
 │       │   ├── statsAggregator.ts
 │       │   ├── streakCalc.ts
-│       │   ├── spacedRepetition.ts   # SM-2 间隔重复
-│       │   └── dailyTrainingMix.ts   # 每日复习/新题混合
+│       │   ├── dailyTrainingMix.ts   # 每日复习/新题混合
+│       │   └── completeLearning.ts / learningSemantics.ts   # 学习完成协议与副作用语义单源
 │       ├── index.ts
 │       ├── store.ts              # persist（version 以 store.ts 配置为唯一事实源）
 │       └── types.ts
@@ -221,7 +223,7 @@ src/
 │   ├── strategy-academy/          # 策略学院模块
 │   │   ├── components/            # 课程组件 + drills/（含 ChoiceDrillRenderer.tsx）
 │   │   ├── data/                  # courses.ts（re-export 兼容层）/ learningTracks / levels/ / localLessons/ / opponentProfiles
-│   │   │                          # lessons/ 目录：variants/standard/standardLevel1.ts ~ standardLevel8.ts（L4 即 standardLevel4.ts）
+│   │   │                          # lessons/ 目录：variants/standard/standardLevel1.ts ~ standardLevel8.ts（L4 即 standardLevel4.ts，17 门 = 13 门核心课 l4-* + 4 门 drill：drill-l4-range-id / drill-l4-ev / drill-l4-gto / drill-l4b-frequency）
 │   │   ├── hooks/
 │   │   ├── utils/
 │   │   ├── index.ts
@@ -483,7 +485,7 @@ export interface DecisionFeedback {
 //     · evLoss <= 5 → 'wrong'         （旧版 <5 已修正为 ≤5）
 //     · evLoss > 5 → 'blunder'
 // - GRADE_DISPLAY_CONFIG：五级显示配置（color / textColor / 图标 / i18n titleKey）
-//     · v1.3.2 牌室化：color 字段引用 globals.css 的 `.grade-best`~`.grade-blunder` 类（样式唯一事实源，
+//     · v1.3.2 牌室化：color 字段引用 components-core.css（globals.css 的 @import 分片）的 `.grade-best`~`.grade-blunder` 类（样式唯一事实源，
 //       苔藓绿/黄铜/陶土红低透底 + 左侧色条），textColor 为 --poker-* token 文字色；
 //       禁止 Tailwind 霓虹调色板类（§14.4 反 SaaS 饱和色禁令）与纯白文字
 // - migrateGrade(oldGrade)：将旧三级值（optimal/acceptable/error）映射为新五级值
@@ -690,7 +692,7 @@ interface DailyRecommendation {
 **内部结构**：
 | 层 | 文件 | 职责 |
 |----|------|------|
-| components | RangeTrainerHome, RangeGrid, RangeCell 等 | 13×13 网格渲染、学习/测验界面 |
+| components | RangeTrainerHome, RangeGrid, RangeSelector, TrainingSession 等（`RangeCell` 是 `types.ts` 的数据类型，不是组件） | 13×13 网格渲染、学习/测验界面 |
 | hooks | useQuizEngine / useTimer 2 个 | 测验引擎 / 计时器 |
 | utils | handClassifier 等 2 个 | 手牌分类、格式转换 |
 | store | store.ts | 学习状态 + 测验状态管理 |
@@ -724,7 +726,7 @@ interface DailyRecommendation {
 
 5. **位置渐进解锁**（v2.1 新增）：
    - 常量 `POSITION_UNLOCK_THRESHOLDS: Partial<Record<Position, number>>` 定义于 `constants.ts`：UTG=0 / HJ=800 / CO=1000 / BTN=1200 / SB=1500 / BB=1800
-   - 工具函数 `isPositionUnlocked(position, preflopElo): boolean` 判断位置是否已解锁
+   - 工具函数 `isPositionUnlocked(position, preflopElo, playerCount?): boolean` 判断位置是否已解锁；`playerCount` 已配置且 ≤2（极简人数桌）时直接返回 true，绕过位置渐进解锁
    - 未配置阈值的位置（如 MP/UTG1）默认解锁
    - `RangeSelector` 组件渲染时调用 `isPositionUnlocked` 过滤锁定位置，悬停提示解锁所需 ELO
    - 阈值设计原则：UTG 始终解锁（最简单），BB 最后解锁（防御最复杂）
@@ -890,7 +892,7 @@ interface DailyRecommendation {
 | components | HandHistoryList, HandReplayer, AnnotationPanel 等 | 列表、回放、标注 UI |
 | hooks | useHandReplay | 回放控制 hook |
 | parsers | common.ts, pokerstars.ts, gg-poker.ts, partypoker.ts | 多格式解析器 |
-| store | store.ts | IndexedDB 持久化（getDB 单例） + 回放状态 + dbError 错误状态 |
+| store | store.ts | IndexedDB 持久化（经 `shared/stores/handHistoryDatabase.ts` 唯一适配器，连接由 `openHandHistoryDatabase` 单例复用） + 回放状态 + dbError 错误状态 |
 
 **关键算法**：
 
@@ -906,18 +908,19 @@ interface DailyRecommendation {
    - `common.ts` 提供 `parseCardString("Ah")` → `{suit: Hearts, rank: Ace}`
    - `detectFormat()` 使用正则匹配区分平台格式
 
-2. **IndexedDB 持久化方案**（v2.0 重构为单例模式）：
+2. **IndexedDB 持久化方案**（适配器收敛在 `src/shared/stores/handHistoryDatabase.ts`，连接生命周期与事务语义在此单源）：
    ```typescript
-   // DB: hand-history-db v1, Store: hands, keyPath: id
-   // v2.0：openDB() 重构为 getDB() 单例模式，缓存已打开的数据库连接
-   let cachedDB: IDBDatabase | null = null;
-   function getDB(): Promise<IDBDatabase>
-   async function dbGetAll(): Promise<HandHistory[]>
-   async function dbPut(hands: HandHistory[]): Promise<void>
-   async function dbDelete(id: string): Promise<void>
-   async function dbClear(): Promise<void>
+   // DB: HAND_HISTORY_DB = { name: 'hand-history-db', version: 1, storeName: 'hands', cursorBatchSize: 200 }，keyPath: id
+   export const HAND_HISTORY_DB
+   export function openHandHistoryDatabase(): Promise<IDBDatabase>   // 并发复用同一 open promise；close / versionchange 后允许重连
+   export function readAllHandHistoryRecords<T>(): Promise<T[]>      // 游标读取，每 200 条让出一个 microtask
+   export function putHandHistoryRecords<T>(hands: readonly T[]): Promise<void>
+   export function deleteHandHistoryRecord(id: string): Promise<void>
+   export function clearHandHistoryRecords(): Promise<void>
+   export function replaceHandHistoryRecords<T>(hands: readonly T[]): Promise<void>  // 同一 readwrite 事务内 clear + put，失败 abort 保留旧数据
    ```
-   - **错误处理**（v2.0 新增）：`classifyDBError(err)` 分类 IndexedDB 异常（QuotaExceededError → 配额超限 / 连接失败 → 不可用 / 其他 → 通用错误），store 持有 `dbError: string | null` 字段，错误消息通过 i18n 国际化（`handHistory.dbError.quotaExceeded` / `.unavailable` / `.generic`）
+   - **事务语义**：写操作经同一 `writeTransaction` 封装，以事务提交为成功边界；`replaceHandHistoryRecords` 原子替换全部牌局。store（`hand-history/store.ts`）只调用上述导出函数，不自行管理连接或事务。
+   - **错误处理**：`classifyDBError(err)` 分类 IndexedDB 异常（QuotaExceededError → 配额超限 / 连接失败 → 不可用 / 其他 → 通用错误），store 持有 `dbError: string | null` 字段，错误消息通过 i18n 国际化（`handHistory.dbError.quotaExceeded` / `.unavailable` / `.generic`）
 
 3. **回放引擎状态机**：
    ```
@@ -940,7 +943,7 @@ interface DailyRecommendation {
 **内部结构**：
 | 层 | 文件 | 职责 |
 |----|------|------|
-| components | JourneyHome, ProgressPage, AccuracyChart, AchievementWall, SessionLimitGuard, OnboardingGate 等 | 学习路径、仪表盘、图表、成就、门禁 |
+| components | JourneyHome, ProgressPage, AccuracyChart, AchievementWall, SessionLimitGuard, OnboardingGate 等（按 dashboard / stats / streak / achievement / gate / settings / srs / celebration / training / replay 分组，无 Dashboard.tsx） | 学习路径、仪表盘、图表、成就、门禁 |
 | hooks | useProgress | 数据查询 hook |
 | utils | statsAggregator.ts, streakCalc.ts, learningWeakness.ts, moduleWeakness.ts | 统计聚合、连击计算、近 30 天主题弱项与四训练模块弱项派生 |
 | store | store.ts | localStorage persist（跨模块状态）+ IndexedDB 训练记录 + 事件订阅 |
@@ -1008,7 +1011,7 @@ interface DailyRecommendation {
     - **跨模块镜像约束**：`eslint.config.js` 的 `ALLOWED_CROSS_IMPORTS` 中 `progress: []`（且只删不加），故 id 前缀与 theory quiz key 生成函数只能在本文件内以镜像拷贝存在，一致性由 `migrateTheoryReviewKeys.test.ts` 的「key 镜像守卫」用例锁死（该用例经 `@/i18n/contentKeyEntries` 取 theory-academy 侧单源生成结果比对）；把「理论复习项 id 前缀 + quiz key 生成」上收 shared 层以消除拷贝属待平台层评估项
 
 11. **跨模块公共入口**（2026-11 新增）：
-    - `index.ts`：模块对外聚合（再导出 `api` / `api.types` + 复习项工具 + 每日训练推荐 + 主题弱项 `getLearningWeakness` + 模块弱项 `getModuleWeakness` + 成就数据 + QuickDrill 混合工具）；`api.ts` + `api.types.ts`：读写契约（`useProgressState(selector)` 只暴露 `ProgressReadModel` 白名单字段，含运行态 `recordsLoaded`；`progressCommands` 只委托既有 action，业务规则仍由 progress 持有）；`ui.ts`：跨模块展示件（`SessionLimitGuard` / `OnboardingGate` / `TiltWarning` / `MilestoneCelebrationHost` / `ProgressPersistErrorNotice`）。
+    - `index.ts`：模块对外聚合（再导出 `api` / `api.types` + 复习项工具 + 每日训练推荐 + 主题弱项 `getLearningWeakness` + 模块弱项 `getModuleWeakness` + 成就数据 + QuickDrill 混合工具）；`api.ts` + `api.types.ts`：读写契约（`useProgressState(selector)` 只暴露 `ProgressReadModel` 白名单字段，含运行态 `recordsLoaded`；`progressCommands` 只委托既有 action，业务规则仍由 progress 持有）；`ui.ts`：壳层 / 训练页共用的展示件（`OnboardingGate` / `TiltWarning` / `MilestoneCelebrationHost` / `ProgressPersistErrorNotice` / `SettingsSlip`）；`sessionLimit.ts`：独立公共子入口（`SessionLimitGuard` / `useSessionLimitReached` / `useSessionLimitStatus`），与 `ui.ts` 分开以保证训练页按需加载、不把止损守卫拖入首屏壳层依赖图，8 个训练页消费方从 `@/features/progress/sessionLimit` 导入。
     - 内部面明确边界：`store.ts` / `store.bootstrap.ts` / `components/**` / `utils/**` / `types.ts` / `data/**` 属模块内部，跨模块禁止深引；装配例外仅 `src/main.tsx` 的 `store.bootstrap`（启动引导）与 `src/app/routes.tsx` 的页面 lazy import（`components/**` 只允许出现在 lazyPage 的 `import()` 中）。
     - 守卫 `src/guards/progressPublicApi.guard.test.ts`：复用 `@/test-utils/admissionGraph` 的去注释与路径解析（`@/` 别名 / 相对路径 / index barrel），失败信息给出 `file:line → 目标文件`；扫描面自检 + 合成用例自检判定逻辑，避免正则或路径失效后空洞通过。
 12. **保存语义与分源持久化状态**（2026-11 新增）：
@@ -1051,6 +1054,8 @@ interface DailyRecommendation {
 
 5. **状态持久化**：`progress.onboarding: OnboardingState` 记录完成状态与定位结果，通过 persist 持久化，避免重复引导。
 
+6. **设置内重看引导（2027-01）**：`TrainingSection`（设置 → 训练偏好）直接经 `useProgressStore` 取 `resetOnboarding`，新增 `SettingRow` 与确认 `Dialog`；取消不改状态，确认后 `resetOnboarding` 仅把 `onboarding` 重置为 `{ ...DEFAULT_ONBOARDING, startedAt: Date.now() }`（`completed: false`、`currentStep: 0`、定位能力与每日目标回到默认值），随即由 `OnboardingGate` 进入 `/onboarding` 重走 5 步；训练记录、ELO 段位、复习队列、学院进度、牌局复盘与个人设置不受影响。不扩充 progress 公共 `api.ts`，不改 persist 版本与 migrate；文案 `settings.onboardingReset.*`（zh/en 对称）如实说明重置范围。回归由 `TrainingSection.test.tsx` 覆盖（确认 / 取消 / 仅重置引导状态），`SettingsPage` 装配测试锁定入口可见。
+
 ### 5.7 Puzzle Trainer（扑克谜题）
 
 **模块职责**：提供 Puzzle Rush / Daily Puzzle / Theme Drill 三种谜题模式，通过限时挑战、每日题目、主题专练增强决策直觉。
@@ -1089,7 +1094,7 @@ interface DailyRecommendation {
 
 3. **Daily 模式**：基于日期种子从全题库抽取 8 题，所有人当天看到相同题目；完成状态 `dailyCompleted[dateKey] = true` 幂等持久化。
 
-4. **Theme 模式**：10 主题共 205 题（翻前 RFI 30 / 大盲防守 25 / 3Bet 策略 20 / C-Bet 持续下注 20 / 同花听牌 20 / 河牌价值下注 20 / 诈唬时机 15 / 短筹码策略 20 / ICM 基础 15 / 多人底池 20），按 4 类分组（翻前 / 翻后 / 河牌 / 锦标赛）。
+4. **Theme 模式**：10 主题共 205 题（翻前 RFI 30 / 大盲防守 24 / 3Bet 策略 21 / C-Bet 持续下注 20 / 同花听牌 20 / 河牌价值下注 20 / 诈唬时机 15 / 短筹码策略 20 / ICM 基础 15 / 多人底池 20），按 4 类分组（翻前 / 翻后 / 河牌 / 锦标赛）。
 
 5. **Puzzle 引擎**（`hooks/usePuzzleEngine.ts`）：
    - 接口：`state` / `currentQuestion` / `answer(optionId)` / `next()` / `end()` / `reset()` / `buildResult()` / `isCurrentAnswered` / `currentAnswer` / `lastBonus` / `clearBonus`
@@ -1133,7 +1138,7 @@ interface DailyRecommendation {
 
 1. **课程结构**：课程数据原存储在 `courses.ts`，现已拆分到 `data/lessons/variants/standard/` 目录（`index.ts` 聚合 + `standardLevel1.ts` ~ `standardLevel8.ts`，L4 为单一 `standardLevel4.ts`）；`data/levels/index.ts` 与 `data/courses.ts` 保留为 re-export 兼容层。每级包含多个课时（lesson）；lesson 类型包括理论课、Drill 实践课、概念课。`CourseView` 阅读阶段采用**小节锚点式微观闭环**（2026-08 P1 重构，替代原三段式 Tabs）：课程页 = 先行组织者卡（LessonIntroCard 路线图）→ 小节序列（SectionNav sticky 锚点导航 + 概念块与内嵌牌例同屏 + 顺序推进 CTA「进入下一节 / 进入实战练习 / 完成学习」）→ 综合实战（PracticeDrill）→ 课后测验（LessonQuiz）。小节由 `utils/lessonUnits.ts` 的 `deriveLessonUnits` 派生（显式 `lesson.units` 字段优先，否则按 content 的 heading 分节、examples 按语义配对 exampleId）；`location.hash`（`#uN`）支持直达小节，`handleRestart` 以 `history.replaceState` 清理 hash 残留。
 
-   **L4 说明**：原 Level 4 曾拆分为 L4A（范围与 EV 思维：翻前范围构造、EV 计算与应用）与 L4B（GTO 与博弈论：Nash 均衡、MDF、最小防御频率等）；现已合并为单一 L4 条目（`id: l4`，`standardLevel4.ts` 共 17 门核心课），原 L4A/L4B 条目不再存在。
+   **L4 说明**：原 Level 4 曾拆分为 L4A（范围与 EV 思维：翻前范围构造、EV 计算与应用）与 L4B（GTO 与博弈论：Nash 均衡、MDF、最小防御频率等）；现已合并为单一 L4 条目（`id: l4`，`standardLevel4.ts` 共 17 门课 = 13 门核心课（`l4-*`）+ 4 门 drill（`drill-l4-range-id` / `drill-l4-ev` / `drill-l4-gto` / `drill-l4b-frequency`）），原 L4A/L4B 条目不再存在。
 
 2. **基础 Drill 集合**（`components/drills/`）：
    | Drill | 题量 | 题库文件 | 覆盖维度 |
@@ -1201,7 +1206,7 @@ interface DailyRecommendation {
     - **守卫**：`src/i18n/contentI18n.test.ts` 强化为全量遍历断言——从数据模块（`ALL_VARIANT_LESSONS` / `LOCAL_LESSONS` / `BASICS_STEPS` / `GLOSSARY_TERMS` / `OPPONENT_PROFILES` / `OPPONENT_DRILL_QUESTIONS` / `ALL_VARIANT_THEORY_LEVELS`）遍历生成全部渲染消费点 key（expectedCount ≈ 12948），断言 zh/en 双语 JSON 均存在；localeParity / curriculumIntegrity / theoryIntegrity / 排序分布守卫保持绿。存在性检查**不覆盖**"文案已改而译文陈旧 / 下标错位"，对齐由 `src/i18n/contentAlignment.test.ts` 逐字镜像断言（见本节第 17 条）
 
 12. **加载分层（2026-10）**：与理论学院同构的三层懒载，禁止任一层回退为全量静态依赖——
-    - **数据**：`data/lessons/manifest/` 是由完整课程生成的目录摘要（`pnpm academy:manifest`），Home/store/成就检查/轨道/图谱/每日计划只读它（`utils/academyMeta.ts` + `utils/trackMeta.ts`）。完整课程由 `data/lessons/loaders.ts` 按「课程 → 所属 Level」动态 import（标准 L4 即 `standardLevel4.ts`；变体走各自 index；本土课走 localLessons）；`CourseView`/`LevelCertification`/`QuickDrill` 经 `useAcademyLessons` 消费。vite `manualChunks` 按摘要/单 Level/单变体拆分，摘要 import 不得拖入课程正文
+    - **数据**：`data/lessons/manifest/` 是由完整课程生成的目录摘要（`pnpm academy:manifest`），Home/store/成就检查/轨道/图谱/每日计划只读它（`utils/academyMeta.ts` + `utils/trackMeta.ts`）。完整课程由 `data/lessons/loaders.ts` 按「课程 → 所属 Level」动态 import（标准 L4 即 `standardLevel4.ts`；变体走各自 index；本土课走 localLessons）；`CourseView`/`LevelCertification`/`QuickDrill` 经 `useAcademyLessons` 消费。vite `manualChunks` 只拆有限分支（摘要 `academy-manifest`、轨道 / 基础 / 概念数据与 `puzzle-data`、`vendor-framer` / `vendor-react-dom`，完整清单见 §8.3 与 `vite.config.ts`），不逐 Level / 变体建 chunk；摘要 import 不得拖入课程正文
     - **内容语言包**：`i18n/academyCourse.ts` 按文件加载（课程页 = `levelN|变体|local` + `term/opponent/opponentDrill`；Basics = `basics`；认证 = `levelN` + 专题；速训 = 标准全级别），成功才入缓存、失败可重试、并发共享 in-flight；语言切换只补已访问文件。en 下页面经 `useAcademyCourseI18n` 等待目标文件，zh 直接渲染数据层原文
     - **意图预取**：首页课程阶梯/继续学习卡在 hover/focus 时预取目标课程所属 Level 的完整数据；点击后直接命中缓存
     - **守卫**：`data/lessons/manifest.parity.test.ts`（摘要 ↔ 完整数据）、`data/lessons/loaders.test.ts`（Level/变体映射与速训全量）、`i18n/academyCourse.test.ts`（课程 id → 文件映射、定向加载、语言切换补载）
@@ -1236,7 +1241,7 @@ interface DailyRecommendation {
 
 23. **两院共享层（2026-11）**：`shared/types/academy.ts` 统一 `AcademyQuizQuestion` / `AcademyBridgeItem` / `AcademySearchItem` / `MasterySummary`；`shared/utils/academyQuizBank.ts`（`mergeQuizBank`）、`academyQuizDraw.ts`（`drawByAttempt`）、`academySrs.ts`（`buildQuestionReviewItems`）、`academyMasteryScale.ts`（`ACADEMY_MASTERY_THRESHOLDS` / `getMasteryState`，两院阈值与三态单源）；掌握度汇总 `academyMastery.ts`（`summarizeMastery` / `resolveFirstScore`）因单消费位于 `strategy-academy/utils/`，只 re-export 旧阈值入口、不再自持阈值；`shared/components/academy/` 提供 `AcademyBridgeCard` / `AcademyMasteryCard` / `AcademySearchShell` / `AcademyBookmarksPanel`（strip / panel 两形态）/ `AcademyNotesPanel`（受控草稿 + 字数上限 + 显式保存）/ `ContentIssueReportDialog`（mailto / 剪贴板降级）/ `AcademyReadingPlane`（阅读页双栏骨架：主列 768 + xl 学习导轨，导轨内容由两院注入）。理论 S2、策略 T3/T4 与 P2 工具均以薄包装消费，shared 层只接收 items / labels / callbacks，禁止读 store、查目录、拼路由或 import feature；理论原有 ARIA/文案/视觉保持不变。
 
-24. **persist v5 → v9**（`migrateStrategyAcademyState` 纯函数，按 `fromVersion` 逐版顺序执行）：**v6** 由 `firstAttemptScores` / `lastAttemptScores` / `quizScores` / `completedLessons` 反推 `lessonAttempts`（过滤 `practice-*` 非课时键），已完成但无分数的课时补 `attempts=1`（避免重考被误判首次），已有 `lessonAttempts` 不覆盖；**v7** 注入 P2 字段默认值（`placement: null` / `checkpoints: {}` / `bookmarkedLessons: []` / `lessonNotes: {}`）；**v8** 删除 `abilityAssessment`、`firstAttemptScores` / `lastAttemptScores` 镜像与 legacy `attemptCertification`（只删字段，不动 `progress` / `certifications` / `lessonAttempts`）；**v9** 删除无消费方的 `dailyPlan` 字段。迁移为原地合并，进度 / 认证 / lessonAttempts / P2 字段全程保留；老存档零丢失，回滚只丢失新增字段。
+24. **persist v5 → v11**（`migrateStrategyAcademyState` 纯函数，按 `fromVersion` 逐版顺序执行；当前 version 数值以 `store.ts` 为准）：**v6** 由 `firstAttemptScores` / `lastAttemptScores` / `quizScores` / `completedLessons` 反推 `lessonAttempts`（过滤 `practice-*` 非课时键），已完成但无分数的课时补 `attempts=1`（避免重考被误判首次），已有 `lessonAttempts` 不覆盖；**v7** 注入 P2 字段默认值（`placement: null` / `checkpoints: {}` / `bookmarkedLessons: []` / `lessonNotes: {}`）；**v8** 删除 `abilityAssessment`、`firstAttemptScores` / `lastAttemptScores` 镜像与 legacy `attemptCertification`（只删字段，不动 `progress` / `certifications` / `lessonAttempts`）；**v9** 删除无消费方的 `dailyPlan` 字段；**v10** 标准 L4A/L4B 合并为单一 L4 条目——`placement.recommendedLevelId` 经 `normalizeLegacyRecommendedLevelId` 归一为 `l4`，`placement.creditLevels` 中的旧 `l4a` / `l4b` 按部分免修直接丢弃（不映射为 `l4`）；**v11** 清除 `placement.creditLevels` 中由带缺陷的 v9→v10 迁移落盘或异常残留的 `'l4'` 与旧 `l4a` / `l4b`（新版口径下 `creditLevels` 只包含推荐起点之前的 L1–L3，正常流程不会写入 `l4`）。v10 / v11 迁移明细与定位测评口径见第 26 条。迁移为原地合并，进度 / 认证 / lessonAttempts / P2 字段全程保留；老存档零丢失，回滚只丢失新增字段。
 
 25. **变体认证 de-scope**：本批 `getCertificationState` / `submitCertificationAttempt` 在非 standard 变体返回 `wrong-variant`；`LevelCard` / `LevelLadder` 仅在标准变体展示认证入口；PRD §5.16.8 / §5.17.3 同步声明“标准变体认证已上线、变体认证规划中”。变体认证接入时需新增 variant 维度键并提升 persist version。
 
@@ -1306,7 +1311,7 @@ interface DailyRecommendation {
     - **重测可入队**：SRS 记录写在首次完成早退之外（视图层），故首次答错与重测答错均可入队；`metadata.route` 指向所属章节页，`metadata.options` 刻意不传，使复习走自评模式而非多选
     - **本模块 persist version 未变更**：SRS 状态归 progress store 持有，理论侧只在视图层写入，不新增持久化字段
 
-11. **量化口径单源**（`utils/theoryFormulas.ts`，模块内自持）：`calculateAlpha` / `calculateMDF` / `requiredEquity` / `kellyFraction`（+ `halfKellyFraction`）/ `requiredHandsForEdge` / `riskOfRuin` / 多人三式（`multiwayAllFold` / `perDefenderRequiredDefense` / `multiwayBluffEv`）/ 演练回填四式（`outsToEquity` / `pairTierCombos` / `aggressionFactor` / `vpipPercent`）共 13 个纯函数，是正文公式段与 `standardQuantAudit.test.ts` 复算块的共同口径源（锚点断言见 `utils/theoryFormulas.test.ts`）。**不下沉 shared**：shared 层不设通用扑克数学模块（`pokerMath` 归 `pot-odds/utils/pokerMath.ts`，仅赔率模块消费），本模块公式口径自持；若策略学院（`MDFVisualizer` 等）将来复用，先评估与 pot-odds 版合并再上收。参数语义须与审计口径一致——`betSize` 指该街下注总额，跟注类门槛一律用「需补入额 ÷ 跟注后底池」，死钱（前注 / Straddle）一律计入 `potBeforeBet` 而不计入 `betSize`。**牌堆参数显式化**：`outsToEquity(outs, cardsToCome, unknownCards = [47, 46])` 的第三个参数承载未知牌数，标准主线三处调用点依赖默认值零改动，短牌传导出的常量 `SHORT_DECK_UNKNOWN_CARDS = [31, 30]`（= 36 − 2 手牌 − 3 公共牌，再减转牌）；`utils/theoryFormulas.test.ts` 用「outs 1-20 逐位等于旧硬编码式」锁死默认口径不被参数化改动，`variantQuantAudit.test.ts` 的短牌 outs 复算一律调函数而非重写分数，非法上界随牌堆下移（32 outs 在 31 张口径下即 NaN）。
+11. **量化口径单源**（`utils/theoryFormulas.ts`，模块内自持）：`calculateAlpha` / `calculateMDF` / `requiredEquity` / `kellyFraction`（+ `halfKellyFraction`）/ `requiredHandsForEdge` / `riskOfRuin` / 多人三式（`multiwayAllFold` / `perDefenderRequiredDefense` / `multiwayBluffEv`）/ 演练回填四式（`outsToEquity` / `pairTierCombos` / `aggressionFactor` / `vpipPercent`）共 14 个纯函数，是正文公式段与 `standardQuantAudit.test.ts` 复算块的共同口径源（锚点断言见 `utils/theoryFormulas.test.ts`）。**不下沉 shared**：shared 层不设通用扑克数学模块（`pokerMath` 归 `pot-odds/utils/pokerMath.ts`，仅赔率模块消费），本模块公式口径自持；若策略学院（`MDFVisualizer` 等）将来复用，先评估与 pot-odds 版合并再上收。参数语义须与审计口径一致——`betSize` 指该街下注总额，跟注类门槛一律用「需补入额 ÷ 跟注后底池」，死钱（前注 / Straddle）一律计入 `potBeforeBet` 而不计入 `betSize`。**牌堆参数显式化**：`outsToEquity(outs, cardsToCome, unknownCards = [47, 46])` 的第三个参数承载未知牌数，标准主线三处调用点依赖默认值零改动，短牌传导出的常量 `SHORT_DECK_UNKNOWN_CARDS = [31, 30]`（= 36 − 2 手牌 − 3 公共牌，再减转牌）；`utils/theoryFormulas.test.ts` 用「outs 1-20 逐位等于旧硬编码式」锁死默认口径不被参数化改动，`variantQuantAudit.test.ts` 的短牌 outs 复算一律调函数而非重写分数，非法上界随牌堆下移（32 outs 在 31 张口径下即 NaN）。
 12. **零基础先修引导**：`TheoryHome` 侧栏私有组件 `BasicsPrerequisiteCard`，仅在当前变体 `completedChapters` 为空时渲染，以 `<Link to="/academy/basics">` 对接策略学院入门向导。因 `ALLOWED_CROSS_IMPORTS` 禁止 theory→strategy 边，该卡片**不读取**对方 `basicsProgress` 完成态、不构成门禁、不新增本模块持久化字段（jsdom 冒烟见 `components/TheoryHome.basicsGuide.test.tsx`）。
 13. **章内即时计算演练**：题源 `utils/theoryCalcDrills.ts`（`CHAPTER_DRILL_SLOTS` 声明哪些章节有哪些公式槽位；`buildCalcDrill(chapterId, slotIndex, attempt)` 从离散参数网格出题、期望值一律调 `theoryFormulas` 现算、`gradeCalcDrill` 按单位容差判分），组件 `components/TheoryCalcDrill.tsx` 挂在 reading 阶段正文之后（读→算→测微闭环，不新增 phase 状态）。四条实现约束：
     - **seed 只由「章节 + 槽位 + 换题次数」决定**，不掺日期与用户——§5.26.4 的"同题同序"契约只约束每日谜题，掺日期会让回访时题面漂移
@@ -1366,6 +1371,7 @@ interface DailyRecommendation {
     - **结果反馈（2026-12）**：`CourseDoneView` / `CourseDoneSlip` / `TheoryChapterDone` 均以 shared `getMasteryState(firstScore ?? 当前分)` 显示三态标题、图标 / tone、提示与「掌握度：…」徽章（只有无首考记录才回退本次）；`attemptCount > 1` 时并列本次与首考并写明掌握度仍按首次正式成绩，重考高分不改写掌握度。**三档 CTA**：待复习（needsReview）时「重练小测 / 重新挑战小测」为主 CTA、重学为金属次级、下一课 / 下一章 outline 仍可点；通过（passing）时指名下一课 / 下一章为主 CTA、重考为金属次级；已掌握（mastered）时下一课 / 下一章为主、重考降为描边；下一课 / 下一章不存在或未解锁时通过档改由重考升为主 CTA。视觉顺序统一为 主 → 次级 → 描边。策略侧「重练小测」由 `CourseView.handleRetryQuiz` 接线（清空本轮成绩 / 错题 / 回执并进入 quiz 阶段），未接线时回退为「重学本课」主 CTA，不渲染重练按钮；结果纸条 `CourseDoneSlip.onRetryQuiz` 缺省同样不渲染。反馈只读，不改完成 / 解锁 / ELO / SRS / persist，也不能因完成态显示已掌握。Drill 不调用 `getMasteryState`、不显示掌握度徽章，标题为「训练完成！」。
     - **完成回执只在一处**：`LessonQuiz` 只负责答题并一次性调用 `onComplete`（`completionSentRef` + `if (finished) return null`），答完直接交父层 `CourseDoneView` / `CourseDoneSlip`；删除 `score >= 70` 的第二结果屏、本地 `handleRetry` 与其图标 / 文案，避免与首次成绩掌握度口径冲突。`CourseView` 的完成分支为互斥三元 `doneSlipOpen ? <CourseDoneSlip open .../> : <CourseDoneView .../>`：纸条打开时完成页不在 DOM 中，全页只有一份回执与一份动作组；返回按钮统一 `ArrowLeft` 返回图标与 `min-h-11`（不用 `py-2.5` 小动作）；返回跳转经 `stateForBackTarget(back)` 携带合法 `courseFrom`，轨道跳转携带 `academyMapFrom()`。掌握度通过档提示写明「达到 {{passing}} 分通过线、未到 {{mastered}} 分掌握线；重考只作练习，掌握度仍按首次成绩」；理论掌握卡分母标签为 `academy.mastery.totalCoreChapters`（核心章）、弱项 CTA 为 `academy.mastery.weakestCtaChapter`；`resume.allLessonsDoneEyebrow` 与完成态同义（所有课程已学完），不再写「已掌握」。
     - **本轮错题复盘（2026-12）**：两院完成态共用 shared 纯展示组件 `AcademyMistakeReview`（`labels` / `resolveQuestion` 均由消费者注入，不读 i18n / store）：策略 `CourseMistakeReview` 注入 `academy.courseView.mistakeReview*` 与 `resolveQuizQuestion`，理论 `TheoryMistakeReview` 注入 `theory.chapterView.mistakeReview*` 与 `resolveTheoryQuizQuestion`。按 `wrongQuestionIds` 顺序去重、Map 匹配本轮题库并跳过未知 id，经各自 resolver 还原本轮语言的题干、正确选项与解析；`AcademyPeek` 默认折叠，展开用 `AcademyQuizExplanation tone="neutral"` 显示正确答案与解析；无有效错题返回 null。`CourseView` 只在测验完成时保存 `LessonQuizResult.wrongQuestionIds` 并传给 `CourseDoneView` / `CourseDoneSlip`，重学 / Drill 完成 / 新测验清空；两个策略结果面仅 `!isDrill` 且有题时渲染，`CourseDoneSlip` 将其与重考说明同放在 `ResultSlip.detail` 滚动区。理论 `TheoryChapterView` 仅完成时保存本轮 id（并入本地 result state），重考、返回阅读与切换章节时 `setResult(null)` 清空，`TheoryChapterDone` 仅在 result 存在且有 id 时按 `chapter.quiz` 渲染 `TheoryMistakeReview`。不改掌握度 / 完成 / 解锁 / ELO / SRS / persist。回归由 `CourseMistakeReview.test.tsx`、`CourseView.mistakeReview.test.tsx`、两个结果面 mastery 测试、`TheoryMistakeReview.test.tsx`、`TheoryChapterDone.test.tsx` 与 `TheoryChapterView.srs.test.tsx` 锁定顺序 / 去重 / 双语 / 折叠、全对 / Drill / 无效 id 不显示、重学与重考清空并更新当轮错题。
+    - **课后迁移速训入口（2027-01）**：课程 → 训练的唯一桥接，不替代主 CTA。策略 `CourseView` 向 `CourseDoneView` 注入 `onTransferPractice`（`transferPracticeRoute(lesson.id)`，`CourseDoneSlip` 未接线）；完成页 `CourseDoneView` 仅在 `!isDrill`、`lessonId` 存在、回调存在且掌握度三态为 `passing` / `mastered` 时，在主按钮组之后另起一行渲染 `Button variant="quiet"`（`min-h-11 max-w-full whitespace-normal`，文案 `academy.courseView.transferPractice`）；`needsReview`、Drill 与未接线不渲染。理论 `TheoryChapterView` 向 `TheoryChapterDone` 注入 `onTransferPractice`（固定混合速训）；`TheoryChapterDone` 仅在 `result` 存在、回调存在且 `passing` / `mastered` 时，在主导航面板之后、检查点入口之前渲染同样规格的 quiet 按钮。模式单源为 `strategy-academy/utils/transferPractice.ts`：`transferPracticeMode(lessonId)` 取 `getLessonMeta(lessonId).eloDimension`，`'preflop'` → `'range'`，其余 → `'mixed'`；`transferPracticeRoute(lessonId)` 生成 `/quick?quick=true&mode=<mode>`，由 QuickDrill 承接 5 题速训（`isQuickMode` 判 `quick !== 'false'`，`mode` 接受 `range` / `odds` / `mixed`）。不读 store、不改完成态 / 掌握度 / 解锁 / SRS / persist。回归：`transferPractice.test.ts`、`CourseDoneView.mastery.test.tsx`、`CourseView.transferPractice.test.tsx`、`TheoryChapterDone.test.tsx`、`TheoryChapterView.transferPractice.test.tsx` 锁定非 Drill 且通过 / 已掌握才显示、翻前 → range 其余 → mixed、待复习不显示、点击导航到 `/quick?quick=true&mode=…`。
 21. **新增守卫与持久化边界**：
     - `src/guards/sixMaxBenchmarkGuard.test.ts`：6-max 基准跨模块单源（见第 18 条）
     - 模块内 `theoryTitleKeys` 守卫：每个标准章节在 zh/en `theory.json` 均有非空 `chapterTitle` / `chapterSubtitle`，且 zh 与数据层 `title` / `subtitle` 逐字一致——`staticKeyGuard` 只覆盖静态字面量，动态拼接的目录 key 由它兜底
@@ -1379,7 +1385,7 @@ interface DailyRecommendation {
     - **定位测评**：`data/placementQuestions.ts`（16 题）+ `utils/placement.ts`；分档 0–5/6–10/11–13/14–16 → T1/T2/T4/T6；`placement.creditLevels` 为推荐起点之前的 Level 并集，只放宽解锁、不写 completedChapters；解锁唯一入口 `isLevelUnlockedByCompleted(levelId, completed, creditLevels)`
     - **Level checkpoint**：`utils/checkpoint.ts` 从该级核心章抽 12 题并标注来源章/维度；仅 `isLevelFullyCompleted` 可进；`recordCheckpointAttempt` 持久化 score/questionIds；首轮按题更新 ELO，重考不更新；错题按来源章进 SRS；不解锁、不发证
     - **跨模块数据源**：`shared/types/theoryDataSource.ts` + `shared/stores/theoryDataSourceRegistry.ts`；`theory-academy/store.bootstrap.ts` 注册 `findNextChapter` / `getRecommendedChapter` / `subscribe`。理论 store 的完成态是权威，调用方传入列表仅作补充（progress 传的是策略课时 id）；progress 每日计划消费 registry，不 import theory
-    - **学习工具与内容运营**：`data/glossary.ts`（57 词）、`data/bibliography.ts`（10 本）、`data/contentOps.ts`（44 章 lastReviewed）；术语/书目的文案在 `locales/<lng>/theory-content/glossary.json`，由 `i18n/theoryContent.ts` 的 `loadTheoryContentBundle('glossary')` 显式加载（`useTheoryContentBundle` hook），路由与首页工具弹层都等待就绪后再渲染；`TheorySearch` 目录+术语+书目同步检索，正文按需 `loadTheoryLevelsForVariant(activeVariant)` 并缓存（目录与全文均跟随理论 store 当前变体）
+    - **学习工具与内容运营**：`data/glossary.ts`（57 词）、`data/bibliography.ts`（10 本）、`data/contentOps.ts`（81 条章节 lastReviewed，以该文件实际条目为准）；术语/书目的文案在 `locales/<lng>/theory-content/glossary.json`，由 `i18n/theoryContent.ts` 的 `loadTheoryContentBundle('glossary')` 显式加载（`useTheoryContentBundle` hook），路由与首页工具弹层都等待就绪后再渲染；`TheorySearch` 目录+术语+书目同步检索，正文按需 `loadTheoryLevelsForVariant(activeVariant)` 并缓存（目录与全文均跟随理论 store 当前变体）
     - **富内容块**：`TheorySection.data` 增 table / range-matrix / decision-tree；数据放 `data/levels/variants/standard/blocks/t*.ts`，由 `applyContentBlocks` 追加到正文尾部（不改既有索引）；结构化数据只放语言中立 token/数字，说明文字走既有 content key
     - **每日计划**：progress `dailyTrainingPlan.ts` 的 `theory-review`（到期理论 SRS → `/?review=theory`）、通用 `review`（`/?review=generic`）与 `theory-chapter`（registry 下一章）；通用 review 卡排除 theory 项，5 槽上限与 late registration 订阅由 `useTheoryPlanRevision` 处理；`academy-lesson` 下一课由 shared `resolveNextLessonId` 经学院数据源快照求解。
     - **路由**：新增 `/theory/placement`、`/theory/checkpoint/:levelId`、`/theory/glossary`、`/theory/search`、`/theory/bibliography`，均 lazy + LazyWrapper，复用 `/theory` i18n 分组
@@ -1514,7 +1520,8 @@ interface DailyRecommendation {
 
 - 常量 `POSITION_UNLOCK_THRESHOLDS: Partial<Record<Position, number>>` 定义于 `range-trainer/constants.ts`
 - 阈值表：UTG=0 / HJ=800 / CO=1000 / BTN=1200 / SB=1500 / BB=1800
-- 工具函数 `isPositionUnlocked(position, preflopElo): boolean`：
+- 工具函数 `isPositionUnlocked(position, preflopElo, playerCount?): boolean`：
+  - `playerCount` 已配置且 ≤2（极简人数桌）时直接返回 true，绕过位置渐进解锁
   - 未配置阈值的位置（如 MP/UTG1）默认解锁（返回 true）
   - 已配置阈值的位置：`preflopElo >= threshold` 时解锁
 - 调用方：`RangeSelector` 组件渲染时过滤锁定位置，悬停提示解锁所需 ELO
@@ -1525,7 +1532,11 @@ interface DailyRecommendation {
 面向开发与演示的全局门禁旁路，激活后一次性解除所有功能锁。
 
 - 独立 store `shared/stores/debugMode.ts`（persist name=`poker-debug-mode`，version 1，不并入 progress store 以免连带 persist 形状/版本变更）：`unlockAll` 状态 + `activateWithCode(code)` + `deactivate()`；激活码常量 `DEBUG_UNLOCK_CODE` 以该文件为唯一事实源（本文档不维护数值副本）；导出非响应式 `isDebugUnlockActive()` 供 store 方法/纯逻辑短路，组件内响应式门禁改用 `useDebugModeStore((s) => s.unlockAll)`
-- 解锁点短路（激活后全部放行，共 9 处）：strategy-academy store 的 `isLevelUnlocked`/`isLevelEntryUnlocked`（`isDebugUnlockActive()`）、strategy-academy `ConceptGraph` 本土课节点解锁（`isLocalLessonUnlocked`，`isDebugUnlockActive()`）、`CourseView` 本土课与课程级门禁、strategy-academy `LearningTracksView` 轨道前置、range-trainer `RangeSelector` 位置解锁、range-trainer `QuizConfig` 位置解锁、progress `SessionLimitGuard`（`useSessionLimitReached`）每日题量上限、theory-academy store 的 `isTheoryLevelUnlocked`（`isDebugUnlockActive()`）、theory-academy `TheoryChapterView` 章节 URL 直达门禁（未标注 `isDebugUnlockActive()` 者均走组件响应式 `useDebugModeStore((s) => s.unlockAll)`）
+- 解锁点短路按语义层接入（不维护数量快照，实际调用点以代码 grep `isDebugUnlockActive` / `useDebugModeStore` 为准）：
+  - **存储读写 / 纯逻辑判定**（`isDebugUnlockActive()`）：strategy-academy store 的 `isLevelUnlocked` / `isLevelEntryUnlocked`、strategy-academy `store.bootstrap` 的 `findNextLesson`（快照 `debugUnlocked`）、theory-academy store 的 `isTheoryLevelUnlocked`、progress `dailyTrainingPlan` 的 `findNextLesson`（每日计划下一步课程）
+  - **解锁判定 / UI 门禁**（组件响应式 `useDebugModeStore((s) => s.unlockAll)`）：strategy-academy `ConceptGraph`（本土课节点）、`CourseHub`（课程枢纽任务与阶段可访问性）、`CourseLockedView`（锁定页门禁）、`LearningTracksView`（轨道前置）、`hooks/useLessonAccess`（可访问课时集合）、`store.bootstrap` 经 `isDebugUnlockActive()` 注入；theory-academy `TheoryChapterView`（章节 URL 直达）、`TheoryLearningPaths`（学习路径）、`hooks/useAcademyLessonAccess`（可访问课时集合）；range-trainer `RangeSelector` / `QuizConfig`（位置渐进解锁）；progress `SessionLimitGuard`（`useSessionLimitReached` 每日题量上限）
+  - **开关 UI**（非门禁点）：`progress/components/settings/sections/DeveloperSection` 仅调 `activateWithCode` / `deactivate`
+  - 课程区 `CourseView` 已不直接引用 `debugMode`（其课程级门禁经 `CourseLockedView` / `CourseHub` / `hooks/useLessonAccess` 等接入调试旁路）；onboarding 不纳入解锁范围（见 §5.9）
 - UI 入口：`SettingsPage`「开发者选项」分区（数字输入框 + 激活/关闭）
 - 范围边界：onboarding 不纳入（未完成引导无法进入设置页，纳入无意义）；成就与统计数据不受影响
 
@@ -1554,14 +1565,14 @@ interface DailyRecommendation {
 **ELO 能力分级（五维评分 / 六段位 / 动态 K 因子）**
 
 类型定义（`shared/types/elo.ts`）：
-- `EloRating`：`overall` / `preflop` / `postflop` / `math` / `handReading` / `mental` / `kFactor` / `gamesPlayed` / `lastUpdated`
+- `EloRating`：`overall` / `preflop` / `postflop` / `math` / `handReading` / `mental` / `kFactor` / `gamesPlayed` / `lastUpdated` / 可选 `variant?`（P2 新增：所属变体标识，用于多变体 ELO 分离）
 - `RANKS` 六段位：新手 🌱 (0-500) / 入门 🎯 (500-800) / 进阶 ♠️ (800-1200) / 中级 ♥️ (1200-1600) / 高级 ♦️ (1600-2000) / 专家 ♣️ (2000-3000)
 - `DEFAULT_ELO`：起始 500 分 / kFactor 32 / gamesPlayed 0
 
 核心算法（`features/progress/utils/elo.ts`，跨模块状态中枢持有）：
 - `calculateEloChange(currentRating, isCorrect, difficulty, kFactor)` — 简化 ELO 公式：`E = 1/(1+10^((diff*800-rating+400)/400))`，`delta = K*(S-E)`
 - `getDynamicKFactor(gamesPlayed, overall)` — 动态 K 因子：新手 48 / 默认 32 / 高分 24
-- `abilityToElo(ability)` — 0-100 → 300-1500 映射（用于 strategy-academy 迁移）
+- `abilityToElo(ability)` — 0-100 → 300-1500 线性映射（`progress/utils/elo.ts`；用于 onboarding 定位能力播种与 strategy-academy 能力评估到 ELO 维度的换算）
 - `applyEloChange(current, dimension, isCorrect, difficulty)` — 钳制 + 重算 overall / kFactor / gamesPlayed
 
 Progress Store Actions（从 PRD 5.13 迁入）：
@@ -1826,35 +1837,26 @@ function LazyWrapper({ children }: { children: React.ReactNode }) {
 
 ### 8.1 Web Worker（GTO 计算卸载）
 
-`gtoWorker.ts` 在独立线程中运行，避免策略查找和 EV 计算阻塞 UI。Worker 内复制了 `calculateGrade` 五级评级阈值（`GRADE_BEST=0` / `GRADE_CORRECT=0.5` / `GRADE_INACCURACY=2` / `GRADE_WRONG=5`，与 `shared/types/decisionFeedback.ts` 一致），通过 `estimateEvLoss(diff, handStrength)` 确定性函数计算 EV 损失（无 `Math.random()`），替代原四级评级（optimal/minor_mistake/mistake/blunder）的伪造 EV 损失。当前唯一消费方为 hand-history 的 `utils/gtoDeviation.ts`（模块级单例 Worker + 消息 id 映射 + 10 秒超时降级 fallback）；原 `useGTOWorker.ts` hook 封装（健康检查 / 一次性重建）为零调用方死代码，已于 2026-07-31 专批 A 删除。
+`gtoWorker.ts` 在独立线程中运行，避免策略查找和 EV 计算阻塞 UI。Worker **不复制**评级阈值：文件开头直接 `import { calculateGrade } from '@/shared/types/decisionFeedback'`，五级阈值唯一源为 `shared/types/decisionFeedback.ts` 的 `GRADE_THRESHOLDS`（本文档不复制数值，见 §4.2），阈值调整只改该文件即对 Worker 生效，不存在第二份等级常量。`gradeDecision` 通过确定性启发式 `estimateEvLoss(diff, handStrength)` 计算 EV 损失（无 `Math.random()`）再调用 `calculateGrade(evLoss)`，替代原四级评级（optimal/minor_mistake/mistake/blunder）的伪造 EV 损失。当前唯一消费方为 hand-history 的 `utils/gtoDeviation.ts`（模块级单例 Worker + 消息 id 映射 + 10 秒超时降级 fallback）；原 `useGTOWorker.ts` hook 封装（健康检查 / 一次性重建）为零调用方死代码，已于 2026-07-31 专批 A 删除。
+
+**消息契约**（以 `gtoWorker.ts` 与 `utils/gtoDeviation.ts` 为准）：
 
 ```typescript
-// 主线程（gtoDeviation.ts）通过消息协议发送请求
-worker.postMessage({ type: 'batchAnalyze', payload, id });
-
-// Worker 接收并响应
-self.onmessage = (e) => {
-  switch (type) {
-    case 'lookupStrategy': result = lookupStrategy(payload); break;
-    case 'calculateEV': result = calculateEV(payload); break;
-  }
-  self.postMessage({ type, result, id });
-};
+// 主线程：请求统一为 { type, payload, id }
+worker.postMessage({ type: 'batchAnalyze', payload: batch, id });
+// Worker：按 type 分派后统一回传 { type, result, id }
+case 'lookupStrategy': result = lookupStrategy(payload as StrategyPayload); break;
+case 'calculateEV':   result = calculateEV(payload as EVPayload); break;
+case 'batchAnalyze':  result = batchAnalyze(payload as BatchAnalyzeHand[]); break;
+_self.postMessage({ type, result, id });
 ```
 
-- 带 10 秒超时保护
-- Worker 不可用（构造抛错）时自动降级到主线程 fallback
+- 带 10 秒超时保护；Worker 不可用（构造抛错 / 崩溃 / 超时 / 未回传）时自动降级到主线程 `fallbackAnalyze`，整批标记 `available: false`
 
-**`batchAnalyze`消息类型**（v2.1 新增）：
+**`batchAnalyze` 消息类型**（v2.1 新增）：
 
-除 `lookupStrategy`和 `calculateEV`外，Worker还支持 `batchAnalyze`消息类型，用于批量分析多个手牌策略：
-```typescript
-// 主线程（gtoDeviation.ts）发送批量分析请求
-worker.postMessage({ type: 'batchAnalyze', payload: { hands }, id });
-// Worker 返回批量结果
-{ type: 'batchAnalyze', result: BatchAnalyzeResult[] }
-```
-- 输入参数：`payload.hands: BatchAnalyzeHand[]`（每项含 id/hand/position/board?/action/street/handStrength?）；输出结果为 `BatchAnalyzeResult[]`（每项含 id/gtoAction/evLoss/grade）
+- 请求 `payload` **直接是 `BatchAnalyzeHand[]` 数组**（不包 `{ hands }`）；调用方 `gtoDeviation.ts` 为 `sendToWorker<WorkerAnalyzeResult[]>('batchAnalyze', batch)`。每项含 id / hand / position / board? / action / street / handStrength?
+- 响应 `result` 为 `BatchAnalyzeResult[]`：每项 `{ id, gtoAction, evLoss, grade, available: boolean }`（worker 成功估算时 `available: true`）；消费方 `WorkerAnalyzeResult` 将 `available` 视为可选，只有明确 `available === true` 才采纳结论，缺失 / false 按不可用处理（`DEVIATION_UNAVAILABLE` 哨兵，禁止补成 best 或计入评级统计）；全不可用结果不写入缓存以便 Worker 恢复后重试
 - 适用场景：手牌复盘模块的偏差检测（`hand-history/utils/gtoDeviation.ts`）一次性分析多决策点
 
 ### 8.2 React.memo + Zustand selector 精确订阅
@@ -1873,18 +1875,11 @@ Zustand v5 内置 selector 机制，仅当选中字段变化时触发组件重�
 
 **`manualChunks` 分包策略**（v2.1 新增）：
 
-`vite.config.ts` 配置 `rollupOptions.output.manualChunks`（函数形式），对大型数据文件与 vendor 库独立分包，避免单个 chunk 体积过大：
+分包规则以 `vite.config.ts` 的 `rollupOptions.output.manualChunks` 为唯一事实源；当前（2027-01 复核）为 7 个分支，按「摘要 → 数据 → vendor」顺序匹配：
 
 ```typescript
 manualChunks(id) {
   if (id.includes('/strategy-academy/data/lessons/manifest/')) return 'academy-manifest';
-  if (id.includes('/strategy-academy/data/lessons/variants/short-deck/')) return 'academy-lessons-short-deck';
-  if (id.includes('/strategy-academy/data/lessons/variants/heads-up/')) return 'academy-lessons-heads-up';
-  if (id.includes('/strategy-academy/data/lessons/variants/standard/')) {
-    const level = /standardLevel([1-8])([ab])?/i.exec(id);
-    return level ? `academy-lesson-l${level[1]}${(level[2] ?? '').toLowerCase()}` : 'academy-lessons-standard-index';
-  }
-  if (id.includes('/strategy-academy/data/localLessons/')) return 'academy-lessons-local';
   if (id.includes('/strategy-academy/data/learningTracks') || id.includes('/strategy-academy/data/localTrack')) return 'academy-tracks-data';
   if (id.includes('/strategy-academy/data/basicsContent')) return 'academy-basics-data';
   if (id.includes('/strategy-academy/data/conceptNodes')) return 'academy-concepts-data';
@@ -1894,9 +1889,11 @@ manualChunks(id) {
 }
 ```
 
-- 图表库交由 Rolldown 自动拆分，只出现在使用图表的路由 chunk；`check-bundle-size.mjs` 断言首屏静态图不得包含 recharts
-- 禁止为 `strategy-academy/data/` 建泛化 `strategy-academy-data` chunk：动态 import 预载 helper / mapDeps 会被并入该 chunk，启动层经 `academyCourse` 连带整条学院摘要链；只按 manifest / 单 Level / 单变体 / local / tracks 等明确边界拆分
-- 课程与题库大数据按 Level/变体独立 chunk，按需加载；具体体积以 `pnpm size:check` 与构建产物为唯一事实源
+- `academy-manifest` 承载课程摘要（启动 / 首页只读摘要）；课程正文由 `data/lessons/loaders.ts` 按「课程 → 所属 Level」动态 import，**不设**逐 Level / 逐变体 / local 的手动课程 chunk（摘要与正文分离靠动态 import 边界与上述泛化 chunk 禁令保证）
+- 禁止为 `strategy-academy/data/` 建泛化 `strategy-academy-data` chunk：Vite 的动态 import 预载 helper / mapDeps 会被 Rolldown 并入该 chunk，启动层 import `academyCourse` 时会连带整条学院摘要链；剩余 data 模块交由自动归置
+- 禁止为 recharts 建手动 chunk：其依赖 clsx / use-sync-external-store 被 cn() 与 react-i18next 共享，手动 chunk 会把共享依赖并入图表库，导致整个 recharts 被首屏静态图引用；交由 Rolldown 自动拆分，图表库只出现在使用图表的路由 chunk；`check-bundle-size.mjs` 断言首屏静态图不得包含 recharts
+- `isPackage(id, name)` 只匹配最后一个 `/node_modules/` 之后的真实包名（防止同名子路径误判）
+- 具体体积以 `pnpm size:check` 与构建产物为唯一事实源
 
 ### 8.4 IndexedDB 大容量存储
 
@@ -1944,7 +1941,7 @@ manualChunks(id) {
 | `poker-training-records` | 1 | `records` | `id` | TrainingRecord；progress store 内存镜像 + pending 重试 |
 | `hand-history-db` | 1 | `hands` | `id` | 完整 HandHistory 对象与批注 |
 
-records 操作以事务提交为成功边界，`addIfAbsent` 在同一 readwrite 事务内判重与插入；删除/清空先取消在途与 pending 写入并补偿删除，防止旧任务复活。hand-history 操作封装为 `dbGetAll` / `dbPut` / `dbDelete` / `dbClear`，由 `getDB()` 单例缓存连接，并提供 `classifyDBError` 与 `dbError` 状态。
+records 操作以事务提交为成功边界，`addIfAbsent` 在同一 readwrite 事务内判重与插入；删除/清空先取消在途与 pending 写入并补偿删除，防止旧任务复活。hand-history 的 IndexedDB 适配单源在 `src/shared/stores/handHistoryDatabase.ts`，导出 `HAND_HISTORY_DB` / `openHandHistoryDatabase` / `readAllHandHistoryRecords` / `putHandHistoryRecords` / `deleteHandHistoryRecord` / `clearHandHistoryRecords` / `replaceHandHistoryRecords`（同事务 clear + put 原子替换）；`openHandHistoryDatabase` 以缓存的 open promise 复用单例连接，close / versionchange 后允许重连；store 侧另提供 `classifyDBError` 与 `dbError` 状态。
 
 ### 9.3 Zustand persist 中间件配置
 
@@ -2048,6 +2045,8 @@ persist(
 | strategy-academy v6 → v7 | P2 字段：注入 `placement: null` / `checkpoints: {}` / `bookmarkedLessons: []` / `lessonNotes: {}`（保留 lessonAttempts 与认证） |
 | strategy-academy v7 → v8 | 技术债清理：删除 `abilityAssessment`、`firstAttemptScores` / `lastAttemptScores` 镜像与 legacy `attemptCertification`；progress / certifications / lessonAttempts / P2 字段原样保留 |
 | strategy-academy v8 → v9 | 删除无消费方的 `dailyPlan` 字段；其余状态原样保留 |
+| strategy-academy v9 → v10 | 标准 L4A/L4B 合并为单一 L4：`placement.recommendedLevelId` 经 `normalizeLegacyRecommendedLevelId` 归一为 `l4`；`placement.creditLevels` 中的旧 `l4a` / `l4b` 按部分免修直接丢弃（不映射为 `l4`，避免扩大为整级 L4 免修） |
+| strategy-academy v10 → v11 | 修复带缺陷的 v9→v10 迁移：清除 `placement.creditLevels` 中由旧 `l4a` / `l4b` 误归一或异常残留产生的 `'l4'`（及旧 `l4a` / `l4b`），使已落盘存档恢复为仅 L1–L3 免修 |
 | theory-academy v0 → v1 | 首版兜底：防御性合并 progress 默认值（新 store，无存量迁移负担） |
 | theory-academy v1 → v2 | 注入 `flaggedQuestions` 等缺失进度字段 |
 | theory-academy v2 → v3 | 注入 `activeVariant` / `variantMetadata` 变体上下文 |
@@ -2182,21 +2181,17 @@ pnpm build    # content:check && tsc -b && vite build
 
 现有可独立演进的技术边界仅包括：替换预计算 GTO 数据、增加本地训练模块、调整 IndexedDB/localStorage 结构；变化仍需遵守模块隔离、persist 迁移与发布门禁。
 
-### 13.3 插件化训练模式设计
+### 13.3 训练模块接入契约
 
-训练模块遵循统一接口：
+仓库**不存在**统一的 `TrainingModule` 类接口（无 startSession / submitAnswer / getResult 抽象）；各训练模块（range-trainer / pot-odds / gto-simulator / puzzle-trainer 等）自持 store、hooks 与页面 UI，跨模块只通过**数据类型契约 + progress 公共命令**接入：
 
-```typescript
-interface TrainingModule {
-  moduleId: string;
-  startSession: (config: unknown) => void;
-  submitAnswer: (answer: unknown) => void;
-  getResult: () => TrainingResult;
-}
-```
+- **结果契约**（`src/shared/types/common.ts`）：`TrainingResult` —— `sessionId` / `module` / `totalQuestions` / `correctAnswers` / `accuracy` / `averageTime` / `timestamp` / `details: QuestionResult[]` / 可选 `lastQuestionCorrect`；`QuestionResult` 含 `question` / `isCorrect` / `timeTaken` / `userAnswer` / `correctAnswer` 及可选 `topic` / `relatedLessonId` / `errorKind`
+- **记录契约**（`src/shared/types/training.ts`）：`TrainingRecord` —— `id` / `module`（`'range-trainer' | 'pot-odds' | 'gto-simulator' | 'strategy-academy' | 'puzzle-trainer' | 'hand-history' | 'theory-academy'`）/ `mode` / `result: TrainingResult` / 可选 `learningAction: LearningActionKind`（training / puzzle / quick-drill / course-first / course-practice / theory-first / theory-practice / checkpoint-first / review / onboarding-drill）/ `createdAt`
+- **模块弱项维度**（`progress/utils/moduleWeakness.ts`）：`TRAINING_MODULE_IDS = ['range-trainer', 'pot-odds', 'gto-simulator', 'puzzle-trainer']`，`TrainingModuleId` 为该元组的联合类型；弱项统计窗口 30 天、至少 10 题（常量以该文件为准）
+- **统一写入入口**（`features/progress/utils/completeLearning.ts`，经 `progressCommands` 暴露）：逐题调用 `progressCommands.recordLearningAnswer`，训练/测验结束调用 `progressCommands.completeLearning({ action, record })`；records / ELO / SRS / Emotion / Streak 副作用由 `learningSemantics.ts` 语义表统一编排，模块禁止直接 emit `trainingEvents` 或调用各系统写命令（见 §16「跨模块复用契约」）
 
 新增训练模块只需：
-1. 实现上述接口
+1. 按上述 `TrainingRecord` / `TrainingResult` 组装结果（不自建平行结果类型）
 2. 逐题调用 `progressCommands.recordLearningAnswer`，结束时调用 `progressCommands.completeLearning({ action, record })`
 3. 在 `LearningActionKind` / `learningSemantics.ts` 登记副作用语义，并在 progress 统计聚合中识别新 `module` 标识
 
@@ -2213,14 +2208,17 @@ interface TrainingModule {
 1. `@import "tailwindcss"` — Tailwind v4 入口（globals.css）
 2. `tokens.css` — 暗色默认的全局 CSS 变量定义（`:root`）
 3. `base.css` — 基础层（body / scrollbar / selection / focus / reduced-motion）
-4. `components-*.css` — 组件类分片（core / academy / settings / progress / help / education，顺序即级联顺序）
+4. `components-core.css` → `components-room.css` → `components-academy.css` → `components-settings.css` → `components-progress.css` — 组件类分片（该顺序即级联顺序，禁止调换；`components-core.css` 含 `.grade-*` 五级反馈样式）
 5. `light-theme.css` — 浅色「白天牌室」原语覆盖（不写组件级 surface 补丁）
 6. `responsive.css` / `fonts.css` — 全局移动端覆盖与自托管字体
-7. `@theme inline` — Tailwind v4 主题 token 映射（保留在入口）
+7. `components-help.css` → `components-education.css` — 帮助 / 教育内容分片（排在 light-theme / responsive / fonts 之后）
+8. `@theme inline` — Tailwind v4 主题 token 映射（保留在入口）
+
+实际 `@import` 顺序以 `src/styles/globals.css` 为唯一事实源；`globals.css` 只允许 `@import` + `@theme`，组件规则一律写入对应分片（`readCssSources` 按该入口顺序拼接扫描）。
 
 变量命名规范：`--{类别}-{修饰符}`
 
-**双主题语义层（v1.9.0）**：暗色为默认；light 主题只覆盖 `--felt-*` / `--walnut-*` / `--ivory-*` / `--brass-*` / `--poker-*` 原语，并新增 `--room-page` / `--room-surface` / `--room-surface-raised` / `--room-line` / `--room-ink*` / `--room-accent-text` / `--room-hairline`、`--hero-surface-gradient`、`--question-card-gradient`。组件读 semantic 层；绿呢牌桌、牌背、场景卡、HandReplayer 桌面与分享卡属物理物件，保持深色。黄铜 alpha 统一 `color-mix(in srgb, var(--brass) …)`，light 组件补丁 16 条白名单，由 `lightThemeSurfaceGuard.test.ts` 守卫。
+**双主题语义层（v1.9.0）**：暗色为默认；light 主题只覆盖 `--felt-*` / `--walnut-*` / `--ivory-*` / `--brass-*` / `--poker-*` 原语，并新增 `--room-page` / `--room-surface` / `--room-surface-raised` / `--room-line` / `--room-ink*` / `--room-accent-text` / `--room-hairline`、`--hero-surface-gradient`、`--question-card-gradient`。组件读 semantic 层；绿呢牌桌、牌背、场景卡、HandReplayer 桌面与分享卡属物理物件，保持深色。黄铜 alpha 统一 `color-mix(in srgb, var(--brass) …)`，light 组件级补丁白名单仅保留 3 条（`.felt-ambient` / `body::after` / `body::before`，只减不增），由 `lightThemeSurfaceGuard.test.ts` 守卫。
 
 | 类别 | 变量 | 色值 | 用途 |
 |------|------|------|------|
@@ -2236,10 +2234,10 @@ interface TrainingModule {
 | Brass（黄铜金） | --brass | #c9a25e | 唯一强调色 |
 | | --brass-bright | #e8c97e | 亮金（hover/active） |
 | | --brass-deep | #a07d3d | 暗金（pressed） |
-| 语义色 | --success / --success-bg | #7fb883 / rgba(127,184,131,0.12) | 正确反馈、盈利 |
-| | --danger / --danger-bg | #c25a4c / rgba(194,90,76,0.12) | 错误反馈、亏损 |
-| | --warning / --warning-bg | #c9a25e / rgba(201,162,94,0.14) | 警告提示 |
-| | --info / --info-bg | #8ba59b / rgba(139,165,155,0.12) | 信息提示 |
+| 语义色 | --success / --success-bg | var(--poker-success) / var(--poker-success-bg)（#7fb883 / rgba(127,184,131,0.12)） | 正确反馈、盈利 |
+| | --danger / --danger-bg | var(--poker-danger) / var(--poker-danger-bg)（#c25a4c / rgba(194,90,76,0.12)） | 错误反馈、亏损 |
+| | --warning / --warning-bg | var(--poker-warning) / var(--poker-warning-bg)（#c9a25e / `color-mix(in srgb, var(--brass) 14%, transparent)`） | 警告提示 |
+| | --info / --info-bg | var(--poker-info) / var(--poker-info-bg)（#8ba59b / rgba(139,165,155,0.12)） | 信息提示 |
 | 装饰/徽章（v1.3.2） | --poker-gold | #d4a84b | 金牌成就徽章 |
 | | --poker-bronze | #cd7f32 | 铜牌徽章（银=--ivory-dim、钻=--poker-frost） |
 | | --poker-indigo / --poker-indigo-bright | #4a5a7a / #8ea4c4 | 石板靛（策略/进阶标签底 / 暗底文字亮阶） |
@@ -2253,7 +2251,7 @@ Token 别名（保持组件兼容）：
 - `--surface-hover: var(--felt-raised)` — 悬停表面
 - `--primary: var(--brass)` — 主色
 - `--primary-hover: var(--brass-bright)` — 主色 hover
-- `--primary-foreground: #1a1612` — 主色按钮上的文字
+- `--primary-foreground: #1a1612`（及别名 `--primary-fg`）— 黄铜填充按钮 / 按钮内文字（tokens.css 直写值）；注意与 Tailwind/shadcn 映射 `--color-primary-foreground: var(--stable-ink)`（#2a2113，黄铜 / 象牙物理表面上的深墨）是两套职责不同的变量，前者服务传统 `--primary-*` 别名，后者服务 `bg-primary` / `text-primary-foreground` 类，实际值以 `src/styles/tokens.css` 与 `src/styles/globals.css` 为准
 - `--secondary: var(--info)` — 辅助色
 - `--text-primary / --text-secondary / --text-muted` — 文字层级
 - `--radius: 0.5rem` — 基础圆角
@@ -2282,16 +2280,16 @@ Token 别名（保持组件兼容）：
 | --color-foreground | var(--ivory) | text-foreground |
 | --color-card | var(--felt) | bg-card |
 | --color-primary | var(--brass) | bg-primary, text-primary |
-| --color-primary-foreground | #1a1612 | text-primary-foreground |
+| --color-primary-foreground | var(--stable-ink)（#2a2113，globals.css 映射；与 tokens.css 的 `--primary-foreground: #1a1612` 职责不同） | text-primary-foreground |
 | --color-secondary | var(--info) | bg-secondary |
 | --color-muted | var(--walnut-raised) | bg-muted |
 | --color-muted-foreground | var(--ivory-muted) | text-muted-foreground |
 | --color-accent | var(--walnut-raised) | bg-accent |
-| --color-destructive | var(--danger) | bg-destructive |
+| --color-destructive | var(--danger)（= var(--poker-danger)） | bg-destructive |
 | --color-border | var(--walnut-border) | border-border |
 | --color-ring | var(--brass) | ring-ring |
-| --color-success | var(--success) | text-success, bg-success |
-| --color-danger | var(--danger) | text-danger |
+| --color-success | var(--poker-success) | text-success, bg-success |
+| --color-danger | var(--poker-danger) | text-danger |
 | --color-warning | var(--warning) | text-warning |
 | --color-info | var(--info) | text-info |
 
@@ -2327,7 +2325,7 @@ Tailwind v4 还将 `--font-sans` / `--font-mono` 转为 `font-sans` / `font-mono
 - 侧边栏使用 `.walnut-surface` 类实现木纹质感
 - `.brass-rail` 类提供面板顶部金色发丝线
 - `.felt-ambient` 类提供微妙的呢面环境光
-- 浅色主题：页面/面板/导航由 `--room-*` 与 `--hero-surface-gradient` 自动翻转；绿呢牌桌与牌背保持深色；light 组件补丁只保留 16 条白名单，新增补丁须先登记 DESIGN.md §2.8 与 `lightThemeSurfaceGuard`
+- 浅色主题：页面/面板/导航由 `--room-*` 与 `--hero-surface-gradient` 自动翻转；绿呢牌桌与牌背保持深色；light 组件级补丁白名单仅 3 条（`.felt-ambient` / `body::after` / `body::before`，只减不增），新增补丁须先登记 DESIGN.md §2.8 与 `lightThemeSurfaceGuard`
 - 标题层级：壳层唯一 h1；内容区视觉标题保留 h2，允许与页名同义/同名，**不做文案去重**（DESIGN.md §5.7 / §10.6 例外，`pageHeadingGuard` 守卫 h1 集合）
 
 ### 14.6 动画规范
@@ -2357,7 +2355,7 @@ Tailwind v4 还将 `--font-sans` / `--font-mono` 转为 `font-sans` / `font-mono
 
 1. **源码层** `src/guards/designTokenGuard.test.ts`：`import.meta.glob('?raw')` 全量扫描 src 的 `.ts/.tsx`，断言霓虹调色板类、纯黑白类、纯黑白 hex 零匹配。
 2. **样式层** `src/guards/designTokenCssGuard.test.ts`：扫描 `src/styles/*.css` 的 `background` / `background-color` 声明，断言 `rgba(255,255,255,α)` 的 α ≤ 0.05（§5.21 仅授权 hover 中性底色 0.03–0.04）、`rgba(0,0,0,α)` 未达实底、无纯黑白 hex。规则只作用于面填充，故 §4.3 牌面内描金（box-shadow 白高光）与 `@media (prefers-contrast: high)` 里刻意提到 `#ffffff` 的 `--ivory` 自定义属性天然不在射程内。该测试经 `readFileSync` 读文件而非 `import.meta.glob('?raw')`——Vitest 默认 `css: false` 会把 CSS 导入 stub 成空模块。同文件附带 help 段的结构断言（44px 触摸目标、transition 引用动效 token）。
-3. **浅色主题层** `src/guards/lightThemeSurfaceGuard.test.ts`：light 组件级选择器 === 16 条 allowlist；黄铜字面 rgba 清零、黑色字面 rgba ≤ 41 条；`:root` / light 两侧必须定义 `--hero-surface-gradient` / `--question-card-gradient`。
+3. **浅色主题层** `src/guards/lightThemeSurfaceGuard.test.ts`：light 组件级选择器 === allowlist（`.felt-ambient` / `body::after` / `body::before` 共 3 条，只减不增）；黄铜字面 rgba 清零、黑色字面 rgba ≤ 41 条；`:root` / light 两侧必须定义 `--hero-surface-gradient` / `--question-card-gradient`。
 4. **对比度层** `src/guards/feltContrast.test.ts`：暗色房间、纸张、light 房间（`--felt-deep` / `--felt` / `--felt-raised` / 浅木侧栏）的文本 token ≥ 4.5:1。
 5. **Puzzle tier 层** `src/guards/actionTierPalette.guard.test.ts`：pre-answer 三档必须由 `--tier-*` 驱动且不得引用 success / danger / clay；aggressive 使用 terra；答后反馈才可用 success / danger。
 6. **Emoji 层** `src/guards/emojiWhitelist.guard.test.ts`：组件层 7 文件插画 allowlist；内容层 `features/**/data/**` / `shared/data/**` / `i18n/**` 只允许成就、策略/理论正文与 i18n 既有文案；排版箭头 `↔` 单独豁免。
@@ -2504,11 +2502,11 @@ persist `version` 数值以各 store 代码中的 `persist` 配置为唯一事�
 - **响应式**：桌面 ≥1024px / 平板 768-1023px / 移动 <768px
 - **可访问性**：遵循 WCAG 2.1 AA，交互元素必须有 `aria-label`，对比度 ≥4.5:1
 - **反霓虹硬约束**：禁止 Tailwind 霓虹调色板类（`(bg|text|border|from|to|ring)-(red|green|blue|yellow|purple|...)-d{2,3}`）、纯白/纯黑文字类（`text-white`/`bg-white`/`text-black`）、纯黑白 hex（`#000`/`#fff`）；语义反馈用 `--poker-*` token（映射规则以 `docs/TDD.md` §14.7 为准），SVG 渐变 stop 字面值须注释标注对应 token。由 `src/guards/designTokenGuard.test.ts` 守卫（`pnpm test` 强制），豁免清单只删不加。设计契约权威源为 `DESIGN.md`（以其当前版本为准，不维护版本号副本）
-- **五级反馈样式**：`GRADE_DISPLAY_CONFIG` 的 color 字段引用 globals.css `.grade-best`~`.grade-blunder` 类（样式唯一事实源），禁止内联霓虹类
+- **五级反馈样式**：`GRADE_DISPLAY_CONFIG` 的 color 字段引用 `src/styles/components-core.css` 的 `.grade-best`~`.grade-blunder` 类（经 globals.css 的 `@import` 分片进入，样式唯一事实源），禁止内联霓虹类
 - **设计契约权威源**：`DESIGN.md`（以其当前版本为准）；组件视觉、布局、动效与可访问性决策均以其为准。
 - **复用阶梯 / 第三份规则**：已有 primitive/variant → 组合件 → feature-local 模板 → shared 组件 → 内联；同一 UI 模式出现第 3 份拷贝时必须抽模板或 shared variant，禁止继续复制。
 - **共享交互基础件**：shared 组件组合 `ui/Button` / `Input` / `Textarea` / `Dialog` / `Progress`，禁止裸交互控件（特化 allowlist 见 `src/guards/sharedPrimitiveUsage.guard.test.ts`）；焦点环走 `ui/focusRing.ts` 的 `FOCUS_RING` / `FOCUS_RING_VISIBLE`；section 标题走 `layout/SectionLabel`。
-- **Button 变体**：`default` / `secondary` 金属族；`quiet` / `link` 为结构变体。V1 已完成：`.btn-*` 入 `@layer components`、平铺主 CTA → 金属渐变、`ghost` / `outline` / `destructive` 统一收口；新增主 CTA 直接用 `Button variant="default"`，禁止再写平铺黄铜。
+- **Button 变体**：`default` / `secondary` 金属族；`quiet`（`ghost` 为兼容别名，语义同 `quiet`）/ `link` / `outline` / `destructive` 为结构变体；`bare` 为空样式逃生舱（保留选项卡 / 分段 / 牌格等局部视觉，只统一焦点环与 ref / asChild 语义，不用于常规动作）。V1 已完成：`.btn-*` 入 `@layer components`、平铺主 CTA → 金属渐变、`ghost` / `outline` / `destructive` 统一收口；新增主 CTA 直接用 `Button variant="default"`，禁止再写平铺黄铜。
 - **图标体系**：Lucide 为唯一图标库；应用根部 `src/app/providers.tsx` 以 `LucideProvider strokeWidth={1.5} color="currentColor"` 统一描边，组件不写 `strokeWidth`。语义映射集中在 `src/shared/constants/icons.ts`（导航 / 模块 / 状态 / 动作 / 学习 / 数据 / 牌桌 / 课程）；课程级别与学习轨道的图标数据存 `CourseIconName` 语义键，渲染时以 `COURSE_ICONS[...]` 解析为 Lucide 组件，不在数据中保存 emoji / unicode 图标；通用图标仍直接从 `lucide-react` 导入规范名，不建第二套 barrel；专用出口 `GradeIcon` / `RankIcon` / `OpponentGlyph` / `VariantGlyph` 保留。尺寸只用 `size={N}`：交互档 `12/14/16/20/24`、插画偶数 `28–80`，不在 Lucide 组件 `className` 写 `w-*` / `h-*` / `size-*`。守卫 `src/guards/iconUsage.guard.test.ts` 检查旧别名、裸 `strokeWidth`、className 尺寸与非法字面量；新增语义映射同步 `shared/constants/icons.ts` 与根 `AGENTS.md` 契约表。初始壳层（`src/layouts/AppLayout.tsx` / `MobileNav.tsx` / `HeaderQuickActions.tsx`）直接导入所需规范名，不从词表整表取图标，防止首屏 modulepreload 超 40 预算（`pnpm size:check` 校验）。
 - **重复字面量棘轮**：`src/guards/duplicateLiteralRatchet.guard.test.ts` 监控 focus ring / section label / 平铺主 CTA / stat box，只降不升；低于基线时同步下调常量。
 
@@ -2518,7 +2516,7 @@ persist `version` 数值以各 store 代码中的 `persist` 配置为唯一事�
 
 #### 学院共享组件与纯函数
 
-- 单一事实源：`src/shared/components/academy/`（`AcademyBridgeCard` / `AcademyMasteryCard` / `AcademyVariantRuleCard` / `AcademySearchShell` / `AcademyBookmarksPanel` / `AcademyNotesPanel` / `ContentIssueReportDialog` / `AcademyReadingPlane` / `FormulaDerivation` / `AcademyTakeawayCard` / `AcademyPeek / AcademyMistakeReview` / `AcademyStickyCta`）与 `src/shared/utils/academy*`（`academyQuizBank` / `academyQuizDraw` / `academySrs` / `academyMasteryScale`（阈值 / 三态单源） / `academyVariantRules` / `academyTakeaway`）及 `src/shared/utils/courseNodeStatus.ts`（课程节点显示状态单源：`getCourseNodeStatus({ completed, exempt, firstScore, accessible }, isCurrentStep)` 输出 7 态与 `badgeScore`，三态阈值复用 `academyMasteryScale`；被 theory 的 `TheoryChapterChip` / `TheoryLadder` 与 strategy 的 `StageLane` 直接消费，不读 store / 不 import feature）；掌握度汇总 `academyMastery` 单消费位于 `strategy-academy/utils/`（re-export 旧阈值入口）。
+- 单一事实源：`src/shared/components/academy/`（`AcademyBridgeCard` / `AcademyMasteryCard` / `AcademyVariantRuleCard` / `AcademySearchShell` / `AcademyBookmarksPanel` / `AcademyNotesPanel` / `ContentIssueReportDialog` / `AcademyReadingPlane` / `FormulaDerivation` / `AcademyTakeawayCard` / `AcademyPeek / AcademyMistakeReview` / `AcademyStickyCta`）与 `src/shared/utils/academy*`（`academyQuizBank` / `academyQuizDraw` / `academySrs` / `academyMasteryScale`（阈值 / 三态单源） / `academyVariantRules` / `academyTakeaway`）及 `src/shared/utils/courseNodeStatus.ts`（课程节点显示状态单源：`getCourseNodeStatus({ completed, exempt, firstScore, accessible }, isCurrentStep)` 输出 7 态与 `badgeScore`，三态阈值复用 `academyMasteryScale`；被 theory 的 `TheoryChapterChip`（`TheoryLadder` 经其间接消费）与 strategy 的 `StageLane` 直接消费，不读 store / 不 import feature）；掌握度汇总 `academyMastery` 单消费位于 `strategy-academy/utils/`（re-export 旧阈值入口）。
 - 理论学院与策略学院只允许薄包装消费：路由拼接、数据适配、i18n 文案留在 feature 内；shared 组件只接收 props/callbacks，禁止 import 任何 feature。
 - 理论侧 `PracticeBridgeCard` / `TheorySearch*` / `theorySrs` / `applyStandardQuizBank` / `quizDraw` 与策略侧对应实现均改为薄包装；两院掌握度统一由课程枢纽 `CourseMasteryDualCard` 消费 `strategy-academy/utils/academyMastery.ts`，不再保留 `TheoryMasteryCard` / `theoryMastery`；掌握度阈值与三态由 `shared/utils/academyMasteryScale.ts` 供两院结果反馈共用。
 - **阅读页双栏骨架**：`AcademyReadingPlane` 只负责「主阅读列（上限 768px）+ xl 学习导轨」的布局与 sticky 行为，导轨内容与文案由理论 `TheoryChapterRail` / 策略 `CourseStudyRail` 注入；shared 不读 store、不拼路由。
@@ -2540,7 +2538,8 @@ persist `version` 数值以各 store 代码中的 `persist` 配置为唯一事�
 
 #### 反馈闭环
 
-- **正向（训练→课程）**：range-trainer / pot-odds / gto-simulator / puzzle-trainer 的答题反馈必须携带 `relatedLessonId`，wrong/blunder 显示「去复习」链接。推导入口：`inferRelatedLessonId(position, actionType)`、GTO 按 `scenario.street`、`inferPuzzleLessonId(theme)`。
+- **正向（训练→课程）**：range-trainer / pot-odds / gto-simulator / puzzle-trainer 的答题反馈必须携带 `relatedLessonId`，wrong/blunder 显示「去复习」链接。推导入口：`inferRelatedLessonId(position, actionType)`、GTO 按 `getGtoLessonIdForStreet(scenario.street)`、`inferPuzzleLessonId(theme)`。
+- **GTO 街 → 关联课程单源**：`src/shared/utils/gtoStreetLesson.ts` 的 `getGtoLessonIdForStreet(street)`（preflop→`l4-gto-basics`、flop→`l3-cbet`、turn/river/未知→`l3-multistreet`，忽略大小写与首尾空白）。消费方：gto-simulator 答题反馈的 `relatedLessonId`，以及 hand-history `GtoDeviationPanel` 的「下一步」学习入口（仅当存在可用偏差且平均 EV 损失 > 0 时显示：按最差偏差所在街给一门关联课程 quiet 链接 + `/gto-simulator` 专项练习 link；每手只给一门课，不提供导出/分享）。shared 只返回课程 id，不读 store、不拼路由。
 - **反向（数据→难度）**：`progress.shouldDownshiftDifficulty()`（无参）是自适应难度唯一入口，禁止模块自行判定；数据源为 `progress.emotion.consecutiveWrongCount`（由 `recordAnswer(isCorrect)` 维护）。
 - **相关课程 chip 路由**：shared `RelatedLessonChip` 只回传 `lessonId`（`onOpen` / `onRelatedLessonOpen`），目标路由由各 feature 注入；禁止在 `src/shared` 硬编码课程路由。
 
@@ -2557,7 +2556,7 @@ persist `version` 数值以各 store 代码中的 `persist` 配置为唯一事�
 
 #### 位置渐进解锁
 
-- 阈值常量 `POSITION_UNLOCK_THRESHOLDS` 在 `range-trainer/constants.ts`（文档不维护数值副本）；工具函数 `isPositionUnlocked(position, preflopElo)`；调用方 `RangeSelector` 渲染时过滤锁定位置；阈值变更记录到 `docs/CHANGELOG.md`。
+- 阈值常量 `POSITION_UNLOCK_THRESHOLDS` 在 `range-trainer/constants.ts`（文档不维护数值副本）；工具函数 `isPositionUnlocked(position, preflopElo, playerCount?)`（`playerCount` 已配置且 ≤2 时直接返回 true）；调用方 `RangeSelector` 渲染时过滤锁定位置；阈值变更记录到 `docs/CHANGELOG.md`。
 
 #### 变体规则卡（理论 / 策略共用）
 
@@ -2602,7 +2601,7 @@ persist `version` 数值以各 store 代码中的 `persist` 配置为唯一事�
 
 #### 导师人格化
 
-- 三种风格：`strict-math` / `old-school` / `encouraging`；模板 `MENTOR_FEEDBACK_TEMPLATES`（`shared/constants/mentorStyles.ts`）；渲染 `renderMentorFeedback(mentorStyle, grade, params)`；QuizCard / GTOFeedback 优先调用，缺省降级到 i18n。
+- 三种风格：`strict-math` / `old-school` / `encouraging`；模板 `MENTOR_FEEDBACK_TEMPLATES`（`shared/constants/mentorStyles.ts`）；渲染 `renderMentorFeedback(mentorStyle, grade, params, t)`（第 4 参为 i18n 翻译函数，用于把模板 i18n key 解析为实际文案）；QuizCard / GTOFeedback 优先调用，缺省降级到 i18n。
 
 #### 事件总线
 
@@ -2611,7 +2610,7 @@ persist `version` 数值以各 store 代码中的 `persist` 配置为唯一事�
 
 #### progress 公共入口与保存语义
 
-- 公共入口三层（唯一跨模块面）：`features/progress/index.ts`（聚合：复习项工具 / 每日训练推荐 / 主题弱项 `getLearningWeakness` / 模块弱项 `getModuleWeakness` / 成就数据 / QuickDrill 混合）、`api.ts` + `api.types.ts`（`useProgressState` / `progressCommands` / `ProgressReadModel`，含运行态 `recordsLoaded`）、`ui.ts`（`SessionLimitGuard` / `OnboardingGate` / `TiltWarning` / `MilestoneCelebrationHost` / `ProgressPersistErrorNotice`）。
+- 公共入口四子入口（唯一跨模块面，守卫 `progressPublicApi.guard.test.ts` 的 `PUBLIC_MODULES` 覆盖 5 个文件：`index.ts` / `api.ts` / `api.types.ts` / `ui.ts` / `sessionLimit.ts`）：`features/progress/index.ts`（聚合：复习项工具 / 每日训练推荐 / 主题弱项 `getLearningWeakness` / 模块弱项 `getModuleWeakness` / 成就数据 / QuickDrill 混合）、`api.ts` + `api.types.ts`（`useProgressState` / `progressCommands` / `ProgressReadModel`，含运行态 `recordsLoaded`）、`ui.ts`（壳层展示件：`OnboardingGate` / `TiltWarning` / `MilestoneCelebrationHost` / `ProgressPersistErrorNotice` / `SettingsSlip`）、`sessionLimit.ts`（`SessionLimitGuard` / `useSessionLimitReached` / `useSessionLimitStatus`，8 个训练页消费方从 `@/features/progress/sessionLimit` 导入，保持按需加载）。
 - 深引禁令：`@/features/progress/store`、`/store.bootstrap`、`/components/*`、`/utils/*`、`/types`、`/data/*` 一律禁止（改为在 `api.ts` / `ui.ts` 增补导出）；装配例外仅 `src/main.tsx` 的 `store.bootstrap` 与 `src/app/routes.tsx` 的页面 lazy import。守卫 `src/guards/progressPublicApi.guard.test.ts`（失败信息带 `file:line`）。
 - 保存语义：记录提交后才算「已保存」。`addRecord` 先写内存，落库结果由 `RecordPersistResult` 表达（`ok: true` = `inserted` / `exists`；`ok: false` = `invalid` / `cancelled` / `failed` + `retainedInMemory`）；`persistRecord` 永不 reject，调用方不得把「已入内存」当「已保存」。`submitRecord` 对内存同 ID 重新走持久化确认，避免 pending 记录被误报为重复。
 - 加载与保留：`recordsLoaded` 在 IndexedDB 恢复期间为 false，结束后为 true；加载失败复位 init 闸门以支持真实重试。records 库仅保留最近 1000 条 active，cleanup 的被删 ID 同步裁剪内存；超出部分带 `archivedAt` 迁入 `records-archive` 再删除 active（同一事务，失败回滚）。cleanup 先用 count 早退，未超限不扫描全量记录；`getArchived()` 供测试/备份读取。
@@ -2622,9 +2621,12 @@ persist `version` 数值以各 store 代码中的 `persist` 配置为唯一事�
 
 #### 调试解锁
 
-- 实现 `src/shared/stores/debugMode.ts`（独立 persist store，不并入 progress）；激活码常量以该文件为唯一事实源。
-- 全局旁路共 9 处：strategy-academy 的 `isLevelUnlocked` / `isLevelEntryUnlocked`、`ConceptGraph` 本土课节点（`isLocalLessonUnlocked`）、CourseView 本土课与课程级门禁、`LearningTracksView` 轨道前置；range-trainer `RangeSelector` / `QuizConfig` 位置解锁；progress `SessionLimitGuard` 每日题量上限；theory-academy `isTheoryLevelUnlocked` / `TheoryChapterView` 章节直达门禁。
-- 短路接法：store/纯逻辑用 `isDebugUnlockActive()`；组件内用 `useDebugModeStore((s) => s.unlockAll)`。新增门禁须同步接入；onboarding 不纳入解锁范围（PRD 5.6.6 / TDD 5.9）。
+- 实现 `src/shared/stores/debugMode.ts`（独立 persist store，不并入 progress）；激活码常量以该文件为唯一事实源；`unlockAll` 经 `activateWithCode(code)` / `deactivate()` 切换（设置页 `DeveloperSection` 是唯一 UI 入口，非门禁点）。
+- 短路接法：store/纯逻辑用非响应式 `isDebugUnlockActive()`；组件内用响应式 `useDebugModeStore((s) => s.unlockAll)`。新增门禁须同步接入；onboarding 不纳入解锁范围（PRD 5.6.6 / TDD 5.9）。调用点清单不在此维护数量快照，以代码 grep 为准，按语义层分为：
+  - **存储读写 / 纯逻辑短路**（`isDebugUnlockActive()`）：strategy-academy `store.ts` 的 `isLevelUnlocked` / `isLevelEntryUnlocked`、`store.bootstrap.ts` 的 `findNextLesson`（学习段快照与下一课解析的 `debugUnlocked`）、theory-academy `store.ts` 的 `isTheoryLevelUnlocked`、progress `utils/dailyTrainingPlan.ts` 的 `findNextLesson`
+  - **解锁判定 / UI 门禁**（`useDebugModeStore((s) => s.unlockAll)`）：strategy-academy `components/ConceptGraph.tsx`（本土课节点）、`components/CourseHub.tsx`（课程枢纽）、`components/CourseLockedView.tsx`（锁定页）、`components/LearningTracksView.tsx`（轨道前置）、`hooks/useLessonAccess.ts`（可访问课时集合）；theory-academy `components/TheoryChapterView.tsx`（章节直达）、`components/TheoryLearningPaths.tsx`（学习路径）、`hooks/useAcademyLessonAccess.ts`（可访问课时集合）；range-trainer `components/RangeSelector.tsx` / `components/QuizConfig.tsx`（位置解锁）；progress `components/gate/SessionLimitGuard.tsx`（每日题量上限）
+  - **每日计划**：progress `utils/dailyTrainingPlan.ts` 以 `debugUnlocked` 解析下一课
+  - 课程区 `CourseView` 已不直接引用 `debugMode`（门禁经 `CourseLockedView` / `CourseHub` / `useLessonAccess` 等接入）；本清单随代码演进，新增/移除门禁时同步本节
 
 ---
 
@@ -2671,7 +2673,7 @@ persist `version` 数值以各 store 代码中的 `persist` 配置为唯一事�
   - **边界退路**：阶段为空时保留 `PageSkeleton` 与 10 秒超时（fake timers 可测），超时后 `data-hub-state=unavailable` 说明并给重试、`/academy`、`/theory` 链接；done / blocked 不给假 CTA；理论快照未就绪不推荐未读章、不把缺分当弱项；关系资料不可用时仍推荐可访问的下一实战。所有新文案走 `academy.courseHub.guidance.*` / `academy.courseHub.map.*`（zh/en 对称），`academy.relation.*` 与 `theory.relation.*` 仅改值为建议性说法（建议先读 / 主要对应 / 读完后可练），保留 `checkpointLocked`、`unlockHint` 等真实门禁说明。
   - **只读语义不变**：本轮不改 store / persist schema、解锁、认证、SRS 或课程正文 / 题库；关系表仅把 `l1-basics ↔ t1-combinatorics` 的 primary 由 prerequisite 纠正为 application 并把它加入该章实践推荐，不改审计规则；`isCheckpointUnlocked` 仍是检查点入口唯一门禁，完成页入口只导航、不写记录。旧 `hubNextAction.ts` / `buildNextStepSecondary.ts` / `NextActionCard.tsx` 已删除，防止双优先级；`academyNextStepConsistency.guard.test.ts` 验证新内核的 route / 可访问性 / 主锚点未完成 / 有证据不再先读等不变量。
  - **概念图谱的命名对应**：`strategy-academy/data/conceptChapterLinks.ts` 只登记概念 id → 理论章 id 的显式同主题标注（须同时满足相关课时与理论锚点有交集、章节属于当前理论目录），不修改图数据；`ConceptGraphView` 有标注才提供「对应理论章」链接，无标注显示未覆盖，不指向不相关章；原有的按相关课时导航保留。2026-12-24 补齐最后三个概念：`concept-ev` → `t2-ev`（`relatedLessons` 补入 `l4-ev-thinking`，与该章标准关系相交）、`concept-cbet` → `t6-srp-postflop`（该章以持续下注为核心学习目标）、`concept-bluff` → `t6-bet-purpose`（该章教学包含诈唬目的、半诈唬与诈唬可信度）。当前 15 个概念全部 linked，`concept-uncovered` 为 0；未来新增概念无相交证据时仍保持 uncovered。
- - **只读关系体检（2026-12）**：`strategy-academy/utils/courseRelationAudit.ts` 的 `buildCourseRelationAudit` 把关系表、理论目录、课时目录、阶段理论章集合、概念映射与文案键合为稳定排序的诊断；`scripts/audit-course-relations.mjs`（`pnpm relation:audit`，支持 `--json`）以 Vite SSR 读取真实数据，退出码 0=无诊断 / 1=有诊断 / 2=执行失败，不写文件、不接入 verify。优化候选与需课程负责人确认的新内容只记在本次 change 的 `optimization-candidates.md`，不作为既有事实。
+ - **只读关系体检（2026-12）**：`strategy-academy/utils/courseRelationAudit.ts` 的 `buildCourseRelationAudit` 把关系表、理论目录、课时目录、阶段理论章集合、概念映射与文案键合为稳定排序的诊断；`scripts/audit-course-relations.mjs`（`pnpm relation:audit`，支持 `--json`）以 Vite SSR 读取真实数据，退出码 0=无诊断 / 1=有诊断 / 2=执行失败，不写文件、不接入 verify；CLI 创建的 Vite 服务不加载 `vite.config.ts` 应用插件、关闭 HMR 与文件监听（仅保留 `@` → `src` 别名），避免每次启动全仓扫描（2027-01）。优化候选与需课程负责人确认的新内容只记在本次 change 的 `optimization-candidates.md`，不作为既有事实。
 
 ---
 
@@ -2726,7 +2728,7 @@ graph TD
 | **R5 变体 canonical 在主线** | 变体（标准 / 短牌 / 单挑）的唯一 canonical 切换点在课程主线；地图与执行页只读当前变体，不各自持久化第二份选择。批次 2 落地：主线经 `TheoryDataSource.switchVariant` 发出唯一切换命令，地图只读显示；冷启动 / 深链对齐由理论 bootstrap 读 `AcademyDataSource.getActiveVariant` 完成，不构成第二处用户切换入口 | `shared/types/theoryDataSource.ts`（`getActiveVariant` / `switchVariant`）+ `shared/types/academyDataSource.ts`（canonical 读侧）+ `CourseHub` |
 | **R6 前进带 state** | 枢纽 / 地图 / 理论首页 → 执行页或工具页的前进链接必须携带来源 state（`courseFrom`），执行页不靠 referrer 猜来源；默认任务卡统一传 `hubFrom()` 回任务视图，只有地图阶段卡 / 泳道芯片传 `hubFrom(stageIndex)` 回原阶段；理论章完成页的实践桥接传 `practiceBridgeFrom(chapterId)` 精确回原理论章；`TheoryHome` 实践桥接传 `hubFrom()` 指向 `/lesson`；两院学习导轨的术语表入口传 `theoryMapFrom()`（R2 回理论地图）；本土分支卡主 CTA 传 `hubFrom()`，全完成态次级链接传 `academyMapFrom()` | `courseBack` 的 `COURSE_FROM_KEY`；`CourseGuidanceCard`、阶段卡 chip、`PracticeBridgeCard`、`TheoryHome`、`TheoryChapterRail`、`CourseStudyRail`、`CourseLocalBranchCard` |
 | **R7 显式返回** | 课程区的返回一律是显式控件（回到确定目标），不依赖浏览器返回键；浏览器返回键仅作为额外通路 | `BackLink` |
-| **R8 返回入口单源（目标）** | 返回入口统一使用 `shared/components/layout/BackLink`（`to` / `onClick` / `historyBack` 三选一，文本 / 胶囊 / 按钮三变体）；icon-only 必填 `aria-label`；触摸目标 ≥44px。当前 `TheoryChapterView` 面包屑仍使用原生 `<button>`，属待收敛例外，不得宣称已全覆盖 | `BackLink.tsx` + DESIGN §13.7 |
+| **R8 返回入口单源（目标）** | 返回入口统一使用 `shared/components/layout/BackLink`（`to` / `onClick` / `historyBack` 三选一，文本 / 胶囊 / 按钮三变体）；icon-only 必填 `aria-label`；触摸目标 ≥44px。当前 `TheoryChapterView` 面包屑已改用 `<Button variant="bare">`（统一焦点环与语义），但仍不是 `BackLink`，属待收敛例外，不得宣称已全覆盖 | `BackLink.tsx` + DESIGN §13.7 |
 | **R9 地图角色文案** | 两张地图在导航、页名、目录入口中统一称「实战地图」「理论地图」，不复用「学院」作为地图名 | `nav.academy` / `nav.theory`（core nav 单源文案） |
 | **R10 课程激活覆盖 01 组** | 导航「课程」项指向主线，但 `/lesson`、`/academy`、`/theory` 三个前缀都点亮该项：桌面侧栏与移动底栏共用同一判定（`isCourseSectionPath`），其他导航项仍按自身前缀判定 | `src/layouts/navSections.ts`（`COURSE_SECTION_PREFIXES` / `isCourseSectionPath`）+ `AppLayout` / `MobileNav` |
 
@@ -2823,7 +2825,7 @@ graph TD
 
 | 层 | 名称 | 环境 | 判定对象 | 入口 | 阻断位置 |
 |---|---|---|---|---|---|
-| L0 | 静态契约 | Node | 类型、Lint（模块边界 / any）、仓库卫生、生成物漂移 | `pnpm verify` 前四步 | 本地 verify / PR CI / main CI |
+| L0 | 静态契约 | Node | 类型、Lint（模块边界 / any）、仓库卫生、生成物漂移、文档链接与地图同步 | `pnpm verify`（步骤清单以 `package.json` 的 `verify` 脚本为唯一事实源，本文不手抄步数） | 本地 verify / PR CI / main CI |
 | L1 | 单元 | Node | 纯函数、store action、parser、迁移、排序、公式 | `pnpm test:unit` | 同上 |
 | L2 | 组件 | jsdom | 渲染、交互、键盘、a11y、双语真实文案 | `pnpm test:component` | 同上 |
 | L3 | 全局不变式 | Node（少数 jsdom） | 跨模块快照、i18n 对称、课程 / 题库完整性、设计 token、行数棘轮 | `pnpm test:guards` / `pnpm test` | 同上 |
@@ -2871,7 +2873,7 @@ L4 由 Playwright 自动门禁 + 人工验收共同承担：
 
 - 断言必须落在**真实可见契约**上（真实文案、真实题量、刷新后数据仍在），不得退化为「页面存在即通过」。
 - 禁止 `.only` / `.skip` / `.fixme` / `test.fail`，由 `src/guards/testSystem.guard.test.ts` 的 E2E 段零容忍。
-- 禁止通过 `localStorage` / IndexedDB 直写或调试开关绕过 UI（同一守卫校验），用例必须走真实引导、真实导航、真实答题。
+- 禁止通过 `localStorage` / IndexedDB 直写绕过 UI（`testSystem.guard.test.ts` 扫描 E2E 源码中的 `localStorage.setItem` 与 `indexedDB.open`）；该守卫不检测调试解锁开关，E2E 用例仍必须走真实引导、真实导航、真实答题，不得借调试开关替代被测路径。
 - 零噪声：console error / pageerror / 失败请求 / 4xx-5xx 一律失败；确属场景注入的期望错误必须**逐条精确登记**（`e2e/fixtures/browserErrors.ts`）。当前训练闭环与离线冒烟都要求零噪声（离线用例不登记任何期望错误）。唯一按类别放行的是**文档导航请求**的预期状态（`allowDocumentResponse`：Pages 语义下深链返回 404 + `404.html` 应用壳属部署协议），资源请求仍严格判失败。
 - 失败不得靠 retry 变绿：修实现或修断言；连续失败需记录复现命令与 trace 位置。
 
@@ -2967,7 +2969,7 @@ L4 由 Playwright 自动门禁 + 人工验收共同承担：
   - 测试可收集性：`testSystem.guard.test.ts`（含 `describe`/`it` 的非测试文件、`.spec` / `__tests__`）
   - persist store 测试覆盖：`testSystem.guard.test.ts`（每个 `persist(` store 必有 shape；version > 1 必有 migrate）
 - 新增 allowlist 必须写理由与退出条件；禁止按目录 / 类别豁免。allowlist 条目对应的债务清偿后必须删除条目，否则守卫变红。
-- **覆盖率审计工具**：`pnpm test:coverage`（v8，unit / component 分项目报告）仅用于定位缺口，不作为门禁；合并覆盖率取两个项目报告并集。若未来设阈值，按模块设置，先记录基线再逐步提高，不得用全局单阈值让数据 / 内容模块“背锅”。
+- **覆盖率审计工具**：`pnpm test:coverage`（`vitest run --coverage`）仅用于定位缺口，不作为门禁。`vitest.config.ts` 在顶层只配置一份 `test.coverage`（provider `v8`、reporter `text-summary` / `json-summary`、`reportsDirectory: 'coverage'`、`include: src/**/*.{ts,tsx}`、`all: true`），两个 project 共用该配置并合并产出单一报告；`.gitignore` 中的 `coverage-unit/` / `coverage-component/` 是遗留目录。若未来设阈值，按模块设置，先记录基线再逐步提高，不得用全局单阈值让数据 / 内容模块“背锅”。
 
 ### 8. 执行矩阵
 
@@ -2975,7 +2977,7 @@ L4 由 Playwright 自动门禁 + 人工验收共同承担：
 |---|---|---|---|
 | 开发内环 | `pnpm test:watch` | 变更相关 | 秒级反馈；新增 / 修改测试先红后绿 |
 | 单层验证 | `pnpm test:unit` / `pnpm test:component` / `pnpm test:guards` | 对应层 | 定位层内失败 |
-| 覆盖率审计 | `pnpm test:coverage` | unit + component v8 报告 | 仅定位缺口，不阻断；结果记录于 CHANGELOG |
+| 覆盖率审计 | `pnpm test:coverage` | 顶层单一 coverage 配置（v8，`coverage/`）合并两 project 报告 | 仅定位缺口，不阻断；结果记录于 CHANGELOG |
 | 提交前 | `pnpm lint` + `pnpm test:guards`（hook 负责 lint 与 agent map；建议手动加跑守卫层） | 快 | 不把 focused 测试 / 守卫清单漂移带进提交 |
 | 推送前 | `pnpm verify` | 全量 | 与 CI 同序列 |
 | E2E（本地） | `pnpm verify:release`（或 `pnpm build` + `pnpm test:e2e`） | 生产构建 + Chromium 桌面 + 移动视口 | 学习闭环 / 离线冒烟通过；失败先看 `test-results/` 的 trace |
@@ -3055,7 +3057,7 @@ PR 自检（与 `AGENTS.md` Feature PR Checklist 同步）：
 
 适用：一次需要补齐多个模块的测试，且主线上下文有限。
 
-1. **先审计**：用 `pnpm test:coverage` 分项目跑 unit / component，合并报告定位 0% / 低覆盖文件；不要凭文件数量猜。
+1. **先审计**：用 `pnpm test:coverage` 跑全量（unit + component 共享顶层 coverage 配置，合并产出 `coverage/` 报告），定位 0% / 低覆盖文件；不要凭文件数量猜。
 2. **按模块拆分**：一个子智能体负责一个模块（或 components 与 core 两个不相交子集），禁止跨模块改文件；主线持有 docs / config / package.json / MODULE_MAP。
 3. **下达可验证任务**：给每个子智能体明确文件清单、测试层、命令、禁止事项（no new deps / no full suite / no docs / no commit）和返回格式（文件、用例数、通过结果、真实 bug、剩余风险）。
 4. **并行批次**：每批 3–6 个模块，互不重叠；子智能体只跑定向测试，主线在批次结束后跑全量 `pnpm test` / `pnpm verify`。

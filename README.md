@@ -1,5 +1,7 @@
 # 德州扑克训练平台（PokerLab）
 
+> 状态：Current · 最后复核：2027-01-01
+
 纯前端、零后端依赖的德州扑克系统性训练工具。通过交互式练习、即时反馈与数据可视化，帮助各层级扑克玩家提升决策能力。
 
 ## 核心功能
@@ -42,7 +44,7 @@ pnpm test:unit       # 仅 unit 项目
 pnpm test:component  # 仅 component 项目
 pnpm test:guards     # 全局守卫 + i18n + 跨模块守卫
 pnpm test:coverage   # 覆盖率报告（非门禁）
-pnpm verify          # arch:check + content:check + typecheck + lint + repo:check + docs:check + agents:map:check + test
+pnpm verify          # 提交前唯一出口（步骤以 package.json 的 verify 脚本为准）
 pnpm verify:release  # 本地/CI 唯一发布门禁：verify + E2E 类型/Lint + build + release/size + E2E
 pnpm verify:parallel # 并行变体
 pnpm arch:check      # 架构依赖/循环/跨模块边/热点预算
@@ -56,11 +58,7 @@ pnpm agents:map:check  # 校验模块地图与代码事实一致
 
 ## 质量门禁
 
-`pnpm verify` 是提交前唯一入口，当前序列为：
-
-```text
-arch:check → content:check → typecheck → lint → repo:check → docs:check → agents:map:check → test
-```
+`pnpm verify` 是提交前唯一入口；步骤清单以 [`package.json`](./package.json) 的 `verify` 脚本为唯一事实源，本文不手抄会漂移的序列。任一检查失败即中止；构建与体积门禁分别由 `pnpm build`、`pnpm size:check` 承担。
 
 `pnpm verify:release` 是本地、PR CI 与 main 部署共同使用的发布入口；`deploy.yml` 在 push `main` 时执行同一门禁并发布 GitHub Pages。发布与回滚见下文。
 
@@ -73,9 +71,10 @@ arch:check → content:check → typecheck → lint → repo:check → docs:chec
 | 场景 | 工作流 | 门禁序列 |
 |---|---|---|
 | push `main` | `deploy.yml` | install → verify:release → upload → deploy |
+| 手动触发（`workflow_dispatch`） | `deploy.yml` | install → verify:release → upload → deploy |
 | PR / 非 `main` push | `ci.yml` | install → verify:release |
 
-`verify:release` 固定顺序为 `verify → typecheck:e2e → lint:e2e → build → release:check → size:check → test:e2e`；E2E 跑生产构建（`vite preview`），失败即不可发布。
+`verify:release` 固定顺序为 `verify → typecheck:e2e → lint:e2e → build → release:check → size:check → test:e2e`（以 `scripts/verify-release.mjs` 的 `RELEASE_STEPS` 为唯一事实源）；E2E 跑生产构建（`vite preview`），失败即不可发布。
 
 ### 发布前本地检查
 
@@ -88,7 +87,7 @@ pnpm verify:release
 `verify:e2e` 是 `verify:release` 的兼容别名。失败即视为不可发布；trace / screenshot 在 `test-results/`，HTML 报告在 `playwright-report/`，禁止用重试或放宽断言放行。
 
 - `vite.config.ts` 的 `base` 必须为 `/dezhou/`；路由 `basename` 使用 `import.meta.env.BASE_URL`。
-- 不提交 `dist/`；`404.html` 由 CI 在构建后生成。
+- 不提交 `dist/`；`404.html` 由 `scripts/spa-fallback-plugin.ts` 在 Vite 构建期 `generateBundle` 生成，本地与 CI 构建一致（本地 `pnpm build` 同样生成）。
 - 路由 / 模块 / i18n 注册表变更后先运行 `pnpm agents:map` 并提交更新后的 `docs/agents/MODULE_MAP.md`。
 - 持久化 schema 变更按 `docs/TDD.md` §16「状态管理」递增 version + 编写 migrate。
 
@@ -97,7 +96,7 @@ pnpm verify:release
 - [ ] 首页正常加载；深层路由刷新不 404。
 - [ ] Network 面板无 JS / CSS / 字体 / 图标 404。
 - [ ] 中英文切换正常，无原始 i18n key。
-- [ ] Service Worker：关闭站点所有标签页后重新打开即加载新版本，无需硬刷新或清缓存。
+- [ ] Service Worker：有新版本时页面提示，用户确认后发送 `SKIP_WAITING`，仅确认的本页刷新；未确认的旧标签页继续使用旧缓存，全部关闭后重新打开加载新版本。在线 / 恢复可见时按 30 分钟节流检查更新（见 [`docs/DECISIONS.md`](./docs/DECISIONS.md) ADR-0012 与 `docs/TDD.md` §12）。
 - [ ] 离线：首次打开完成预缓存后，断网直接访问未访问过的深层路由正常渲染。`e2e/offline.test.ts` 覆盖 `/dezhou/help`；课程深链与真实 Pages 环境仍需人工复核。
 
 ### 回滚
@@ -110,7 +109,7 @@ pnpm verify:release
 
 - **Actions 失败**：先看失败步骤日志；本地用 `pnpm verify` / `pnpm build` 复现。
 - **页面白屏**：检查 `base` 与资源路径、Network 404、Service Worker 缓存。
-- **深层路由 404**：确认 CI 生成了 `dist/404.html`，且 Pages Source 为 `GitHub Actions`。
+- **深层路由 404**：确认构建产物已生成 `dist/404.html`（由 `scripts/spa-fallback-plugin.ts` 在 Vite 构建期生成，本地 `pnpm build` 与 CI 相同），且 Pages Source 为 `GitHub Actions`。
 - **体积门禁失败**：查看 `pnpm size:check` 的 Top chunk；不要在未分析的情况下抬高 `BUDGETS`。
 - **E2E 失败**：先看 `test-results/**/trace.zip` 与 `playwright-report/`；本地复现用 `pnpm build; pnpm test:e2e`。
 
@@ -124,7 +123,7 @@ git config core.hooksPath .git-hooks
 
 - 任意 `.ts / .tsx / .js / .jsx` 变更触发 ESLint；
 - 任意 `.md` 变更触发文档检查；
-- 路由 / 模块 / i18n 注册表变更触发 `agents:map:check`。
+- 暂存 `src/app/routes.tsx` 或 `src/i18n/moduleRegistry.ts` 变更触发 `agents:map:check`。
 
 详细说明见 [`.git-hooks/README.md`](./.git-hooks/README.md)。
 
@@ -135,11 +134,11 @@ git config core.hooksPath .git-hooks
 | [`AGENTS.md`](./AGENTS.md) | AI 代理唯一约束源：任务路由、架构约束、质量门禁 |
 | [`CONTRIBUTING.md`](./CONTRIBUTING.md) | 贡献流程入口（约束、命令、所有权、文档变更） |
 | [`SECURITY.md`](./SECURITY.md) | 安全策略与漏洞报告 |
-| [`docs/README.md`](./docs/README.md) | 文档索引与 Current / Historical 状态约定 |
+| [`docs/README.md`](./docs/README.md) | 文档索引与 Current / Generated / Historical 状态约定 |
 | [`docs/PRD.md`](./docs/PRD.md) | 产品规格（What / Why） |
 | [`docs/TDD.md`](./docs/TDD.md) | 技术设计（How；含课程 IA、工程规范、测试体系） |
 | [`docs/DECISIONS.md`](./docs/DECISIONS.md) | 架构决策记录（ADR） |
-| [`docs/CHANGELOG.md`](./docs/CHANGELOG.md) | 版本演进记录（当月） |
+| [`docs/CHANGELOG.md`](./docs/CHANGELOG.md) | 版本演进记录（当月；历史月份在 `docs/changelog/`） |
 | [`DESIGN.md`](./DESIGN.md) | UI/UX 设计语言规范（唯一设计契约） |
 | [`docs/agents/MODULE_MAP.md`](./docs/agents/MODULE_MAP.md) | 生成的模块 / 路由 / i18n 地图（勿手改） |
 

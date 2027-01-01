@@ -1,8 +1,8 @@
 # 文档索引
 
-> 状态：Current · 最后复核：2026-11-26
+> 状态：Current · 最后复核：2027-01-01
 
-> 单一入口。默认只读 **Current**；**Generated** 勿手改；更早的历史从 git 历史追溯，本地 `.archive/` 仅作备份，不入库、不作事实源。
+> 单一入口。默认只读 **Current**；**Generated** 勿手改；Historical 只追溯、不作事实源，更早月份按 `docs/changelog/` 归档，本地 `.archive/` 仅作备份，不入库。
 
 ## 先读
 
@@ -28,13 +28,14 @@
 
 ## Historical
 
-- [`CHANGELOG.md`](./CHANGELOG.md) — 当月变更（倒序）；跨月记录从 git 历史追溯，不再在仓库内分层归档。
+- [`CHANGELOG.md`](./CHANGELOG.md) — 当月变更（倒序）。
+- 月度归档（只追溯，不作事实源）：[2026-12](./changelog/2026-12.md) · [2026-11](./changelog/2026-11.md) · [2026-10](./changelog/2026-10.md) · [2026-09](./changelog/2026-09.md) · [2026-08](./changelog/2026-08.md) · [2026-07](./changelog/2026-07.md)
 
 ## 维护规则
 
 - 默认只读 Current；一次性报告 / 计划不入库，完成后归档到本地 `.archive/` 或从 git 历史追溯，Current 文档不保留执行历史。
-- 新增 / 修改文档必须在文件头声明 `状态：... · 最后复核：YYYY-MM-DD`；Current 文档复核日期不得早于该文件最后一次提交。
-- Current 文档必须登记到本索引；Historical 只保留 `CHANGELOG.md`，更早记录以 git 历史为准。
+- 新增 / 修改 Current 文档必须在文件头声明 `状态：Current · 最后复核：YYYY-MM-DD`，复核日期不得早于该文件最后一次提交；Historical 月度归档按归档时点保留、不追溯补状态头（Generated 由生成器维护）。
+- Current 文档必须登记到本索引；Historical 由当月 `CHANGELOG.md` 与 `docs/changelog/` 月度归档组成，只追溯、不作事实源。
 - 代码事实（文件数、版本号、路由数、测试数）不在文档中硬编码；以代码 / 生成物为准。
 - 文档只写职责与边界增量，不复制 `AGENTS.md`、`TDD.md`、`DESIGN.md` 或知识库正文。
 - `pnpm docs:check` 校验本地链接、内联代码中的仓库路径、标题锚点、`pnpm` 脚本、孤儿文档、索引覆盖、状态声明与文件头最后复核日期；历史记录的断链与路径只告警。

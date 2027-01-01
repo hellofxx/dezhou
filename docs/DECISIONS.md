@@ -1,6 +1,6 @@
 # 架构决策记录（DECISIONS）
 
-> 状态：Current · 最后复核：2026-12-18
+> 状态：Current · 最后复核：2027-01-01
 > 本文件合并自原 adr 目录（已归档到本地 .archive，历史见 git），是架构决策的唯一事实源。
 > 规则：只追加，不改写历史；新决策加在末尾；取代旧决策时把旧条目标为 `Superseded` 并链接到新条目。
 
@@ -82,6 +82,7 @@ PokerLab 是单人、长期使用的德州扑克训练工具，部署在 GitHub 
 - 保留单个 progress persist store 作为跨模块状态中枢；允许拆分 selector、hook、纯函数与展示组件，但**不拆分持久化写路径**。
 - 任何持久化 schema 变更必须递增 `version` + 编写 `migrate`，并更新 `store.persist-shape.test.ts` / `store.migrate.test.ts`。
 - 行数守卫将 `progress/store.ts` 登记为长期豁免（而非「Phase 2 拆分待执行」）；文件继续增长仍受 `maxLines` 棘轮约束。
+- 行数守卫注释与 allowlist 的 reason 以本 ADR 为准（长期豁免，非待拆分）。
 - 若未来确需拆分 store，必须新增 ADR 取代本决策，并给出跨 store 一致性、迁移与回滚方案。
 
 ### Consequences
@@ -120,9 +121,10 @@ PokerLab 是单人、长期使用的德州扑克训练工具，部署在 GitHub 
 - 正面：首次打开完成后台预缓存后，任何课程 / 训练路由离线可用；部署后旧标签页不再因 chunk 失效而中断；注入后的 sw.js 字节差异本身触发浏览器 SW 更新检测。
 - 已接受代价：
   - 安装期后台下载全量产物（估算 ~7MB），弱网下首次安装耗时变长；install 失败由浏览器在下次导航时重试。
-  - 新版生效延迟至该站点所有标签页关闭后重开（无需硬刷新或清缓存）。
+  - 默认延迟生效：未确认更新的旧标签页继续使用旧缓存，新版本在该站点所有标签页关闭后重开时生效（无需硬刷新或清缓存）；用户也可在页面提示下确认后让本页提前更新（见 ADR-0012）。
   - 旧标签页在线刷新拿到新 HTML 后若断网，其懒加载 chunk 存在缺口（旧标签页不刷新、由旧缓存服务旧 HTML 时无此问题）；接受该残余窗口。
   - 当前 + 上一版双份缓存约占两倍空间（估算 ~14MB），CacheStorage 配额充足。
+- 更新交互见 ADR-0012：有新版本时页面提示，用户确认后发送 `SKIP_WAITING`，仅确认的本页刷新；ADR-0012 细化本 ADR 的「不跳过等待」措辞，未整体取代本 ADR（本 ADR 仍为 Accepted）。
 - 后续约束：模板不变式、注入确定性与插件钩子由 `src/guards/swPrecache.guard.test.ts` 守护；dev 直接服务模板时降级为空清单 + `dev` hash，不污染生产缓存。若未来 Vite 升级改变 public 拷贝时序导致 emitFile 覆盖失效，备选方案为 closeBundle 直接写 outDir。
 
 ### References
@@ -319,13 +321,13 @@ ADR-0004 确立 Service Worker 全量预缓存与「当前 + 上一版」保留�
 
 ### Context
 
-strategy-academy（223 个生产文件）与 theory-academy（175 个生产文件）长期平行演进：store / bootstrap / manifest / loaders / types / components / utils 各自一套。2026-11 至 12 的重构已把共享 UI 与流程抽到 `src/shared/components/academy/*` 与 `src/shared/utils/academy*`。需要明确收敛到哪里为止，避免「为了对称而合并」带来 persist 迁移风险。
+strategy-academy 与 theory-academy 长期平行演进：store / bootstrap / manifest / loaders / types / components / utils 各自一套（两院生产文件数以代码为准，不在文档硬编码）。2026-11 至 12 的重构已把共享 UI 与流程抽到 `src/shared/components/academy/*` 与 `src/shared/utils/academy*`。需要明确收敛到哪里为止，避免「为了对称而合并」带来 persist 迁移风险。
 
 ### Decision
 
 - **组件与 hooks 继续收敛到 shared**，两院只保留薄包装（文案、路由与来源状态各自注入）；共享件准入仍由 `src/shared/admission-guard.test.ts`（≥2 消费者）与架构预算把关。
-- **store 与 types 不合并**：progress persist v18 / strategy v8 / theory v5，合并 store 意味着持久化迁移；本仓库先例是「只追加、不迁移已发布 id」，不为此破例。
-- 收敛完成的判定口径：跨院 components / hooks / utils 的成对相似度扫描（按归一化行集合的 Jaccard 相似度）。实测 7493 个组合中仅 2 对 ≥0.6，且均为按约定保留的薄包装（`quizShuffle` ⇄ `quizOrder` 委托 `shared/utils/optionOrder`；`StrategyContentIssueReport` ⇄ `ContentIssueReport` 委托 `shared/components/academy/ContentIssueReportDialog`）；同名文件对仅 1 对 ≥0.5（两院 manifest 入口，0.50）。
+- **store 与 types 不合并**：progress / strategy / theory 各自独立 persist store，版本号以各 store 的 `version` 为准；合并 store 意味着持久化迁移，本仓库先例是「只追加、不迁移已发布 id」，不为此破例。
+- 收敛完成的判定口径：跨院 components / hooks / utils 的成对相似度扫描（按归一化行集合的 Jaccard 相似度）。决策时实测 7493 个组合中仅 2 对 ≥0.6，且均为按约定保留的薄包装（`quizShuffle` ⇄ `quizOrder` 委托 `shared/utils/optionOrder`；`StrategyContentIssueReport` ⇄ `ContentIssueReport` 委托 `shared/components/academy/ContentIssueReportDialog`）；同名文件对仅 1 对 ≥0.5（两院 manifest 入口，0.50）。该实测为 2026-12-12 决策时快照，当前规模与文件数以代码为准。
 - 不新增「相似度棘轮」守卫：现有 shared 准入与架构预算已覆盖反向扩散，避免为偶发相似引入脆弱门禁。
 
 ### Consequences
@@ -341,7 +343,6 @@ strategy-academy（223 个生产文件）与 theory-academy（175 个生产文�
 - `architecture-budget.json` / `architecture-budget.baseline.json`（ADR-0007）
 - `AGENTS.md` §跨模块复用契约 — 学院共享组件 / 选项排序单源
 
-## 新增决策模板
 ## ADR-0012：构建元数据可追溯与用户确认的 Service Worker 更新
 
 - 状态：Accepted
@@ -373,6 +374,8 @@ strategy-academy（223 个生产文件）与 theory-academy（175 个生产文�
 - `src/app/serviceWorkerUpdate.ts`、`public/sw.js`、`src/guards/swPrecache.guard.test.ts` — 受控更新与消息协议
 - `docs/TDD.md` §12 — 静态构建输出与 PWA 缓存策略
 
+
+## 新增决策模板
 
 ```md
 ## ADR-XXXX：<决策标题>

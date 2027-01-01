@@ -24,7 +24,7 @@ colors:
   danger-bg: "rgba(194,90,76,0.12)"
   danger-text: "#e3907b"
   warning: "#c9a25e"
-  warning-bg: "rgba(201,162,94,0.12)"
+  warning-bg: "color-mix(in srgb, var(--brass) 14%, transparent)"
   info: "#8ba59b"
   info-bg: "rgba(139,165,155,0.12)"
   freeze: "#a8c4cf"
@@ -272,7 +272,7 @@ components:
 
 # PokerLab · 设计语言文档
 
-> 状态：Current · 最后复核：2026-12-31 · 设计契约版本 v1.16.1
+> 状态：Current · 最后复核：2027-01-01 · 设计契约版本 v1.16.1
 > 品牌主题：**Private Card Room（私人牌室）**
 > 核心隐喻：胡桃木扶手、绒布绿呢、象牙牌面、黄铜点缀 — 复刻高端私人牌局的真实触感
 > 机器可读契约：文首 YAML frontmatter（DESIGN.md schema）是令牌与组件的机器入口；下列标准章节（Overview–Known Gaps）面向工具与代理，工程细则仍以 §1–§13 为唯一详述。
@@ -285,7 +285,7 @@ components:
 
 **Private Card Room（私人牌室）** 是 PokerLab 的唯一视觉世界：**胡桃木房间**包住**绒布绿呢牌桌**，一次性信息由**象牙纸条**递出，**黄铜**只做镶嵌、发线、主 CTA 与焦点环。打开 App 不是「使用软件」，而是「落座牌桌」；默认深色模拟台灯下的牌室，浅色「白天牌室」只翻转原语，绿呢牌桌、牌背与场景卡仍是深色物理物件。
 
-- **三不原则**：不出现纯黑 `#000`、不出现纯白 `#fff`、除语义色外只使用黄铜一种强调色。
+- **三不原则**：不出现纯黑 `#000`、不出现纯白 `#fff`、除语义色外只使用黄铜一种强调色；高对比可访问性例外：`prefers-contrast: high` 下 `--ivory` 置 `#ffffff`（§1.2）。
 - **材质契约**：Walnut 胡桃 = 房间（侧栏 / 顶栏 / 木框）；Felt 绿呢 = 画布（页面 / 牌桌 / 训练台面）；Ivory paper 象牙纸 = 纸条（Dialog / Sheet / 结果纸条 / 快捷键浮层）；Brass 黄铜 = 镶嵌（发线 / 主 CTA / 焦点环），不做大面积表面；例外仅限令牌表登记的蜜金填充件（`.quick-drill-card` 习惯横幅、`--brass-fill` 选中态与小型 chip），金属渐变不得用于主 CTA 之外的大面积块。
 - **单一强调**：主色 `{colors.primary}`（`#c9a25e` 黄铜）；语义色只用于反馈与状态，低饱和牌室化，绝不当作主 CTA。
 - **跨页签名**：顶栏正下方的桌沿铜钉 `.table-rail` 是所有页面共享印记，不可删除。
@@ -293,26 +293,26 @@ components:
 
 ## Colors
 
-色彩分五层：**原语**（`--felt-*` / `--walnut-*` / `--ivory-*` / `--brass-*`）、**语义**（`--room-*`）、**文本专用阶**（`*-text`，只用于 `color`）、**纸张**（`--paper*`，只在纸条作用域重锚）与**功能色**。`{colors.canvas}`（felt-deep）是页面底，`{colors.surface}` / `{colors.surface-wood}` 是牌桌面板与房间面板，`{colors.ink}` / `{colors.ink-dim}` / `{colors.ink-muted}` 是文本三阶。
+色彩分五层：**原语**（`--felt-*` / `--walnut-*` / `--ivory-*` / `--brass-*` / `--suit-*`）、**语义**（`--room-*`）、**文本专用阶**（`*-text`，只用于 `color`）、**纸张**（`--paper*`，只在纸条作用域重锚）与**功能色**。`{colors.canvas}`（felt-deep）是页面底，`{colors.surface}` / `{colors.surface-wood}` 是牌桌面板与房间面板，`{colors.ink}` / `{colors.ink-dim}` / `{colors.ink-muted}` 是文本三阶。
 
-- **主强调**：`{colors.primary}` 是黄铜；hover 用 `{colors.primary-hover}`，active 用 `{colors.primary-active}`，其上的文字固定 `{colors.on-primary}`。按钮主 CTA 是金属渐变件，不是平涂色块。
-- **语义反馈**：`{colors.success}`（苔藓绿）/ `{colors.danger}`（陶土红）/ `{colors.warning}`（黄铜）/ `{colors.info}`（鼠尾草灰绿）/ `{colors.freeze}`（霜钢蓝）；每个语义色配 12% 透明 `-bg` 底，hover 提至 18–20%，禁止霓虹高饱和色。
+- **主强调**：`{colors.primary}` 是黄铜；hover 用 `{colors.primary-hover}`，active 用 `{colors.primary-active}`。主 CTA 与蜜金实底上的文字只走 `--brass-fill-ink`（暗色 = `--primary-foreground` `#1a1612`，浅色由 `light-theme.css` 重锚）；`--stable-ink`（`#2a2113`）是象牙铭牌/纸面墨色，与前者职责不同（§2.7）。按钮主 CTA 是金属渐变件，不是平涂色块。
+- **语义反馈**：`{colors.success}`（苔藓绿）/ `{colors.danger}`（陶土红）/ `{colors.warning}`（黄铜）/ `{colors.info}`（鼠尾草灰绿）/ `{colors.freeze}`（霜钢蓝，实际 token 名为 `--poker-frost`，见 §2.2）；语义色配约 12% 透明 `-bg` 底（warning 例外：`color-mix(in srgb, var(--brass) 14%, transparent)`，与主强调同源），hover 提至 18–20%，禁止霓虹高饱和色。
 - **文字纪律**：`{colors.danger-text}`、`{colors.accent-text}`、`{colors.muted-text}` 等 `*-text` 阶只用于文字；填充、描边与渐变停靠继续用原语，保证深/浅主题 ≥4.5:1（主文字 ≥7:1）。
 - **纸条作用域**：`{colors.paper}` / `{colors.paper-ink}` / `{colors.paper-brass}` 只在 `.dealer-slip` 内生效并重锚 ink / brass / 语义 token；纸上禁止复用暗色房间亮阶语义色。
-- **浅色主题**：`html[data-theme="light"]` 仅翻转原语（如 `{colors.canvas}` 在浅色为 `#ebe5d7`），并改用 `--brass-fill*` 蜜金填充族；物理物件保持深色。令牌数值以 `src/styles/tokens.css` 与 `src/styles/light-theme.css` 为唯一实现权威。
+- **浅色主题**：`html[data-theme="light"]` 仅翻转原语（如 `{colors.canvas}` 在浅色为 `#ebe5d7`），并改用 `--brass-fill*` 蜜金填充族；物理物件保持深色。令牌数值以 `src/styles/tokens.css` 与 `src/styles/light-theme.css` 为唯一实现权威；本文只写设计意图与语义，不复制易变数值副本。
 
 ## Typography
 
 三族分工：**Fraunces**（`.font-display`，标题 / 品牌 / 铭牌 / 大数字）、**Inter Tight**（正文 / 按钮 / UI 控件）、**JetBrains Mono**（`.font-numeric`，筹码、BB、胜率、计时器等一切数值，`tabular-nums`）。中文回退 `'Source Han Serif SC','Songti SC',serif`（display）与 `system-ui`（sans）；**禁止中文斜体**，中文格言用 `.motto-engraved`。
 
 - 字号层级以 frontmatter `typography` 为准：`{typography.display-hero}`（48px / 500 / 1.05）用于开局大标题，`{typography.display-page}`（22px / 600）用于壳层页名，`{typography.display-panel}`（16px）用于面板标题，`{typography.body-md}`（13px）为默认正文，`{typography.reading-md}`（14px / 1.7，65ch 阅读列）用于课程正文，`{typography.eyebrow}`（10px / 600 / tracking 0.2em）仅作装饰性分组标签。
-- 功能信息微文字（导航标签、选项字母、图例释义、数值、徽章计数、术语别名）**下限 11px**（`{typography.caption}`）；9–10px 只留给装饰性 eyebrow。
+- 功能信息微文字（导航标签、选项字母、图例释义、数值、徽章计数、术语别名）**下限 11px**（`{typography.caption}` / `--text-2xs`）；10px（`--text-3xs`）只留给装饰性 eyebrow，9px 字号档已废止（§3.3）。
 - 数值、货币、百分比与计时一律 `{typography.numeric-lg}` / `{typography.numeric-md}`（JetBrains Mono）；中文段落中的强调用 `{colors.accent-text}` 而非斜体。
 - 格言用 `{typography.motto-sm}` + 两侧黄铜发线，英文可 italic，中文保持正体。
 
 ## Layout
 
-布局基于 **4px 基准**（frontmatter `spacing`: 4 / 8 / 12 / 16 / 20 / 24 / 32 / 40），8px 圆角为控件默认，间距与组件内部 padding 取 `spacing` 档位；禁止出现 17px 等游离字号或非 4 倍间距。
+布局基于 **4px 基准**（frontmatter `spacing`: 4 / 8 / 12 / 16 / 20 / 24 / 32 / 40），8px 圆角为控件默认（Tailwind `rounded-lg` 也实际渲染 8px，映射见 §4.1），间距与组件内部 padding 取 `spacing` 档位；禁止出现 17px 等游离字号或非 4 倍间距。
 
 - **壳层**：桌面侧栏 168px（折叠 64px）+ 顶栏 56px + 桌沿 12px，构成包住绿呢画布的 L 形木框；移动 `<768px` 隐藏侧栏，底栏 5 项接管，顶栏 48px、桌沿 10px。
 - **内容宽度三档**：L1 操作台 `max-w-[1400px]`；L2 课程主线与地图 `max-w-[1680px]`（内部必须自适应分栏）；L3 阅读 / 作答 `max-w-prose`（65ch）或 `max-w-3xl`。阅读页 `xl` 起为 768px 阅读列 + 264px 学习导轨。
@@ -323,17 +323,17 @@ components:
 
 阴影统一走 `--shadow-*` token，深色为带绿/棕调的暖投影，浅色改为暖棕投影；**禁止纯黑冷投影**，也禁止新增黄铜字面 rgba（用 `color-mix(in srgb, var(--brass) …)`）。
 
-- **层级**：`--shadow-sm`（卡片内小元素）→ `--shadow`（面板、按钮默认）→ `--shadow-lg`（弹窗、牌桌）→ `--shadow-brass-btn`（一级金属 CTA 的浮起）→ 纸张投影（`0 18px 40px rgba(20,14,6,.45)` + 顶高光）。
+- **层级**：`--shadow-sm`（卡片内小元素）→ `--shadow`（面板、按钮默认；纸条也用此投影）→ `--shadow-lg`（弹窗、牌桌）→ `--shadow-brass-btn`（一级金属 CTA 的浮起）。暗/浅两套数值只在 `src/styles/tokens.css` 与 `src/styles/light-theme.css` 定义（§4.2）；纸条阴影额外带顶高光 `inset 0 1px 0 rgba(255,250,235,.55)`（§5.23）。
 - **Z 轴**：背景 0 / 灯晕 1 / 壳层 2 / 桌沿 3 / 牌桌物件 5 / 顶栏·侧栏 10–20 / 移动底栏·Toast 50 / 纸张浮层·下拉·Tooltip 100。
 - **材质层级**：房间面板（胡桃木渐变）→ 绿呢牌桌（内阴影暗角 + 双层胡桃木轨）→ 纸条浮层（象牙纸 + 暖投影 = 离用户最近的「发牌员递过来」层）。浮层与提示属于房间面控件，使用 `--color-popover`，不套纸张材质。
 - **动效**：缓动 `standard` / `out` / `in` / `spring`，时长 fast 200ms、standard 300ms、slow 500ms、loop 1800ms；只动 `transform` 与 `opacity`，`prefers-reduced-motion` 全局降级，详见 §8。
 
 ## Shapes
 
-- **圆角**：`rounded` 刻度为 0 / 4 / 8 / 12 / 16 / full；8px（`{rounded.md}`）是按钮、输入框、面板默认，12px（`{rounded.lg}`）用于大卡片与弹窗，4px（`{rounded.sm}`）是纸条与紧凑标签，胶囊用 full。组件内部的 6px / 10px 属特化几何，不新增全局圆角档。
-- **牌桌**：椭圆牌桌使用 CSS `border-radius: 50% / 32%`（移动 `50% / 28%`），禁止用图片。
+- **圆角**：原始刻度为 0 / 4 / 8 / 12 / 16 / full（`--poker-radius-sm/md/lg/xl`，`tokens.css`）；8px 是按钮、输入框、面板默认，4px 是纸条与紧凑标签，胶囊用 full。**Tailwind 映射**以 `globals.css` 的 `@theme inline` 为准：`sm 4 / md 8 / lg 8 / xl 12`（`rounded-lg` 实际渲染 8px，不是 12px），大面板 / 弹窗需要 12/16px 时直接用 `--poker-radius-lg/xl`。保留 8px 渲染是紧致纸签/卡牌手感的有意裁定，不全局改 `rounded-lg`；组件内部的 6px / 10px 属特化几何，不新增全局圆角档（详见 §4.1）。
+- **牌桌**：真椭圆牌桌使用 CSS `border-radius`：桌面 `50% / 50%`，移动 `50% / 40%`（`.felt-arena` / `responsive.css`，设计与尺寸单源见 §5.24），禁止用图片。
 - **纸牌**：5:7.1 比例，小 42×60 / 中 56×80 / 大 76×108，圆角 7px；牌背胡桃底 + 45° 条纹 + 2px 黄铜边。筹码与庄码为正圆。
-- **镶嵌线**：黄铜发线 `.hairline-brass` 为 1px 居中渐隐线；牌桌双线木边为内描 8px + 10px 双环；面板与卡片顶边用发线模拟嵌铜工艺。
+- **镶嵌线**：黄铜发线 `.hairline-brass` 为 1px 居中渐隐线；牌桌木边为内描双环（桌面 8px 胡桃轨 + 10px 轨边，移动 5px + 6px，由 `--scene-rail*` 与 `.felt-arena` 实现）；面板与卡片顶边用发线模拟嵌铜工艺。
 
 ## Components
 
@@ -343,9 +343,9 @@ components:
 |---|---|---|
 | Button 金属族 | `{components.button-primary}`、`{components.button-primary-hover}`、`{components.button-primary-active}`、`{components.button-primary-disabled}`、`{components.button-secondary}`、`{components.button-quiet}`、`{components.button-destructive}` | 一级 `.btn-brass` 金属渐变（每屏唯一主动作）、二级 `.btn-metal` 深胡桃金属、三级 `.btn-quiet` 透明；状态：hover 渐变提亮、active 下沉 1px、disabled opacity 50% + 禁点、focus-visible 黄铜 2px ring；`hover` / `focus-visible` / `disabled` 不得省略。 |
 | Input / Textarea / Select | `{components.text-input}`、`{components.text-input-focused}`、`{components.text-input-error}` | 胡桃 / 深底、1px 输入边、8px 圆角；focus-visible 黄铜 ring；error 用 `danger-text` 文案 + 语义边；disabled opacity 50%；placeholder 使用 `muted-text`。 |
-| 面板与卡片 | `{components.panel}` | `.panel` 胡桃渐变 + 20px padding；`.panel-live` 顶部黄铜发线 + 呼吸 `.live-dot`；`.module-card` 40px 图标方块（≤8% 微纹理）；`.rec-item` 3px 左侧色条；`.scenario-card` 绿呢微观场景。 |
+| 面板与卡片 | `{components.panel}` | `.panel` 表面 `var(--hero-surface-gradient)` + 20px padding（§5.6）；`.panel-live` 顶部 2px 黄铜亮线 + 呼吸 `.live-dot`；`.module-card` 40px 图标方块（≤8% 微纹理）；`.rec-item` 3px 左侧色条；`.scenario-card` 绿呢微观场景。 |
 | 纸张浮层 | `{components.dealer-slip}` | `.dealer-slip` 象牙纸 + 顶部内缩黄铜发线 + 中央 10px 黄铜钉 + 暖投影；Dialog / 移动 Sheet（顶部 8px 圆角）/ 结果纸条共用；loading / 空态 / 错误态使用同一纸张壳层；入场 300ms 上浮 + 淡入，退场 200ms 淡出。 |
-| 导航 | `{components.nav-item}`、`{components.nav-item-active}` | 侧栏 `.nav-item` 默认 `muted-text`，hover 提亮，active 为黄铜亮字 + 左侧黄铜渐底 + 右侧庄码 D；移动底栏 ≥44px；顶栏只放快捷入口，不承载主导航。 |
+| 导航 | `{components.nav-item}`、`{components.nav-item-active}` | 侧栏六项扁平导航（学习首页 / 课程主线 / 训练 / 速训 / 进度中心 / 帮助），设置走顶栏齿轮；active 为黄铜亮字 + 12–14% 黄铜渐底胶囊 + 1px 黄铜内描边 + 左侧 3px 黄铜竖条 + 右侧庄码 D；折叠态仅图标 + 3px 黄铜圆点（§5.7 / §5.24）；移动底栏 ≥44px；顶栏只放快捷入口，不承载主导航。 |
 | 徽章与状态 | `{components.badge-success}`、`{components.badge-danger}`、`{components.badge-info}` | 语义 12% 底 + 同色文字 + 11px 下限；五级反馈 `.grade-best` ~ `.grade-blunder` 统一左色条；冻结卡用霜钢蓝、已完成用黄铜钢印 `.stamp`（不用绿色对勾）；warning 与主强调同色但只用于提示。 |
 | 数据展示 | `{components.progress-bar}` | 进度条 / 进度环 / 铭牌 / 统计卡 / 微图 / 权益条全部用 `font-numeric`；进度填充为黄铜渐变 + 弱 glow；空态与未开始用 `hairline` 虚线 / 低透明度轨道。 |
 | 扑克物理件 | `{components.playing-card}`、`{components.casino-plaque}` | 牌面象牙渐变 + 45° 暗纹；筹码径向渐变；庄码正圆黄铜 D；铭牌象牙底 + 内描双环 + Fraunces 数值；纸牌 / 筹码 / 牌桌全部 CSS 或 SVG，不用位图。 |
@@ -363,7 +363,7 @@ components:
 - 强调可达性：WCAG 2.1 AA、44px 触摸目标、focus-visible 黄铜焦点环、`prefers-reduced-motion` 降级、颜色之外提供图标 / 文案。
 
 **Don't**
-- 不出现纯黑 `#000`、纯白 `#fff`、高饱和霓虹色（`#4ade80` / `#f87171` / `#60a5fa` / `#fbbf24` 等）或蓝紫主 CTA。
+- 不出现纯黑 `#000`、纯白 `#fff`（高对比可访问性例外：`prefers-contrast: high` 下 `--ivory` 置 `#ffffff`，见 §1.2）、高饱和霓虹色（`#4ade80` / `#f87171` / `#60a5fa` / `#fbbf24` 等）或蓝紫主 CTA。
 - 不用扁平纯色做一级主按钮；不把纸张材质用于常驻导航或大面积页面底色；不在纸上复用暗色房间亮阶语义色。
 - 不用 emoji 充当交互图标；不使用中文斜体；不用图片绘制椭圆牌桌；不删除 `.table-rail`。
 - 不新增第二套强调色、重复导航层或游离 token；改动画参数必须引用 `src/shared/utils/motion.ts` 与动效 token。
@@ -372,7 +372,7 @@ components:
 
 - **桌面 ≥1024px**：侧栏 + 顶栏构成 L 形木框，内容按 L1/L2/L3 三档限宽居中；课程主线与地图展宽到 L2 时内部用自适应分栏承接。
 - **平板 768–1023px**：侧栏保留，网格降为单列，训练场 2 列，桌沿保留。
-- **移动 <768px**：侧栏切换为底部导航（5 项，≥44px）；顶栏 48px；面板 padding 12px；训练场保持 2 列；答题按钮 2×2 grid、min-height 44px；所有区域不得出现横向滚动；椭圆牌桌紧凑为三分区。
+- **移动 <768px**：侧栏切换为底部导航（5 项，≥44px）；顶栏 48px；面板 padding 12px；训练场保持 2 列；答题按钮 2×2 grid、min-height 44px；所有区域不得出现横向滚动；椭圆牌桌保持真椭圆并按移动口径收窄为 `50% / 40%`（§5.24 / §6.3）。
 - **阅读**：移动端顶部 2px 黄铜阅读进度条；正文阅读列 max 65ch；`prefers-reduced-motion: reduce` 下去掉位移动画并保留淡入淡出或直接切换。
 
 ## Known Gaps
@@ -396,7 +396,7 @@ components:
 
 ### 1.2 三不原则
 1. **不出现纯黑 `#000`**：最深色 `--poker-felt-deep #0e1a14`（深墨绿），阴影带绿/棕调
-2. **不出现纯白 `#fff`**：最亮色 `--poker-ivory #f3ebd9`（象牙米白）
+2. **不出现纯白 `#fff`**：最亮色 `--poker-ivory #f3ebd9`（象牙米白）。**高对比可访问性例外**：`prefers-contrast: high` 下 `:root` 将 `--ivory` 置 `#ffffff`（`src/styles/base.css:175-188`），只在用户开启系统高对比时生效，不改变默认主题
 3. **不使用第二种强调色**：除语义色外，所有可交互/高亮/装饰只用黄铜色系
 
 ### 1.3 反 SaaS 饱和色禁令
@@ -457,7 +457,7 @@ components:
 | | `--poker-brass-deep` | `#a07d3d` | 黄铜暗侧、按压态、渐变停靠（不作文字色 —— 文字用 `--brass-text`，§2.7） |
 | | `--poker-brass-dark` | `#8a6b30` | 黄铜最深、暗纹 |
 | | `--poker-brass-muted` | `#b09050` | 黄铜中阶、次级强调 |
-| | `--poker-brass-glow` | `rgba(232,201,126,0.12)` | 黄铜辉光背景 |
+| | `--poker-brass-glow` | `color-mix(in srgb, var(--brass-bright) 12%, transparent)`（`--brass-glow`，`tokens.css:34`） | 黄铜辉光背景 |
 
 ### 2.2 语义色（低饱和牌室化，v1.1）
 
@@ -465,9 +465,11 @@ components:
 |---|---|---|---|
 | `--poker-success` | `#7fb883`（苔藓绿） | `rgba(127,184,131,0.12)` | +EV、正确、已掌握、完成 |
 | `--poker-danger` | `#c25a4c`（陶土红） | `rgba(194,90,76,0.12)` | 弃牌、错误、-EV、严重警告 |
-| `--poker-warning` | `#c9a25e`（黄铜同色） | `rgba(201,162,94,0.12)` | 注意、计时器紧迫（与主强调色统一） |
-| `--poker-info` | `#8ba59b`（鼠尾草灰绿） | `rgba(139,165,155,0.12)` | 提示、中性说明、GTO 推荐 |
-| `--poker-freeze` | `#a8c4cf`（霜钢蓝） | `rgba(168,196,207,0.12)` | 冻结卡、保护类状态（非 CTA） |
+| `--poker-warning` | `#c9a25e`（黄铜同色） | `color-mix(in srgb, var(--brass) 14%, transparent)`（`--poker-warning-bg`；light 同为 14%） | 注意、计时器紧迫（与主强调色统一） |
+| `--poker-info` | `#8ba59b`（鼠尾草灰绿） | `rgba(139,165,155,0.12)`（`--poker-info-bg`） | 提示、中性说明、GTO 推荐 |
+| `--poker-frost`（深阶 `--poker-frost-deep` `#5e8796`） | `#a8c4cf`（霜钢蓝） | `rgba(168,196,207,0.12)`（`--poker-frost-bg`） | 冻结卡、保护类状态（非 CTA） |
+
+> 语义 token 以 `src/styles/tokens.css:68-88` 为准（light 覆盖见 `light-theme.css:31-52`）。冻结色唯一命名是 `--poker-frost` / `--poker-frost-deep` / `--poker-frost-bg`，`--poker-freeze` 不存在；`--poker-moss`（`#6a8a5a`）与 `--poker-success`（`#7fb883`）是两个独立 token（§2.4）。
 
 使用规则：
 - 必须搭配 `-bg` 变体作底色，禁止大面积纯语义色做背景
@@ -480,34 +482,36 @@ components:
 ### 2.3 花色
 | Token | 颜色 | 花色 |
 |---|---|---|
-| `--poker-heart` / `--poker-diamond` | `#d04545`（酒红，非正红） | ♥ ♦ |
-| `--poker-club` / `--poker-spade` | `#f3ebd9`（象牙白） | ♣ ♠ |
+| `--suit-heart` / `--suit-diamond` | `#d04545`（酒红，非正红） | ♥ ♦ |
+| `--suit-club` / `--suit-spade` | `#f3ebd9`（象牙白；light 重锚 `#2a2113`，`light-theme.css:68-70`） | ♣ ♠ |
 
-> **v1.3.1 变更**：♣♠ 由深棕近黑 `#1a1308` 改为象牙白 `#f3ebd9`。原因：本平台默认暗底（felt 绿呢），深棕色花色在暗底几乎不可见；象牙白花色在绿呢/胡桃暗底上对比度充足（≥7:1），同时与牌面象牙色系一致。亮底场景（如分享卡片 canvas）需单独覆盖为深色花色。
+> **v1.3.1 变更**：♣♠ 在暗色由深棕近黑改为象牙白 `#f3ebd9`（`tokens.css:111-115`）。原因：本平台默认暗底（felt 绿呢），深棕色花色在暗底几乎不可见；象牙白花色在绿呢/胡桃暗底上对比度充足（≥7:1），同时与牌面象牙色系一致。浅色主题下 ♣♠ 自动翻为深墨 `#2a2113` 保证可读；亮底场景（如分享卡片 canvas）需单独覆盖为深色花色。花色 token 的唯一命名是 `--suit-*`，无 `--poker-heart` / `--poker-diamond` / `--poker-club` / `--poker-spade` 别名。
 
 ### 2.4 功能装饰色（慎用）
 | Token | HEX | 用途 |
 |---|---|---|
-| `--poker-gold` | `#d4a84b` | 金牌/成就徽章（v1.3.2 已落地 globals.css） |
-| `--poker-bronze` | `#cd7f32` | 铜牌徽章（v1.3.2 新增；银牌用 `--poker-ivory-dim` 暖银、钻石用 `--poker-frost`） |
-| `--poker-clay` | `#a83838` | 红色筹码（黏土红）；作文字时用 `--clay-text`（§2.7） |
-| `--poker-sage` | `#6b8e7a` | 辅助图表（已被 --poker-info 取代，保留兼容）；作文字时用 `--sage-text`（§2.7） |
-| `--poker-indigo` / `--poker-indigo-bright` | `#4a5a7a` / `#8ea4c4` | 石板靛（策略/进阶类标签底 / 暗底文字亮阶，v1.3.2） |
-| `--poker-terra` / `--poker-terra-bright` | `#965a3e` / `#c98a63` | 陶土赭（心理/弱项类标签底 / 暗底文字亮阶，v1.3.2） |
-| `--poker-frost` / `--poker-freeze` | `#a8c4cf` | 霜钢蓝（冻结卡） |
-| `--poker-moss` / `--poker-success` | `#7fb883` | 苔藓绿（成功态） |
-| `--poker-terracotta` / `--poker-danger` | `#c25a4c` | 陶土红（危险态） |
+| `--poker-gold` | `#d4a84b` | 金牌/成就徽章（`tokens.css:87`） |
+| `--poker-bronze` | `#cd7f32` | 铜牌徽章；银牌用 `--poker-ivory-dim` 暖银、钻石用 `--poker-frost` |
+| `--clay` | `#a83838` | 红色筹码（黏土红）；作文字时用 `--clay-text`（§2.7） |
+| `--sage` | `#6b8e7a` | 中性数据 / 策略条；作文字时用 `--sage-text`（§2.7） |
+| `--poker-indigo` / `--poker-indigo-bright` | `#4a5a7a` / `#8ea4c4` | 石板靛（策略/进阶类标签底 / 暗底文字亮阶） |
+| `--poker-terra` / `--poker-terra-bright` | `#965a3e` / `#c98a63` | 陶土赭（心理/弱项类标签底 / 暗底文字亮阶） |
+| `--poker-frost` / `--poker-frost-deep` | `#a8c4cf` / `#5e8796` | 霜钢蓝（冻结卡；`--poker-frost-bg` 为 12% 底） |
+| `--poker-moss` | `#6a8a5a` | 苔藓绿（辅助图表 / 低优先级语义） |
+| `--poker-success` | `#7fb883` | 成功态（与 `--poker-moss` 分开定义，见 §2.2） |
+| `--poker-danger` | `#c25a4c` | 陶土红（危险态） |
 | `--poker-leather` | `#c08a5a` | 皮革赭（hand-history 模块主题色，§5.18） |
 
+> **命名唯一性**：上表为 `src/styles/tokens.css` 的实际 token 名，禁止复活已废弃或从未落地的别名（`--poker-clay`、`--poker-sage`、`--poker-terracotta`、`--poker-freeze`、`--poker-heart` / `--poker-diamond` / `--poker-club` / `--poker-spade`、`--poker-shadow` / `--poker-shadow-sm` / `--poker-shadow-lg` / `--poker-shadow-brass`）。`src/shared/components/poker/Chip.test.tsx` 已断言红色筹码只引用 `--clay`、不得出现 `--poker-clay`。
+
 ### 2.5 渐变规范
-- **页面底**：`radial-gradient(ellipse 65% 55% at 50% 30%, transparent 50%, rgba(14,26,20,0.35) 78%, rgba(14,26,20,0.55) 100%)`（暗角，对齐 felt-deep `#0e1a14`）
-- **页面灯晕**：`radial-gradient(ellipse 75% 55% at 50% 25%, rgba(232,201,126,0.06) 0%, transparent 65%)`
-- **黄铜按钮**：`linear-gradient(180deg, #f0d48a 0%, #c9a25e 50%, #a07d3d 100%)`
-- **黄铜横幅**：`linear-gradient(180deg, #d4b068 0%, #c9a25e 50%, #b48f44 100%)`（略深于按钮）+ 顶高光 `rgba(255,240,200,0.45)` + 底暗影 `rgba(0,0,0,0.12)`
-- **胡桃面板**：`linear-gradient(180deg, #241a10 0%, #1a1308 100%)`（对齐 walnut `#241a10`）
-- **雕刻发线**：`linear-gradient(90deg, transparent, rgba(201,162,94,0.5), transparent)`
-- **牌桌绿呢**：多层 radial-gradient 叠加，中心亮边缘暗（见 `.felt-arena`）
-- **深色金属按钮**：`linear-gradient(180deg, #4a3218, #2a1c0a)` + inset 0 1px 0 brass(0.15)
+- **页面底暗角**（`base.css` `body::after`）：`radial-gradient(ellipse 65% 55% at 50% 30%, transparent 50%, rgba(6,13,9,0.35) 78%, rgba(6,13,9,0.55) 100%)`（端色即 `--grad-felt-deep-2` `#060d09`）
+- **页面灯晕**（`base.css` `body::before`）：`radial-gradient(ellipse 75% 55% at 50% 25%, color-mix(in srgb, var(--brass-bright) 6%, transparent) 0%, transparent 65%)`
+- **黄铜按钮 / 横幅**：统一读 `var(--brass-fill-gradient)`（`tokens.css:274`；dark `#f0d48a → #c9a25e → #a07d3d`，light 由 `light-theme.css:99` 重锚）。`.btn-brass`、`.path-banner`、`.quick-drill-card`、`.streak-dot.today` 共用同一渐变，不存在「横幅略深于按钮」的第二套渐变；hover / active 用 `--brass-fill-gradient-hover` / `-active`。
+- **胡桃面板**：`.panel` 读 `var(--hero-surface-gradient)`（`tokens.css:224`：dark `--walnut → --felt-deep`；light `light-theme.css:77`：`--felt → --felt-raised`），不单独写 `#241a10 → #1a1308` 私有渐变。
+- **雕刻发线**：`.hairline-brass` 用 `linear-gradient(90deg, transparent, color-mix(in srgb, var(--brass) 50%, transparent), transparent)`（`components-core.css:648`）；禁止新增黄铜字面 rgba（§2.8）。
+- **牌桌绿呢**：多层 radial-gradient 叠加，中心亮边缘暗（`--grad-felt-1..5`，见 `.felt-arena`）。
+- **深色金属按钮**：`.btn-metal` 用 `linear-gradient(180deg, var(--grad-walnut-dark-1), var(--grad-walnut-dark-2))` + 黄铜 inset 高光（`components-core.css:601-606`）。
 
 ### 2.6 纸张色板（v1.8.0）
 
@@ -544,12 +548,19 @@ components:
 | `--clay-text` | `#e3907b` | `#a8442f` | 文字色：clay 语义文字（felt 5.79:1 / felt-raised 4.70:1） |
 | `--danger-text` | `#e3907b` | `#a63f30` | 文字色：错误 / 亏损 / -EV（felt 5.79:1；danger-bg 底 5.23:1） |
 | `--sage-text` | `#9fc0a9` | `#2f6b3a` | 文字色：中性数据 / 辅助说明（felt 7.18:1 / felt-raised 5.82:1） |
-| `--brass-text` | `#c9a25e` | `#7d5c22` | 文字色：黄铜强调文字（eyebrow / 小标签 / 数值 / 链接）（dark felt 5.98:1、felt-raised 4.85:1；light felt 5.30:1、felt-raised 5.67:1、felt-deep 4.70:1；纸上落 `--paper-brass` 4.55:1） |
-| `--ivory-muted` | `#b0a68c` | `#74694e` | 最低阶说明文字（felt 5.89:1 / felt-raised 4.78:1） |
+| `--brass-text` | `#c9a25e` | `#75531d`（`light-theme.css:58`） | 文字色：黄铜强调文字（eyebrow / 小标签 / 数值 / 链接）（dark felt 5.98:1、felt-raised 4.85:1；light felt 6.13:1、felt-raised 6.58:1、walnut 5.80:1、walnut-raised 5.12:1；纸上落 `--paper-brass`） |
+| `--ivory-muted` | `#b0a68c` | `#665b43`（`light-theme.css:22`） | 最低阶说明文字（dark felt 5.89:1 / felt-raised 4.78:1；light felt-deep 5.13:1 / walnut-raised 4.80:1） |
+
+> **浅色同源**：`#7d5c22` 在浅色是 `--brass-deep`（`light-theme.css:26`，也等于纸面 `--paper-brass`），不是 `--brass-text`；`--brass-text` 浅色值为 `#75531d`，`--ivory-muted` 浅色值为 `#665b43`（§2.8 同值）。
+
+**墨色职责（两种墨不混用）**：
+
+- `--primary-foreground`（dark `#1a1612`）→ `--brass-fill-ink`（light 重锚 `#241c10`）：黄铜渐变 / 蜜金实底上的文字（`.btn-brass`、`.pill.active`、侧栏庄码 D）；frontmatter `colors.on-primary` 指此墨色。
+- `--stable-ink`（`#2a2113`，主题不变）：象牙铭牌、纸面深墨与 brass / ivory 上的稳定墨色。`globals.css:36` 的 `--color-primary-foreground: var(--stable-ink)` 是 shadcn 遗留映射，实测 `text-primary-foreground` / `bg-primary` 在 `src/**/*.tsx` 中 0 处使用，当前无视觉影响；后续可清理该死映射（本任务不改代码）。文档以实际 token 映射为准，不以 `--color-primary-foreground` 反推 `--brass-fill-ink`。
 
 使用规则：
 - 四个 `*-text` 只用于 `color` / `text-[...]`，**禁止**用作 `bg-*` / `border-*` / `fill-*`；填充、描边、渐变停靠继续用 `--clay` / `--danger` / `--sage` / `--brass` / `--brass-deep` / `--poker-danger` 原值。
-- 黄铜文字一律 `--brass-text`（dark felt 5.98:1 / felt-raised 4.85:1；light felt 5.30:1 / felt-raised 5.67:1），`text-[var(--brass-text)]` 取代 `text-[var(--brass)]`；`--brass` / `--brass-deep` 只作填充、描边、图标与渐变停靠，不得作正文文字色。`--brass-text` 在 dark 与 `--brass` 同值（`#c9a25e`），暗色观感零变化，仅在 light / 纸面 / 高对比档切换。
+- 黄铜文字一律 `--brass-text`（dark felt 5.98:1 / felt-raised 4.85:1；light felt 6.13:1 / felt-raised 6.58:1 / walnut-raised 5.12:1），`text-[var(--brass-text)]` 取代 `text-[var(--brass)]`；`--brass` / `--brass-deep` 只作填充、描边、图标与渐变停靠，不得作正文文字色。`--brass-text` 在 dark 与 `--brass` 同值（`#c9a25e`），暗色观感零变化，仅在 light / 纸面 / 高对比档切换。
 - 纸张作用域（`.dealer-slip`）内三者重锚为 `--paper-danger` / `--paper-success`，`--brass-text` 重锚为 `--paper-brass`，`--ivory-muted` 重锚为 `--paper-ink-muted`（§5.23、§2.6）。
 - `prefers-contrast: high` 下再提亮一档（dark）/ 加深一档（light），与 `--ivory-muted` 的高对比处理同步。
 
@@ -570,8 +581,8 @@ components:
 | `--felt-deep` | `#ebe5d7` | 页面羊皮纸底 |
 | `--felt` / `--felt-raised` | `#f5f0e4` / `#fcf8ee` | 面板 / 抬升面 |
 | `--walnut` / `--walnut-raised` | `#f0ead9` / `#e6dcc7` | 浅木侧栏 / 抬升 |
-| `--ivory` / `--ivory-dim` / `--ivory-muted` | `#2a2113` / `#4c4230` / `#665b43` | 深墨文字；muted 在 felt-deep 5.13:1、walnut-raised 4.80:1 |
-| `--brass-text` | `#7d5c22` | 黄铜文字深阶（felt 5.30:1） |
+| `--ivory` / `--ivory-dim` / `--ivory-muted` | `#2a2113` / `#4c4230` / `#665b43` | 深墨文字；muted 在 felt-deep 5.13:1、walnut-raised 4.80:1（§2.7 同值） |
+| `--brass-text` | `#75531d` | 黄铜文字深阶（felt 6.13:1 / felt-raised 6.58:1 / walnut-raised 5.12:1；`#7d5c22` 是 `--brass-deep`，勿混） |
 | `--clay-text` / `--danger-text` / `--sage-text` | `#a8442f` / `#a63f30` / `#2f6b3a` | 语义文字深阶 |
 | `--hero-surface-gradient` | `felt → felt-raised` | Hero/panel 线性底；dark 为 `walnut → felt-deep` |
 | `--question-card-gradient` | `walnut → walnut-raised` | 题目卡专用 |
@@ -605,7 +616,7 @@ components:
 - **牌桌物理件**：新增 `--scene-vignette*` / `--scene-drop-*` / `--scene-rail*`。light 下绿呢仍为深色，但去掉近黑收边、改用暖棕投影与胡桃木轨；dark 值等于原实现，观感不变。
 - **位置语义**：`--position-selected-bg/ink` 在 light 下取蜜金（dark 保留 sage）；`--sage-fill`（light `#4f7059`）承载 sage 实底徽章/策略条上的象牙字；`PositionBadge` 的 clay / sage 实底文字改用 `--stable-ivory`，避免 light 下 `--ivory` 翻成深墨导致对比不足。
 - **条带材质**：`.difficulty-ladder` / `.streak-dot.missed` / `.rec-item:hover` / 移动端 `.quick-path-node` 改由 `var(--walnut*)` 混色，不再使用深棕字面 rgba。
-- 守卫白名单不新增：本节全部为 token 声明与既有规则的 token 化，`lightThemeSurfaceGuard` 的 16 个选择器与黑色 rgba 棘轮保持不变。
+- 守卫白名单只减不增：本节全部为 token 声明与既有规则的 token 化；`lightThemeSurfaceGuard` 的组件级浅色选择器只允许环境光 3 条（`.felt-ambient` / `body::before` / `body::after`，见 `src/guards/README.md`），黄铜字面 rgba 清零与黑色 rgba 棘轮保持不变，不得新增。
 
 ---
 
@@ -614,7 +625,7 @@ components:
 ### 3.1 三族分工
 | CSS 类 | 字体族 | 用途 |
 |---|---|---|
-| `.font-display` | **Fraunces** (opsz=144, SOFT=30, WONK=1, 500/600) | 标题、品牌名、大数字、铭牌 |
+| `.font-display` | **Fraunces**（基线 `base.css:64-70`：`opsz 96`、`SOFT 50`、`letter-spacing -0.012em`、`font-weight 500`；无 `WONK`；标题类组件可按需覆盖 `opsz 144`） | 标题、品牌名、大数字、铭牌 |
 | `body / 默认` | **Inter Tight** 400/500/600 | 正文、按钮、UI 控件 |
 | `.font-numeric` | **JetBrains Mono** (tabular-nums) | 筹码、BB、胜率、百分比、计时器 |
 
@@ -622,7 +633,7 @@ components:
 
 ### 3.2 禁用规则（v1.1）
 - **禁止中文斜体**：中文字形无斜体设计，浏览器合成 italic 会产生锯齿伪斜。中文格言必须使用 `.motto-engraved` 组件，不得用 `font-style: italic`
-- 英文格言 italic 仅在 Fraunces 上使用，显式设置 `font-variation-settings:'opsz'144,'SOFT'50`
+- 英文格言 italic 仅在 Fraunces 上使用，沿用 `.font-display` 的 `opsz 96` / `SOFT 50` 基线（`base.css`）；组件可单独覆盖 `opsz 144`，不写 `WONK`
 
 ### 3.3 字号层级
 | 层级 | 字号 | 字族 | 字重 | 行高 | 用途 |
@@ -633,7 +644,7 @@ components:
 | H3 / Section | 13–14px | Inter Tight | 600 | 1.4 | 小节标题、标签 |
 | Body | 12–13px | Inter Tight | 400/500 | 1.5 | 正文 |
 | Caption / 微文字 | 11px 起 | Inter Tight | 400 | 1.4 | 注释、次要信息；**功能性微文字下限 11px**（导航标签、选项字母、图例释义、数值、徽章计数、术语别名等承载功能信息的微文字，详见 §13.3.3） |
-| Eyebrow | 9–10px | Inter Tight | 600 uppercase | 1.2 | 使用 `text-3xs`（9px）/ `text-2xs`（10px）主题令牌，tracking 0.18–0.2em，**仅限装饰性分组标签**（aria-hidden 或非信息承载）；功能性微文字一律 `text-[11px]` / `text-xs` |
+| Eyebrow | 10px | Inter Tight | 600 uppercase | 1.2 | 使用 `text-3xs`（`--text-3xs: 10px`，`globals.css:59-62`），tracking 0.18–0.2em，**仅限装饰性分组标签**（aria-hidden 或非信息承载）；`text-2xs` 是 11px 功能下限，功能性微文字一律 `text-[11px]` / `text-xs`；9px 字号档已废止 |
 | Numeric Big | 28–36px | Fraunces/JetBrains | 600/700 | 1 | 铭牌数值、关键数据 |
 | Lesson Reading / 课程阅读正文 | 14px | Inter Tight | 400/500 | 1.7 | 课程理论讲解正文（max-w-prose 65ch 阅读列） |
 | Lesson Heading / 课程内容标题 | 20px | Fraunces | 600 | 1.4 | 课程内容 heading 段 |
@@ -646,35 +657,39 @@ components:
 ### 4.1 间距与圆角（4px 基准）
 | 代号 | 值 | 用途 |
 |---|---|---|
-| `--poker-radius-sm` | 4px | 小芯片、tag |
-| `--poker-radius-md` | 8px | 按钮、输入框、徽章、卡片（v1.1 统一） |
-| `--poker-radius-lg` | 12px | 大卡片、弹窗 |
-| `--poker-radius-xl` | 16px | 大面板、大弹窗 |
-| 椭圆牌桌 | `50% / 32%` | 真实赌场牌桌宽椭圆比 |
+| `--poker-radius-sm` | 4px | 小芯片、tag、纸条（`.dealer-slip`） |
+| `--poker-radius-md` | 8px | 按钮、输入框、徽章、面板默认（`.panel` / `.btn-brass` 等实际消费） |
+| `--poker-radius-lg` | 12px | 大卡片、弹窗（显式使用） |
+| `--poker-radius-xl` | 16px | 大面板、大弹窗（显式使用） |
+| 真椭圆牌桌 | 桌面 `50% / 50%` · 移动 `50% / 40%` | 真椭圆牌桌，设计单源见 §5.24 |
 | 筹码/庄码 | 50% | 正圆 |
+
+**Tailwind 映射（实际渲染）**：`globals.css:67-71` 的 `--radius-sm/md/lg/xl` 分别映射到 `--poker-radius-sm/md/md/lg`，即 `sm 4 / md 8 / lg 8 / xl 12`；`rounded-md` 与 `rounded-lg` 都渲染 8px，12px 只由 `--poker-radius-lg` 显式使用。**设计理由**：紧致纸签 / 卡牌手感，控件与常规卡片统一收在 8px；大面板与弹窗用 `--poker-radius-lg`（12px）/ `--poker-radius-xl`（16px）拉开层级。全仓 `rounded-lg` 保持 8px 渲染，不做全局迁移；如未来把 `--radius-lg` 改为 12px，需单独立项并复核所有纸质表面。
 
 布局间距使用 `4/8/12/16/20/24/32/40`，保持 4px 倍数。
 
 ### 4.2 阴影层级
-| Token | 值 | 语义 |
+| Token | 单源 | 语义 |
 |---|---|---|
-| `--poker-shadow-sm` | `0 1px 3px rgba(0,0,0,0.35)` | 卡片内小元素、chip |
-| `--poker-shadow` | `0 4px 14px rgba(0,0,0,0.45)` | 面板、按钮默认 |
-| `--poker-shadow-lg` | `0 12px 40px rgba(0,0,0,0.55)` | 弹窗、悬浮面板、牌桌 |
-| `--poker-shadow-brass` | `0 4px 20px rgba(201,162,94,0.15)` | 黄铜高亮（CTA glow） |
-| `--shadow-brass-btn` | `0 2px 6px rgba(0,0,0,.45), 0 6px 18px rgba(201,162,94,.28), inset 0 1px 0 rgba(255,240,200,.55)` | 一级黄铜主 CTA 的金属浮起（§5.5） |
+| `--shadow-sm` | `tokens.css:254`（light `light-theme.css:82`） | 卡片内小元素、chip |
+| `--shadow` | `tokens.css:255`（light `light-theme.css:83`） | 面板、按钮默认、纸条投影 |
+| `--shadow-lg` | `tokens.css:256`（light `light-theme.css:84`） | 弹窗、悬浮面板、牌桌 |
+| `--shadow-brass` | `tokens.css:257`（light `light-theme.css:85`） | 黄铜高亮（CTA glow） |
+| `--shadow-brass-btn` | `tokens.css:264`（light `light-theme.css:86`） | 一级黄铜主 CTA 的金属浮起（§5.5）；dark 为 `0 3px 10px color-mix(in srgb, var(--brass) 25%, transparent), inset 0 1px 0 rgba(255,240,200,0.55)` |
 
-特殊：
-- **牌桌投影**：`0 14px 40px rgba(0,0,0,0.5), 0 30px 60px rgba(0,0,0,0.35)`（双层浮起）
-- **inset 绿呢暗角**：`inset 0 0 100px rgba(0,0,0,0.55)`
-- **黄铜横幅深投影**：`0 4px 18px rgba(0,0,0,0.3)`（模拟金属重量感）
+> **命名**：阴影 token 的唯一前缀是 `--shadow-*`（无 `--poker-shadow*` 别名）；数值只在 `tokens.css` / `light-theme.css` 定义，本文不复制两套副本。
+
+特殊（均以 token 表达）：
+- **牌桌投影**：`var(--scene-drop-md), var(--scene-drop-lg)`（双层浮起，`tokens.css:272`）
+- **inset 绿呢暗角**：`inset 0 0 100px var(--scene-vignette)`（`tokens.css:270`）
+- **黄铜横幅深投影**：`rgba(10,8,4,.3)` 暖阴影，`.path-banner` 用 `0 4px 18px`、`.quick-drill-card` 用 `0 4px 16px`（`components-academy.css:6` / `components-core.css:525`，§5.9）
 
 ### 4.3 边框与雕刻线
-- 默认边框：`1px solid #4a3825`
-- 黄铜发光边：`1px solid var(--poker-brass)` + `box-shadow: 0 0 8px rgba(232,201,126,0.4)`
-- 双线木边（牌桌 rail）：`inset 0 0 0 8px #1a1308, inset 0 0 0 10px #4a3825`
-- 金色内描线（牌面）：`inset 0 0 0 3px rgba(255,255,255,0.4), inset 0 0 0 4px rgba(201,162,94,0.3)`
-- 黄铜雕刻发线 `.hairline-brass`：`height:1px; background:linear-gradient(90deg, transparent, rgba(201,162,94,0.5), transparent);`
+- 默认边框：`1px solid var(--walnut-border)`
+- 黄铜发光边：`1px solid var(--brass)` + `box-shadow: var(--shadow-brass-glow-sm)`（`0 0 8px color-mix(in srgb, var(--brass) 50%, transparent)`，`tokens.css:259`）
+- 双线木边（牌桌 rail）：桌面 `inset 0 0 0 8px var(--scene-rail), inset 0 0 0 10px var(--scene-rail-edge)`（移动 5px + 6px，`components-core.css:270-273` / `responsive.css:28-34`）
+- 金色内描线（牌面）：`inset 0 0 0 3px rgba(255,255,255,0.4), inset 0 0 0 4px color-mix(in srgb, var(--brass) 30%, transparent)`（`components-core.css:348`）
+- 黄铜雕刻发线 `.hairline-brass`：`height:1px; background:linear-gradient(90deg, transparent, color-mix(in srgb, var(--brass) 50%, transparent), transparent);`（`components-core.css:648`）
 
 ---
 
@@ -697,38 +712,40 @@ components:
 
 ### 5.3 庄码 Dealer Button
 - 正圆 22–36px，黄铜渐变
-- 居中斜体 Fraunces "D" 字，颜色 `#3a2810`
+- 居中斜体 Fraunces "D" 字，颜色 `text-[var(--primary-foreground)]`（`AppLayout.tsx:139-141`；与 §2.7 的蜜金实底墨色同源）
 - 用于：导航 active 指示、座位庄家位
 - **折叠态降级例外**：侧边栏折叠（仅图标，w-16）时庄码降级为激活项图标下方 3px 黄铜小圆点（`--brass`），避免 22px 庄码与 20px 图标重叠；展开态恢复完整庄码
 
 ### 5.4 赌场铭牌 `.casino-plaque`
-- 象牙白底 `#f3ebd9→#e8dcc0`，1px 黄铜边，6px 圆角
-- 内描金双环（3px 白 + 4px 黄铜半透明）
-- 三层结构：大数值（Fraunces 22–28px）/ 标签（8–9px uppercase）/ 副标（JetBrains 9–10px）
+- 象牙白底 `var(--stable-ivory) → var(--grad-plaque)`（`tokens.css:168/126`），1px 黄铜边（`color-mix(in srgb, var(--brass) 50%, transparent)`），6px 圆角
+- 内描金双环（3px 白 + 4px 黄铜半透明；`components-core.css:348`）
+- 三层结构：大数值（Fraunces 22px；`plaque-sm` 18px / 移动 15px）/ 标签（11px uppercase，`--plaque-ink-muted`）/ 副标（JetBrains 11px，`--ivory-muted`）——功能性微文字 11px 下限，无 8–9px 档
 - 黄铜变体 `.casino-plaque-brass`：金底棕字+外发光（v1.1 起慎用，避免与 ELO 徽章重复）
 - 小尺寸 `.plaque-sm`：用于椭圆牌桌四角
 - **ELO 徽章专用** `.elo-badge`：♠+段位+数字，独立使用，不与 brass plaque 重复展示
 
-### 5.5 按钮（v1.1 全面修订）
+### 5.5 按钮（金属族，单一实现）
 
-| 类 | 背景 | 文字 | 边框/阴影 | 用途 |
+当前样式只保留三级金属族（`components-core.css` 的 `.btn-brass` / `.btn-metal` / `.btn-quiet`，均入 `@layer components`）；旧 `.btn-fold` / `.btn-call` / `.btn-allin` / `.btn-ghost` 已不存在，禁止在文档或组件中引用。
+
+| 类 | 表面 | 文字 | 边框 / 阴影 | 用途 |
 |---|---|---|---|---|
-| `.btn-brass` 主 CTA | 黄铜渐变 `#f0d48a→#c9a25e→#a07d3d` | `#1a1308` | 1px `#8a6b30`+底阴影 | "在范围内"/"开始训练"/"加注"/"继续学习" |
-| `.btn-fold` 弃牌/危险 | `--poker-danger-bg` 陶土红12% | `--poker-danger` | 1px `rgba(194,90,76,0.25)` | 弃牌、取消、删除 |
-| `.btn-call` 跟注/中性 | `rgba(58,44,28,0.6)` 深胡桃半透 | `--poker-ivory-dim` | 1px `rgba(58,44,28,0.9)` | 跟注/limp、中性被动 |
-| `.btn-allin` 全下/风险 | 深胡桃金属 `#4a3218→#2a1c0a` | `--poker-brass-bright` | 1px `rgba(201,162,94,0.4)`+inset 高光 | 全下、高风险 |
-| `.btn-ghost` 次级 | transparent, hover `rgba(255,255,255,0.03)` | `--poker-ivory-dim` | 无 | 次要操作、tab、链接 |
-| `.pill` 筛选/标签 | transparent+胡桃边 | `--poker-ivory-muted` | 1px `#4a3825` | 位置选择、模式切换 |
-| `.pill.active` | 黄铜渐变 | `#1a1308` | 1px `#8a6b30` | 选中态 |
+| `.btn-brass` 主 CTA | `var(--brass-fill-gradient)`（`tokens.css:274`） | `var(--brass-fill-ink)`（dark `#1a1612` / light `#241c10`） | `1px solid var(--brass-fill-border)` + `var(--shadow-brass-btn)` | "在范围内" / "开始训练" / "继续学习"等每屏唯一主动作 |
+| `.btn-metal` 次级 / 高风险 | `linear-gradient(180deg, var(--grad-walnut-dark-1), var(--grad-walnut-dark-2))` | `var(--brass-bright)` | `1px color-mix(in srgb, var(--brass) 40%, transparent)` + `inset 0 1px 0 color-mix(in srgb, var(--brass-bright) 18%, transparent)` | 同组次动作、高风险动作、结果页次级动作 |
+| `.btn-quiet` 三级 | transparent；hover `color-mix(in srgb, var(--ivory) 6%, transparent)` | `var(--ivory-dim)`；hover `var(--ivory)` | 无边框 | 取消 / 跳过 / 链接类 |
+| `.pill` 筛选 / 标签 | transparent；hover 边框黄铜 30% | `var(--ivory-muted)`；hover `var(--ivory-dim)` | `1px solid var(--walnut-border)` | 位置选择、模式切换 |
+| `.pill.active` | `var(--brass-fill)` | `var(--brass-fill-ink)` | `1px solid var(--brass-fill-border)` | 选中态 |
+| `.pill.active-soft` | `color-mix(in srgb, var(--brass) 12%, transparent)` | `var(--brass-bright)` | `1px color-mix(in srgb, var(--brass) 50%, transparent)` | 柔和选中态 |
 
-**按钮金属族（v1.8.0，三级层次）**：主按钮是金属件，不是色块。
+**按钮金属族（三级层次）**：主按钮是金属件，不是色块。
 
 | 层级 | 实现 | 规格 | 用途 |
 |---|---|---|---|
-| 一级 主 CTA | `.btn-brass` | 黄铜渐变 `#f0d48a→#c9a25e→#a07d3d` + `--shadow-brass-btn` + 1px `#8a6b30` 边 | 每屏唯一主动作 |
-| 二级 次级 | 深胡桃金属 `.btn-allin` 家族 | `#4a3218→#2a1c0a` 渐变 + 黄铜字 `--poker-brass-bright` + inset 高光 `inset 0 1px 0 rgba(255,240,200,.15)` | 同组次动作、高风险动作 |
-| 三级 quiet | `.btn-ghost` | 透明底、无边，hover 仅 `rgba(255,255,255,0.03)` | 取消 / 跳过 / 链接类 |
+| 一级 主 CTA | `.btn-brass` | `var(--brass-fill-gradient)` + `var(--shadow-brass-btn)` + 1px `var(--brass-fill-border)` | 每屏唯一主动作 |
+| 二级 次级 | `.btn-metal` | 深胡桃金属 `--grad-walnut-dark-1/2` + 黄铜字 `--brass-bright` + 黄铜 inset 高光 | 同组次动作、高风险动作 |
+| 三级 quiet | `.btn-quiet` | 透明底、无边，hover 中性提亮（`var(--ivory)` 6%） | 取消 / 跳过 / 链接类 |
 
+- **墨色（§2.7）**：`.btn-brass` / `.pill.active` 的文字统一取 `--brass-fill-ink`，不写 `#1a1308` 或 `#1a1612` 字面量；`#1a1612` 是 `--primary-foreground` 的暗色值，浅色下由 `light-theme.css` 重锚为 `#241c10`。
 - **反模式（v1.8.0）**：纯色平铺主按钮（黄铜实底、无渐变、无投影）一律不合规，必须落回一级金属族。
 
 **行动按钮色阶**：fold=陶土红 → call=深胡桃 → raise=黄铜 → all-in=深胡桃嵌黄铜，按风险递增排列。
@@ -756,26 +773,31 @@ components:
 ### 5.6 面板 `.panel`
 
 > 页面面板统一使用 `.panel`；木纹表面 `.walnut-surface` 仅供牌室壳层 / 移动底栏等常驻导航表面使用，不得再作为页面卡片容器。
-- 胡桃渐变 `#241a10→#1a1308`，边框 `1px solid #4a3825`，圆角 8px，padding 20px
-- 标题 `.panel-title`：Fraunces 15px 600，前带 15px Lucide 图标（brass 70%）
-- 活面板 `.panel-live`：顶部黄铜发线 `::before`（左右各留 10%，带 glow）
-- 主题卡片 `.theme-card`：同底，顶边半透明黄铜发线 `::before`，hover 点亮为实色黄铜
+- 表面 `var(--hero-surface-gradient)`（dark `--walnut → --felt-deep`；light `--felt → --felt-raised`，单源 `tokens.css:224` / `light-theme.css:77`），边框 `1px solid var(--room-line)`，圆角 `var(--poker-radius-md)`（8px），padding 20px（移动 12px，`responsive.css:13`）
+- 标题 `.panel-title`：Fraunces 15px 600，前带 15px Lucide 图标（`color-mix(in srgb, var(--brass) 70%, transparent)`）；组件可覆盖 `opsz 144`
+- 活面板 `.panel-live`：顶部 2px 黄铜亮线 `::before`（`height: 2px`、左右各留 10%、带 glow、`panel-glow` 呼吸，`components-core.css:42-52`）
+- 主题卡片 `.theme-card`：同底，顶边 2px 半透明黄铜发线 `::before`（黄铜 35%、opacity .5），hover 点亮为实色黄铜（`components-academy.css:52-58`）
 - **课程内 Tab 导航（v1.4.0）**：课程内容区的阶段页签（理论讲解/示例演示/实战练习），属内容区组件而非页面导航（不与 §5.7 侧边栏导航权威冲突）
   - `TabsList`：`sticky top-0 z-20`（内容滚动时 Tab 条悬浮）+ `walnut-raised` 底 + 1px `walnut-border` 边；active 项黄铜亮底 `--brass-bright` + 深墨字 `--felt-deep`，未选态 `ivory-muted`
   - Tab 项 = Lucide 图标（20px）+ 短词标签（理论=BookOpen / 示例=PlayCircle / 实战=Flame）；<640px 隐藏文字仅图标（文字 `hidden sm:inline`）
   - 底部推进 CTA：黄铜主按钮，动词式「进入{下一段完整词}」（如"进入示例演示"）；末段为「完成学习」；返回用胡桃次级按钮 + ArrowLeft
 
 ### 5.7 导航
-**导航权威唯一原则（v1.2）**：桌面端只允许一个主导航（侧边栏），不得出现顶部 Tab/底栏/抽屉等冗余导航层。移动端 <768px 侧边栏隐藏→底部 mobile-nav 接管。
-- **侧边栏 `.sidebar`**：168px 宽（折叠 64px，v1.11.0），程序化竖向胡桃木纹，右侧 1px 黄铜渐变分隔线；分组（路径/课程/训练/数据/设置）由 `.nav-section-label`（9px uppercase tracking 0.2em，ivory-muted）分隔
-- **侧边栏项 `.nav-item`**：
-  - 默认 `--poker-ivory-muted` 无背景
-  - Hover `--poker-ivory-dim` + `rgba(255,255,255,0.025)` 底
-  - Active `--poker-brass-bright` 文字 + 左侧 8% 黄铜渐变底 + 右侧黄铜庄码 D（22px 圆）
-- **顶栏（胡桃梁，v1.8.0 / 密度 v1.11.0）**：桌面 56px、移动 48px，与侧边栏同胡桃材质（横向木纹）——侧边栏 + 顶栏构成包住绿呢画布的 L 形木框；底部 1px 胡桃边框；右侧 streak 徽章+通知+设置图标+语言切换；顶栏图标仅作快捷入口，不是主导航
-- **壳层标题（v1.8.0，全站唯一 h1）**：页名由壳层统一渲染（各页面不得再渲染同级 h1），Fraunces 600，桌面 22px / 移动 19px；标题左侧为 `font-numeric` 9px 黄铜序号眉标 + 1px 发线分隔
-- **导航序号（v1.8.0）**：Dashboard 为 `00`，四个导航分组为 `01–04`（训练 / 研习 / 数据 / 设置）；序号是分组位置的固定标识，不随语言变化
-- **侧边栏折叠态（v1.8.0）**：折叠时隐藏文字，保留序号与图标；序号降级为图标上方 9px 黄铜小字
+
+> 壳层密度（侧栏 168/64px、顶栏 56/48px、桌沿 12px、六项扁平、移动底栏 5 项、设置走顶栏齿轮）的设计单源是 §5.24；本节聚焦导航本体与激活 / 折叠契约，两节如有冲突以代码与 §5.24 为准。
+
+**导航权威唯一原则（v1.2）**：桌面端只允许一个主导航（侧边栏），不得出现顶部 Tab/底栏/抽屉等冗余导航层。移动端 `<768px` 侧边栏隐藏 → 底部 `.mobile-nav` 接管；设置由顶栏齿轮打开纸条浮层，不占侧栏一格。
+
+- **侧边栏 `.sidebar`**：168px 宽（折叠 64px，`--sidebar-w` / `--sidebar-w-collapsed`），程序化竖向胡桃木纹；右侧为 1px 胡桃边框 `border-r border-[var(--walnut-border)]`（`AppLayout.tsx:189`），不是黄铜渐变分隔线。
+- **六项扁平导航**：`AppLayout.tsx:90-102` 冻结为学习首页 `/`、课程主线 `/lesson`、训练 `/drill`、速训 `/quick`、进度中心 `/progress`、帮助 `/help` 六项，**无二级分组**；全仓不存在 `.nav-section-label` / `.nav-section`，侧栏不渲染分组标题或逐项序号。分组关系只由顶栏分组眉标（`AppLayout.tsx:235-241` + `navSections.ts:13-22`）承担：`01` 课程主线（`/lesson` `/academy` `/theory`，`nav.study`）、`02` 训练（`/drill` `/quick` `/puzzle` `/range-trainer` `/pot-odds` `/gto-simulator`，`nav.training`）、`03` 进度（`/progress` `/leaderboard` `/hand-history`，`nav.data`）、`04` 设置·帮助（`/settings` `/help`，`nav.settingsGroup`）；首页回退 `00`。序号是分组位置的固定标识，不随语言变化。
+- **侧边栏项（激活态 `.nav-item-active`）**：
+  - 默认 `--ivory-dim` 无背景；hover 文字 `--ivory` + `bg-[var(--walnut-light)]/40`（`AppLayout.tsx:130`）
+  - Active：`--brass-bright` 文字；`.nav-item-active` 胶囊底 `linear-gradient(90deg, color-mix(in srgb, var(--brass) 14%, transparent), color-mix(in srgb, var(--brass) 4%, transparent))` + `inset 0 0 0 1px color-mix(in srgb, var(--brass) 24%, transparent)`（`components-room.css:580-588`）；左侧 3px 黄铜竖条（`AppLayout.tsx:133-135`）；展开态右侧 22px 庄码 D（`AppLayout.tsx:139-141`，字色 `--primary-foreground`）
+  - **折叠态**：只保留图标；激活项在图标下方显示 3px 黄铜小圆点（`AppLayout.tsx:142-144`），无逐项序号、无庄码；hover 经 Tooltip 显示名称（`AppLayout.tsx:149-153`）
+  - 课程主线激活判定为 `isCourseSectionPath`（`/lesson` `/academy` `/theory` 及子路由；`AppLayout.tsx:113-115`、`navSections.ts:24-34`），与顶栏 `01` 眉标同源；移动底栏同口径（§5.25.1）。
+- **顶栏（胡桃梁，v1.8.0 / 密度 v1.11.0）**：`h-12 md:h-[var(--topbar-h)]` = 桌面 56px / 移动 48px（`AppLayout.tsx:233`），与侧边栏同胡桃材质（横向木纹）——侧边栏 + 顶栏构成包住绿呢画布的 L 形木框；底部 1px 胡桃边框；右侧为 streak 徽章（有连续天数时）、移动端语言切换，以及 `HeaderQuickActions`（设置齿轮全端 + 帮助图标仅移动端；设置以纸条浮层 `/settings` 打开，`AppLayout.tsx:246-263`、`HeaderQuickActions.tsx:41-42`）；顶栏图标仅作快捷入口，不是主导航。
+- **壳层标题（v1.8.0，全站唯一 h1）**：页名由壳层统一渲染（各页面不得再渲染同级 h1），Fraunces 600，桌面 22px / 移动 19px；标题左侧为 `font-numeric text-3xs`（10px）黄铜分组眉标 `section.index` + 1px 发线 + 分组名 `section.label`（首页不渲染分组名），`AppLayout.tsx:235-244`；眉标用 `--brass-text`。
+- **侧边栏折叠态**：折叠时隐藏文字、保留图标与 Tooltip；激活提示降级为图标下方 3px 黄铜小圆点（见上），不保留序号。
 - **壳层 h1 唯一，内容用 h2**：壳层顶栏 h1 是全站唯一的一级标题；内容区所有区块标题一律降级为 h2（视觉类名保持不变），禁止页面再渲染同级 h1。BlankLayout 训练页（赔率作答 / 范围学习 / 结算 / 欢迎引导）由壳层 `sr-only` h1 承担页名，内容区同样不得重复 h1
   - **h2 保留例外（v1.9.0）**：内容区视觉标题保留 h2，允许与壳层 h1 同义/同名；**不做文案去重**。该例外由产品决策锁定，优先于 §10.6 的旧反模式条目，后续代理不得以「去重」为由删除内容标题
 - **桌沿铜钉 `.table-rail`**（v1.1 新增，v1.2 位置调整）：
@@ -788,18 +810,19 @@ components:
 ### 5.8 黄铜雕刻铭文 `.motto-engraved`（v1.1）
 - 用于欢迎标题下格言（如"知其道者·不惑于局"）
 - 结构：两侧 `.motto-line`（黄铜发线 32–48px）夹 `.motto-text`
-- 文字：Fraunces 11px（英文 italic，中文正体），`--poker-brass` 80%，letter-spacing 0.15em
+- 文字：Fraunces 11px（英文 italic，中文正体），`color-mix(in srgb, var(--brass) 80%, transparent)`，letter-spacing 0.15em（`components-core.css:255-258`）
 - 居中，margin-top 10px
 - **禁用**：中文 `font-style: italic`
 
-### 5.9 黄铜横幅 `.path-banner` / `.quick-drill-card`（v1.1 升级）
-- 背景：深黄铜渐变 `#d4b068→#c9a25e→#b48f44`
-- 边框 1px `#8a6b30`，圆角 8px
-- 投影：`0 4px 18px rgba(0,0,0,0.3)` + inset 顶高光 + inset 底暗影
-- `::before`：顶部 4px 处一道 22% 白高光细线（金属打磨边）
+### 5.9 黄铜横幅 `.path-banner` / `.quick-drill-card`（金属件同源）
+
+- 背景：`var(--brass-fill-gradient)`（与 `.btn-brass` 同一蜜金渐变，`tokens.css:274`；light 由 `light-theme.css:99` 重锚），不再单独写 `#d4b068 → #c9a25e → #b48f44` 的「略深于按钮」渐变
+- 边框 `1px solid var(--brass-fill-border)`，圆角 8px，文字 `var(--brass-fill-ink)`
+- 投影：暖阴影 `rgba(10,8,4,0.3)` + `inset 0 1px 0 rgba(255,240,200,0.45)` 顶高光 + `inset 0 -1px 0 rgba(10,8,4,0.12)` 底暗影；`.path-banner` 扩散 18px（`components-academy.css:2-11`），`.quick-drill-card` 扩散 16px（`components-core.css:519-528`）
+- `::before`：顶部 4px 处一道 1px 白高光细线（`rgba(255,255,255,0.22)`；`.quick-drill-card` 为 0.25；金属打磨边）
 - `::after`：`repeating-linear-gradient` 4px 周期微妙竖纹（金属拉丝）
-- 内部 pill：默认 `rgba(26,19,8,0.08)` 底+`rgba(26,19,8,0.12)` 边；active `#1a1308` 底+`#e8c97e` 字
-- 完成戳记：深胡桃半透明底+黄铜字+细边（钢印），非绿色对勾
+- 内部 pill：默认 `color-mix(in srgb, var(--brass-fill-ink) 8%, transparent)` 底 + 12% 同色边；active `var(--stable-ink)` 底 + `var(--brass-fill)` 字（`.path-pill.active`，`components-academy.css:15-17`）
+- 完成戳记：深胡桃半透明底 + 深墨字 + 细边（钢印），非绿色对勾（`.quick-drill-done`）
 
 ### 5.10 表单控件
 - 滑块：track `--poker-walnut-border`，thumb 黄铜渐变 16px 圆+glow
@@ -807,14 +830,14 @@ components:
 - 开关/checkbox：未选胡桃色，选中黄铜色+辉光
 
 ### 5.11 进度与数据可视化
-- 进度条：track 使用 `--progress-track`（dark `#2d2214` / light `#d9cdb1`），圆角 2px；fill 用黄铜渐变 `#f0d48a→#c9a25e→#a07d3d` + glow `0 0 6px rgba(232,201,126,.35)`
-- 图表：网格线 `rgba(201,162,94,0.08)`；轴文字 `--poker-ivory-muted` 10–11px；主线 `#e8c97e` 2px tension 0.4；填充 0→30% brass opacity
+- 进度条：track 使用 `--progress-track`（`tokens.css:92` / light `light-theme.css:61`），圆角 2px；fill 用 `linear-gradient(90deg, var(--brass), var(--brass-bright))` + glow `0 0 6px color-mix(in srgb, var(--brass-bright) 30%, transparent)`（`components-core.css:644-645`）
+- 图表：网格线黄铜 8%（`color-mix(in srgb, var(--brass) 8%, transparent)`）；轴文字 `--ivory-muted` 11–12px（`fontSize` 以图表组件实际配置为准）；主线 `--brass-bright` 2px tension 0.4；填充 0→30% brass opacity
 - 范围表格 13×13 gap 1px：选中=黄铜三档色阶（对子亮/同花中/杂色暗）；未选=深红棕半透+弱边框
 
 ### 5.12 徽章与状态
 - **连击徽章 `.streak-badge`**：黄铜渐变底+火图标，60px pill
 - **位置徽章 `.position-badge`**：圆/椭圆，brass 边框，brass 8% 底，大写 serif
-- **冻结卡 `.freeze-chip`**（v1.1 修订）：霜钢蓝渐变 `#b8d0d9→#8ba5b0`，内描白边 `rgba(255,255,255,0.3)`，雪花图标+JetBrains 数字，无 glow
+- **冻结卡 `.freeze-chip`**（v1.1 修订，保留物理冰面反光）：径向渐变 `radial-gradient(circle at 35% 35%, var(--grad-frost-light), var(--poker-frost) 55%, var(--poker-frost-deep) 100%)`，字色 `--frost-chip-ink`，冷色低透明光晕 `box-shadow: 0 0 8px rgba(168,196,207,0.35), inset 0 1px 1px rgba(255,255,255,0.4)`，`::after` 为 inset 4px 的 1px 虚线环（`rgba(44,79,94,0.3)`），雪花图标 + JetBrains 数字（`components-core.css:394-405`）。这是物理冰面反光而非霓虹：只允许低饱和霜钢蓝与低透明冷晕，禁止升级为高饱和 glow
 - **段位 `.rank-badge`**（v1.1）：三档环色：松绿=已掌握/黄铜=学习中/胡桃=未解锁；用于知识图谱、课程节点、导师头像
 
 ### 5.13 导师人格（v1.1 低饱和）
@@ -826,46 +849,54 @@ components:
 
 饱和度 25–35%；active 导师加黄铜外环 2px + brass-glow。
 
-### 5.14 情绪按钮 `.mood-btn`（v1.1）
-- 默认：`--poker-ivory-muted` 图标 + 透明底
-- Hover：`rgba(255,255,255,0.04)` 底
-- Active：好=苔藓绿 / 一般=黄铜 / 差=陶土红；2px 对应色环+对应色图标+8% 透底，不再默认彩色
+### 5.14 情绪按钮（`MoodTracker` 三列卡片，v1.1 修订）
+
+实际渲染组件是 `src/features/progress/components/settings/MoodTracker.tsx`：三列等宽卡片按钮（`grid grid-cols-3 gap-2`），每项为 Lucide 图标（Smile / Meh / Frown，20px）+ 12px 标签，`aria-pressed` 标注选中态。
+
+- 默认：`--background` 底 + `--walnut-border` 1px 边 + `--ivory-muted` 图标 / 文字
+- Hover：边框 `--brass-muted`，图标 / 文字 `--ivory`
+- 选中态：8% 同色透底 + 总计 2px 同色环（1px 边框 + 1px 同色 `ring` 叠加实现，`box-shadow` 不产生布局位移）+ 同色图标 / 文字，无外发光：
+  - 好：`--success` 环与图标，`color-mix(in srgb, var(--success) 8%, transparent)` 底
+  - 一般：`--brass-bright` 环与图标，`color-mix(in srgb, var(--brass-bright) 8%, transparent)` 底
+  - 差：`--danger` 环 + `--danger-text` 图标 / 文字，`color-mix(in srgb, var(--danger) 8%, transparent)` 底
+- **设计理由**：情绪只是低权重自评，只用低饱和同色系做轻提示，不抢页面主信息；禁止用高饱和填充、彩色外发光或把情绪色当作 CTA。
+- **实现注记**：旧 `.mood-btn` 圆形 CSS 已无消费方并已删除，不得再引用；选中态由内联 Tailwind 类实现（不新增专用 CSS 类），8% / 2px / 同色 / 无外发光的契约以本节为准。
 
 ### 5.15 微型桌 `.mini-felt`
-- 椭圆绿呢 50%/40%（比 hero 更圆），用于 GTO、复盘等子场景
+- 椭圆绿呢 `50% / 30%`（`.mini-felt` 与其 `::after` 同为 `50% / 30%`，`components-core.css:693-700`），用于 GTO、复盘等子场景
 - 座位 6–9 个围绕椭圆绝对定位
 
 ### 5.16 场景卡 `.scenario-card`（v1.2）
 - 用于训练题面板内的"当前手牌场景"，模拟绿呢微观视角
-- 背景：`radial-gradient(ellipse at top left, rgba(48,98,66,0.18), transparent 60%)` + 深绿渐变
-- 边框：`1px solid rgba(201,162,94,0.22)`，圆角 10px，padding 16px 18px
-- `::before`：3px inset 虚线黄铜边（发牌员虚线圈）
-- 内阴影：inset 顶高光 `rgba(255,240,200,0.06)` + 外阴影 `0 2px 12px rgba(0,0,0,0.2)`
+- 背景：`radial-gradient(ellipse at top left, rgba(48,98,66,0.18) 0%, transparent 60%)` + 深绿渐变（`components-core.css:470`）
+- 边框：`1px solid color-mix(in srgb, var(--brass) 22%, transparent)`，圆角 10px，padding 16px 18px
+- `::before`：3px inset 虚线黄铜边（`color-mix(in srgb, var(--brass) 12%, transparent)`，发牌员虚线圈）
+- 内阴影：inset 顶高光 `rgba(255,240,200,0.06)` + 外阴影 `0 2px 12px rgba(10,8,4,0.2)`
 - 组成：位置徽章（BTN/SB/BB）+ 2 张手牌 + 底池/手牌/对手说明（font-numeric）
 - 复用（v1.4.0）：PracticeDrill 场景面板已复用本类（`scenario-card p-5 md:p-6` 覆盖 padding 保持内部宽松；压力模式可覆盖边框为 `var(--danger)`/30）
 
 ### 5.17 推荐项 `.rec-item`（v1.2）
 - 今日训练计划列表的单条项
 - 结构：3px 左侧色条（优先级色：弱项=黄铜/SRS=鼠尾草绿/课程=苔藓绿）+ 图标圆 + 文本（标题+标签+时长）+ 右侧箭头按钮
-- 背景：`rgba(30,22,12,0.5)`，边框 `1px solid rgba(201,162,94,0.08)`，圆角 8px，padding 10px 12px
-- Hover：背景加深 + `translateX(2px)` + 边框亮度提升
-- 标签 pill：9px uppercase，对应色 12% 透底
-- 箭头 `.rec-go`：24×24px 方，hover 变黄铜底+深色图标
+- 背景：`var(--rec-item-bg)`（`tokens.css:208`），边框 `1px solid color-mix(in srgb, var(--brass) 8%, transparent)`，左侧 3px 色条 `var(--rec-accent, var(--brass))`，圆角 8px，padding `10px 10px 10px 12px`（`components-core.css:481-486`）
+- Hover：背景 `color-mix(in srgb, var(--walnut-raised) 75%, transparent)` + `translateX(2px)` + 边框提升至黄铜 18%
+- 标签 pill：11px uppercase（功能性微文字下限，§3.3），对应色 12% 透底
+- 箭头 `.rec-go`：24×24px 方，hover 变 `var(--brass)` 底 + `var(--stable-ink)` 图标（`components-core.css:490-491`）
 
 ### 5.18 模块入口卡 `.module-card`（v1.2）
 - 训练场 6 模块入口网格（2 列/3 列响应式）
 - 结构：40×40 图标方块（径向渐变底+主题色图标+黄铜细边）+ 文本（标题+说明）+ 右侧箭头
-- 背景：胡桃渐变 `rgba(38,28,16,0.8)→rgba(28,20,12,0.9)`，边框 `1px solid rgba(201,162,94,0.12)`，圆角 10px，padding 14px 16px
+- 背景：`var(--module-card-bg)`（`tokens.css:206`），边框 `1px solid var(--module-card-border)`（黄铜 12%），圆角 10px，padding 14px 16px（`components-core.css:494-498`）
 - `::before`：左上 0% 0% 黄铜径向高光，默认 opacity 0，hover 渐显
-- Hover：边框亮化为 0.3 黄铜 + `translateY(-2px)` + 外阴影 `0 8px 24px rgba(0,0,0,0.4)` + 箭头变黄铜色
-- 主题色规则：范围训练=黄铜/赔率=鼠尾草绿/GTO=霜钢蓝/学院=苔藓绿/谜题=黄铜/复盘=皮革赭 `#c08a5a`
+- Hover：边框亮化为黄铜 30% + `translateY(-2px)` + 外阴影 `0 8px 24px rgba(10,8,4,0.4)` + 1px 黄铜 10% 内环 + 箭头变黄铜色（`components-core.css:508`）
+- 主题色规则：范围训练=黄铜 / 赔率=鼠尾草绿 / GTO=霜钢蓝 / 学院=苔藓绿 / 谜题=黄铜 / 复盘=皮革赭 `var(--poker-leather)`
 
 ### 5.19 周打卡条 `.streak-rail`（v1.2 新增，v1.3 位置调整）
 - 仪表盘 arena 下方的黄铜-苔藓双色渐变横条（v1.3 从页面底部上移至 hero 区下方），整合 7 日打卡+冻结卡+今日正确率
 - 位置：`.felt-arena-wrap` 结束后、`.quick-drill-card` 之前；移动端上移 14px 骑椭圆下缘，桌面端留白衔接（今日目标卡在牌桌内），形成 arena→streak-rail→quick-drill 的紧凑首屏序列
-- 背景：`linear-gradient(90deg, brass-6%, walnut, walnut, moss-5%)`，边框 1px brass-12%，圆角 10px，padding 12px 18px
+- 背景：`var(--streak-rail-bg)`（`tokens.css:209`；黄铜 6% → 胡桃半透 → 苔藓 5% 的横向渐变），边框 1px `color-mix(in srgb, var(--brass) 12%, transparent)`，圆角 10px，padding 12px 18px（`components-core.css:365-370`；移动见 §6.3）
 - 结构：左段（火焰+连续天数数字）+ 中段（7 个 `.streak-dot` 紧凑圆点，flex:1 自适应填充）+ 冻结卡项 + 黄铜分隔线 + 今日正确率（苔藓绿大数字）
-- `.streak-rail-dots .streak-dot` 比独立使用小一圈（桌面 padding 4px 3px，em 字号 7px；手机 padding 3px 2px，em 字号 6px）
+- `.streak-rail-dots .streak-dot` 桌面更紧凑：`padding: 4px 3px 3px`，`span` / `em` 均 11px（`components-core.css:374-376`）；移动 `<768px` `padding: 3px 2px 2px`、`<480px` `padding: 2px 1px 1px`，`span` / `em` 仍 11px !important（`responsive.css:86-93 / 254-256`）——功能微文字不缩小
 - 手机端规则：隐藏文字标签（"连续天数/冻结卡/今日正确率"）只保留图标+数字，`flex-wrap:nowrap`+`overflow:visible` 保证不横向滚动
 - 桌面端与 arena 间距 6px，与下方 quick-drill 间距 12px
 
@@ -881,9 +912,9 @@ components:
 | 状态 | 规范 | 实现 |
 |---|---|---|
 | focus-visible | 黄铜 2px outline + 2px offset，禁止浏览器默认蓝 | `*:focus-visible { outline: 2px solid var(--brass) }` |
-| hover（中性元素） | 底色 `rgba(255,255,255,0.03–0.04)` 或边框亮化为黄铜 30% | `.pill:hover` / `.nav-item` hover |
+| hover（中性元素） | 底色 `color-mix(in srgb, var(--ivory) 3–6%, transparent)` 或边框亮化为黄铜 30% | `.pill:hover` / 侧栏项 hover |
 | hover（语义色元素） | 底色透明度 12%→18–20%，文字色不变（§2.2） | quiz 选项 / 自评按钮 |
-| active/选中 | 黄铜渐变底 + 深色文字（`.pill.active`）或黄铜边框 + glow | `.mentor-card.active` |
+| active/选中 | 黄铜填充 / 金属渐变底 + 深色文字（`.pill.active`）或黄铜边框 + glow | `.mentor-card.active` |
 | disabled | `opacity 40–60%` + `cursor-not-allowed`，锁定类附锁图标 | 位置解锁按钮 / 答题后选项 |
 | loading | 骨架用 `--walnut-raised` 底 + 呼吸动画；等待用 `.card-wait` / `.live-dot` | LoadingState 组件 |
 | **五级反馈** | 唯一样式事实源为 `.grade-best`~`.grade-blunder`（苔藓绿/黄铜/陶土红低透底+左侧色条）；`GRADE_DISPLAY_CONFIG` 引用这些类，禁止霓虹类 | `shared/types/decisionFeedback.ts` |
@@ -896,7 +927,7 @@ components:
 - **统一骨架**：`rounded-lg p-4` + 20px 图标（语义色，`shrink-0 mt-0.5`）+ 标签 `text-xs font-semibold`（部分类型无标签）+ 正文 `text-sm text-[var(--ivory-dim)] leading-relaxed whitespace-pre-line`
 - **实现位置**：`src/features/strategy-academy/components/content/`（模块内私有，跨模块复用时升级 `shared/components/`）
 
-类型规范（token 均来自 §2，语义色短名 `--warning`/`--info`/`--success`/`--brass` 为 globals.css 别名）：
+类型规范（token 均来自 §2，语义色短名 `--warning` / `--info` / `--success` / `--brass` 定义在 `tokens.css:47-54`，不是 `globals.css`）：
 
 | 类型 | 底色 | 边框 | 图标（Lucide） | 标签色 |
 |---|---|---|---|---|
@@ -920,10 +951,10 @@ components:
 
 承载「发牌员递给你的一次性信息」：Dialog、移动端反馈 Sheet、ResultSlip（overlay / page）、快捷键浮层。材质契约见 §1.5，色板见 §2.6。
 
-- **表面**：`--paper` 底、`--paper-edge` 1px 边、4px 圆角（Sheet 变体顶部 8px，见 §13.7.2）；内部抬升块用 `--paper-raised`
-- **顶部内缩黄铜发线** `::before`：`height:1px`，居中 `width:calc(100% - 32px)`，`linear-gradient(90deg, transparent, var(--paper-brass), transparent)`
-- **顶部中央黄铜钉** `::after`：10px 圆点（radial 渐变 + 弱 glow），水平居中、`top:6px`，呼应 TableRail 铆钉（§5.7）
-- **阴影**：暖色纸片投影 `0 18px 40px rgba(20,14,6,.45)` + 内顶高光 `inset 0 1px 0 rgba(255,255,255,.35)`，不用纯黑冷投影
+- **表面**：`--paper` 底、`--paper-edge` 1px 边、`var(--poker-radius-sm)`（4px；Sheet 变体顶部 8px，见 §13.7.2）；内部抬升块用 `--paper-raised`
+- **顶部内缩黄铜发线** `::before`：`height:1px`，`top:10px`，`left/right:18px`，`opacity:.45`，`linear-gradient(90deg, transparent, var(--paper-brass), transparent)`（`components-core.css:164-174`）
+- **顶部中央黄铜钉** `::after`：10px 圆点（由 `--paper-brass` 派生的径向渐变 + `var(--shadow-brass-glow-dot)` 弱 glow），水平居中、`top:-5px`，呼应 TableRail 铆钉（§5.7）（`components-core.css:177-194`）
+- **阴影**：`var(--shadow)`（dark `0 4px 14px rgba(0,0,0,0.45)`，light `light-theme.css:83`）+ 内顶高光 `inset 0 1px 0 rgba(255,250,235,.55)`（`components-core.css:65`），不用纯黑冷投影
 - **排版作用域**：条目内必须把 `--ink` / `--brass` / `--success` / `--danger` / `--warning` / `--info` / 表面 token 重锚为 §2.6 的 paper 值（含 globals.css alias 与 Tailwind `@theme` 颜色别名）；禁止在纸条内部逐处写死字面色值
 - **入场**：300ms `translateY(8px)` + fade in（缓动 token 见 §8.1.1）；**退场**：200ms fade out；Sheet 变体从屏幕底部上滑
 - **无障碍 / 层级**：尊重 `prefers-reduced-motion: reduce`（去掉位移，仅保留透明度变化或直接切换）；`z-index: 100`（§6.4）
@@ -1034,16 +1065,16 @@ components:
 ### 6.3 移动（<768px）
 - 侧边栏隐藏→底部 mobile-nav（fixed bottom，≥44px 触摸目标）
 - **触摸目标（v1.8.0）**：移动/触控场景（`<768px` 或粗指针）所有可点元素最小命中区域 44×44px（图标按钮、Sheet 手柄周边、答题按钮、底栏项均适用）；视觉尺寸可小于 44px，但须用 padding / 伪元素补足命中区；范围矩阵在窄屏允许容器内横向滚动，以保持单元格 ≥44px
-- Table Rail 保留（视觉锚点不可删），高度可缩至 10px
-- Header 高度 h-16→50px
-- **椭圆牌桌 arena**：border-radius 改为 `50%/28%`，min-height 100px（480px 下 88px），padding `4px 16px 10px`，margin-top -18px 让椭圆骑在 tab 栏下
-- arena 内部采用紧凑三分区：上部（eyebrow+h2+motto）/ 中部水平一行（左 plaque-卡牌堆+A♠+筹码-右 plaque）/ 下部小字；padding-top 0
-- arena 内 ELO 徽章和 daily-progress-chip 隐藏（避免遮挡标题）；两个 plaque 对称在 `top:38%` 左右各 3%，尺寸缩小（min-width 60px，value 14px）；A♠ 今日挑战卡保留显示（26×38px）
-- **streak-rail 周打卡条上移**：从页面底部移至 arena 下方（margin-top -14px 骑在椭圆下缘），形成 arena→streak-rail→quick-drill 的紧凑首屏序列，首屏即可见本周打卡记录
-- streak-rail 在手机端 padding 8px 10px、gap 6px；隐藏"连续天数/冻结卡/今日正确率"文字标签，只保留图标+数字；streak-dot 缩小（padding 3px 2px，span 8px，em 6px），整个条 scrollWidth=clientWidth 无横向滚动
+- Table Rail 保留（视觉锚点不可删），高度 10px（`responsive.css:18`），rail-stud 7px
+- Header 高度：`h-12 md:h-[var(--topbar-h)]` = 移动 48px / 桌面 56px（`AppLayout.tsx:233`）
+- **真椭圆牌桌 arena**：桌面 `border-radius: 50% / 50%`；移动 `<768px` `50% / 40% !important`、`min-height: 172px !important`、`padding: 10px 8px 8px !important`、`margin-top: -12px !important`（`responsive.css:22-35`）；`<480px` 保持 `50% / 40%`、`min-height: 160px`、`padding: 2px 12px 8px`、`margin-top: -14px`（`responsive.css:225-230`）。设计与口径单源见 §5.24；禁止再写旧 `50% / 28%` 或 `100/88px`
+- arena 内部：居中单核心（eyebrow + 路径标题 `h2` + `MottoEngraved` + 牌堆 / 筹码装饰，`FeltArena.tsx:69-92`）；底部状态注 `.arena-note` 在 `<640px` 隐藏（`hidden sm:block`）；`.felt-suit-row` 在移动隐藏（`responsive.css:59-60`，当前 hero 不渲染该行）
+- 移动端隐藏两侧 `.arena-side-plaque`（左侧 ELO、右侧连续训练铭牌，`components-room.css:547`）；`FeltArena.tsx:17-18` 已明确统计条与今日目标卡不再进入 hero，hero 内无 ELO 徽章 / `daily-progress-chip` / A♠ 今日挑战卡 DOM。`responsive.css:5-6` 关于 `daily-progress-chip` 保留可见的注释与 `:46-52` 的 `.felt-arena-stats` 规则属历史残留（TSX 0 引用），不作为设计依据
+- **streak-rail 周打卡条在 arena 下方**：形成 arena → streak-rail → quick-drill 的紧凑首屏序列，首屏即可见本周打卡记录（间距由 `.home-hero-deck` / 布局容器承担，`components-room.css:589-611`）
+- streak-rail 在手机端 `padding: 8px 14px`、`gap: 6px`，`<480px` `padding: 6px 8px`、`gap: 4px`（`responsive.css:70-76 / 251`）；隐藏"连续天数/冻结卡/今日正确率"文字标签，只保留图标+数字；`.streak-dot` `padding: 3px 2px 2px`（`<480px` `2px 1px 1px`），`span` / `em` 保持 11px `!important`（`responsive.css:86-93 / 254-256`），整个条 `scrollWidth=clientWidth` 无横向滚动
 - **训练场模块网格 2 列**（非 1 列）：`.grid.grid-cols-2.md\:grid-cols-3` 必须 `grid-template-columns:repeat(2,minmax(0,1fr)) !important`，覆盖 `.md\:grid-cols-3 { grid-template-columns:1fr !important }` 的特异性
-- **取消等高拉伸**：手机端 `grid-auto-rows:auto`、`.panel.h-full { height:auto }`、`.panel .mt-auto { margin-top:12px }`，避免单列下面板被强行拉长产生空白
-- 其他面板 padding 12px（vs 桌面 20px）；module-card padding 10px 12px、icon 28px；quick-drill padding 10px 14px、gap 6px、按钮 min-height 32px；scenario-card padding 10px 12px；rec-item padding 8px 10px、gap 6px
+- **取消等高拉伸**：手机端只设 `.panel.h-full { height: auto !important }`（`responsive.css:207`），避免单列下面板被强行拉长产生空白；不存在 `grid-auto-rows:auto` 或 `.panel .mt-auto` 规则，不得写入文档
+- 其他面板 padding 12px（vs 桌面 20px）；module-card padding 10px 12px、icon 28px；quick-drill padding 10px 14px、gap 6px、按钮 `.quick-drill-mode` min-height 44px；`.pill` / `.path-pill` 同样 min-height 44px（`responsive.css:115 / 145 / 167`）；scenario-card padding 10px 12px；rec-item padding 8px 10px、gap 6px
 - 图表 canvas max-height 180px；action-btn-row 改 2×2 grid（gap 6px）；按钮 min-height 44px（触摸目标）
 - gap/mb 压缩：gap-5→12px、gap-4→10px、gap-3→8px
 - 所有 grid 规则在手机端必须用 `!important` 覆盖 Tailwind md:/lg: 断点类带 `!important` 的基础规则（见 §10.5 特异性规则）
@@ -1220,7 +1251,7 @@ Hero 是首屏叙事锚点，但不允许把首屏压成一张巨大的装饰画
 1. **仪表盘 Dashboard**（v1.2 重构，v1.3 移动端响应式优化）：5 段叙事结构 — ①Felt Arena 椭圆 Hero（欢迎语+雕刻格言+2 象牙铭牌左右对称+中心卡堆/A♠/筹码柱）→ ②Streak Rail 周打卡条（骑 arena 下缘，v1.3 从底部上移至 hero 下方）→ ③Quick-drill 黄铜 CTA 横幅 → ④Row 1 训练中（今日训练题+场景卡+5 色行动按钮+5 级反馈 / SRS 间隔复习+live 呼吸点）→ ⑤Row 2 数据+计划（正确率趋势 / 今日推荐 3 条带优先级色条）→ ⑥训练场 6 模块入口网格
    - **叙事原则**：3 秒内让用户"落座→看本周打卡→开局→训练"，主 CTA（开始训练/复习）始终黄铜高亮
    - **等高规则**：同行面板必须等高（`grid-auto-rows:1fr` + `h-full flex flex-col` + `mt-auto` 把反馈/底栏压到底）；手机端单列取消等高，面板按内容自适应高度
-   - **移动端例外**：arena 缩小为三分区紧凑布局，ELO 徽章/daily-progress-chip 隐藏，训练场改为 2 列网格，streak-rail 文字标签隐藏
+   - **移动端例外**：arena 保持真椭圆并收窄为 `50% / 40%`，隐藏两侧 `.arena-side-plaque`（ELO / 连续训练铭牌），中央保留单一核心；训练场改为 2 列网格，streak-rail 文字标签隐藏；hero 内不再渲染 `daily-progress-chip` 与统计条（§6.3、`FeltArena.tsx:17-18`）
 2. **范围训练 Range Trainer**：左侧控制面板（位置/动作/模式 pill）+ 13×13 范围网格（三档黄铜色阶）+ 右侧题目卡（卡牌+四色行动按钮）
 3. **GTO 模拟**：场景条（公共牌+底池+手牌）+ 微型桌 + 右侧决策面板（Fold/Call/Raise/All-in + 最优决策卡）
 4. **底池赔率**：左侧计算器（滑块+结果+EV）+ 右侧补牌表+二四法则
@@ -1245,7 +1276,7 @@ Hero 是首屏叙事锚点，但不允许把首屏压成一张巨大的装饰画
 5. 牌/筹码/庄码必须复用现有组件
 6. 场景区优先用 `.scenario-card`（绿呢微观）或 GTO 页场景条样式
 7. 中文格言用 `.motto-engraved`，禁用 `em`/`i`/`font-style:italic`
-8. 桌面端导航通过侧边栏注册（在 `.sidebar .nav-section` 加 `.nav-item[data-nav]`），不得新增顶部 Tab 或与侧边栏重复的导航层
+8. 桌面端主导航固定为 `AppLayout.tsx:90-102` 的六项扁平 `navItems`（冻结；分组眉标单源 `src/layouts/navSections.ts`，全仓无 `.sidebar .nav-section` / `.nav-item[data-nav]`）；新页面挂到现有六项之一或二级路由，不得新增顶部 Tab 或与侧边栏重复的导航层，设置类入口走顶栏齿轮
 9. 双列布局同行面板必须等高（参考 §9.1 仪表盘等高规则）
 10. 页面标题由顶栏 H1 动态显示；内容区视觉标题保留 h2，允许与页名同义/同名，**不做文案去重**（v1.9.0 例外，见 §5.7 / §10.6）
 
@@ -1260,7 +1291,7 @@ Hero 是首屏叙事锚点，但不允许把首屏压成一张巨大的装饰画
 
 ### 10.3 Token 预留
 
-**主题扩展**：`[data-theme="vip"]` 覆盖变量；`--poker-clay/--poker-sage` 作扩展入口；`--poker-font-display/sans/mono` 可换字体。
+**主题扩展**：`[data-theme="vip"]` 覆盖变量；扩展色入口统一用实际 token `--clay` / `--sage`（`tokens.css:57-58`，无 `--poker-clay` / `--poker-sage`）；字体族入口为 `--font-display` / `--font-body` / `--font-mono`（`tokens.css:282-284`）。
 
 **筹码面额**：`.chip-red #a83838` / `.chip-green #2d7a4a` / `.chip-black #1a1a1a`（非纯黑）/ `.chip-purple`（饱和度 <30%）/ `.chip-frost #a8c4cf`（冻结卡已用）。
 
@@ -1282,7 +1313,7 @@ Hero 是首屏叙事锚点，但不允许把首屏压成一张巨大的装饰画
 - **调试方法**：Playwright 执行 `getComputedStyle(el).propertyName` 验证最终值，不能仅看 CSS 源码顺序
 
 ### 10.6 反模式（v1.3 补充）
-- ❌ 纯黑 `#000` 或纯白 `#fff`
+- ❌ 纯黑 `#000` 或纯白 `#fff`（唯一例外：`prefers-contrast: high` 下 `--ivory` 置 `#ffffff`，高对比可访问性专项，§1.2）
 - ❌ 蓝/紫做主 CTA（只有黄铜是主色）
 - ❌ 彩色阴影（阴影永远黑/棕调）
 - ❌ 系统默认 sans-serif（必须 Inter Tight）
@@ -1293,7 +1324,7 @@ Hero 是首屏叙事锚点，但不允许把首屏压成一张巨大的装饰画
 - ❌ 在 feature / layouts 层手写 `fixed inset-0` 遮罩充当模态（必须复用 shared `Dialog`：焦点陷阱 / Escape / 纸条材质由原语提供，守卫 `overlayLayer.guard.test.ts`）
 - ❌ 在纸条上沿用暗色房间的亮阶语义色（对比度不足，见 §2.6）
 - ❌ 重要操作做纯文字链接（必须按钮/pill）
-- ❌ 椭圆牌桌用图片（必须 CSS `border-radius`）
+- ❌ 椭圆牌桌用图片（必须 CSS `border-radius`：桌面 `50% / 50%`、移动 `50% / 40%`，§5.24）
 - ❌ 高饱和霓虹色（`#4ade80`/`#f87171`/`#60a5fa`/`#fbbf24`/`#22d3ee`/`#a78bfa`）
 - ❌ 绿色对勾+绿底做"已完成"（用 .stamp 黄铜戳记或 .success-bg 苔藓绿低透底）
 - ❌ 删除 `.table-rail`（跨页锚点必须保留）
@@ -1363,7 +1394,7 @@ poker-ui-demo/
 - **Token 层**：`src/styles/tokens.css` 的 `:root` 为色彩 token 唯一实现权威（附录 E 声明，经入口 `globals.css` 引入）；Tailwind v4 通过入口的 `@theme inline` 将 token 映射为 shadcn 语义类
 - **组件类轨**：§5 组件样式（`.panel` / `.table-rail` / `.grade-*` / `.streak-rail` 等）位于 `src/styles/components-*.css` 分片（入口按序 import），React 组件直接引用类名
 - **原子类轨**：布局与一次性样式用 Tailwind 任意值 token 类（如 `bg-[var(--poker-success-bg)]`、`text-[var(--brass-bright)]`），禁止绕开 token 写字面色值
-- **签名元素组件化对应**：`.table-rail` → `shared/components/TableRail.tsx`；`.motto-engraved` → `shared/components/MottoEngraved.tsx`；牌背（§5.1）→ `shared/components/CardBack.tsx`（胡桃底+45°条纹+2px 黄铜边+内描金，SVG 描边直接引用 `var(--brass)`）
+- **签名元素组件化对应**：`.table-rail` → `src/layouts/TableRail.tsx`；`.motto-engraved` → `src/features/progress/components/training/MottoEngraved.tsx`；牌背（§5.1）→ `src/shared/components/poker/CardBack.tsx`（胡桃底+45°条纹+2px 黄铜边+内描金，SVG 描边直接引用 `var(--brass)`）
 - **SVG 例外**：渐变 stop 无法引用 CSS 变量时允许字面值，但必须注释标注对应 token；独立 SVG 资产（`public/cards/back.svg`）同样以注释锚定 token
 - **硬性要求（v1.8.0）**：字面渐变 stop 必须带 `<!-- 色值 = var(--token) -->` 形式的锚定注释；无锚定注释的字面渐变在评审与守卫中一律视为不合规
 
@@ -1376,12 +1407,12 @@ poker-ui-demo/
 color: var(--poker-ivory);         /* 主文字 */
 color: var(--poker-ivory-dim);     /* 次级 */
 color: var(--poker-ivory-muted);   /* 说明/禁用 */
-color: var(--poker-brass);         /* 黄铜链接/标签 */
-color: var(--poker-brass-bright);  /* 高亮 */
+color: var(--brass-text);          /* 黄铜文字（链接/标签/eyebrow；§2.7） */
+color: var(--brass-bright);        /* 高亮 / 激活文字 */
 color: var(--poker-success);       /* 苔藓绿 */
 color: var(--poker-danger);        /* 陶土红 */
 color: var(--poker-info);          /* 鼠尾草灰绿 */
-color: var(--poker-freeze);        /* 霜钢蓝 */
+color: var(--poker-frost);         /* 霜钢蓝（冻结色唯一命名） */
 
 /* 背景 */
 background: var(--poker-felt-deep);     /* 页面底 */
@@ -1402,20 +1433,22 @@ background: linear-gradient(90deg, transparent, var(--paper-brass), transparent)
 border-color: var(--poker-walnut-border);
 border-color: var(--poker-brass);
 
-/* 黄铜发线 */
-background: linear-gradient(90deg, transparent, rgba(201,162,94,0.5), transparent);
+/* 黄铜发线（.hairline-brass，禁止新增字面 rgba） */
+background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--brass) 50%, transparent), transparent);
 
-/* 渐变按钮 */
-background: linear-gradient(180deg, #f0d48a 0%, #c9a25e 50%, #a07d3d 100%);
-color: #1a1308;
+/* 一级金属 CTA / 黄铜横幅（tokens.css:274） */
+background: var(--brass-fill-gradient);
+color: var(--brass-fill-ink);
 
 /* 阴影 */
-box-shadow: var(--poker-shadow);
-box-shadow: var(--poker-shadow-brass);
+box-shadow: var(--shadow);
+box-shadow: var(--shadow-brass);
 
 /* 圆角 */
-border-radius: var(--poker-radius-md); /* 8px */
+border-radius: var(--poker-radius-md); /* 8px；Tailwind rounded-lg 同样渲染 8px，§4.1 */
 ```
+
+> 本节只列高频 token；色彩 / 阴影 / 圆角的完整数值以 `src/styles/tokens.css` 与 `src/styles/light-theme.css` 为唯一单源，`--poker-*` 为 `--felt-* / --walnut-* / --ivory-* / --brass-*` 的兼容别名（`tokens.css:228-245`）。
 
 > 历史版本摘要（原附录 B–K）已移出 Current，见 git 历史。
 
@@ -1493,7 +1526,7 @@ border-radius: var(--poker-radius-md); /* 8px */
 - 形状：菱形（正方形旋转 45°），6px × 6px
 - 颜色：var(--poker-brass-bright)
 - 位置：进度条上对应下一段位阈值的位置
-- 标注文字：9px ivory-muted，位于标记点上方 4px
+- 标注文字：11px ivory-muted（功能性标注，微文字下限 11px），位于标记点上方 4px
 - 标注内容："距下一段位还需 {X} ELO"
 
 CSS 参考：
@@ -1517,7 +1550,7 @@ CSS 参考：
 - 顶边黄铜发线：linear-gradient(90deg, transparent, var(--poker-brass), transparent) 1px
 - 圆角：var(--poker-radius-md)（8px）
 - 内边距：16px 20px
-- 铭牌顶部：eyebrow 标签"今日目标"（9px uppercase tracking 0.2em ivory-muted）
+- 铭牌顶部：eyebrow 标签"今日目标"（10px uppercase tracking 0.2em ivory-muted，装饰性 eyebrow）
 
 内容区域：
 - 主文本："{已完成}/{总数} 项任务"（font-display 18px ivory）
@@ -1559,8 +1592,8 @@ CSS 参考：
 
 ```
 规格：
-- 底色：rgba(201, 162, 94, 0.06)（brass 6% 透明底）
-- 边框：1px solid rgba(201, 162, 94, 0.2)（brass 20% 透明边）
+- 底色：`color-mix(in srgb, var(--brass) 6%, transparent)`（brass 6% 透明底）
+- 边框：`1px solid color-mix(in srgb, var(--brass) 20%, transparent)`（brass 20% 透明边）
 - 字体：font-mono 14px
 - 对齐：text-center
 - 内边距：12px 16px
@@ -1568,10 +1601,10 @@ CSS 参考：
 - 公式变量：brass 高亮关键变量名（如 EV、P(win)），其余 ivory-dim
 - 适用场景：正文中嵌入的数学公式，区别于代码块
 
-CSS 参考：
+CSS 参考（实际实现见 `src/styles/components-education.css:12-21`）：
 .formula-display {
-  background: rgba(201, 162, 94, 0.06);
-  border: 1px solid rgba(201, 162, 94, 0.2);
+  background: color-mix(in srgb, var(--brass) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brass) 20%, transparent);
   font-family: var(--font-mono);
   font-size: 14px;
   text-align: center;
@@ -1587,7 +1620,7 @@ CSS 参考：
 
 ```
 规格：
-- 节号标签：9px uppercase tracking 0.2em，颜色 var(--poker-brass-muted)
+- 节号标签：10px uppercase tracking 0.2em，颜色 var(--poker-brass-muted)（装饰性 eyebrow；`text-3xs` = 10px）
 - 节号标签与标题之间用空格分隔，无额外装饰
 - 标题文字：font-display 20px ivory（继承 §3.3 Lesson Heading 规范）
 - 编号层次：§{章}.{节}（如 §2.1、§3.4）
@@ -1595,7 +1628,7 @@ CSS 参考：
 
 CSS 参考：
 .section-number {
-  font-size: 9px;
+  font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 0.2em;
   color: var(--poker-brass-muted);
@@ -1604,7 +1637,7 @@ CSS 参考：
 }
 ```
 
-**微文字下限契约（v1.10.1）**：节号 eyebrow 为装饰层，保留 9px；凡承载功能信息（导航标签、选项字母、图例释义、数值、徽章计数、术语别名）的微文字一律 ≥11px。范围矩阵单元格按数据本体对待：11px + 容器横向滚动（`overflow-x-auto`），sr-only 全量数据保无障碍。
+**微文字下限契约（v1.10.1）**：节号 eyebrow 为装饰层，取 10px（`text-3xs` / `--text-3xs`），不再存在 9px 档；凡承载功能信息（导航标签、选项字母、图例释义、数值、徽章计数、术语别名）的微文字一律 ≥11px（`text-2xs` / `text-[11px]`）。范围矩阵单元格按数据本体对待：11px + 容器横向滚动（`overflow-x-auto`），sr-only 全量数据保无障碍。
 
 #### 13.3.4 `reading-progress-bar` 阅读进度条
 
@@ -1642,7 +1675,7 @@ CSS 参考：
 
 ```
 规格：
-- 触发：点击反馈卡片中的"查看分析"按钮（btn-ghost 样式 + ChevronDown 图标）
+- 触发：点击反馈卡片中的"查看分析"按钮（`.btn-quiet` 样式 + ChevronDown 图标）
 - 折叠态：显示评级标签（§5.12 五级反馈色）+ 简短评语
 - 展开态：显示以下三个区域——
   1. GTO 推荐动作 vs 你的动作（comparison-view，见 §13.4.2）
@@ -1660,13 +1693,13 @@ CSS 参考：
 规格：
 - 布局：flex row（≥480px）/ flex col（<480px）
 - 左栏（你的决策）：
-  - 标签："你的决策"（10px uppercase ivory-muted）
+  - 标签："你的决策"（11px uppercase ivory-muted）
   - 动作文字：16px ivory-dim
   - 背景：var(--poker-danger-bg)（如果错误），否则 var(--poker-walnut-raised)
 - 右栏（GTO 最优）：
-  - 标签："GTO 最优"（10px uppercase ivory-muted）
-  - 动作文字：16px var(--poker-brass)
-  - 背景：var(--poker-brass-glow)（rgba(232,201,126,0.12)）
+  - 标签："GTO 最优"（11px uppercase ivory-muted）
+  - 动作文字：16px var(--brass-text)
+  - 背景：var(--brass-glow)（`color-mix(in srgb, var(--brass-bright) 12%, transparent)`，`tokens.css:34`）
 - 差异高亮：差异项（动作类型/下注尺寸）用 brass 色底部虚线边框标记
 - 分隔线：中间 1px var(--poker-walnut-border)
 - 内边距：12px 16px
@@ -1677,11 +1710,11 @@ CSS 参考：
 
 #### 13.4.3 `try-again-btn` 再看一题按钮
 
-btn-ghost 样式 + RefreshCw 图标，出现在 wrong/blunder 反馈卡片底部。
+`.btn-quiet` 样式 + RefreshCw 图标，出现在 wrong/blunder 反馈卡片底部。
 
 ```
 规格：
-- 样式：btn-ghost（§5.5），透明底 + 1px walnut-border，hover 时 walnut-raised
+- 样式：`.btn-quiet`（§5.5 三级），透明底、无边，hover 中性提亮（`var(--ivory)` 6%）
 - 图标：RefreshCw（Lucide），16px，位于文字左侧，间距 6px
 - 文字："再做一题"（text-sm ivory-dim）
 - 位置：反馈卡片底部，距上方内容 12px，右对齐
@@ -1695,21 +1728,21 @@ Pill 样式标签，指向相关课程，带 ExternalLink 图标。
 
 ```
 规格：
-- 样式：pill（§5.5 pill 变体），底色 var(--poker-brass) 8% 透明度
-- 边框：1px solid rgba(201, 162, 94, 0.15)
+- 样式：pill（§5.5 pill 变体），底色 `color-mix(in srgb, var(--brass) 8%, transparent)`
+- 边框：`1px solid color-mix(in srgb, var(--brass) 15%, transparent)`
 - 文字："{课程名称}"（11px ivory-dim）
 - 图标：ExternalLink（Lucide），12px，brass-muted，位于文字右侧，间距 4px
 - 最小宽度：fit-content
 - 内边距：4px 10px
 - 圆角：9999px（全圆角 pill）
-- 交互：hover 时底色加深至 var(--poker-brass) 15% 透明度，cursor pointer
+- 交互：hover 时底色加深至 `color-mix(in srgb, var(--brass) 15%, transparent)`，cursor pointer
 - 点击行为：跳转到对应课程页面（React Router navigate）
 - 适用场景：反馈卡片底部的决策分析展开区，以及课程内容中跨章节引用
 
-CSS 参考：
+CSS 参考（实际实现见 `src/styles/components-education.css:55-69`）：
 .related-lesson-chip {
-  background: rgba(201, 162, 94, 0.08);
-  border: 1px solid rgba(201, 162, 94, 0.15);
+  background: color-mix(in srgb, var(--brass) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brass) 15%, transparent);
   color: var(--poker-ivory-dim);
   font-size: 11px;
   padding: 4px 10px;
@@ -1720,7 +1753,7 @@ CSS 参考：
   cursor: pointer;
 }
 .related-lesson-chip:hover {
-  background: rgba(201, 162, 94, 0.15);
+  background: color-mix(in srgb, var(--brass) 15%, transparent);
 }
 ```
 
@@ -1733,32 +1766,13 @@ CSS 参考：
 ```
 纹理实现：CSS repeating-linear-gradient，不透明度 5-8%，叠加在图标方块上。
 
-各模块纹理：
-- 范围训练（range-trainer）：网格纹理
-  background-image: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(201,162,94,0.06) 3px, rgba(201,162,94,0.06) 4px),
-                    repeating-linear-gradient(90deg, transparent, transparent 3px, rgba(201,162,94,0.06) 3px, rgba(201,162,94,0.06) 4px);
-
-- GTO 模拟器（gto-simulator）：节点连线纹理
-  background-image: repeating-linear-gradient(45deg, transparent, transparent 4px, rgba(201,162,94,0.05) 4px, rgba(201,162,94,0.05) 5px),
-                    repeating-linear-gradient(-45deg, transparent, transparent 4px, rgba(201,162,94,0.05) 4px, rgba(201,162,94,0.05) 5px);
-
-- 赔率计算器（pot-odds）：百分号纹理
-  background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(201,162,94,0.05) 2px, rgba(201,162,94,0.05) 3px),
-                    radial-gradient(circle, rgba(201,162,94,0.06) 1px, transparent 1px);
-  background-size: 100% 6px, 8px 8px;
-
-- 策略学院（strategy-academy）：书本纹理
-  background-image: repeating-linear-gradient(90deg, transparent, transparent 6px, rgba(201,162,94,0.05) 6px, rgba(201,162,94,0.05) 7px);
-
-- 谜题训练（puzzle-trainer）：拼图纹理
-  background-image: repeating-linear-gradient(45deg, transparent, transparent 5px, rgba(201,162,94,0.05) 5px, rgba(201,162,94,0.05) 6px),
-                    repeating-linear-gradient(-45deg, transparent, transparent 5px, rgba(201,162,94,0.05) 5px, rgba(201,162,94,0.05) 6px),
-                    repeating-linear-gradient(0deg, transparent, transparent 8px, rgba(201,162,94,0.04) 8px, rgba(201,162,94,0.04) 9px);
-
-- 牌局复盘（hand-history）：放大镜纹理
-  background-image: radial-gradient(circle at 30% 30%, rgba(201,162,94,0.07) 1px, transparent 1px),
-                    radial-gradient(circle at 70% 70%, rgba(201,162,94,0.05) 1px, transparent 1px);
-  background-size: 10px 10px, 10px 10px;
+各模块纹理（实现单源 `src/styles/components-education.css:84-109`，全部以 `color-mix(in srgb, var(--brass) N%, transparent)` 锚定黄铜，禁止字面 rgba）：
+- 范围训练（range-trainer）：网格纹理——0deg / 90deg `repeating-linear-gradient`，3px 周期，黄铜 6%
+- GTO 模拟器（gto-simulator）：节点连线纹理——45deg / -45deg，4px 周期，黄铜 5%
+- 赔率计算器（pot-odds）：百分号纹理——0deg 2px 周期（黄铜 5%）+ `radial-gradient` 圆点（黄铜 6%），`background-size: 100% 6px, 8px 8px`
+- 策略学院（strategy-academy）：书本纹理——90deg，6px 周期，黄铜 5%
+- 谜题训练（puzzle-trainer）：拼图纹理——45deg / -45deg 5px 周期（黄铜 5%）+ 0deg 8px 周期（黄铜 4%）
+- 牌局复盘（hand-history）：放大镜纹理——双 `radial-gradient` 圆点（黄铜 7% / 5%），10px 网格
 
 规则：
 - 纹理叠加在图标方块底色之上，不覆盖图标本身
@@ -1773,7 +1787,7 @@ CSS 参考：
 
 ```
 规格：
-- 字体：9px ivory-muted
+- 字体：11px ivory-muted（`components-education.css:72-78`）
 - 位置：模块卡右下角，距右/下边缘 8px
 - 内容：
   - 今日已训练："今日已练"（颜色 var(--poker-success)）
@@ -1784,7 +1798,7 @@ CSS 参考：
 
 CSS 参考：
 .last-training-badge {
-  font-size: 9px;
+  font-size: 11px;
   color: var(--poker-ivory-muted);
   position: absolute;
   right: 8px;
@@ -1953,7 +1967,7 @@ CSS 参考：
 - 触发：课程节点从未解锁变为已解锁状态
 - 动画：
   1. POP 动画（§8.2）：scale 0.8 → 1.05 → 1，300ms spring
-  2. brass 辉光渐显：box-shadow 0 0 12px rgba(232,201,126,0.3) 在 300ms 内从 0 到 1 透明度
+  2. brass 辉光渐显：`box-shadow: 0 0 12px color-mix(in srgb, var(--brass-bright) 30%, transparent)` 在 300ms 内从 0 到 1 透明度
 - 辉光消退：动画完成后辉光保留 500ms，然后 500ms 渐隐
 - 总时长：约 1.1s
 - 适用场景：课程节点解锁、模块入口解锁（session-count-filter）、段位晋升
@@ -1967,7 +1981,7 @@ CSS 参考：
 - 动画：
   1. 庄码 D（§5.3）360° 旋转（rotate，600ms ease-out）
   2. 庄码放大 scale 1.2×（同步 600ms）
-  3. 庄码 brass-glow 扩散：box-shadow 从 0 0 0 扩散至 0 0 24px rgba(232,201,126,0.4)，500ms 后渐隐
+  3. 庄码 brass-glow 扩散：box-shadow 从 0 0 0 扩散至 `0 0 24px color-mix(in srgb, var(--brass-bright) 40%, transparent)`，500ms 后渐隐
   4. 新段位名称淡入（fade-in，300ms，延迟 600ms）
 - 总时长：约 1.5s
 - 适用场景：进度页面的 ELO 段位晋升弹窗/横幅

@@ -19,7 +19,7 @@
 
 ## 验证
 
-- [ ] `pnpm verify` 通过（arch:check → content:check → typecheck → lint → repo:check → docs:check → agents:map:check → test）
+- [ ] `pnpm verify` 通过（步骤以 `package.json` 的 `verify` 脚本为准）
 - [ ] 学院内容变更：`pnpm content:check` 通过，生成物已同批更新
 - [ ] 涉及构建/发布：`pnpm verify:release` 已在真实浏览器通过（含 build / release:check / size:check / E2E）
 - [ ] 缺陷修复附回归测试；新增/修改测试按 `docs/TDD.md` §18「测试体系」选后缀

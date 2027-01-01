@@ -4,7 +4,7 @@
 
 ## 安装 Pre-commit Hook
 
-项目使用 [`.git-hooks/pre-commit`](./pre-commit) 作为 git hook，包含**阻断式门禁**：任意 `.ts/.tsx/.js/.jsx` 变更触发 ESLint，任意 `.md` 变更触发文档检查，路由 / 模块 / i18n 注册表变更触发模块地图校验。
+项目使用 [`.git-hooks/pre-commit`](./pre-commit) 作为 git hook，包含**阻断式门禁**：任意 `.ts/.tsx/.js/.jsx` 变更触发 ESLint，任意 `.md` 变更触发文档检查，暂存 `src/app/routes.tsx` 或 `src/i18n/moduleRegistry.ts` 变更触发模块地图校验。
 
 ### Windows 安装（PowerShell）
 
@@ -38,7 +38,7 @@ ln -s ../.git-hooks/pre-commit .git/hooks/
 ### 门禁 2：文档检查（阻断式）
 
 - **触发条件**：暂存区包含 `.md` 变更
-- **验证内容**：本地链接有效性、Current/Historical 索引覆盖、状态声明
+- **验证内容**：本地链接有效性、Current / Generated / Historical 索引覆盖、状态声明
 - **执行级别**：错误阻塞；历史文档断链仅告警
 - **验证脚本**：调用 `node scripts/check-doc-links.mjs`
 
@@ -48,7 +48,7 @@ ln -s ../.git-hooks/pre-commit .git/hooks/
 - **验证内容**：`docs/agents/MODULE_MAP.md` 与代码事实一致
 - **验证脚本**：调用 `node scripts/generate-agent-map.mjs --check`
 
-> 本 hook 只跑 ESLint、文档检查与模块地图校验（秒级），**不替代** `pnpm verify`。AGENTS.md §质量门禁要求每次代码变更后完整运行 `pnpm verify`（typecheck + lint + repo:check + docs:check + agents:map:check + test），typecheck 与 test 仍需自行执行或依赖 CI。
+> 本 hook 只跑 ESLint、文档检查与模块地图校验（秒级），**不替代** `pnpm verify`。AGENTS.md §质量门禁要求每次代码变更后完整运行 `pnpm verify`（完整步骤以 `package.json` 的 `verify` 脚本为准），typecheck 与 test 仍需自行执行或依赖 CI。
 
 ### 输出示例
 

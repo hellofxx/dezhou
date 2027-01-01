@@ -1,9 +1,11 @@
 # AGENTS.md
 
+> 状态：Current · 最后复核：2027-01-01
+
 This file provides guidance to Qoder (qoder.com) when working with code in this repository.
 
 > 项目级 AI 代理指导文件。本文件在会话开始时自动加载，约束所有 AI 代理在本仓库内的行为。
-> 执行层由全栈开发组插件代理承担（派单 / 会诊 / 实现下沉，见 §Agent 协作），项目内职责只以**文件所有权**表达；详细产品规格见 `docs/PRD.md`，技术设计见 `docs/TDD.md`，版本演进见 `docs/CHANGELOG.md`。深度知识库见 `.qoder/repowiki/`（本机自动生成、不入库；详见下文「知识库（repowiki）」章节）。
+> 执行层由全栈开发组插件代理承担（派单 / 会诊 / 实现下沉，见 §Agent 协作），项目内职责只以**文件所有权**表达；详细产品规格见 `docs/PRD.md`，技术设计见 `docs/TDD.md`，版本演进见 `docs/CHANGELOG.md`（当月；历史月份见 `docs/changelog/`）。深度知识库见 `.qoder/repowiki/`（本机自动生成、不入库；详见下文「知识库（repowiki）」章节）。
 
 ---
 
@@ -111,9 +113,9 @@ src/
 | 学院共享组件/纯函数 | `shared/components/academy/*`、`shared/utils/academy*` | 理论/策略各自薄包装消费；shared 禁止 import feature；两院行为/文案由包装层保持。阅读页双栏骨架同源：`AcademyReadingPlane`（主阅读列 768 + xl 学习导轨，导轨内容/文案由两院注入）。P2 学习工具同源：`AcademyBookmarksPanel` / `AcademyNotesPanel`（课时书签 / 纯文本笔记）与 `ContentIssueReportDialog`（内容纠错，mailto / 剪贴板降级，无后端）。变体规则卡同源：`AcademyVariantRuleCard`（理论 `TheoryVariantRuleCard` / 策略 `StrategyVariantRuleCard` 各做薄包装），单挑规则事实以 `shared/constants/headsUpRules.ts` 为单源。题库合并/抽题同源：`mergeQuizBank` / `drawByAttempt`，标准与单挑题库共用，禁止模块内另写合并/抽题逻辑。课程阅读页同源（2026-11）：`FormulaDerivation`（+ `formulaParse` 纯函数，公式推导编号步骤单源，单/双行简单公式保持 legacy DOM）/ `AcademyTakeawayCard`（+ `utils/academyTakeaway`，章末要点卡显式与自动装配共用）/ `AcademyPeek`（quiz 原文 peek 折叠壳，label/children 由消费者注入）/ `AcademyStickyCta`（移动 sticky CTA 单节点响应式容器，包装 ui/Button）；消费者均为 strategy-academy + theory-academy结果错题复盘同源（2026-12）：`AcademyMistakeReview` 仅接收错题 id / 本轮题库 / resolver / 已翻译 labels（不读 store、i18n），策略 `CourseMistakeReview` 与理论 `TheoryMistakeReview` 各做薄包装并分别经 `resolveQuizQuestion` / `resolveTheoryQuizQuestion` 本地化；先在题干后折叠正确答案与解析，按本轮错题顺序去重、跳过未知 id，无有效错题不渲染；理论仅在完成态持有本轮错题，重考 / 返回阅读 / 切换章节清空，不改掌握度 / 解锁 / SRS / persist |
 | 图标体系 | `shared/constants/icons.ts` + `app/providers.tsx`（LucideProvider） | Lucide 为唯一图标库；应用根部以 `LucideProvider strokeWidth={1.5} color="currentColor"` 统一描边，组件不写 `strokeWidth`；跨模块语义词表按组取图标（导航 / 模块 / 状态 / 动作 / 学习 / 数据 / 牌桌 / 课程），不建 re-export barrel；旧别名禁用；课程级别 / 轨道图标以 `COURSE_ICONS`（`CourseIconName`）为语义键，不在数据里存 emoji 或 unicode 图标；尺寸用 `size={N}`（交互档 12/14/16/20/24，插画偶数 28–80），不在 Lucide `className` 写 `w-*`/`h-*`/`size-*`；首屏壳层直接导入规范名，不从 `shared/constants/icons.ts` 整表引用（保护 modulepreload 预算）；守卫 `src/guards/iconUsage.guard.test.ts` |
 | 共享交互基础件 | `shared/components/ui/{button,input,textarea,progress}.tsx` + `ui/focusRing.ts` + `layout/SectionLabel.tsx` | shared 组件必须 dogfood：禁止手写 `<button>/<input>/<textarea>/<select>`（特化 allowlist 见 `src/guards/sharedPrimitiveUsage.guard.test.ts`）；focus ring / section label 单源；Button default/secondary 保持金属族，quiet/link 为结构变体。V1 已完成：`.btn-*` 入 `@layer components`、ghost/outline/destructive 收口、平铺主 CTA 收敛到 Button default |
-| 调试解锁 | `shared/stores/debugMode.ts` | 9 处门禁；两种短路接法；onboarding 不纳入 |
+| 调试解锁 | `shared/stores/debugMode.ts` | 全局旁路开关；存储读写、UI / 解锁判定、每日题量上限等入口均走同一判定；onboarding 不纳入；调用点清单以 `src/shared/stores/debugMode.ts` 与代码为准，细节见 `docs/TDD.md` §16「调试解锁」 |
 
-> 完整契约（含各模块推导函数、阈值、9 处门禁清单与选项排序规则）见 `docs/TDD.md` §16「跨模块复用契约」。
+> 完整契约（含各模块推导函数、阈值、调试解锁调用点与选项排序规则）见 `docs/TDD.md` §16「跨模块复用契约」。
 
 - **策略学院 persist v8–v9 清理（迁移记录，当前版本数值以 `store.ts` 为准）**：`abilityAssessment`、`firstAttemptScores` / `lastAttemptScores` 镜像与 legacy `attemptCertification` 已删除；`lessonAttempts` 为课后尝试唯一事实源，认证只走 `submitCertificationAttempt`，进步回放经 `AcademyDataSource.getLessonAttemptsSnapshot()` 读快照；v9 删除无消费方的 `dailyPlan` 字段。
 
@@ -121,13 +123,14 @@ src/
 
 | 类型 | 文件 | 状态 |
 |---|---|---|
-| Current | `docs/README.md`、`README.md`、AGENTS、PRD、TDD、DESIGN、DECISIONS | 唯一事实源，随代码同步 |
+| Current | `docs/README.md`、`README.md`、`AGENTS.md`、`CONTRIBUTING.md`、`SECURITY.md`、`DESIGN.md`、`docs/PRD.md`、`docs/TDD.md`、`docs/DECISIONS.md` | 唯一事实源，随代码同步；分类与阅读顺序以 `docs/README.md` 为准 |
 | Generated | `docs/agents/MODULE_MAP.md` | `pnpm agents:map` 生成，勿手改 |
-| Historical | `docs/CHANGELOG.md` | 只追溯，不作事实源；更早记录见 git 历史 |
+| Historical | `docs/CHANGELOG.md`（当月）、`docs/changelog/`（按月归档） | 只追溯，不作事实源；历史月份从月度归档追溯 |
 
+- `docs/CHANGELOG.md` 只保留当月变更；跨月后将上月条目按原顺序移入 `docs/changelog/` 下的 YYYY-MM.md（归档内容不做追溯修改，不补状态头）。
 - 默认只读 **Current**；一次性报告 / 计划不入库，完成后归档到本地 `.archive/` 或从 git 历史追溯，Current 文档不保留执行历史。
 - 代码事实（模块数 / 版本号 / 测试数）不在文档硬编码；PRD 不含实现细节，TDD 不含执行历史。
-- 每份文档在文件头声明状态与 `最后复核：YYYY-MM-DD`；Current 文档复核日期不得早于该文件最后一次提交。
+- 每份 Current 文档在文件头声明状态与 `最后复核：YYYY-MM-DD`，复核日期不得早于该文件最后一次提交；Historical 月度归档不追溯补状态头。
 - `pnpm docs:check` 校验本地链接、内联代码中的仓库路径、标题锚点、`pnpm` 脚本、索引覆盖、状态声明与新鲜度；历史记录的断链与路径只告警。`verify` 已包含。
 
 ## 知识库（repowiki）
@@ -139,7 +142,7 @@ src/
 
 ## 质量门禁
 
-- **唯一出口**：`pnpm verify` = `arch:check && content:check && content:fingerprint:check && typecheck && lint && repo:check && docs:check && agents:map:check && test`；任一失败即中止；构建 `pnpm build`，体积 `pnpm size:check`。
+- **唯一出口**：`pnpm verify` 由 `package.json` 的 `verify` 脚本定义（唯一事实源），当前为 `arch:check && content:check && content:fingerprint:check && typecheck && lint && repo:check && docs:check && agents:map:check && test`；任一失败即中止；构建 `pnpm build`，体积 `pnpm size:check`。
 - **typecheck / lint / test**：`tsc --noEmit`、`eslint src`（模块隔离 + 禁 any）、`vitest run` 必须 exit 0。
 - **shared 准入**：`src/shared/admission-guard.test.ts`（分析器 `src/test-utils/admissionGraph.ts`）按 import 图 + 传递闭包判定 —— 0 生产消费者直接失败；1 生产消费者失败，仅 baseline 条目可临时存在（baseline 当前为空，只降不升且双向校验）；`components/ui/**` 豁免 ≥2 但仍禁 0 消费；`utils/localStorageStub` / `utils/persistShape` 按测试消费者计数豁免。
 - **全局守卫**：i18n 双语对称、静态 key、颜色 token、CSS 颜色、行数棘轮、测试体系自检、文档检查、架构/内容/发布制品、progress 公共入口与学习完成协议；清单见 `src/guards/README.md`。
@@ -147,7 +150,7 @@ src/
 - **zh 内容镜像**：`pnpm content:zh`（`scripts/write-zh-mirror.mjs` → `src/i18n/zhContentMirror.test.ts` 写入模式）用数据层中文原文覆盖 zh locale 中已落位的派生值，改课程正文 / 题库后跑一次即可，无需手改 zh JSON；默认测试模式只断言一致、不写文件。新增条目仍需一次性落位到对应文件（生成器会列出未落位条目，contentAlignment 同样会红）。zh 渲染侧依赖数据派生 key 的 `defaultValue`（守卫 `src/guards/contentDefaultValue.guard.test.ts`）。
 - **架构预算棘轮**：`architecture-budget.json` 与台账 `architecture-budget.baseline.json` 必须逐项相等（`pnpm arch:check` + `src/guards/architectureBudgetRatchet.guard.test.ts` 强制）。预算变更分三类——**收紧**随时可做但须同步下调台账；**复用型**（`maxFanIn`）上调须在台账登记新值 + `reason` + `date`；**复杂度型**（`maxLines` / `maxFanOut` / `maxFiles`）放宽须先在 `docs/DECISIONS.md` 记 ADR 并同步台账。余量带与放宽流程见 ADR-0007（行数 +5%、fan-out +10%、模块文件数 +10%，用完即止，不自动续期）。行数硬约束另由 `src/guards/line-count-guard.test.ts` 的 allowlist 独立把关。
 - **测试后缀**：`.test.ts` = unit（Node）；`.test.tsx` = component（jsdom）；禁止 `.spec.ts(x)` 与 `__tests__/`。persist store 必须有 `store.persist-shape.test.ts`（version > 1 还须 `store.migrate.test.ts`）。
-- **仓库 / 地图 / 文档**：`repo:check`、`agents:map:check`、`docs:check` 已接入 verify、CI 与 pre-commit。`docs:check` 额外校验内联路径、锚点、`pnpm` 脚本、孤儿文档与文件头新鲜度；历史记录只告警。
+- **仓库 / 地图 / 文档**：`repo:check`、`docs:check`、`agents:map:check` 已接入 verify 与 CI；pre-commit 仅在暂存源码变更时跑 ESLint、暂存 `.md` 变更时跑 `docs:check`、暂存 `src/app/routes.tsx` 或 `src/i18n/moduleRegistry.ts` 时跑 `agents:map:check`，不跑 `repo:check`，也不替代 `pnpm verify`。`docs:check` 额外校验内联路径、锚点、`pnpm` 脚本、孤儿文档与文件头新鲜度；历史记录只告警。
 - **E2E（Playwright）**：`pnpm typecheck:e2e` / `pnpm lint:e2e` → `pnpm test:e2e`（校验全量构建新鲜度后跑 Chromium 桌面全量 + 移动视口）；`PLAYWRIGHT_LOCAL_CHANNEL` 本地兜底只替换 Chromium 可执行通道。用例只走真实 UI，禁止 `.only` / `.skip` / `.fixme` 与重试变绿。
 - **浏览器发布门禁**：`pnpm verify:release` = `verify → typecheck:e2e → lint:e2e → build → release:check → size:check → test:e2e`；`verify:e2e` 为其兼容别名。触及路由 / 布局 / 持久化 / 离线的变更必须跑通该链后才可发布。
 - **Feature PR Checklist**：同步所有权与插件技能（模块 `AGENTS.md` / 本文 §Agent 协作）；行为变更补测试（缺陷附回归锁）；课程/题库变更同批过内容守卫；UI/路由改浏览器验证；新增守卫登记 README；新增跨模块边登记白名单；persist schema 变更 version + migrate；架构预算变更须说明属于收紧 / 复用型登记 / 复杂度放宽（后者附 ADR 链接）；`pnpm verify` 全绿。
@@ -224,8 +227,9 @@ src/
 | 五大系统集成（Streak / ELO / SRS / Emotion / Mentor）统一提交入口 | `src/features/progress/**`（经 `index.ts` / `api.ts` 公共入口） | 全部 trainer 经 progress 公开 API 提交训练结果（禁止各模块自写集成） |
 | SRS 复习题元数据 | `src/shared/utils/spacedRepetition.ts` + range / pot-odds 记录器 | `metadata.source` 是维度事实源，`metadata.difficulty` 由记录时 ELO 写入；QuickDrill 严格匹配模式与难度，缺难度旧项不猜测、不删除，仍保留通用 SRS 复习 |
 | trainingEvents emit / 订阅 | `src/features/progress/utils/completeLearning.ts`（progress 内部总线）+ 统一完成协调器 emit | hand-history、help-center 合理豁免；外部模块不再自 emit |
-| 调试解锁（9 处门禁） | `src/shared/stores/debugMode.ts` | 全局旁路，清单见 `docs/TDD.md` §16「调试解锁」 |
-| 阈值 / 评级源 | `src/features/range-trainer/constants.ts` / `src/shared/types/decisionFeedback.ts` | 位置解锁以 constants.ts；GRADE_THRESHOLDS 以 decisionFeedback.ts；worker 拷贝须 parity |
+| 调试解锁 | `src/shared/stores/debugMode.ts` | 全局旁路开关；存储读写、UI / 解锁判定、每日题量上限等入口均走同一判定；onboarding 不纳入；调用点清单以代码与 `docs/TDD.md` §16「调试解锁」为准 |
+| 阈值 / 评级源 | `src/features/range-trainer/constants.ts` / `src/shared/types/decisionFeedback.ts` | 位置解锁以 constants.ts；GRADE_THRESHOLDS 以 decisionFeedback.ts；hand-history worker 直接 import `calculateGrade`，不复制阈值 |
+| GTO 街 → 关联课程 | `src/shared/utils/gtoStreetLesson.ts` | `getGtoLessonIdForStreet(street)` 唯一映射（preflop→l4-gto-basics、flop→l3-cbet、其余→l3-multistreet）；gto-simulator 答题反馈与 hand-history 偏差报告共用，禁止另写按街三元式；只返回课程 id，不读 store、不拼路由 |
 | 每日计划生成 | `src/features/progress/**` 持 `generateCrossModuleDailyPlan`（经 progress 公共入口导出） | 唯一每日计划生成入口；原 strategy-academy 的 `generateDailyPlan` 已删除，禁止在学院侧新增第二套每日计划 |
 | 理论数据源 registry | `src/shared/stores/theoryDataSourceRegistry.ts`（注册）+ `src/features/progress/**`（消费） | 每日计划/下一章；theory bootstrap 注册，progress 只消费接口，不 import theory |
 | 课程变体上下文 | `src/shared/types/theoryDataSource.ts`（读侧 `getActiveVariant` / 写侧 `switchVariant`）+ `src/shared/types/academyDataSource.ts`（canonical 读侧 `getActiveVariant`）+ `src/features/strategy-academy/**`（CourseHub canonical 切换入口） | 策略 store 为 canonical；theory bootstrap 注册实现（读理论 `activeVariant`、经理论既有 action 切换）并在自身注册后与学院数据源注册时对齐 canonical 一次（深链 / 刷新直进理论页不经过枢纽）；枢纽仍是唯一**用户切换**命令发出方，地图与执行页只读当前变体；未实现可选方法时消费方降级为只读展示，不新增 store / 不改 persist |
